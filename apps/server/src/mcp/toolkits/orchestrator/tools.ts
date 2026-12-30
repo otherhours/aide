@@ -273,7 +273,8 @@ const ThreadReadTool = Tool.make("aide_thread_read", {
 })
   .annotate(Tool.Title, "Read a aide thread")
   .annotate(Tool.Strict, true)
-  .annotate(Tool.Readonly, false)
+  // Its one write notes on the caller's own thread that it has now seen a child's result.
+  .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false)
   .annotate(Tool.Idempotent, true);
 

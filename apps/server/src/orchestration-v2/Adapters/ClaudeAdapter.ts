@@ -3430,6 +3430,7 @@ export const CLAUDE_READ_ONLY_AIDE_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
   "mcp__aide__list_scheduled_tasks",
   CLAUDE_BACKGROUND_WAIT_TOOL,
   "mcp__aide__aide_thread_list",
+  "mcp__aide__aide_thread_read",
   "mcp__aide__aide_thread_wait",
   "mcp__aide__aide_worktree_status",
   "mcp__aide__aide_worktree_list",
