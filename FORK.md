@@ -25,7 +25,7 @@ These rules override conflicting upstream defaults in `AGENTS.md` and internal d
 
 - **Zero default telemetry:** No product analytics, crash reporting, agent feedback uploads, or relay tracing enabled by default.
 - **No remote relay:** Do not enable or re-introduce remote relay flows as defaults.
-- **Safe permission defaults:** Default new threads and scheduled tasks to `Auto` (`auto`), never `Full access` (`full-access`). Hide `Supervised` (`approval-required`) from UI permission pickers while keeping it in the wire schema for existing threads, provider fallbacks, and MCP access ceilings.
+- **Safe permission defaults:** Default new threads and scheduled tasks to `Auto` (`auto`), never `Full access` (`full-access`). Keep `Supervised` (`approval-required`) selectable in permission pickers for high-caution sessions and provider fallbacks.
 
 ## Architecture & Workflow
 

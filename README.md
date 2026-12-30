@@ -37,7 +37,7 @@ it lands.
 - **Local and quiet by default.** Zero default telemetry, no analytics campaigns,
   no forced accounts, and no cloud relay flows pushed on startup.
 - **Auto by default.** New threads start in `Auto` (`auto`) mode rather than
-  granting silent full access, and `Supervised` is removed from permission pickers.
+  granting silent full access.
 - **A sharp, focused surface.** Desktop and web first, centered on a tight set
   of local coding agents (Antigravity, Claude Code, Codex, and OpenCode).
 

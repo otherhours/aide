@@ -42,7 +42,7 @@ export const ComposerFooterModeControls = memo(function ComposerFooterModeContro
   const permissionsChipRef = useRef<HTMLButtonElement>(null);
   const runtimeModeOption =
     props.runtimeModeOptions.find((option) => option.mode === props.runtimeMode) ??
-    resolveRuntimeModeOption("auto", messages);
+    resolveRuntimeModeOption("approval-required", messages);
   const RuntimeModeIcon = runtimeModeOption.icon;
   // The chip opens the same Permissions toggle used in the model picker and the overflow menu.
   const permissionsTooltip = gt`Permissions: ${{ mode: runtimeModeOption.label }}. ${{ description: runtimeModeOption.description }}`;
@@ -115,14 +115,9 @@ export function ComposerPermissionsSection(props: {
   // Hover or keyboard focus previews a mode's name and description before a pick.
   const [previewMode, setPreviewMode] = useState<RuntimeMode | null>(null);
   const shownMode = previewMode ?? props.runtimeMode;
-  const filteredOptions = props.runtimeModeOptions.filter(
-    (option) => option.mode !== "approval-required",
-  );
-  // Keep all options only if a provider literally offers nothing besides approval-required.
-  const selectableOptions = filteredOptions.length > 0 ? filteredOptions : props.runtimeModeOptions;
   const shown =
     props.runtimeModeOptions.find((option) => option.mode === shownMode) ??
-    resolveRuntimeModeOption("auto", messages);
+    resolveRuntimeModeOption("approval-required", messages);
   const descriptionId = useId();
   // Mounted only while a picker is open, so this asks the server again each time one opens.
   useProviderRuntimeModeLimits(use(RuntimeModeLimitsTargetContext), "picker");
@@ -154,7 +149,7 @@ export function ComposerPermissionsSection(props: {
           next.focus();
         }}
       >
-        {selectableOptions.map((option) => {
+        {props.runtimeModeOptions.map((option) => {
           const OptionIcon = option.icon;
           return (
             <MenuPrimitive.RadioItem
@@ -177,7 +172,7 @@ export function ComposerPermissionsSection(props: {
         })}
       </MenuPrimitive.RadioGroup>
       {/* Static per-mode descriptions for screen readers; the preview below is visual only. */}
-      {selectableOptions.map((option) => (
+      {props.runtimeModeOptions.map((option) => (
         <span key={option.mode} id={`${descriptionId}-${option.mode}`} className="sr-only">
           {option.disabledReason ?? option.description}
         </span>

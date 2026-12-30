@@ -44,11 +44,6 @@ export const runtimeModeConfig: Record<
 
 export const runtimeModeOptions = Object.keys(runtimeModeConfig) as RuntimeMode[];
 
-/** Modes offered in pickers and settings; `approval-required` stays defined for existing threads and fallbacks. */
-export const selectableRuntimeModeOptions = runtimeModeOptions.filter(
-  (mode) => mode !== "approval-required",
-);
-
 /** The modes a provider supports (all when it reports none) and the mode a thread really runs in. */
 export function resolveCompatibleRuntimeMode(
   runtimeMode: RuntimeMode,
