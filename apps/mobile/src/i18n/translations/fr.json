@@ -5602,7 +5602,6 @@
   "d373676784a91203": "fermée",
   "24b2406e0c651daa": "fusionnée",
   "4dd0ee6dfdf759be": "Changer de modèle",
-  "281a4c6e26cce280": "Open your aide Wrapped 2026",
   "d081e3732b61a373": "Ajouter une clé ou un mot de passe, gardé hors du chat",
   "7622fc5f36567f48": "Poser une question annexe dans une nouvelle discussion annexe",
   "fc03ea4f0b8998b7": "Identique à /side",
@@ -26538,7 +26537,6 @@
     ],
     " pourront y utiliser les fils."
   ],
-  "5afc832c2b411877": "Wrapped 2026",
   "1d2712edba0b66f1": "Par défaut",
   "06d824749013e56a": "Nouveau fil dans le groupe",
   "3054a3b9fe618eeb": [
@@ -26610,7 +26608,6 @@
   "b4b040ea31e8cc1f": "Afficher dans Utilisation",
   "35024ea34bbffede": "Déconnecté.",
   "15f3744fd066db33": "Les réglages de l’environnement ne sont pas encore chargés.",
-  "d2917d2696aabe50": "lecture…",
   "95b073613e3f05cc": "Session sans titre",
   "72c4913365ddfd69": "L’opération ACP a échoué.",
   "f8f6f073d678ce29": "Point de contrôle ignoré : plus de 256 Mo de nouvelles données dans un dossier du projet. Ses modifications pendant ce tour ne peuvent pas être affichées sous forme de diff, et un retour en arrière pourrait ne pas le restaurer. Pour enregistrer à nouveau des points de contrôle, ajoutez les gros dossiers de build ou de cache à .gitignore.",
@@ -27068,33 +27065,9 @@
     },
     " : Paramètres → Partage et accès → Clients → Créer un lien, puis collez son code ici."
   ],
-  "c06631383e62c445": "Votre année sur toutes les machines connectées",
   "203a9c38bae061ea": "Vous pouvez modifier cela dans Réglages → Fournisseurs.",
-  "f1a98f131e72cfba": "hors ligne",
-  "b4bbbab1c8475d80": "update aide there",
-  "f9c3c5c2df1da30a": "pas d’accès à son historique",
-  "376bf97e90a3413a": "lecture impossible",
-  "06b0c3184aa87b71": "Pas assez de prompts.",
-  "7e35631c04819e4b": "Your year in aide.",
-  "08f25beb431e8577": "Connecter des appareils",
-  "47977483ea9844e9": "Commencer quand même",
-  "847083a597d11acd": "Tout connecter",
-  "6e703a0be8c78dec": "Lecture de votre année…",
-  "b72e8f72cbb9e9b3": "Commencer",
-  "f870e34a14ad3a3c": "Ouvrir Wrapped 2026",
-  "b55238f53eb7ad95": "Wrapped 2026",
-  "4d820e4ff9ef13b2": "Votre année sur toutes les machines connectées",
-  "f1ae872f1ad79221": [
-    "Connecter ",
-    [
-      "machine"
-    ]
-  ],
-  "c91c0d0d26e881d1": "Pas assez de prompts.",
-  "e19d6f3e92d01b45": "Your year in aide.",
   "c404674ac931b4cd": "Connexion…",
   "90f46dbf8782cfde": "Connecter",
-  "1787dd2b8d4ac56f": "Connecter des appareils",
   "169e4fc028407576": "Le désactiver pour un environnement empêche Claude, Codex et GitHub Copilot de l’y charger. Les autres agents continuent.",
   "b63d4751811bce1d": "Il a déjà été retiré ou associé à nouveau. Vérifiez la liste mise à jour et réessayez.",
   "a2ee844041703e28": "Sign in to remote relay before loading relay data.",

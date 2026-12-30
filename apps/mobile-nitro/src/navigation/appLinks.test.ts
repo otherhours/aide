@@ -44,7 +44,6 @@ describe("parseAppLink", () => {
       kind: "settings",
       screen: { name: "Environment", environmentId: "env" },
     });
-    expect(parseAppLink("aidenitro://wrapped")).toEqual({ kind: "wrapped" });
     expect(parseAppLink("aidenitro://workflows")).toEqual({ kind: "workflows" });
     expect(parseAppLink("aidenitro://workflows/env/run")).toEqual({
       kind: "workflow-run",

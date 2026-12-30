@@ -5611,7 +5611,6 @@
   "d373676784a91203": "cerrada",
   "24b2406e0c651daa": "fusionada",
   "4dd0ee6dfdf759be": "Cambiar de modelo",
-  "281a4c6e26cce280": "Open your aide Wrapped 2026",
   "d081e3732b61a373": "Añadir una clave o contraseña, fuera del chat",
   "7622fc5f36567f48": "Hacer una pregunta aparte en un chat lateral nuevo",
   "fc03ea4f0b8998b7": "Igual que /side",
@@ -26682,7 +26681,6 @@
     ],
     " podrán trabajar con hilos allí."
   ],
-  "5afc832c2b411877": "Wrapped 2026",
   "1d2712edba0b66f1": "Predeterminado",
   "06d824749013e56a": "Nuevo hilo en el grupo",
   "3054a3b9fe618eeb": [
@@ -26754,7 +26752,6 @@
   "b4b040ea31e8cc1f": "Mostrar en Uso",
   "35024ea34bbffede": "Sesión cerrada.",
   "15f3744fd066db33": "Los ajustes del entorno aún no se han cargado.",
-  "d2917d2696aabe50": "leyendo…",
   "95b073613e3f05cc": "Sesión sin título",
   "72c4913365ddfd69": "Falló la operación ACP.",
   "f8f6f073d678ce29": "Punto de control omitido: más de 256 MB de datos nuevos en una carpeta del proyecto. Sus cambios de este turno no se pueden mostrar como diff y es posible que no se restaure al volver atrás. Para volver a guardar puntos de control, añade a .gitignore las carpetas grandes de compilación o caché.",
@@ -27232,33 +27229,9 @@
     },
     ": Ajustes → Compartir y acceso → Clientes → Crear enlace, y pega aquí su código."
   ],
-  "c06631383e62c445": "Tu año en todas las máquinas conectadas",
   "203a9c38bae061ea": "Puedes cambiarlo en Configuración → Proveedores.",
-  "f1a98f131e72cfba": "sin conexión",
-  "b4bbbab1c8475d80": "update aide there",
-  "f9c3c5c2df1da30a": "sin acceso a su historial",
-  "376bf97e90a3413a": "no se pudo leer",
-  "06b0c3184aa87b71": "Muy pocos prompts.",
-  "7e35631c04819e4b": "Your year in aide.",
-  "08f25beb431e8577": "Conectar dispositivos",
-  "47977483ea9844e9": "Empezar de todos modos",
-  "847083a597d11acd": "Conectar todos",
-  "6e703a0be8c78dec": "Leyendo tu año…",
-  "b72e8f72cbb9e9b3": "Empezar",
-  "f870e34a14ad3a3c": "Abrir Wrapped 2026",
-  "b55238f53eb7ad95": "Wrapped 2026",
-  "4d820e4ff9ef13b2": "Tu año en todas las máquinas conectadas",
-  "f1ae872f1ad79221": [
-    "Conectar ",
-    [
-      "machine"
-    ]
-  ],
-  "c91c0d0d26e881d1": "Muy pocos prompts.",
-  "e19d6f3e92d01b45": "Your year in aide.",
   "c404674ac931b4cd": "Conectando…",
   "90f46dbf8782cfde": "Conectar",
-  "1787dd2b8d4ac56f": "Conectar dispositivos",
   "169e4fc028407576": "Al desactivarlo en un entorno, Claude, Codex y GitHub Copilot dejan de cargarlo allí. Los demás agentes siguen haciéndolo.",
   "b63d4751811bce1d": "Ya se había eliminado o se volvió a vincular. Revisa la lista actualizada e inténtalo de nuevo.",
   "a2ee844041703e28": "Sign in to remote relay before loading relay data.",

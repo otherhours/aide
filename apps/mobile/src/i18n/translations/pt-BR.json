@@ -5614,7 +5614,6 @@
   "d373676784a91203": "fechado",
   "24b2406e0c651daa": "mesclado",
   "4dd0ee6dfdf759be": "Trocar modelo",
-  "281a4c6e26cce280": "Open your aide Wrapped 2026",
   "d081e3732b61a373": "Adicionar uma chave ou senha, mantida fora do chat",
   "7622fc5f36567f48": "Fazer uma pergunta paralela em um novo chat paralelo",
   "fc03ea4f0b8998b7": "Igual a /side",
@@ -26654,7 +26653,6 @@
     ],
     " poderão trabalhar com threads lá."
   ],
-  "5afc832c2b411877": "Wrapped 2026",
   "1d2712edba0b66f1": "Padrão",
   "06d824749013e56a": "Nova thread no grupo",
   "3054a3b9fe618eeb": [
@@ -26726,7 +26724,6 @@
   "b4b040ea31e8cc1f": "Mostrar em Uso",
   "35024ea34bbffede": "Sessão encerrada.",
   "15f3744fd066db33": "As configurações do ambiente ainda não foram carregadas.",
-  "d2917d2696aabe50": "lendo…",
   "95b073613e3f05cc": "Sessão sem título",
   "72c4913365ddfd69": "A operação ACP falhou.",
   "f8f6f073d678ce29": "Checkpoint ignorado: mais de 256 MB de dados novos em uma pasta do projeto. As alterações dela neste turno não podem ser exibidas como diff, e voltar a conversa pode não restaurá-la. Para voltar a salvar checkpoints, adicione pastas grandes de build ou cache ao .gitignore.",
@@ -27204,33 +27201,9 @@
     },
     ": Configurações → Compartilhamento → Clientes → Criar link e cole o código aqui."
   ],
-  "c06631383e62c445": "Seu ano nas máquinas conectadas",
   "203a9c38bae061ea": "Você pode alterar isso em Configurações → Provedores.",
-  "f1a98f131e72cfba": "offline",
-  "b4bbbab1c8475d80": "update aide there",
-  "f9c3c5c2df1da30a": "sem acesso ao histórico",
-  "376bf97e90a3413a": "não foi possível ler",
-  "06b0c3184aa87b71": "Poucos prompts.",
-  "7e35631c04819e4b": "Your year in aide.",
-  "08f25beb431e8577": "Conectar dispositivos",
-  "47977483ea9844e9": "Começar mesmo assim",
-  "847083a597d11acd": "Conectar todos",
-  "6e703a0be8c78dec": "Lendo seu ano…",
-  "b72e8f72cbb9e9b3": "Começar",
-  "f870e34a14ad3a3c": "Abrir o Wrapped 2026",
-  "b55238f53eb7ad95": "Wrapped 2026",
-  "4d820e4ff9ef13b2": "Seu ano nas máquinas conectadas",
-  "f1ae872f1ad79221": [
-    "Conectar ",
-    [
-      "machine"
-    ]
-  ],
-  "c91c0d0d26e881d1": "Poucos prompts.",
-  "e19d6f3e92d01b45": "Your year in aide.",
   "c404674ac931b4cd": "Conectando…",
   "90f46dbf8782cfde": "Conectar",
-  "1787dd2b8d4ac56f": "Conectar dispositivos",
   "169e4fc028407576": "Ao desativá-lo em um ambiente, o Claude, o Codex e o GitHub Copilot deixam de carregá-lo nele. Os outros agentes continuam carregando.",
   "b63d4751811bce1d": "Ele já foi removido ou vinculado novamente. Confira a lista atualizada e tente de novo.",
   "a2ee844041703e28": "Sign in to remote relay before loading relay data.",

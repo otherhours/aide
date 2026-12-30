@@ -268,7 +268,6 @@ import * as MuseUsageHome from "@aide/provider-muse/server/MuseUsageHome";
 import * as CursorAccountReader from "@aide/provider-cursor/server/CursorAccountReader";
 import * as CursorUsageAccounts from "@aide/provider-cursor/server/CursorUsageAccounts";
 import * as UsageService from "./usage/UsageService.ts";
-import * as WrappedService from "./wrapped/WrappedService.ts";
 import * as CodexUsageHistory from "./usage/CodexUsageHistory.ts";
 import * as RuntimeLayer from "./orchestration-v2/runtimeLayer.ts";
 import * as ThreadViewers from "./orchestration-v2/ThreadViewers.ts";
@@ -903,12 +902,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   Layer.provideMerge(RuntimeLayer.layerEventInfrastructure),
   // Settlement registers queued settle scripts in PendingSettleScripts; storage cleanup reads them.
   Layer.provideMerge(
-    Layer.mergeAll(
-      ProjectStore.layer,
-      ThreadSearch.layer,
-      PendingSettleScripts.layer,
-      WrappedService.layer,
-    ),
+    Layer.mergeAll(ProjectStore.layer, ThreadSearch.layer, PendingSettleScripts.layer),
   ),
   Layer.provideMerge(SecretCheck.layer),
   Layer.provideMerge(SecretResolver.layer),
@@ -1366,9 +1360,9 @@ export const layerApplication = Layer.unwrap(
             const wantsCliLink = hasCloudPublicConfig
               ? yield* CloudCliState.readCliDesiredCloudLink.pipe(
                   Effect.catch((cause) =>
-                    Effect.logWarning("Failed to read the desired remote relay link", { cause }).pipe(
-                      Effect.as(false),
-                    ),
+                    Effect.logWarning("Failed to read the desired remote relay link", {
+                      cause,
+                    }).pipe(Effect.as(false)),
                   ),
                 )
               : false;

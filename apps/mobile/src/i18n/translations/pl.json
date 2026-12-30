@@ -6267,7 +6267,6 @@
   "d373676784a91203": "zamknięty",
   "24b2406e0c651daa": "scalony",
   "4dd0ee6dfdf759be": "Przełącz model",
-  "281a4c6e26cce280": "Open your aide Wrapped 2026",
   "d081e3732b61a373": "Dodaj klucz lub hasło, trzymane poza czatem",
   "7622fc5f36567f48": "Zadaj pytanie poboczne w nowym czacie bocznym",
   "fc03ea4f0b8998b7": "To samo co /side",
@@ -32362,7 +32361,6 @@
     ],
     " będą mogli tam pracować z wątkami."
   ],
-  "5afc832c2b411877": "Wrapped 2026",
   "1d2712edba0b66f1": "Domyślny",
   "06d824749013e56a": "Nowy wątek w grupie",
   "3054a3b9fe618eeb": [
@@ -32434,7 +32432,6 @@
   "b4b040ea31e8cc1f": "Pokaż w sekcji Użycie",
   "35024ea34bbffede": "Wylogowano.",
   "15f3744fd066db33": "Ustawienia środowiska nie zostały jeszcze wczytane.",
-  "d2917d2696aabe50": "odczytywanie…",
   "95b073613e3f05cc": "Sesja bez tytułu",
   "72c4913365ddfd69": "Operacja ACP nie powiodła się.",
   "f8f6f073d678ce29": "Pominięto checkpoint: ponad 256 MB nowych danych w folderze projektu. Jego zmian z tej tury nie można wyświetlić jako diff, a cofnięcie może go nie przywrócić. Aby znów zapisywać checkpointy, dodaj duże foldery kompilacji lub pamięci podręcznej do .gitignore.",
@@ -33018,33 +33015,9 @@
     },
     ": Ustawienia → Udostępnianie i dostęp → Klienci → Utwórz połączenie, a następnie wklej tutaj jego kod."
   ],
-  "c06631383e62c445": "Twój rok na połączonych komputerach",
   "203a9c38bae061ea": "Możesz to zmienić w Ustawienia → Dostawcy.",
-  "f1a98f131e72cfba": "offline",
-  "b4bbbab1c8475d80": "update aide there",
-  "f9c3c5c2df1da30a": "brak dostępu do historii",
-  "376bf97e90a3413a": "nie udało się odczytać",
-  "06b0c3184aa87b71": "Za mało promptów.",
-  "7e35631c04819e4b": "Your year in aide.",
-  "08f25beb431e8577": "Połącz urządzenia",
-  "47977483ea9844e9": "Zacznij mimo to",
-  "847083a597d11acd": "Połącz wszystkie",
-  "6e703a0be8c78dec": "Odczytywanie Twojego roku…",
-  "b72e8f72cbb9e9b3": "Rozpocznij",
-  "f870e34a14ad3a3c": "Otwórz Wrapped 2026",
-  "b55238f53eb7ad95": "Wrapped 2026",
-  "4d820e4ff9ef13b2": "Twój rok na połączonych komputerach",
-  "f1ae872f1ad79221": [
-    "Połącz ",
-    [
-      "machine"
-    ]
-  ],
-  "c91c0d0d26e881d1": "Za mało promptów.",
-  "e19d6f3e92d01b45": "Your year in aide.",
   "c404674ac931b4cd": "Łączenie…",
   "90f46dbf8782cfde": "Połącz",
-  "1787dd2b8d4ac56f": "Połącz urządzenia",
   "169e4fc028407576": "Po wyłączeniu go w środowisku Claude, Codex i GitHub Copilot przestają go tam wczytywać. Inni agenci nadal to robią.",
   "b63d4751811bce1d": "Został już usunięty lub połączony ponownie. Sprawdź zaktualizowaną listę i spróbuj jeszcze raz.",
   "a2ee844041703e28": "Sign in to remote relay before loading relay data.",

@@ -5582,7 +5582,6 @@
   "d373676784a91203": "geschlossen",
   "24b2406e0c651daa": "gemergt",
   "4dd0ee6dfdf759be": "Modell wechseln",
-  "281a4c6e26cce280": "Open your aide Wrapped 2026",
   "d081e3732b61a373": "Schlüssel oder Passwort hinzufügen, außerhalb des Chats gespeichert",
   "7622fc5f36567f48": "Eine Nebenfrage in einem neuen Nebenchat stellen",
   "fc03ea4f0b8998b7": "Wie /side",
@@ -26543,7 +26542,6 @@
     ],
     " können dann dort mit Threads arbeiten."
   ],
-  "5afc832c2b411877": "Wrapped 2026",
   "1d2712edba0b66f1": "Standard",
   "06d824749013e56a": "Neuer Thread in Gruppe",
   "3054a3b9fe618eeb": [
@@ -26615,7 +26613,6 @@
   "b4b040ea31e8cc1f": "Unter „Nutzung“ anzeigen",
   "35024ea34bbffede": "Abgemeldet.",
   "15f3744fd066db33": "Die Einstellungen der Umgebung sind noch nicht geladen.",
-  "d2917d2696aabe50": "wird gelesen…",
   "95b073613e3f05cc": "Unbenannte Sitzung",
   "72c4913365ddfd69": "Der ACP-Vorgang ist fehlgeschlagen.",
   "f8f6f073d678ce29": "Checkpoint übersprungen: über 256 MB neue Daten in einem Projektordner. Seine Änderungen aus diesem Turn können nicht als Diff angezeigt werden, und beim Zurückspulen wird er möglicherweise nicht wiederhergestellt. Füge große Build- oder Cache-Ordner zu .gitignore hinzu, damit wieder Checkpoints gespeichert werden.",
@@ -27059,33 +27056,9 @@
     },
     ": Einstellungen → Freigabe & Zugriff → Clients → Link erstellen, und füge den Code dann hier ein."
   ],
-  "c06631383e62c445": "Dein Jahr auf allen verbundenen Rechnern",
   "203a9c38bae061ea": "Du kannst das unter Einstellungen → Anbieter ändern.",
-  "f1a98f131e72cfba": "offline",
-  "b4bbbab1c8475d80": "update aide there",
-  "f9c3c5c2df1da30a": "kein Zugriff auf den Verlauf",
-  "376bf97e90a3413a": "konnte nicht gelesen werden",
-  "06b0c3184aa87b71": "Zu wenige Prompts.",
-  "7e35631c04819e4b": "Your year in aide.",
-  "08f25beb431e8577": "Geräte verbinden",
-  "47977483ea9844e9": "Trotzdem starten",
-  "847083a597d11acd": "Alle verbinden",
-  "6e703a0be8c78dec": "Dein Jahr wird gelesen…",
-  "b72e8f72cbb9e9b3": "Starten",
-  "f870e34a14ad3a3c": "Wrapped 2026 öffnen",
-  "b55238f53eb7ad95": "Wrapped 2026",
-  "4d820e4ff9ef13b2": "Dein Jahr auf allen verbundenen Rechnern",
-  "f1ae872f1ad79221": [
-    [
-      "machine"
-    ],
-    " verbinden"
-  ],
-  "c91c0d0d26e881d1": "Zu wenige Prompts.",
-  "e19d6f3e92d01b45": "Your year in aide.",
   "c404674ac931b4cd": "Wird verbunden…",
   "90f46dbf8782cfde": "Verbinden",
-  "1787dd2b8d4ac56f": "Geräte verbinden",
   "169e4fc028407576": "Wenn du ihn für eine Umgebung deaktivierst, laden Claude, Codex und GitHub Copilot ihn dort nicht mehr. Andere Agenten laden ihn weiterhin.",
   "b63d4751811bce1d": "Er wurde bereits entfernt oder neu verknüpft. Prüfe die aktualisierte Liste und versuche es noch einmal.",
   "a2ee844041703e28": "Sign in to remote relay before loading relay data.",
