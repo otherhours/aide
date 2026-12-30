@@ -1,10 +1,10 @@
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
 import {
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
   type ProjectScopedServerSettingKey,
   type ServerSettings,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import { type M, msg, type Msg } from "gt-i18n";
 
 import type { EnvironmentServerConfig } from "./connection/presentation.ts";

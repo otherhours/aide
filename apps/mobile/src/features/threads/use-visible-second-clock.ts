@@ -1,6 +1,6 @@
 import { useIsFocused } from "@react-navigation/native";
-import { durationClock, secondTick } from "@t3tools/client-runtime/clock";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { durationClock, secondTick } from "@aide/client-runtime/clock";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { useMemo, useSyncExternalStore } from "react";
 
 import { useAppActive } from "../../lib/appState";

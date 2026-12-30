@@ -2,11 +2,11 @@ import {
   type WrappedHistory,
   type WrappedModel,
   WrappedReadError,
-} from "@t3tools/contracts/wrapped";
-import { isSlashCommand } from "@t3tools/shared/composerTrigger";
-import { readOnly } from "@t3tools/shared/nodeSqliteClient";
-import { COMPARED_FROM, WRAPPED_FROM, WRAPPED_UNTIL } from "@t3tools/shared/wrappedEveryone";
-import { wrappedFamilyOf } from "@t3tools/shared/wrappedReport";
+} from "@aide/contracts/wrapped";
+import { isSlashCommand } from "@aide/shared/composerTrigger";
+import { readOnly } from "@aide/shared/nodeSqliteClient";
+import { COMPARED_FROM, WRAPPED_FROM, WRAPPED_UNTIL } from "@aide/shared/wrappedEveryone";
+import { wrappedFamilyOf } from "@aide/shared/wrappedReport";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -33,7 +33,7 @@ export class WrappedService extends Context.Service<
     /** This machine's year, from aide's own history. Reads no provider files. */
     readonly read: () => Effect.Effect<WrappedHistory, WrappedReadError>;
   }
->()("t3/wrapped/WrappedService") {}
+>()("aide/wrapped/WrappedService") {}
 
 interface PromptRow {
   readonly messageId: string;

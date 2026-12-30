@@ -1,12 +1,12 @@
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
+import type { ChatAttachment } from "@aide/contracts/chatAttachment";
 import {
   isCompactionCommandMessage,
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
-} from "@t3tools/contracts/orchestrationV2";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+} from "@aide/contracts/orchestrationV2";
+import { assistantCitationsToPlainText } from "@aide/shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@aide/shared/composerContextReferences";
+import { voiceMessageDuration } from "@aide/shared/speech";
 
 export type ThreadTitleMessage = {
   readonly role: "user" | "assistant" | "system" | "reasoning";

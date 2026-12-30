@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { isPendingUserInputOptionSelected } from "@t3tools/client-runtime/state/pending-user-input";
+import { isPendingUserInputOptionSelected } from "@aide/client-runtime/state/pending-user-input";
 import {
   approvalTextParts,
   FULL_ACCESS_OVERRIDE_QUESTION,
@@ -9,12 +9,12 @@ import {
   pushHooksApprovalRows,
   type ThreadPendingApproval,
   type ThreadPendingUserInput,
-} from "@t3tools/client-runtime/state/thread-requests";
-import { buildPendingUserInputAnswers } from "@t3tools/client-runtime/state/pending-user-input";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ProviderApprovalOption } from "@t3tools/contracts/providerPolicy";
-import { textDirection, withTextDirectionMark } from "@t3tools/shared/textDirection";
+} from "@aide/client-runtime/state/thread-requests";
+import { buildPendingUserInputAnswers } from "@aide/client-runtime/state/pending-user-input";
+import { AuthSettingsWriteScope } from "@aide/contracts/auth";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ProviderApprovalOption } from "@aide/contracts/providerPolicy";
+import { textDirection, withTextDirectionMark } from "@aide/shared/textDirection";
 import { msg, plural, part as gtPart } from "gt-i18n";
 import { isLiquidGlassSupported } from "nitro-ui-glass";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";

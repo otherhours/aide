@@ -1,13 +1,13 @@
 import type {
   EnvironmentCloudLinkStateResult,
   EnvironmentConnectReachability,
-} from "@t3tools/contracts/environmentHttp";
-import type { Discovery } from "@t3tools/client-runtime/relay";
-import type { RelayManagedEndpoint } from "@t3tools/contracts/relay";
+} from "@aide/contracts/environmentHttp";
+import type { Discovery } from "@aide/client-runtime/relay";
+import type { RelayManagedEndpoint } from "@aide/contracts/relay";
 
 import { mSource, msg } from "gt-react";
 
-import { isManagedTunnelActive, t3ConnectMcpUrl } from "@t3tools/client-runtime/t3-connect-state";
+import { isManagedTunnelActive, remoteRelayMcpUrl } from "@aide/client-runtime/remote-relay-state";
 import type { MessageResolver } from "~/i18n/messages";
 
 type Unreachable = Extract<EnvironmentConnectReachability, { readonly status: "unreachable" }>;
@@ -90,7 +90,7 @@ export function resolveMcpGate(
   }
   const { reachability } = input;
   if (reachability === "checking") return { kind: "checking" };
-  const mcpUrl = t3ConnectMcpUrl({
+  const mcpUrl = remoteRelayMcpUrl({
     thisMachine: input.thisMachine,
     tunnelHostname: linkState.tunnelHostname,
     relayEndpoint: endpoint,

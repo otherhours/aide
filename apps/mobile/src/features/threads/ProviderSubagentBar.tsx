@@ -1,10 +1,10 @@
-import { toServerClock } from "@t3tools/client-runtime/clock";
+import { toServerClock } from "@aide/client-runtime/clock";
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@t3tools/client-runtime/state/thread-execution";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestrationV2";
+} from "@aide/client-runtime/state/thread-execution";
+import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { isOrchestrationV2WorkActive } from "@aide/contracts/orchestrationV2";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";
@@ -23,7 +23,7 @@ export function ProviderSubagentBar(props: {
   readonly environmentId: EnvironmentId;
   readonly status: ProviderSubagentStatus | null;
   readonly onOpenParent: (() => void) | null;
-  /** Set for providers whose children T3 reads on demand instead of streaming. */
+  /** Set for providers whose children aide reads on demand instead of streaming. */
   readonly inspect: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId } | null;
 }) {
   const gt = useGT();
@@ -54,7 +54,7 @@ export function ProviderSubagentBar(props: {
               size={16}
             />
           ) : null}
-          <Text numberOfLines={1} className="min-w-0 shrink font-t3-bold text-sm text-foreground">
+          <Text numberOfLines={1} className="min-w-0 shrink font-aide-bold text-sm text-foreground">
             {props.modelLabel}
           </Text>
           {props.effortLabel === null ? null : (

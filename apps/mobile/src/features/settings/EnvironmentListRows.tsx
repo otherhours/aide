@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { availableCloudEnvironmentPresentation } from "@t3tools/client-runtime/cloud-environment-presentation";
+import { availableCloudEnvironmentPresentation } from "@aide/client-runtime/cloud-environment-presentation";
 import {
   type EnvironmentConnectionPhase,
   hostFreezeNotice,
-} from "@t3tools/client-runtime/connection";
+} from "@aide/client-runtime/connection";
 import {
   ENVIRONMENT_ACTIONS,
   type EnvironmentAction,
@@ -11,9 +11,9 @@ import {
   environmentRowActions,
   type EnvironmentStatusLine,
   environmentSwipeActions,
-} from "@t3tools/client-runtime/environment-page";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/environment-page";
+import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
 import { useWindowDimensions, View } from "react-native";

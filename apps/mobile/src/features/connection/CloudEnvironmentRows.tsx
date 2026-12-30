@@ -7,13 +7,13 @@ import { SymbolView } from "../../components/ui/AppSymbol";
 import {
   hasSavedBearerRoute,
   type EnvironmentConnectionPhase,
-} from "@t3tools/client-runtime/connection";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/connection";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type {
   EnvironmentMachineKind,
   ExecutionEnvironmentDescriptor,
-} from "@t3tools/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aide/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
 import { Pressable, type TextLayoutEvent, View } from "react-native";
@@ -23,11 +23,11 @@ import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSym
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
 import { cn } from "../../lib/cn";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
-import type { MarkedText } from "@t3tools/client-runtime/errors";
+import type { MarkedText } from "@aide/client-runtime/errors";
 import type { ConnectedEnvironmentSummary } from "../../state/remote-runtime-types";
 import { serverEnvironment } from "../../state/server";
 import { environmentPresentations } from "../../state/presentation";
-import { availableCloudEnvironmentPresentation } from "@t3tools/client-runtime/cloud-environment-presentation";
+import { availableCloudEnvironmentPresentation } from "@aide/client-runtime/cloud-environment-presentation";
 import { hasCloudPublicConfig } from "../cloud/publicConfig";
 import { ConnectionStatusDot } from "./ConnectionStatusDot";
 import { useConnectionDiagnosis } from "./ConnectionDiagnosisDetails";
@@ -102,7 +102,7 @@ function CloudEnvironmentRowsContent(
     <View collapsable={false} className={cn("gap-3", showHeader && "mt-5")}>
       {showHeader ? (
         <View className="px-1">
-          <Text className="text-sm font-t3-bold uppercase text-foreground-muted">remote relay</Text>
+          <Text className="text-sm font-aide-bold uppercase text-foreground-muted">remote relay</Text>
         </View>
       ) : null}
 
@@ -160,7 +160,7 @@ function CloudEnvironmentRowsContent(
       controller.relayDiscovery.error &&
       !controller.relayDiscovery.isRefreshing ? (
         <View collapsable={false} className="gap-3 rounded-[24px] bg-grouped-card p-5">
-          <Text className="text-base font-t3-bold text-foreground">
+          <Text className="text-base font-aide-bold text-foreground">
             {gt`Could not load ${{ product: "remote relay" }} environments`}
           </Text>
           <Text className="text-sm text-foreground-muted">{controller.relayDiscovery.error}</Text>
@@ -374,7 +374,7 @@ function CloudEnvironmentRowShell(props: {
             tintColorClassName="accent-foreground-muted"
           />
           <Text
-            className="min-w-0 flex-shrink text-base font-t3-bold leading-snug text-foreground"
+            className="min-w-0 flex-shrink text-base font-aide-bold leading-snug text-foreground"
             numberOfLines={1}
           >
             {props.label}

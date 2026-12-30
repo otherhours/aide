@@ -1,0 +1,4 @@
+interface:
+  display_name: "aide App Testing"
+  short_description: "Test web and desktop in aide's Browser panel"
+  default_prompt: "Use $test-aide-app to verify the affected web or desktop flow through aide's Browser panel."

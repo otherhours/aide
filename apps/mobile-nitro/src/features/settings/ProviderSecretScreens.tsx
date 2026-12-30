@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { ENVIRONMENT_VARIABLE_NAME_PLACEHOLDER } from "@t3tools/client-runtime/provider-environment-variables";
-import type { ProviderInstanceDescription } from "@t3tools/client-runtime/provider-instance-settings";
+import { ENVIRONMENT_VARIABLE_NAME_PLACEHOLDER } from "@aide/client-runtime/provider-environment-variables";
+import type { ProviderInstanceDescription } from "@aide/client-runtime/provider-instance-settings";
 import {
   keepsStoredVariable,
   providerSecretDraft,
@@ -11,21 +11,21 @@ import {
   settleProviderSecret,
   settleProviderVariable,
   withoutProviderVariable,
-} from "@t3tools/client-runtime/provider-secret-forms";
+} from "@aide/client-runtime/provider-secret-forms";
 import {
   type SecretRequestSource,
   type SecretSettingDraft,
   settingSecretSources,
-} from "@t3tools/client-runtime/secret-request";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/secret-request";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type {
   ProviderInstanceConfig,
   ProviderInstanceEnvironmentVariable,
   ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { SecretReference } from "@t3tools/contracts/secretReference";
-import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
+} from "@aide/contracts/providerInstance";
+import type { SecretReference } from "@aide/contracts/secretReference";
+import { isSecretReference } from "@aide/contracts/settingsSecretValue";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

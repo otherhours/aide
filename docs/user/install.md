@@ -8,7 +8,7 @@ You need at least one installed, authenticated coding agent (provider) before st
 
 ## Command line
 
-Install the `t3` command to `~/.local/bin`:
+Install the `aide` command to `~/.local/bin`:
 
 ```bash
 # macOS / Linux
@@ -20,27 +20,27 @@ curl -fsSL https://github.com/otherhours/aide | sh
 irm https://github.com/otherhours/aide | iex
 ```
 
-Set `T3CODE_CHANNEL=nightly` for nightly builds or `T3CODE_VERSION=<ver>` to pin a version. On macOS and Linux, if the desktop app already set up a newer `t3`, the script keeps it unless you set one of these. To try once without installing, run `npx t3@latest` (requires Node.js; always runs the latest stable release).
+Set `AIDE_CHANNEL=nightly` for nightly builds or `AIDE_VERSION=<ver>` to pin a version. On macOS and Linux, if the desktop app already set up a newer `aide`, the script keeps it unless you set one of these. To try once without installing, run `npx aide@latest` (requires Node.js; always runs the latest stable release).
 
 | Task                          | Command                                                                 |
 | ----------------------------- | ----------------------------------------------------------------------- |
-| Start server and open web app | `t3` (or `t3 ./my-project`)                                             |
-| Start server without browser  | `t3 serve`                                                              |
-| Set up remote access          | `t3 up` ([Remote access](./remote-access.md))                           |
-| Run in the background         | `t3 service install` ([Background service](./background-service.md))    |
-| Update                        | `t3 update`                                                             |
-| Reclaim database space        | `t3 doctor` ([Details](./background-service.md#reclaim-database-space)) |
-| Uninstall                     | `t3 uninstall`                                                          |
+| Start server and open web app | `aide` (or `aide ./my-project`)                                             |
+| Start server without browser  | `aide serve`                                                              |
+| Set up remote access          | `aide up` ([Remote access](./remote-access.md))                           |
+| Run in the background         | `aide service install` ([Background service](./background-service.md))    |
+| Update                        | `aide update`                                                             |
+| Reclaim database space        | `aide doctor` ([Details](./background-service.md#reclaim-database-space)) |
+| Uninstall                     | `aide uninstall`                                                          |
 
-If `t3` reports a server is already running, connect with `t3 pair` or pass a separate `--base-dir`. Run `t3 --help` for all commands.
+If `aide` reports a server is already running, connect with `aide pair` or pass a separate `--base-dir`. Run `aide --help` for all commands.
 
 ### Intel Macs
 
-There is no standalone `t3` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/otherhours/aide/blob/main/docs/operations/00_development.md#first-checkout)):
+There is no standalone `aide` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/otherhours/aide/blob/main/docs/operations/00_development.md#first-checkout)):
 
 ```bash
 git clone https://github.com/otherhours/aide
-cd t3code && vp i && vp run build:desktop
+cd aide && vp i && vp run build:desktop
 node apps/server/dist/bin.mjs
 ```
 
@@ -50,28 +50,28 @@ Choose your installer on the [download page](https://github.com/otherhours/aide/
 
 | Platform                | Command                                                          |
 | ----------------------- | ---------------------------------------------------------------- |
-| macOS                   | `brew install --cask t3-code`                                    |
-| Windows                 | `winget install otherhours.aide` or `scoop install extras/t3code` |
+| macOS                   | `brew install --cask aide-code`                                    |
+| Windows                 | `winget install otherhours.aide` or `scoop install extras/aide` |
 | Debian / Ubuntu         | `sudo apt install ./aide-*.deb`                               |
-| Arch Linux              | `yay -S aide-bin` (or `yay -S t3code-nightly-bin`)             |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`     |
+| Arch Linux              | `yay -S aide-bin` (or `yay -S aide-nightly-bin`)             |
+| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#aide`     |
 
 If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
 - **Ubuntu and Debian**: Install the `.deb` package. aide asks for your password when it installs an update.
 - **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./aide-*.AppImage && ./aide-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
 - **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
-- **NixOS / Home Manager**: Add `pkgs.t3code` to `environment.systemPackages` or `home.packages` (`t3code-desktop` launches the app; `t3` is included). Update via Nix rather than the in-app updater.
+- **NixOS / Home Manager**: Add `pkgs.aide` to `environment.systemPackages` or `home.packages` (`aide-desktop` launches the app; `aide` is included). Update via Nix rather than the in-app updater.
 
-### The `t3` command
+### The `aide` command
 
-The desktop app bundles `t3` and sets it up on first launch (manage anytime under **Settings → About → t3 command**). Use **Add to PATH** if needed, then open a new terminal.
+The desktop app bundles `aide` and sets it up on first launch (manage anytime under **Settings → About → aide command**). Use **Add to PATH** if needed, then open a new terminal.
 
-- **Open a folder in the running desktop app**: Run `t3 app` (or `t3 app ../my-project`) from a terminal, or drag folders from your file manager onto the desktop sidebar.
+- **Open a folder in the running desktop app**: Run `aide app` (or `aide app ../my-project`) from a terminal, or drag folders from your file manager onto the desktop sidebar.
 
 ### Windows Subsystem for Linux
 
-Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). aide manages its own server runtime inside WSL automatically. With **WSL only** on, the `t3` command installs inside that distro, where it uses the same server and data as the app.
+Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). aide manages its own server runtime inside WSL automatically. With **WSL only** on, the `aide` command installs inside that distro, where it uses the same server and data as the app.
 
 ## Mobile app
 
@@ -107,22 +107,22 @@ Open **Settings → Providers**, select the environment, and enable the provider
 If a working CLI times out during aide's readiness check, increase its probe deadline (in milliseconds) in the server's environment (or systemd override / `service.env`) and restart:
 
 ```bash
-T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serve
+AIDE_CODEX_PROBE_TIMEOUT_MS=60000 AIDE_CLAUDE_PROBE_TIMEOUT_MS=60000 aide serve
 ```
 
 | Provider       | Environment variable                   |
 | -------------- | -------------------------------------- |
-| Codex          | `T3CODE_CODEX_PROBE_TIMEOUT_MS`        |
-| Claude         | `T3CODE_CLAUDE_PROBE_TIMEOUT_MS`       |
-| Grok Build     | `T3CODE_CURSOR_PROBE_TIMEOUT_MS`       |
-| Antigravity    | `T3CODE_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
-| Kiro           | `T3CODE_KIRO_PROBE_TIMEOUT_MS`         |
-| fx             | `T3CODE_FX_PROBE_TIMEOUT_MS`           |
-| Pi             | `T3CODE_PI_PROBE_TIMEOUT_MS`           |
-| Muse Code      | `T3CODE_MUSE_PROBE_TIMEOUT_MS`         |
-| OpenCode       | `T3CODE_OPENCODE_PROBE_TIMEOUT_MS`     |
-| GitHub Copilot | `T3CODE_COPILOT_PROBE_TIMEOUT_MS`      |
-| ACP Registry   | `T3CODE_ACP_REGISTRY_PROBE_TIMEOUT_MS` |
+| Codex          | `AIDE_CODEX_PROBE_TIMEOUT_MS`        |
+| Claude         | `AIDE_CLAUDE_PROBE_TIMEOUT_MS`       |
+| Grok Build     | `AIDE_CURSOR_PROBE_TIMEOUT_MS`       |
+| Antigravity    | `AIDE_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
+| Kiro           | `AIDE_KIRO_PROBE_TIMEOUT_MS`         |
+| fx             | `AIDE_FX_PROBE_TIMEOUT_MS`           |
+| Pi             | `AIDE_PI_PROBE_TIMEOUT_MS`           |
+| Muse Code      | `AIDE_MUSE_PROBE_TIMEOUT_MS`         |
+| OpenCode       | `AIDE_OPENCODE_PROBE_TIMEOUT_MS`     |
+| GitHub Copilot | `AIDE_COPILOT_PROBE_TIMEOUT_MS`      |
+| ACP Registry   | `AIDE_ACP_REGISTRY_PROBE_TIMEOUT_MS` |
 
 ## Next steps
 

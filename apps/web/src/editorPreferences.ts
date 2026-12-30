@@ -1,27 +1,27 @@
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
-} from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { EDITORS, EditorId } from "@t3tools/contracts/editor";
+} from "@aide/contracts/auth";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EDITORS, EditorId } from "@aide/contracts/editor";
 import {
   mapAtomCommandResult,
   type AtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { parseFileUrlHref, splitFilePathPosition } from "@t3tools/shared/fileLinks";
-import { safeDecodeURIComponent } from "@t3tools/shared/markdownLinks";
+} from "@aide/client-runtime/state/runtime";
+import { parseFileUrlHref, splitFilePathPosition } from "@aide/shared/fileLinks";
+import { safeDecodeURIComponent } from "@aide/shared/markdownLinks";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";
 import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "./hooks/useLocalStorage";
-import { markedTextEnglish, type MarkedText } from "@t3tools/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@aide/client-runtime/errors";
 import { shellEnvironment } from "./state/shell";
 import { useAtomCommand } from "./state/use-atom-command";
 import { readEnvironmentScope } from "./state/session";
 
-const LAST_EDITOR_KEY = "t3code:last-editor";
+const LAST_EDITOR_KEY = "aide:last-editor";
 
 export class PreferredEditorEnvironmentRequiredError extends Schema.TaggedError<PreferredEditorEnvironmentRequiredError>()(
   "PreferredEditorEnvironmentRequiredError",

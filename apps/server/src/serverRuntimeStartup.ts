@@ -1,17 +1,17 @@
-import { CommandId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { DEFAULT_MODEL } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { Project } from "@t3tools/contracts/project";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@t3tools/contracts/providerPolicy";
-import { sendingTelemetryTier } from "@t3tools/contracts/server";
+import { CommandId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { DEFAULT_MODEL } from "@aide/contracts/model";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { Project } from "@aide/contracts/project";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@aide/contracts/providerPolicy";
+import { sendingTelemetryTier } from "@aide/contracts/server";
 import {
   DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL,
   DEFAULT_SERVER_SETTINGS,
   resolveProviderInstanceEnabled,
-} from "@t3tools/contracts/settings";
-import { replaceHiddenModel } from "@t3tools/shared/listedModels";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+} from "@aide/contracts/settings";
+import { replaceHiddenModel } from "@aide/shared/listedModels";
+import { resolveProjectSettings } from "@aide/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Console from "effect/Console";
 import * as Clock from "effect/Clock";
@@ -89,7 +89,7 @@ export class ServerRuntimeStartup extends Context.Service<
       effect: Effect.Effect<A, E>,
     ) => Effect.Effect<A, E | ServerRuntimeStartupError>;
   }
->()("t3/serverRuntimeStartup") {}
+>()("aide/serverRuntimeStartup") {}
 
 interface QueuedCommand {
   readonly run: Effect.Effect<void, never>;

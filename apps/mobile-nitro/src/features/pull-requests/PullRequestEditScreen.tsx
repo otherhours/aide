@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { isPullRequestEditValueValid } from "@t3tools/client-runtime/pull-request-editing";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { isPullRequestEditValueValid } from "@aide/client-runtime/pull-request-editing";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, select } from "gt-i18n";
 import { useRef, useState } from "react";

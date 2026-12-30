@@ -1,13 +1,13 @@
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
+import { scopedSettingsAreMixed } from "@aide/client-runtime/scoped-settings";
 import {
   modelKeptNote,
   providerFitsModelSetting,
   type SourceControlModelSetting,
   targetsWithoutModel,
-} from "@t3tools/client-runtime/source-control-writing";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/source-control-writing";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ServerProvider } from "@aide/contracts/server";
 import * as Equal from "effect/Equal";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

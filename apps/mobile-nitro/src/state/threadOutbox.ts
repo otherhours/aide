@@ -1,31 +1,31 @@
-import { setBackgroundUse } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { visibleThreadRefs } from "@t3tools/client-runtime/state/threads";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { currentThreadGroup } from "@t3tools/client-runtime/state/thread-groups";
-import { asLaunchingThread } from "@t3tools/client-runtime/state/thread-inbox";
-import { provideAtomRuntime, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { setBackgroundUse } from "@aide/client-runtime/connection";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { scopedThreadKey } from "@aide/client-runtime/environment";
+import { visibleThreadRefs } from "@aide/client-runtime/state/threads";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import { currentThreadGroup } from "@aide/client-runtime/state/thread-groups";
+import { asLaunchingThread } from "@aide/client-runtime/state/thread-inbox";
+import { provideAtomRuntime, runAtomCommand } from "@aide/client-runtime/state/runtime";
 import {
   pendingThreadCreationShell,
   resolveThreadOutboxDeliveryAction,
   shouldRetryThreadOutboxDelivery,
   threadOutboxRetryDelayMs,
-} from "@t3tools/client-runtime/state/thread-outbox";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+} from "@aide/client-runtime/state/thread-outbox";
+import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
 import {
   CommandId,
   EnvironmentId,
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { restoreAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
+} from "@aide/contracts/baseSchemas";
+import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import { OrchestrationMessageContext } from "@aide/contracts/composerContext";
+import { ModelSelection } from "@aide/contracts/modelSelection";
+import { ThreadGroup } from "@aide/contracts/orchestrationV2";
+import { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
+import { restoreAttachmentOnlyBootstrapPrompt } from "@aide/shared/composerContextReferences";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -37,7 +37,7 @@ import { connectionAtomRuntime } from "../connection/runtime.ts";
 import { OutboxPairings } from "../connection/storage.ts";
 import { m as mNow } from "../i18n/messages.ts";
 import { readDocumentFileMovedFromCache } from "../platform/documentFile.ts";
-import { t3Platform } from "../platform/native.ts";
+import { aidePlatform } from "../platform/native.ts";
 import {
   discardAttachmentFiles,
   keepAttachmentFiles,
@@ -256,7 +256,7 @@ function publishOutbox(chats: ReadonlyArray<QueuedNewChat>) {
 }
 
 async function writeOutbox(chats: ReadonlyArray<QueuedNewChat>): Promise<void> {
-  await t3Platform().writeDocumentFile(OUTBOX_FILE, encodeFile({ chats }));
+  await aidePlatform().writeDocumentFile(OUTBOX_FILE, encodeFile({ chats }));
   if (pendingDiskCleanup) {
     discardAttachmentFiles(pendingDiskCleanup);
     pendingDiskCleanup = undefined;
@@ -538,7 +538,7 @@ function readPairings() {
  * resolves false and is retried by the next send, so the saved file is never overwritten unread.
  */
 export function startThreadOutbox(): Promise<boolean> {
-  started ??= readDocumentFileMovedFromCache(t3Platform(), OUTBOX_FILE).then(
+  started ??= readDocumentFileMovedFromCache(aidePlatform(), OUTBOX_FILE).then(
     async (raw) => {
       const saved = raw === undefined ? Option.none() : decodeFile(raw);
       // One unreadable chat drops only itself.

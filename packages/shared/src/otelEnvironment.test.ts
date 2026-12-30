@@ -8,17 +8,17 @@ const load = (env: Record<string, string>) =>
   OtelEnvironment.load.pipe(Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnv({ env }))));
 
 const SPEC_OFF =
-  "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set T3CODE_OTEL_SDK_DISABLED=false to export anyway";
-const T3_OFF =
-  "T3CODE_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it";
+  "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set AIDE_OTEL_SDK_DISABLED=false to export anyway";
+const AIDE_OFF =
+  "AIDE_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it";
 
 describe("OtelEnvironment", () => {
   it.effect.each([
     { name: "spec true", env: { OTEL_SDK_DISABLED: "true" }, disabled: true, warnings: [SPEC_OFF] },
-    { name: "t3 1", env: { T3CODE_OTEL_SDK_DISABLED: "1" }, disabled: true, warnings: [T3_OFF] },
+    { name: "aide 1", env: { AIDE_OTEL_SDK_DISABLED: "1" }, disabled: true, warnings: [AIDE_OFF] },
     {
-      name: "t3 false overrides spec true",
-      env: { T3CODE_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },
+      name: "aide false overrides spec true",
+      env: { AIDE_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },
       disabled: false,
       warnings: [],
     },
@@ -83,13 +83,13 @@ describe("OtelEnvironment", () => {
       {
         name: "the kill switch wins outright over a valid endpoint",
         env: {
-          T3CODE_OTEL_SDK_DISABLED: "true",
+          AIDE_OTEL_SDK_DISABLED: "true",
           OTEL_EXPORTER_OTLP_ENDPOINT: "https://collector:4318/base",
         },
         traces: "Unset",
         metrics: "Unset",
         logs: "Unset",
-        warnings: [T3_OFF],
+        warnings: [AIDE_OFF],
       },
       {
         name: "an exporter of none turns off only its signal",
@@ -144,9 +144,9 @@ describe("OtelEnvironment", () => {
   });
 
   describe("resolveSignalEndpoint", () => {
-    const t3Export = {
+    const aideExport = {
       protocol: "http/json",
-      headers: { "x-key": "t3" },
+      headers: { "x-key": "aide" },
       exportIntervalMs: 5_000,
     } as const;
     const withLogs = (logs: OtelEnvironment.OtelSignal, disabled = false) => ({
@@ -162,20 +162,20 @@ describe("OtelEnvironment", () => {
     });
     it.each([
       {
-        name: "T3CODE_OTLP_*_URL wins over a signal the OTEL variables turned off",
+        name: "AIDE_OTLP_*_URL wins over a signal the OTEL variables turned off",
         otel: withLogs(OtelEnvironment.OtelSignal.Off()),
-        t3Url: "http://t3:4318/v1/logs",
+        aideUrl: "http://aide:4318/v1/logs",
         expected: {
-          url: "http://t3:4318/v1/logs",
-          export: t3Export,
+          url: "http://aide:4318/v1/logs",
+          export: aideExport,
           source: "environment" as const,
-          variable: "T3CODE_OTLP_LOGS_URL",
+          variable: "AIDE_OTLP_LOGS_URL",
         },
       },
       {
         name: "an OTEL endpoint brings its headers and protocol over the fallback",
         otel: withLogs(otelExport),
-        t3Url: " ",
+        aideUrl: " ",
         expected: {
           url: "http://otel:4318/v1/logs",
           export: {
@@ -190,36 +190,36 @@ describe("OtelEnvironment", () => {
       {
         name: "a signal the OTEL variables turned off does not fall through",
         otel: withLogs(OtelEnvironment.OtelSignal.Off()),
-        t3Url: undefined,
+        aideUrl: undefined,
         expected: undefined,
       },
       {
-        name: "an unset signal takes the first non-blank fallback, without the T3CODE_OTLP_HEADERS",
+        name: "an unset signal takes the first non-blank fallback, without the AIDE_OTLP_HEADERS",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        t3Url: undefined,
+        aideUrl: undefined,
         expected: {
           url: "http://settings:4318/v1/logs",
-          export: { ...t3Export, headers: undefined },
+          export: { ...aideExport, headers: undefined },
           source: "settings" as const,
         },
       },
       {
         name: "a desktop bootstrap URL that differs from the setting wins as the desktop's own",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        t3Url: undefined,
+        aideUrl: undefined,
         bootstrapUrl: "http://desktop:4318/v1/logs",
         expected: {
           url: "http://desktop:4318/v1/logs",
-          export: t3Export,
+          export: aideExport,
           source: "bootstrap" as const,
         },
       },
-    ])("$name", ({ otel, t3Url, bootstrapUrl = "", expected }) => {
+    ])("$name", ({ otel, aideUrl, bootstrapUrl = "", expected }) => {
       assert.deepStrictEqual(
         OtelEnvironment.resolveSignalEndpoint(
           otel,
           "logs",
-          { url: t3Url, export: t3Export },
+          { url: aideUrl, export: aideExport },
           { bootstrapUrl, settingsUrl: "http://settings:4318/v1/logs" },
         ),
         expected,
@@ -229,41 +229,41 @@ describe("OtelEnvironment", () => {
 });
 
 describe("isRelayTracingEnabled", () => {
-  it("turns off for DO_NOT_TRACK, even when T3 telemetry is on", () => {
+  it("turns off for DO_NOT_TRACK, even when aide telemetry is on", () => {
     assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "1" }));
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled({
         DO_NOT_TRACK: "true",
-        T3CODE_TELEMETRY_ENABLED: "1",
+        AIDE_TELEMETRY_ENABLED: "1",
       }),
     );
     assert.isTrue(
-      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0", T3CODE_TELEMETRY_ENABLED: "1" }),
+      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0", AIDE_TELEMETRY_ENABLED: "1" }),
     );
     assert.isTrue(
-      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "", T3CODE_TELEMETRY_ENABLED: "1" }),
+      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "", AIDE_TELEMETRY_ENABLED: "1" }),
     );
   });
 
-  it("defaults off and respects the T3CODE SDK override of the standard kill switch", () => {
+  it("defaults off and respects the AideCODE SDK override of the standard kill switch", () => {
     assert.isFalse(OtelEnvironment.isRelayTracingEnabled({}));
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "true",
-        T3CODE_TELEMETRY_ENABLED: "1",
+        AIDE_TELEMETRY_ENABLED: "1",
       }),
     );
     assert.isTrue(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "true",
-        T3CODE_OTEL_SDK_DISABLED: "false",
-        T3CODE_TELEMETRY_ENABLED: "1",
+        AIDE_OTEL_SDK_DISABLED: "false",
+        AIDE_TELEMETRY_ENABLED: "1",
       }),
     );
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "false",
-        T3CODE_OTEL_SDK_DISABLED: "true",
+        AIDE_OTEL_SDK_DISABLED: "true",
       }),
     );
   });
@@ -271,8 +271,8 @@ describe("isRelayTracingEnabled", () => {
   it.effect("product opt-out beats SDK enable without disabling user-configured tracing", () =>
     Effect.gen(function* () {
       const env = {
-        T3CODE_TELEMETRY_ENABLED: "false",
-        T3CODE_OTEL_SDK_DISABLED: "false",
+        AIDE_TELEMETRY_ENABLED: "false",
+        AIDE_OTEL_SDK_DISABLED: "false",
         OTEL_SDK_DISABLED: "true",
         OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "https://user.example.test/v1/traces",
       };
@@ -310,38 +310,38 @@ describe("resolveTelemetryStatus", () => {
   });
 
   it("lets an opt-out win over every opt-in", () => {
-    assert.deepStrictEqual(tierOf({ T3CODE_TELEMETRY_TIER: "full" }, "full", "Acme"), [
+    assert.deepStrictEqual(tierOf({ AIDE_TELEMETRY_TIER: "full" }, "full", "Acme"), [
       "off",
       "Acme",
     ]);
-    assert.deepStrictEqual(tierOf({ DO_NOT_TRACK: "1", T3CODE_TELEMETRY_TIER: "full" }), [
+    assert.deepStrictEqual(tierOf({ DO_NOT_TRACK: "1", AIDE_TELEMETRY_TIER: "full" }), [
       "off",
       "DO_NOT_TRACK",
     ]);
     assert.deepStrictEqual(
-      tierOf({ T3CODE_TELEMETRY_ENABLED: "false", T3CODE_TELEMETRY_TIER: "full" }),
-      ["off", "T3CODE_TELEMETRY_ENABLED"],
+      tierOf({ AIDE_TELEMETRY_ENABLED: "false", AIDE_TELEMETRY_TIER: "full" }),
+      ["off", "AIDE_TELEMETRY_ENABLED"],
     );
     assert.deepStrictEqual(tierOf({ CI: "true" }, "full"), ["off", "CI"]);
   });
 
   it("locks to the environment's tier, and reads an unknown tier as off", () => {
-    assert.deepStrictEqual(tierOf({ T3CODE_TELEMETRY_TIER: "Full" }, "off"), [
+    assert.deepStrictEqual(tierOf({ AIDE_TELEMETRY_TIER: "Full" }, "off"), [
       "full",
-      "T3CODE_TELEMETRY_TIER",
+      "AIDE_TELEMETRY_TIER",
     ]);
-    assert.deepStrictEqual(tierOf({ T3CODE_TELEMETRY_TIER: "everything" }, "full"), [
+    assert.deepStrictEqual(tierOf({ AIDE_TELEMETRY_TIER: "everything" }, "full"), [
       "off",
-      "T3CODE_TELEMETRY_TIER",
+      "AIDE_TELEMETRY_TIER",
     ]);
-    // `T3CODE_TELEMETRY_ENABLED=true` turns telemetry on at the saved tier, never above it.
-    assert.deepStrictEqual(tierOf({ CI: "true", T3CODE_TELEMETRY_ENABLED: "true" }, "off"), [
+    // `AIDE_TELEMETRY_ENABLED=true` turns telemetry on at the saved tier, never above it.
+    assert.deepStrictEqual(tierOf({ CI: "true", AIDE_TELEMETRY_ENABLED: "true" }, "off"), [
       "minimal",
-      "T3CODE_TELEMETRY_ENABLED",
+      "AIDE_TELEMETRY_ENABLED",
     ]);
-    assert.deepStrictEqual(tierOf({ T3CODE_TELEMETRY_ENABLED: "true" }, "full"), [
+    assert.deepStrictEqual(tierOf({ AIDE_TELEMETRY_ENABLED: "true" }, "full"), [
       "full",
-      "T3CODE_TELEMETRY_ENABLED",
+      "AIDE_TELEMETRY_ENABLED",
     ]);
   });
 });

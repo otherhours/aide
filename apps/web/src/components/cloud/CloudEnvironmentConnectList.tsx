@@ -2,7 +2,7 @@ import {
   errorDisplayMessage,
   findErrorTraceId,
   thrownErrorMessage,
-} from "@t3tools/client-runtime/errors";
+} from "@aide/client-runtime/errors";
 import {
   connectionErrorText,
   type ConnectionTarget,
@@ -10,19 +10,19 @@ import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
   orchestrationProtocolCompatibilityError,
-} from "@t3tools/client-runtime/connection";
-import { relayOfflineReasonMessage } from "@t3tools/client-runtime/relay";
+} from "@aide/client-runtime/connection";
+import { relayOfflineReasonMessage } from "@aide/client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind, type ServerConfig } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@aide/contracts/server";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
-} from "@t3tools/contracts/relay";
+} from "@aide/contracts/relay";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
@@ -144,7 +144,7 @@ export function CloudEnvironmentConnectRows({
       .map((environment) => environment.environmentId),
   );
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- fetches relay discovery when its inputs change, unless hidden polling covers it, and reports readiness
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- fetches relay discovery when its inputs change, unless hidden polling covers it, and reports readiness
   useEffect(() => {
     let active = true;
     // A single row belongs to a view that already listed the machines; listing again empties it.
@@ -192,7 +192,7 @@ export function CloudEnvironmentConnectRows({
     const message =
       thrownErrorMessage(cause, m) ?? gt`Could not connect the remote relay environment.`;
     const traceId = findErrorTraceId(cause);
-    console.error("[t3-connect] Could not connect environment", { message, traceId, cause });
+    console.error("[remote-relay] Could not connect environment", { message, traceId, cause });
     toastManager.add({
       type: "error",
       title: gt`Could not connect environment`,
@@ -223,7 +223,7 @@ export function CloudEnvironmentConnectRows({
   const shouldRefreshWhileEmpty =
     refreshWhileEmpty && visibleEnvironments.length === 0 && !environmentsState.offline;
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- polls relay discovery on a timer, focus and visibility change while no machine is found
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- polls relay discovery on a timer, focus and visibility change while no machine is found
   useEffect(() => {
     if (!shouldRefreshWhileEmpty) return;
     let timer: ReturnType<typeof setTimeout> | undefined;

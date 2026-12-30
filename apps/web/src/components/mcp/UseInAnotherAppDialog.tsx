@@ -1,20 +1,20 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
 import { useAuth } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
 import {
   managedCapabilityDenial,
   managedRuntimeModeDenial,
-} from "@t3tools/client-runtime/contract-labels";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
+} from "@aide/client-runtime/contract-labels";
+import { offersLinkedEnvironments } from "@aide/client-runtime/link-request";
 import {
   AuthAccessWriteScope,
   AuthMcpClientAccess,
   AuthRelayReadScope,
   mcpClientScopes,
   sessionGrantsScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentConnectReachability } from "@t3tools/contracts/environmentHttp";
+} from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentConnectReachability } from "@aide/contracts/environmentHttp";
 import { useNavigate } from "@tanstack/react-router";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import * as Option from "effect/Option";
@@ -23,13 +23,13 @@ import { type M, msg, T, useGT, useMessages, Var } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 
 import { checkReachability, readLinkState } from "~/cloud/linkEnvironmentAtoms";
-import { isManagedTunnelActive } from "@t3tools/client-runtime/t3-connect-state";
+import { isManagedTunnelActive } from "@aide/client-runtime/remote-relay-state";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { readCachedCloudLinkState } from "~/cloud/cloudLinkState";
 import { useCloudLinkController } from "~/cloud/useCloudLinkController";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isElectron } from "~/env";
-import { useT3ConnectTurnOn } from "~/cloud/useT3ConnectTurnOn";
+import { useRemoteRelayTurnOn } from "~/cloud/useRemoteRelayTurnOn";
 import {
   namedClipboardTarget,
   useCopyToClipboard,
@@ -49,7 +49,7 @@ import { useEnvironmentQuery } from "~/state/query";
 import { relayEnvironmentDiscovery } from "~/state/relay";
 import { useEnvironmentScope, useEnvironmentSessionState } from "~/state/session";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
+import { useRemoteRelayAuthPrompt } from "../clerk/useRemoteRelayAuthPrompt";
 import { CommandBlock } from "../CommandBlock";
 import { AccessOption, accessConfig } from "../auth/ConnectAgentSurface";
 import { useAccessEnvironment } from "../settings/useAccessEnvironment";
@@ -321,7 +321,7 @@ function useGate(environment: EnvironmentPresentation) {
   const checkOnce = useEffectEvent(() => {
     if (check === "idle") void runReachabilityCheck();
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- asks the server to check its tunnel once one exists
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- asks the server to check its tunnel once one exists
   useEffect(() => {
     if (canCheck) queueMicrotask(checkOnce);
     // A tunnel that went away takes its check with it, so a new one is checked before it opens.
@@ -331,7 +331,7 @@ function useGate(environment: EnvironmentPresentation) {
   const discoverIfUnasked = useEffectEvent(() => {
     if (!thisMachine && !discovery.listed && !discovery.refreshing) void refreshDiscovery();
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- asks remote relay for its machine list once the wizard opens signed in
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- asks remote relay for its machine list once the wizard opens signed in
   useEffect(() => {
     if (isSignedIn) discoverIfUnasked();
   }, [isSignedIn]);
@@ -341,13 +341,13 @@ function useGate(environment: EnvironmentPresentation) {
   const polling =
     gate.kind === "open" || gate.kind === "offline" || (connecting && gate.kind === "turn-on");
   const refreshLinkState = useEffectEvent(() => controller.linkState.refresh());
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- polls the server's link state while the tunnel starts or is in use; the server has no push for it
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- polls the server's link state while the tunnel starts or is in use; the server has no push for it
   useEffect(() => {
     if (!polling) return;
     const interval = window.setInterval(() => refreshLinkState(), 5_000);
     return () => window.clearInterval(interval);
   }, [polling]);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- stops showing Connecting once a started tunnel has had time to come up
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- stops showing Connecting once a started tunnel has had time to come up
   useEffect(() => {
     if (!connecting) return;
     const timeout = window.setTimeout(() => setConnecting(false), 90_000);
@@ -376,8 +376,8 @@ function GateScreen({
 }) {
   const name = environment.label;
   const gt = useGT();
-  const turnOnHere = useT3ConnectTurnOn(environment.environmentId);
-  const { openAuthPrompt } = useT3ConnectAuthPrompt();
+  const turnOnHere = useRemoteRelayTurnOn(environment.environmentId);
+  const { openAuthPrompt } = useRemoteRelayAuthPrompt();
   const retry = (onClick: () => void) => (
     <Button variant="outline" onClick={onClick}>
       <T>Check again</T>
@@ -481,7 +481,7 @@ function GateScreen({
             <p className="text-sm text-muted-foreground">{turnOnHere.reason}</p>
           ) : (
             <div className="space-y-2 text-sm">
-              <CommandBlock command="t3 connect link" />
+              <CommandBlock command="aide connect link" />
               <p>
                 <T>
                   Restart aide on <Var>{name}</Var>.

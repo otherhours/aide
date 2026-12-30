@@ -7,10 +7,10 @@ import {
   statusCheckOptions,
   statusCheckPatch,
   statusCheckTargets,
-} from "@t3tools/client-runtime/provider-advanced";
-import type { ProvidersEnvironment } from "@t3tools/client-runtime/providers-matrix";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { idleCompactionPatch, type ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/provider-advanced";
+import type { ProvidersEnvironment } from "@aide/client-runtime/providers-matrix";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { idleCompactionPatch, type ServerSettingsPatch } from "@aide/contracts/settings";
 import { msg } from "gt-i18n";
 
 import { useMessages } from "../../i18n/messages.ts";

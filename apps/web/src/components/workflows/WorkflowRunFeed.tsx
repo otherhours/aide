@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { scopeThreadRef } from "@aide/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/state/runtime";
+import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
 import type {
   WorkflowQuestion,
   WorkflowRun,
   WorkflowRunReference,
-} from "@t3tools/contracts/workflow";
-import { formatModelSlugName } from "@t3tools/shared/model";
-import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
+} from "@aide/contracts/workflow";
+import { formatModelSlugName } from "@aide/shared/model";
+import { formatDuration } from "@aide/shared/orchestrationTimingCopy";
 import {
   getMessages,
   msg,
@@ -37,7 +37,7 @@ import {
   MoonIcon,
   SquareIcon,
 } from "lucide-react";
-import { secondTick, toServerClock } from "@t3tools/client-runtime/clock";
+import { secondTick, toServerClock } from "@aide/client-runtime/clock";
 import {
   createContext,
   useContext,
@@ -60,7 +60,7 @@ import { providersIgnoringCheckedAtAtom, serverEnvironment } from "../../state/s
 import { useEnvironmentSessionId } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { textDirection } from "../../textDirection";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@aide/client-runtime/relative-time";
 import ChatMarkdown from "../ChatMarkdown";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Button } from "../ui/button";
@@ -91,7 +91,7 @@ import {
   type WorkflowQuickSteps,
   type WorkflowRunNode,
   type WorkflowRunTone,
-} from "@t3tools/client-runtime/workflows";
+} from "@aide/client-runtime/workflows";
 import type { WorkflowPaneTab } from "./workflowPane.logic";
 import { WorkflowReferenceChip } from "./WorkflowReferences";
 import { useWorkflowThreadOpen } from "./useWorkflowThreadOpen";

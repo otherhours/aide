@@ -3,17 +3,17 @@ import {
   type LinkDraft,
   peerLinkStatusText,
   renewLinkDraft,
-} from "@t3tools/client-runtime/link-form";
-import { linkedEnvironmentsUnavailable } from "@t3tools/client-runtime/link-request";
-import { peerLinkHealth } from "@t3tools/client-runtime/state/peerLinks";
+} from "@aide/client-runtime/link-form";
+import { linkedEnvironmentsUnavailable } from "@aide/client-runtime/link-request";
+import { peerLinkHealth } from "@aide/client-runtime/state/peerLinks";
 import {
   atomCommandFailureMessage,
   isAtomCommandInterrupted,
   runAtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PeerLinkSummary } from "@t3tools/contracts/peerLink";
+} from "@aide/client-runtime/state/runtime";
+import { AuthAccessReadScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@aide/contracts/peerLink";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";

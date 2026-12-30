@@ -1,31 +1,31 @@
-import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ServerProvider } from "@aide/contracts/server";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@t3tools/provider-core/server/driver";
-import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
+} from "@aide/provider-core/server/driver";
+import { ProviderDriverError } from "@aide/provider-core/server/errors";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@t3tools/provider-core/server/lazyAdapter";
+} from "@aide/provider-core/server/lazyAdapter";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@t3tools/provider-core/server/maintenanceResolver";
-import { makeManagedServerProvider } from "@t3tools/provider-core/server/managedProvider";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
-import type { ServerProviderDraft } from "@t3tools/provider-core/server/snapshotProbe";
+} from "@aide/provider-core/server/maintenanceResolver";
+import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
+import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
+import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+import type { ServerProviderDraft } from "@aide/provider-core/server/snapshotProbe";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@t3tools/provider-core/server/snapshotSettings";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@aide/provider-core/server/snapshotSettings";
+import { AgentScope } from "@aide/shared/AgentScope";
+import * as HostProcess from "@aide/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Equal from "effect/Equal";

@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aide.ts";
 
 test(
   "Duplicating a theme keeps its light and dark palettes",
   WEB,
-  async ({ t3, app, screen, browser }) => {
-    await t3.project("demo");
-    await t3.open("/settings/appearance");
+  async ({ aide, app, screen, browser }) => {
+    await aide.project("demo");
+    await aide.open("/settings/appearance");
 
     // The standard theme has no stored definition, so its copy takes its palettes another way.
     for (const name of ["Grove", "aide"]) {

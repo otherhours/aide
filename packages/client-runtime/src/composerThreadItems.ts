@@ -1,8 +1,8 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind, ScopedThreadRef } from "@t3tools/contracts/environment";
-import { isListedThreadLineage } from "@t3tools/contracts/orchestrationV2";
-import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@t3tools/shared/paletteSearch";
-import { fileBasename } from "@t3tools/shared/path";
+import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@aide/contracts/environment";
+import { isListedThreadLineage } from "@aide/contracts/orchestrationV2";
+import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@aide/shared/paletteSearch";
+import { fileBasename } from "@aide/shared/path";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./state/models.ts";
 import {

@@ -2,14 +2,14 @@ import {
   AuthEnvironmentMaintainScope,
   sessionGrantsScope,
   type AuthSessionState,
-} from "@t3tools/contracts/auth";
+} from "@aide/contracts/auth";
 import {
   CLI_RELEASES_PAGE_URL,
   cliReleaseChannelOf,
   cliReleaseIndexPageUrl,
   newestCliReleaseVersion,
-} from "@t3tools/shared/cliRelease";
-import { compareSemverVersions } from "@t3tools/shared/semver";
+} from "@aide/shared/cliRelease";
+import { compareSemverVersions } from "@aide/shared/semver";
 import { getMessages, msg } from "gt-react-native";
 import * as Schema from "effect/Schema";
 

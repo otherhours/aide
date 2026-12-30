@@ -86,7 +86,7 @@ const makeHost = () => {
       ),
     ]),
     Layer.provideMerge([ServerSecretStore.layer, ServerSettings.ServerSettingsService.layerTest()]),
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-connect-renewal-" })),
+    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "remote-relay-renewal-" })),
     Layer.provide([NodeServices.layer, NodeCrypto.layer]),
   );
   return { world, layer };

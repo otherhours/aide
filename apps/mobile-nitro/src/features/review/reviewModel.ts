@@ -1,14 +1,14 @@
-import { hideWhitespaceChanges } from "@t3tools/client-runtime/whitespace-changes";
+import { hideWhitespaceChanges } from "@aide/client-runtime/whitespace-changes";
 import { parsePatchFiles } from "@pierre/diffs/utils/parsePatchFiles";
 import type { ChangeTypes, FileDiffMetadata } from "@pierre/diffs/types";
 import {
   createReviewDiffCache,
   createReviewMetadataCache,
-} from "@t3tools/client-runtime/review-diff-reuse";
-import type { ThreadCheckpointSummary } from "@t3tools/client-runtime/state/thread-checkpoints";
-import { turnChanges, turnHasChanges } from "@t3tools/client-runtime/state/thread-repositories";
-import type { ReviewDiffPreviewSource } from "@t3tools/contracts/review";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
+} from "@aide/client-runtime/review-diff-reuse";
+import type { ThreadCheckpointSummary } from "@aide/client-runtime/state/thread-checkpoints";
+import { turnChanges, turnHasChanges } from "@aide/client-runtime/state/thread-repositories";
+import type { ReviewDiffPreviewSource } from "@aide/contracts/review";
+import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
 import * as Arr from "effect/Array";
 import * as Function from "effect/Function";
 import * as Order from "effect/Order";

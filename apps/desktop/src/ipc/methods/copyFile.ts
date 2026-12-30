@@ -1,4 +1,4 @@
-import { DesktopCopyFileInputSchema, DesktopCopyFileResultSchema } from "@t3tools/contracts/ipc";
+import { DesktopCopyFileInputSchema, DesktopCopyFileResultSchema } from "@aide/contracts/ipc";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -85,7 +85,7 @@ const download = Effect.fn("desktop.copyFile.download")(function* (url: string, 
     catch: failWith("fetch-failed"),
   });
   if (!response.ok) return yield* new CopyFileError({ reason: "fetch-failed" });
-  // An expired link answers with a sign-in page. T3 never serves a file for download as HTML.
+  // An expired link answers with a sign-in page. aide never serves a file for download as HTML.
   if (/^text\/html\b/i.test(response.headers.get("content-type") ?? "")) {
     return yield* new CopyFileError({ reason: "web-page" });
   }

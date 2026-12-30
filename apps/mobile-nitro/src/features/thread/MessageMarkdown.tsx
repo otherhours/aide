@@ -1,22 +1,22 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { AssetResource } from "@aide/contracts/assets";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
 import type {
   OrchestrationV2MessageMediaSizes,
   OrchestrationV2ProjectedTurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
-import { markdownImageSizeKey } from "@t3tools/shared/markdownLinks";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { resolveLinkedThreadOpen } from "@t3tools/client-runtime/linked-thread";
-import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
+} from "@aide/contracts/orchestrationV2";
+import type { CodexArtifactTemplate } from "@aide/shared/codexArtifactTemplates";
+import { markdownImageSizeKey } from "@aide/shared/markdownLinks";
+import { offersLinkedEnvironments } from "@aide/client-runtime/link-request";
+import { resolveLinkedThreadOpen } from "@aide/client-runtime/linked-thread";
+import { formatFilePathForClipboard } from "@aide/client-runtime/media-actions";
+import { projectPanelPath } from "@aide/client-runtime/project-entry-path";
 import {
   findLatestTurnChangingFile,
   type ThreadCheckpointSummary,
-} from "@t3tools/client-runtime/state/thread-checkpoints";
-import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/thread-checkpoints";
+import { executeAtomQuery } from "@aide/client-runtime/state/runtime";
 import {
   agentDelegateWorktrees,
   agentGitDirectories,
@@ -24,22 +24,22 @@ import {
   findReplyFileBeyondWorkspacePath,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@t3tools/client-runtime/workspace-basename-lookup";
-import { renderCodexInlineDirectivesAsMarkdown } from "@t3tools/shared/codexMarkdownDirectives";
-import { resolveMarkdownLinkPath, resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
-import { hostPreviewMimeTypeFromExtension } from "@t3tools/shared/filePreview";
+} from "@aide/client-runtime/workspace-basename-lookup";
+import { renderCodexInlineDirectivesAsMarkdown } from "@aide/shared/codexMarkdownDirectives";
+import { resolveMarkdownLinkPath, resolvePathLinkTarget } from "@aide/shared/fileLinks";
+import { hostPreviewMimeTypeFromExtension } from "@aide/shared/filePreview";
 import {
   fileBasename,
   isAbsolutePath,
   resolveWorkspaceFilePath,
   workspaceRelativeFilePath,
-} from "@t3tools/shared/path";
+} from "@aide/shared/path";
 import {
   hostedThreadLink,
   parseThreadLinkHref,
   type ThreadLink,
   threadLinkCandidates,
-} from "@t3tools/shared/threadLinks";
+} from "@aide/shared/threadLinks";
 import { msg } from "gt-i18n";
 import {
   createContext,
@@ -804,7 +804,7 @@ function openImageInPreview(
   }
 }
 
-/** Resolves one inline/nested host image URL inside a list, blockquote, or table for T3MarkdownView. */
+/** Resolves one inline/nested host image URL inside a list, blockquote, or table for AideMarkdownView. */
 function InlineImageAssetResolver(props: {
   readonly environmentId: EnvironmentId;
   readonly href: string;

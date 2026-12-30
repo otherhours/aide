@@ -1,9 +1,9 @@
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+import { AuthProvidersManageScope } from "@aide/contracts/auth";
+import { ProjectId } from "@aide/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ServerProvider } from "@aide/contracts/server";
+import type { ServerSettings } from "@aide/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

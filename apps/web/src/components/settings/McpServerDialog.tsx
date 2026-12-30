@@ -15,10 +15,10 @@ import {
   type McpServerDraftProblem,
   type McpServerFormMode,
   type McpVariableDraft,
-} from "@t3tools/client-runtime/mcp-server-form";
-import { canSetMcpStartup } from "@t3tools/client-runtime/tools-settings";
-import type { AgentMcpServer, McpServerConfig } from "@t3tools/contracts/agentTools";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/mcp-server-form";
+import { canSetMcpStartup } from "@aide/client-runtime/tools-settings";
+import type { AgentMcpServer, McpServerConfig } from "@aide/contracts/agentTools";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { PlusIcon, XIcon } from "lucide-react";
@@ -498,7 +498,7 @@ function VariableRow({
           value={variable.name}
           autoComplete="off"
           spellCheck={false}
-          // oxlint-disable-next-line t3code/no-untranslated-copy -- example names, which stay English
+          // oxlint-disable-next-line aide/no-untranslated-copy -- example names, which stay English
           placeholder={http ? "Authorization" : "API_KEY"}
           aria-label={http ? gt`Header name` : gt`Variable name`}
           aria-invalid={problem?.reason === "name" || problem?.reason === "duplicate"}

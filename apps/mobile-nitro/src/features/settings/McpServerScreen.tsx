@@ -12,16 +12,16 @@ import {
   VARIABLE_REFERENCE_HINT,
   type McpServerDraft,
   type McpVariableDraft,
-} from "@t3tools/client-runtime/mcp-server-form";
+} from "@aide/client-runtime/mcp-server-form";
 import {
   environmentFormFixedNote,
   environmentFormProblem,
   settleFormSave,
   startFormSave,
   toggleFormEnvironment,
-} from "@t3tools/client-runtime/environment-form";
-import { sameServerDraft } from "@t3tools/client-runtime/tools-matrix";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/environment-form";
+import { sameServerDraft } from "@aide/client-runtime/tools-matrix";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { msg } from "gt-i18n";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";
@@ -474,7 +474,7 @@ function VariableForm(props: { readonly editor: Editor; readonly variable: McpVa
             defaultValue={variable.name}
             verbatim
             disabled={fixed}
-            // oxlint-disable-next-line t3code/no-untranslated-copy -- example names, which stay English
+            // oxlint-disable-next-line aide/no-untranslated-copy -- example names, which stay English
             placeholder={http ? "Authorization" : "API_KEY"}
             onChange={(name) => change({ name })}
           />

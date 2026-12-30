@@ -69,21 +69,21 @@ describe("DesktopEnvironment", () => {
       );
       const production = yield* makeEnvironment();
 
-      assert.equal(development.stateDir, "/Users/alice/.t3/dev");
-      assert.equal(production.stateDir, "/Users/alice/.t3/userdata");
+      assert.equal(development.stateDir, "/Users/alice/.aide/dev");
+      assert.equal(production.stateDir, "/Users/alice/.aide/userdata");
     }),
   );
 
   // regression: #67749
-  it.effect("expands a home-relative T3CODE_HOME the way the server does", () =>
+  it.effect("expands a home-relative AIDE_HOME the way the server does", () =>
     Effect.gen(function* () {
-      const nested = yield* makeEnvironment({}, { T3CODE_HOME: "~/t3-data" });
-      const bare = yield* makeEnvironment({}, { T3CODE_HOME: "~" });
+      const nested = yield* makeEnvironment({}, { AIDE_HOME: "~/aide-data" });
+      const bare = yield* makeEnvironment({}, { AIDE_HOME: "~" });
 
-      assert.equal(nested.stateDir, "/Users/alice/t3-data/userdata");
+      assert.equal(nested.stateDir, "/Users/alice/aide-data/userdata");
       assert.equal(bare.stateDir, "/Users/alice/userdata");
       // The AppImage link handler starts the app with this one.
-      assert.deepEqual(nested.configuredT3Home, Option.some("/Users/alice/t3-data"));
+      assert.deepEqual(nested.configuredAideHome, Option.some("/Users/alice/aide-data"));
     }),
   );
 

@@ -4,18 +4,18 @@ import {
   type LinkDraft,
   peerLinkStatusText,
   renewLinkDraft,
-} from "@t3tools/client-runtime/link-form";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { peerLinkHealth } from "@t3tools/client-runtime/state/peerLinks";
+} from "@aide/client-runtime/link-form";
+import { offersLinkedEnvironments } from "@aide/client-runtime/link-request";
+import { peerLinkHealth } from "@aide/client-runtime/state/peerLinks";
 import {
   atomCommandFailureMessage,
   isAtomCommandInterrupted,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/runtime";
 import { LegendList } from "@legendapp/list/react-native";
 import { useFocusEffect } from "@react-navigation/native";
-import { AuthAccessReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PeerLinkSummary } from "@t3tools/contracts/peerLink";
+import { AuthAccessReadScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@aide/contracts/peerLink";
 import * as DateTime from "effect/DateTime";
 import { useCallback, useContext, useState } from "react";
 import { AppState, StyleSheet, View } from "react-native";

@@ -1,11 +1,11 @@
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
+import { scopedSettingsAreMixed } from "@aide/client-runtime/scoped-settings";
 import {
   modelSettingName,
   SOURCE_CONTROL_WRITING_STYLES,
   type SourceControlModelSetting,
   uniformWritingStyle,
-} from "@t3tools/client-runtime/source-control-writing";
-import { SourceControlWritingStyleMode } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/source-control-writing";
+import { SourceControlWritingStyleMode } from "@aide/contracts/settings";
 import { useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";
 

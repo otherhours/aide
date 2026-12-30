@@ -1,4 +1,4 @@
-import { sourceControlProviderName } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlProviderName } from "@aide/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import {
   addProjectRemoteSourceLabel,
@@ -26,25 +26,25 @@ import {
   resolveAddProjectEnvironment,
   resolveAddProjectPath,
   sortAddProjectProviderSources,
-} from "@t3tools/client-runtime/operations/projects";
+} from "@aide/client-runtime/operations/projects";
 import {
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
-} from "@t3tools/client-runtime/state/filesystem";
+} from "@aide/client-runtime/state/filesystem";
 import {
   appendBrowsePathSegment,
   inferProjectTitleFromPath,
   isExplicitRelativeProjectPath,
   isWindowsPlatform,
-} from "@t3tools/client-runtime/state/projects";
-import { executeAtomQuery, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/projects";
+import { executeAtomQuery, runAtomCommand } from "@aide/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
-} from "@t3tools/contracts/auth";
-import { CommandId, ProjectId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import { resolvePastedPath } from "@t3tools/shared/path";
+} from "@aide/contracts/auth";
+import { CommandId, ProjectId, type EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { resolvePastedPath } from "@aide/shared/path";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

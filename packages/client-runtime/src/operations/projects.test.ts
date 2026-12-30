@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import {
   type SourceControlDiscoveryResult,
   SourceControlProviderKind,
-} from "@t3tools/contracts/sourceControl";
+} from "@aide/contracts/sourceControl";
 import * as Option from "effect/Option";
 
 import {
@@ -71,12 +71,12 @@ describe("add project shared logic", () => {
 
   it("clones the repository when given a page URL copied from the browser", () => {
     for (const [pageUrl, pageRoute, repository] of [
-      ["https://github.com/otherhours/aide/tree/main", "/tree/", "t3code"],
+      ["https://github.com/otherhours/aide/tree/main", "/tree/", "aide"],
       ["https://gitlab.com/gitlab-org/gitlab-runner/-/tree/main", "/-/", "gitlab-runner"],
-      ["https://git.cafe/otherhours/aide/tree/main", "/tree/", "t3code"],
+      ["https://git.cafe/otherhours/aide/tree/main", "/tree/", "aide"],
       ["https://gitlab.example.test/g/p/-/blob/main/src/branch/x", "/-/", "p"],
       ["https://code.company.test/g/p/-/tree/main", "/-/", "p"],
-      ["https://github.com/otherhours/aide/tree/release.git", "/tree/", "t3code"],
+      ["https://github.com/otherhours/aide/tree/release.git", "/tree/", "aide"],
       ["https://github.com/pingdotgg/pull/pull/3/files", "/pull/pull", "pull"],
     ] as const) {
       const cloneUrl = normalizePastedCloneUrl(pageUrl);

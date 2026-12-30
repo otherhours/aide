@@ -19,7 +19,7 @@ import { useNavigationState } from "@react-navigation/native";
 import { use, type ComponentProps } from "react";
 import { Platform, View } from "react-native";
 import { useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";
-import { deriveProjectGroupLabel } from "@t3tools/client-runtime/state/project-grouping";
+import { deriveProjectGroupLabel } from "@aide/client-runtime/state/project-grouping";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { hasCloudPublicConfig } from "../cloud/publicConfig";
@@ -32,7 +32,7 @@ import type { SettingsPageTarget } from "./components/settings-page-targets";
 import { useSettingsEnvironmentMenu } from "./components/SettingsEnvironmentFilterHeader";
 import { useSettingsEnvironmentFilter } from "./settings-environment-filter";
 import { useHiddenSettingsState, useOpenHiddenSettings } from "./useHiddenSettings";
-import { hiddenSettingsVisible } from "@t3tools/client-runtime/hidden-settings";
+import { hiddenSettingsVisible } from "@aide/client-runtime/hidden-settings";
 import { filterSettingsSections, type SettingsSearchRow } from "./settings-search";
 import { usePaneRole } from "../../components/ui/Pane";
 import { msg, useGT, useMessages } from "gt-react-native";
@@ -135,7 +135,7 @@ function ConfiguredSettingsRouteScreen() {
         {
           id: "account",
           icon: "person.crop.circle",
-          label: gt`T3 Account`,
+          label: gt`aide Account`,
           value: accountLabel,
           disabled: !isLoaded,
           onPress: openAccount,

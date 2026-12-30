@@ -1,9 +1,9 @@
 import { RegistryContext } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { IssueTrackerKind } from "@t3tools/contracts/issue";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { IssueTrackerKind } from "@aide/contracts/issue";
+import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { type M, mSource, useMessages } from "gt-react";

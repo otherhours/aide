@@ -19,10 +19,10 @@ describe("prompt-link-model", () => {
         repo: "otherhours/aide",
         extra: "ignored",
       }),
-    ).toBe("prompt=Review+this&repo=pingdotgg%2Ft3code");
+    ).toBe("prompt=Review+this&repo=otherhours%2Faide");
     expect(
       promptLinkSearchFromQuery(new URLSearchParams("prompt=Hi&pr=otherhours/aide/12&foo=bar")),
-    ).toBe("prompt=Hi&pr=pingdotgg%2Ft3code%2F12");
+    ).toBe("prompt=Hi&pr=otherhours%2Faide%2F12");
     expect(withoutPromptLinkParams({ prompt: "Hi", repo: "a/b", keep: 1 })).toEqual({ keep: 1 });
   });
 

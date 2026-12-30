@@ -3,26 +3,26 @@ import * as NodeHttp from "node:http";
 import * as NodePath from "node:path";
 
 import { assert, describe, it } from "@effect/vitest";
-import { McpServerName } from "@t3tools/contracts/agentTools";
+import { McpServerName } from "@aide/contracts/agentTools";
 import {
   CheckpointId,
   EnvironmentId,
   ProviderSessionId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aide/contracts/baseSchemas";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2TurnItem,
   OrchestrationV2UserInputQuestion,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ProviderUserInputAnswers, RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@aide/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ProviderUserInputAnswers, RuntimeMode } from "@aide/contracts/providerPolicy";
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_LITERAL_EMPTY_OPTION_VALUE,
-} from "@t3tools/provider-acp/server/sessionConfig";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+} from "@aide/provider-acp/server/sessionConfig";
+import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
 import {
   AcpProviderCapabilities,
   type AcpAdapterExtensionContext,
@@ -33,7 +33,7 @@ import {
   acpScopedNativeId,
   acpToolCallDiffPatch,
   makeAcpAdapter,
-} from "@t3tools/provider-acp/server/adapter";
+} from "@aide/provider-acp/server/adapter";
 import {
   acpRequestError,
   acpTransportError,
@@ -42,7 +42,7 @@ import {
   type FakeAcpRuntimeAttachment,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@t3tools/provider-acp/testing";
+} from "@aide/provider-acp/testing";
 import {
   acpRegistryPromptFailure,
   extractCopilotSubagentUpdate,
@@ -51,20 +51,20 @@ import {
   normalizeDevinSessionUpdate,
   normalizeDevinToolCall,
   registerMistralVibeAcpExtensions,
-} from "@t3tools/provider-acp-registry/testing";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+} from "@aide/provider-acp-registry/testing";
+import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
 import {
-  t3AcpInstructions,
-  t3AcpPromptWithInstructions,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+  aideAcpInstructions,
+  aideAcpPromptWithInstructions,
+} from "@aide/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
+import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+import { SpawnExecutableResolution } from "@aide/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -755,10 +755,10 @@ describe("AcpAdapter", () => {
       assert.equal(watchedSessions.length, 2);
       assert.equal(watchedSessions[0], watchedSessions[1]);
 
-      const t3 = yield* acp.thread.turn("turn 3");
-      assert.equal(t3.terminal.status, "failed");
-      assert.deepEqual(t3.terminal.failure, poisoned);
-      assert.equal(t3.terminal.threadDisposition, "broken");
+      const aide = yield* acp.thread.turn("turn 3");
+      assert.equal(aide.terminal.status, "failed");
+      assert.deepEqual(aide.terminal.failure, poisoned);
+      assert.equal(aide.terminal.threadDisposition, "broken");
       assert.equal(acp.eventsOf("provider_thread.updated").at(-1)?.providerThread.status, "error");
       const resumed = yield* Effect.result(
         acp.harness.session.resumeThread({
@@ -840,7 +840,7 @@ describe("AcpAdapter", () => {
       assert.deepEqual(promptTexts.slice(3), ["continue"], "a turn resumes only once");
       assert.deepEqual(turnStarts, [undefined, watchedChecks[0], undefined, watchedChecks[2]]);
 
-      // A blank reply keeps the runtime, and may follow a T3 tool that worked.
+      // A blank reply keeps the runtime, and may follow a aide tool that worked.
       blankReply = { blankReply: true };
       yield* acp.thread.turn("turn 3");
       const spawned = acp.spawnCount();
@@ -850,10 +850,10 @@ describe("AcpAdapter", () => {
       ] as const) {
         const sent = promptTexts.length;
         toolUpdates = [
-          u.tcu(`t3-${toolStatus}`, {
-            title: "Run mcp_t3-code_watch_pull_request",
+          u.tcu(`aide-${toolStatus}`, {
+            title: "Run mcp_aide_watch_pull_request",
             status: toolStatus,
-            rawInput: { ServerName: "t3-code", ToolName: "watch_pull_request" },
+            rawInput: { ServerName: "aide", ToolName: "watch_pull_request" },
           }),
         ];
         assert.equal((yield* acp.thread.turn(`${toolStatus} tool`)).terminal.status, status);
@@ -1058,7 +1058,7 @@ describe("AcpAdapter", () => {
 
         const cmd = yield* runTurn("/compact");
         assert.isTrue(cmd.prompt.startsWith("/compact"));
-        assert.notInclude(cmd.prompt, "<t3_code_instructions>");
+        assert.notInclude(cmd.prompt, "<aide_code_instructions>");
         assert.equal(cmd.textBlockCount, 1);
 
         const wsCmd = yield* runTurn("  /repro-skill");
@@ -2199,7 +2199,7 @@ describe("AcpAdapter", () => {
           (i) =>
             i.threadId === task?.childThreadId &&
             i.type === "dynamic_tool" &&
-            i.toolName === "t3-code.task_status",
+            i.toolName === "aide-code.task_status",
         ),
       );
       for (const tid of [acp.threadId, task?.childThreadId]) {
@@ -2600,8 +2600,8 @@ describe("AcpAdapter", () => {
         assert.deepEqual(
           (acp.controller().attachedInput().mcpServers ?? []).map((s) => s.name),
           includeUnbridgedHttp
-            ? ["t3-code", "linear", "local", "sentry", "notes"]
-            : ["t3-code", "local", "notes"],
+            ? ["aide", "linear", "local", "sentry", "notes"]
+            : ["aide", "local", "notes"],
         );
         assert.deepEqual(
           acp
@@ -2700,12 +2700,12 @@ describe("AcpAdapter", () => {
           "structured-search-single-file",
           {
             rawInput: { pattern: "name", path: "package.json" },
-            rawOutput: '2:  "name": "t3",\n3:  "version": "0.0.0",\n',
+            rawOutput: '2:  "name": "aide",\n3:  "version": "0.0.0",\n',
           },
           {
             pattern: "name",
             results: [
-              { fileName: "package.json", line: 2, preview: '  "name": "t3",' },
+              { fileName: "package.json", line: 2, preview: '  "name": "aide",' },
               { fileName: "package.json", line: 3, preview: '  "version": "0.0.0",' },
             ],
           },
@@ -2817,7 +2817,7 @@ describe("AcpAdapter", () => {
                 rawOutput: {
                   action: {
                     type: "search",
-                    query: "t3 code",
+                    query: "aide code",
                     sources: [
                       { type: "url", url: "https://github.com/otherhours/aide" },
                       { type: "url", url: "https://github.com/otherhours/aide" },
@@ -2996,8 +2996,8 @@ describe("AcpAdapter", () => {
         [
           "grok-web-search",
           "completed",
-          "Web search: t3 code",
-          ["t3 code"],
+          "Web search: aide code",
+          ["aide code"],
           [{ url: "https://github.com/otherhours/aide" }, { url: "https://github.com/otherhours/aide" }],
         ],
         [
@@ -3338,21 +3338,21 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("strips T3 instructions from a replayed long prompt before the display limit", () =>
+  it.effect("strips aide instructions from a replayed long prompt before the display limit", () =>
     Effect.gen(function* () {
       const prompt = `Summarize this log.\n${"x".repeat(70_000)}`;
       const acp = yield* openAcpHarness({
         initialNativeThreadId: "persisted-session",
         runtime: {
           sessionId: "persisted-session",
-          // agy 1.6 replays T3's whole prompt envelope as one user_message_chunk on session/load.
+          // agy 1.6 replays aide's whole prompt envelope as one user_message_chunk on session/load.
           onStart: Effect.fn("longReplay.onStart")(function* (ctrl) {
             const target = ctrl.attachedInput().resumeSessionId ?? "fresh";
-            const envelope = t3AcpPromptWithInstructions({
+            const envelope = aideAcpPromptWithInstructions({
               prompt,
               state: {
                 interactionMode: "default",
-                hasT3Mcp: false,
+                hasAideMcp: false,
                 hasDeviceTools: false,
                 hasBrowserTools: false,
               },
@@ -3374,16 +3374,16 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("unwraps long T3 prompts replayed in chunks and echoed live", () =>
+  it.effect("unwraps long aide prompts replayed in chunks and echoed live", () =>
     Effect.gen(function* () {
       const state = {
         interactionMode: "default",
-        hasT3Mcp: false,
+        hasAideMcp: false,
         hasDeviceTools: false,
         hasBrowserTools: false,
       } as const;
       const prompt = `${"x".repeat(79_997)}END`;
-      const envelope = t3AcpPromptWithInstructions({ prompt, state });
+      const envelope = aideAcpPromptWithInstructions({ prompt, state });
       const runtimeBlock = `\n${buildRuntimeInstructions({ harness: "acp", model: "default" })}`;
       const replayed = (
         chunks: ReadonlyArray<string | EffectAcpSchema.ContentBlock>,
@@ -3423,7 +3423,7 @@ describe("AcpAdapter", () => {
 
       const image = { type: "image", mimeType: "image/png", data: "aGVsbG8=" } as const;
       const imageLabel = "[ACP image (image/png)]";
-      const imageOnlyEnvelope = t3AcpPromptWithInstructions({ prompt: "", state });
+      const imageOnlyEnvelope = aideAcpPromptWithInstructions({ prompt: "", state });
       const quotedRuntime = `Explain this:${runtimeBlock}`;
       const question = "\nWhy is this here?";
       for (const whole of [false, true]) {
@@ -3434,7 +3434,7 @@ describe("AcpAdapter", () => {
         assert.deepEqual(yield* replayed([imageOnlyEnvelope, image, runtimeBlock], whole), [
           imageLabel,
         ]);
-        // Only a trailing runtime block is T3's: a quoted one before more content stays.
+        // Only a trailing runtime block is aide's: a quoted one before more content stays.
         assert.deepEqual(yield* replayed([quotedRuntime, image, question], whole), [
           [quotedRuntime, imageLabel, question].join(separator),
         ]);
@@ -3459,14 +3459,14 @@ describe("AcpAdapter", () => {
       assert.deepEqual(yield* replayed([quoted]), [quoted.slice(0, 65_536)]);
 
       // Conversations from before the request went first still replay instructions-first.
-      const instructionsFirst = `<t3_code_instructions>\n${t3AcpInstructions(state)}\n</t3_code_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
+      const instructionsFirst = `<aide_code_instructions>\n${aideAcpInstructions(state)}\n</aide_code_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
       assert.deepEqual(yield* replayed([instructionsFirst, runtimeBlock]), [
         prompt.slice(0, 65_536),
       ]);
 
       // Two cut chunks leave a hole between them: the unbroken start is shown instead.
       const long = `${"a".repeat(100_000)}${"b".repeat(100_000)}`;
-      const longEnvelope = t3AcpPromptWithInstructions({ prompt: long, state });
+      const longEnvelope = aideAcpPromptWithInstructions({ prompt: long, state });
       assert.deepEqual(
         yield* replayed([longEnvelope.slice(0, 100_000), longEnvelope.slice(100_000)]),
         [long.slice(0, 65_536)],
@@ -3619,7 +3619,7 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("does not resend delivered T3 instructions when the native session is reopened", () =>
+  it.effect("does not resend delivered aide instructions when the native session is reopened", () =>
     Effect.gen(function* () {
       const open = (initialNativeThreadId?: string) =>
         openAcpHarness({
@@ -3630,7 +3630,7 @@ describe("AcpAdapter", () => {
       const delivered = yield* Effect.gen(function* () {
         const acp = yield* open();
         yield* acp.thread.turn("Say hi");
-        assert.include(promptText(acp.controller().prompts().at(-1)), "<t3_code_instructions>");
+        assert.include(promptText(acp.controller().prompts().at(-1)), "<aide_code_instructions>");
         return acp.thread.currentProviderThread();
       }).pipe(Effect.scoped);
 
@@ -3647,7 +3647,7 @@ describe("AcpAdapter", () => {
       yield* reopened.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 2);
       const prompt = promptText(reopened.controller().prompts().at(-1));
       assert.include(prompt, "Say bye");
-      assert.notInclude(prompt, "<t3_code_instructions>");
+      assert.notInclude(prompt, "<aide_code_instructions>");
       assert.notInclude(prompt, "<runtime_info>");
 
       // A compaction before the reopened session's first prompt must survive the next reopen too.
@@ -3668,7 +3668,7 @@ describe("AcpAdapter", () => {
       );
       yield* afterCompaction.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 3);
       const resent = promptText(afterCompaction.controller().prompts().at(-1));
-      assert.include(resent, "<t3_code_instructions>");
+      assert.include(resent, "<aide_code_instructions>");
     }).pipe(Effect.provide(layerTest)),
   );
 
@@ -4155,16 +4155,16 @@ describe("AcpAdapter", () => {
       assert.equal(forked.forkedFrom?.providerThreadId, sourceProviderThread.id);
       assert.deepEqual(forkActivation?.mcpServers, [
         {
-          name: "t3-code",
+          name: "aide",
           command: process.execPath,
           args: [
-            process.argv[1] === undefined ? "t3" : NodePath.resolve(process.argv[1]),
+            process.argv[1] === undefined ? "aide" : NodePath.resolve(process.argv[1]),
             "acp-mcp-bridge",
           ],
           env: [
             { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-            { name: "T3_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
-            { name: "T3_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
+            { name: "AIDE_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
+            { name: "AIDE_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
           ],
         },
       ]);
@@ -4183,14 +4183,14 @@ describe("AcpAdapter", () => {
       assert.equal(
         yield* runEnvTerminal(
           "mock-child-session-without-credential-scope",
-          "process.stdout.write(process.env.T3_ACP_MCP_AUTHORIZATION ?? '')",
+          "process.stdout.write(process.env.AIDE_ACP_MCP_AUTHORIZATION ?? '')",
         ),
         "",
       );
       assert.equal(
         yield* runEnvTerminal(
           `${SESSION_ID}-fork`,
-          "process.stdout.write(`${process.env.T3CODE_THREAD_ID ?? ''}\n${process.env.T3_ACP_MCP_AUTHORIZATION ?? ''}`)",
+          "process.stdout.write(`${process.env.AIDE_THREAD_ID ?? ''}\n${process.env.AIDE_ACP_MCP_AUTHORIZATION ?? ''}`)",
         ),
         "thread-acp-native-fork-target\nBearer target-thread-token",
       );
@@ -4243,7 +4243,7 @@ describe("AcpAdapter", () => {
         threadId,
         runtime: {
           onPrompt: Effect.fn("sseStop.onPrompt")(function* (_p, _o, ctrl) {
-            const conn = yield* ctrl.mcpConnect({ serverId: "t3-code" });
+            const conn = yield* ctrl.mcpConnect({ serverId: "aide" });
             yield* ctrl
               .mcpMessage({
                 connectionId: conn.connectionId,
@@ -4364,8 +4364,8 @@ describe("AcpAdapter", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const workspace = yield* fs.makeTempDirectoryScoped({ prefix: "t3-acp-edit-cwd-" });
-        const elsewhere = yield* fs.makeTempDirectoryScoped({ prefix: "t3-acp-edit-out-" });
+        const workspace = yield* fs.makeTempDirectoryScoped({ prefix: "aide-acp-edit-cwd-" });
+        const elsewhere = yield* fs.makeTempDirectoryScoped({ prefix: "aide-acp-edit-out-" });
         const inside = path.join(workspace, "src", "a.ts");
         const outside = path.join(elsewhere, "b.ts");
         const options = [
@@ -4513,21 +4513,21 @@ describe("AcpAdapter", () => {
         yield* acp.turnInputFor(rolledBack.providerThread, "turn 2", 2, rollbackThreadId),
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.T3_ACP_MCP_AUTHORIZATION,
+        acp.runtimeInputs[1]?.processEnvironment?.AIDE_ACP_MCP_AUTHORIZATION,
         "Bearer rollback-target-token",
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.T3CODE_THREAD_ID,
+        acp.runtimeInputs[1]?.processEnvironment?.AIDE_THREAD_ID,
         "thread-acp-rollback-session-target",
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.T3CODE_LISTENER_OWNER,
+        acp.runtimeInputs[1]?.processEnvironment?.AIDE_LISTENER_OWNER,
         encodeURIComponent(acp.harness.session.providerSessionId),
       );
       const mcp = acp.runtimeInputs[1]?.mcpServers?.[0];
       assert.equal(
         (mcp !== undefined && "env" in mcp && Array.isArray(mcp.env) ? mcp.env : undefined)?.find(
-          (v) => v.name === "T3_ACP_MCP_AUTHORIZATION",
+          (v) => v.name === "AIDE_ACP_MCP_AUTHORIZATION",
         )?.value,
         "Bearer rollback-target-token",
       );
@@ -5090,9 +5090,9 @@ describe("AcpAdapter", () => {
       assert.equal((yield* t2.awaitTerminal()).status, "completed");
       assert.isTrue(yield* pendingWork);
 
-      const t3 = yield* acp.thread.startTurn("Background task completed.", acp.continuation);
+      const aide = yield* acp.thread.startTurn("Background task completed.", acp.continuation);
       yield* TestClock.adjust("3 seconds");
-      assert.equal((yield* t3.awaitTerminal()).status, "completed");
+      assert.equal((yield* aide.awaitTerminal()).status, "completed");
       assert.isTrue(
         acp
           .eventsOf("message.updated")
@@ -5643,14 +5643,14 @@ describe("AcpAdapter", () => {
         yield* t2.awaitTerminal();
 
         const g3 = yield* queueGate();
-        const t3 = yield* acp.thread.startTurn("Start native turn 3", {
+        const aide = yield* acp.thread.startTurn("Start native turn 3", {
           appContext: ctx("Note C"),
         });
         yield* Deferred.await(g3.started);
         assert.include(prompts.at(-1) ?? "", tag("Note C"));
         const injectedSent = yield* Deferred.make<void>();
         steerOutcomes.push({ _tag: "waitId", steerId: "steer-injected-1", sent: injectedSent });
-        const injectedFiber = yield* t3
+        const injectedFiber = yield* aide
           .steer("Injected steer", { appContext: ctx("Note D") })
           .pipe(Effect.forkScoped);
         yield* Deferred.await(injectedSent);
@@ -5661,7 +5661,7 @@ describe("AcpAdapter", () => {
         yield* Fiber.join(injectedFiber);
         assert.include(steeredTexts.at(-1) ?? "", tag("Note D"));
         yield* Deferred.succeed(g3.gate, END_TURN);
-        yield* t3.awaitTerminal();
+        yield* aide.awaitTerminal();
 
         yield* acp.thread.turn("Start native turn 4", { appContext: ctx("Note D") });
         assert.notInclude(prompts.at(-1) ?? "", "external_mcp_app_item-1");
@@ -5711,7 +5711,7 @@ describe("AcpAdapter", () => {
       assert.equal(lookups, 2);
       assert.deepEqual(
         opened.runtimeInputs[0]?.mcpServers?.flatMap((server) =>
-          "command" in server && server.name !== "t3-code" ? [server.command] : [],
+          "command" in server && server.name !== "aide" ? [server.command] : [],
         ),
         ["/resolved/srv1-bin", "missing-bin"],
       );
@@ -5721,7 +5721,7 @@ describe("AcpAdapter", () => {
         command: process.execPath,
         args: [
           "-e",
-          "process.stdout.write(`${process.env.T3CODE_THREAD_ID}|${process.env.T3_ACP_MCP_AUTHORIZATION}`)",
+          "process.stdout.write(`${process.env.AIDE_THREAD_ID}|${process.env.AIDE_ACP_MCP_AUTHORIZATION}`)",
         ],
       });
       yield* controller.terminalWaitForExit({

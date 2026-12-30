@@ -1,4 +1,4 @@
-import { htmlRenderCitation } from "@t3tools/client-runtime/html-render-citation";
+import { htmlRenderCitation } from "@aide/client-runtime/html-render-citation";
 import { ReadAloudButton, toastReadAloudError } from "./ReadAloudButton";
 import {
   clearReadAloudHover,
@@ -6,14 +6,14 @@ import {
   jumpReadAloudOnClick,
   readAloudHighlightRoot,
 } from "../../speech/readAloudHighlight";
-import { shouldPreserveAssistantLineBreaks } from "@t3tools/shared/assistantInsights";
-import { MessageId, type TurnItemId } from "@t3tools/contracts/baseSchemas";
-import { canForkProjectedAssistantItem } from "@t3tools/client-runtime/state/thread-workflows";
+import { shouldPreserveAssistantLineBreaks } from "@aide/shared/assistantInsights";
+import { MessageId, type TurnItemId } from "@aide/contracts/baseSchemas";
+import { canForkProjectedAssistantItem } from "@aide/client-runtime/state/thread-workflows";
 import {
   agentDelegateWorktrees,
   agentGitDirectories,
   agentWorkingDirectories,
-} from "@t3tools/client-runtime/workspace-basename-lookup";
+} from "@aide/client-runtime/workspace-basename-lookup";
 import { T, useGT, useMessages } from "gt-react";
 import { use, useState } from "react";
 import { type ChatMessage } from "../../types";

@@ -3,9 +3,9 @@ import {
   groupIconColorLabels,
   groupIconNames,
   groupIconSvg,
-} from "@t3tools/client-runtime/thread-group-editor";
-import { ProjectIconColor, type ProjectIconOverride } from "@t3tools/contracts/project";
-import { PROJECT_ICON_COLORS } from "@t3tools/shared/mobileTheme";
+} from "@aide/client-runtime/thread-group-editor";
+import { ProjectIconColor, type ProjectIconOverride } from "@aide/contracts/project";
+import { PROJECT_ICON_COLORS } from "@aide/shared/mobileTheme";
 import { msg } from "gt-i18n";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import { Image, Text, TextInput, View } from "nitro-ui-renderer";

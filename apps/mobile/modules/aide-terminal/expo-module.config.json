@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["AideTerminalModule"],
+    "podspecPath": "AideTerminalNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.aideterminal.AideTerminalModule"]
+  }
+}

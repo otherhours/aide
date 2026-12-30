@@ -1,12 +1,12 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Effect has no incremental digest.
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ProviderInstallState } from "@t3tools/contracts/providerSetup";
-import type { ServerProviderCompatibilityAdvisory } from "@t3tools/contracts/server";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/appImageRuntimeEnv";
-import { cliArchiveTarCommand, parseChecksums } from "@t3tools/shared/cliRelease";
-import { compareSemverVersions } from "@t3tools/shared/semver";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@t3tools/shared/shell";
+import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { ProviderInstallState } from "@aide/contracts/providerSetup";
+import type { ServerProviderCompatibilityAdvisory } from "@aide/contracts/server";
+import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
+import { cliArchiveTarCommand, parseChecksums } from "@aide/shared/cliRelease";
+import { compareSemverVersions } from "@aide/shared/semver";
+import * as HostProcess from "@aide/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@aide/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -170,7 +170,7 @@ interface CodexInstallationService {
 export class CodexInstallation extends Context.Service<
   CodexInstallation,
   CodexInstallationService
->()("t3/provider/CodexInstallation") {
+>()("aide/provider/CodexInstallation") {
   static readonly layer = Layer.effect(
     CodexInstallation,
     Effect.gen(function* () {

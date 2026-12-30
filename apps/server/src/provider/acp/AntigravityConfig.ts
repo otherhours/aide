@@ -1,7 +1,7 @@
-import type { OrchestrationV2ProviderCapabilities } from "@t3tools/contracts/orchestrationV2";
-import type { AntigravityAuthMethod } from "@t3tools/contracts/settings";
-import { AcpProviderCapabilities } from "@t3tools/provider-acp/server/capabilities";
-import type { AcpSessionModeState } from "@t3tools/provider-acp/server/sessionConfig";
+import type { OrchestrationV2ProviderCapabilities } from "@aide/contracts/orchestrationV2";
+import type { AntigravityAuthMethod } from "@aide/contracts/settings";
+import { AcpProviderCapabilities } from "@aide/provider-acp/server/capabilities";
+import type { AcpSessionModeState } from "@aide/provider-acp/server/sessionConfig";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -28,7 +28,7 @@ export function compareAntigravityVersions(
 export const OPEN_MODEL_ACCESS_RELEASE = [1, 5, 1] as const;
 
 /** Whether a runtime that reported its version serves aide, not only allowlisted editors. */
-export const antigravityServesT3Code = (version: string) => {
+export const antigravityServesAideCode = (version: string) => {
   const parsed = parseAntigravityVersion(version);
   return parsed === undefined || compareAntigravityVersions(parsed, OPEN_MODEL_ACCESS_RELEASE) >= 0;
 };
@@ -47,14 +47,14 @@ export const antigravitySharesProcess = (input: {
   readonly mcpServers: ReadonlyArray<EffectAcpSchema.McpServer>;
 }) => {
   const parsed = parseAntigravityVersion(input.version);
-  const setting = input.environment.T3CODE_ANTIGRAVITY_SHARED_PROCESS?.trim().toLowerCase();
+  const setting = input.environment.AIDE_ANTIGRAVITY_SHARED_PROCESS?.trim().toLowerCase();
   return (
     !SWITCHED_OFF.includes(setting ?? "") &&
     input.platform !== "win32" &&
     // Its credentials once stopped working an hour after sign-in. Idle release hides that
     // in a process of one thread, but not in a shared one, and nobody has tried it there yet.
     input.authMethod !== "agent-platform" &&
-    // agy runs a command server until its process ends, not until the session closes. T3 runs most
+    // agy runs a command server until its process ends, not until the session closes. aide runs most
     // of them itself, behind a URL. Those that start with every session stay with agy.
     !input.mcpServers.some((server) => "command" in server) &&
     parsed !== undefined &&

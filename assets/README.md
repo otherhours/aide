@@ -8,7 +8,7 @@ The three Icon Composer projects hold the vector source layers for `aide`'s appl
 
 Each project uses `text.svg` for the `aide` geometric `a.` mark and `background.svg` when the background is a vector layer.
 
-The checked-in PNG, ICO, SVG, web, mobile, and splash assets in `assets/`, `apps/web/public/`, `apps/docs/public/`, and `apps/mobile/assets/` are generated for `aide` (completely independent of upstream T3 Code artwork).
+The checked-in PNG, ICO, SVG, web, mobile, and splash assets in `assets/`, `apps/web/public/`, `apps/docs/public/`, and `apps/mobile/assets/` are generated for `aide` (completely independent of upstream aide artwork).
 
 ## macOS exports and `Assets.car`
 

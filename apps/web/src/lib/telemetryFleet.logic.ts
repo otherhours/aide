@@ -6,26 +6,26 @@ import {
   AuthSettingsWriteScope,
   sessionGrantsScope,
   type AuthSessionState,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type {
   ServerConfig,
   ServerSetTelemetryTierInput,
   ServerTelemetryStatus,
-} from "@t3tools/contracts/server";
+} from "@aide/contracts/server";
 import {
   isTelemetryTierBelow,
   lowerTelemetryTier,
   type TelemetryTier,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import { msg } from "gt-react";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
-import type { EnvironmentPresentation } from "@t3tools/client-runtime/connection";
-import { type AtomCommand, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentPresentation } from "@aide/client-runtime/connection";
+import { type AtomCommand, runAtomCommand } from "@aide/client-runtime/state/runtime";
 
 export const TIERS = ["off", "minimal", "full"] as const satisfies ReadonlyArray<TelemetryTier>;
 

@@ -1,6 +1,6 @@
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ServerProvider } from "@aide/contracts/server";
 import { expect, it } from "@effect/vitest";
 
 import { projectEvent } from "./eventProjection.ts";
@@ -51,7 +51,7 @@ const thread = (
 it("reports custom models as custom:<driver> and never instance names", () => {
   expect(
     agentToolProperties({
-      tool: "t3_thread_send",
+      tool: "aide_thread_send",
       providers,
       caller: thread("claudeAgent", "my-private-finetune"),
       targets: [thread("opencode", "ollama/acme-internal"), thread("removed-instance", "gpt-5.5")],
@@ -212,8 +212,8 @@ it("reports only identifier-shaped failure codes and known delivery values", () 
     outcome: "error",
     errorCode: "exception",
   });
-  expect(handoffSettings("t3_thread_send", {}, { delivery: "queued" })).toEqual({
+  expect(handoffSettings("aide_thread_send", {}, { delivery: "queued" })).toEqual({
     delivery: "queued",
   });
-  expect(handoffSettings("t3_thread_send", {}, { delivery: "/Users/julius" })).toEqual({});
+  expect(handoffSettings("aide_thread_send", {}, { delivery: "/Users/julius" })).toEqual({});
 });

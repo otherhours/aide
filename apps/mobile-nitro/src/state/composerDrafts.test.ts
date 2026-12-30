@@ -4,12 +4,12 @@ import {
   ProjectId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aide/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import {
   formatComposerContextReference,
   threadContextRecord,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aide/shared/composerContextReferences";
 import * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -60,7 +60,7 @@ vi.mock("../connection/environmentOwnedData.ts", () => ({
 
 vi.mock("../platform/native.ts", () => ({
   randomUUID: () => "00000000-0000-4000-8000-000000000001",
-  t3Platform: () => ({
+  aidePlatform: () => ({
     readDocumentFile: async () =>
       JSON.stringify({
         version: 1,
@@ -68,7 +68,7 @@ vi.mock("../platform/native.ts", () => ({
         drafts: {
           "recovered:chat": savedNewChat("Typed since", "new"),
           "env:idle~queued-edit~run-1": {
-            text: "Unsaved edit [notes.txt](t3-context://v1/file/att-1)",
+            text: "Unsaved edit [notes.txt](aide-context://v1/file/att-1)",
           },
           "env:stale": {
             text: "",

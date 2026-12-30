@@ -1,29 +1,29 @@
-import { foldSearchText } from "@t3tools/shared/path";
+import { foldSearchText } from "@aide/shared/path";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { connectionCatalogDisplayUrl } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { connectionCatalogDisplayUrl } from "@aide/client-runtime/connection";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aide/client-runtime/secret-request";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { speechLanguageLabel } from "@t3tools/client-runtime/speech-model-search";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@aide/client-runtime/state/runtime";
+import { speechLanguageLabel } from "@aide/client-runtime/speech-model-search";
+import { hasFeatureFlag } from "@aide/client-runtime/state/server";
 import {
   AuthFilesystemReadScope,
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
+} from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { SecretProviderId } from "@aide/contracts/secretReference";
 import {
   isSecretReference,
   type SettingsSecretValue,
-} from "@t3tools/contracts/settingsSecretValue";
+} from "@aide/contracts/settingsSecretValue";
 import {
   CLOUD_SPEECH_LABELS,
   CLOUD_SPEECH_PROVIDER_NAMES,
@@ -33,10 +33,10 @@ import {
   type CloudSpeechModel,
   type EnvironmentSpeechModel,
   type SpeechBenchmarkTier,
-} from "@t3tools/contracts/speech";
-import { formatBytes } from "@t3tools/shared/formatBytes";
-import { chooseSetupSpeechModel, speechModelDownloadPercent } from "@t3tools/shared/speech";
-import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
+} from "@aide/contracts/speech";
+import { formatBytes } from "@aide/shared/formatBytes";
+import { chooseSetupSpeechModel, speechModelDownloadPercent } from "@aide/shared/speech";
+import { cloudSpeechDisclosure } from "@aide/shared/speechCopy";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
 import { msg, part, plural, type Msg } from "gt-i18n";
@@ -46,7 +46,7 @@ import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navi
 import { Text, TextInput, View } from "nitro-ui-renderer";
 
 import { useLocale, useMessages } from "../../i18n/messages.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { aidePlatform } from "../../platform/native.ts";
 import type { SettingsRoutes } from "../../routes.ts";
 import { useIsFocused } from "../../lib/screenState.ts";
 import { environmentPresentations } from "../../state/environments.ts";
@@ -854,7 +854,7 @@ export function VoiceScreen() {
                   .requestMicrophonePermission()
                   .then(() => setPermission(readMicPermission()));
               } else {
-                t3Platform().openAppSettings();
+                aidePlatform().openAppSettings();
               }
             }}
           />

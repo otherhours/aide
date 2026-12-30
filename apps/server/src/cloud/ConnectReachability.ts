@@ -4,10 +4,10 @@ import {
   connectReachabilityHelpUrl,
   formatConnectReachable,
   type EnvironmentConnectReachability,
-} from "@t3tools/contracts/environmentHttp";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
-import { readTailscaleExitNode, type TailscaleExitNode } from "@t3tools/tailscale";
+} from "@aide/contracts/environmentHttp";
+import * as HostProcess from "@aide/shared/HostProcess";
+import { SpawnExecutableResolution } from "@aide/shared/shell";
+import { readTailscaleExitNode, type TailscaleExitNode } from "@aide/tailscale";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -110,14 +110,14 @@ export function classifyReachability(
     fix: string,
     hint: string | null = null,
   ): Unreachable => ({ status: "unreachable", checkedAt, cause, reason, hint, fix });
-  const restart = "Restart aide. If it stays, run `t3 connect` again.";
+  const restart = "Restart aide. If it stays, run `aide connect` again.";
 
   if (!facts.managedTunnelConfigured) {
-    // A running server reads the link `t3 connect` stores only at startup.
+    // A running server reads the link `aide connect` stores only at startup.
     return fail(
       "not_linked",
       "The server has not set up a remote relay tunnel.",
-      "Run `t3 connect`, then restart aide so it applies the link.",
+      "Run `aide connect`, then restart aide so it applies the link.",
     );
   }
   if (connector === null) {
@@ -163,7 +163,7 @@ export function classifyReachability(
   if (status === 502) {
     return fail(
       "origin_unreachable",
-      "The tunnel is up, but it cannot reach the T3 server on this machine.",
+      "The tunnel is up, but it cannot reach the aide server on this machine.",
       "Restart aide so the tunnel uses the port the server listens on.",
     );
   }
@@ -196,7 +196,7 @@ export function classifyReachability(
     return fail(
       "dns_failed",
       "The remote relay address no longer points to this machine's tunnel (Cloudflare error 1016). remote relay may have removed this environment.",
-      "Link this environment again. Turn remote relay off and on in Settings > Sharing & access, or run `t3 connect link` and then restart aide.",
+      "Link this environment again. Turn remote relay off and on in Settings > Sharing & access, or run `aide connect link` and then restart aide.",
     );
   }
   if (status !== null) {
@@ -315,7 +315,7 @@ const canOpenTcp = (host: string, port: number) =>
 
 export const TcpConnector = Context.Reference<
   (host: string, port: number) => Effect.Effect<boolean>
->("t3/cloud/ConnectReachability/TcpConnector", {
+>("aide/cloud/ConnectReachability/TcpConnector", {
   defaultValue: () => canOpenTcp,
 });
 
@@ -338,7 +338,7 @@ export class ConnectReachability extends Context.Service<
       tunnel: CheckedTunnel,
     ) => Effect.Effect<Option.Option<EnvironmentConnectReachability>>;
   }
->()("t3/cloud/ConnectReachability") {}
+>()("aide/cloud/ConnectReachability") {}
 
 const make = Effect.gen(function* () {
   const runtime = yield* ManagedEndpointRuntime.CloudManagedEndpointRuntime;
@@ -446,7 +446,7 @@ const make = Effect.gen(function* () {
       yield* awaitPublication(pid, hostname);
       // Like the relay's health check, a redirect is the endpoint's answer, never followed.
       const response = yield* httpClient
-        .get(`https://${hostname}/.well-known/t3/environment`, { acceptJson: true })
+        .get(`https://${hostname}/.well-known/aide/environment`, { acceptJson: true })
         .pipe(
           Effect.provideService(FetchHttpClient.RequestInit, { redirect: "manual" }),
           Effect.timeoutOption(ENDPOINT_REQUEST_TIMEOUT),

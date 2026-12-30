@@ -5,15 +5,15 @@ import {
   type McpServerConfig,
   type McpServerProjectOverride,
   type McpServerTransport,
-} from "@t3tools/contracts/agentTools";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
-import type { McpGatewayServer, McpGatewaySignOutInput } from "@t3tools/contracts/provider";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { McpStartupFailure, ServerProvider } from "@t3tools/contracts/server";
-import type { ServerSettings, ServerSettingsPatch } from "@t3tools/contracts/settings";
-import { isAgentMcpServerOff, isT3McpServer } from "@t3tools/shared/agentTools";
-import { fileDisplayName } from "@t3tools/shared/path";
+} from "@aide/contracts/agentTools";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
+import type { McpGatewayServer, McpGatewaySignOutInput } from "@aide/contracts/provider";
+import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { McpStartupFailure, ServerProvider } from "@aide/contracts/server";
+import type { ServerSettings, ServerSettingsPatch } from "@aide/contracts/settings";
+import { isAgentMcpServerOff, isAideMcpServer } from "@aide/shared/agentTools";
+import { fileDisplayName } from "@aide/shared/path";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, type Msg } from "gt-i18n";
 
@@ -170,7 +170,7 @@ export function mcpFailureSource(
       return projectId && transport ? { transport, projectId } : null;
     }
     case "agent":
-      return canDisable && !isT3McpServer(settings, name) ? "agent" : null;
+      return canDisable && !isAideMcpServer(settings, name) ? "agent" : null;
   }
 }
 
@@ -250,7 +250,7 @@ export function projectCheckouts(
 }
 
 /**
- * The gateway being off is stated once for the section, so rows still group by whether T3
+ * The gateway being off is stated once for the section, so rows still group by whether aide
  * holds a sign-in or can sign in once the gateway is on.
  */
 export function classifyMcpServerGroup(server: McpGatewayServer): McpServerGroup {
@@ -413,11 +413,11 @@ function sameVariables(found: McpServerTransport, saved: McpServerTransport): bo
 }
 
 /**
- * Added when T3 has the server at the same address and variables under the agent's name, or the
+ * Added when aide has the server at the same address and variables under the agent's name, or the
  * `-<n>` name an import picks when that one is taken; a different server sharing the name is still
  * offered.
  */
-export function isAgentMcpServerInT3(
+export function isAgentMcpServerInAide(
   server: AgentMcpServer,
   configs: Readonly<Record<string, McpServerConfig>>,
 ): boolean {
@@ -441,7 +441,7 @@ function sortAgentMcpServers(
 ): ReadonlyArray<AgentMcpServer> {
   const rank = (server: AgentMcpServer) => {
     if (server.transport === undefined) return 2;
-    return isAgentMcpServerInT3(server, configs) ? 1 : 0;
+    return isAgentMcpServerInAide(server, configs) ? 1 : 0;
   };
   return [...servers].sort(
     (left, right) => rank(left) - rank(right) || left.name.localeCompare(right.name),
@@ -470,7 +470,7 @@ export function agentMcpServerList(
   ];
   // An agent whose servers are gone falls back to all of them.
   const shown = agents.some((source) => source.driver === agentFilter) ? agentFilter : ALL_AGENTS;
-  // A disabled server may come from a file T3 doesn't read, such as a plugin's.
+  // A disabled server may come from a file aide doesn't read, such as a plugin's.
   const found = new Set((servers ?? []).map((server) => server.name));
   return {
     agents,

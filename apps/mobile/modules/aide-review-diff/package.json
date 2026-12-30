@@ -1,0 +1,17 @@
+{
+  "name": "@aide/mobile-review-diff-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "AideReviewDiffModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.aidereviewdiff.AideReviewDiffModule"
+      ]
+    }
+  }
+}

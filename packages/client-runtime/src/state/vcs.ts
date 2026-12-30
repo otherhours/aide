@@ -1,13 +1,13 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
 import type {
   VcsListRefsInput,
   VcsListRefsResult,
   VcsRefreshStatusResponse,
   VcsStatusResult,
   VcsStatusSubscriptionInput,
-} from "@t3tools/contracts/git";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
-import type { ServerConfig } from "@t3tools/contracts/server";
+} from "@aide/contracts/git";
+import { WS_METHODS } from "@aide/contracts/rpc";
+import type { ServerConfig } from "@aide/contracts/server";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

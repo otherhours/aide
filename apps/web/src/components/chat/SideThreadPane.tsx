@@ -1,23 +1,23 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
-import { formatSubagentDisplayTitle } from "@t3tools/client-runtime/state/subagent-display";
-import { selectLatestSubagentsByChildThread } from "@t3tools/client-runtime/state/thread-relationships";
+import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { sideThreadKindOf } from "@aide/client-runtime/side-thread";
+import { formatSubagentDisplayTitle } from "@aide/client-runtime/state/subagent-display";
+import { selectLatestSubagentsByChildThread } from "@aide/client-runtime/state/thread-relationships";
 import {
   normalizeSubagentStatus,
   reconcileProjectedSubagentWithShell,
-} from "@t3tools/client-runtime/state/thread-subagents";
+} from "@aide/client-runtime/state/thread-subagents";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestrationV2";
-import { threadContextRecord } from "@t3tools/shared/composerContextReferences";
-import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
+} from "@aide/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { isOrchestrationV2WorkActive } from "@aide/contracts/orchestrationV2";
+import { threadContextRecord } from "@aide/shared/composerContextReferences";
+import { deriveSubagentElapsedMs } from "@aide/shared/orchestrationTiming";
 import { T, useGT, useMessages } from "gt-react";
 import { ArrowLeftIcon, ArrowUpRightIcon, SquareIcon, Trash2Icon, XIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
@@ -157,7 +157,7 @@ export default function SideThreadPane(props: {
   const m = useMessages();
   const threadRef = scopeThreadRef(parentRef.environmentId, threadId);
   const poppedOut = useThreadPopout(threadRef) !== undefined;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- registers the parent panel as host in the panel store, and closes this side chat's find with its pane
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- registers the parent panel as host in the panel store, and closes this side chat's find with its pane
   useEffect(() => {
     // A popped-out thread is not shown here, so its panel actions stay its own.
     if (poppedOut) return;

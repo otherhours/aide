@@ -1,7 +1,7 @@
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import type {
   UsageLimitsReport,
   ProviderConsumeResetCreditInput,
@@ -10,16 +10,16 @@ import type {
   UsageLimitSourceAccount,
   UsageLimitSourceSnapshot,
   UsageLimitSourceSnapshots,
-} from "@t3tools/contracts/providerUsageLimits";
+} from "@aide/contracts/providerUsageLimits";
 import {
   type ServerProviderSlashCommand,
   type ServerProvider,
   isProviderAvailable,
-} from "@t3tools/contracts/server";
+} from "@aide/contracts/server";
 import {
   type ServerSettings,
   resolveProjectProviderInstanceEnabled,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 
 import * as DateTime from "effect/DateTime";
 

@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
 import { describe, expect, it } from "@effect/vitest";
 
 import { messageLinkTarget, threadLinkRef } from "./messageLinks.ts";
@@ -21,19 +21,19 @@ const known = (...refs: ReadonlyArray<ScopedThreadRef>) => ({
 
 describe("messageLinkTarget", () => {
   it("opens a thread route on the environment's own server as a thread", () => {
-    const origins = ["https://t3.example.com:8443/"];
+    const origins = ["https://aide.example.com:8443/"];
     expect(
-      messageLinkTarget("https://t3.example.com:8443/env-there/thread-1", false, origins),
+      messageLinkTarget("https://aide.example.com:8443/env-there/thread-1", false, origins),
     ).toMatchObject({ kind: "thread", link: { environmentId: there } });
     expect(
-      messageLinkTarget("https://t3.example.com:8443/api/environment", false, origins).kind,
+      messageLinkTarget("https://aide.example.com:8443/api/environment", false, origins).kind,
     ).toBe("web");
   });
 
   it("routes each kind of link a message can hold", () => {
     expect(
       [
-        "t3-thread://v2/env-there/thread-1",
+        "aide-thread://v2/env-there/thread-1",
         "https://aide.invalid/threads/env-there/thread-1",
         "https://github.com/otherhours/aide/pull/49508",
         "//example.com/docs",
@@ -42,7 +42,7 @@ describe("messageLinkTarget", () => {
         "mailto:hello@example.com",
         "/repo/src/http.ts:42",
         "src/http.ts",
-        "t3-settings://general",
+        "aide-settings://general",
         "/workflows?env=env-there&run=run-1",
         "/workflows?env=%20&run=run-1",
       ].map((href) => {

@@ -3,11 +3,11 @@ import {
   hasDefaultThreadSwipes,
   DEFAULT_THREAD_SWIPES,
   THREAD_SWIPE_ACTIONS,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@aide/client-runtime/state/thread-list";
 import { Menu } from "../../components/ui/Menu";
 import { SettingsRow } from "./components/SettingsRow";
 import { useAtomValue } from "@effect/atom-react";
-import { resolveThreadActivityTimestamp } from "@t3tools/client-runtime/state/thread-sort";
+import { resolveThreadActivityTimestamp } from "@aide/client-runtime/state/thread-sort";
 import {
   MOBILE_DEFAULT_STORED_LAYOUT,
   SIDEBAR_ROW_ITEMS,
@@ -25,13 +25,13 @@ import {
   type SidebarRowItemForm,
   type SidebarRowLayout,
   type SidebarRowToken,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@aide/client-runtime/thread-row-layout";
 import {
   previewThreads,
   seededPreviewRandom,
-} from "@t3tools/client-runtime/thread-row-preview-threads";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aide/client-runtime/thread-row-preview-threads";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useGT, useMessages } from "gt-react-native";
 import { useState, type ReactNode } from "react";
@@ -44,7 +44,7 @@ import { Button } from "../../components/ui/Button";
 import { ScreenScrollView } from "../../components/ui/ScreenScrollView";
 import { Sheet } from "../../components/ui/Sheet";
 import { cn } from "../../lib/cn";
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
+import { formatCompactRelativeTime } from "@aide/client-runtime/relative-time";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
 import { threadListEnvironmentsAtom } from "../../state/presentation";
 import { presentThreadPr } from "../../state/thread-pr-presentation";
@@ -90,13 +90,13 @@ function useSampleChipContent(): ThreadRowItemContent {
     title,
     titleClassName: "text-base text-foreground",
     project: {
-      title: "t3code",
-      projectIcon: { kind: "monogram", text: "T3", color: "blue" },
+      title: "aide",
+      projectIcon: { kind: "monogram", text: "aide", color: "blue" },
       workspaceRoot: null,
       faviconPath: null,
     },
-    projectDisplayName: "t3code",
-    branch: "t3/mobile-workflows",
+    projectDisplayName: "aide",
+    branch: "aide/mobile-workflows",
     isWorktree: true,
     issues: [{ displayKey: "#41" }, { displayKey: "#42" }],
     pr: presentThreadPr(
@@ -105,7 +105,7 @@ function useSampleChipContent(): ThreadRowItemContent {
         title,
         url: "https://example.com/pull/18642",
         baseRef: "main",
-        headRef: "t3/mobile-workflows",
+        headRef: "aide/mobile-workflows",
         state: "merged",
       },
       null,
@@ -172,8 +172,8 @@ function PictureChoice(props: {
           className={cn(
             "shrink",
             props.selected
-              ? "font-t3-bold text-foreground"
-              : "font-t3-medium text-foreground-muted",
+              ? "font-aide-bold text-foreground"
+              : "font-aide-medium text-foreground-muted",
           )}
         >
           {props.label}
@@ -314,7 +314,7 @@ export function SettingsThreadRowsRouteScreen() {
       >
         <View className="gap-2">
           <View className="flex-row items-center justify-between gap-2 px-2">
-            <Text textRole="footnote" className="font-t3-medium text-foreground-muted">
+            <Text textRole="footnote" className="font-aide-medium text-foreground-muted">
               {gt({ context: "sample of how thread rows look" })`Preview`}
             </Text>
             <Pressable
@@ -330,7 +330,7 @@ export function SettingsThreadRowsRouteScreen() {
                 size={13}
                 tintColorClassName="accent-primary-text"
               />
-              <Text className="text-sm font-t3-medium text-primary-text">
+              <Text className="text-sm font-aide-medium text-primary-text">
                 {gt({ context: "make a new random set of sample threads" })`Randomize`}
               </Text>
             </Pressable>
@@ -358,8 +358,8 @@ export function SettingsThreadRowsRouteScreen() {
                     className={cn(
                       "text-xs",
                       active
-                        ? "font-t3-bold text-foreground"
-                        : "font-t3-medium text-foreground-muted",
+                        ? "font-aide-bold text-foreground"
+                        : "font-aide-medium text-foreground-muted",
                     )}
                   >
                     {label}
@@ -455,7 +455,7 @@ export function SettingsThreadRowsRouteScreen() {
               style={{ opacity: ready ? 1 : 0.4 }}
             >
               <SymbolView name="plus" size={14} tintColorClassName="accent-primary-text" />
-              <Text className="font-t3-medium text-primary-text">
+              <Text className="font-aide-medium text-primary-text">
                 {gt({ context: "flexible empty space in a layout" })`Spacer`}
               </Text>
             </Pressable>
@@ -472,7 +472,7 @@ export function SettingsThreadRowsRouteScreen() {
           />
         </SettingsSection>
         <View className="gap-2">
-          <Text textRole="footnote" className="px-2 font-t3-medium text-foreground-muted">
+          <Text textRole="footnote" className="px-2 font-aide-medium text-foreground-muted">
             {gt`Row height`}
           </Text>
           <View className="flex-row gap-2.5">

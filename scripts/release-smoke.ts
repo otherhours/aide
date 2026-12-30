@@ -17,21 +17,21 @@ const workspaceFiles = [
   "apps/desktop/package.json",
   "apps/web/package.json",
   "apps/mobile/package.json",
-  "apps/mobile/modules/t3-highlights/package.json",
-  "apps/mobile/modules/t3-source-text/package.json",
-  "apps/mobile/modules/t3-review-diff/package.json",
-  "apps/mobile/modules/t3-terminal/package.json",
+  "apps/mobile/modules/aide-highlights/package.json",
+  "apps/mobile/modules/aide-source-text/package.json",
+  "apps/mobile/modules/aide-review-diff/package.json",
+  "apps/mobile/modules/aide-terminal/package.json",
   "apps/mobile-nitro/package.json",
-  "apps/mobile-nitro/Modules/T3Clerk/package.json",
-  "apps/mobile-nitro/Modules/T3Highlights/package.json",
-  "apps/mobile-nitro/Modules/T3Markdown/package.json",
-  "apps/mobile-nitro/Modules/T3Platform/package.json",
-  "apps/mobile-nitro/Modules/T3ReviewDiff/package.json",
-  "apps/mobile-nitro/Modules/T3Terminal/package.json",
-  "apps/mobile-nitro/Modules/T3UIKit/package.json",
-  "apps/mobile-nitro/Modules/T3Voice/package.json",
+  "apps/mobile-nitro/Modules/AideClerk/package.json",
+  "apps/mobile-nitro/Modules/AideHighlights/package.json",
+  "apps/mobile-nitro/Modules/AideMarkdown/package.json",
+  "apps/mobile-nitro/Modules/AidePlatform/package.json",
+  "apps/mobile-nitro/Modules/AideReviewDiff/package.json",
+  "apps/mobile-nitro/Modules/AideTerminal/package.json",
+  "apps/mobile-nitro/Modules/AideUIKit/package.json",
+  "apps/mobile-nitro/Modules/AideVoice/package.json",
   "apps/docs/package.json",
-  "oxlint-plugin-t3code/package.json",
+  "oxlint-plugin-aide/package.json",
   "packages/audio-cpp/package.json",
   "packages/client-runtime/package.json",
   "packages/contracts/package.json",
@@ -231,7 +231,7 @@ function assertMissing(path: string, message: string): void {
   }
 }
 
-const tempRoot = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-release-smoke-"));
+const tempRoot = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-release-smoke-"));
 
 try {
   NodeChildProcess.execFileSync(

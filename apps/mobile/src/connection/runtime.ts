@@ -1,12 +1,12 @@
-import * as ClientState from "@t3tools/client-runtime/state/client-state";
-import { Connection } from "@t3tools/client-runtime/connection";
-import { ClientCapabilities } from "@t3tools/client-runtime/platform";
-import { ShellSnapshotLoader } from "@t3tools/client-runtime/state/shell";
-import { PullRequestDiffLoader } from "@t3tools/client-runtime/state/pull-requests";
+import * as ClientState from "@aide/client-runtime/state/client-state";
+import { Connection } from "@aide/client-runtime/connection";
+import { ClientCapabilities } from "@aide/client-runtime/platform";
+import { ShellSnapshotLoader } from "@aide/client-runtime/state/shell";
+import { PullRequestDiffLoader } from "@aide/client-runtime/state/pull-requests";
 import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
-} from "@t3tools/client-runtime/state/threads";
+} from "@aide/client-runtime/state/threads";
 import { Platform } from "react-native";
 import * as Layer from "effect/Layer";
 import * as Atom from "effect/reactivity/Atom";
@@ -86,7 +86,7 @@ export const connectionAtomRuntime: Atom.AtomRuntime<
   Layer.Success<ConnectionLayerSource>,
   Layer.Error<ConnectionLayerSource>
 > = hotSwappableAtomRuntime({
-  id: "t3.mobile.connection-runtime",
+  id: "aide.mobile.connection-runtime",
   hotModule: typeof module === "undefined" ? undefined : module.hot,
   registry: appAtomRegistry,
   layer: layerConnection,

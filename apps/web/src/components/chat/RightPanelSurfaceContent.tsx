@@ -1,16 +1,16 @@
 import { useGT } from "gt-react";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { EditorId } from "@t3tools/contracts/editor";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { PreviewAnnotationPayload } from "@t3tools/contracts/ipc";
-import type { IssueTrackerKind } from "@t3tools/contracts/issue";
-import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import type { ProjectScript } from "@t3tools/contracts/project";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { EditorId } from "@aide/contracts/editor";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
+import type { IssueTrackerKind } from "@aide/contracts/issue";
+import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import type { ProjectScript } from "@aide/contracts/project";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@t3tools/contracts/threadPullRequest";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+} from "@aide/contracts/threadPullRequest";
+import { scopedThreadKey } from "@aide/client-runtime/environment";
 import { lazy, Suspense, useState } from "react";
 import { LinkedThreadPane } from "./LinkedThreadPane";
 import SideThreadPane from "./SideThreadPane";

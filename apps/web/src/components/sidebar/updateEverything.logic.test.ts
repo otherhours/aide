@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSelfUpdateCapability } from "@t3tools/contracts/environment";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ServerSelfUpdateCapability } from "@aide/contracts/environment";
+import { ProviderDriverKind } from "@aide/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -197,7 +197,7 @@ describe("collectChannelSwitchTargets", () => {
     ]);
     expect(targets.every((target) => target.targetDatabaseMigration === 69)).toBe(true);
     expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["newer-service", "run `t3 update --channel stable --allow-downgrade` there"],
+      ["newer-service", "run `aide update --channel stable --allow-downgrade` there"],
       [
         "new-service",
         "its database has changes 0.1.3 does not support yet; stay on Nightly until Stable has them",

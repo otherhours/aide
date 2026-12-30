@@ -1,11 +1,11 @@
 import {
   type SecretSettingDraft,
   settingSecretSources,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aide/client-runtime/secret-request";
 import {
   type SourceControlDefinition,
   sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@aide/client-runtime/source-control-clients";
 import {
   credentialDraft,
   credentialSummary,
@@ -14,10 +14,10 @@ import {
   settleCredential,
   type SourceControlCredential,
   sourceControlCredentials,
-} from "@t3tools/client-runtime/source-control-credentials";
+} from "@aide/client-runtime/source-control-credentials";
 
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { isSecretReference } from "@aide/contracts/settingsSecretValue";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

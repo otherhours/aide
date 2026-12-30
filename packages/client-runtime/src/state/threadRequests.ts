@@ -1,18 +1,18 @@
-import type { EnvironmentId, ThreadId, RuntimeRequestId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { EnvironmentId, ThreadId, RuntimeRequestId } from "@aide/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2RuntimeRequest,
   OrchestrationV2UserInputQuestion,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aide/contracts/orchestrationV2";
 import type {
   ProviderApprovalFullAccessOverride,
   ProviderApprovalOption,
   ProviderApprovalPushHooks,
   ProviderApprovalDecision,
   ProviderRequestKind,
-} from "@t3tools/contracts/providerPolicy";
+} from "@aide/contracts/providerPolicy";
 import * as Atom from "effect/reactivity/Atom";
 import { parseThreadKey, threadKey } from "./entities.ts";
 import {

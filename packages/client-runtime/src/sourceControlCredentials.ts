@@ -1,6 +1,6 @@
-import type { SecretReference } from "@t3tools/contracts/secretReference";
-import type { ServerSettings, ServerSettingsPatch } from "@t3tools/contracts/settings";
-import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
+import type { SecretReference } from "@aide/contracts/secretReference";
+import type { ServerSettings, ServerSettingsPatch } from "@aide/contracts/settings";
+import { isSecretReference } from "@aide/contracts/settingsSecretValue";
 import { type M, mSource, msg } from "gt-i18n";
 
 import { deriveProviderSettingsFields } from "./providerSettingsForm.ts";

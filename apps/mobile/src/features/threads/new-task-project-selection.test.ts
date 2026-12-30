@@ -1,7 +1,7 @@
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
 import { type HomeProjectScope } from "../home/homeThreadList";
 import {
   filterProjectScopes,
@@ -47,7 +47,7 @@ function makeProject(
 
 function makeScope(projects: ReadonlyArray<EnvironmentProject>): HomeProjectScope {
   return {
-    key: "github.com/t3tools/t3code",
+    key: "github.com/otherhours/aide",
     title: "aide",
     representative: projects[0]!,
     projects,
@@ -62,8 +62,8 @@ function makeScope(projects: ReadonlyArray<EnvironmentProject>): HomeProjectScop
 
 describe("getProjectScopeSelectionTarget", () => {
   it("prefers a connected copy of a project that spans environments", () => {
-    const mac = makeProject("t3code", "mac");
-    const server = makeProject("t3code", "server");
+    const mac = makeProject("aide", "mac");
+    const server = makeProject("aide", "server");
     const target = (connected: ReadonlyArray<string>, preferred: string | null = null) =>
       getProjectScopeSelectionTarget(
         makeScope([mac, server]),
@@ -108,17 +108,17 @@ describe("newTaskListEnvironmentId", () => {
 
 describe("resolveEnvironmentProjectMatch", () => {
   it("follows the same repository onto the target machine", () => {
-    const selected = makeProject("t3code", "mac", { repositoryKey: "github.com/t3tools/t3code" });
+    const selected = makeProject("aide", "mac", { repositoryKey: "github.com/otherhours/aide" });
     const target = [
-      makeProject("other", "server", { repositoryKey: "github.com/t3tools/other" }),
-      makeProject("t3code-clone", "server", { repositoryKey: "github.com/t3tools/t3code" }),
+      makeProject("other", "server", { repositoryKey: "github.com/aide/other" }),
+      makeProject("aide-clone", "server", { repositoryKey: "github.com/otherhours/aide" }),
     ];
     expect(resolveEnvironmentProjectMatch(target, selected)).toBe(target[1]);
     expect(isSameRepository(target[1]!, selected)).toBe(true);
   });
 
   it("keeps the folder of the repository on the target machine", () => {
-    const repositoryKey = "github.com/t3tools/t3code";
+    const repositoryKey = "github.com/otherhours/aide";
     const at = (id: string, environmentId: string, rootPath: string, folder: string) => {
       const project = makeProject(id, environmentId, {
         repositoryKey,
@@ -126,24 +126,24 @@ describe("resolveEnvironmentProjectMatch", () => {
       });
       return { ...project, repositoryIdentity: { ...project.repositoryIdentity!, rootPath } };
     };
-    const root = at("root", "server", "/srv/t3code", "");
-    const web = at("web", "server", "/srv/t3code", "/apps/web");
+    const root = at("root", "server", "/srv/aide", "");
+    const web = at("web", "server", "/srv/aide", "/apps/web");
 
     expect(
-      resolveEnvironmentProjectMatch([root, web], at("mine", "mac", "/work/t3code", "/apps/web")),
+      resolveEnvironmentProjectMatch([root, web], at("mine", "mac", "/work/aide", "/apps/web")),
     ).toBe(web);
-    expect(resolveEnvironmentProjectMatch([web, root], at("mine", "mac", "/work/t3code", ""))).toBe(
+    expect(resolveEnvironmentProjectMatch([web, root], at("mine", "mac", "/work/aide", ""))).toBe(
       root,
     );
     // Without that folder on the target, the repository's first project is still the match.
     expect(
-      resolveEnvironmentProjectMatch([root], at("mine", "mac", "/work/t3code", "/apps/web")),
+      resolveEnvironmentProjectMatch([root], at("mine", "mac", "/work/aide", "/apps/web")),
     ).toBe(root);
   });
 });
 
 describe("resolveDraftProjectSelection", () => {
-  const projects = [makeProject("t3code"), makeProject("t3code-2")];
+  const projects = [makeProject("aide"), makeProject("aide-2")];
   const draft = { incomingShareId: undefined, pickerClosed: false };
 
   it("selects the only logical project for shared content", () => {
@@ -166,7 +166,7 @@ describe("resolveDraftProjectSelection", () => {
 
   it("keeps the draft when the picker closes after a choice", () => {
     expect(
-      resolveDraftProjectSelection("environment:t3code-2", projects, [makeScope(projects)], {
+      resolveDraftProjectSelection("environment:aide-2", projects, [makeScope(projects)], {
         ...draft,
         pickerClosed: true,
       }),

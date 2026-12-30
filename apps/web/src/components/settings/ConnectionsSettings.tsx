@@ -6,10 +6,10 @@ import {
   isTailscaleHttpsEndpoint,
   resolveCurrentOriginPairingUrl,
   selectPairingEndpoint,
-} from "@t3tools/client-runtime/environment-access";
-import { errorDisplayMessage, thrownErrorMessage } from "@t3tools/client-runtime/errors";
+} from "@aide/client-runtime/environment-access";
+import { errorDisplayMessage, thrownErrorMessage } from "@aide/client-runtime/errors";
 
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import { Navigate, useLocation, useNavigate } from "@tanstack/react-router";
 import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";
@@ -23,18 +23,18 @@ import {
   AuthRelayReadScope,
   AuthRelayWriteScope,
   type AuthPairingCredentialResult,
-} from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { DesktopServerExposureState, DesktopWslState } from "@t3tools/contracts/ipc";
-import { allowsPreviewTunnel, isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
+} from "@aide/contracts/auth";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { DesktopServerExposureState, DesktopWslState } from "@aide/contracts/ipc";
+import { allowsPreviewTunnel, isManagedSettingPath } from "@aide/contracts/managedPolicy";
+import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { orderPinnedEnvironmentsFirst } from "@aide/client-runtime/state/presentation";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 
 import { isPinnedSectionBoundary } from "../../hooks/useEnvironmentPin";
@@ -100,7 +100,7 @@ import {
   supportsDesktopAppUpdate,
 } from "~/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { RemoveT3ConnectEnvironmentDialog } from "../clerk/RemoveT3ConnectEnvironmentDialog";
+import { RemoveRemoteRelayEnvironmentDialog } from "../clerk/RemoveRemoteRelayEnvironmentDialog";
 import { authEnvironment } from "~/state/auth";
 import { environmentCatalog } from "~/connection/catalog";
 import {
@@ -690,11 +690,11 @@ function ConnectionsSettingsContent({
 
   // Removing a remote relay route preserves account registration; use a separate dialog pointing to
   // deregistration.
-  const [pendingT3ConnectRemoval, setPendingT3ConnectRemoval] =
+  const [pendingRemoteRelayRemoval, setPendingRemoteRelayRemoval] =
     useState<EnvironmentPresentation | null>(null);
   const handleRemoveSavedBackend = async (environment: EnvironmentPresentation) => {
     if (environment.relayManaged && hasCloudPublicConfig()) {
-      setPendingT3ConnectRemoval(environment);
+      setPendingRemoteRelayRemoval(environment);
       return;
     }
     const confirmed = await requestConfirmDialog(
@@ -1765,14 +1765,14 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
         )}
       </SettingsSection>
       {hasCloudPublicConfig() ? (
-        <RemoveT3ConnectEnvironmentDialog
-          environmentLabel={pendingT3ConnectRemoval?.label ?? null}
-          environmentId={pendingT3ConnectRemoval?.environmentId ?? null}
-          onCancel={() => setPendingT3ConnectRemoval(null)}
+        <RemoveRemoteRelayEnvironmentDialog
+          environmentLabel={pendingRemoteRelayRemoval?.label ?? null}
+          environmentId={pendingRemoteRelayRemoval?.environmentId ?? null}
+          onCancel={() => setPendingRemoteRelayRemoval(null)}
           onConfirm={() => {
-            if (!pendingT3ConnectRemoval) return;
-            setPendingT3ConnectRemoval(null);
-            void removeSavedBackend(pendingT3ConnectRemoval);
+            if (!pendingRemoteRelayRemoval) return;
+            setPendingRemoteRelayRemoval(null);
+            void removeSavedBackend(pendingRemoteRelayRemoval);
           }}
         />
       ) : null}

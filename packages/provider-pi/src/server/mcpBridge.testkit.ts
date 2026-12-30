@@ -3,10 +3,10 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeModule from "node:module";
 import * as NodePath from "node:path";
 import * as NodeVM from "node:vm";
-import { PI_T3_MCP_EXTENSION_SOURCE } from "./mcpExtensionSource.ts";
+import { PI_AIDE_MCP_EXTENSION_SOURCE } from "./mcpExtensionSource.ts";
 
-// Only stub modules supplied by Pi and Node. A leftover T3 import must fail here.
-const source = NodeModule.stripTypeScriptTypes(PI_T3_MCP_EXTENSION_SOURCE)
+// Only stub modules supplied by Pi and Node. A leftover aide import must fail here.
+const source = NodeModule.stripTypeScriptTypes(PI_AIDE_MCP_EXTENSION_SOURCE)
   .replace(/^import [^;]+ from "(?:node:[^"]+|@earendil-works\/pi-coding-agent|typebox)";/gm, "")
   .replace("export default async function", "async function");
 export const mcpExtensionScript = new NodeVM.Script(`${source}\nt3McpExtension(pi)`);
@@ -76,7 +76,7 @@ export async function loadMcpBridge(
   const tools: RegisteredTool[] = [];
   const requests: Array<{ readonly method: string; readonly params?: unknown }> = [];
   let activeTools = ["read"];
-  let bridgeSourcePath = "/fixture/pi-t3-extension.ts";
+  let bridgeSourcePath = "/fixture/pi-aide-extension.ts";
   const transports: Array<{
     readonly url: string;
     readonly authorization: string;
@@ -104,11 +104,11 @@ export async function loadMcpBridge(
   await mcpExtensionScript.runInNewContext({
     process: {
       env: {
-        T3_MCP_BROWSER_TOOLS: options.browserToolsAvailable ? "1" : "0",
-        T3_MCP_URL: "http://fixture.invalid/mcp",
-        T3_MCP_BEARER_TOKEN: "fixture-token",
-        T3_PI_MCP_EXTENSION_PATH: "/fixture/pi-t3-extension.ts",
-        T3_PI_RUNTIME_MODE: options.runtimeMode,
+        AIDE_MCP_BROWSER_TOOLS: options.browserToolsAvailable ? "1" : "0",
+        AIDE_MCP_URL: "http://fixture.invalid/mcp",
+        AIDE_MCP_BEARER_TOKEN: "fixture-token",
+        AIDE_PI_MCP_EXTENSION_PATH: "/fixture/pi-aide-extension.ts",
+        AIDE_PI_RUNTIME_MODE: options.runtimeMode,
       },
     },
     AbortSignal,

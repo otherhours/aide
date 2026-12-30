@@ -1,6 +1,6 @@
-import type { ClientConnectionMethod, EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentAuthInvalidError } from "@t3tools/contracts/environmentHttp";
-import type { RelayProtectedError } from "@t3tools/contracts/relay";
+import type { ClientConnectionMethod, EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentAuthInvalidError } from "@aide/contracts/environmentHttp";
+import type { RelayProtectedError } from "@aide/contracts/relay";
 import type { ManagedRelayClientError } from "../relay/managedRelay.ts";
 import { msg } from "gt-i18n";
 import { dpopFailureText, relayProtectedErrorText } from "../relay/errorPresentation.ts";

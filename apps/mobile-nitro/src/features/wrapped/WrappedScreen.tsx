@@ -1,15 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
 import {
   connectableWrappedEnvironments,
   deduplicateWrappedEnvironments,
-  T3_WORDMARK_PATH,
+  AIDE_WORDMARK_PATH,
   WRAPPED_START as START,
   type WrappedMachineStatus,
-} from "@t3tools/client-runtime/state/wrapped";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { RelayClientEnvironmentRecord } from "@t3tools/contracts/relay";
-import { WRAPPED_MIN_PROMPTS, type WrappedReport } from "@t3tools/shared/wrappedReport";
+} from "@aide/client-runtime/state/wrapped";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { RelayClientEnvironmentRecord } from "@aide/contracts/relay";
+import { WRAPPED_MIN_PROMPTS, type WrappedReport } from "@aide/shared/wrappedReport";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 import { useEffect, useState } from "react";
@@ -42,7 +42,7 @@ const MARK = 230;
 const HORIZON = Math.round(MARK * 0.6034);
 
 // The mark is 94.4 wide and 57 tall, so this square holds it and two thirds of its reflection.
-const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="15.5309 37 94.3941 94.3941"><path fill="${START.accent}" d="${T3_WORDMARK_PATH}"/><path fill="${START.accent}" transform="matrix(1 0 0 -1 0 187.92)" d="${T3_WORDMARK_PATH}"/></svg>`;
+const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="15.5309 37 94.3941 94.3941"><path fill="${START.accent}" d="${AIDE_WORDMARK_PATH}"/><path fill="${START.accent}" transform="matrix(1 0 0 -1 0 187.92)" d="${AIDE_WORDMARK_PATH}"/></svg>`;
 
 /** The app's button in the slide's colors. */
 function SlideButton(props: {
@@ -69,8 +69,8 @@ function SlideButton(props: {
   );
 }
 
-/** The T3 on its own reflection. */
-function T3Reflection() {
+/** The aide on its own reflection. */
+function AideReflection() {
   const [image] = useState(
     () => new ImageLoader(() => rasterizeSvg(MARK_SVG, MARK * 3), { allowCaching: true }),
   );
@@ -231,7 +231,7 @@ export function WrappedScreen() {
                 {isTooFew ? m(msg("Not enough prompts.")) : m(msg("Your year in aide."))}
               </Text>
               <View layout={{ height: 18 }} />
-              <T3Reflection />
+              <AideReflection />
               <View layout={{ gap: 6, paddingTop: 18 }}>
                 {machines.map((machine) => (
                   <View

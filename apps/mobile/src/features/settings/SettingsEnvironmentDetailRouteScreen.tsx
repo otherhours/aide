@@ -6,24 +6,24 @@ import {
   connectionRoutes,
   type EnvironmentPresentation,
   hostFreezeNotice,
-} from "@t3tools/client-runtime/connection";
+} from "@aide/client-runtime/connection";
 import {
   environmentDraftAtom,
   renamingAtom,
   savingNameAtom,
-} from "@t3tools/client-runtime/environment-editing";
-import { environmentNameToSave } from "@t3tools/client-runtime/environment-identity";
+} from "@aide/client-runtime/environment-editing";
+import { environmentNameToSave } from "@aide/client-runtime/environment-identity";
 import {
   ENVIRONMENT_ACTIONS,
   type EnvironmentNote,
   environmentPageActions,
-} from "@t3tools/client-runtime/environment-page";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { firstSentence } from "@t3tools/client-runtime/provider-page-text";
-import { AuthAccessReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/environment-page";
+import { offersLinkedEnvironments } from "@aide/client-runtime/link-request";
+import { firstSentence } from "@aide/client-runtime/provider-page-text";
+import { AuthAccessReadScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import { T, useGT, useMessages } from "gt-react-native";
 import { type ReactNode, useRef, useState } from "react";
 import { Keyboard, type ViewInstance } from "react-native";

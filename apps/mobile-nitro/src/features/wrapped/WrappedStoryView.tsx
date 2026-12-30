@@ -1,12 +1,12 @@
-import { wrappedWebDocument } from "@t3tools/client-runtime/state/wrapped";
-import type { WrappedReport } from "@t3tools/shared/wrappedReport";
+import { wrappedWebDocument } from "@aide/client-runtime/state/wrapped";
+import type { WrappedReport } from "@aide/shared/wrappedReport";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 import { View } from "nitro-ui-renderer";
 import { useEffect, useMemo, useState } from "react";
 
 import { useLocale, useMessages } from "../../i18n/messages.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { aidePlatform } from "../../platform/native.ts";
 import { ActivityIndicator } from "../../ui/ActivityIndicator.tsx";
 import { decodeDataImageUri } from "../../ui/dataImageUri.ts";
 import { alert, shareBase64File } from "../../ui/uikit.ts";
@@ -90,7 +90,7 @@ export function WrappedStoryView(props: {
     try {
       const bytes = decodeDataImageUri(dataUrl);
       if (bytes === null) throw new Error("The card is not an image");
-      const platform = t3Platform();
+      const platform = aidePlatform();
       await platform.writeCacheFileBytes(PNG_CACHE_PATH, bytes);
       const url = await platform.copyCacheFile(PNG_CACHE_PATH, PNG_COPY_PATH);
       await saveMediaUrlToLibrary(url, { name, mimeType: "image/png" }, m);

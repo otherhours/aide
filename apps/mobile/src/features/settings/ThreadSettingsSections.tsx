@@ -1,15 +1,15 @@
-import { backgroundCompactionDescription } from "@t3tools/client-runtime/contract-labels";
+import { backgroundCompactionDescription } from "@aide/client-runtime/contract-labels";
 import {
   hiddenSettingInUse,
   hiddenSettingsTitle,
   hiddenSettingsVisible,
-} from "@t3tools/client-runtime/hidden-settings";
+} from "@aide/client-runtime/hidden-settings";
 import { T, useGT, useMessages } from "gt-react-native";
 import { Button } from "../../components/ui/Button";
 import { Notice } from "../../components/ui/Notice";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import { type ServerSettingsPatch, DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { AuthSettingsWriteScope } from "@aide/contracts/auth";
+import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
+import { type ServerSettingsPatch, DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
 import { useEnvironmentsWithScope } from "../../state/session";
 import { AutoSettleDaysField } from "./components/AutoSettleDaysField";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
@@ -19,8 +19,8 @@ import type { ComponentProps } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { settingSwitch } from "@t3tools/client-runtime/scoped-switch";
-import { supportsSharedSettingsSync } from "@t3tools/client-runtime/state/shared-settings";
+import { settingSwitch } from "@aide/client-runtime/scoped-switch";
+import { supportsSharedSettingsSync } from "@aide/client-runtime/state/shared-settings";
 import { AppText as Text } from "../../components/ui/AppText";
 import { ScopedSwitchRow } from "../../components/ui/ScopedSwitchRow";
 import { useEnvironments } from "../../state/environments";

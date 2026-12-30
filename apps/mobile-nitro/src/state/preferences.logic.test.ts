@@ -1,7 +1,7 @@
-import { getThemeColorsForAppearance, T3_CHAT_THEME } from "@t3tools/shared/themePalettes";
+import { getThemeColorsForAppearance, PLUM_THEME } from "@aide/shared/themePalettes";
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 
 import {
   decodePreferences,
@@ -10,7 +10,7 @@ import {
   resolveAppearance,
 } from "./preferences.logic.ts";
 
-const T3_CHAT_DARK = getThemeColorsForAppearance(T3_CHAT_THEME, "dark")!;
+const PLUM_DARK = getThemeColorsForAppearance(PLUM_THEME, "dark")!;
 
 describe("decodePreferences", () => {
   it("defaults a missing or unreadable file", () => {
@@ -54,7 +54,7 @@ describe("decodePreferences", () => {
       lightThemeId: "grove",
       darkThemeId: "custom:mine",
       customThemes: [
-        { id: "mine", label: "Mine", appearance: "dark", colors: T3_CHAT_DARK, managed: true },
+        { id: "mine", label: "Mine", appearance: "dark", colors: PLUM_DARK, managed: true },
       ],
       toolCallVisibility: "hideSuccessful",
       fontId: "dm-sans",
@@ -70,7 +70,7 @@ describe("decodePreferences", () => {
       reviewDefaultSection: "latest-turn",
       composerEnterBehavior: "newline",
       projectGroupingMode: "repository_path",
-      threadListFilters: { environmentId: null, projectKey: "repo:github.com/t3/code" },
+      threadListFilters: { environmentId: null, projectKey: "repo:github.com/aide/code" },
       threadSearchHistory: ["flaky deploy", "sidebar"],
       pullRequestListFilters: {
         environmentId: null,
@@ -137,7 +137,7 @@ describe("decodePreferences", () => {
       threadRowLayoutSetAt: "2026-11-30T10:00:00.000Z",
       connectionTracesEnabled: false,
       threadListWorkingShelfExpanded: true,
-      threadListCollapsedProjectFolders: ["repo:github.com/t3/code"],
+      threadListCollapsedProjectFolders: ["repo:github.com/aide/code"],
       threadListToggledGroups: ["group-1", "settled:group-2"],
       threadListSnoozedShelfExpanded: true,
       threadListSettledShelfExpanded: false,

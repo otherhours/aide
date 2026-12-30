@@ -4,7 +4,7 @@ import {
   mergeRestoredReviewDrafts,
   pullRequestReviewKey,
   type ReviewDraft,
-} from "@t3tools/client-runtime/pull-request-review-drafts";
+} from "@aide/client-runtime/pull-request-review-drafts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
@@ -13,7 +13,7 @@ import { useEffect } from "react";
 import { m as mNow } from "../i18n/messages.ts";
 import { onAppStateChange } from "../platform/deviceSignals.ts";
 import { readDocumentFileMovedFromCache } from "../platform/documentFile.ts";
-import { t3Platform } from "../platform/native.ts";
+import { aidePlatform } from "../platform/native.ts";
 import { appAtomRegistry } from "./registry.ts";
 
 /** apps/mobile's usePullRequestReviewDraft store, kept as a documents file. */
@@ -35,7 +35,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let saved: Readonly<Record<string, ReviewDraft>> | undefined;
 
 function load() {
-  loading ??= readDocumentFileMovedFromCache(t3Platform(), DRAFTS_FILE)
+  loading ??= readDocumentFileMovedFromCache(aidePlatform(), DRAFTS_FILE)
     .then((raw) => {
       saved = decodeReviewDrafts(raw);
       const typed = appAtomRegistry.get(state).drafts;
@@ -68,7 +68,7 @@ function flush(): Promise<boolean> {
       ),
     );
     try {
-      await t3Platform().writeDocumentFile(DRAFTS_FILE, JSON.stringify({ version: 1, drafts }));
+      await aidePlatform().writeDocumentFile(DRAFTS_FILE, JSON.stringify({ version: 1, drafts }));
       saved = current.drafts;
       if (appAtomRegistry.get(state).error !== null)
         appAtomRegistry.set(state, { ...appAtomRegistry.get(state), error: null });

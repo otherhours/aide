@@ -1,9 +1,9 @@
 import {
   isCompactionCommandMessage,
   isDelegatedAppThread,
-} from "@t3tools/contracts/orchestrationV2";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@t3tools/shared/composerContextReferences";
-import { causeErrorTag } from "@t3tools/shared/observability";
+} from "@aide/contracts/orchestrationV2";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@aide/shared/composerContextReferences";
+import { causeErrorTag } from "@aide/shared/observability";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import type * as Scope from "effect/Scope";

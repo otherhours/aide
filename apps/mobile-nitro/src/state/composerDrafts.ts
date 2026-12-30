@@ -5,30 +5,30 @@ import {
   ProjectId,
   ThreadId,
   type RunId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/baseSchemas";
 import {
   COMPOSER_CONTEXT_MAX_RECORDS,
   OrchestrationMessageContext,
   type ComposerContextRecord,
-} from "@t3tools/contracts/composerContext";
-import { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@aide/contracts/composerContext";
+import { ThreadGroup } from "@aide/contracts/orchestrationV2";
+import { ModelSelection } from "@aide/contracts/modelSelection";
+import { RuntimeMode } from "@aide/contracts/providerPolicy";
 import {
   mergeSavedDraftAttachments,
   readSavedDrafts,
   UnreadableSavedDraft,
-} from "@t3tools/client-runtime/state/saved-drafts";
+} from "@aide/client-runtime/state/saved-drafts";
 import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aide/shared/composerContextReferences";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 
 import { readDocumentFileMovedFromCache } from "../platform/documentFile.ts";
-import { t3Platform } from "../platform/native.ts";
+import { aidePlatform } from "../platform/native.ts";
 import {
   discardAttachmentFiles,
   keepAttachmentFiles,
@@ -154,7 +154,7 @@ function unreadableFiles(draft: UnreadableSavedDraft["draft"]) {
 }
 
 function load() {
-  loading ??= readDocumentFileMovedFromCache(t3Platform(), DRAFTS_FILE)
+  loading ??= readDocumentFileMovedFromCache(aidePlatform(), DRAFTS_FILE)
     .catch(() => undefined)
     .then((raw) => {
       const document = raw === undefined ? undefined : decodeDocument(raw);
@@ -237,7 +237,7 @@ function save() {
               ],
         ),
       );
-      return t3Platform()
+      return aidePlatform()
         .writeDocumentFile(
           DRAFTS_FILE,
           encodeDocument({

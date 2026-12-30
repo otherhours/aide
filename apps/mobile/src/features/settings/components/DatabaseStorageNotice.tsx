@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { databaseReclaimMinutes, type DatabaseStorageStatus } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { databaseReclaimMinutes, type DatabaseStorageStatus } from "@aide/contracts/settings";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 

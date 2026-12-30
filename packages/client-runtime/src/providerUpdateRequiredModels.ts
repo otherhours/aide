@@ -1,7 +1,7 @@
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { foldSearchText } from "@t3tools/shared/path";
-import { compareSemverVersions, parseSemver } from "@t3tools/shared/semver";
+import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
+import type { ServerProvider } from "@aide/contracts/server";
+import { foldSearchText } from "@aide/shared/path";
+import { compareSemverVersions, parseSemver } from "@aide/shared/semver";
 import { mSource, msg, select, part } from "gt-i18n";
 import { formatConjunctionList } from "./listFormat.ts";
 import type { M } from "gt-i18n";

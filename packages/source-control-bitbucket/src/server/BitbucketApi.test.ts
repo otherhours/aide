@@ -1,5 +1,5 @@
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { SecretProviderId } from "@aide/contracts/secretReference";
+import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
 import { assert, it, vi } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -16,9 +16,9 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
-import type * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import type * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 
@@ -37,7 +37,7 @@ const bitbucketPullRequest = {
   source: {
     branch: { name: "feature/source-control" },
     repository: {
-      full_name: "octocat/t3code",
+      full_name: "octocat/aide",
       workspace: { slug: "octocat" },
     },
   },
@@ -147,9 +147,9 @@ function makeLayer(input: {
       ConfigProvider.layer(
         ConfigProvider.fromEnv({
           env: input.env ?? {
-            T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0",
-            T3CODE_BITBUCKET_EMAIL: "user@example.com",
-            T3CODE_BITBUCKET_API_TOKEN: "token",
+            AIDE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0",
+            AIDE_BITBUCKET_EMAIL: "user@example.com",
+            AIDE_BITBUCKET_API_TOKEN: "token",
           },
         }),
       ),
@@ -186,7 +186,7 @@ it.effect("parses pull request responses from the Bitbucket REST API", () => {
       state: "open",
       updatedAt: Option.some(DateTime.makeUnsafe("2026-01-02T00:00:00.000Z")),
       isCrossRepository: true,
-      headRepositoryNameWithOwner: "octocat/t3code",
+      headRepositoryNameWithOwner: "octocat/aide",
       headRepositoryOwnerLogin: "octocat",
     });
     assert.strictEqual(
@@ -281,11 +281,11 @@ it.effect("adds a fork remote with the protocol of the URL origin fetches from",
           ? bitbucketPullRequest
           : {
               ...repositoryJson,
-              full_name: "octocat/t3code",
+              full_name: "octocat/aide",
               links: {
                 clone: [
-                  { name: "https", href: "https://bitbucket.org/octocat/t3code.git" },
-                  { name: "ssh", href: "git@bitbucket.org:octocat/t3code.git" },
+                  { name: "https", href: "https://bitbucket.org/octocat/aide.git" },
+                  { name: "ssh", href: "git@bitbucket.org:octocat/aide.git" },
                 ],
               },
             },
@@ -297,7 +297,7 @@ it.effect("adds a fork remote with the protocol of the URL origin fetches from",
     assert.deepStrictEqual(git.ensureRemote.mock.calls[0]?.[0], {
       cwd: "/repo",
       preferredName: "octocat",
-      url: "https://bitbucket.org/octocat/t3code.git",
+      url: "https://bitbucket.org/octocat/aide.git",
     });
   }).pipe(Effect.provide(layer));
 });
@@ -326,7 +326,7 @@ it.effect.each([false, true])(
                   baseUrl: "https://bitbucket.org",
                 },
                 remoteName: "upstream",
-                remoteUrl: "git@bitbucket.org:PingDotGG/T3Code.git",
+                remoteUrl: "git@bitbucket.org:otherhours/aide.git",
               },
             }
           : {}),
@@ -480,8 +480,8 @@ it.effect("sends a self-hosted Bitbucket remote nowhere unless an API base url i
       remoteUrl,
     };
     const cloudEnv = {
-      T3CODE_BITBUCKET_EMAIL: "user@example.com",
-      T3CODE_BITBUCKET_API_TOKEN: "t",
+      AIDE_BITBUCKET_EMAIL: "user@example.com",
+      AIDE_BITBUCKET_API_TOKEN: "t",
     };
     const response = (request: HttpClientRequest.HttpClientRequest) =>
       Response.json(request.url.endsWith("/branching-model") ? {} : repositoryJson);
@@ -649,7 +649,7 @@ it.effect("creates pull requests using the official REST payload shape", () => {
       description: "PR body",
       source: {
         branch: { name: "feature/provider" },
-        repository: { full_name: "owner/t3code" },
+        repository: { full_name: "owner/aide" },
       },
       destination: {
         branch: { name: "main" },
@@ -776,15 +776,15 @@ it.effect("keeps Bitbucket response bodies out of checkout diagnostics", () => {
 it.effect("checks out fork pull requests through an ensured fork remote", () => {
   const { git, layer } = makeLayer({
     response: (request) => {
-      if (request.url.endsWith("/repositories/octocat/t3code")) {
+      if (request.url.endsWith("/repositories/octocat/aide")) {
         return Response.json({
           ...repositoryJson,
-          full_name: "octocat/t3code",
+          full_name: "octocat/aide",
           links: {
-            html: { href: "https://bitbucket.org/octocat/t3code" },
+            html: { href: "https://bitbucket.org/octocat/aide" },
             clone: [
-              { name: "https", href: "https://bitbucket.org/octocat/t3code.git" },
-              { name: "ssh", href: "git@bitbucket.org:octocat/t3code.git" },
+              { name: "https", href: "https://bitbucket.org/octocat/aide.git" },
+              { name: "ssh", href: "git@bitbucket.org:octocat/aide.git" },
             ],
           },
         });
@@ -794,7 +794,7 @@ it.effect("checks out fork pull requests through an ensured fork remote", () => 
         source: {
           branch: { name: "main" },
           repository: {
-            full_name: "octocat/t3code",
+            full_name: "octocat/aide",
             workspace: { slug: "octocat" },
           },
         },
@@ -813,23 +813,23 @@ it.effect("checks out fork pull requests through an ensured fork remote", () => 
     assert.deepStrictEqual(git.ensureRemote.mock.calls[0]?.[0], {
       cwd: "/repo",
       preferredName: "octocat",
-      url: "git@bitbucket.org:octocat/t3code.git",
+      url: "git@bitbucket.org:octocat/aide.git",
     });
     assert.deepStrictEqual(git.fetchRemoteBranch.mock.calls[0]?.[0], {
       cwd: "/repo",
       remoteName: "octocat",
       remoteBranch: "main",
-      localBranch: "t3code/pr-42/main",
+      localBranch: "aide/pr-42/main",
     });
     assert.deepStrictEqual(git.setBranchUpstream.mock.calls[0]?.[0], {
       cwd: "/repo",
-      branch: "t3code/pr-42/main",
+      branch: "aide/pr-42/main",
       remoteName: "octocat",
       remoteBranch: "main",
     });
     assert.deepStrictEqual(git.switchRef.mock.calls[0]?.[0], {
       cwd: "/repo",
-      refName: "t3code/pr-42/main",
+      refName: "aide/pr-42/main",
     });
   }).pipe(Effect.provide(layer));
 });
@@ -919,7 +919,7 @@ it.effect.each([401, 403] as const)(
   "reports anonymous HTTP %s as authentication required without pausing public reads",
   (status) => {
     const { execute, layer } = makeLayer({
-      env: { T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { AIDE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.url.endsWith("/public")
           ? Response.json({ id: 42 })
@@ -969,7 +969,7 @@ it.effect(
   "pauses background reads after an anonymous 429 and keeps the authentication error",
   () => {
     const { execute, layer } = makeLayer({
-      env: { T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { AIDE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.url.endsWith("/public")
           ? Response.json({ id: 42 })
@@ -1021,7 +1021,7 @@ it.effect.each([false, true])(
   "uses the saved token during an anonymous pause (credentialed rate limit: %s)",
   (credentialedRateLimit) => {
     const { execute, layer } = makeLayer({
-      env: { T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { AIDE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.headers.authorization === undefined
           ? new Response(null, { status: 429, headers: { "retry-after": "60" } })

@@ -3,15 +3,15 @@ import {
   getProviderUpdatedDescription,
   type ProviderUpdateCandidate,
   providerUpdateTargets,
-} from "@t3tools/client-runtime/provider-update-all";
+} from "@aide/client-runtime/provider-update-all";
 import {
   getProviderRestartNotice,
   isProviderUpdateActive,
-} from "@t3tools/client-runtime/provider-update";
-import { formatConjunctionList } from "@t3tools/client-runtime/list-format";
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/provider-update";
+import { formatConjunctionList } from "@aide/client-runtime/list-format";
+import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
+import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { ServerProvider } from "@aide/contracts/server";
 import { getLocale, mSource, msg, plural, part } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";

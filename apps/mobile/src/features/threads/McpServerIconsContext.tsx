@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ToolActivityIcon } from "@t3tools/contracts/providerRuntime";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ToolActivityIcon } from "@aide/contracts/providerRuntime";
 import { useAtomValue } from "@effect/atom-react";
 import { createContext, type ReactNode, use } from "react";
 
@@ -37,7 +37,7 @@ export function McpServerIconsProvider({
 }
 
 /**
- * The icon T3 found for the MCP server a tool call came from, when T3 serves that server.
+ * The icon aide found for the MCP server a tool call came from, when aide serves that server.
  * `sourceKey` is the call's `toolSource.key`, such as `mcp:axiom`.
  */
 export function useMcpServerIcon(sourceKey: string | undefined): ToolActivityIcon | undefined {

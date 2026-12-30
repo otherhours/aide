@@ -1,11 +1,11 @@
 import { assert, describe, it } from "@effect/vitest";
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
+import { SecretProviderId } from "@aide/contracts/secretReference";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import type * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@aide/shared/HostProcess";
+import type * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
 
 import * as GitCafeCredentials from "./GitCafeCredentials.ts";
 

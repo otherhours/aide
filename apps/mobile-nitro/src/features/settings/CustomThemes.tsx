@@ -1,18 +1,18 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import {
   copyOfInstalledTheme,
   MAX_THEME_FILE_BYTES,
   readMobileThemeImport,
   withMobileTheme,
-} from "@t3tools/client-runtime/theme-editor";
-import { customThemesPatch } from "@t3tools/shared/mobileTheme";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+} from "@aide/client-runtime/theme-editor";
+import { customThemesPatch } from "@aide/shared/mobileTheme";
+import type { ThemeDefinition } from "@aide/shared/themePalettes";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { aidePlatform } from "../../platform/native.ts";
 import type { SettingsRoutes } from "../../routes.ts";
 import { pickTextFile } from "../../state/composerAttachments.ts";
 import { readPreferences, savePreferences } from "../../state/preferences.ts";
@@ -123,7 +123,7 @@ async function addThemeFrom(source: "file" | "clipboard") {
       if (file !== null) await addTheme(file.text, file.name);
       return;
     }
-    const text = (await t3Platform().pastedText()) ?? "";
+    const text = (await aidePlatform().pastedText()) ?? "";
     if (text.trim() === "") {
       void showAlert(mNow(msg("Nothing to paste")), mNow(msg("Copy a theme’s JSON first.")));
       return;

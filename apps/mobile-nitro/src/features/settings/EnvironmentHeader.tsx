@@ -4,12 +4,12 @@ import {
   iconPickerAnchor,
   iconPickerAtom,
   renamingAtom,
-} from "@t3tools/client-runtime/environment-editing";
-import { environmentPageLine } from "@t3tools/client-runtime/environment-page";
-import type { EnvironmentTone } from "@t3tools/client-runtime/environment-page";
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/environment-editing";
+import { environmentPageLine } from "@aide/client-runtime/environment-page";
+import type { EnvironmentTone } from "@aide/client-runtime/environment-page";
+import { MACHINE_SYMBOLS } from "@aide/client-runtime/machine-symbols";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import { msg } from "gt-i18n";
 import { Text, TextInput, View, type ViewRef } from "nitro-ui-renderer";
 import { useLayoutEffect, useRef } from "react";

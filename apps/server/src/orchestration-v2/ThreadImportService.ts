@@ -4,19 +4,19 @@ import {
   ProjectId,
   ThreadId,
   type RunId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
   OrchestrationV2LinkOrigin,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aide/contracts/orchestrationV2";
 import {
   threadMoveMessageId,
   type OrchestratorMcpFailure,
   type OrchestratorMcpThreadImportInput,
   type OrchestratorMcpThreadImportResult,
-} from "@t3tools/contracts/orchestratorMcp";
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@aide/contracts/orchestratorMcp";
+import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -104,7 +104,7 @@ export class ThreadImportService extends Context.Service<
       ThreadImportError | OrchestratorMcpFailure
     >;
   }
->()("t3/orchestration-v2/ThreadImportService") {}
+>()("aide/orchestration-v2/ThreadImportService") {}
 
 /** The thread an import of `source` creates here, the same on every retry. */
 export const importedThreadId = (

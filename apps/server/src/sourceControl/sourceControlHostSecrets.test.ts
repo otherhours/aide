@@ -1,8 +1,8 @@
 import { assert, it } from "@effect/vitest";
-import { DeviceHostId } from "@t3tools/contracts/device";
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
+import { DeviceHostId } from "@aide/contracts/device";
+import { SecretProviderId } from "@aide/contracts/secretReference";
+import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 
 import {

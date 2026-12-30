@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ProjectReadFileResult } from "@t3tools/contracts/project";
-import { fileContentRevision } from "@t3tools/shared/fileContentRevision";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ProjectReadFileResult } from "@aide/contracts/project";
+import { fileContentRevision } from "@aide/shared/fileContentRevision";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 const registryTasks = vi.hoisted(() => new Set<() => void>());

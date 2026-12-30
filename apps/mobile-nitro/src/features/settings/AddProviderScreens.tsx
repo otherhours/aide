@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { environmentFormProblem } from "@t3tools/client-runtime/environment-form";
+import { environmentFormProblem } from "@aide/client-runtime/environment-form";
 import {
   applyNewProviderInstance,
   chooseAcpAgent,
@@ -25,9 +25,9 @@ import {
   updateNewProvider,
   updateNewProviderSecret,
   updateNewProviderText,
-} from "@t3tools/client-runtime/new-provider";
-import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
-import { acpAgentChoices, acpAgentSearchKey } from "@t3tools/client-runtime/acp-agents";
+} from "@aide/client-runtime/new-provider";
+import { normalizeProviderAccentColor } from "@aide/client-runtime/state/provider-instance-display";
+import { acpAgentChoices, acpAgentSearchKey } from "@aide/client-runtime/acp-agents";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

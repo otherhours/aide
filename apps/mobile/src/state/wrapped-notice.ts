@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { createHasWrappedYearAtom } from "@t3tools/client-runtime/state/wrapped-notice";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { createHasWrappedYearAtom } from "@aide/client-runtime/state/wrapped-notice";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { environmentCatalog } from "../connection/catalog";

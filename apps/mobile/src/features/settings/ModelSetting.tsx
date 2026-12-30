@@ -8,8 +8,8 @@ import {
   textGenerationConfig,
   UNSET_MODEL_LABELS,
   unsetModelSetting,
-} from "@t3tools/client-runtime/settings-models";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aide/client-runtime/settings-models";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
 import { useGT, useMessages } from "gt-react-native";
 import * as Equal from "effect/Equal";
 import { useRef, useState } from "react";

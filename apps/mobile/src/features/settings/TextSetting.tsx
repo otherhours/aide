@@ -3,7 +3,7 @@ import {
   TEXT_SETTINGS,
   type TextSettingKey,
   textSettingValue,
-} from "@t3tools/client-runtime/settings-text";
+} from "@aide/client-runtime/settings-text";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Keyboard } from "react-native";

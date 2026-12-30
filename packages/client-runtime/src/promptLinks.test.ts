@@ -1,7 +1,7 @@
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
-import { buildNewThreadLink } from "@t3tools/shared/promptLinks";
+import type { RepositoryIdentity } from "@aide/contracts/environment";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import { buildNewThreadLink } from "@aide/shared/promptLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -138,11 +138,11 @@ describe("parseNewThreadLink", () => {
   });
 
   it("reads a pull request by GitHub short form or by any known host's URL", () => {
-    const t3code = { repository: github("otherhours/aide"), number: 42 };
+    const aide = { repository: github("otherhours/aide"), number: 42 };
     for (const [pr, pullRequest] of [
-      ["otherhours/aide/42", t3code],
-      ["otherhours/aide#42", t3code],
-      ["https://github.com/otherhours/aide/pull/42/files", t3code],
+      ["otherhours/aide/42", aide],
+      ["otherhours/aide#42", aide],
+      ["https://github.com/otherhours/aide/pull/42/files", aide],
       [
         "https://bitbucket.org/atlassian/python-bitbucket/pull-requests/7/overview",
         {
@@ -222,7 +222,7 @@ describe("findPromptLinkProjects", () => {
     const projects = [
       {
         id: "fork",
-        repositoryIdentity: identity("github.com/otherhours/aide", "github.com/me/t3code"),
+        repositoryIdentity: identity("github.com/otherhours/aide", "github.com/me/aide"),
       },
       { id: "none", repositoryIdentity: null },
       {
@@ -230,13 +230,13 @@ describe("findPromptLinkProjects", () => {
         archivedAt: "2026-12-01T00:00:00.000Z",
         repositoryIdentity: identity("github.com/otherhours/aide"),
       },
-      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/T3Code") },
+      { id: "recent", repositoryIdentity: identity("github.com/otherhours/aide") },
       { id: "older", repositoryIdentity: identity("github.com/otherhours/aide") },
     ];
     const ids = (path: string) =>
       findPromptLinkProjects(projects, github(path)).map((project) => project.id);
     expect(ids("otherhours/aide")).toEqual(["recent", "older"]);
-    expect(ids("me/t3code")).toEqual(["fork"]);
+    expect(ids("me/aide")).toEqual(["fork"]);
     expect(ids("gitlab/x")).toEqual([]);
 
     expect(

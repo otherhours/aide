@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { hasManagedProgram, providerProgram } from "@t3tools/client-runtime/provider-install";
-import { providerVersionRow } from "@t3tools/client-runtime/provider-page-text";
-import { providerVersionState } from "@t3tools/client-runtime/provider-update";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { hasManagedProgram, providerProgram } from "@aide/client-runtime/provider-install";
+import { providerVersionRow } from "@aide/client-runtime/provider-page-text";
+import { providerVersionState } from "@aide/client-runtime/provider-update";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { ProviderAuthState, ProviderInstallState } from "@t3tools/contracts/providerSetup";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/state/runtime";
+import type { ProviderAuthState, ProviderInstallState } from "@aide/contracts/providerSetup";
+import type { ServerProvider } from "@aide/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";

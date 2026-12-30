@@ -1,6 +1,6 @@
 /* One scene description, two renderers: inline SVG on screen and a 2D canvas for the PNG. */
 
-import { T3_WORDMARK_PATH } from "../t3WordmarkPath";
+import { AIDE_WORDMARK_PATH } from "../aideWordmarkPath";
 
 /** A one-colour logo and the box its ink sits in. */
 export interface Mark {
@@ -15,12 +15,12 @@ export interface Mark {
 }
 
 /* The aide monogram (a.) fits inside 24..104 x 34..94. */
-export const T3_MARK: Mark = {
+export const AIDE_MARK: Mark = {
   x: 24,
   y: 34,
   w: 80,
   h: 60,
-  paths: [{ d: T3_WORDMARK_PATH }],
+  paths: [{ d: AIDE_WORDMARK_PATH }],
 };
 
 export const SANS =

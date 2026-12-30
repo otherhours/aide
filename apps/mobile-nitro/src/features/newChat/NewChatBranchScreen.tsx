@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage, gitCommandErrorDetail } from "@t3tools/client-runtime/errors";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { mergeBranchRefPages } from "@t3tools/client-runtime/state/vcs";
-import { AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
-import type { VcsListRefsResult, VcsRef } from "@t3tools/contracts/git";
-import { sanitizeNewRefName } from "@t3tools/shared/git";
+import { errorDisplayMessage, gitCommandErrorDetail } from "@aide/client-runtime/errors";
+import { runAtomCommand, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import { mergeBranchRefPages } from "@aide/client-runtime/state/vcs";
+import { AuthSourceControlWriteScope } from "@aide/contracts/auth";
+import type { VcsListRefsResult, VcsRef } from "@aide/contracts/git";
+import { sanitizeNewRefName } from "@aide/shared/git";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";

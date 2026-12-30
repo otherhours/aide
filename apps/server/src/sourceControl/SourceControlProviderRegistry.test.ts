@@ -1,6 +1,6 @@
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import { VcsProcessSpawnError } from "@t3tools/contracts/vcs";
+import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { VcsProcessSpawnError } from "@aide/contracts/vcs";
 import { assert, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -17,11 +17,11 @@ import type {
   SourceControlCliDiscoverySpec,
   SourceControlManagedCliDiscoverySpec,
   SourceControlProviderDiscoverySpec,
-} from "@t3tools/source-control-core/server/discovery";
-import type * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
-import { fakeSourceControlProvider } from "@t3tools/source-control-testing/fakeSourceControlDriver";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+} from "@aide/source-control-core/server/discovery";
+import type * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import { fakeSourceControlProvider } from "@aide/source-control-testing/fakeSourceControlDriver";
+import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import { SpawnExecutableResolution } from "@aide/shared/shell";
 
 import * as ServerSettings from "../serverSettings.ts";
 import * as ServerConfig from "../config.ts";
@@ -154,7 +154,7 @@ function makeRegistry(input: {
             ).pipe(Layer.provide(ServerSettings.ServerSettingsService.layerTest()))
           : ServerSettings.ServerSettingsService.layerTest(),
         ServerConfig.layerTest(process.cwd(), {
-          prefix: "t3-source-control-registry-test-",
+          prefix: "aide-source-control-registry-test-",
         }).pipe(Layer.provide(NodeServices.layer)),
       ),
     ),

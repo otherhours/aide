@@ -13,9 +13,9 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { buildRemoteNodeEnvScript } from "@t3tools/ssh/tunnel";
-import { satisfiesSemverRange } from "@t3tools/shared/semver";
+import * as HostProcess from "@aide/shared/HostProcess";
+import { buildRemoteNodeEnvScript } from "@aide/ssh/tunnel";
+import { satisfiesSemverRange } from "@aide/shared/semver";
 
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopManagedPolicy from "../app/DesktopManagedPolicy.ts";
@@ -65,7 +65,7 @@ export type EnsureWslNodePtyResult =
       readonly ok: true;
       readonly nodePath: string;
       readonly resolvedPath: string;
-      readonly t3Home: string | null;
+      readonly aideHome: string | null;
     }
   | {
       readonly ok: false;
@@ -78,7 +78,7 @@ export type ProbeWslRuntimeResult =
   | {
       readonly ok: true;
       readonly resolvedPath: string;
-      readonly t3Home: string | null;
+      readonly aideHome: string | null;
     }
   | WslRuntimeFailure;
 
@@ -112,16 +112,16 @@ export class DesktopWslEnvironment extends Context.Service<
     readonly getUserHome: (distro: string | null) => Effect.Effect<Option.Option<string>>;
     // Use the distro IP to avoid unreliable wslhost localhost forwarding.
     readonly getDistroIp: (distro: string | null) => Effect.Effect<Option.Option<string>>;
-    // A null t3Home means the distro's login shell has no absolute T3CODE_HOME, so ~/.t3 applies.
+    // A null aideHome means the distro's login shell has no absolute AIDE_HOME, so ~/.aide applies.
     readonly prepareRuntime: (
       distro: string | null,
       archive: WslRuntimeArchive,
-      t3Home: string | null,
+      aideHome: string | null,
     ) => Effect.Effect<PrepareWslRuntimeResult>;
     readonly pruneRuntimes: (
       distro: string | null,
       runtimeId: string,
-      t3Home: string | null,
+      aideHome: string | null,
     ) => Effect.Effect<void>;
     readonly probeRuntime: (distro: string | null) => Effect.Effect<ProbeWslRuntimeResult>;
     readonly ensureNodePty: (
@@ -130,7 +130,7 @@ export class DesktopWslEnvironment extends Context.Service<
       options?: EnsureWslNodePtyOptions,
     ) => Effect.Effect<EnsureWslNodePtyResult>;
   }
->()("@t3tools/desktop/wsl/DesktopWslEnvironment") {}
+>()("@aide/desktop/wsl/DesktopWslEnvironment") {}
 
 const buildDistroArgs = (distro: string | null): ReadonlyArray<string> =>
   distro ? ["-d", distro] : [];
@@ -271,38 +271,38 @@ const runWslShell = (
 
 const shellQuote = (value: string): string => `'${value.replaceAll("'", "'\\''")}'`;
 
-const WSL_RUNTIME_READY_MARKER = ".t3code-wsl-runtime-ready";
-const WSL_RUNTIME_SELECTED_MARKER = ".t3code-wsl-runtime-selected";
+const WSL_RUNTIME_READY_MARKER = ".aide-wsl-runtime-ready";
+const WSL_RUNTIME_SELECTED_MARKER = ".aide-wsl-runtime-selected";
 const WSL_RUNTIME_SELECTION_GRACE_MINUTES = 5;
-/** Under the runtime parent: a link to the runtime the backend last started, for the t3 command. */
+/** Under the runtime parent: a link to the runtime the backend last started, for the aide command. */
 export const WSL_RUNTIME_CURRENT_LINK = "current";
 
 const sanitizeWslRuntimeId = (value: string): string => value.replace(/[^A-Za-z0-9._-]/g, "_");
 
-const runtimeParentAssignment = (t3Home: string | null): string =>
-  t3Home === null
-    ? 'runtime_parent="$HOME/.t3/wsl-runtime"'
-    : `runtime_parent=${shellQuote(`${t3Home}/wsl-runtime`)}`;
+const runtimeParentAssignment = (aideHome: string | null): string =>
+  aideHome === null
+    ? 'runtime_parent="$HOME/.aide/wsl-runtime"'
+    : `runtime_parent=${shellQuote(`${aideHome}/wsl-runtime`)}`;
 
 // A null archive path asks for a staging directory to copy the archive into, unless the cache is ready.
 export const buildWslRuntimeInstallScript = (
   linuxArchivePath: string | null,
   runtimeId: string,
   archiveSha256: string,
-  t3Home: string | null,
+  aideHome: string | null,
 ): string => {
   const safeRuntimeId = sanitizeWslRuntimeId(runtimeId);
   const readyCheck = [
     "set -eu",
-    runtimeParentAssignment(t3Home),
+    runtimeParentAssignment(aideHome),
     `runtime_root="$runtime_parent/${safeRuntimeId}"`,
     `ready_marker="$runtime_root/${WSL_RUNTIME_READY_MARKER}"`,
     "runtime_entry_runs() {",
-    '  [ -x "$1/t3" ] && "$1/t3" --version >/dev/null',
+    '  [ -x "$1/aide" ] && "$1/aide" --version >/dev/null',
     "}",
     // Hash the entry to detect a swapped or partially written executable, even if it still runs.
     "runtime_server_entry_digest() {",
-    `  sha256sum "$1/t3" 2>/dev/null | cut -d ' ' -f 1`,
+    `  sha256sum "$1/aide" 2>/dev/null | cut -d ' ' -f 1`,
     "}",
     "runtime_is_ready() {",
     '  [ -f "$ready_marker" ] &&',
@@ -313,7 +313,7 @@ export const buildWslRuntimeInstallScript = (
     "}",
     "select_runtime() {",
     `  touch "$runtime_root/${WSL_RUNTIME_SELECTED_MARKER}"`,
-    // A failed link only leaves the t3 command on the runtime before; startup goes on.
+    // A failed link only leaves the aide command on the runtime before; startup goes on.
     `  ln -sfn ${shellQuote(safeRuntimeId)} "$runtime_parent/.current.tmp.$$" &&`,
     `    mv -Tf "$runtime_parent/.current.tmp.$$" "$runtime_parent/${WSL_RUNTIME_CURRENT_LINK}" || true`,
     "}",
@@ -371,7 +371,7 @@ export const buildWslRuntimeInstallScript = (
     "trap cleanup_runtime_install EXIT",
     `tar -xzf ${shellQuote(linuxArchivePath)} -C "$runtime_tmp" --strip-components=1`,
     'if ! runtime_entry_runs "$runtime_tmp"; then',
-    "  printf 'WSL runtime archive does not contain a working t3 executable\\n' >&2",
+    "  printf 'WSL runtime archive does not contain a working aide executable\\n' >&2",
     "  exit 1",
     "fi",
     'installed_entry_digest=$(runtime_server_entry_digest "$runtime_tmp")',
@@ -396,11 +396,11 @@ export const buildWslRuntimeInstallScript = (
 // Two hours exceeds cold-install time while bounding orphan retention.
 const ORPHANED_RUNTIME_SCRATCH_MAX_AGE_MINUTES = 120;
 
-export const buildWslRuntimePruneScript = (runtimeId: string, t3Home: string | null): string => {
+export const buildWslRuntimePruneScript = (runtimeId: string, aideHome: string | null): string => {
   const safeRuntimeId = sanitizeWslRuntimeId(runtimeId);
   return [
     "set -eu",
-    runtimeParentAssignment(t3Home),
+    runtimeParentAssignment(aideHome),
     `current_runtime="$runtime_parent/${safeRuntimeId}"`,
     '[ -d "$runtime_parent" ] || exit 0',
     // Serialize pruning so backends cannot select and delete different previous caches.
@@ -467,17 +467,17 @@ const formatNodePtyProbeFailureReason = (exitCode: number): string | null =>
 // Capture login-shell PATH because the server launches provider CLIs by name.
 const RESOLVED_PATH_LINE = `printf 'resolvedPath:%s\\n' "$PATH"`;
 // A profile can export a quoted `~`, which no shell expands.
-export const EXPAND_T3_HOME_LINE = `case "\${T3CODE_HOME:-}" in "~" | "~/"*) T3CODE_HOME="$HOME\${T3CODE_HOME#"~"}" ;; esac`;
-// wsl.exe --exec skips the profile, so the server only sees a profile-exported T3CODE_HOME if passed on.
-const T3_HOME_LINE = `${EXPAND_T3_HOME_LINE}
-printf 't3Home:%s\\n' "\${T3CODE_HOME:-}"`;
+export const EXPAND_AIDE_HOME_LINE = `case "\${AIDE_HOME:-}" in "~" | "~/"*) AIDE_HOME="$HOME\${AIDE_HOME#"~"}" ;; esac`;
+// wsl.exe --exec skips the profile, so the server only sees a profile-exported AIDE_HOME if passed on.
+const AIDE_HOME_LINE = `${EXPAND_AIDE_HOME_LINE}
+printf 'aideHome:%s\\n' "\${AIDE_HOME:-}"`;
 
 const NODE_PTY_PROBE_SCRIPT = (
   linuxServerDir: string,
 ) => `printf 'nodePath:%s\\n' "$(command -v node 2>/dev/null)"
 printf 'nodeVersion:%s\\n' "$(node -p 'process.versions.node' 2>/dev/null)"
 ${RESOLVED_PATH_LINE}
-${T3_HOME_LINE}
+${AIDE_HOME_LINE}
 cd ${shellQuote(linuxServerDir)} && node <<'NODE' >/dev/null 2>&1
 // The WSL Node can't read inside app.asar, so confirm what the server needs is
 // unpacked on the real filesystem before reporting the backend healthy. Exit 3
@@ -504,9 +504,9 @@ require("node-pty");
 NODE`;
 
 // Resolve version-managed Node for providers without making runtime readiness depend on it.
-// The install script already ran the staged t3, so running it again here only adds a second startup.
+// The install script already ran the staged aide, so running it again here only adds a second startup.
 export const buildWslRuntimeProbeScript = () =>
-  `bash -lc ${shellQuote(`${buildWslNodeEnvPreamble()}${RESOLVED_PATH_LINE}\n${T3_HOME_LINE}`)} 2>/dev/null || ${RESOLVED_PATH_LINE}`;
+  `bash -lc ${shellQuote(`${buildWslNodeEnvPreamble()}${RESOLVED_PATH_LINE}\n${AIDE_HOME_LINE}`)} 2>/dev/null || ${RESOLVED_PATH_LINE}`;
 
 const TOOLCHAIN_CHECK_SCRIPT = [
   "for tool in node make g++ python3; do",
@@ -578,7 +578,7 @@ export const parseResolvedPath = (stdout: string): string | null => {
 };
 
 // Relative values are ignored: the runtime scripts and the server would resolve them from different cwds.
-const parseT3Home = (stdout: string): string | null => parseAbsolutePathField(stdout, "t3Home");
+const parseAideHome = (stdout: string): string | null => parseAbsolutePathField(stdout, "aideHome");
 
 const formatMissingToolsReason = (
   report: ToolchainReport,
@@ -645,7 +645,7 @@ const probeWslRuntimeImpl = Effect.fn("DesktopWslEnvironment.probeWslRuntimeImpl
       reason: "WSL login-shell PATH could not be resolved during backend preflight.",
     } as const;
   }
-  return { ok: true, resolvedPath, t3Home: parseT3Home(probe.stdout) } as const;
+  return { ok: true, resolvedPath, aideHome: parseAideHome(probe.stdout) } as const;
 });
 
 const ensureNodePtyImpl = Effect.fn("DesktopWslEnvironment.ensureNodePtyImpl")(function* (
@@ -665,7 +665,7 @@ const ensureNodePtyImpl = Effect.fn("DesktopWslEnvironment.ensureNodePtyImpl")(f
   );
   const nodePath = parseNodePath(probe.stdout);
   const resolvedPath = parseResolvedPath(probe.stdout);
-  const t3Home = parseT3Home(probe.stdout);
+  const aideHome = parseAideHome(probe.stdout);
 
   const transportFailureReason = formatWslShellTransportFailureReason(probe.transportFailure);
   if (transportFailureReason !== null) {
@@ -732,7 +732,7 @@ const ensureNodePtyImpl = Effect.fn("DesktopWslEnvironment.ensureNodePtyImpl")(f
         fatal: true,
       } as const;
     }
-    return { ok: true, nodePath, resolvedPath, t3Home } as const;
+    return { ok: true, nodePath, resolvedPath, aideHome } as const;
   }
 
   if (options.allowBuild !== true) {
@@ -805,7 +805,7 @@ const ensureNodePtyImpl = Effect.fn("DesktopWslEnvironment.ensureNodePtyImpl")(f
       retryLimit: BUILD_TRANSPORT_RETRY_LIMIT,
     } as const;
   }
-  if (build.exitCode === 0) return { ok: true, nodePath, resolvedPath, t3Home } as const;
+  if (build.exitCode === 0) return { ok: true, nodePath, resolvedPath, aideHome } as const;
   const trimmedTail = `${build.stdout}${build.stderr}`.trim().slice(-500);
   return {
     ok: false,
@@ -826,12 +826,12 @@ const runtimeInstallTimeout = {
 const runWslRuntimeInstall = Effect.fn("desktop.wsl.runRuntimeInstall")(function* (
   distro: string | null,
   archive: WslRuntimeArchive,
-  t3Home: string | null,
+  aideHome: string | null,
   linuxArchivePath: string | null,
 ): Effect.fn.Return<WslRuntimeInstallOutcome, never, ChildProcessSpawner.ChildProcessSpawner> {
   const install = yield* runWslShell(
     distro,
-    buildWslRuntimeInstallScript(linuxArchivePath, archive.runtimeId, archive.sha256, t3Home),
+    buildWslRuntimeInstallScript(linuxArchivePath, archive.runtimeId, archive.sha256, aideHome),
     RUNTIME_INSTALL_TIMEOUT,
     { resolveNode: false },
   );
@@ -869,10 +869,10 @@ const installWslRuntimeFromHostCopy = Effect.fn("desktop.wsl.installRuntimeFromH
   function* (
     distro: string | null,
     archive: WslRuntimeArchive,
-    t3Home: string | null,
+    aideHome: string | null,
     archiveBytes: Stream.Stream<Uint8Array, PlatformError.PlatformError>,
   ): Effect.fn.Return<PrepareWslRuntimeResult, never, ChildProcessSpawner.ChildProcessSpawner> {
-    const staged = yield* runWslRuntimeInstall(distro, archive, t3Home, null);
+    const staged = yield* runWslRuntimeInstall(distro, archive, aideHome, null);
     if (!staged.ok || parseWslRuntimeRoot(staged.stdout) !== null) {
       return toPrepareWslRuntimeResult(staged);
     }
@@ -914,7 +914,7 @@ const installWslRuntimeFromHostCopy = Effect.fn("desktop.wsl.installRuntimeFromH
         } as const;
       }
       return toPrepareWslRuntimeResult(
-        yield* runWslRuntimeInstall(distro, archive, t3Home, linuxArchivePath),
+        yield* runWslRuntimeInstall(distro, archive, aideHome, linuxArchivePath),
       );
     });
 
@@ -931,7 +931,7 @@ const installWslRuntimeFromHostCopy = Effect.fn("desktop.wsl.installRuntimeFromH
 const prepareWslRuntimeImpl = Effect.fn("desktop.wsl.prepareRuntimeImpl")(function* (
   distro: string | null,
   archive: WslRuntimeArchive,
-  t3Home: string | null,
+  aideHome: string | null,
   windowsToWslPath: (
     distro: string | null,
     windowsPath: string,
@@ -949,23 +949,23 @@ const prepareWslRuntimeImpl = Effect.fn("desktop.wsl.prepareRuntimeImpl")(functi
     return yield* installWslRuntimeFromHostCopy(
       distro,
       archive,
-      t3Home,
+      aideHome,
       fileSystem.stream(archive.windowsPath),
     );
   }
   return toPrepareWslRuntimeResult(
-    yield* runWslRuntimeInstall(distro, archive, t3Home, linuxArchivePath.value),
+    yield* runWslRuntimeInstall(distro, archive, aideHome, linuxArchivePath.value),
   );
 });
 
 const pruneWslRuntimesImpl = Effect.fn("desktop.wsl.pruneRuntimesImpl")(function* (
   distro: string | null,
   runtimeId: string,
-  t3Home: string | null,
+  aideHome: string | null,
 ): Effect.fn.Return<void, never, ChildProcessSpawner.ChildProcessSpawner> {
   const result = yield* runWslShell(
     distro,
-    buildWslRuntimePruneScript(runtimeId, t3Home),
+    buildWslRuntimePruneScript(runtimeId, aideHome),
     RUNTIME_PRUNE_TIMEOUT,
     { resolveNode: false },
   );
@@ -1208,7 +1208,7 @@ export function makeWslServiceRegistryReader(
 
 /** Reads the WSL service keys in-process; desktop main provides the koffi reader. */
 export const WslServiceRegistry = Context.Reference<WslServiceRegistryReader | undefined>(
-  "@t3tools/desktop/wsl/DesktopWslEnvironment/WslServiceRegistry",
+  "@aide/desktop/wsl/DesktopWslEnvironment/WslServiceRegistry",
   { defaultValue: () => undefined },
 );
 
@@ -1298,12 +1298,12 @@ export interface DesktopWslEnvironmentTestStub {
   readonly prepareRuntime?: (
     distro: string | null,
     archive: WslRuntimeArchive,
-    t3Home: string | null,
+    aideHome: string | null,
   ) => PrepareWslRuntimeResult;
   readonly pruneRuntimes?: (
     distro: string | null,
     runtimeId: string,
-    t3Home: string | null,
+    aideHome: string | null,
   ) => Effect.Effect<void>;
   readonly probeRuntime?: (distro: string | null) => ProbeWslRuntimeResult;
   readonly ensureNodePty?: (
@@ -1340,9 +1340,9 @@ export const layerTest = (stub: DesktopWslEnvironmentTestStub = {}) => {
         return Effect.succeed(stub.getDistroIp?.(distro) ?? Option.none<string>());
       }),
       prepareRuntime: Effect.fn("DesktopWslEnvironment.prepareRuntime")(
-        function (distro, archive, t3Home) {
+        function (distro, archive, aideHome) {
           return Effect.succeed(
-            stub.prepareRuntime?.(distro, archive, t3Home) ?? {
+            stub.prepareRuntime?.(distro, archive, aideHome) ?? {
               ok: false,
               reason: "prepareRuntime stub not configured",
             },
@@ -1350,8 +1350,8 @@ export const layerTest = (stub: DesktopWslEnvironmentTestStub = {}) => {
         },
       ),
       pruneRuntimes: Effect.fn("DesktopWslEnvironment.pruneRuntimes")(
-        function (distro, runtimeId, t3Home) {
-          return stub.pruneRuntimes?.(distro, runtimeId, t3Home) ?? Effect.void;
+        function (distro, runtimeId, aideHome) {
+          return stub.pruneRuntimes?.(distro, runtimeId, aideHome) ?? Effect.void;
         },
       ),
       probeRuntime: Effect.fn("DesktopWslEnvironment.probeRuntime")(function (distro) {
@@ -1359,7 +1359,7 @@ export const layerTest = (stub: DesktopWslEnvironmentTestStub = {}) => {
           stub.probeRuntime?.(distro) ?? {
             ok: true,
             resolvedPath: "/usr/bin:/bin",
-            t3Home: null,
+            aideHome: null,
           },
         );
       }),
@@ -1443,15 +1443,15 @@ export const layer = Layer.effect(
       windowsToWslPath,
       getUserHome,
       getDistroIp,
-      prepareRuntime: Effect.fn("desktop.wsl.prepareRuntime")(function (distro, archive, t3Home) {
+      prepareRuntime: Effect.fn("desktop.wsl.prepareRuntime")(function (distro, archive, aideHome) {
         return provideSpawner(
-          prepareWslRuntimeImpl(distro, archive, t3Home, windowsToWslPath).pipe(
+          prepareWslRuntimeImpl(distro, archive, aideHome, windowsToWslPath).pipe(
             Effect.provideService(FileSystem.FileSystem, fileSystem),
           ),
         );
       }),
-      pruneRuntimes: Effect.fn("desktop.wsl.pruneRuntimes")(function (distro, runtimeId, t3Home) {
-        return provideSpawner(pruneWslRuntimesImpl(distro, runtimeId, t3Home));
+      pruneRuntimes: Effect.fn("desktop.wsl.pruneRuntimes")(function (distro, runtimeId, aideHome) {
+        return provideSpawner(pruneWslRuntimesImpl(distro, runtimeId, aideHome));
       }),
       probeRuntime: Effect.fn("desktop.wsl.probeRuntime")(function (distro) {
         return provideSpawner(probeWslRuntimeImpl(distro));

@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sameChangeRequestRoute } from "@t3tools/client-runtime/change-request-routes";
+import { sameChangeRequestRoute } from "@aide/client-runtime/change-request-routes";
 import {
   EnvironmentId,
   ProjectId,
   ThreadId,
   TurnItemId,
   type ScheduledTaskId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aide/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import type { ComponentRef } from "react";
@@ -24,7 +24,7 @@ import {
   resolvePendingThreadPromptLink,
   takeThreadPromptLink,
 } from "../features/prompt-links/threadPromptLink.ts";
-import { t3Platform } from "../platform/native.ts";
+import { aidePlatform } from "../platform/native.ts";
 import { selectForgeList } from "../features/forge/forgeList.tsx";
 import type { TabRoutes } from "../routes.ts";
 import { environmentCatalog, environmentPresentations } from "../state/environments.ts";
@@ -725,7 +725,7 @@ export function recordRootNavigationState(): void {
   }
 
   const activeRoutes = tabs?.routes[tabs.index ?? 0]?.state?.routes ?? [];
-  t3Platform().setForegroundSuppressedDeepLink(threadDeepLinkOnScreen(activeRoutes));
+  aidePlatform().setForegroundSuppressedDeepLink(threadDeepLinkOnScreen(activeRoutes));
 
   resolvePendingNewTaskPromptLink(promptLinkNav);
   resolvePendingThreadPromptLink(isThreadOnActiveStack);
@@ -737,7 +737,7 @@ let installed = false;
 export function installAppLinks(): void {
   if (installed) return;
   installed = true;
-  const platform = t3Platform();
+  const platform = aidePlatform();
   platform.setOpenURLListener((url) => {
     const link = parseAppLink(url);
     if (link !== null) openAppLink(link);

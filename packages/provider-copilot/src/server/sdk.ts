@@ -2,16 +2,16 @@ import type * as CopilotSdkModule from "@microsoft/copilot-sdk";
 import {
   ProviderDriverKind,
   type ProviderInstanceEnvironment,
-} from "@t3tools/contracts/providerInstance";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
+} from "@aide/contracts/providerInstance";
+import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
 import {
   parseCliVersionResult,
   spawnAndCollect,
-} from "@t3tools/provider-core/server/snapshotProbe";
-import { AgentScope, createScopeStopper, trackAgentProcess } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveCommandPath } from "@t3tools/shared/shell";
-import { windowsSystem32Path } from "@t3tools/shared/windowsSystem";
+} from "@aide/provider-core/server/snapshotProbe";
+import { AgentScope, createScopeStopper, trackAgentProcess } from "@aide/shared/AgentScope";
+import * as HostProcess from "@aide/shared/HostProcess";
+import { resolveCommandPath } from "@aide/shared/shell";
+import { windowsSystem32Path } from "@aide/shared/windowsSystem";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -310,7 +310,7 @@ export interface CopilotSessionHandle {
   readonly compact: (instructions?: string) => Promise<boolean>;
   /** `abort` leaves a running `compact` alone. */
   readonly abortCompaction: () => Promise<void>;
-  /** The skills, and those of Copilot's own commands that T3 offers. */
+  /** The skills, and those of Copilot's own commands that aide offers. */
   readonly commandNames: () => Promise<ReadonlyArray<string>>;
   /** The prompt a skill or command stands for, as when it is invoked in Copilot's own CLI. */
   readonly commandPrompt: (name: string, input: string) => Promise<string>;
@@ -1119,6 +1119,6 @@ export class CopilotSdk extends Context.Reference<{
     CopilotSdkError,
     ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem | Path.Path | Scope.Scope
   >;
-}>("@t3tools/provider-copilot/server/CopilotSdk", {
+}>("@aide/provider-copilot/server/CopilotSdk", {
   defaultValue: () => ({ open: openClient }),
 }) {}

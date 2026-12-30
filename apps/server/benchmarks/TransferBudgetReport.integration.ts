@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
 
 import type {
   HttpTransferMeasurement,

@@ -1,7 +1,7 @@
-import { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
-import { isLocalLoopbackHost, normalizeHostname } from "@t3tools/shared/hostClassification";
+import { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
+import * as HostProcess from "@aide/shared/HostProcess";
+import * as NetService from "@aide/shared/Net";
+import { isLocalLoopbackHost, normalizeHostname } from "@aide/shared/hostClassification";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -980,13 +980,13 @@ export const probeTailscaleHttpsEndpoint = Effect.fn("tailscale.probeTailscaleHt
     readonly timeout?: Duration.Input;
   }): Effect.fn.Return<TailscaleHttpsProbeResult, never, HttpClient.HttpClient> {
     const client = yield* HttpClient.HttpClient;
-    const url = new URL("/.well-known/t3/environment", input.baseUrl);
+    const url = new URL("/.well-known/aide/environment", input.baseUrl);
     let receivedResponse = false;
     // Any HTTP response over TLS proves Tailscale Serve is actively terminating HTTPS on this port.
     const matched = yield* Effect.gen(function* () {
       const response = yield* client.execute(HttpClientRequest.get(url.toString()));
       receivedResponse = true;
-      // Another app or another T3 server can hold the Serve port; only our own descriptor counts.
+      // Another app or another aide server can hold the Serve port; only our own descriptor counts.
       const ok = yield* HttpClientResponse.filterStatusOk(response);
       const descriptor = yield* HttpClientResponse.schemaBodyJson(ExecutionEnvironmentDescriptor)(
         ok,

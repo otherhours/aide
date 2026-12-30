@@ -1,10 +1,10 @@
-import { isPickableProjectMember } from "@t3tools/client-runtime/state/project-grouping";
-import { resolveThreadListRowStatus } from "@t3tools/client-runtime/state/thread-list";
-import { filterSearchableThreads } from "@t3tools/client-runtime/state/thread-search";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { isPickableProjectMember } from "@aide/client-runtime/state/project-grouping";
+import { resolveThreadListRowStatus } from "@aide/client-runtime/state/thread-list";
+import { filterSearchableThreads } from "@aide/client-runtime/state/thread-search";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/models";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 
-/** Matches ios/T3Intents/T3IntentCatalog.swift. */
+/** Matches ios/AideIntents/AideIntentCatalog.swift. */
 export interface IntentCatalog {
   readonly updatedAt: string;
   readonly agents: {

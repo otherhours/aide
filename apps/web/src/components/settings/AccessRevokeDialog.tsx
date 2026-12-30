@@ -7,16 +7,16 @@ import {
   otherClientsRevocationFailure,
   revokeDevice,
   revokeOnEnvironments,
-} from "@t3tools/client-runtime/access-matrix";
-import { revokedOtherClientsMessage } from "@t3tools/client-runtime/environment-access";
+} from "@aide/client-runtime/access-matrix";
+import { revokedOtherClientsMessage } from "@aide/client-runtime/environment-access";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/state/runtime";
+import { AuthAccessWriteScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { type M, msg, T, useGT } from "gt-react";
 import { useState } from "react";
 

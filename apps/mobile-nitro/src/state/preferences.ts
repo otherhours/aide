@@ -1,9 +1,9 @@
-import { T3Voice } from "app-t3voice";
+import { AideVoice } from "app-aidevoice";
 import * as Atom from "effect/reactivity/Atom";
 import { Appearance } from "nitro-ui-renderer";
 
 import { applyLanguage } from "../i18n/messages.ts";
-import { t3Platform } from "../platform/native.ts";
+import { aidePlatform } from "../platform/native.ts";
 import { applyLoadedConnectionTraces, setConnectionTracesEnabled } from "./connectionTraces.ts";
 import {
   decodePreferences,
@@ -28,9 +28,9 @@ export const preferencesLoadedAtom = Atom.make(false).pipe(
 function systemLocales(): ReadonlyArray<string> {
   const locales: string[] = [];
   try {
-    locales.push(...new T3Voice().preferredLocales());
+    locales.push(...new AideVoice().preferredLocales());
   } catch {}
-  // Android's T3Voice lists none; Hermes reports the device locale.
+  // Android's AideVoice lists none; Hermes reports the device locale.
   try {
     locales.push(Intl.DateTimeFormat().resolvedOptions().locale);
   } catch {}
@@ -73,6 +73,6 @@ export function savePreferences(patch: Partial<Preferences>): Promise<void> {
   }
   writes = writes
     .catch(() => undefined)
-    .then(() => t3Platform().writeDocumentFile(PREFERENCES_FILE, encodePreferences(next)));
+    .then(() => aidePlatform().writeDocumentFile(PREFERENCES_FILE, encodePreferences(next)));
   return writes;
 }

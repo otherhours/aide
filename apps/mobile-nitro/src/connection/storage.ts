@@ -1,11 +1,11 @@
-import { TokenStore } from "@t3tools/client-runtime/authorization";
+import { TokenStore } from "@aide/client-runtime/authorization";
 import {
   ConnectionTransientError,
   CredentialStore,
   makePullRequestRoutingPermissions,
   ProfileStore,
   PullRequestRoutingPermissions,
-} from "@t3tools/client-runtime/connection";
+} from "@aide/client-runtime/connection";
 import {
   ConnectionCatalogDocument,
   EMPTY_CONNECTION_CATALOG_DOCUMENT,
@@ -22,8 +22,8 @@ import {
   setLastConnectedRouteInCatalog,
   setRoutesInCatalog,
   ThreadTriageOutboxStore,
-} from "@t3tools/client-runtime/platform";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/platform";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -34,11 +34,11 @@ import * as Semaphore from "effect/Semaphore";
 import { msg } from "gt-i18n";
 
 import { m as mNow } from "../i18n/messages.ts";
-import { randomUUID, t3Platform } from "../platform/native.ts";
+import { randomUUID, aidePlatform } from "../platform/native.ts";
 import { markStartupPhase } from "../platform/startupTrace.ts";
 import { nitroThreadTriageOutboxStore } from "../state/threadTriageOutboxStore.ts";
 
-const CONNECTION_CATALOG_KEY = "t3code.connection-catalog.v1";
+const CONNECTION_CATALOG_KEY = "aide.connection-catalog.v1";
 
 // Re-pairing and relay sign-out both erase removal records. Bind queued chats to one
 // registration instead, keeping its id through route changes but not removal.
@@ -77,7 +77,7 @@ const makeCatalog = Effect.gen(function* () {
     const raw = yield* Effect.try({
       try: () => {
         markStartupPhase("Connection catalog read started");
-        const item = t3Platform().getSecureItem(CONNECTION_CATALOG_KEY);
+        const item = aidePlatform().getSecureItem(CONNECTION_CATALOG_KEY);
         markStartupPhase("Connection catalog read finished");
         return item;
       },
@@ -99,7 +99,7 @@ const makeCatalog = Effect.gen(function* () {
         const next = transform(yield* load);
         const raw = yield* encodeCatalog(next).pipe(Effect.mapError(catalogError("encode")));
         yield* Effect.try({
-          try: () => t3Platform().setSecureItem(CONNECTION_CATALOG_KEY, raw),
+          try: () => aidePlatform().setSecureItem(CONNECTION_CATALOG_KEY, raw),
           catch: catalogError("save"),
         });
         yield* Ref.set(cached, Option.some(next));
@@ -125,7 +125,7 @@ const targetError = (operation: TargetOperation) => (error: ConnectionTransientE
 export class OutboxPairings extends Context.Service<
   OutboxPairings,
   Effect.Effect<ReadonlyMap<EnvironmentId, string | null>, ConnectionTransientError>
->()("@t3tools/mobile-nitro/connection/storage/OutboxPairings") {}
+>()("@aide/mobile-nitro/connection/storage/OutboxPairings") {}
 
 export const layer = Layer.effectContext(
   Effect.gen(function* () {

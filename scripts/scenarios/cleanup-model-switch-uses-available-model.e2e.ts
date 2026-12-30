@@ -1,10 +1,10 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { AIDE_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aide.ts";
 
 const claude = ProviderInstanceId.make("claudeAgent");
 
@@ -58,18 +58,18 @@ const cleanupProvider = (home: string, origin: string) =>
 test(
   "The cleanup model switch saves a model the environments have",
   WEB,
-  async ({ t3, app, screen }) => {
-    await t3.project("demo");
+  async ({ aide, app, screen }) => {
+    await aide.project("demo");
     const origin = app.baseUrl ?? "";
     const server = startSecondServer(origin);
     try {
       const { host, token } = await server.ready;
-      await useClaudeWithoutCodex(T3_HOME, origin);
+      await useClaudeWithoutCodex(AIDE_HOME, origin);
       await useClaudeWithoutCodex(SECOND_HOME, host);
 
       const cleanupSwitch = screen.getByRole("switch", "Use a separate cleanup model");
       const openCleanup = async () => {
-        await t3.open("/settings/voice");
+        await aide.open("/settings/voice");
         await screen.getByRole("switch", "Clean up transcripts").waitFor();
         if (!(await cleanupSwitch.isVisible())) {
           await screen.getByRole("button", "Advanced", { exact: true }).tap();
@@ -78,7 +78,7 @@ test(
       };
 
       const cleanup = screen.getByRole("switch", "Clean up transcripts");
-      await t3.open("/settings/voice");
+      await aide.open("/settings/voice");
       await cleanup.waitFor({ timeout: 60_000 });
       await cleanup.tap();
       await expect(cleanup).toBeChecked();
@@ -86,11 +86,11 @@ test(
       await cleanupSwitch.tap();
       await expect(cleanupSwitch).toBeChecked();
       await app.screenshot("one-environment");
-      await expect.soft(await cleanupProvider(T3_HOME, origin)).toBe(claude);
+      await expect.soft(await cleanupProvider(AIDE_HOME, origin)).toBe(claude);
       await cleanupSwitch.tap();
       await expect(cleanupSwitch).not.toBeChecked();
 
-      await t3.open("/settings/connections");
+      await aide.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog", "Add Environment", { exact: true });
       await dialog.getByPlaceholder("backend.example.com").fill(host);
@@ -102,11 +102,11 @@ test(
       await cleanupSwitch.tap();
       await app.screenshot("two-environments");
       await expect(cleanupSwitch).toBeChecked();
-      expect(await cleanupProvider(T3_HOME, origin)).toBe(claude);
+      expect(await cleanupProvider(AIDE_HOME, origin)).toBe(claude);
       expect(await cleanupProvider(SECOND_HOME, host)).toBe(claude);
 
       const writerSwitch = screen.getByRole("switch", "Use a separate source control writer model");
-      await t3.open("/settings/source-control");
+      await aide.open("/settings/source-control");
       const advanced = screen.getByRole("button", "Advanced", { exact: true });
       await advanced.waitFor();
       if (!(await writerSwitch.isVisible())) await advanced.tap();
@@ -115,7 +115,7 @@ test(
       await app.screenshot("writer-two-environments");
       await expect(writerSwitch).toBeChecked();
       for (const [home, address] of [
-        [T3_HOME, origin],
+        [AIDE_HOME, origin],
         [SECOND_HOME, host],
       ] as const) {
         expect(await savedProvider(home, address, "sourceControlWriterModelSelection")).toBe(

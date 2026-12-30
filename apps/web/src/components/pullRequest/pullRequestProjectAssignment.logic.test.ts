@@ -1,10 +1,10 @@
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestProviderSummary } from "@t3tools/contracts/pullRequest";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { PullRequestProviderSummary } from "@aide/contracts/pullRequest";
 import {
   assignProjectsToEnvironments,
   rememberPullRequestHosts,
   type AssignableProject,
-} from "@t3tools/client-runtime/pull-request-list-merge";
+} from "@aide/client-runtime/pull-request-list-merge";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolvePickableEnvironments } from "./pullRequestProjectAssignment.logic";

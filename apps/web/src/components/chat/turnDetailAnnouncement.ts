@@ -1,9 +1,9 @@
-import { graphemePrefixByCodePoints } from "@t3tools/shared/graphemes";
-import type { RunId } from "@t3tools/contracts/baseSchemas";
-import type { ScreenReaderAnnouncements } from "@t3tools/contracts/settings";
+import { graphemePrefixByCodePoints } from "@aide/shared/graphemes";
+import type { RunId } from "@aide/contracts/baseSchemas";
+import type { ScreenReaderAnnouncements } from "@aide/contracts/settings";
 import * as DateTime from "effect/DateTime";
-import { workEntryFileAction } from "@t3tools/client-runtime/work-log/presentation";
-import { searchToolLabelParts } from "@t3tools/shared/toolActivity";
+import { workEntryFileAction } from "@aide/client-runtime/work-log/presentation";
+import { searchToolLabelParts } from "@aide/shared/toolActivity";
 import { type M, mSource, msg } from "gt-react";
 
 import type { TimelineEntry, WorkLogEntry } from "../../session-logic";

@@ -4,19 +4,19 @@ import {
   type EnvironmentThreadShell,
   type PendingSubagentRequest,
   presentThreadShell,
-} from "@t3tools/client-runtime/state/models";
-import { resolveThreadAlertKinds } from "@t3tools/client-runtime/state/thread-alert-kinds";
-import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
+} from "@aide/client-runtime/state/models";
+import { resolveThreadAlertKinds } from "@aide/client-runtime/state/thread-alert-kinds";
+import { isShownUnderParent } from "@aide/client-runtime/state/threads";
 import type { AnyRouter } from "@tanstack/react-router";
-import { parseThreadKey, threadKey } from "@t3tools/client-runtime/state/entities";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { parseThreadKey, threadKey } from "@aide/client-runtime/state/entities";
+import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
 import type {
   DesktopThreadNotification,
   DesktopThreadNotificationTarget,
-} from "@t3tools/contracts/ipc";
-import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
-import { monitorHoldsWakeCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import type { ClientSettings } from "@t3tools/contracts/settings";
+} from "@aide/contracts/ipc";
+import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
+import { monitorHoldsWakeCompletion } from "@aide/shared/orchestrationV2PendingBackgroundWork";
+import type { ClientSettings } from "@aide/contracts/settings";
 import * as Option from "effect/Option";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import {
@@ -50,7 +50,7 @@ import { resolveBackgroundThreadRequest } from "./backgroundThreadAnnouncement";
 import {
   resolveThreadListStatus,
   type ThreadListStatus,
-} from "@t3tools/client-runtime/state/thread-status";
+} from "@aide/client-runtime/state/thread-status";
 import {
   createThreadNotificationGate,
   isSnoozedForNotification,
@@ -59,8 +59,8 @@ import {
 } from "./ThreadNotificationCoordinator.logic";
 import { isThreadPoppedOut, isThreadPopoutFocused, revealThreadPopout } from "../threadPopoutStore";
 import { toastManager } from "./ui/toast";
-import { hasUnseenPermissionDenial } from "@t3tools/client-runtime/state/thread-settled";
-import { selectProjectGroupingSettings } from "@t3tools/client-runtime/state/project-grouping";
+import { hasUnseenPermissionDenial } from "@aide/client-runtime/state/thread-settled";
+import { selectProjectGroupingSettings } from "@aide/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectSnapshots,
   resolveSidebarProjectScope,
@@ -299,7 +299,7 @@ export function startThreadNotifications(
     pending.clear();
     clearBadge();
   };
-  // macOS can focus T3 before Notification Center finishes delivery. Withdrawing then
+  // macOS can focus aide before Notification Center finishes delivery. Withdrawing then
   // leaves an empty banner with no click target. Let the user open or dismiss it.
   const clearOnFocus = macDesktop ? clearBadge : clearPending;
   const openNotification = (

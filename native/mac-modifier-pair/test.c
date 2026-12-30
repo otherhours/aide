@@ -1,4 +1,4 @@
-#define T3_MODIFIER_PAIR_TEST
+#define AIDE_MODIFIER_PAIR_TEST
 #include "main.c"
 
 #include <assert.h>

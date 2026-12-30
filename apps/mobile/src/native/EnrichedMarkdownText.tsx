@@ -1,4 +1,4 @@
-import { decodeComposerContextFragment } from "@t3tools/shared/composerContextClipboard";
+import { decodeComposerContextFragment } from "@aide/shared/composerContextClipboard";
 import { nativeMarkdown } from "../lib/nativeMarkdownStream";
 import * as Haptics from "expo-haptics";
 import { useGT } from "gt-react-native";
@@ -21,8 +21,8 @@ import type { SelectableMarkdownTextProps } from "./SelectableMarkdownText.types
 
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
 import { Menu } from "../components/ui/Menu";
-import { markdownWithWholeDisplayMath } from "@t3tools/shared/markdownDisplayMath";
-import { inlineCodeFileLinkRegexFor } from "@t3tools/shared/markdownLinks";
+import { markdownWithWholeDisplayMath } from "@aide/shared/markdownDisplayMath";
+import { inlineCodeFileLinkRegexFor } from "@aide/shared/markdownLinks";
 import { useEnrichedLinkVariants } from "./useEnrichedLinkVariants";
 import { useRetryingImageSource } from "./useRetryingImageSource";
 import * as Dialog from "../components/ui/Dialog";
