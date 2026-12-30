@@ -61,6 +61,7 @@ import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
 import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
 import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
 import { PROMPT_SUGGESTION_INSTRUCTION } from "@aide/provider-core/server/promptSuggestion";
+import * as HostProcess from "@aide/shared/HostProcess";
 import {
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
@@ -991,6 +992,86 @@ describe("CodexAdapter session lifecycle & initialize", () => {
 });
 
 describe("CodexAdapter model, approvals, MCP & steering", () => {
+  // regression: #26156 Codex refuses a sandbox whose writable root is reached through a symlink
+  it.effect("runs a sandboxed macOS turn in the physical folder of a symlinked workspace", () =>
+    Effect.gen(function* () {
+      const fileSystem = yield* FileSystem.FileSystem;
+      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-codex-symlink-" });
+      yield* fileSystem.makeDirectory(`${root}/physical`);
+      yield* fileSystem.symlink(`${root}/physical`, `${root}/alias`);
+      yield* fileSystem.makeDirectory(`${root}/extra`);
+      yield* fileSystem.symlink(`${root}/extra`, `${root}/extra-alias`);
+      const { thread, controller } = yield* openCodexHarness({
+        scenario: "symlinked-workspace",
+        runtimePolicy: { runtimeMode: "auto", cwd: `${root}/alias` },
+      });
+      yield* thread.turn("Run /usr/bin/true.", {
+        runtimePolicy: {
+          ...CODEX_TEST_RUNTIME_POLICY,
+          runtimeMode: "auto",
+          cwd: `${root}/alias`,
+          workspace: { folders: [], extraRoots: [`${root}/extra-alias`] },
+        },
+      });
+      const start = controller.requests().find((request) => request.method === "turn/start");
+      assert.nestedPropertyVal(start?.params, "sandboxPolicy.type", "workspaceWrite");
+      assert.propertyVal(start?.params, "cwd", yield* fileSystem.realPath(`${root}/physical`));
+      assert.deepNestedPropertyVal(start?.params, "sandboxPolicy.writableRoots", [
+        yield* fileSystem.realPath(`${root}/extra`),
+      ]);
+    }).pipe(
+      Effect.scoped,
+      Effect.provide(layerAdapterTest),
+      Effect.provideService(HostProcess.Platform, "darwin"),
+    ),
+  );
+
+  // regression: #26156 the user's own Codex config can refuse a symlinked cwd while loading AGENTS.md
+  it.effect(
+    "loads a thread in the physical folder when Codex refuses its symlinked workspace",
+    () =>
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-codex-symlink-" });
+        const alias = `${root}/alias`;
+        yield* fileSystem.makeDirectory(`${root}/physical`);
+        yield* fileSystem.symlink(`${root}/physical`, alias);
+        const runtimePolicy = { ...CODEX_TEST_RUNTIME_POLICY, cwd: alias };
+        const { harness, thread, controller } = yield* openCodexHarness({
+          scenario: "symlinked-workspace-load",
+          runtimePolicy,
+          client: {
+            onRequest: (_method, params, _controller, fallback) =>
+              (params as { readonly cwd?: string } | undefined)?.cwd === alias
+                ? Effect.fail(
+                    new CodexError.CodexAppServerRequestError({
+                      code: -32603,
+                      errorMessage: `error creating thread: failed to load AGENTS.md instructions: writable root ${alias} contains symlink component ${alias}; symlinked writable roots are not supported.`,
+                    }),
+                  )
+                : fallback(),
+          },
+        });
+        const providerThread = thread.currentProviderThread();
+        yield* harness.session.resumeThread({ providerThread, runtimePolicy });
+        yield* harness.session.forkThread({
+          sourceProviderThread: providerThread,
+          targetThreadId: ThreadId.make("thread-symlink-fork"),
+          runtimePolicy,
+        });
+        const physical = yield* fileSystem.realPath(`${root}/physical`);
+        assert.deepEqual(
+          controller
+            .requests()
+            .filter(({ method }) => /^thread\/(start|resume|fork)$/.test(method))
+            .map(({ method, params }) => [method, (params as { readonly cwd?: string }).cwd]),
+          ["thread/start", "thread/resume", "thread/fork"].flatMap((method) => [
+            [method, alias],
+            [method, physical],
+          ]),
+        );
+      }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
+  );
   // regression: #53556 a resume that moves a thread to another model sends no thread/settings/updated
   it.effect("records the model Codex resumed the thread on over an older settings update", () =>
     Effect.gen(function* () {

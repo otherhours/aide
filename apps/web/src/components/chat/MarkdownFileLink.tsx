@@ -18,6 +18,7 @@ import { FolderIcon } from "lucide-react";
 import { contextMenuSourceOf, openContextMenuFromKeyboard } from "../../contextMenuSource";
 import { readLocalApi } from "../../localApi";
 import { cn } from "../../lib/utils";
+import { getClientSettings } from "../../hooks/useSettings";
 import { shouldOpenMarkdownFileLinkInEditor } from "../../markdown-links";
 import type { markdownFileCopyPaths } from "../../markdownFileHostPath";
 import { documentChipKindForFileName } from "../../pierre-icons";
@@ -368,7 +369,10 @@ export const MarkdownFileLink = memo(function MarkdownFileLink({
   const handlePrimaryClick = (event: ReactMouseEvent<HTMLElement>) => {
     event.preventDefault();
     event.stopPropagation();
-    if (onOpen && shouldOpenMarkdownFileLinkInEditor(event)) {
+    if (
+      onOpen &&
+      shouldOpenMarkdownFileLinkInEditor(event, getClientSettings().fileLinkOpenTarget)
+    ) {
       handleOpenInEditor();
       return;
     }

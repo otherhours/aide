@@ -31,7 +31,7 @@ import { videoMimeType } from "@aide/shared/video";
 export { videoMimeType } from "@aide/shared/video";
 
 export type SessionPhase = "disconnected" | "connecting" | "ready" | "running";
-export const DEFAULT_RUNTIME_MODE: RuntimeMode = "approval-required";
+export const DEFAULT_RUNTIME_MODE: RuntimeMode = "auto";
 
 export const DEFAULT_INTERACTION_MODE: ProviderInteractionMode = "default";
 export const DEFAULT_THREAD_TERMINAL_HEIGHT = 280;

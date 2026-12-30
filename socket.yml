@@ -1,0 +1,13 @@
+version: 2
+
+# Ignore vendored reference repositories that are not shipped dependencies of aide.
+projectIgnorePaths:
+  - ".repos"
+
+githubApp:
+  enabled: true
+  dependencyOverviewEnabled: true
+  ignoreUsers:
+    - "dependabot[bot]"
+    - "renovate[bot]"
+  disableCommentsAndCheckRuns: false
