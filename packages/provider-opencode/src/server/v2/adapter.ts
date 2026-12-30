@@ -189,6 +189,7 @@ interface ActiveTurn {
       movedForSteer?: boolean;
     }
   >;
+  readonly unapprovedTools: Set<string>;
   readonly startedAt: Map<string, DateTime.Utc>;
   readonly ordinals: Map<string, number>;
   nextOrdinal: number;
@@ -442,6 +443,8 @@ interface PendingRequest {
         readonly action: string;
         readonly resources: ReadonlyArray<string>;
         readonly save: ReadonlyArray<string>;
+        readonly toolId?: string | undefined;
+        readonly toolTurn?: ActiveTurn | undefined;
       }
     | { readonly type: "form"; readonly id: string; readonly form: NativeForm };
 }
@@ -1784,9 +1787,17 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }
       // Strip only a duplicate returned sentMessage so images and other fields stay on the wrapper
       // while nested send_to_user calls emit in their original call order.
+      if (settled === "completed") turn.unapprovedTools.delete(id);
+      const nonExecutionKind =
+        (settled === "interrupted" || settled === "failed") && turn.unapprovedTools.has(id)
+          ? settled === "interrupted"
+            ? "interrupted"
+            : "declined"
+          : undefined;
       const turnItem = openCodeToolTurnItem(
         {
           ...itemBase(state, turn, nativeId, settled, startedAt, completedAt, updatedAt),
+          ...(nonExecutionKind === undefined ? {} : { toolNonExecutionKind: nonExecutionKind }),
           ...(result?.nativeTaskId === undefined
             ? {}
             : { nativeItemRef: ref(result.nativeTaskId) }),
@@ -2063,6 +2074,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       answer: undefined,
       closingText: undefined,
       tools: new Map(),
+      unapprovedTools: new Set(),
       startedAt: new Map(),
       ordinals: new Map(),
       nextOrdinal: providerTurn.ordinal * 100 + 1,
@@ -3255,6 +3267,20 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       return true;
     });
 
+    const clearApprovedTool = (entry: PendingRequest) => {
+      if (entry.native.type !== "permission" || entry.native.toolId === undefined) return;
+      const { toolId } = entry.native;
+      const ownerTurn = entry.native.toolTurn ?? entry.turn;
+      const stillWaiting = [...pending.values()].some(
+        (other) =>
+          other !== entry &&
+          other.native.type === "permission" &&
+          (other.native.toolTurn ?? other.turn) === ownerTurn &&
+          other.native.toolId === toolId,
+      );
+      if (!stillWaiting) ownerTurn.unapprovedTools.delete(toolId);
+    };
+
     // The orchestrator already recorded aide-owned answers; only forget them here.
     const settleRequest = Effect.fnUntraced(function* (
       entry: PendingRequest,
@@ -3460,6 +3486,9 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       if (target === undefined) return;
       const { state, turn } = target;
       if ([...pending.values()].some((entry) => entry.native.id === native.id)) return;
+      if (native.type === "permission" && native.toolId !== undefined) {
+        (native.toolTurn ?? turn).unapprovedTools.add(native.toolId);
+      }
       const now = yield* DateTime.now;
       const requestId = yield* idAllocator.allocate.runtimeRequest({
         driver,
@@ -3583,7 +3612,14 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       const save = asksForAttachments ? [] : (data.save ?? []);
       yield* showRequest(
         data.sessionID,
-        { type: "permission", id: data.id, action: data.action, resources: data.resources, save },
+        {
+          type: "permission",
+          id: data.id,
+          action: data.action,
+          resources: data.resources,
+          save,
+          ...(data.source === undefined ? {} : { toolId: data.source.id, toolTurn: asker?.active }),
+        },
         {
           type: "approval_request",
           requestKind: openCodePermissionRequestKind(data.action, toolName),
@@ -4648,6 +4684,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         const answered =
           event.type === "form.replied" ||
           (event.type === "permission.replied" && event.data.reply !== "reject");
+        if (answered) clearApprovedTool(entry);
         return yield* settleRequest(entry, answered ? "resolved" : "cancelled");
       }
       if (sessionId === undefined) return;
@@ -7465,6 +7502,9 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
                     })
                 ).pipe(Effect.catchTags(formGone)),
               );
+          if (delivered && decision !== undefined && approves(decision)) {
+            clearApprovedTool(entry);
+          }
           yield* forgetRequest(entry);
           if (!delivered) {
             yield* abandonRequest(asker, "answer not delivered");
