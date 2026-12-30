@@ -15,3 +15,4 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | 2026-12-30 | `PR #68327` | web/settings | Add `Editor` option to `Open file links in` setting | Code-only port (stripped mobile/i18n) |
 | 2026-12-30 | `PR #67983` | web/chat | Add Context compaction action to Thread Details Context menu | Code-only port (stripped docs) |
 | 2026-12-30 | `PR #61962` | web/settings | Add setting to turn off the text selection toolbar | Code-only port (stripped mobile/i18n) |
+| 2026-12-30 | `PR #67810` | web/settings | Add setting to keep the thread details card closed by default | Code-only port (stripped mobile/i18n) |
