@@ -260,20 +260,9 @@ const ANTIGRAVITY_AIDE_MCP_TITLE = /^Run mcp_aide_(?<tool>[A-Za-z0-9_]+)\??$/;
 // rawInput is the tool's own arguments.
 const ANTIGRAVITY_PROXIED_MCP_TITLE = /^MCP Tool (?<tool>[A-Za-z0-9_]+)\??$/;
 
-const isAntigravityAideMcpTool = (
-  tool: string,
-  toolArgs: Record<string, unknown> | undefined,
-): boolean => {
-  if (AIDE_MCP_TOOL_NAMES.has(tool) || tool === TOOL_SEARCH) return true;
-  if (tool !== TOOL_CALL) return false;
-  const target = typeof toolArgs?.name === "string" ? toolArgs.name.trim() : "";
-  return (
-    target.length > 0 &&
-    target !== TOOL_CALL &&
-    target !== TOOL_SEARCH &&
-    AIDE_MCP_TOOL_NAMES.has(target)
-  );
-};
+// tool_call runs only aide's own tools and answers any other name with an error.
+const isAideMcpTool = (tool: string) =>
+  AIDE_MCP_TOOL_NAMES.has(tool) || tool === TOOL_CALL || tool === TOOL_SEARCH;
 
 function isAntigravityAideMcpRequest(request: EffectAcpSchema.RequestPermissionRequest): boolean {
   const title = request.toolCall.title?.trim() ?? "";
@@ -283,12 +272,12 @@ function isAntigravityAideMcpRequest(request: EffectAcpSchema.RequestPermissionR
     return (
       rawInput?.ServerName === "aide" &&
       rawInput.ToolName === proxiedTool &&
-      isAntigravityAideMcpTool(proxiedTool, unknownRecord(rawInput.Arguments))
+      isAideMcpTool(proxiedTool)
     );
   }
   if (typeof rawInput?.CommandLine === "string") return false;
   const tool = ANTIGRAVITY_AIDE_MCP_TITLE.exec(title)?.groups?.tool;
-  return tool !== undefined && isAntigravityAideMcpTool(tool, rawInput);
+  return tool !== undefined && isAideMcpTool(tool);
 }
 
 export function antigravityPermissionDisposition(
