@@ -486,6 +486,31 @@ function isCodexOverloadedError(error: unknown): boolean {
   return isCodexAppServerRequestError(error) && error.code === -32001;
 }
 
+/**
+ * Codex reads AGENTS.md on load in the sandbox of the user's own config, which can refuse a cwd
+ * reached through a symlink. Only a refused load moves to the physical folder: Codex looks up a
+ * project's trust by path, so a project trusted by its symlinked path would lose its own config.
+ */
+const loadCodexThread = <P extends { readonly cwd?: string }, A, E, R>(
+  fileSystem: FileSystem.FileSystem,
+  params: P,
+  request: (params: P) => Effect.Effect<A, E, R>,
+) =>
+  request(params).pipe(
+    Effect.catchIf(
+      (error) => isCodexAppServerRequestError(error) && /symlink/i.test(error.errorMessage),
+      (error) =>
+        params.cwd === undefined
+          ? Effect.fail(error)
+          : fileSystem.realPath(params.cwd).pipe(
+              Effect.mapError(() => error),
+              Effect.flatMap((cwd) =>
+                cwd === params.cwd ? Effect.fail(error) : request({ ...params, cwd }),
+              ),
+            ),
+    ),
+  );
+
 function codexTimestamp(seconds: number | null | undefined): DateTime.Utc {
   return seconds === null || seconds === undefined
     ? DateTime.nowUnsafe()
@@ -945,6 +970,35 @@ const codexTurnPermissions = Effect.fnUntraced(function* (
     approvalPolicy,
     approvalsReviewer: runtimeModeDefaults.approvalsReviewer,
     sandboxPolicy,
+  };
+});
+
+/** Codex's sandbox refuses a writable root reached through a symlink, its cwd included. */
+const resolveCodexWritableRoots = Effect.fn("CodexAdapter.resolveWritableRoots")(function* (
+  runtimePolicy: ProviderAdapter.ProviderAdapterRuntimePolicy,
+  fileSystem: FileSystem.FileSystem,
+) {
+  const { sandboxPolicy } = yield* codexTurnPermissions(runtimePolicy);
+  // On Windows this would also turn a mapped drive into its network path.
+  if (sandboxPolicy?.type !== "workspaceWrite" || (yield* HostProcess.Platform) === "win32") {
+    return runtimePolicy;
+  }
+  const resolve = (root: string) =>
+    fileSystem.realPath(root).pipe(Effect.orElseSucceed(() => root));
+  const { cwd, workspace } = runtimePolicy;
+  return {
+    ...runtimePolicy,
+    cwd: cwd === null ? null : yield* resolve(cwd),
+    ...(workspace === undefined
+      ? {}
+      : {
+          workspace: {
+            ...workspace,
+            extraRoots: yield* Effect.forEach(workspace.extraRoots, resolve, {
+              concurrency: "unbounded",
+            }),
+          },
+        }),
   };
 });
 
@@ -9477,7 +9531,10 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               // MCP startup is reported before the resume is answered.
               startedLoad = beginMcpStartupLoad(threadId) ?? startedLoad;
             }),
-            () => client.raw.request("thread/resume", { threadId, ...ownedParams }),
+            () =>
+              loadCodexThread(fileSystem, ownedParams, (load) =>
+                client.raw.request("thread/resume", { threadId, ...load }),
+              ),
             () =>
               Effect.suspend(() => {
                 nativeResumesInFlight--;
@@ -9610,15 +9667,24 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
             }
             let mcpSession = yield* mcpSessions.read(turnInput.threadId);
             const models = adapterOptions.models === undefined ? [] : yield* adapterOptions.models;
-            const config = yield* client
-              .request("config/read", { cwd: turnInput.runtimePolicy.cwd, includeLayers: false })
-              .pipe(
-                Effect.map((response) => response.config),
-                Effect.catch(() =>
-                  Effect.logDebug("Codex config read failed.").pipe(Effect.as(undefined)),
-                ),
-                withAppServerDeadline("config/read"),
-              );
+            const [config, runtimePolicy] = yield* Effect.all(
+              [
+                client
+                  .request("config/read", {
+                    cwd: turnInput.runtimePolicy.cwd,
+                    includeLayers: false,
+                  })
+                  .pipe(
+                    Effect.map((response) => response.config),
+                    Effect.catch(() =>
+                      Effect.logDebug("Codex config read failed.").pipe(Effect.as(undefined)),
+                    ),
+                    withAppServerDeadline("config/read"),
+                  ),
+                resolveCodexWritableRoots(turnInput.runtimePolicy, fileSystem),
+              ],
+              { concurrency: "unbounded" },
+            );
             const configuredReasoningSummary = config?.model_reasoning_summary ?? undefined;
             const mcpServerNames = config === undefined ? undefined : codexMcpServerNames(config);
             const pinned = loadedConfig.get(threadId);
@@ -9677,7 +9743,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               models,
               nativeThreadId: threadId,
               codexInput,
-              runtimePolicy: turnInput.runtimePolicy,
+              runtimePolicy,
               modelSelection: turnInput.modelSelection,
               hasAideMcp: mcpSession !== undefined,
               agentFeedback: turnInput.agentFeedback ?? "off",
@@ -10354,8 +10420,9 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               ),
               Effect.flatMap(([[mcpSession, mcpServerNames], models, backgroundCompaction]) => {
                 const loadId = String(++loadSequence);
-                return client
-                  .request("thread/start", {
+                return loadCodexThread(
+                  fileSystem,
+                  {
                     ...withListenerOwner(
                       codexThreadRuntimeParams({
                         backgroundCompaction,
@@ -10373,20 +10440,21 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                     threadSource: IdAllocator.isDelegatedTaskThread(threadInput.threadId)
                       ? "subagent"
                       : "user",
-                  })
-                  .pipe(
-                    Effect.tap((response) =>
-                      Effect.sync(() => {
-                        recordLoad(
-                          response.thread.id,
-                          mcpServerNames,
-                          backgroundCompaction,
-                          mcpSession,
-                          loadId,
-                        );
-                      }),
-                    ),
-                  );
+                  },
+                  (params) => client.request("thread/start", params),
+                ).pipe(
+                  Effect.tap((response) =>
+                    Effect.sync(() => {
+                      recordLoad(
+                        response.thread.id,
+                        mcpServerNames,
+                        backgroundCompaction,
+                        mcpSession,
+                        loadId,
+                      );
+                    }),
+                  ),
+                );
               }),
               Effect.tap((response) => {
                 appThreadByNativeThread.set(response.thread.id, threadInput.threadId);
@@ -11888,34 +11956,38 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 mcpServerNames,
               );
               const loadId = String(++loadSequence);
-              const fork = client.request("thread/fork", {
-                threadId,
-                excludeTurns: true,
-                ...(boundary.lastTurnId === undefined ? {} : { lastTurnId: boundary.lastTurnId }),
-                ...withListenerOwner(
-                  codexThreadRuntimeParams({
-                    backgroundCompaction: forkBackgroundCompaction,
-                    lateBackgroundCompaction: supportsCompactionThreshold,
-                    mcpToolRefresh: supportsMcpToolRefresh,
-                    threadId: threadInput.targetThreadId,
-                    mcpSession,
-                    mcpServerNames,
-                    ...(threadInput.modelSelection === undefined
-                      ? {}
-                      : {
-                          modelSelection: threadInput.modelSelection,
-                          reasoningEffort: codexReasoningEffort(
-                            adapterOptions.models === undefined ? [] : yield* adapterOptions.models,
-                            threadInput.modelSelection,
-                          ),
-                        }),
-                    ...(threadInput.runtimePolicy === undefined
-                      ? {}
-                      : { runtimePolicy: threadInput.runtimePolicy }),
-                  }),
-                  loadId,
-                ),
-              });
+              const fork = loadCodexThread(
+                fileSystem,
+                {
+                  threadId,
+                  excludeTurns: true,
+                  ...(boundary.lastTurnId === undefined ? {} : { lastTurnId: boundary.lastTurnId }),
+                  ...withListenerOwner(
+                    codexThreadRuntimeParams({
+                      backgroundCompaction: forkBackgroundCompaction,
+                      lateBackgroundCompaction: supportsCompactionThreshold,
+                      mcpToolRefresh: supportsMcpToolRefresh,
+                      threadId: threadInput.targetThreadId,
+                      mcpSession,
+                      mcpServerNames,
+                      ...(threadInput.modelSelection === undefined
+                        ? {}
+                        : {
+                            modelSelection: threadInput.modelSelection,
+                            reasoningEffort: codexReasoningEffort(
+                              adapterOptions.models === undefined ? [] : yield* adapterOptions.models,
+                              threadInput.modelSelection,
+                            ),
+                          }),
+                      ...(threadInput.runtimePolicy === undefined
+                        ? {}
+                        : { runtimePolicy: threadInput.runtimePolicy }),
+                    }),
+                    loadId,
+                  ),
+                },
+                (params) => client.request("thread/fork", params),
+              );
               const response = yield* ensureInitialized.pipe(
                 Effect.andThen(
                   fork.pipe(

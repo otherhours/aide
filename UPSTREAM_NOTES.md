@@ -15,3 +15,4 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | 2026-12-30 | `PR #66555` | opencode | Only classify exact native OpenCode tool names so MCP tools like `<server>_edit` are not shown as changed files | Applied cleanly |
 | 2026-12-30 | `PR #62941` | opencode | Coalesce OpenCode 2 streaming text/reasoning deltas in 50ms windows and flush before releasing subscribers | Adapted `INSTRUCTIONS_KEY` context to `aide` |
 | 2026-12-30 | `PR #65230` | claude | Default 1M Claude models to Claude Code's 400K auto-compact window while respecting user/project settings | Adapted `CLAUDE_CODE_ENTRYPOINT` context to `aide` and test `maxTokens` rows |
+| 2026-12-30 | `PR #65541` | codex | Resolve symlinked workspace roots and extras for sandboxed Codex turns; retry thread load in physical folder on symlink error | Preserved `withListenerOwner`; rebranded test temp prefix to `aide-codex-symlink-` |
