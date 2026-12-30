@@ -526,6 +526,13 @@ export interface AcpAdapterFlavor {
    */
   readonly readTurnUsage?: (start: object) => Effect.Effect<AcpNativeTurnUsage | undefined>;
   /**
+   * For `steersWithPrompt` agents that end the prompt at a declined action instead of telling the
+   * model: the prompt that carries the turn on. `undefined` when declining this request does not.
+   */
+  readonly resumeAfterDecline?: (
+    request: EffectAcpSchema.RequestPermissionRequest,
+  ) => string | undefined;
+  /**
    * Whether the model answered with this steer in its context, by the agent's own record since
    * `check` was made. ACP output cannot tell: a reply after a steer can predate reading it.
    * `undefined` when there is no record to read.
@@ -2209,6 +2216,8 @@ interface ActiveAcpTurn {
   openingInstructions: AcpDeliveredInstructions | undefined;
   /** The turn already resent a prompt after a resumable outcome failure. */
   outcomeResumed: boolean;
+  /** Resumes the turn if its prompt ends before the agent says anything after a declined action. */
+  declineResume: string | undefined;
   /** Clock millis just before `session/prompt` was handed to the runtime. */
   promptSentAt: number | null;
   /** Completed when an update after dispatch matches `cancelAfterPromptStarts.isStart`. */
@@ -2245,6 +2254,12 @@ interface ActiveAcpTurn {
   completedPreSteerStep: { readonly reply: ActiveTextSegment | null } | null;
   /** Steers the server resends if unread, each with its read check until the read is reported. */
   readonly launchNotices: Map<MessageId, Effect.Effect<boolean> | "read">;
+}
+
+function noteAgentSpoke(context: ActiveAcpTurn, text: string): void {
+  if (context.declineResume !== undefined && text.trim().length > 0) {
+    context.declineResume = undefined;
+  }
 }
 
 const PROMPT_OUTCOME_CHECK_TIMEOUT = Duration.seconds(5);
@@ -8705,6 +8720,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             case "agent_message_chunk": {
               const text = acpContentBlockFullText(update.content);
               if (text !== undefined) {
+                noteAgentSpoke(context, text);
                 yield* appendText(context, "assistant", text, update.messageId);
               }
               break;
@@ -8712,6 +8728,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             case "agent_thought_chunk": {
               const text = acpContentBlockFullText(update.content);
               if (text !== undefined) {
+                noteAgentSpoke(context, text);
                 yield* appendText(context, "reasoning", text, update.messageId);
               }
               break;
@@ -8735,6 +8752,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   return shown.length === 0 ? [] : [shown];
                 })
                 .join("\n");
+              if (update.sessionUpdate !== "user_message") noteAgentSpoke(context, text);
               yield* replaceText(
                 context,
                 update.sessionUpdate === "user_message"
@@ -10008,7 +10026,18 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               );
               const checked = yield* runRuntimeCallbackAtGeneration(
                 handlerGeneration,
-                Effect.succeed(response),
+                Effect.gen(function* () {
+                  if (
+                    (decision === "decline" || decision === "cancel") &&
+                    params.sessionId === (yield* Ref.get(activeSessionId))
+                  ) {
+                    context.declineResume =
+                      response.outcome.outcome === "selected"
+                        ? (flavor.resumeAfterDecline?.(params) ?? context.declineResume)
+                        : undefined;
+                  }
+                  return response;
+                }),
               );
               if (Option.isNone(checked)) return yield* Effect.never;
               yield* acknowledgeNativeResponse(handlerGeneration);
@@ -12638,18 +12667,24 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                       )))
                       ? undefined
                       : outcome;
-                  const resumeWith = hiddenFailure?.resumeWith;
-                  if (
-                    hiddenFailure !== undefined &&
-                    resumeWith !== undefined &&
-                    steersWithPrompt &&
-                    !context.outcomeResumed
-                  ) {
-                    context.outcomeResumed = true;
-                    yield* reportProviderRetry({
-                      sessionId: context.nativeThreadId,
-                      failure: hiddenFailure.failure,
-                    });
+                  // Each decline is the user's own answer, so it does not use up the one retry.
+                  const declineResume =
+                    hiddenFailure === undefined &&
+                    !context.interrupted &&
+                    result.stopReason === "end_turn"
+                      ? context.declineResume
+                      : undefined;
+                  const resumeWith =
+                    declineResume ??
+                    (context.outcomeResumed ? undefined : hiddenFailure?.resumeWith);
+                  if (resumeWith !== undefined && steersWithPrompt) {
+                    if (hiddenFailure !== undefined) {
+                      context.outcomeResumed = true;
+                      yield* reportProviderRetry({
+                        sessionId: context.nativeThreadId,
+                        failure: hiddenFailure.failure,
+                      });
+                    }
                     yield* steerWithPrompt(
                       {
                         threadId: context.input.threadId,
@@ -12659,18 +12694,28 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                         message: { ...context.input.message, text: resumeWith, attachments: [] },
                       },
                       false,
+                      sequence,
                     ).pipe(
-                      Effect.catchCause(() =>
+                      Effect.catchCause((cause) =>
                         runRuntimeCallbackAtGeneration(
                           settle.generation,
                           Effect.gen(function* () {
-                            if (context.finalized || context.interrupted) return;
+                            if (context.finalized || context.interrupted || superseded()) return;
                             yield* requireRuntimeRestart;
                             yield* terminalizeOpenForegroundTools(context, "failed");
-                            yield* finalizeTurn(context, "failed", hiddenFailure.failure, {
-                              childTurnsContinue: hasSurvivingBackgroundWork(context),
-                              threadDisposition: hiddenFailure.threadDisposition,
-                            });
+                            yield* finalizeTurn(
+                              context,
+                              "failed",
+                              hiddenFailure?.failure ??
+                                makeProviderFailure({
+                                  cause: Cause.squash(cause),
+                                  class: "provider_error",
+                                }),
+                              {
+                                childTurnsContinue: hasSurvivingBackgroundWork(context),
+                                threadDisposition: hiddenFailure?.threadDisposition ?? "reusable",
+                              },
+                            );
                           }),
                         ),
                       ),
@@ -13145,6 +13190,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               promptSequence: 0,
               openingInstructions: promptParts?.sentInstructions,
               outcomeResumed: false,
+              declineResume: undefined,
               promptSentAt: null,
               promptStarted,
               promptUsage: undefined,
@@ -13459,6 +13505,8 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
         const steerWithPrompt = Effect.fn("AcpAdapter.steerWithPrompt")(function* (
           turnInput: ProviderAdapter.ProviderAdapterSteerInput,
           trackSteer = true,
+          /** Sends nothing once a prompt newer than this one took the turn on. */
+          followsSequence?: number,
         ) {
           const isNativeSlashCommand = SLASH_COMMAND_PATTERN.test(
             turnInput.message.text.trimStart(),
@@ -13508,7 +13556,12 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               const steered = yield* runRuntimeCallbackAtGeneration(
                 generation,
                 Effect.gen(function* () {
-                  if (context.finalized || context.interrupted) return false;
+                  if (
+                    context.finalized ||
+                    context.interrupted ||
+                    (followsSequence !== undefined && context.promptSequence !== followsSequence)
+                  )
+                    return false;
                   const noticeWasRead =
                     turnInput.requeuedIfUnread === true && checkPromptOutcome !== undefined
                       ? flavor.steerWasRead?.(checkPromptOutcome, text)
@@ -13564,6 +13617,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   ];
                   // The steer prompt carries the turn on, also past a prompt that already settled.
                   context.turnOutcomeCheck ??= checkPromptOutcome;
+                  context.declineResume = undefined;
                   const released = context.foregroundIdle;
                   context.foregroundIdle = yield* Deferred.make<void>();
                   const wasPromptSettled = context.promptSettled;

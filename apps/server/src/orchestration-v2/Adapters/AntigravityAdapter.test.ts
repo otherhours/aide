@@ -4739,6 +4739,134 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
   );
 });
 
+describe("AntigravityAdapter declined actions", () => {
+  const childCall = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee:call_child";
+  // agy ends the prompt at a refused call: no model call, no reply, `end_turn`.
+  it.effect.each([
+    { name: "carries on after each decline", calls: ["call_1", "call_2"], prompts: 3 },
+    { name: "adds nothing once agy answered", calls: ["call_1"], prompts: 1, answers: true },
+    { name: "ends the turn on cancel", calls: ["call_1"], prompts: 1, decision: "cancel" },
+    { name: "leaves a subagent's call to it", calls: [childCall], prompts: 1 },
+  ] as ReadonlyArray<{
+    readonly name: string;
+    readonly calls: ReadonlyArray<string>;
+    readonly prompts: number;
+    readonly answers?: boolean;
+    readonly decision?: "cancel" | "decline";
+  }>)("$name", ({ calls, prompts, answers, decision = "decline" }) =>
+    Effect.gen(function* () {
+      const sent: Array<string> = [];
+      const agy = yield* openAgyHarness({
+        agentVersion: "1.6.5",
+        runtimeMode: "approval-required",
+        runtime: {
+          onPrompt: Effect.fn("declined.onPrompt")(function* (payload, _o, ctrl) {
+            sent.push(payload.prompt.map((b) => (b.type === "text" ? b.text : "")).join(""));
+            const toolCallId = calls[sent.length - 1];
+            if (toolCallId === undefined) {
+              yield* ctrl.emitSessionUpdate(u.msg("STEP TWO REACHED"));
+              return END_TURN;
+            }
+            const response = yield* ctrl
+              .requestPermission({
+                sessionId: SESSION_ID,
+                toolCall: { toolCallId, kind: "execute", title: "touch a", status: "pending" },
+                options: [
+                  { optionId: "allow", name: "Allow", kind: "allow_once" },
+                  { optionId: "deny", name: "Deny", kind: "reject_once" },
+                ],
+              })
+              .pipe(Effect.orDie);
+            assert.deepEqual(
+              response.outcome,
+              decision === "cancel"
+                ? { outcome: "cancelled" }
+                : { outcome: "selected", optionId: "deny" },
+            );
+            yield* ctrl.emitSessionUpdate(u.tcu(toolCallId, "failed"));
+            if (answers) yield* ctrl.emitSessionUpdate(u.msg("STEP TWO REACHED"));
+            return END_TURN;
+          }),
+        },
+      });
+
+      const turn = yield* agy.thread.startTurn("Do step 1, then step 2.");
+      for (const call of calls) {
+        const request = yield* turn.awaitRequest(
+          (r) => r.status === "pending" && r.nativeRequestRef?.nativeId === call,
+        );
+        yield* turn.respond({ requestId: request.id, decision });
+      }
+      assert.equal((yield* turn.awaitTerminal()).status, "completed");
+      assert.lengthOf(sent, prompts);
+      assert.isTrue(sent.slice(1).every((text) => text.startsWith("The user declined")));
+      assert.equal(
+        agy.harness.turnItems(turn).some((i) => i.type === "assistant_message"),
+        prompts > 1 || answers === true,
+      );
+    }).pipe(Effect.provide(layerSession)),
+  );
+
+  it.effect("lets a message sent as the declined prompt ends take the turn on", () =>
+    Effect.gen(function* () {
+      const sent: Array<string> = [];
+      const steering = yield* Deferred.make<void>();
+      const releaseSteer = yield* Deferred.make<void>();
+      const releaseDeclined = yield* Deferred.make<void>();
+      const releaseAnswer = yield* Deferred.make<void>();
+      let checks = 0;
+      const agy = yield* openAgyHarness({
+        agentVersion: "1.6.5",
+        runtimeMode: "approval-required",
+        flavorOverrides: {
+          // Holds the user's message after it takes the turn but before it is sent.
+          watchPromptOutcome: () =>
+            Effect.gen(function* () {
+              if (++checks === 2) {
+                yield* Deferred.succeed(steering, undefined);
+                yield* Deferred.await(releaseSteer);
+              }
+              return () => Effect.succeed("completed" as const);
+            }),
+        },
+        runtime: {
+          onPrompt: Effect.fn("declinedRace.onPrompt")(function* (payload, _o, ctrl) {
+            sent.push(payload.prompt.map((b) => (b.type === "text" ? b.text : "")).join(""));
+            if (sent.length > 1) {
+              yield* Deferred.await(releaseAnswer);
+              return END_TURN;
+            }
+            yield* ctrl
+              .requestPermission({
+                sessionId: SESSION_ID,
+                toolCall: { toolCallId: "call_1", kind: "execute", title: "touch a" },
+                options: [{ optionId: "deny", name: "Deny", kind: "reject_once" }],
+              })
+              .pipe(Effect.orDie);
+            yield* Deferred.await(releaseDeclined);
+            return END_TURN;
+          }),
+        },
+      });
+
+      const turn = yield* agy.thread.startTurn("Do step 1, then step 2.");
+      const request = yield* turn.awaitRequest((r) => r.status === "pending");
+      yield* turn.respond({ requestId: request.id, decision: "decline" });
+      const steer = yield* turn.steer("Skip to step 3.").pipe(Effect.forkScoped);
+      yield* Deferred.await(steering);
+      yield* Deferred.succeed(releaseDeclined, undefined);
+      yield* Queue.take(agy.promptCallbacks);
+      yield* Deferred.succeed(releaseSteer, undefined);
+      yield* Fiber.join(steer);
+      // Lets a follow-up queued behind the message go out before the message's prompt ends.
+      yield* TestClock.adjust("1 second");
+      yield* Deferred.succeed(releaseAnswer, undefined);
+      assert.equal((yield* turn.awaitTerminal()).status, "completed");
+      assert.deepEqual(sent.slice(1), ["Skip to step 3."]);
+    }).pipe(Effect.provide(layerSession)),
+  );
+});
+
 describe("AntigravityAdapter forwarded child tool calls", () => {
   it.effect(
     "drops forwarded child tool updates without splitting replies, overwriting plans, or corrupting read repair",
