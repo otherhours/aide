@@ -14,3 +14,4 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | 2026-12-30 | `70a2ec50d199` | baseline | Promoted detached baseline to `70a2ec50d19` (`baseline-70a2ec50d19`) | Includes Antigravity sign-in/model fix after restart (`#69340`); do not merge `upstream/main` |
 | 2026-12-30 | `PR #69430` | perf/desktop | Pass `--no-memory-pool` to desktop backend and compile-cache generator to avoid Electron 44 V8 RSS leak | Rebranded test temp prefix to `aide-` |
 | 2026-12-30 | `PR #64166` | perf/web | Rotate a wrapper `<span>` in `Spinner` instead of the `<svg>` to avoid HiDPI restyles | Applied cleanly |
+| 2026-12-30 | `PR #69453` | perf/web | Step streamed Markdown fade (`steps(6)`) to cut high-refresh repaints | Applied cleanly |
