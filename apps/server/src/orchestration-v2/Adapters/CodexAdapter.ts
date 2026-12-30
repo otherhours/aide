@@ -1681,6 +1681,7 @@ interface ActiveCodexTurnContext extends CodexSteerState {
   >;
   // Modern approval requests omit paths; keep the kinds without retaining patch bodies.
   readonly fileChangeKindsByItem: Map<string, CodexFileChangeKinds>;
+  readonly unapprovedItemIds: Set<string>;
   readonly messagePhases: Map<string, "commentary" | "partial_answer" | "final_answer">;
   readonly asyncMessageIds: Set<string>;
   readonly finalAnswerItemIds: Set<string>;
@@ -3692,6 +3693,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
             startedAt: input.startedAt,
             itemPositions: new Map(),
             fileChangeKindsByItem: new Map(),
+            unapprovedItemIds: new Set(),
             messagePhases: new Map(),
             asyncMessageIds: new Set(),
             finalAnswerItemIds: new Set(),
@@ -4048,6 +4050,9 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               completedAt,
               updatedAt: completedAt,
               type: "command_execution",
+              ...(context.unapprovedItemIds.has(tracked.id)
+                ? { toolNonExecutionKind: status }
+                : {}),
               input: tracked.command,
               ...(tracked.aggregatedOutput === undefined
                 ? {}
@@ -4506,6 +4511,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               startedAt: turn.startedAt,
               itemPositions: new Map(),
               fileChangeKindsByItem: new Map(),
+              unapprovedItemIds: new Set(),
               messagePhases: new Map(),
               asyncMessageIds: new Set(),
               finalAnswerItemIds: new Set(),
@@ -5702,7 +5708,11 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               startedAt,
               completedAt,
               updatedAt,
-              ...(item.status === "declined" ? { toolNonExecutionKind: "declined" } : {}),
+              ...(item.status === "declined"
+                ? { toolNonExecutionKind: "declined" }
+                : override !== undefined && context.unapprovedItemIds.has(item.id)
+                  ? { toolNonExecutionKind: override.status }
+                  : {}),
               type: "file_change",
               fileName: firstChange.path,
               // A lone added or deleted file's contents can themselves look like a patch.
@@ -7659,6 +7669,9 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               prompt: codexCommandApprovalPrompt(payload) ?? null,
               reason: payload.reason,
             });
+            const beforeExecution =
+              payload.approvalId == null && payload.networkApprovalContext == null;
+            if (beforeExecution) context.unapprovedItemIds.add(payload.itemId);
             const decision = yield* Deferred.make<ProviderApprovalDecision, never>();
             yield* Ref.update(pendingRuntimeRequests, (current) => {
               const updated = new Map(current);
@@ -7695,6 +7708,14 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 }),
               ),
             );
+            if (
+              beforeExecution &&
+              (resolved === "accept" ||
+                resolved === "acceptForSession" ||
+                resolved === "acceptAlways")
+            ) {
+              context.unapprovedItemIds.delete(payload.itemId);
+            }
             if (resolved === "acceptForSession" || resolved === "acceptAlways") {
               allowance.add("command");
             }
@@ -7732,6 +7753,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 }) ?? null,
               reason: payload.reason,
             });
+            context.unapprovedItemIds.add(payload.itemId);
             const decision = yield* Deferred.make<ProviderApprovalDecision, never>();
             yield* Ref.update(pendingRuntimeRequests, (current) => {
               const updated = new Map(current);
@@ -7768,6 +7790,13 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 }),
               ),
             );
+            if (
+              resolved === "accept" ||
+              resolved === "acceptForSession" ||
+              resolved === "acceptAlways"
+            ) {
+              context.unapprovedItemIds.delete(payload.itemId);
+            }
             if (resolved === "acceptForSession" || resolved === "acceptAlways") {
               allowance.add("file-change");
             }
@@ -8029,6 +8058,8 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 }) ?? null,
               reason: payload.reason,
             });
+            const beforeExecution = payload.approvalId == null;
+            if (beforeExecution) context.unapprovedItemIds.add(payload.callId);
             const decision = yield* Deferred.make<ProviderApprovalDecision, never>();
             yield* Ref.update(pendingRuntimeRequests, (current) => {
               const updated = new Map(current);
@@ -8065,6 +8096,14 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 }),
               ),
             );
+            if (
+              beforeExecution &&
+              (resolved === "accept" ||
+                resolved === "acceptForSession" ||
+                resolved === "acceptAlways")
+            ) {
+              context.unapprovedItemIds.delete(payload.callId);
+            }
             if (resolved === "acceptForSession" || resolved === "acceptAlways") {
               allowance.add("command");
             }
@@ -8098,6 +8137,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               prompt: codexFileChangeApprovalPrompt(payload) ?? null,
               reason: payload.reason,
             });
+            context.unapprovedItemIds.add(payload.callId);
             const decision = yield* Deferred.make<ProviderApprovalDecision, never>();
             yield* Ref.update(pendingRuntimeRequests, (current) => {
               const updated = new Map(current);
@@ -8134,6 +8174,13 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 }),
               ),
             );
+            if (
+              resolved === "accept" ||
+              resolved === "acceptForSession" ||
+              resolved === "acceptAlways"
+            ) {
+              context.unapprovedItemIds.delete(payload.callId);
+            }
             if (resolved === "acceptForSession" || resolved === "acceptAlways") {
               allowance.add("file-change");
             }
@@ -9367,6 +9414,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
             startedAt: now,
             itemPositions: new Map(),
             fileChangeKindsByItem: new Map(),
+            unapprovedItemIds: new Set(),
             messagePhases: new Map(),
             asyncMessageIds: new Set(),
             finalAnswerItemIds: new Set(),

@@ -12,6 +12,9 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | --- | --- | --- | --- | --- |
 | 2026-12-25 | `54edf6af83e7` | baseline | Original pre-push fork baseline at `v0.1.18` (`old-baseline-v0.1.18`) | Superseded by `baseline-70a2ec50d19` before first push |
 | 2026-12-30 | `70a2ec50d199` | baseline | Promoted detached baseline to `70a2ec50d19` (`baseline-70a2ec50d19`) | Includes Antigravity sign-in/model fix after restart (`#69340`); do not merge `upstream/main` |
+| 2026-12-30 | `PR #64849` | approvals/claude | Show proposed Edit/Write diff on Claude approval card and Diff panel; hide file-change prompt from guests | Rebranded `@t3tools/` imports to `@aide/` |
+| 2026-12-30 | `PR #69008` | approvals/acp | Flush streamed ACP edit diff before asking for approval | Applied cleanly |
+| 2026-12-30 | `PR #69474` | work-log/approvals | Exclude edits and commands stopped before approval from changed counts | Rebranded comment wording to `aide` |
 | 2026-12-30 | `PR #55971` | git/commit | Commit dialog commits only listed files, checks conflict markers before reset/read-tree, skips vanished paths, finishes full-list merges | Stripped mobile hunks (`apps/mobile`, `apps/mobile-nitro`); includes conflict check overlap with `#66656` |
 | 2026-12-30 | `PR #66656` | git/commit | Snapshot commit index only before writing and preserve concurrent staging with recovery hints | Kept `aide-commit-index-` prefix; conflict check already applied by `#55971` |
 | 2026-12-30 | `PR #66555` | opencode | Only classify exact native OpenCode tool names so MCP tools like `<server>_edit` are not shown as changed files | Applied cleanly |

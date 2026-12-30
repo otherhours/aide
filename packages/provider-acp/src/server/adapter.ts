@@ -119,6 +119,7 @@ import {
   extractMcpToolCallIdentity,
   findModelConfigOption,
   makeAcpUnreadToolCalls,
+  makeToolCallState,
   mergeToolCallState,
   parsePermissionRequest,
   parseSessionUpdateEvent,
@@ -139,6 +140,7 @@ import {
   acpMcpToolApprovalElicitationDisposition,
   acpChangedPathsOfToolCall,
   acpPermissionDisposition,
+  isAcpMutationKind,
   mergeAcpChangedPaths,
   type AcpPermissionDisposition,
   makeAcpClientPolicyGrants,
@@ -8863,6 +8865,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
         const beginApprovalRequest = Effect.fnUntraced(function* (
           context: ActiveAcpTurn,
           params: EffectAcpSchema.RequestPermissionRequest,
+          requested: EffectAcpSchema.RequestPermissionRequest["toolCall"],
           generation: number,
           transportRequestId: string,
         ) {
@@ -8872,6 +8875,19 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             params.sessionId === (yield* Ref.get(activeSessionId))
               ? context.tools.get(params.toolCall.toolCallId)
               : undefined;
+          // A streamed edit can pause between stored snapshots until the user answers.
+          if (tracked?.kind !== undefined && isAcpMutationKind(tracked.kind)) {
+            const { toolCallId, content, locations, rawInput } = requested;
+            // Merging replaces the tracked content, so text that only describes the edit would drop its diff.
+            const revised =
+              acpToolCallDiffs(content).length === 0
+                ? undefined
+                : makeToolCallState({ toolCallId, content, locations, rawInput });
+            if (revised !== undefined || context.toolUpdatesSkipped.get(toolCallId)) {
+              context.toolUpdatesSkipped.set(toolCallId, TOOL_UPDATE_PERSIST_EVERY);
+              yield* emitTool(context, revised ?? tracked);
+            }
+          }
           const presentation = flavor.approvalPresentation?.(params, parsed, tracked);
           const approvalOptions = flavor.approvalOptions?.(params);
           const nativeRequestId = params.toolCall.toolCallId;
@@ -9942,6 +9958,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                     pending: yield* beginApprovalRequest(
                       approvalContext,
                       params,
+                      nativeParams.toolCall,
                       handlerGeneration,
                       transportRequestId,
                     ),
