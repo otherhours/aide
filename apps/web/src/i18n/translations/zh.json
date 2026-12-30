@@ -15662,6 +15662,12 @@
   "1ad453f8658db1fe": "它会连同对话和代码一起移动，包括未提交的更改。此副本将变为只读。",
   "6b2743e5e1d65c18": "只有能在这台机器上运行智能体的人，才能移动此会话或拒绝。",
   "21d0ab2cb7685f9c": "暂不",
+  "c7350cf5878bab65": "Usage limits (used)",
+  "cea543bf7846e912": "Usage limits (left)",
+  "58174aa3a97427bb": "Switch header to micro-bars",
+  "35886e72a72e5351": "Switch header to percent",
+  "7b5a489634ce6a3c": "Bars",
+  "b61250d644105948": "%",
   "599ad83173ef7607": "移动",
   "8d565e4ae2a09706": "关联并移动",
   "7a8be2a02eeeb420": [
@@ -17118,6 +17124,20 @@
       "left"
     ],
     "%"
+  ],
+  "662296f85e4a2bb6": [
+    "Unpin ",
+    [
+      "label"
+    ],
+    " from header"
+  ],
+  "ee2ace7a86490f20": [
+    "Pin ",
+    [
+      "label"
+    ],
+    " to header"
   ],
   "b2623d5adf5b4887": [
     [
@@ -29011,13 +29031,14 @@
   "f6e315143348a1ff": "切换此应用，以及所有数据库受目标版本支持的已连接机器。",
   "22ebda96e6e5d30b": "更新通道",
   "8e331bd08e2e005e": "切换托管版应用的发布通道。",
-  "36c7621ada1896ee": "导航项",
   "660d62a2c17be79f": "主题",
   "0acdabe0cc54abe7": "跟随系统",
   "a0e2f0f6d62630a3": "主题混搭",
   "7be755d463d8e89c": "差异颜色",
   "8093a166374c3111": "面板动画",
   "4289aa2fe13992f5": "语言",
+  "da260c6b08b071a9": "Header usage bars",
+  "cdc03b50a1f2a22b": "Header usage style",
   "3ac964c639e5b2de": "时间格式",
   "652e3e4292197762": "仅在会话需要你时",
   "2951869878dba851": "remote relay join requests",
@@ -29088,6 +29109,7 @@
   "b9f28d29b2d048d5": "确认关闭终端",
   "d270fb0473096c24": "重置退出快捷键行为为默认值",
   "3d5b9f9cfd475dd8": "退出快捷键行为",
+  "e892ea6ad45c0c04": "Reset header usage bars to default",
   "5800d26cbadde60a": "显示",
   "62510e88066336b3": "重置语言为默认值",
   "3f671ca6449aa067": "重置时间格式为默认值",
@@ -29252,6 +29274,8 @@
   "84f3d2cefc8d2a74": "删除会话及其聊天记录前询问。",
   "ca169211b232a6c4": "在关闭终端并停止其中运行的进程之前进行询问。",
   "3fc130f1e8170073": "长按模式也支持快速按两次退出。",
+  "222753307fda62e7": "Choose which providers appear as compact usage limit bars in the chat header.",
+  "3bf9281c1e4742f3": "Show compact vertical micro-bars or raw percentages in the chat header.",
   "72c7fda6ae301e6d": "系统默认跟随浏览器或操作系统的语言。",
   "b9ebecdb8db71466": "系统默认使用浏览器或操作系统的时钟偏好。",
   "62f8a7774dc1ffb7": "加入队列",
@@ -29445,8 +29469,6 @@
   "9576ed9e37ba8a78": "清除设置搜索",
   "df39fd80b3b9e7e7": "设置搜索结果",
   "be82bbfef472ab44": "未找到设置",
-  "6dc60d2bf74253b3": "显示所有导航项",
-  "e164e8883d084536": "选择侧边栏中显示的链接。设置始终可见。保存在此设备上。",
   "f9f538bd9cc68303": "选择侧边栏线程卡片显示的内容及位置。",
   "333f3ccf5decfe2b": "将侧边栏线程行重置为默认值",
   "5493cf82a84deb83": [
@@ -32168,7 +32190,6 @@
   "a21b972592cbd8b3": "排版 文本 灰度 抗锯齿 macos 细",
   "11d55d2e33a6a8b3": "长行 代码块 差异 文件预览",
   "c545435b9a68df44": "合并 相同 仓库 环境 侧边栏 项目分组",
-  "39194bef4bf64ce3": "隐藏 显示 侧边栏 标签页 PR 拉取请求 问题 用量",
   "097214df6550b5b2": "排序 项目 侧边栏 手动 创建 最近",
   "f1057208d1899124": "稍后处理 预设 时间 稍后 今晚 明天 下周 提醒",
   "79cc709a153be9b7": "用量 配额 速率限制 重置 唤醒 恢复 继续",
@@ -33856,6 +33877,11 @@
   "d66fb5526257009b": "正在扫描…",
   "9e0cde6ba449c59f": "就绪",
   "cd31d4062208981f": "所有提供方",
+  "2b1dcd1530e89cf8": "Active thread",
+  "dc9e95198f40760e": "Only when tight",
+  "9e9b67fc5502df63": "Reset header usage style to default",
+  "906774d9e376ec6b": "Percent",
+  "27075bc282bd3266": "Micro-bars",
   "8a34e6f68c332c58": "没有提供方",
   "ad11c55af6f82c01": [
     [
@@ -35399,6 +35425,8 @@
   "c3a48b9bbe9004ae": "显示已用比例",
   "3c6389b97a0c96f7": "让用量限制条从已用 0% 增长到 100%，而不是随剩余额度减少。",
   "c63e9a5eafa16acb": "用量 限制 进度条 方向 已用 剩余 额度 百分比",
+  "ea1f04fef1723cfa": "usage limits header top bar micro bars providers active alerts off",
+  "85632fb5e86896f0": "usage limits header percent micro bars pin style",
   "8df7cab528d61531": "已用",
   "e0baa87d79ec7ed5": [
     [
@@ -37376,12 +37404,6 @@
   "8e69856c7c280228": "此开关仅应用于当前项目。下方的所有设置应用于整个环境。",
   "b55c4d86905fe4d2": "登录以继续",
   "0408f69f10dfe816": "此机器无法查询最新版本。可能已有更新的版本。",
-  "b3c6ab2fa61bd270": [
-    "导航项：",
-    [
-      "views"
-    ]
-  ],
   "951641cc8515a07a": [
     "已开启 ",
     [

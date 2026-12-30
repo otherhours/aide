@@ -530,12 +530,6 @@ const SETTINGS_ROWS = [
     searchTerms: [msg("combine matching repositories environments sidebar")],
   },
   {
-    id: "navigation-entries",
-    title: msg("Navigation entries"),
-    to: "/settings/general",
-    searchTerms: [msg("hide show sidebar tabs pull requests issues usage")],
-  },
-  {
     id: "project-order",
     title: msg("Project order"),
     to: "/settings/general",
@@ -960,6 +954,18 @@ const SETTINGS_ROWS = [
     title: msg("Show usage consumed"),
     to: "/settings/general",
     searchTerms: [msg("usage limits bars direction used remaining quota percent")],
+  },
+  {
+    id: "usage-bar-display",
+    title: msg("Header usage bars"),
+    to: "/settings/general",
+    searchTerms: [msg("usage limits header top bar micro bars providers active alerts off")],
+  },
+  {
+    id: "usage-bar-style",
+    title: msg("Header usage style"),
+    to: "/settings/general",
+    searchTerms: [msg("usage limits header percent micro bars pin style")],
   },
   {
     id: "time-format",
@@ -1848,7 +1854,6 @@ const SETTINGS_SUBSECTIONS = {
   sidebar: {
     title: msg("Sidebar"),
     rows: [
-      "navigation-entries",
       "project-grouping",
       "project-order",
       "working-shelf",
@@ -1866,7 +1871,16 @@ const SETTINGS_SUBSECTIONS = {
       "quit-confirmation",
     ],
   },
-  display: { title: msg("Display"), rows: ["usage-limits-show-used", "language", "time-format"] },
+  display: {
+    title: msg("Display"),
+    rows: [
+      "usage-bar-display",
+      "usage-bar-style",
+      "usage-limits-show-used",
+      "language",
+      "time-format",
+    ],
+  },
   composer: {
     title: msg("Composer"),
     rows: [

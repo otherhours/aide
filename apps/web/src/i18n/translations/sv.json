@@ -17958,6 +17958,12 @@
   "1ad453f8658db1fe": "Den flyttas med sin konversation och sin kod, även ändringar som inte har committats. Den här kopian blir skrivskyddad.",
   "6b2743e5e1d65c18": "Bara den som kan köra agenter på den här datorn kan flytta tråden eller avböja.",
   "21d0ab2cb7685f9c": "Inte nu",
+  "c7350cf5878bab65": "Usage limits (used)",
+  "cea543bf7846e912": "Usage limits (left)",
+  "58174aa3a97427bb": "Switch header to micro-bars",
+  "35886e72a72e5351": "Switch header to percent",
+  "7b5a489634ce6a3c": "Bars",
+  "b61250d644105948": "%",
   "599ad83173ef7607": "Flytta",
   "8d565e4ae2a09706": "Länka och flytta",
   "7a8be2a02eeeb420": [
@@ -19473,6 +19479,20 @@
       "left"
     ],
     " % kvar"
+  ],
+  "662296f85e4a2bb6": [
+    "Unpin ",
+    [
+      "label"
+    ],
+    " from header"
+  ],
+  "ee2ace7a86490f20": [
+    "Pin ",
+    [
+      "label"
+    ],
+    " to header"
   ],
   "b2623d5adf5b4887": [
     [
@@ -32146,13 +32166,14 @@
   "f6e315143348a1ff": "Byter den här appen och varje ansluten dator vars databas målversionen stöder.",
   "22ebda96e6e5d30b": "Uppdateringsspår",
   "8e331bd08e2e005e": "Byter releasekanal för den webbaserade appen.",
-  "36c7621ada1896ee": "Navigeringsposter",
   "660d62a2c17be79f": "Tema",
   "0acdabe0cc54abe7": "Följ systemet",
   "a0e2f0f6d62630a3": "Temablandning",
   "7be755d463d8e89c": "Diff-färger",
   "8093a166374c3111": "Panelanimeringar",
   "4289aa2fe13992f5": "Språk",
+  "da260c6b08b071a9": "Header usage bars",
+  "cdc03b50a1f2a22b": "Header usage style",
   "3ac964c639e5b2de": "Tidsformat",
   "652e3e4292197762": "Bara när en tråd behöver dig",
   "2951869878dba851": "remote relay join requests",
@@ -32223,6 +32244,7 @@
   "b9f28d29b2d048d5": "Bekräfta stängning av terminaler",
   "d270fb0473096c24": "Återställ beteende för kortkommandot Avsluta till standard",
   "3d5b9f9cfd475dd8": "Beteende för kortkommandot för att avsluta",
+  "e892ea6ad45c0c04": "Reset header usage bars to default",
   "5800d26cbadde60a": "Visning",
   "62510e88066336b3": "Återställ språk till standard",
   "3f671ca6449aa067": "Återställ tidsformat till standard",
@@ -32387,6 +32409,8 @@
   "84f3d2cefc8d2a74": "Fråga innan en tråd och dess chatthistorik tas bort.",
   "ca169211b232a6c4": "Fråga innan terminaler stängs och deras processer stoppas.",
   "3fc130f1e8170073": "Läget Håll ned avslutar också vid två snabba tryck.",
+  "222753307fda62e7": "Choose which providers appear as compact usage limit bars in the chat header.",
+  "3bf9281c1e4742f3": "Show compact vertical micro-bars or raw percentages in the chat header.",
   "72c7fda6ae301e6d": "Systemstandard följer webbläsarens eller operativsystemets språk.",
   "b9ebecdb8db71466": "Systemstandard följer webbläsarens eller operativsystemets klockinställning.",
   "62f8a7774dc1ffb7": "Köa",
@@ -32580,8 +32604,6 @@
   "9576ed9e37ba8a78": "Rensa sökningen i inställningar",
   "df39fd80b3b9e7e7": "Sökresultat i inställningar",
   "be82bbfef472ab44": "Inga inställningar hittades",
-  "6dc60d2bf74253b3": "Visa alla navigeringsposter",
-  "e164e8883d084536": "Välj länkarna i sidofältet. Inställningar visas alltid. Sparas på den här enheten.",
   "f9f538bd9cc68303": "Välj vad sidofältets trådkort visar och var.",
   "333f3ccf5decfe2b": "Återställ sidofältets trådrader till standard",
   "5493cf82a84deb83": [
@@ -35390,7 +35412,6 @@
   "a21b972592cbd8b3": "typografi text gråskala kantutjämning macos tunn",
   "11d55d2e33a6a8b3": "långa rader kodblock diffar filförhandsvisningar radbrytning",
   "c545435b9a68df44": "kombinera matchande repon miljöer sidofält",
-  "39194bef4bf64ce3": "dölj visa sidofält flikar pull requests ärenden användning",
   "097214df6550b5b2": "sortera projekt sidofält manuellt skapade senaste",
   "f1057208d1899124": "snooza förval tider senare i kväll i morgon nästa vecka påminn snooze",
   "79cc709a153be9b7": "användning kvot hastighetsbegränsning återställning vakna återhämta fortsätt",
@@ -37299,6 +37320,11 @@
   "d66fb5526257009b": "Genomsöker…",
   "9e0cde6ba449c59f": "Klar",
   "cd31d4062208981f": "Alla leverantörer",
+  "2b1dcd1530e89cf8": "Active thread",
+  "dc9e95198f40760e": "Only when tight",
+  "9e9b67fc5502df63": "Reset header usage style to default",
+  "906774d9e376ec6b": "Percent",
+  "27075bc282bd3266": "Micro-bars",
   "8a34e6f68c332c58": "Inga leverantörer",
   "ad11c55af6f82c01": [
     [
@@ -38916,6 +38942,8 @@
   "c3a48b9bbe9004ae": "Visa förbrukad användning",
   "3c6389b97a0c96f7": "Fyll gränsstaplarna från 0 % till 100 % använt i stället för att tömma den återstående kvoten.",
   "c63e9a5eafa16acb": "användning gränser staplar riktning använt återstående kvot procent",
+  "ea1f04fef1723cfa": "usage limits header top bar micro bars providers active alerts off",
+  "85632fb5e86896f0": "usage limits header percent micro bars pin style",
   "8df7cab528d61531": "använt",
   "e0baa87d79ec7ed5": [
     [
@@ -41057,12 +41085,6 @@
   "8e69856c7c280228": "Reglaget gäller det här projektet. Allt nedanför gäller hela miljön.",
   "b55c4d86905fe4d2": "Logga in för att fortsätta",
   "0408f69f10dfe816": "Den här datorn kunde inte slå upp den senaste versionen. Det kan finnas en nyare.",
-  "b3c6ab2fa61bd270": [
-    "Navigeringsposter: ",
-    [
-      "views"
-    ]
-  ],
   "951641cc8515a07a": [
     [
       "enabled"

@@ -17833,6 +17833,12 @@
   "1ad453f8658db1fe": "Il se déplace avec sa conversation et son code, modifications non validées comprises. Cette copie passe en lecture seule.",
   "6b2743e5e1d65c18": "Seule une personne autorisée à exécuter des agents sur cette machine peut le déplacer ou refuser.",
   "21d0ab2cb7685f9c": "Pas maintenant",
+  "c7350cf5878bab65": "Usage limits (used)",
+  "cea543bf7846e912": "Usage limits (left)",
+  "58174aa3a97427bb": "Switch header to micro-bars",
+  "35886e72a72e5351": "Switch header to percent",
+  "7b5a489634ce6a3c": "Bars",
+  "b61250d644105948": "%",
   "599ad83173ef7607": "Déplacer",
   "8d565e4ae2a09706": "Lier et déplacer",
   "7a8be2a02eeeb420": [
@@ -19344,6 +19350,20 @@
       "left"
     ],
     " % restant"
+  ],
+  "662296f85e4a2bb6": [
+    "Unpin ",
+    [
+      "label"
+    ],
+    " from header"
+  ],
+  "ee2ace7a86490f20": [
+    "Pin ",
+    [
+      "label"
+    ],
+    " to header"
   ],
   "b2623d5adf5b4887": [
     [
@@ -31999,13 +32019,14 @@
   "f6e315143348a1ff": "Bascule cette app et chaque machine connectée dont la base de données est prise en charge par la version cible.",
   "22ebda96e6e5d30b": "Canal de mise à jour",
   "8e331bd08e2e005e": "Change le canal de version de l’app hébergée.",
-  "36c7621ada1896ee": "Éléments de navigation",
   "660d62a2c17be79f": "Thème",
   "0acdabe0cc54abe7": "Suivre le système",
   "a0e2f0f6d62630a3": "Mélange du thème",
   "7be755d463d8e89c": "Couleurs du diff",
   "8093a166374c3111": "Animations des panneaux",
   "4289aa2fe13992f5": "Langue",
+  "da260c6b08b071a9": "Header usage bars",
+  "cdc03b50a1f2a22b": "Header usage style",
   "3ac964c639e5b2de": "Format de l’heure",
   "652e3e4292197762": "Seulement quand un fil a besoin de vous",
   "2951869878dba851": "remote relay join requests",
@@ -32076,6 +32097,7 @@
   "b9f28d29b2d048d5": "Confirmer la fermeture des terminaux",
   "d270fb0473096c24": "Réinitialiser le comportement du raccourci pour quitter à la valeur par défaut",
   "3d5b9f9cfd475dd8": "Comportement du raccourci Quitter",
+  "e892ea6ad45c0c04": "Reset header usage bars to default",
   "5800d26cbadde60a": "Affichage",
   "62510e88066336b3": "Réinitialiser la langue à la valeur par défaut",
   "3f671ca6449aa067": "Réinitialiser le format de l’heure à la valeur par défaut",
@@ -32239,6 +32261,8 @@
   "84f3d2cefc8d2a74": "Demande confirmation avant de supprimer un fil et son historique de discussion.",
   "ca169211b232a6c4": "Demander avant de fermer des terminaux et d’arrêter leurs processus en cours.",
   "3fc130f1e8170073": "En mode Appui long, un double appui rapide quitte aussi l’app.",
+  "222753307fda62e7": "Choose which providers appear as compact usage limit bars in the chat header.",
+  "3bf9281c1e4742f3": "Show compact vertical micro-bars or raw percentages in the chat header.",
   "72c7fda6ae301e6d": "L’option Système suit la langue de votre navigateur ou de votre OS.",
   "b9ebecdb8db71466": "L’option Système suit le format de l’heure de votre navigateur ou de votre OS.",
   "62f8a7774dc1ffb7": "File d’attente",
@@ -32432,8 +32456,6 @@
   "9576ed9e37ba8a78": "Effacer la recherche dans les paramètres",
   "df39fd80b3b9e7e7": "Résultats de la recherche dans les paramètres",
   "be82bbfef472ab44": "Aucun paramètre trouvé",
-  "6dc60d2bf74253b3": "Afficher tous les éléments de navigation",
-  "e164e8883d084536": "Choisissez les liens de la barre latérale. Les paramètres restent toujours visibles. Enregistré sur cet appareil.",
   "f9f538bd9cc68303": "Choisissez ce qu’affichent les cartes de fil de la barre latérale, et où.",
   "333f3ccf5decfe2b": "Réinitialiser les lignes de fil de la barre latérale",
   "5493cf82a84deb83": [
@@ -35207,7 +35229,6 @@
   "a21b972592cbd8b3": "typographie texte niveaux de gris anticrénelage macos fin",
   "11d55d2e33a6a8b3": "lignes longues blocs de code diffs aperçus de fichiers",
   "c545435b9a68df44": "combiner dépôts correspondants environnements barre latérale",
-  "39194bef4bf64ce3": "masquer afficher barre latérale onglets pull requests tickets utilisation",
   "097214df6550b5b2": "trier projets barre latérale manuel créés récents",
   "f1057208d1899124": "reporter préréglages heures plus tard ce soir demain semaine prochaine rappel",
   "79cc709a153be9b7": "utilisation quota limite de débit réinitialisation réveil récupérer continuer",
@@ -37134,6 +37155,11 @@
   "d66fb5526257009b": "Analyse…",
   "9e0cde6ba449c59f": "Prêt",
   "cd31d4062208981f": "Tous les fournisseurs",
+  "2b1dcd1530e89cf8": "Active thread",
+  "dc9e95198f40760e": "Only when tight",
+  "9e9b67fc5502df63": "Reset header usage style to default",
+  "906774d9e376ec6b": "Percent",
+  "27075bc282bd3266": "Micro-bars",
   "8a34e6f68c332c58": "Aucun fournisseur",
   "ad11c55af6f82c01": [
     [
@@ -38759,6 +38785,8 @@
   "c3a48b9bbe9004ae": "Afficher la consommation",
   "3c6389b97a0c96f7": "Remplir les barres de limites de 0 % à 100 % utilisés au lieu de vider le quota restant.",
   "c63e9a5eafa16acb": "utilisation limites barres sens utilisé restant quota pourcentage",
+  "ea1f04fef1723cfa": "usage limits header top bar micro bars providers active alerts off",
+  "85632fb5e86896f0": "usage limits header percent micro bars pin style",
   "8df7cab528d61531": "utilisés",
   "e0baa87d79ec7ed5": [
     [
@@ -40900,12 +40928,6 @@
   "8e69856c7c280228": "L’interrupteur s’applique à ce projet. Tout ce qui suit s’applique à l’ensemble de l’environnement.",
   "b55c4d86905fe4d2": "Connectez-vous pour continuer",
   "0408f69f10dfe816": "Cette machine n’a pas pu rechercher la dernière version. Une version plus récente existe peut-être.",
-  "b3c6ab2fa61bd270": [
-    "Éléments de navigation : ",
-    [
-      "views"
-    ]
-  ],
   "951641cc8515a07a": [
     [
       "enabled"
