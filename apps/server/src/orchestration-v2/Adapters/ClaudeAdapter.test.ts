@@ -8462,6 +8462,16 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       autoCompactWindow: "",
       model: "claude-sonnet-4-6",
       maxTokens: 200_000,
+      launchWindow: 400_000,
+      threshold: undefined,
+    },
+    {
+      name: "window saved for the model",
+      autoCompactWindow: "",
+      model: "claude-opus-5-5",
+      userSettings: '{"modelSettings":{"claude-opus-5-5":{"autoCompactWindow":1000000}}}',
+      maxTokens: 1_000_000,
+      launchWindow: undefined,
       threshold: undefined,
     },
     {
@@ -8469,6 +8479,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       autoCompactWindow: "150000",
       model: "claude-sonnet-4-6",
       maxTokens: 150_000,
+      launchWindow: 400_000,
       threshold: 117_000,
     },
     {
@@ -8478,6 +8489,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       userSettings: '{"autoCompactWindow":500000}',
       projectSettings: '{"autoCompactWindow":400000}',
       maxTokens: 400_000,
+      launchWindow: undefined,
       threshold: 367_000,
     },
     {
@@ -8486,6 +8498,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       model: "claude-opus-5-5",
       environment: { DISABLE_AUTO_COMPACT: "1" },
       maxTokens: 1_000_000,
+      launchWindow: 400_000,
       threshold: undefined,
     },
   ])("ignores stale snapshots after compaction and reports autoCompactThreshold ($name)", (row) =>
@@ -8515,6 +8528,14 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
         modelSelection: { ...CLAUDE_TEST_MODEL_SELECTION, model: row.model },
       });
       yield* h.startTurn("Continue.");
+      // Launch settings outrank the user's files, so a window they saved must not be sent over.
+      const launched = h.claude.latestOptions()?.settings;
+      assert.strictEqual(
+        typeof launched === "object"
+          ? launched.modelSettings?.["claude-opus-5-5"]?.autoCompactWindow
+          : undefined,
+        row.launchWindow,
+      );
       const usage = {
         input_tokens: 1_000,
         output_tokens: 75,

@@ -14,3 +14,4 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | 2026-12-30 | `70a2ec50d199` | baseline | Promoted detached baseline to `70a2ec50d19` (`baseline-70a2ec50d19`) | Includes Antigravity sign-in/model fix after restart (`#69340`); do not merge `upstream/main` |
 | 2026-12-30 | `PR #66555` | opencode | Only classify exact native OpenCode tool names so MCP tools like `<server>_edit` are not shown as changed files | Applied cleanly |
 | 2026-12-30 | `PR #62941` | opencode | Coalesce OpenCode 2 streaming text/reasoning deltas in 50ms windows and flush before releasing subscribers | Adapted `INSTRUCTIONS_KEY` context to `aide` |
+| 2026-12-30 | `PR #65230` | claude | Default 1M Claude models to Claude Code's 400K auto-compact window while respecting user/project settings | Adapted `CLAUDE_CODE_ENTRYPOINT` context to `aide` and test `maxTokens` rows |
