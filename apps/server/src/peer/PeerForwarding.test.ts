@@ -150,7 +150,7 @@ const wrapBoxThreads = (seen: Ref.Ref<Seen>, linkSession: Ref.Ref<string>) =>
           : Ref.get(linkSession).pipe(
               Effect.map((sessionId) => ({
                 ...thread,
-                linkOrigin: { sessionId, label: "T3 Code · Laptop" },
+                linkOrigin: { sessionId, label: "aide · Laptop" },
               })),
             );
       return ThreadManagement.ThreadManagementService.of({
@@ -374,7 +374,7 @@ const wrapBoxProjects = (seen: Ref.Ref<Seen>) =>
             })).pipe(
               Effect.as({
                 cwd: input.destinationPath,
-                remoteUrl: "https://github.com/pingdotgg/t3code.git",
+                remoteUrl: "https://github.com/otherhours/aide.git",
                 repository: null,
               }),
             ),
@@ -520,7 +520,7 @@ const seedLaptopThreads = Layer.effectDiscard(
           runtimeMode: "full-access",
         }),
         // Work another environment's link started on this laptop.
-        linkOrigin: { sessionId: "session:desk", label: "T3 Code · Desk" },
+        linkOrigin: { sessionId: "session:desk", label: "aide · Desk" },
       },
     ];
     yield* eventSink.write({
@@ -964,7 +964,7 @@ it.effect("brings a repository to a linked environment, only through full access
   Effect.scoped(
     Effect.gen(function* () {
       const { a, b, seen } = yield* setupLinked("full-access");
-      const clone = { repository: "pingdotgg/t3code", destinationPath: "/home/box/t3code" };
+      const clone = { repository: "otherhours/aide", destinationPath: "/home/box/t3code" };
       const register = { title: "t3code", workspaceRoot: "/home/box/t3code" };
 
       const cloned = yield* a.call("thread:laptop-full", "t3_project_clone", {

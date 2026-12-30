@@ -1,14 +1,14 @@
 {
-  "name": "t3",
+  "name": "aide",
   "version": "0.1.18",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pingdotgg/t3code",
+    "url": "https://github.com/otherhours/aide",
     "directory": "apps/server"
   },
   "bin": {
-    "t3": "./dist/bin.mjs"
+    "aide": "./dist/bin.mjs"
   },
   "files": [
     "dist"

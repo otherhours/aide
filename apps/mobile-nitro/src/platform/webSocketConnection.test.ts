@@ -218,7 +218,7 @@ it("still closes cleanly when native close throws", () => {
   assert.strictEqual(closedCode, 1000);
 });
 
-// Ticket-authorized sockets (DPoP, T3 Connect) carry no headers.
+// Ticket-authorized sockets (DPoP, remote relay) carry no headers.
 it("keeps iOS sockets without headers off nitro-networking", () => {
   assert.isFalse(usesNitroNetworking("ios", {}));
   assert.isTrue(usesNitroNetworking("android", {}));

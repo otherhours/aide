@@ -7,8 +7,8 @@ These rules override conflicting upstream defaults in `AGENTS.md` and internal d
 ## Licensing, Attribution & Rebrand
 
 - **Public standalone fork:** `otherhours/aide` is intentionally a public standalone repository (not a GitHub fork) so standard GitHub and free OSS tooling work normally.
-- **MIT license & attribution:** Upstream's MIT `LICENSE` stays intact. `README.md` should carry attribution and a clear non-affiliation note referencing `pingdotgg/t3code`.
-- **Planned trademark rebrand:** A `TRADEMARK.md` compliance rebrand pass (`T3 Code` -> `aide`) is planned as a follow-up before cutting releases.
+- **MIT license & attribution:** Upstream's MIT `LICENSE` stays intact. `README.md` carries plain-text attribution and a clear non-affiliation note referencing `pingdotgg/t3code`.
+- **Trademark compliance:** User-facing branding, artwork, icons, app IDs (`io.github.otherhours.aide`), and the CLI binary (`aide`) have been rebranded to `aide`, and upstream-only official surfaces (`apps/marketing`, `packaging/aur`, `infra`) have been removed. Internal `@t3tools/*` workspace scopes, `T3CODE_*` env vars, `~/.t3`, and `t3code:*` localStorage keys remain intact to preserve local state and keep upstream cherry-picks straightforward.
 
 ## Branching & Upstream Policy
 

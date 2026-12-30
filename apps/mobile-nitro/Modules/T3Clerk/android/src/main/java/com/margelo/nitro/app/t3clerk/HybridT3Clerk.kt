@@ -256,7 +256,7 @@ class HybridT3Clerk : HybridT3ClerkSpec() {
 }
 
 /**
- * Sign-in until a session exists, then the profile with a T3 Connect row. Signing out from the
+ * Sign-in until a session exists, then the profile with a remote relay row. Signing out from the
  * profile closes the sheet instead of flashing the sign-in form, like iOS's AccountSheet.
  */
 @Composable
@@ -281,7 +281,7 @@ private fun AccountSheet(
     UserProfileView(
       clerkTheme = theme,
       customRows = if (connectPage == null) emptyList() else listOf(
-        UserProfileCustomRow(routeKey = CONNECT_ROUTE, title = "T3 Connect", icon = UserProfileRowIcon.Resource(globe)),
+        UserProfileCustomRow(routeKey = CONNECT_ROUTE, title = "remote relay", icon = UserProfileRowIcon.Resource(globe)),
       ),
       customDestination = { routeKey -> if (routeKey == CONNECT_ROUTE) HostedPage(connectPage) },
       isDismissible = true,
@@ -319,8 +319,8 @@ private fun HostedPage(controller: HybridViewController?) {
 
 /** Reads, then forgets, the client token the pre-SDK implementation kept in an encrypted preference. */
 private object LegacyClientToken {
-  private const val KEY_ALIAS = "com.t3tools.nitrotrial.clerk.v1"
-  private const val PREFS_NAME = "com.t3tools.nitrotrial.clerk"
+  private const val KEY_ALIAS = "io.github.otherhours.aide.mobile.clerk.v1"
+  private const val PREFS_NAME = "io.github.otherhours.aide.mobile.clerk"
   private const val KEY_CLIENT_TOKEN = "client_token"
   private const val IV_BYTES = 12
 

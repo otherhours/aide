@@ -96,7 +96,7 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   connectionProbe: Schema.optionalKey(Schema.Boolean),
   /** A DPoP session from a pairing link renews at /oauth/token; pair with a bearer where absent. */
   accessTokenRenewal: Schema.optionalKey(Schema.Boolean),
-  /** During a T3 Connect outage, a T3 Connect session renews at /oauth/token with a live account sign-in. */
+  /** During a remote relay outage, a remote relay session renews at /oauth/token with a live account sign-in. */
   connectSessionRenewal: Schema.optionalKey(Schema.Boolean),
   /** A pairing code can be bound to the requesting session's DPoP key (`bindToSessionKey`). */
   sessionKeyPairing: Schema.optionalKey(Schema.Boolean),
@@ -241,7 +241,7 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   /** Mints pairing codes that approve one agent sign-in at a set level (`AUTO-…`). */
   mcpApprovalCodes: Schema.optionalKey(Schema.Boolean),
   peerLinkPairingCodes: Schema.optionalKey(Schema.Boolean),
-  /** Agent sign-ins on its T3 Connect address are approved on the hosted app, without a code. */
+  /** Agent sign-ins on its remote relay address are approved on the hosted app, without a code. */
   mcpHostedApproval: Schema.optionalKey(Schema.Boolean),
   /** Server answers server.prepareTriage. */
   triage: Schema.optionalKey(Schema.Boolean),

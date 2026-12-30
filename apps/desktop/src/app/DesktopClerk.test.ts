@@ -259,7 +259,7 @@ describe("DesktopClerk", () => {
           revealed.resolve();
         }),
     } as unknown as ElectronWindow.ElectronWindow["Service"];
-    const launcher = { stageLabel: "Dev", execPath: "/opt/T3 Code/t3code" };
+    const launcher = { stageLabel: "Dev", execPath: "/opt/aide/t3code" };
 
     return Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
@@ -404,7 +404,7 @@ describe("DesktopClerk", () => {
     } as unknown as ElectronWindow.ElectronWindow["Service"];
     const nightly = {
       stageLabel: "Nightly",
-      execPath: NodePath.join(clerkStateDir, "T3 Code (Nightly)"),
+      execPath: NodePath.join(clerkStateDir, "aide (Nightly)"),
     };
 
     return Effect.gen(function* () {
@@ -543,7 +543,7 @@ it.effect.each(["startup", "open-url", "early-second-instance"] as const)(
       }).toString();
       const request = {
         authorizationUrl: authorize.toString(),
-        returnUrl: "https://app.t3.codes/welcome#agents:remote-one",
+        returnUrl: "https://aide.invalid/welcome#agents:remote-one",
         environmentId: EnvironmentId.make("remote-one"),
         instanceId: ProviderInstanceId.make("work"),
         flowId: "flow-one",

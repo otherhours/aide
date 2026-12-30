@@ -60,9 +60,9 @@ export function setEnvironmentPinned(environmentId: EnvironmentId, pinned: boole
 }
 
 const RELAY_REMOVAL_ACCOUNT_NOTE: Record<Discovery.RelayEnvironmentRegistration, string | Msg> = {
-  registered: msg`It stays on your ${{ connect: "T3 Connect" }} account and keeps its host space. Deregister it under ${{ account: "T3 Account" }} → ${{ connect: "T3 Connect" }} to free it.`,
-  unregistered: msg`It's no longer on your ${{ connect: "T3 Connect" }} account.`,
-  unknown: msg`This doesn't change your ${{ connect: "T3 Connect" }} account. To deregister it there, use ${{ account: "T3 Account" }} → ${{ connect: "T3 Connect" }}.`,
+  registered: msg`It stays on your ${{ connect: "remote relay" }} account and keeps its host space. Deregister it under ${{ account: "T3 Account" }} → ${{ connect: "remote relay" }} to free it.`,
+  unregistered: msg`It's no longer on your ${{ connect: "remote relay" }} account.`,
+  unknown: msg`This doesn't change your ${{ connect: "remote relay" }} account. To deregister it there, use ${{ account: "T3 Account" }} → ${{ connect: "remote relay" }}.`,
 };
 
 /** apps/mobile's onRemoveEnvironmentPress: confirms, and resolves whether it removed. */
@@ -239,7 +239,7 @@ export function useEnvironmentMcpUrl({ entry }: EnvironmentPresentation, connect
     ({ environments }) => environments.get(environmentId)?.environment.endpoint.httpBaseUrl,
   );
   // Discovery empties its map on every refresh, so the last address stays until a new one arrives or
-  // the account no longer lists the machine, which takes its T3 Connect route away.
+  // the account no longer lists the machine, which takes its remote relay route away.
   const [last, setLast] = useState(discovered);
   if (discovered !== undefined && discovered !== last) setLast(discovered);
   return environmentMcpUrl({

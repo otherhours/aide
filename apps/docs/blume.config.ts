@@ -30,43 +30,27 @@ function sidebarFromReadme() {
 }
 
 export default defineConfig({
-  title: "T3 Code Docs",
+  title: "aide Docs",
   description:
-    "How to install, use, and run T3 Code, the open-source control plane for coding agents.",
-  logo: { image: "/logo.svg", text: "Code", href: "https://t3.codes" },
-  github: { owner: "pingdotgg", repo: "t3code", dir: "apps/docs" },
+    "Documentation for aide, an unofficial fork based on the T3 Code source code.",
+  logo: { image: "/logo.svg", text: "aide", href: "https://github.com/otherhours/aide" },
+  github: { owner: "otherhours", repo: "aide", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },
   content: { root: DOCS_ROOT },
   navigation: {
     sidebar: sidebarFromReadme(),
-    actions: [{ href: "https://t3.codes/download", label: "Download" }],
-    // The footer lists GitHub as a text link, like t3.codes.
+    actions: [{ href: "https://github.com/otherhours/aide", label: "GitHub" }],
     repo: false,
   },
-  // Mirrors the t3.codes footer in apps/marketing/src/layouts/Layout.astro.
   footer: {
-    copyright: `© ${new Date().getFullYear()} T3 Tools Inc · MIT licensed`,
+    copyright: `Unofficial fork based on the T3 Code source code · MIT licensed`,
     links: [
-      { label: "GitHub", href: "https://github.com/pingdotgg/t3code" },
-      { label: "Discord", href: "https://discord.gg/jn4EGJjrvv" },
-      { label: "Download", href: "https://t3.codes/download" },
-      {
-        label: "iOS app",
-        href: "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
-      },
-      {
-        label: "Android app",
-        href: "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
-      },
-      { label: "Terms", href: "https://t3.codes/terms-of-service" },
-      { label: "Privacy", href: "https://t3.codes/privacy-policy" },
-      { label: "Security", href: "https://t3.codes/security-policy" },
+      { label: "GitHub", href: "https://github.com/otherhours/aide" },
+      { label: "Releases", href: "https://github.com/otherhours/aide/releases" },
     ],
   },
   ai: { openInChat: false },
   feedback: false,
-  // apps/marketing serves the site-wide robots.txt.
   seo: { robots: false },
-  // Served from apps/marketing's output at t3.codes/docs.
-  deployment: { site: "https://t3.codes", base: "/docs" },
+  deployment: { site: "https://otherhours.github.io", base: "/aide" },
 });

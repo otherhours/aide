@@ -213,10 +213,7 @@ const checkInput = new RegExp(
 const inNodeModules = /(^|\/)node_modules\//;
 // Astro regenerates these declarations before checking them. Counting its own
 // outputs as inputs prevents a fresh worktree's first pass from being cached.
-const astroOutputs = new Set([
-  "apps/marketing/.astro/content.d.ts",
-  "apps/marketing/.astro/types.d.ts",
-]);
+const astroOutputs = new Set<string>();
 
 const INPUT_CATEGORY_LABELS = {
   tracked: "tracked files",
@@ -709,9 +706,6 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
       ? [command("HTML preview assets", ["run", "html-render:generate", "--check"])]
       : []),
     ...(i18nApps.length > 0 ? [command("i18n", ["run", "i18n:check", ...i18nApps])] : []),
-    ...(affected.includes("@t3tools/marketing")
-      ? [command("astro check", ["run", "--filter", "@t3tools/marketing", "typecheck"])]
-      : []),
     // From the repo root, the root vite.config.ts hands each file to its package's config.
     ...(vitestTests.length > 0
       ? [

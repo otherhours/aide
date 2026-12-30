@@ -140,7 +140,7 @@ export class SpeechModelStore extends Context.Service<
     ) => Effect.Effect<ReadonlyArray<ModelFile>, PlatformError.PlatformError>;
     /** The outside file a linked model points at. */
     readonly linkedFrom: (model: ModelFile) => Effect.Effect<string | undefined>;
-    /** Removes T3 Code's file or link; a linked file itself is left in place. */
+    /** Removes aide's file or link; a linked file itself is left in place. */
     readonly remove: (model: ModelFile) => Effect.Effect<void, PlatformError.PlatformError>;
   }
 >()("t3/speech/SpeechModelStore") {}
@@ -338,7 +338,7 @@ const make = Effect.gen(function* () {
           const version = fileVersion(model, size);
           if (!version || linked.has(model)) continue;
           const finalPath = modelPath(model);
-          // Pointing at T3 Code's own model folder must not replace a file with a link to itself.
+          // Pointing at aide's own model folder must not replace a file with a link to itself.
           if ((yield* realPath(file)) === (yield* realPath(finalPath))) continue;
           if (yield* verifiedPath(model, finalPath)) continue;
           const hashed = yield* expectedFile(model, file);

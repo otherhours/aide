@@ -76,13 +76,13 @@ it("reads file chips as they show, and bare addresses as a person would say them
   expect(
     readAloudText(
       [
-        "https://github.com/pingdotgg/t3code/pull/35910",
-        "https://github.com/pingdotgg/t3code/commit/7ff4ccb5231f9e0a8d6c4b2e1f0a9b8c7d6e5f4a",
-        "https://github.com/pingdotgg/t3code/blob/main/apps/web/src/index.css#L4",
+        "https://github.com/otherhours/aide/pull/35910",
+        "https://github.com/otherhours/aide/commit/7ff4ccb5231f9e0a8d6c4b2e1f0a9b8c7d6e5f4a",
+        "https://github.com/otherhours/aide/blob/main/apps/web/src/index.css#L4",
         "https://github.com/o/docs/blob/main/Release%20Notes.md",
         "https://gitlab.com/o/r/-/blob/main/a%0Ab.md",
         "https://gitlab.com/group/sub/proj/-/merge_requests/7",
-        "<https://t3.codes/docs>",
+        "<https://github.com/otherhours/aide/docs>",
         "https://example.org/caf%C3%A9%20menu",
         "https://example.com/api/v2/users?filter=active",
         "[labeled](https://example.com/a/b/c)",
@@ -92,7 +92,7 @@ it("reads file chips as they show, and bare addresses as a person would say them
       true,
     ),
   ).toBe(
-    "t3code pull request 35910, t3code commit 7ff4ccb, index.css in t3code, Release Notes.md in docs, a b.md in r, proj merge request 7, t3.codes/docs, example.org/café menu, example.com, labeled, [::1]/settings, example.com.",
+    "t3code pull request 35910, t3code commit 7ff4ccb, index.css in t3code, Release Notes.md in docs, a b.md in r, proj merge request 7, aide.invalid/docs, example.org/café menu, example.com, labeled, [::1]/settings, example.com.",
   );
   const reply = "下载 https://example.com/api/v2。不要安装旧版。";
   expect(readAloudText(reply, true)).toBe(

@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 import * as EnvironmentAuth from "./EnvironmentAuth.ts";
 
 export interface ConnectRenewalRequest {
-  /** The device's last T3 Connect session token, even an expired one. */
+  /** The device's last remote relay session token, even an expired one. */
   readonly accessToken: string;
   /** Proves the device's account sign-in is live. */
   readonly accountToken: string;
@@ -18,7 +18,7 @@ export interface ConnectRenewalRequest {
 }
 
 /**
- * Lets a device T3 Connect approved in again while T3 Connect is out. Refuses everyone unless
+ * Lets a device remote relay approved in again while remote relay is out. Refuses everyone unless
  * `cloud/ConnectRenewal.ts` is provided.
  */
 export class ConnectRenewal extends Context.Reference<{

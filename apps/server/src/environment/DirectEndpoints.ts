@@ -51,7 +51,7 @@ export class DirectEndpoints extends Context.Service<
   {
     readonly resolveAvailable: () => Effect.Effect<ReadonlyArray<ServerDirectEndpoint>>;
     readonly resolve: () => Effect.Effect<ReadonlyArray<ServerDirectEndpoint>>;
-    /** Emits each time T3 Connect has opened or closed this server's addresses. */
+    /** Emits each time remote relay has opened or closed this server's addresses. */
     readonly subscribeChanges: Effect.Effect<Stream.Stream<void>, never, Scope.Scope>;
   }
 >()("t3/environment/DirectEndpoints") {}
@@ -200,7 +200,7 @@ export const make = Effect.gen(function* () {
   const listener = yield* PrivateNetworkListener.PrivateNetworkListener;
   const endpointRuntime = yield* ManagedEndpointRuntime.CloudManagedEndpointRuntime;
   // Only a listener nobody asked for checks once whether it runs in a cloud. Not every provider
-  // serves metadata, so one that T3 Connect opens stays off the LAN of any virtual machine; `--lan`
+  // serves metadata, so one that remote relay opens stays off the LAN of any virtual machine; `--lan`
   // opens it at home.
   const isVirtualMachine =
     config.loopbackByDefault && platform === "linux"

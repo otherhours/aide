@@ -164,7 +164,7 @@ export function useEnvironmentMcpUrl({ entry }: EnvironmentPresentation, connect
     ({ environments }) => environments.get(environmentId)?.environment.endpoint.httpBaseUrl,
   );
   // Discovery empties its map on every refresh, so the last address stays until a new one arrives or
-  // the account no longer lists the machine, which takes its T3 Connect route away.
+  // the account no longer lists the machine, which takes its remote relay route away.
   const [last, setLast] = useState(discovered);
   if (discovered !== undefined && discovered !== last) setLast(discovered);
   return environmentMcpUrl({

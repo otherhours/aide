@@ -1,4 +1,4 @@
-package com.t3tools.nitrotrial
+package io.github.otherhours.aide.mobile
 
 import android.content.Intent
 import android.os.Build
@@ -84,7 +84,7 @@ class MainActivity : NitroActivity() {
         url.startsWith("t3code://") ||
         url.startsWith("t3code-dev://") ||
         url.startsWith("t3code-preview://") ||
-        url.startsWith("https://app.t3.codes")
+        url.startsWith("https://aide.invalid")
       ) {
         HybridT3Platform.handleOpenURL(url)
         consumed = true

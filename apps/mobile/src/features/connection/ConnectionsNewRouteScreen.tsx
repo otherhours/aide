@@ -236,7 +236,7 @@ function PairingForm({
       <Button
         fullWidth
         tone="primary"
-        label={gt`Sign in to ${{ product: "T3 Connect" }}`}
+        label={gt`Sign in to ${{ product: "remote relay" }}`}
         disabled={account === "loading"}
         onPress={openAccount}
       />

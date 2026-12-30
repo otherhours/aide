@@ -7,7 +7,7 @@ permissions: {}
 
 jobs:
   sign:
-    if: github.repository == 'pingdotgg/t3code' && github.ref == 'refs/heads/main'
+    if: github.repository == 'otherhours/aide' && github.ref == 'refs/heads/main'
     runs-on: windows-2022
     timeout-minutes: 15
     # Signs where the archives come from: the fork's "T3 signed release" workflow accepts no others.
@@ -17,7 +17,7 @@ jobs:
     env:
       VERSION: t3-2026.12.19
     steps:
-      # Sign only the builds reviewed for T3 Code. Never accept a ref, URL or digest at dispatch.
+      # Sign only the builds reviewed for aide. Never accept a ref, URL or digest at dispatch.
       - name: Verify both Windows archives and stage the DLLs
         shell: pwsh
         run: |

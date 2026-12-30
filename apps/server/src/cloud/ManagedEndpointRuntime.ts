@@ -105,7 +105,7 @@ export class CloudManagedEndpointRuntime extends Context.Service<
       stillDead: Effect.Effect<boolean>,
     ) => Effect.Effect<boolean>;
     readonly tunnelConnected: Stream.Stream<void>;
-    /** Whether T3 Connect serves this machine, even while its connector is down; current first. */
+    /** Whether remote relay serves this machine, even while its connector is down; current first. */
     readonly tunnelWanted: Stream.Stream<boolean>;
     readonly withLinkStateLock: <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E, R>;
   }
@@ -288,7 +288,7 @@ export const make = Effect.gen(function* () {
   const relayClientLedger = yield* RelayClientLedger.RelayClientLedger;
   const secrets = yield* ServerSecretStore.ServerSecretStore;
   const httpClient = HttpClient.withScope(yield* HttpClient.HttpClient);
-  // Without T3 Connect no connector ever runs, whoever asks for one.
+  // Without remote relay no connector ever runs, whoever asks for one.
   const connectAllowed = ManagedLimits.allowsConnect(yield* ManagedPolicy.ManagedPolicy);
   const activeRef = yield* Ref.make<ActiveConnector | null>(null);
   const desiredConfigRef = yield* Ref.make<RelayManagedEndpointRuntimeConfig | null>(null);

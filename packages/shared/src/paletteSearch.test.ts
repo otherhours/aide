@@ -231,15 +231,15 @@ describe("scoreThreadSearch", () => {
           branch: "t3/diagnose-connect",
           projectTitle: "t3code",
         }),
-        thread("T3 Connect Tunnel Lifecycle Review", { projectTitle: "t3code" }),
+        thread("remote relay Tunnel Lifecycle Review", { projectTitle: "t3code" }),
       ])[0],
-    ).toBe("T3 Connect Tunnel Lifecycle Review");
+    ).toBe("remote relay Tunnel Lifecycle Review");
     expect(
       rankTitles("t3code", [
         thread("Fix sidebar lag", { ...busy, projectTitle: "t3code", branch: "t3code/sidebar" }),
-        thread("T3 Code vs Gemini Token Volume", { projectTitle: "slophouse" }),
+        thread("aide vs Gemini Token Volume", { projectTitle: "slophouse" }),
       ])[0],
-    ).toBe("T3 Code vs Gemini Token Volume");
+    ).toBe("aide vs Gemini Token Volume");
   });
 
   it("matches pull request numbers, branches, and projects with every token somewhere", () => {
@@ -523,14 +523,14 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
       pullRequests: [
         {
           number: 22889,
-          references: ["pingdotgg/t3code#22889", "https://github.com/pingdotgg/t3code/pull/22889"],
+          references: ["otherhours/aide#22889", "https://github.com/otherhours/aide/pull/22889"],
         },
       ],
     });
     for (const query of [
       "t3code#22889",
-      "github.com/pingdotgg/t3code/pull/22889",
-      "https://github.com/pingdotgg/t3code/pull/22889/files",
+      "github.com/otherhours/aide/pull/22889",
+      "https://github.com/otherhours/aide/pull/22889/files",
       "5fe6f59c",
       "beebox",
     ]) {
@@ -538,15 +538,15 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     }
     expect(scoreThreadSearch("github.com", subject, NOW)).toBeNull();
     // A number is never cut short.
-    for (const query of ["github.com/pingdotgg/t3code/pull/2288", "t3code#2288"]) {
+    for (const query of ["github.com/otherhours/aide/pull/2288", "t3code#2288"]) {
       expect(scoreThreadSearch(foldSearchQuery(query), subject, NOW), query).toBeNull();
     }
   });
 
   it("ranks threads linked to the pull request or issue a query names first", () => {
     const busy = { activityAt: NOW, pinned: true };
-    const url = "https://github.com/pingdotgg/t3code/pull/22889";
-    const issueUrl = "https://github.com/pingdotgg/t3code/issues/22889";
+    const url = "https://github.com/otherhours/aide/pull/22889";
+    const issueUrl = "https://github.com/otherhours/aide/issues/22889";
     const pullRequest = (repository: string, number: number, link = "") => ({
       number,
       references: [
@@ -557,17 +557,17 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     const issue = (displayKey: string, url: string) => ({
       displayKey,
       title: "Crash on start",
-      scope: "pingdotgg/t3code",
+      scope: "otherhours/aide",
       url,
     });
     const linked = [
       thread("Shipped it", {
-        pullRequests: [pullRequest("pingdotgg/t3code", 22889, `${url}/files`)],
+        pullRequests: [pullRequest("otherhours/aide", 22889, `${url}/files`)],
       }),
       thread("Crash report", { issues: [issue("#22889", `${issueUrl}#top`)] }),
     ];
     const others = [
-      thread("Longer number", { ...busy, pullRequests: [pullRequest("pingdotgg/t3code", 228890)] }),
+      thread("Longer number", { ...busy, pullRequests: [pullRequest("otherhours/aide", 228890)] }),
       thread("Repo named issues", { pullRequests: [pullRequest("acme/issues", 7)] }),
       thread("Linear work", {
         issues: [issue("ENG-41", "https://linear.app/acme/issue/ENG-41/x")],
@@ -587,7 +587,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
         ...linked,
       ]);
     };
-    for (const query of ["22889", "#22889", "pingdotgg/t3code#22889"]) {
+    for (const query of ["22889", "#22889", "otherhours/aide#22889"]) {
       expect(rankWith(query).slice(0, 2), query).toEqual(["Shipped it", "Crash report"]);
     }
     for (const query of ["pr 22889", url, `${url}/files?w=1`]) {
@@ -603,7 +603,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     const unlinked = ["Shipped it", "Crash report", "Repo named issues"];
     for (const query of [
       `${url}abc`,
-      "pingdotgg/t3code#22889 notes",
+      "otherhours/aide#22889 notes",
       "2288",
       "https://github.com/acme/issues/pull/8",
     ]) {

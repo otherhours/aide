@@ -275,7 +275,7 @@ function Card(props: { readonly children: React.ReactNode; readonly padding?: nu
 }
 
 /**
- * apps/mobile's CloudEnvironmentRows: this device's T3 Connect environments, and (signed in) the
+ * apps/mobile's CloudEnvironmentRows: this device's remote relay environments, and (signed in) the
  * account's other linked machines, each switched on to add it here.
  */
 export function CloudEnvironmentRows(props: {
@@ -321,7 +321,7 @@ export function CloudEnvironmentRows(props: {
       {discoveryError !== null && !discovery.refreshing ? (
         <Card padding={20}>
           <Text fontSize={16} fontWeight="bold" color={theme.foreground}>
-            {m(msg`Could not load ${{ product: "T3 Connect" }} environments`)}
+            {m(msg`Could not load ${{ product: "remote relay" }} environments`)}
           </Text>
           <Text fontSize={14} color={theme.secondary} numberOfLines={0}>
             {errorDisplayMessage(discoveryError, m) ?? discoveryError.message}

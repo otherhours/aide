@@ -1352,7 +1352,7 @@ it("a delegated thread names its source by the environment's current name in bot
   // The source was renamed after it delegated, and this client is connected to it.
   const delegated = {
     ...threadWithHistory("thread-delegated", 1),
-    linkOrigin: { sessionId: "session-source", label: "T3 Code · old-name", access: "full-access" },
+    linkOrigin: { sessionId: "session-source", label: "aide · old-name", access: "full-access" },
     delegatedFrom: {
       environmentId: ENVIRONMENT_ID,
       threadId: ThreadId.make("parent"),
@@ -1801,7 +1801,7 @@ it("folds large logs containing thread links in both focused and redirected past
     const clipboardData = new DataTransfer();
     clipboardData.setData(
       "text/plain",
-      `see https://app.t3.codes/threads/${environment}/${thread.id}\n${log}`,
+      `see https://aide.invalid/threads/${environment}/${thread.id}\n${log}`,
     );
     target.dispatchEvent(
       new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),

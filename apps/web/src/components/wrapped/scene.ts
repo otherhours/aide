@@ -14,12 +14,12 @@ export interface Mark {
   }>;
 }
 
-/* The T sits on y=93 and is 56 tall; the 3 overshoots that box slightly, as a round glyph should. */
+/* The aide monogram (a.) fits inside 24..104 x 34..94. */
 export const T3_MARK: Mark = {
-  x: 15.5309,
-  y: 37,
-  w: 94.3941,
-  h: 56,
+  x: 24,
+  y: 34,
+  w: 80,
+  h: 60,
   paths: [{ d: T3_WORDMARK_PATH }],
 };
 
@@ -240,7 +240,7 @@ export function ensureWrappedFonts(): Promise<void> {
 const EXPORT_SCALE = 2;
 
 export function exportFilename(year: number): string {
-  return `t3-code-wrapped-${year}.png`;
+  return `aide-wrapped-${year}.png`;
 }
 
 /* Rasterises a scene at 2x. The scene is built after the fonts load, so its text fits match the screen. */

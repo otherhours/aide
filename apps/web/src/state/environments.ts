@@ -79,7 +79,7 @@ export function useProviderUpdateCandidates() {
   return useAtomValue(providerUpdateCandidatesByEnvironmentAtom);
 }
 
-/** Providers T3 Code could update, by environment, whose latest version it could not look up. */
+/** Providers aide could update, by environment, whose latest version it could not look up. */
 export function useUncheckedProviders() {
   return useAtomValue(uncheckedProvidersByEnvironmentAtom);
 }
@@ -183,7 +183,7 @@ export function useRelayEnvironmentDiscovery(): Discovery.RelayEnvironmentDiscov
 }
 
 /**
- * The account's T3 Connect machines for a view that keeps one in front of the user. A refresh
+ * The account's remote relay machines for a view that keeps one in front of the user. A refresh
  * empties the list until it answers; the machines last seen stay meanwhile.
  */
 export function useRetainedRelayEnvironments() {

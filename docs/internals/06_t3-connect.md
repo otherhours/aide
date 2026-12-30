@@ -1,6 +1,6 @@
-# T3 Connect
+# remote relay
 
-T3 Connect uses Clerk for cloud identity. The relay manages environment links, bootstrap
+remote relay uses Clerk for cloud identity. The relay manages environment links, bootstrap
 credentials, and managed tunnel allocations. Regular HTTP and WebSocket traffic goes directly from
 clients to the environment's tunnel hostname—the relay Worker is not in the data path.
 
@@ -49,7 +49,7 @@ Deployment and Clerk configuration live in the [Connect setup runbook](../operat
      inbox are not stranded: the inbox signs each one again when it sends it
      ([`deliveryProof.ts`](../../infra/relay/src/hooks/deliveryProof.ts)).
 
-  Older builds never fetch manifests: from step 3 they reject every relay token, so T3 Connect
+  Older builds never fetch manifests: from step 3 they reject every relay token, so remote relay
   stops working for them. Updating fixes that on its own, because the updated server follows the
   manifests from the key it pinned. Otherwise the user must relink (`t3 connect link`), which pins
   the relay's current key. Relinking does not help once the relay signs only with a post-quantum
@@ -101,13 +101,13 @@ Deployment and Clerk configuration live in the [Connect setup runbook](../operat
   send to the relay comes from a JWT template and acts for the account. The plain one has no
   audience, so the relay refuses it. A direct route can be plain HTTP, so even for one of those the
   client renews through the tunnel, which is always HTTPS and doesn't need the relay.
-- **Pairing directly needs no T3 Connect.** A device that wants a route independent of the relay pairs directly instead: over its
+- **Pairing directly needs no remote relay.** A device that wants a route independent of the relay pairs directly instead: over its
   Connect session it asks for a pairing code bound to that session's DPoP key (`bindToSessionKey`),
   so a code read off a plain-HTTP LAN is useless to anyone else, and redeems it on the found
   address. The result is an ordinary renewable pairing the host lists and revokes, and the client
   marks the route `pairedOver: "t3-connect"` so a Connect sign-out or account switch removes it.
 - **Linked hosts also listen on private networks.** The tunnel already publishes the host's whole
-  HTTP surface, so while T3 Connect is on,
+  HTTP surface, so while remote relay is on,
   [`PrivateNetworkListener`](../../apps/server/src/environment/PrivateNetworkListener.ts) serves the
   same port on this machine's LAN and tailnet addresses and nowhere else. On a Linux VM it serves
   only the tailnet: a provider can put other customers on the VM's private network, and not every

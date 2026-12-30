@@ -369,7 +369,7 @@ describe("provider projection", () => {
     expect(Array.from(projected.matchAll(SKILL_MENTION_PATTERN), (match) => match[2])).toEqual([
       "review",
     ]);
-    expect(projected).toContain("sh (T3 Code added the invisible U+2060");
+    expect(projected).toContain("sh (aide added the invisible U+2060");
   });
 
   it("projects an attached thread as identity plus a read instruction, never its history", () => {
@@ -577,9 +577,9 @@ describe("threadLinkContextReferences", () => {
   it("makes a chip of a copied link, a v2 link, and a labeled link, titled here", () => {
     const pasted = threadLinkContextReferences(
       [
-        "https://app.t3.codes/threads/env-1/t1",
+        "https://aide.invalid/threads/env-1/t1",
         "<t3-thread://v2/env-1/t2>",
-        "[Written](https://app.t3.codes/threads/env-2/t3)",
+        "[Written](https://aide.invalid/threads/env-2/t3)",
       ].join(" "),
       [],
       ({ threadId }) => (threadId === "t3" ? undefined : `Title ${threadId}`),

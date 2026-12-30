@@ -424,7 +424,7 @@ describe("JiraIssueTracker", () => {
     }),
   );
 
-  // https://github.com/pingdotgg/t3code/pull/38003#issuecomment-7101618257
+  // https://github.com/otherhours/aide/pull/38003#issuecomment-7101618257
   it.effect(
     "posts a service desk comment as an internal note unless it replies to the customer",
     () =>

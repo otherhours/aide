@@ -117,7 +117,7 @@ export const appImageUrlHandlerPath = (
   join: (...segments: ReadonlyArray<string>) => string,
 ): string => join(applicationsDir, "..", desktopEntryName.replace(/\.desktop$/u, ""), "open-url");
 
-// The .deb installs into "/opt/T3 Code (Beta)", so its entry names this symlink to the executable.
+// The .deb installs into "/opt/aide (Beta)", so its entry names this symlink to the executable.
 // A script here would not run from a home directory mounted noexec.
 export const executableLinkPath = (
   applicationsDir: string,
@@ -139,7 +139,7 @@ export function renderAppImageUrlHandler(input: {
 }): string {
   return [
     "#!/bin/sh",
-    "# Written by T3 Code: opens links in the AppImage without mounting it again.",
+    "# Written by aide: opens links in the AppImage without mounting it again.",
     `app=${shellWord(input.appImagePath)}`,
     `exe=${shellWord(input.executablePath)}`,
     `pid=${input.pid}`,

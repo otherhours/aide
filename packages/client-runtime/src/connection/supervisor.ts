@@ -1240,7 +1240,7 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
       replacementReady = true;
       return "reset" as const;
     }
-    // Only a session over T3 Connect holds the old account's credential.
+    // Only a session over remote relay holds the old account's credential.
     if (next._tag === "Wakeup" && next.reason === "credentials-changed" && isRelayLease(lease)) {
       yield* logManagedRelayAccountChange;
       yield* dropReplacement;
@@ -1683,7 +1683,7 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
       } satisfies AttemptOutcome;
     }
     if (establishment._tag === "TimedOut") {
-      // A learned direct route needs T3 Connect only to sign in, before its socket opens.
+      // A learned direct route needs remote relay only to sign in, before its socket opens.
       const waitedOnConnect =
         preparing === undefined
           ? setupProgress.preparedTarget?._tag === "RelayConnectionTarget"

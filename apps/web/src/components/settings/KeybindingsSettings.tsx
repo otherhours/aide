@@ -280,7 +280,7 @@ function UnknownWhenVariableWarning({
   return (
     <WarningTooltipIcon label={label} focusable={focusable} className="size-4.5">
       <T>
-        T3 Code does not recognize this condition yet. It can still be saved, but it may not match
+        aide does not recognize this condition yet. It can still be saved, but it may not match
         unless the runtime provides it.
       </T>
     </WarningTooltipIcon>
@@ -1550,7 +1550,7 @@ function KeybindingIssuesSection({
       title={gt`Needs attention`}
       description={
         issues.some((issue) => issue.kind === "keybindings.invalid-entry")
-          ? gt`T3 Code ignores these entries in keybindings.json until they are fixed or removed.`
+          ? gt`aide ignores these entries in keybindings.json until they are fixed or removed.`
           : undefined
       }
     >

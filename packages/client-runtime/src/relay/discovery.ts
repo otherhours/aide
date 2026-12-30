@@ -218,7 +218,7 @@ export const make = Effect.fn("RelayEnvironmentDiscovery.make")(function* (
       const live = result.success.descriptor;
       yield* updateEnvironment(generation, environment.environmentId, (current) => ({
         ...current,
-        // T3 Connect keeps the name from the last link; the host's signed answer has its current one.
+        // remote relay keeps the name from the last link; the host's signed answer has its current one.
         environment: live === undefined ? environment : { ...environment, label: live.label },
         availability: result.success.status,
         status: Option.some(result.success),
@@ -313,7 +313,7 @@ export const make = Effect.fn("RelayEnvironmentDiscovery.make")(function* (
       if (Option.isNone(accountId) || accountId.value !== identity?.accountId) {
         return yield* new ConnectionBlockedError({
           reason: "authentication",
-          ...translatableDetail(msg("The T3 Connect session is unavailable.")),
+          ...translatableDetail(msg("The remote relay session is unavailable.")),
         });
       }
       const previousAccountId = yield* Ref.get(activeAccountId);

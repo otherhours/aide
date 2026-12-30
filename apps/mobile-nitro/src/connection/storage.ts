@@ -169,7 +169,7 @@ export const layer = Layer.effectContext(
             .update((document) => {
               const { environmentId } = registration.target;
               const next = registerConnectionInCatalog(document, registration, routes);
-              // One dropped with T3 Connect keeps its pairing, and the chats queued under it.
+              // One dropped with remote relay keeps its pairing, and the chats queued under it.
               if (
                 document.targets.some((target) => target.environmentId === environmentId) ||
                 document.unlistedEnvironmentIds?.includes(environmentId)

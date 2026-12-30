@@ -487,9 +487,9 @@ const layerTest = (
           DesktopEnvironment.DesktopEnvironment,
           DesktopEnvironment.DesktopEnvironment.of({
             platform,
-            displayName: "T3 Code (Dev)",
+            displayName: "aide (Dev)",
             stateDir: "/state",
-            linuxDesktopEntryName: "com.t3tools.T3Code.desktop",
+            linuxDesktopEntryName: "io.github.otherhours.aide.desktop",
             appRoot: "/repo",
             rootDir: "/repo",
             processArch: "arm64",
@@ -1186,7 +1186,7 @@ it.each([["darwin", "", "value", 650]] as const)(
 it.each([["com.google.Chrome", "Google Chrome – Profile"]])(
   "reads macOS %s page context with an accessibility title suffix",
   async (bundleId, suffix) => {
-    const title = "Issues · pingdotgg/t3code";
+    const title = "Issues · otherhours/aide";
     const bounds = { x: 0, y: 33, width: 1470, height: 857 };
     const window = {
       role: "window",
@@ -1233,7 +1233,7 @@ it.effect("flags revoked macOS permissions on read and re-registers once they re
       const revoked = yield* service.state;
       assert.equal(
         revoked.message,
-        "Allow Screen Recording in System Settings, then restart T3 Code.",
+        "Allow Screen Recording in System Settings, then restart aide.",
       );
       assert.deepEqual(revoked.macPermissions, { screenRecording: false, accessibility: true });
 
@@ -1246,7 +1246,7 @@ it.effect("flags revoked macOS permissions on read and re-registers once they re
       const blocked = yield* service.state;
       assert.equal(
         blocked.message,
-        "Allow Screen Recording in System Settings, then restart T3 Code.",
+        "Allow Screen Recording in System Settings, then restart aide.",
       );
       assert.isFalse(blocked.shortcutRegistered);
 
@@ -1570,7 +1570,7 @@ it.effect("cleans up after testing macOS capture without publishing it", () => {
     platform: "macos",
     id: 42,
     title: "Setup",
-    owner: { name: "T3 Code", processId: 123, path: "/Applications/T3 Code.app" },
+    owner: { name: "aide", processId: 123, path: "/Applications/aide.app" },
     bounds: { x: 0, y: 0, width: 800, height: 600 },
   };
   activeWindowMock.mockReset().mockResolvedValue(active);

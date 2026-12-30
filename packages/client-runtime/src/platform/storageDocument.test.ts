@@ -223,7 +223,7 @@ describe("ConnectionCatalogDocument", () => {
     expect(registerConnectionInCatalog(removed, registration).removedEnvironmentIds).toEqual([]);
   });
 
-  it("drops only the T3 Connect routes of a machine that left the account", () => {
+  it("drops only the remote relay routes of a machine that left the account", () => {
     const connected = setConnectionPinnedInCatalog(
       setConnectionEnabledInCatalog(
         registerConnectionInCatalog(

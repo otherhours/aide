@@ -361,7 +361,7 @@ describe("Spec: Connection Lifecycle, Routing, Wakeups, and Registry", () => {
   );
 
   it.effect(
-    "a route that answers no upgrade makes way for T3 Connect after its ticket socket",
+    "a route that answers no upgrade makes way for remote relay after its ticket socket",
     () => {
       const relay = "https://two-routes.example.test";
       const direct = "http://192.168.1.60:3773";

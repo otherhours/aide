@@ -20,7 +20,7 @@ index 6893f1c..7247600 100644
 +        const snapshot = injected.ariaSnapshotJSON(elements[0], ariaOptions);
 +        if (!ariaOptions.minLength)
 +          return snapshot;
-+        // T3 Code: drop the nodes after the first `minLength` rendered characters before serializing.
++        // aide: drop the nodes after the first `minLength` rendered characters before serializing.
 +        // Counts less than the renderer writes, and keeps every first child, so the kept lines stay the same.
 +        let length = 0;
 +        const iframeDepths = {};
@@ -71,7 +71,7 @@ index 5d89ffc..8ac9638 100644
      mode?: "ai"|"default";
  
 +    /**
-+     * T3 Code patch: may leave out what follows the first `minLength` characters. A snapshot shorter than that is
++     * aide patch: may leave out what follows the first `minLength` characters. A snapshot shorter than that is
 +     * complete.
 +     */
 +    minLength?: number;

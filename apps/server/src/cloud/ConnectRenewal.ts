@@ -1,4 +1,4 @@
-// During a T3 Connect outage this host decides alone whether a device it knows may come back in. It
+// During a remote relay outage this host decides alone whether a device it knows may come back in. It
 // asks for everything the relay would. See docs/internals/06_t3-connect.md.
 import * as ManagedLimits from "../policy/managedLimits.ts";
 import { normalizeSecureRelayUrl } from "@t3tools/shared/relayUrl";
@@ -78,14 +78,14 @@ const make = Effect.gen(function* () {
       const connectApproval = yield* readApproval;
       const age = (yield* DateTime.now).epochMilliseconds - connectApproval.approvedAt;
       if (age >= Duration.toMillis(RENEWAL_LIMIT)) return yield* refuse("approved too long ago");
-      if (!ManagedLimits.allowsConnect(policy)) return yield* refuse("T3 Connect is not allowed");
+      if (!ManagedLimits.allowsConnect(policy)) return yield* refuse("remote relay is not allowed");
       // Before anything leaves this machine, so a repeated request can't cause more.
       yield* request.consumeProof;
       if (!(yield* isStillLinked)) return yield* refuse("this machine's tunnel is down");
       const [signIn, isOut] = yield* Effect.all([accountSignIn.verify(accountToken), relayIsOut], {
         concurrency: 2,
       });
-      if (!isOut) return yield* refuse("T3 Connect is answering");
+      if (!isOut) return yield* refuse("remote relay is answering");
       const linkedAccount = yield* readText(CLOUD_LINKED_USER_ID);
       if (
         Option.isNone(signIn) ||
@@ -98,7 +98,7 @@ const make = Effect.gen(function* () {
       // Those answers took time, in which the link may have been removed.
       if (!(yield* isStillLinked)) return yield* refuse("this machine's tunnel is down");
 
-      // From here on this is an ordinary T3 Connect sign-in.
+      // From here on this is an ordinary remote relay sign-in.
       const { requireConnectDeviceApproval } = yield* settings.getSettings.pipe(
         Effect.mapError((cause) => new EnvironmentAuth.ServerAuthConnectDevicesError({ cause })),
       );
@@ -111,7 +111,7 @@ const make = Effect.gen(function* () {
         })
         .pipe(
           Effect.catchTags({
-            ManagedPolicyRefusedError: () => refuse("T3 Connect is not allowed"),
+            ManagedPolicyRefusedError: () => refuse("remote relay is not allowed"),
           }),
         );
       return yield* auth.exchangeBootstrapCredentialForAccessToken(

@@ -1,4 +1,4 @@
-# T3 Code on Nitro UI
+# aide on Nitro UI
 
 The mobile client on [Nitro UI](https://github.com/margelo/nitro-ui) `0.6.1`, Margelo's Hermes renderer
 with UIKit/AndroidX hosts. It will supersede `apps/mobile`, so every mobile change lands here too; see
@@ -17,8 +17,8 @@ Native modules in `Modules/`:
   delegate's opened URLs, APNs token and notification taps (`ios/T3AppEvents.swift`, held until
   JavaScript listens so a cold-start link or tap still lands). The relay uses the bundle id this app
   registers as the APNs topic, so pushes need the Push Notifications capability on the
-  `com.t3tools.nitrotrial` App IDs and a relay APNs key from the same team. Universal links are not
-  set up, since they need the `app.t3.codes` association file.
+  `io.github.otherhours.aide.mobile` App IDs and a relay APNs key from the same team. Universal links are not
+  set up, since they need the `aide.invalid` association file.
   `src/connection/cache.ts` keeps client-runtime's shell, thread and server-config records as files
   under `Library/Caches` (the RN app keeps them in SQLite), so a thread opened after a relaunch
   paints from its cached snapshot during the push. Android stubs the files as empty.
@@ -80,7 +80,7 @@ whose native inputs match. Install it instead of building:
 vp run mobile:install ios [simulator-udid] --app nitro
 # Or: vp run mobile:install android [emulator-or-phone-serial] --app nitro
 vp run start   # in apps/mobile-nitro
-xcrun simctl launch <udid> com.t3tools.nitrotrial.dev -NitroUIDevServerURL http://localhost:8081
+xcrun simctl launch <udid> io.github.otherhours.aide.mobile.dev -NitroUIDevServerURL http://localhost:8081
 ```
 
 It works like `apps/mobile`'s `mobile:install` (see that README for the cache, `--session`,

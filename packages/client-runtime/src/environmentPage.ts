@@ -118,7 +118,7 @@ export function connectionRouteStatus(
     readonly active: ConnectionRoute | null;
     readonly refusedRouteIds: ReadonlyArray<string>;
     readonly failure: SupervisorConnectionState["lastFailure"];
-    /** T3 Connect's own word on the machine's tunnel. */
+    /** remote relay's own word on the machine's tunnel. */
     readonly relayOffline: boolean;
   },
   resolve: M = mSource,
@@ -231,7 +231,7 @@ export interface EnvironmentNote {
 }
 
 export interface EnvironmentUpdateView {
-  /** The T3 Code row's value, or null before the server said its version. */
+  /** The aide row's value, or null before the server said its version. */
   readonly version: string | null;
   readonly note: EnvironmentNote | null;
   /** The update section, only when there is something to do or to know about one. */
@@ -246,7 +246,7 @@ export interface EnvironmentUpdateView {
   } | null;
 }
 
-/** What an environment's page says and offers about its T3 Code version. */
+/** What an environment's page says and offers about its aide version. */
 export function environmentUpdateView(
   input: {
     readonly config: Pick<ServerConfig, "environment" | "managedPolicy" | "refusedUpdates"> | null;
@@ -296,7 +296,7 @@ export function environmentUpdateView(
       ? problemNote
       : {
           ...problemNote,
-          title: problemNote?.title ?? "T3 Code",
+          title: problemNote?.title ?? "aide",
           text: [version, problemNote?.text].filter(Boolean).join("\n\n"),
         };
 
@@ -333,7 +333,7 @@ export function environmentUpdateView(
           ? resolve(msg("Checking for updates…"))
           : upToDate
             ? resolve(msg("No newer version is available yet."))
-            : resolve(msg("This app needs a newer T3 Code there.")),
+            : resolve(msg("This app needs a newer aide there.")),
         problem: input.checkError,
       };
     }
@@ -359,7 +359,7 @@ export function environmentUpdateView(
         ? null
         : capabilities?.serverSelfUpdate === "desktop-managed"
           ? resolve(msg("Update the desktop app on this machine."))
-          : resolve(msg`Update and restart ${{ product: "T3 Code" }} on this machine.`));
+          : resolve(msg`Update and restart ${{ product: "aide" }} on this machine.`));
     if (blocked !== null) {
       return {
         ...base,
@@ -378,7 +378,7 @@ export function environmentUpdateView(
       footer:
         capabilities?.serverSelfUpdate === "desktop-managed" && !outdated
           ? resolve(msg("The desktop app on this machine closes and relaunches to update."))
-          : resolve(msg("Restarts T3 Code. Running threads may be interrupted.")),
+          : resolve(msg("Restarts aide. Running threads may be interrupted.")),
       problem: failure,
     };
   })();

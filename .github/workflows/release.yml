@@ -56,7 +56,7 @@ jobs:
   # what it reads, from the triggering commit.
   preflight:
     name: Preflight
-    if: github.repository == 'pingdotgg/t3code' && (github.event_name != 'schedule' || vars.PAUSE_NIGHTLY != 'true')
+    if: github.repository == 'otherhours/aide' && (github.event_name != 'schedule' || vars.PAUSE_NIGHTLY != 'true')
     runs-on: blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 5
     outputs:
@@ -343,11 +343,11 @@ jobs:
           if [[ -f scripts/test-cached.ts ]]; then
             vp run test:cached -- --shard "$SHARD" --concurrency 4 apps/server
           else
-            vp run --filter t3 test --shard "$SHARD"
+            vp run --filter aide test --shard "$SHARD"
           fi
 
   relay_public_config:
-    name: Resolve T3 Connect public config
+    name: Resolve remote relay public config
     needs: [preflight]
     if: needs.preflight.outputs.tag != ''
     runs-on: blacksmith-2vcpu-ubuntu-2404
@@ -468,28 +468,10 @@ jobs:
       # loading the stack's provider credentials; suppress informational logs and strip
       # the credential-refresh progress prefix before parsing JSON. The token is masked
       # before it is written.
-      - name: Read production relay tracing config
+      - name: Write empty relay tracing config (disabled in fork)
         shell: bash
-        working-directory: infra/relay
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          set -euo pipefail
-          output="$(npx alchemy state read T3CodeRelay/prod/PublishClientConfig --backend cloudflare --log-level error --no-input | sed -n '/^{/,$p')"
-          field() {
-            jq -er --arg key "$1" '.input[$key] | select(type == "string" and . != "")' <<<"$output" \
-              || { echo "Relay client config is missing $1" >&2; exit 1; }
-          }
-          url="$(field clientTracingUrl)"
-          dataset="$(field clientTracingDataset)"
-          token="$(field clientTracingToken)"
-          echo "::add-mask::$token"
-          {
-            echo "T3CODE_RELAY_CLIENT_OTLP_TRACES_URL=$url"
-            echo "T3CODE_RELAY_CLIENT_OTLP_TRACES_DATASET=$dataset"
-            echo "T3CODE_RELAY_CLIENT_OTLP_TRACES_TOKEN=$token"
-          } > "$RUNNER_TEMP/relay-client-tracing.env"
+          : > "$RUNNER_TEMP/relay-client-tracing.env"
 
       - name: Upload relay client tracing config
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -526,7 +508,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=t3... --filter=@t3tools/web... --filter=@t3tools/desktop... --filter=@t3tools/scripts...
+          install-args: --filter=aide... --filter=@t3tools/web... --filter=@t3tools/desktop... --filter=@t3tools/scripts...
 
       # Polls instead of using `needs` so the setup above overlaps the read. The
       # artifact is resolved by ID, because a re-run of every job leaves the
@@ -606,7 +588,7 @@ jobs:
       # other repositories report "dev" telemetry.
       - name: Build JS bundle
         env:
-          T3CODE_TELEMETRY_CHANNEL: ${{ github.repository == 'pingdotgg/t3code' && needs.preflight.outputs.release_channel || 'dev' }}
+          T3CODE_TELEMETRY_CHANNEL: ${{ github.repository == 'otherhours/aide' && needs.preflight.outputs.release_channel || 'dev' }}
         run: vp run ${{ steps.bundle_build.outputs.script }}
 
       # Upload only the expected hidden file, without opting all build outputs into hidden uploads.
@@ -1035,7 +1017,7 @@ jobs:
         timeout-minutes: 5
         env:
           GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          PACKAGE_NAME: com.t3tools.t3code
+          PACKAGE_NAME: io.github.otherhours.aide
           APK_OUTPUT_DIR: ${{ runner.temp }}/android-apk
         run: |
           if [ -n "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON" ]; then
@@ -1138,12 +1120,12 @@ jobs:
         run: |
           {
             echo 'files<<EOF'
-            printf 'release-assets/T3-Code-*%s\n' \
+            printf 'release-assets/aide-*%s\n' \
               {arm64,x64}.{dmg,zip,exe} {arm64,x86_64}.AppImage {arm64,amd64}.deb
             printf 'release-assets/t3-*%s\n' \
               -{darwin-arm64,linux-arm64,linux-x64}.tar.gz -win32-{arm64,x64}.zip
             if [[ "${{ needs.preflight.outputs.release_channel }}" != "preview" ]]; then
-              printf 'release-assets/T3-Code-*%s.blockmap\n' {arm64,x64}.{dmg,zip,exe}
+              printf 'release-assets/aide-*%s.blockmap\n' {arm64,x64}.{dmg,zip,exe}
               # The merge above requires the macOS and Windows manifests.
               printf 'release-assets/*%s.yml\n' '' -linux -linux-arm64
             fi
@@ -1190,7 +1172,7 @@ jobs:
           > [!WARNING]
           > **This is a preview build. Do not install it unless you know exactly why you are here.**
           >
-          > Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, are never offered as updates, and are not supported. If you want T3 Code, install the [latest release](https://github.com/pingdotgg/t3code/releases/latest) or a nightly instead.
+          > Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, are never offered as updates, and are not supported. If you want aide, install the [latest release](https://github.com/otherhours/aide/releases/latest) or a nightly instead.
 
           Built from `${{ needs.preflight.outputs.ref }}`.
           EOF
@@ -1232,7 +1214,7 @@ jobs:
   update_feed:
     name: Check the update feed
     needs: [preflight, release]
-    if: ${{ !cancelled() && github.repository == 'pingdotgg/t3code' && ((github.event_name == 'schedule' && vars.PAUSE_NIGHTLY != 'true') || needs.preflight.outputs.release_channel == 'nightly') }}
+    if: ${{ !cancelled() && github.repository == 'otherhours/aide' && ((github.event_name == 'schedule' && vars.PAUSE_NIGHTLY != 'true') || needs.preflight.outputs.release_channel == 'nightly') }}
     runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 5
     permissions:
@@ -1459,7 +1441,7 @@ jobs:
             exit 1
           fi
 
-          router_url="${T3CODE_WEB_ROUTER_URL:-https://app.t3.codes}"
+          router_url="${T3CODE_WEB_ROUTER_URL:-https://aide.invalid}"
           if [[ "${{ needs.preflight.outputs.release_channel }}" == "stable" ]]; then
             channel_name="latest"
           else
@@ -1550,9 +1532,9 @@ jobs:
             exit 1
           fi
 
-          router_url="${T3CODE_WEB_ROUTER_URL:-https://app.t3.codes}"
-          latest_domain="${T3CODE_WEB_LATEST_DOMAIN:-latest.app.t3.codes}"
-          nightly_domain="${T3CODE_WEB_NIGHTLY_DOMAIN:-nightly.app.t3.codes}"
+          router_url="${T3CODE_WEB_ROUTER_URL:-https://aide.invalid}"
+          latest_domain="${T3CODE_WEB_LATEST_DOMAIN:-aide.invalid}"
+          nightly_domain="${T3CODE_WEB_NIGHTLY_DOMAIN:-aide.invalid}"
           router_domain="${router_url#http://}"
           router_domain="${router_domain#https://}"
           router_domain="${router_domain%%/*}"
@@ -1580,7 +1562,7 @@ jobs:
           fi
 
   # Same split as the web app: build a production deployment early, then
-  # promote it to t3.codes once the release it links to exists. As above, the
+  # promote it to aide.invalid once the release it links to exists. As above, the
   # project's own *.vercel.app hostname moves at build time.
   build_marketing:
     name: Build marketing site
@@ -1606,7 +1588,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=@t3tools/marketing...
+          install-args: 
 
       # The Vercel secrets are on this step only, not on the install above.
       - id: deploy
@@ -1629,7 +1611,7 @@ jobs:
           github_stars="$(
             curl --fail --silent --show-error --retry 3 \
               --header "Authorization: Bearer $GITHUB_TOKEN" \
-              "https://api.github.com/repos/pingdotgg/t3code" \
+              "https://api.github.com/repos/otherhours/aide" \
               | jq --exit-status '.stargazers_count'
           )"
 

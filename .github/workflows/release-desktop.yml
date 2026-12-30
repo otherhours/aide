@@ -333,7 +333,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=@t3tools/desktop... --filter=t3... --filter=@t3tools/scripts...
+          install-args: --filter=@t3tools/desktop... --filter=aide... --filter=@t3tools/scripts...
           # On the Macs a save takes about 34s and a later hit wins back about 8s.
           save-pnpm-store: ${{ inputs.platform != 'mac' }}
         env:
@@ -520,7 +520,7 @@ jobs:
         env:
           # The executable bundles the server again, so it needs the same stamp
           # as release.yml's JS bundle.
-          T3CODE_TELEMETRY_CHANNEL: ${{ github.repository == 'pingdotgg/t3code' && inputs.release_channel || 'dev' }}
+          T3CODE_TELEMETRY_CHANNEL: ${{ github.repository == 'otherhours/aide' && inputs.release_channel || 'dev' }}
         run: node apps/server/scripts/cli.ts build-exe --verbose ${{ inputs.platform == 'win' && format('--target win-{0}', inputs.arch) || '' }}
 
       - name: Import macOS signing certificate for the CLI archive
@@ -1066,7 +1066,7 @@ jobs:
           function Get-Signer($path) {
             try { [Security.Cryptography.X509Certificates.X509Certificate]::CreateFromSignedFile($path).Subject } catch { 'none' }
           }
-          $publisher = Get-Signer (Get-ChildItem -LiteralPath $app -Filter 'T3 Code*.exe').FullName
+          $publisher = Get-Signer (Get-ChildItem -LiteralPath $app -Filter 'aide*.exe').FullName
           $bad = @($files | ForEach-Object {
             $signature = Get-AuthenticodeSignature -LiteralPath $_.FullName
             $signer = Get-Signer $_.FullName

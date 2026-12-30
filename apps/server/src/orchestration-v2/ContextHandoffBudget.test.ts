@@ -1099,7 +1099,7 @@ describe("handoff delivery", () => {
     }),
   );
 
-  // https://github.com/pingdotgg/t3code/issues/48600
+  // https://github.com/otherhours/aide/issues/48600
   it.effect("fits a short retry handoff into a large window that has not reached compaction", () =>
     Effect.gen(function* () {
       const resumed: OrchestrationV2ProviderThread = {

@@ -1,6 +1,6 @@
 ---
 name: test-t3-mobile
-description: Test T3 Code's native iOS and Android app through its Device panel and returned AgentDevice command. Use for mobile verification, native-client builds, Metro launch, and mobile pairing against isolated development state.
+description: Test aide's native iOS and Android app through its Device panel and returned AgentDevice command. Use for mobile verification, native-client builds, Metro launch, and mobile pairing against isolated development state.
 ---
 
 # Test T3 Mobile
@@ -62,11 +62,11 @@ credentials out of captures and replies.
 ### Expo (`apps/mobile`)
 
 Run `vp run dev:client` in `apps/mobile` or reuse this checkout's Metro. Open its printed URL
-with `open com.t3tools.t3code.dev <url>` and all returned target arguments.
+with `open io.github.otherhours.aide.dev <url>` and all returned target arguments.
 Append `&disableAutoLaunch=1&disableFab=1` if developer chrome obscures the UI.
 
 From the repo root, pass the returned executable and target arguments to the
-Expo pairing helper. It creates a fresh credential and opens T3 Code Dev.
+Expo pairing helper. It creates a fresh credential and opens aide Dev.
 
 ```bash
 .agents/skills/test-t3-mobile/scripts/pair-client.sh \
@@ -83,10 +83,10 @@ and sessions installed without `--metro`, run the command for your platform.
 
 ```bash
 # iOS
-"$agent_device_command" open com.t3tools.nitrotrial.dev --relaunch \
+"$agent_device_command" open io.github.otherhours.aide.mobile.dev --relaunch \
   --launch-args -NitroUIDevServerURL --launch-args "$url" "${agent_device_target_args[@]}"
 # Android
-"$agent_device_command" open com.t3tools.nitrotrial --relaunch \
+"$agent_device_command" open io.github.otherhours.aide.mobile --relaunch \
   --launch-args --es --launch-args NitroUIDevServerURL --launch-args "$url" "${agent_device_target_args[@]}"
 ```
 

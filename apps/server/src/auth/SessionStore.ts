@@ -63,7 +63,7 @@ export interface VerifiedSession {
   readonly scopes: ReadonlyArray<AuthEnvironmentScope>;
   readonly proofKeyThumbprint?: string;
   readonly runtimeModeCeiling?: RuntimeMode;
-  /** An MCP client that is another T3 Code environment's peer link. */
+  /** An MCP client that is another aide environment's peer link. */
   readonly peerLink?: true;
 }
 
@@ -398,7 +398,7 @@ export const SessionCredentialError = Schema.Union([
 ]);
 export type SessionCredentialError = typeof SessionCredentialError.Type;
 
-/** T3 Connect let a device in. Sessions renewed during an outage keep their first approval. */
+/** remote relay let a device in. Sessions renewed during an outage keep their first approval. */
 export interface ConnectApproval {
   readonly approvedAt: number;
   /** The account sign-in on that device. */
@@ -425,7 +425,7 @@ export class SessionStore extends Context.Service<
       readonly renewalWindow?: Duration.Duration;
       readonly connectApproval?: ConnectApproval;
     }) => Effect.Effect<IssuedSession, SessionCredentialInternalError>;
-    /** The approval behind a T3 Connect session, even an expired one, unless it was revoked. */
+    /** The approval behind a remote relay session, even an expired one, unless it was revoked. */
     readonly readConnectApproval: (
       token: string,
       proofKeyThumbprint: string,
@@ -522,7 +522,7 @@ const SessionClaims = Schema.Struct({
   plk: Schema.optionalKey(Schema.Literal(1)),
   /** Signed, so only sessions issued as renewable can renew. */
   rnw: Schema.optionalKey(Schema.Literal(1)),
-  /** Signed, so a client can't change when T3 Connect approved it or for which sign-in. */
+  /** Signed, so a client can't change when remote relay approved it or for which sign-in. */
   cap: Schema.optionalKey(Schema.Struct({ at: Schema.Number, sid: Schema.String })),
   iat: Schema.Number,
   exp: Schema.Number,

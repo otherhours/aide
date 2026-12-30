@@ -6301,8 +6301,8 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "pingdotgg/t3code" };
-      const repositoryWebUrl = "https://github.com/pingdotgg/t3code/pull/2";
+      const key = { host: "github.com", repository: "otherhours/aide" };
+      const repositoryWebUrl = "https://github.com/otherhours/aide/pull/2";
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
@@ -6310,14 +6310,14 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           threadId,
           ...key,
           number,
-          url: `https://github.com/pingdotgg/t3code/pull/${number}`,
+          url: `https://github.com/otherhours/aide/pull/${number}`,
           source: "manual",
           ...(number === 2 ? { repositoryWebUrl } : {}),
         });
       }
       const watchedLink = {
-        url: "https://github.com/pingdotgg/t3code/pull/3",
-        repositoryWebUrl: "https://github.com/pingdotgg/t3code/pull/3",
+        url: "https://github.com/otherhours/aide/pull/3",
+        repositoryWebUrl: "https://github.com/otherhours/aide/pull/3",
         source: "manual" as const,
       };
       yield* orchestrator.dispatch({
@@ -6357,7 +6357,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           kind: "native",
           id: "updated",
           number: 2,
-          url: "https://github.com/pingdotgg/t3code/pull/2",
+          url: "https://github.com/otherhours/aide/pull/2",
           base: "main",
           layers: [],
         },
@@ -6419,7 +6419,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
     Effect.gen(function* () {
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const threadId = ThreadId.make("restore-pr-link");
-      const key = { host: "github.com", repository: "pingdotgg/t3code", number: 7 };
+      const key = { host: "github.com", repository: "otherhours/aide", number: 7 };
       yield* orchestrator.dispatch({
         type: "thread.create",
         createdBy: "user",
@@ -6440,7 +6440,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           commandId: CommandId.make(commandId),
           threadId,
           ...key,
-          url: "https://github.com/pingdotgg/t3code/pull/7",
+          url: "https://github.com/otherhours/aide/pull/7",
           source,
         });
       const linkOf = Effect.map(orchestrator.getThreadShell(threadId), (shell) =>
@@ -6467,7 +6467,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
     Effect.gen(function* () {
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const threadId = ThreadId.make("stop-pr-watch");
-      const key = { host: "github.com", repository: "pingdotgg/t3code" };
+      const key = { host: "github.com", repository: "otherhours/aide" };
       yield* orchestrator.dispatch({
         type: "thread.create",
         createdBy: "user",
@@ -6490,7 +6490,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           ...key,
           number,
           watching: true,
-          link: { url: `https://github.com/pingdotgg/t3code/pull/${number}`, source: "agent" },
+          link: { url: `https://github.com/otherhours/aide/pull/${number}`, source: "agent" },
         });
       }
       yield* orchestrator.dispatch({

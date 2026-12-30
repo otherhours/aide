@@ -1,4 +1,4 @@
-package com.t3tools.nitrotrial
+package io.github.otherhours.aide.mobile
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager

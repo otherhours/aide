@@ -1,8 +1,7 @@
 # Security policy
 
-Report security vulnerabilities affecting T3 Code or T3 Tools-operated infrastructure to
-[security@t3.codes](mailto:security@t3.codes). Please do not disclose them publicly until we have had
-a reasonable opportunity to investigate and remediate them.
+aide is an unofficial fork based on the T3 Code source code (`pingdotgg/t3code`). It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
 
-See the [full security policy](https://t3.codes/security-policy) for reporting details, scope,
-and safe harbor terms for good-faith research.
+Report security vulnerabilities in this fork through [GitHub Security Advisories](https://github.com/otherhours/aide/security/advisories/new) on `otherhours/aide`. Please do not disclose them publicly until they have been investigated and addressed.
+
+For vulnerabilities in upstream T3 Code or T3 Tools-operated infrastructure, report directly to upstream per their own repository policy rather than this fork.

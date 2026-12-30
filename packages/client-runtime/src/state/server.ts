@@ -638,7 +638,7 @@ export function serverUpdateFailureText(
 
 const MORE_INFO_TRAILER_RE = /\s+More info:\s+(https:\/\/\S+)\s*$/;
 const T3_DOCS_ORIGIN = "https://github.com";
-const T3_DOCS_PATH_PREFIX = "/pingdotgg/t3code/blob/main/docs/";
+const T3_DOCS_PATH_PREFIX = "/otherhours/aide/blob/main/docs/";
 
 export interface MoreInfoLinkParts {
   readonly text: string;
@@ -1311,7 +1311,7 @@ export function createServerEnvironmentAtoms<R, E>(
     ),
   );
   // A server picks an instance's installer when it is watched. Only Codex on a ChatGPT connection,
-  // which runs a download of T3 Code's own, reports its folders.
+  // which runs a download of aide's own, reports its folders.
   const providerInstallerAtom = Atom.family((key: string) => {
     const [environmentId, instanceId] = JSON.parse(key) as [EnvironmentId, string];
     return Atom.make((get) => {

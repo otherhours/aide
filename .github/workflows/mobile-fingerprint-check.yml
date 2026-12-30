@@ -125,15 +125,11 @@ jobs:
             /apps/mobile-nitro/Modules/*/package.json
             !/apps/desktop/*
             /apps/desktop/package.json
-            !/apps/marketing/*
-            /apps/marketing/package.json
             !/apps/docs/*
             /apps/docs/package.json
             !/docs/*
             !/evals/*
             /evals/package.json
-            !/infra/*/*
-            /infra/*/package.json
             !/native/*
             /native/apple-speech/
           sparse-checkout-cone-mode: false

@@ -86,7 +86,7 @@ function Route(props: {
   const address = connectionRouteAddress(route);
   const access = useEnvironmentAccess(presentation);
   const relay = route.target._tag === "RelayConnectionTarget";
-  // Only the address someone typed can change; T3 Connect keeps the others current.
+  // Only the address someone typed can change; remote relay keeps the others current.
   const editable = canEditRouteAddress(presentation.entry, routeId);
   const saved = routeHttpBaseUrl(route) ?? "";
   const [draft, setDraft] = useAtom(environmentDraftAtom(environmentId, `address:${routeId}`));
@@ -197,7 +197,7 @@ function Route(props: {
           separated
           {...(isPairedOverConnect(route)
             ? {
-                footer: m(msg("Removed when you sign out of T3 Connect or switch accounts.")),
+                footer: m(msg("Removed when you sign out of remote relay or switch accounts.")),
               }
             : {})}
         >
@@ -220,7 +220,7 @@ function Route(props: {
             title={m(msg({ context: "how a route was added" })`Added`)}
             detail={
               relay
-                ? m(msg`By ${{ product: "T3 Connect" }}`)
+                ? m(msg`By ${{ product: "remote relay" }}`)
                 : isLearned(route)
                   ? m(msg({ context: "how a route was added" })`Automatically`)
                   : isPairedOverConnect(route)
@@ -232,7 +232,7 @@ function Route(props: {
         {canPair ? (
           <GroupedSection
             key="pair"
-            footer={m(msg("Pair directly to keep working on this route when T3 Connect is down."))}
+            footer={m(msg("Pair directly to keep working on this route when remote relay is down."))}
           >
             <GroupedRow
               icon="link"

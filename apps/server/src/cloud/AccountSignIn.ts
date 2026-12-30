@@ -1,4 +1,4 @@
-// While T3 Connect is out, a device that renews its login shows a token from T3's account service
+// While remote relay is out, a device that renews its login shows a token from T3's account service
 // (Clerk) to prove it is still signed in. See docs/internals/06_t3-connect.md.
 import { clerkFrontendApiUrlFromPublishableKey } from "@t3tools/shared/relayAuth";
 import * as Clock from "effect/Clock";

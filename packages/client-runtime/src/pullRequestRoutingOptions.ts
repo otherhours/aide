@@ -48,7 +48,7 @@ export const pullRequestRoutingSummary = (
 
 /**
  * An environment's name, with its address only where another one has the same name. One reached
- * through T3 Connect has no address, so the end of its id tells it apart.
+ * through remote relay has no address, so the end of its id tells it apart.
  */
 export function routingEnvironmentLabel(
   entry: ConnectionCatalogEntry,
@@ -59,5 +59,5 @@ export function routingEnvironmentLabel(
     ({ target }) => target.label === label && target.environmentId !== environmentId,
   );
   if (!shared) return label;
-  return `${label} · ${connectionCatalogDisplayUrl(entry) ?? `T3 Connect ${environmentId.slice(-4)}`}`;
+  return `${label} · ${connectionCatalogDisplayUrl(entry) ?? `remote relay ${environmentId.slice(-4)}`}`;
 }
