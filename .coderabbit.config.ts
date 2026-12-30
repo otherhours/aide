@@ -13,7 +13,7 @@ const DOC_RULES = [
   },
   {
     files: "docs/internals/02_effect-services.md",
-    applyTo: "{apps,packages,infra}/**/*.ts",
+    applyTo: "{apps,packages}/**/*.ts",
     instructions: "Hold changed code to the rules in docs/internals/02_effect-services.md.",
   },
   {
@@ -39,13 +39,14 @@ const DOC_RULES = [
   },
   {
     files: "docs/internals/06_remote-relay.md",
-    applyTo: "{infra/relay/src,apps/server/src/cloud}/**/*.ts",
-    instructions: "Hold relay and remote relay changes to docs/internals/06_remote-relay.md.",
+    applyTo: "{apps/server/src/cloud,apps/server/src/relay}/**/*.ts",
+    instructions:
+      "Hold relay changes to docs/internals/06_remote-relay.md, and keep remote relay disabled by default per FORK.md.",
   },
   {
     files: "SECURITY.md",
     applyTo:
-      "{apps/server/src/auth,apps/server/src/mcp,apps/server/src/guest,apps/server/src/assets,apps/server/src/peer,apps/server/src/cloud,apps/server/src/policy,infra/relay/src}/**/*.ts",
+      "{apps/server/src/auth,apps/server/src/mcp,apps/server/src/guest,apps/server/src/assets,apps/server/src/peer,apps/server/src/cloud,apps/server/src/policy}/**/*.ts",
     instructions:
       "Check security boundary changes against the trust model and real-finding criteria in SECURITY.md.",
   },
@@ -99,7 +100,7 @@ const DOC_RULES = [
   },
   {
     files: "docs/internals/15_testing.md",
-    applyTo: "{apps,packages,infra}/**/*.{ts,tsx}",
+    applyTo: "{apps,packages}/**/*.{ts,tsx}",
     path: "**/*.test.*",
     instructions:
       "Hold changed tests to the rules in docs/internals/15_testing.md. Request tests only as those rules allow.",
@@ -113,16 +114,15 @@ const DOC_RULES = [
   },
   {
     files: "docs/internals/17_scripts.md",
-    applyTo: "{scripts,apps/*/scripts,packages/*/scripts,infra/*/scripts}/**/*.{ts,mts}",
+    applyTo: "{scripts,apps/*/scripts,packages/*/scripts}/**/*.{ts,mts}",
     instructions:
       "Hold repository and package scripts to docs/internals/17_scripts.md: use Effect, effect/cli, NodeServices, and NodeRuntime.runMain rather than raw node:fs, node:child_process, or hand-rolled process.argv parsing.",
   },
   {
-    files: "docs/internals/18_client-parity.md",
-    applyTo:
-      "{apps/web/src,apps/desktop/src,apps/mobile/src,apps/mobile-nitro/src,packages/client-runtime/src,packages/contracts/src}/**/*.{ts,tsx}",
+    files: "FORK.md",
+    applyTo: "{apps,packages}/**/*.{ts,tsx}",
     instructions:
-      "Hold client and contract changes to docs/internals/18_client-parity.md: a new feature ships on web/desktop, apps/mobile and apps/mobile-nitro in the same PR; a change to an existing feature reaches every client that has it, unless the PR's Surfaces section names a reason that page lists (never a follow-up, 'deferred', 'later' or 'separate PR'); shared non-rendering logic lives in packages/client-runtime; user-triggered capabilities reach an MCP tool.",
+      "Follow FORK.md over conflicting upstream defaults in AGENTS.md and docs/internals/: do not require mobile or Nitro client parity for desktop/web local-only changes, keep default telemetry and remote relay disabled, and default new threads and scheduled tasks to auto rather than full-access.",
   },
   {
     files: "AGENTS.md",
@@ -140,6 +140,8 @@ export default defineConfig((ctx) => ({
     allow_author_approval: !isGated(ctx),
     auto_review: {
       enabled: true,
+      drafts: false,
+      ignore_usernames: ["dependabot[bot]", "renovate[bot]"],
     },
     pre_merge_checks: {
       docstrings: { mode: "off" as const },

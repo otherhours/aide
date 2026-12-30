@@ -512,6 +512,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.mathRenderingEnabled !== DEFAULT_UNIFIED_SETTINGS.mathRenderingEnabled
       ? [gt`Render math`]
       : []),
+    ...(settings.citeSelectionEnabled !== DEFAULT_UNIFIED_SETTINGS.citeSelectionEnabled
+      ? [gt`Selection actions`]
+      : []),
     ...(settings.panelAnimationDurationMs !== DEFAULT_UNIFIED_SETTINGS.panelAnimationDurationMs
       ? [gt`Panel animations`]
       : []),
@@ -586,6 +589,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(!isDefaultThreadDetailsVisibility(resolveThreadDetailsVisibility(settings)) ||
     !isDefaultThreadDetailsOrder(resolveThreadDetailsOrder(settings))
       ? [gt`Thread details`]
+      : []),
+    ...(settings.threadDetailsOpenByDefault !== DEFAULT_UNIFIED_SETTINGS.threadDetailsOpenByDefault
+      ? [gt`Show thread details`]
       : []),
     ...(settings.diffFilesCollapsed !== DEFAULT_UNIFIED_SETTINGS.diffFilesCollapsed
       ? [gt`Default diff file state`]
@@ -738,6 +744,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       htmlPreviewWidth: DEFAULT_UNIFIED_SETTINGS.htmlPreviewWidth,
       effortDisplay: DEFAULT_UNIFIED_SETTINGS.effortDisplay,
       mathRenderingEnabled: DEFAULT_UNIFIED_SETTINGS.mathRenderingEnabled,
+      citeSelectionEnabled: DEFAULT_UNIFIED_SETTINGS.citeSelectionEnabled,
       language: DEFAULT_UNIFIED_SETTINGS.language,
       usageLimitsShowUsed: DEFAULT_UNIFIED_SETTINGS.usageLimitsShowUsed,
       timestampFormat: DEFAULT_UNIFIED_SETTINGS.timestampFormat,
@@ -747,6 +754,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       notificationsOnlyWhenNeeded: DEFAULT_UNIFIED_SETTINGS.notificationsOnlyWhenNeeded,
       wordWrap: DEFAULT_UNIFIED_SETTINGS.wordWrap,
       persistComposerContextStrip: DEFAULT_UNIFIED_SETTINGS.persistComposerContextStrip,
+      threadDetailsOpenByDefault: DEFAULT_UNIFIED_SETTINGS.threadDetailsOpenByDefault,
       sharedPanelWidth: DEFAULT_UNIFIED_SETTINGS.sharedPanelWidth,
       diffFilesCollapsed: DEFAULT_UNIFIED_SETTINGS.diffFilesCollapsed,
       diffIgnoreWhitespace: DEFAULT_UNIFIED_SETTINGS.diffIgnoreWhitespace,
@@ -1607,7 +1615,7 @@ export function ChatSettingsPanel() {
             <Select
               value={settings.fileLinkOpenTarget}
               onValueChange={(value) => {
-                if (value === "dialog" || value === "panel") {
+                if (value === "dialog" || value === "panel" || value === "editor") {
                   updateSettings({ fileLinkOpenTarget: value });
                 }
               }}
@@ -1618,7 +1626,11 @@ export function ChatSettingsPanel() {
                 aria-label={gt`Open file links in`}
               >
                 <SelectValue>
-                  {settings.fileLinkOpenTarget === "dialog" ? gt`Dialog` : gt`Side panel`}
+                  {settings.fileLinkOpenTarget === "dialog"
+                    ? gt`Dialog`
+                    : settings.fileLinkOpenTarget === "editor"
+                      ? gt`Editor`
+                      : gt`Side panel`}
                 </SelectValue>
               </SelectTrigger>
               <SelectPopup align="end" alignItemWithTrigger={false}>
@@ -1627,6 +1639,9 @@ export function ChatSettingsPanel() {
                 </SelectItem>
                 <SelectItem value="panel">
                   <T>Side panel</T>
+                </SelectItem>
+                <SelectItem value="editor">
+                  <T>Editor</T>
                 </SelectItem>
               </SelectPopup>
             </Select>
