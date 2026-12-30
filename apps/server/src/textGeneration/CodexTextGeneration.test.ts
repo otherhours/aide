@@ -35,6 +35,7 @@ interface FakeCodexInput {
   output: string;
   lifecyclePort?: number;
   requireArg?: string;
+  requireApprovalPolicy?: string;
   forbidArg?: string;
   mcpServers?: ReadonlyArray<{ name: string; enabled: boolean }> | number;
   requiredCwd?: string;
@@ -47,6 +48,7 @@ interface FakeCodexInput {
 function makeFakeCodexBinary(dir: string, input: FakeCodexInput) {
   const check = JSON.stringify({
     requireArg: input.requireArg ?? null,
+    requireApprovalPolicy: input.requireApprovalPolicy ?? null,
     forbidArg: input.forbidArg ?? null,
     mcpServers: input.mcpServers ?? [],
     requiredCwd: input.requiredCwd ?? null,
@@ -88,11 +90,13 @@ function makeFakeCodexBinary(dir: string, input: FakeCodexInput) {
         "let outputPath = null;",
         "let daybreak = true;",
         'let instructions = "";',
+        'let seenApprovalPolicy = "";',
         "for (let index = 0; index < args.length; index += 1) {",
         '  if (args[index] === "--config") {',
         "    index += 1;",
         '    const value = args[index] ?? "";',
         '    if (value.startsWith("daybreak=")) daybreak = JSON.parse(value.slice("daybreak=".length));',
+        '    if (value.startsWith("approval_policy=")) seenApprovalPolicy = value;',
         '    if (value.startsWith("developer_instructions=")) instructions = JSON.parse(value.slice("developer_instructions=".length));',
         '  } else if (args[index] === "--output-last-message") {',
         "    index += 1;",
@@ -126,6 +130,12 @@ function makeFakeCodexBinary(dir: string, input: FakeCodexInput) {
         '  if (!hasTransport) fail("Error loading config.toml: invalid transport in `mcp_servers." + name + "`", 12);',
         "}",
         'if (check.requireDaybreakOff && daybreak) fail("Daybreak is unavailable for this model", 15);',
+        "if (",
+        "  check.requireApprovalPolicy !== null &&",
+        '  seenApprovalPolicy !== `approval_policy="${check.requireApprovalPolicy}"`',
+        ") {",
+        '  fail("unexpected approval policy config: " + seenApprovalPolicy, 17);',
+        "}",
         'if (check.requiredCwd !== null && process.cwd() !== check.requiredCwd) fail("cannot inspect checkout", 10);',
         "if (check.requireCanonicalOutputPath && outputPath !== null && NodeFS.realpathSync(outputPath) !== outputPath) {",
         '  fail("output path is not canonical: " + outputPath, 16);',
@@ -443,5 +453,24 @@ it.layer(layerCodexTextGenerationTest)("CodexTextGeneration", (it) => {
           }),
       );
     }),
+  );
+
+  it.effect("keeps approval policy never over launch args that allow escalation", () =>
+    withFakeCodexEnv(
+      {
+        output: JSON.stringify({ title: "Remove default shapes" }),
+        launchArgs: "--config 'approval_policy=\"on-request\"'",
+        requireApprovalPolicy: "never",
+      },
+      (textGeneration) =>
+        Effect.gen(function* () {
+          const result = yield* textGeneration.generateThreadTitle({
+            cwd: process.cwd(),
+            message: "Remove default shapes from characters",
+            modelSelection: DEFAULT_TEST_MODEL_SELECTION,
+          });
+          expect(result.title).toBe("Remove default shapes");
+        }),
+    ),
   );
 });
