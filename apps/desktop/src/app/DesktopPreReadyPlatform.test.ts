@@ -136,7 +136,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.include(identity.desktopEntry ?? "", "Exec=/xdg/io.github.otherhours.aide/open-url %U");
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
         assert.include(identity.handler ?? "", "AIDE_HOME='/home/alice/.aide-desktop'");
-        assert.include(identity.desktopEntry ?? "", "Name=aide (Beta)");
+        assert.include(identity.desktopEntry ?? "", "Name=aide\n");
         assert.include(identity.desktopEntry ?? "", "StartupNotify=true");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/aide;");
         assert.include(
@@ -198,7 +198,7 @@ describe("DesktopPreReadyPlatform", () => {
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     getSwitchValueMock.mockReturnValue("");
     const execPath = process.execPath;
-    process.execPath = "/opt/aide (Beta)/aide";
+    process.execPath = "/opt/aide (Nightly)/aide";
     readlinkSyncMock.mockReturnValue(process.execPath);
 
     return Effect.scoped(

@@ -3866,17 +3866,11 @@
     ]
   ],
   "64c1182a1eeb3f0c": "Reports go to the aide team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
-  "7f4410b72f4ab572": [
-    "Beta: ",
-    [
-      "feature"
-    ]
-  ],
   "eaa192350a5a77de": "Checkout rápido de worktrees",
   "5d4bc25be26e6736": "Eliminar llamadas a herramientas antiguas",
   "5614b3a1b5f5225f": "Elimina de forma permanente llamadas a herramientas obsoletas de hilos antiguos.",
   "bfe8496c33b2169d": "Compactación en segundo plano",
-  "e16a9dad2a2b646f": "Conecta un entorno para probar sus betas.",
+  "445d6fa93356dc21": "Conecta un entorno para probar estas funciones.",
   "288053c2606e44d6": "Contrae actualizaciones breves de subagentes y PR al llegar una respuesta más reciente.",
   "fdfc9f786879bc15": "Estas funciones son EXPERIMENTALES.",
   "97937b2b9801dbbe": "Lo que hay aquí puede fallar, cambiar o desaparecer en cualquier momento",
@@ -4616,7 +4610,6 @@
   "75ae5b22718a4133": "gestionar entornos",
   "1c6dd8b2bd4bc368": "mantener activo",
   "65be55ab7a5695a0": "Experimentos",
-  "6200e29a6517a89e": "beta",
   "90e1ef609e516583": "entornos vinculados",
   "ff10e831e3611536": "checkout rápido de worktrees",
   "fcac476519a8afec": "comentarios de agentes",
@@ -7441,7 +7434,7 @@
   ],
   "5d32a2f2dc3fa825": "Usar valor predeterminado",
   "9166fb07e13f1ba7": "Cuando vuelvas",
-  "6df173423afc9e8e": "Antes de que caduque la caché (beta)",
+  "65432c3136a5fa86": "Antes de que caduque la caché",
   "1606ea78606fccb5": "Nunca",
   "173fdc5b4643db9d": "No está instalado en esta máquina.",
   "844111bf06abda7b": "Necesita acceso al Llavero para leer sus cookies.",
@@ -27230,8 +27223,6 @@
     ": Ajustes → Compartir y acceso → Clientes → Crear enlace, y pega aquí su código."
   ],
   "203a9c38bae061ea": "Puedes cambiarlo en Configuración → Proveedores.",
-  "c404674ac931b4cd": "Conectando…",
-  "90f46dbf8782cfde": "Conectar",
   "169e4fc028407576": "Al desactivarlo en un entorno, Claude, Codex y GitHub Copilot dejan de cargarlo allí. Los demás agentes siguen haciéndolo.",
   "b63d4751811bce1d": "Ya se había eliminado o se volvió a vincular. Revisa la lista actualizada e inténtalo de nuevo.",
   "a2ee844041703e28": "Sign in to remote relay before loading relay data.",
@@ -27274,7 +27265,7 @@
   "20ef7845b99603bb": "Importando…",
   "d732f806391636c1": "Importar",
   "7328ef5a5167c6e2": "Avanzado",
-  "85a695899f0fee37": "Hilos de Claude de más de 200.000 tokens. «Antes de caducar la caché»: beta.",
+  "703cf22980c21b4c": "Para hilos de Claude de más de 200.000 tokens.",
   "488894c9b68517b1": "Actualizaciones automáticas",
   "0636e5ba7d87a000": "Mientras no trabaja ningún agente",
   "47df001126c2c3d8": "Comprobaciones de estado",

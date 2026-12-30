@@ -21,7 +21,7 @@ describe("settingInheritanceLayers", () => {
       [
         { ...DEFAULT_SERVER_SETTINGS, idleCompaction: "beforeCacheExpires" as const },
         [
-          ["environment", "Before the cache expires (beta)", true],
+          ["environment", "Before the cache expires", true],
           ["built-in", "When you return", false],
         ],
       ],
@@ -35,7 +35,7 @@ describe("settingInheritanceLayers", () => {
       [
         { ...DEFAULT_SERVER_SETTINGS, compactIdleThreads: true },
         [
-          ["environment", "Before the cache expires (beta)", true],
+          ["environment", "Before the cache expires", true],
           ["built-in", "When you return", false],
         ],
       ],

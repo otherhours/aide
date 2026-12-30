@@ -580,7 +580,7 @@ const SETTINGS_ROWS = [
     scope: "environment-defaults",
     searchTerms: [
       msg(
-        "beta group related threads sidebar machines add to group move to group organize by topic projects forks subagents",
+        "group related threads sidebar machines add to group move to group organize by topic projects forks subagents",
       ),
     ],
   },
@@ -602,7 +602,7 @@ const SETTINGS_ROWS = [
     id: "thread-popout-windows",
     title: msg("Thread pop-out windows"),
     to: "/settings/labs",
-    searchTerms: [msg("beta popout pop out detach floating standalone thread window")],
+    searchTerms: [msg("popout pop out detach floating standalone thread window")],
     desktopOnly: true,
   },
   {
@@ -610,7 +610,7 @@ const SETTINGS_ROWS = [
     title: msg("Fold background updates"),
     to: "/settings/labs",
     hiddenOnly: true,
-    searchTerms: [msg("beta collapse hide subagent review pull request watch status replies chat")],
+    searchTerms: [msg("collapse hide subagent review pull request watch status replies chat")],
   },
 
   {
@@ -657,7 +657,7 @@ const SETTINGS_ROWS = [
     title: msg("Guest links"),
     to: "/settings/labs",
     scope: "environment-defaults",
-    searchTerms: [msg("beta share guest invite link teammate watch aide connect tunnel")],
+    searchTerms: [msg("share guest invite link teammate watch aide connect tunnel")],
   },
   {
     id: "shared-threads",
@@ -670,7 +670,7 @@ const SETTINGS_ROWS = [
     title: msg("Workflows"),
     to: "/settings/labs",
     scope: "environment-defaults",
-    searchTerms: [msg("beta workflow durable runs automation steps schedule webhook folder")],
+    searchTerms: [msg("workflow durable runs automation steps schedule webhook folder")],
   },
   {
     id: "background-compaction-beta",
@@ -678,7 +678,7 @@ const SETTINGS_ROWS = [
     to: "/settings/labs",
     scope: "environment-defaults",
     searchTerms: [
-      msg("beta compact compaction context window summarize pause codex claude pi opencode"),
+      msg("compact compaction context window summarize pause codex claude pi opencode"),
     ],
   },
   {
@@ -698,7 +698,7 @@ const SETTINGS_ROWS = [
     to: "/settings/labs",
     scope: "environment-defaults",
     deleteOldToolCallsOnly: true,
-    searchTerms: [msg("beta database size disk storage cleanup retention tool output reasoning")],
+    searchTerms: [msg("database size disk storage cleanup retention tool output reasoning")],
   },
   {
     id: "voice-transcription-destination",
@@ -863,9 +863,7 @@ const SETTINGS_ROWS = [
     id: "keep-running-in-tray",
     title: msg("Keep running in tray"),
     to: "/settings/labs",
-    searchTerms: [
-      msg("beta system tray background close window minimize hide server agents remote"),
-    ],
+    searchTerms: [msg("system tray background close window minimize hide server agents remote")],
     desktopOnly: true,
     nonMacOnly: true,
   },
@@ -1624,9 +1622,9 @@ const SETTINGS_ROWS = [
   },
   {
     id: "review-guides",
-    title: msg("Review guides (beta)"),
+    title: msg("Review guides"),
     to: "/settings/source-control",
-    searchTerms: [msg("pull request pr guided review guide tour beta experimental")],
+    searchTerms: [msg("pull request pr guided review guide tour experimental")],
     environmentOnly: true,
   },
   {
@@ -2029,7 +2027,7 @@ const SETTINGS_SUBSECTIONS = {
   },
   "this-app": { title: msg("This app"), rows: ["local-environment"] },
   beta: {
-    title: msg("Beta"),
+    title: msg("Experimental"),
     rows: [
       "thread-groups",
       "broadcast-mode",

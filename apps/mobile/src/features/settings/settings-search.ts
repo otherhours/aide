@@ -305,7 +305,6 @@ const SETTINGS_SEARCH_TERMS = {
     msg("Diff colors"),
   ],
   SettingsLabs: [
-    msg({ context: "settings search keyword" })`beta`,
     msg({ context: "settings search keyword" })`background compaction`,
     msg("Delete old tool calls"),
   ],

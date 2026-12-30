@@ -3863,17 +3863,11 @@
     ]
   ],
   "64c1182a1eeb3f0c": "Reports go to the aide team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
-  "7f4410b72f4ab572": [
-    "Bêta : ",
-    [
-      "feature"
-    ]
-  ],
   "eaa192350a5a77de": "Checkout rapide des worktrees",
   "5d4bc25be26e6736": "Supprimer les anciens appels d’outils",
   "5614b3a1b5f5225f": "Supprime définitivement les anciens appels d'outils des vieux fils.",
   "bfe8496c33b2169d": "Compactage en arrière-plan",
-  "e16a9dad2a2b646f": "Connectez un environnement pour essayer ses bêtas.",
+  "445d6fa93356dc21": "Connectez un environnement pour essayer ces fonctionnalités.",
   "288053c2606e44d6": "Replie les courtes mises à jour de sous-agents et de PR dès qu'une réponse plus récente arrive.",
   "fdfc9f786879bc15": "Ces fonctionnalités sont EXPÉRIMENTALES.",
   "97937b2b9801dbbe": "Ce qui se trouve ici peut cesser de fonctionner, changer ou disparaître à tout moment",
@@ -4613,7 +4607,6 @@
   "75ae5b22718a4133": "gérer les environnements",
   "1c6dd8b2bd4bc368": "garder éveillé",
   "65be55ab7a5695a0": "Labs",
-  "6200e29a6517a89e": "bêta",
   "90e1ef609e516583": "environnements associés",
   "ff10e831e3611536": "checkout rapide des worktrees",
   "fcac476519a8afec": "retours des agents",
@@ -7431,7 +7424,7 @@
   ],
   "5d32a2f2dc3fa825": "Utiliser la valeur par défaut",
   "9166fb07e13f1ba7": "À votre retour",
-  "6df173423afc9e8e": "Avant l’expiration du cache (bêta)",
+  "65432c3136a5fa86": "Avant l’expiration du cache",
   "1606ea78606fccb5": "Jamais",
   "173fdc5b4643db9d": "Non installé sur cette machine.",
   "844111bf06abda7b": "Nécessite l’accès au Trousseau pour lire ses cookies.",
@@ -27066,8 +27059,6 @@
     " : Paramètres → Partage et accès → Clients → Créer un lien, puis collez son code ici."
   ],
   "203a9c38bae061ea": "Vous pouvez modifier cela dans Réglages → Fournisseurs.",
-  "c404674ac931b4cd": "Connexion…",
-  "90f46dbf8782cfde": "Connecter",
   "169e4fc028407576": "Le désactiver pour un environnement empêche Claude, Codex et GitHub Copilot de l’y charger. Les autres agents continuent.",
   "b63d4751811bce1d": "Il a déjà été retiré ou associé à nouveau. Vérifiez la liste mise à jour et réessayez.",
   "a2ee844041703e28": "Sign in to remote relay before loading relay data.",
@@ -27110,7 +27101,7 @@
   "20ef7845b99603bb": "Import…",
   "d732f806391636c1": "Importer",
   "7328ef5a5167c6e2": "Avancé",
-  "85a695899f0fee37": "Fils Claude de plus de 200 000 tokens. « Avant expiration du cache » : bêta.",
+  "703cf22980c21b4c": "Pour les fils Claude de plus de 200 000 tokens.",
   "488894c9b68517b1": "Mises à jour automatiques",
   "0636e5ba7d87a000": "Quand aucun agent ne travaille",
   "47df001126c2c3d8": "Vérifications d’état",

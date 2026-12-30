@@ -649,7 +649,6 @@ function settingsSections(input: {
           icon: "flask",
           title: m(msg("Labs")),
           terms: [
-            msg({ context: "settings search keyword" })`beta`,
             msg({ context: "settings search keyword" })`linked environments`,
             msg({ context: "settings search keyword" })`background compaction`,
             ...(input.hiddenSettings ? [msg("Fold background updates")] : []),

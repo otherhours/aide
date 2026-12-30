@@ -82,7 +82,7 @@ export function LabsScreen() {
       {threadGroups.length === 0 ? null : (
         <GroupedSection
           key="groups"
-          title={m(msg`Beta: ${{ feature: m(msg("Thread groups")) }}`)}
+          title={m(msg("Thread groups"))}
           footer={m(msg("Group related threads together by long-pressing any thread."))}
         >
           {threadGroups.map((entry) => (
@@ -97,7 +97,7 @@ export function LabsScreen() {
       {oldToolCalls.length === 0 ? null : (
         <GroupedSection
           key="old-tool-calls"
-          title={m(msg`Beta: ${{ feature: m(msg("Delete old tool calls")) }}`)}
+          title={m(msg("Delete old tool calls"))}
           footer={m(msg("Permanently delete outdated tool calls from old threads."))}
         >
           {oldToolCalls.map((entry) => (
@@ -112,7 +112,7 @@ export function LabsScreen() {
       {environments.length === 0 ? null : (
         <GroupedSection
           key="compaction"
-          title={m(msg`Beta: ${{ feature: m(msg("Background compaction")) }}`)}
+          title={m(msg("Background compaction"))}
           footer={m(backgroundCompactionDescription)}
         >
           {environments.map((entry) => (
@@ -125,7 +125,7 @@ export function LabsScreen() {
         </GroupedSection>
       )}
       {environments.length === 0 ? (
-        <Note key="empty">{m(msg("Connect an environment to try its betas."))}</Note>
+        <Note key="empty">{m(msg("Connect an environment to try these features."))}</Note>
       ) : null}
     </SettingsPage>
   );

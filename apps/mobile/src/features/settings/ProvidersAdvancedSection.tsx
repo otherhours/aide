@@ -45,7 +45,7 @@ export function ProvidersAdvancedSection({
     <SettingsSection
       title={gt({ context: "settings section" })`Advanced`}
       separated
-      footer={gt`For Claude threads over 200,000 tokens. “Before cache expires” is in beta.`}
+      footer={gt`For Claude threads over 200,000 tokens.`}
     >
       <ScopedSettingSwitch
         label={gt`Automatic updates`}

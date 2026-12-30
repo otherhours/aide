@@ -13,7 +13,7 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "aide (Dev)" : "aide (Beta)";
+const APP_DISPLAY_NAME = isDevelopment ? "aide (Dev)" : "aide";
 const APP_BUNDLE_ID = isDevelopment
   ? `io.github.otherhours.aide.dev.${devBundleIdSuffix || "local"}`
   : "io.github.otherhours.aide";

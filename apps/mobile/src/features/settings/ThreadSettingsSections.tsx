@@ -117,7 +117,7 @@ export function SettingsLabsRouteScreen() {
         />
         {connected ? null : (
           <Text className="px-2 text-sm text-foreground-muted">
-            {gt`Connect an environment to try its betas.`}
+            {gt`Connect an environment to try these features.`}
           </Text>
         )}
       </ScrollView>
@@ -414,7 +414,7 @@ function MachineBetaSection({
   if (supported.length === 0) return null;
   return (
     <View className="gap-3">
-      <SettingsSection title={gt`Beta: ${{ feature: title }}`}>
+      <SettingsSection title={title}>
         {supported.map((environment) => {
           const policy = environment.serverConfig?.managedPolicy;
           const managed = isManagedSettingPath(policy, setting);
