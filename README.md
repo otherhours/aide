@@ -4,12 +4,12 @@
 
 <h1 align="center">aide</h1>
 
-<p align="center">A local-first desktop and web GUI for coding agents.</p>
+<p align="center">The middle ground between an IDE and an autonomous agent runner.</p>
 
 <p align="center">
-  <strong>Unofficial fork:</strong> aide is an unofficial, independent fork based on the MIT-licensed
-  <a href="https://github.com/pingdotgg/t3code">T3 Code</a> source code. It is not affiliated with,
-  endorsed by, or maintained by T3 Tools, Inc.
+  <strong>Unofficial fork:</strong> aide is an independent, MIT-licensed fork of
+  <a href="https://github.com/pingdotgg/t3code">T3 Code</a>. It is not affiliated
+  with, endorsed by, or maintained by T3 Tools, Inc.
 </p>
 
 <p align="center">
@@ -19,16 +19,34 @@
   <a href="https://github.com/otherhours/aide/issues">Issues</a>
 </p>
 
-## About aide
+## Why aide
 
-aide runs coding agents installed on your machine and gives them one fast desktop and web interface. It works with agents you are already signed in to, including Claude Code, Codex, OpenCode, and Antigravity.
+Traditional IDEs were built around a human typing every line. Modern agentic
+environments swing to the other extreme: spawn more agents, chase throughput,
+and ship diffs nobody really read.
 
-## Defaults in this fork
+`aide` takes the middle path. Agents handle the heavy lifting, and the tool
+stays focused on helping you understand, verify, and curate every change before
+it lands.
 
-- **Zero default telemetry.** Analytics, crash reporting, agent feedback uploads, and relay tracing are off by default.
-- **No T3 Connect.** Cloud relay flows are disabled as defaults; connect locally or over your own network.
-- **Safe permission defaults.** New threads default to `Supervised` (`approval-required`).
-- **MIT licensed.** Source code remains under the original [MIT License](./LICENSE).
+## Design principles
+
+- **Comprehension over velocity.** Built around calm reading and intentional
+  review: clear unstaged/staged diff scopes, hunk-level staging, and deliberate
+  friction before committing.
+- **Local and quiet by default.** Zero default telemetry, no analytics campaigns,
+  no forced accounts, and no cloud relay flows pushed on startup.
+- **Supervised by default.** New threads start in `Supervised`
+  (`approval-required`) mode rather than granting silent full access.
+- **A sharp, focused surface.** Desktop and web first, centered on a tight set
+  of local coding agents (Antigravity, Claude Code, Codex, and OpenCode).
+
+## What aide is not
+
+- Not an IDE clone or a swarm orchestrator
+- Not a cloud platform, telemetry sink, or account ecosystem
+- Not trying to match upstream `pingdotgg/t3code` feature-for-feature or ship
+  native mobile apps
 
 ## Build from source
 
