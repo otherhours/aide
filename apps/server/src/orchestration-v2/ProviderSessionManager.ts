@@ -2162,6 +2162,14 @@ export const layerWithOptions = (
                       ),
                     { discard: true },
                   ).pipe(logReleaseFailure(input.providerSessionId));
+                  // Buffered updates must reach run subscribers before release ends them.
+                  const buffered = entry.runtime.flushPendingEvents;
+                  for (const event of buffered === undefined ? [] : yield* buffered) {
+                    yield* publishToSubscribers(entry.eventSubscribers, event);
+                    if (event.type === "turn_item.updated") {
+                      entry.runtime.onTurnItemDelivered?.(event.turnItem);
+                    }
+                  }
                   if (input.gracefulSubscribers === true) {
                     yield* endSubscribers(entry, afterDrain);
                   } else if (input.reason === "server_shutdown") {
