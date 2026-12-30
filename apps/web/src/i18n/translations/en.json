@@ -17964,6 +17964,12 @@
   "1ad453f8658db1fe": "It moves with its conversation and its code, uncommitted changes included. This copy becomes read-only.",
   "6b2743e5e1d65c18": "Only someone who can run agents on this machine can move it or decline.",
   "21d0ab2cb7685f9c": "Not now",
+  "c7350cf5878bab65": "Usage limits (used)",
+  "cea543bf7846e912": "Usage limits (left)",
+  "58174aa3a97427bb": "Switch header to micro-bars",
+  "35886e72a72e5351": "Switch header to percent",
+  "7b5a489634ce6a3c": "Bars",
+  "b61250d644105948": "%",
   "599ad83173ef7607": "Move",
   "8d565e4ae2a09706": "Link and move",
   "7a8be2a02eeeb420": [
@@ -19474,6 +19480,20 @@
       "left"
     ],
     "% left"
+  ],
+  "662296f85e4a2bb6": [
+    "Unpin ",
+    [
+      "label"
+    ],
+    " from header"
+  ],
+  "ee2ace7a86490f20": [
+    "Pin ",
+    [
+      "label"
+    ],
+    " to header"
   ],
   "b2623d5adf5b4887": [
     [
@@ -32151,13 +32171,14 @@
   "f6e315143348a1ff": "Switches this app and every connected machine whose database the target release supports.",
   "22ebda96e6e5d30b": "Update track",
   "8e331bd08e2e005e": "Switches the hosted app release channel.",
-  "36c7621ada1896ee": "Navigation entries",
   "660d62a2c17be79f": "Theme",
   "0acdabe0cc54abe7": "Follow system",
   "a0e2f0f6d62630a3": "Theme mix",
   "7be755d463d8e89c": "Diff colors",
   "8093a166374c3111": "Panel animations",
   "4289aa2fe13992f5": "Language",
+  "da260c6b08b071a9": "Header usage bars",
+  "cdc03b50a1f2a22b": "Header usage style",
   "3ac964c639e5b2de": "Time format",
   "652e3e4292197762": "Only when a thread needs you",
   "2951869878dba851": "remote relay join requests",
@@ -32228,6 +32249,7 @@
   "b9f28d29b2d048d5": "Confirm terminal closing",
   "d270fb0473096c24": "Reset quit shortcut behavior to default",
   "3d5b9f9cfd475dd8": "Quit shortcut behavior",
+  "e892ea6ad45c0c04": "Reset header usage bars to default",
   "5800d26cbadde60a": "Display",
   "62510e88066336b3": "Reset language to default",
   "3f671ca6449aa067": "Reset time format to default",
@@ -32391,6 +32413,8 @@
   "84f3d2cefc8d2a74": "Ask before deleting a thread and its chat history.",
   "ca169211b232a6c4": "Ask before closing terminals and stopping their running processes.",
   "3fc130f1e8170073": "Hold mode also quits on two quick presses.",
+  "222753307fda62e7": "Choose which providers appear as compact usage limit bars in the chat header.",
+  "3bf9281c1e4742f3": "Show compact vertical micro-bars or raw percentages in the chat header.",
   "72c7fda6ae301e6d": "System default follows your browser or OS language.",
   "b9ebecdb8db71466": "System default follows your browser or OS clock preference.",
   "62f8a7774dc1ffb7": "Queue",
@@ -32584,8 +32608,6 @@
   "9576ed9e37ba8a78": "Clear settings search",
   "df39fd80b3b9e7e7": "Settings search results",
   "be82bbfef472ab44": "No settings found",
-  "6dc60d2bf74253b3": "Show all navigation entries",
-  "e164e8883d084536": "Choose which links appear in the sidebar. Settings always stays visible. Saved on this device.",
   "f9f538bd9cc68303": "Choose what sidebar thread cards show, and where.",
   "333f3ccf5decfe2b": "Reset sidebar thread rows to default",
   "5493cf82a84deb83": [
@@ -35365,7 +35387,6 @@
   "a21b972592cbd8b3": "typography text grayscale anti aliasing macos thin",
   "11d55d2e33a6a8b3": "long lines code blocks diffs file previews",
   "c545435b9a68df44": "combine matching repositories environments sidebar",
-  "39194bef4bf64ce3": "hide show sidebar tabs pull requests issues usage",
   "097214df6550b5b2": "sort projects sidebar manual created recent",
   "f1057208d1899124": "snooze presets times later tonight tomorrow next week remind",
   "79cc709a153be9b7": "usage quota rate limit reset wake recover continue",
@@ -37295,6 +37316,11 @@
   "d66fb5526257009b": "Scanning…",
   "9e0cde6ba449c59f": "Ready",
   "cd31d4062208981f": "All providers",
+  "2b1dcd1530e89cf8": "Active thread",
+  "dc9e95198f40760e": "Only when tight",
+  "9e9b67fc5502df63": "Reset header usage style to default",
+  "906774d9e376ec6b": "Percent",
+  "27075bc282bd3266": "Micro-bars",
   "8a34e6f68c332c58": "No providers",
   "ad11c55af6f82c01": [
     [
@@ -38932,6 +38958,8 @@
   "c3a48b9bbe9004ae": "Show usage consumed",
   "3c6389b97a0c96f7": "Fill usage limit bars from 0% to 100% used instead of draining the remaining allowance.",
   "c63e9a5eafa16acb": "usage limits bars direction used remaining quota percent",
+  "ea1f04fef1723cfa": "usage limits header top bar micro bars providers active alerts off",
+  "85632fb5e86896f0": "usage limits header percent micro bars pin style",
   "8df7cab528d61531": "used",
   "e0baa87d79ec7ed5": [
     [
@@ -41053,12 +41081,6 @@
   "8e69856c7c280228": "Turning it on or off applies to this project. Everything below applies to the whole environment.",
   "b55c4d86905fe4d2": "Sign in to continue",
   "0408f69f10dfe816": "This machine could not look up the latest version. A newer one may be out.",
-  "b3c6ab2fa61bd270": [
-    "Navigation entries: ",
-    [
-      "views"
-    ]
-  ],
   "951641cc8515a07a": [
     [
       "enabled"

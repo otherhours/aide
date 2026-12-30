@@ -379,6 +379,21 @@ export type HtmlPreviewWidth = typeof HtmlPreviewWidth.Type;
 export const EffortDisplay = Schema.Literals(["label", "bars"]);
 export type EffortDisplay = typeof EffortDisplay.Type;
 
+/** Which providers appear as compact usage limit micro-bars in the chat header. */
+export const UsageBarDisplay = Schema.Literals(["all", "active", "alerts", "off"]);
+export type UsageBarDisplay = typeof UsageBarDisplay.Type;
+
+/** How the chat header renders usage limits: vertical micro-bars or raw percentages. */
+export const UsageBarStyle = Schema.Literals(["bars", "percent"]);
+export type UsageBarStyle = typeof UsageBarStyle.Type;
+
+/** A single provider limit window pinned to the chat header usage control. */
+export const PinnedUsageBarWindow = Schema.Struct({
+  instanceId: ProviderInstanceId,
+  windowId: TrimmedNonEmptyString,
+});
+export type PinnedUsageBarWindow = typeof PinnedUsageBarWindow.Type;
+
 export const ToolCallVisibility = Schema.Literals(["showAll", "hideSuccessful", "hideAll", "zen"]);
 export type ToolCallVisibility = typeof ToolCallVisibility.Type;
 
@@ -481,6 +496,11 @@ export const ClientSettingsSchema = Schema.Struct({
     Schema.withDecodingDefault(Effect.succeed("chat" as const)),
   ),
   usageLimitsShowUsed: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  usageBarDisplay: UsageBarDisplay.pipe(Schema.withDecodingDefault(Effect.succeed("all" as const))),
+  usageBarStyle: UsageBarStyle.pipe(Schema.withDecodingDefault(Effect.succeed("bars" as const))),
+  pinnedUsageBarWindows: Schema.Array(PinnedUsageBarWindow).pipe(
+    Schema.withDecodingDefault(Effect.succeed([])),
+  ),
   effortDisplay: EffortDisplay.pipe(Schema.withDecodingDefault(Effect.succeed("label" as const))),
   loadBalancingEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   loadBalancingWeights: LoadBalancingWeights.pipe(Schema.withDecodingDefault(Effect.succeed({}))),

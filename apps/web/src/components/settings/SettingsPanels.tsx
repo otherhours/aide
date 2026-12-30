@@ -5,8 +5,6 @@ import { useAtomValue } from "@effect/atom-react";
 import { BoringSidebarRow } from "./BoringSidebarSettings";
 import { NotificationSettings } from "./NotificationSettings";
 import { TelemetrySettings } from "./TelemetrySettings";
-import { SidebarNavigationSettings } from "./SidebarNavigationSettings";
-import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
 import {
   DEFAULT_RESIZE_IMAGE_ATTACHMENTS,
   useResizeImageAttachments,
@@ -34,10 +32,7 @@ import {
   type ResponseStreamingMode,
   type QuitConfirmationMode,
 } from "@aide/contracts/settings";
-import {
-  managedUpdatesDenial,
-  managedUpdatesMessage,
-} from "@aide/client-runtime/contract-labels";
+import { managedUpdatesDenial, managedUpdatesMessage } from "@aide/client-runtime/contract-labels";
 import { desktopDownloadPage, desktopUpdateChannelOf } from "@aide/shared/cliRelease";
 import { createModelSelection, pickModelSelection } from "@aide/shared/model";
 import { resolvePastedPath } from "@aide/shared/path";
@@ -470,7 +465,6 @@ function AboutVersionSection() {
 export function useSettingsRestore(onRestored?: () => void) {
   const messages = useMessages();
   const gt = useGT();
-  const [hiddenNavigationEntries, setHiddenNavigationEntries] = useHiddenNavigationEntries();
   const [resizeImageAttachments, setResizeImageAttachments] = useResizeImageAttachments();
   const {
     theme,
@@ -491,7 +485,6 @@ export function useSettingsRestore(onRestored?: () => void) {
   const isBackgroundActivityDirty = hasChangedBackgroundActivitySettings(settings);
 
   const changedSettingLabels = [
-    ...(hiddenNavigationEntries.length > 0 ? [gt`Navigation entries`] : []),
     ...(theme !== "system" ? [gt`Theme`] : []),
     ...(!followSystem ? [gt`Follow system`] : []),
     ...(themeHalves !== null ? [gt`Theme mix`] : []),
@@ -520,6 +513,12 @@ export function useSettingsRestore(onRestored?: () => void) {
       ? [gt`Environment identification`]
       : []),
     ...(settings.language !== DEFAULT_UNIFIED_SETTINGS.language ? [gt`Language`] : []),
+    ...(settings.usageBarDisplay !== DEFAULT_UNIFIED_SETTINGS.usageBarDisplay
+      ? [gt`Header usage bars`]
+      : []),
+    ...(settings.usageBarStyle !== DEFAULT_UNIFIED_SETTINGS.usageBarStyle
+      ? [gt`Header usage style`]
+      : []),
     ...(settings.usageLimitsShowUsed ? [gt`Show usage consumed`] : []),
     ...(settings.timestampFormat !== DEFAULT_UNIFIED_SETTINGS.timestampFormat
       ? [gt`Time format`]
@@ -739,6 +738,9 @@ export function useSettingsRestore(onRestored?: () => void) {
       effortDisplay: DEFAULT_UNIFIED_SETTINGS.effortDisplay,
       mathRenderingEnabled: DEFAULT_UNIFIED_SETTINGS.mathRenderingEnabled,
       language: DEFAULT_UNIFIED_SETTINGS.language,
+      usageBarDisplay: DEFAULT_UNIFIED_SETTINGS.usageBarDisplay,
+      usageBarStyle: DEFAULT_UNIFIED_SETTINGS.usageBarStyle,
+      pinnedUsageBarWindows: DEFAULT_UNIFIED_SETTINGS.pinnedUsageBarWindows,
       usageLimitsShowUsed: DEFAULT_UNIFIED_SETTINGS.usageLimitsShowUsed,
       timestampFormat: DEFAULT_UNIFIED_SETTINGS.timestampFormat,
       notificationMode: DEFAULT_UNIFIED_SETTINGS.notificationMode,
@@ -820,7 +822,6 @@ export function useSettingsRestore(onRestored?: () => void) {
       pullRequestLinksOpenInApp: DEFAULT_UNIFIED_SETTINGS.pullRequestLinksOpenInApp,
       enableAgentBrowserAccess: DEFAULT_UNIFIED_SETTINGS.enableAgentBrowserAccess,
     });
-    setHiddenNavigationEntries([]);
     setResizeImageAttachments(DEFAULT_RESIZE_IMAGE_ATTACHMENTS);
     onRestored?.();
   };
@@ -955,7 +956,6 @@ export function GeneralSettingsPanel() {
       </SettingsSection>
 
       <SettingsSection {...subsection("sidebar")}>
-        <SidebarNavigationSettings />
         <SettingsRow
           {...setting("project-grouping")}
           description={<T>Combine matching repositories across environments.</T>}
@@ -1218,6 +1218,95 @@ export function GeneralSettingsPanel() {
       </SettingsSection>
 
       <SettingsSection {...subsection("display")}>
+        <SettingsRow
+          {...setting("usage-bar-display")}
+          description={
+            <T>Choose which providers appear as compact usage limit bars in the chat header.</T>
+          }
+          resetAction={
+            settings.usageBarDisplay !== DEFAULT_UNIFIED_SETTINGS.usageBarDisplay ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset header usage bars to default`}
+                onClick={() =>
+                  updateSettings({
+                    usageBarDisplay: DEFAULT_UNIFIED_SETTINGS.usageBarDisplay,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Select
+              value={settings.usageBarDisplay}
+              onValueChange={(value) => {
+                if (
+                  value === "all" ||
+                  value === "active" ||
+                  value === "alerts" ||
+                  value === "off"
+                ) {
+                  updateSettings({ usageBarDisplay: value });
+                }
+              }}
+            >
+              <SelectTrigger size="sm" aria-label={gt`Header usage bars`}>
+                <SelectValue>
+                  {settings.usageBarDisplay === "all"
+                    ? gt`All providers`
+                    : settings.usageBarDisplay === "active"
+                      ? gt`Active thread`
+                      : settings.usageBarDisplay === "alerts"
+                        ? gt`Only when tight`
+                        : gt`Off`}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectPopup align="end">
+                <SelectItem value="all">{gt`All providers`}</SelectItem>
+                <SelectItem value="active">{gt`Active thread`}</SelectItem>
+                <SelectItem value="alerts">{gt`Only when tight`}</SelectItem>
+                <SelectItem value="off">{gt`Off`}</SelectItem>
+              </SelectPopup>
+            </Select>
+          }
+        />
+        <SettingsRow
+          {...setting("usage-bar-style")}
+          description={
+            <T>Show compact vertical micro-bars or raw percentages in the chat header.</T>
+          }
+          resetAction={
+            settings.usageBarStyle !== DEFAULT_UNIFIED_SETTINGS.usageBarStyle ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset header usage style to default`}
+                onClick={() =>
+                  updateSettings({
+                    usageBarStyle: DEFAULT_UNIFIED_SETTINGS.usageBarStyle,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Select
+              value={settings.usageBarStyle}
+              onValueChange={(value) => {
+                if (value === "bars" || value === "percent") {
+                  updateSettings({ usageBarStyle: value });
+                }
+              }}
+            >
+              <SelectTrigger size="sm" aria-label={gt`Header usage style`}>
+                <SelectValue>
+                  {settings.usageBarStyle === "percent" ? gt`Percent` : gt`Micro-bars`}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectPopup align="end">
+                <SelectItem value="bars">{gt`Micro-bars`}</SelectItem>
+                <SelectItem value="percent">{gt`Percent`}</SelectItem>
+              </SelectPopup>
+            </Select>
+          }
+        />
         <SettingsRow
           {...setting("usage-limits-show-used")}
           description={

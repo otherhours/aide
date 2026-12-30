@@ -90,10 +90,7 @@ import {
 } from "@aide/contracts/auth";
 import type { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
 import type { ChatFileAttachment } from "@aide/contracts/chatAttachment";
-import type {
-  ResponseContextRecord,
-  ThreadContextRecord,
-} from "@aide/contracts/composerContext";
+import type { ResponseContextRecord, ThreadContextRecord } from "@aide/contracts/composerContext";
 import type { ScopedThreadRef } from "@aide/contracts/environment";
 import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
 import type { ModelSelection } from "@aide/contracts/modelSelection";
@@ -405,6 +402,7 @@ import { useOpenSurfaceInMainView } from "../hooks/useOpenSurfaceInMainView";
 import { useRemoteOpenState } from "~/remoteOpen";
 import { shouldShowOpenInPicker } from "./chat/OpenInPicker.logic";
 import { useOpenFavoriteEditorShortcut } from "./chat/OpenInPickerShortcut";
+import { HeaderUsageBars } from "./chat/HeaderUsageBars";
 import {
   PanelLayoutControls,
   type PanelLayoutControlsProps,
@@ -4170,9 +4168,19 @@ export default function ChatView(props: ChatViewProps) {
     keybindings,
     "rightPanel.toggleMaximized",
   );
+  const headerUsageBars = embedded ? null : (
+    <HeaderUsageBars
+      environmentId={activeThread.environmentId}
+      providerInstanceId={activeProviderInstanceId}
+      model={activeUsageModel}
+      sources={serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES}
+      cwd={activeProject?.workspaceRoot ?? null}
+    />
+  );
   const panelToggleControls = (
     <PanelLayoutControls
       {...panelToggleControlProps}
+      leadingControls={headerUsageBars}
       showThreadPanelControl={!inlineRightPanelOwnsTitleBar}
     />
   );

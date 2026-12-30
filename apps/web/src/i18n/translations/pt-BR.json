@@ -17972,6 +17972,12 @@
   "1ad453f8658db1fe": "Ela se move com a conversa e o código, incluindo alterações sem commit. Esta cópia passa a ser somente leitura.",
   "6b2743e5e1d65c18": "Somente quem pode executar agentes nesta máquina pode mover a conversa ou recusar.",
   "21d0ab2cb7685f9c": "Agora não",
+  "c7350cf5878bab65": "Usage limits (used)",
+  "cea543bf7846e912": "Usage limits (left)",
+  "58174aa3a97427bb": "Switch header to micro-bars",
+  "35886e72a72e5351": "Switch header to percent",
+  "7b5a489634ce6a3c": "Bars",
+  "b61250d644105948": "%",
   "599ad83173ef7607": "Mover",
   "8d565e4ae2a09706": "Vincular e mover",
   "7a8be2a02eeeb420": [
@@ -19478,6 +19484,20 @@
       "left"
     ],
     "% restante"
+  ],
+  "662296f85e4a2bb6": [
+    "Unpin ",
+    [
+      "label"
+    ],
+    " from header"
+  ],
+  "ee2ace7a86490f20": [
+    "Pin ",
+    [
+      "label"
+    ],
+    " to header"
   ],
   "b2623d5adf5b4887": [
     [
@@ -32170,13 +32190,14 @@
   "f6e315143348a1ff": "Muda este app e todas as máquinas conectadas cujo banco de dados a versão de destino suporta.",
   "22ebda96e6e5d30b": "Canal de atualização",
   "8e331bd08e2e005e": "Muda o canal de versão do app hospedado.",
-  "36c7621ada1896ee": "Itens de navegação",
   "660d62a2c17be79f": "Tema",
   "0acdabe0cc54abe7": "Seguir o sistema",
   "a0e2f0f6d62630a3": "Mistura de temas",
   "7be755d463d8e89c": "Cores do diff",
   "8093a166374c3111": "Animações dos painéis",
   "4289aa2fe13992f5": "Idioma",
+  "da260c6b08b071a9": "Header usage bars",
+  "cdc03b50a1f2a22b": "Header usage style",
   "3ac964c639e5b2de": "Formato de horário",
   "652e3e4292197762": "Só quando uma thread precisar de você",
   "2951869878dba851": "remote relay join requests",
@@ -32247,6 +32268,7 @@
   "b9f28d29b2d048d5": "Confirmar o fechamento de terminais",
   "d270fb0473096c24": "Redefinir o comportamento do atalho de saída para o padrão",
   "3d5b9f9cfd475dd8": "Comportamento do atalho de saída",
+  "e892ea6ad45c0c04": "Reset header usage bars to default",
   "5800d26cbadde60a": "Exibição",
   "62510e88066336b3": "Redefinir o idioma para o padrão",
   "3f671ca6449aa067": "Redefinir o formato de horário para o padrão",
@@ -32410,6 +32432,8 @@
   "84f3d2cefc8d2a74": "Pergunta antes de excluir uma thread e o histórico dela.",
   "ca169211b232a6c4": "Pergunta antes de fechar terminais e parar os processos em execução.",
   "3fc130f1e8170073": "O modo \"Manter pressionado\" também sai ao pressionar duas vezes rapidamente.",
+  "222753307fda62e7": "Choose which providers appear as compact usage limit bars in the chat header.",
+  "3bf9281c1e4742f3": "Show compact vertical micro-bars or raw percentages in the chat header.",
   "72c7fda6ae301e6d": "\"Padrão do sistema\" usa o idioma do navegador ou do sistema operacional.",
   "b9ebecdb8db71466": "\"Padrão do sistema\" usa o formato de horário do navegador ou do sistema operacional.",
   "62f8a7774dc1ffb7": "Enfileirar",
@@ -32603,8 +32627,6 @@
   "9576ed9e37ba8a78": "Limpar pesquisa de configurações",
   "df39fd80b3b9e7e7": "Resultados da pesquisa de configurações",
   "be82bbfef472ab44": "Nenhuma configuração encontrada",
-  "6dc60d2bf74253b3": "Mostrar todos os itens de navegação",
-  "e164e8883d084536": "Escolha os links da barra lateral. Configurações fica sempre visível. Salvo neste dispositivo.",
   "f9f538bd9cc68303": "Escolha o que os cartões de thread da barra lateral mostram e onde.",
   "333f3ccf5decfe2b": "Redefinir as linhas de thread da barra lateral para o padrão",
   "5493cf82a84deb83": [
@@ -35383,7 +35405,6 @@
   "a21b972592cbd8b3": "tipografia texto tons de cinza antialiasing macos fino",
   "11d55d2e33a6a8b3": "linhas longas blocos de código diffs pré-visualizações de arquivos",
   "c545435b9a68df44": "combinar repositórios correspondentes ambientes barra lateral",
-  "39194bef4bf64ce3": "ocultar mostrar barra lateral abas pull requests issues uso",
   "097214df6550b5b2": "ordenar projetos barra lateral manual criação recentes",
   "f1057208d1899124": "adiar predefinições horários mais tarde hoje à noite amanhã próxima semana lembrar",
   "79cc709a153be9b7": "uso cota limite de taxa redefinir despertar recuperar continuar",
@@ -37312,6 +37333,11 @@
   "d66fb5526257009b": "Verificando…",
   "9e0cde6ba449c59f": "Pronto",
   "cd31d4062208981f": "Todos os provedores",
+  "2b1dcd1530e89cf8": "Active thread",
+  "dc9e95198f40760e": "Only when tight",
+  "9e9b67fc5502df63": "Reset header usage style to default",
+  "906774d9e376ec6b": "Percent",
+  "27075bc282bd3266": "Micro-bars",
   "8a34e6f68c332c58": "Nenhum provedor",
   "ad11c55af6f82c01": [
     [
@@ -38942,6 +38968,8 @@
   "c3a48b9bbe9004ae": "Mostrar uso consumido",
   "3c6389b97a0c96f7": "Preencher as barras de limite de 0% a 100% usado em vez de esvaziar a cota restante.",
   "c63e9a5eafa16acb": "uso limites barras direção usado restante cota porcentagem",
+  "ea1f04fef1723cfa": "usage limits header top bar micro bars providers active alerts off",
+  "85632fb5e86896f0": "usage limits header percent micro bars pin style",
   "8df7cab528d61531": "usado",
   "e0baa87d79ec7ed5": [
     [
@@ -41112,12 +41140,6 @@
   "8e69856c7c280228": "O interruptor vale para este projeto. Tudo abaixo vale para o ambiente inteiro.",
   "b55c4d86905fe4d2": "Entre para continuar",
   "0408f69f10dfe816": "Esta máquina não conseguiu consultar a versão mais recente. Pode haver uma mais nova.",
-  "b3c6ab2fa61bd270": [
-    "Itens de navegação: ",
-    [
-      "views"
-    ]
-  ],
   "951641cc8515a07a": [
     [
       "enabled"

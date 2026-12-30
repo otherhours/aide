@@ -8,6 +8,7 @@ import {
   type ResolvedProviderInstanceEnvironment,
 } from "@aide/contracts/providerInstance";
 import type { SecretReference } from "@aide/contracts/secretReference";
+import type { ServerProviderUsageLimits } from "@aide/contracts/providerUsageLimits";
 import type { ServerProvider } from "@aide/contracts/server";
 import { providerInstanceConfigEnabledFlag } from "@aide/contracts/settings";
 import {
@@ -16,6 +17,7 @@ import {
   type SettingsSecretSlot,
 } from "@aide/contracts/settingsSecretValue";
 import * as Context from "effect/Context";
+import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
@@ -103,6 +105,143 @@ function catalogOnly(a: ProviderInstanceConfig, b: ProviderInstanceConfig): bool
   );
 }
 
+function buildDevMockUsageLimits(driver: ServerProvider["driver"]): ServerProviderUsageLimits {
+  const now = DateTime.nowUnsafe();
+  const checkedAt = DateTime.formatIso(now);
+  const inMinutes = (minutes: number) => DateTime.formatIso(DateTime.add(now, { minutes }));
+
+  switch (driver) {
+    case "claudeAgent":
+      return {
+        checkedAt,
+        windows: [
+          {
+            id: "five_hour",
+            kind: "session",
+            label: "5h",
+            usedPercent: 84,
+            resetsAt: inMinutes(72),
+            windowDurationMins: 300,
+          },
+          {
+            id: "seven_day",
+            kind: "weekly",
+            label: "Weekly",
+            usedPercent: 39,
+            resetsAt: inMinutes(60 * 24 * 4),
+            windowDurationMins: 60 * 24 * 7,
+          },
+          {
+            id: "seven_day_opus",
+            kind: "weekly",
+            label: "Opus",
+            usedPercent: 18,
+            resetsAt: inMinutes(60 * 24 * 4),
+            windowDurationMins: 60 * 24 * 7,
+          },
+        ],
+      };
+    case "codex":
+      return {
+        checkedAt,
+        windows: [
+          {
+            id: "primary",
+            kind: "session",
+            label: "5h",
+            usedPercent: 14,
+            resetsAt: inMinutes(210),
+            windowDurationMins: 300,
+          },
+          {
+            id: "secondary",
+            kind: "weekly",
+            label: "Weekly",
+            usedPercent: 81,
+            resetsAt: inMinutes(60 * 24 * 3),
+            windowDurationMins: 60 * 24 * 7,
+          },
+        ],
+      };
+    case "antigravity":
+      return {
+        checkedAt,
+        windows: [
+          {
+            id: "gemini-session",
+            kind: "session",
+            label: "Session",
+            usedPercent: 91,
+            resetsAt: inMinutes(95),
+            windowDurationMins: 300,
+          },
+          {
+            id: "gemini-weekly",
+            kind: "weekly",
+            label: "Weekly",
+            usedPercent: 93,
+            resetsAt: inMinutes(60 * 24 * 5),
+            windowDurationMins: 60 * 24 * 7,
+          },
+          {
+            id: "3p-session",
+            kind: "session",
+            label: "Claude and GPT session",
+            usedPercent: 0,
+            resetsAt: inMinutes(300),
+            windowDurationMins: 300,
+          },
+          {
+            id: "3p-weekly",
+            kind: "weekly",
+            label: "Claude and GPT weekly",
+            usedPercent: 0,
+            resetsAt: inMinutes(60 * 24 * 7),
+            windowDurationMins: 60 * 24 * 7,
+          },
+        ],
+      };
+    default:
+      return {
+        checkedAt,
+        windows: [
+          {
+            id: "session",
+            kind: "session",
+            label: "Session",
+            usedPercent: 84,
+            resetsAt: inMinutes(72),
+            windowDurationMins: 300,
+          },
+          {
+            id: "weekly",
+            kind: "weekly",
+            label: "Weekly",
+            usedPercent: 39,
+            resetsAt: inMinutes(60 * 24 * 4),
+            windowDurationMins: 60 * 24 * 7,
+          },
+          {
+            id: "secondary_session",
+            kind: "session",
+            label: "Claude and GPT session",
+            usedPercent: 9,
+            resetsAt: inMinutes(240),
+            windowDurationMins: 300,
+          },
+          {
+            id: "secondary_weekly",
+            kind: "weekly",
+            label: "Claude and GPT weekly",
+            usedPercent: 7,
+            resetsAt: inMinutes(60 * 24 * 5),
+            windowDurationMins: 60 * 24 * 7,
+          },
+        ],
+      };
+  }
+}
+
 // Drivers stamp the presentation they were created with into every snapshot, so a renamed
 // instance kept live restamps what it reports. Clients learn `investigatesCheckout` here too.
 const withLivePresentation = (
@@ -125,6 +264,19 @@ const withLivePresentation = (
     }
     if (current.usageAccess === "denied" && snapshot.usageLimits?.needsUsageAccess) {
       next.usageLimits = { ...snapshot.usageLimits, usageAccessDenied: true };
+    }
+    if (
+      process.env.AIDE_DEV_MOCK_USAGE === "1" &&
+      (snapshot.instanceId === "devReplay" ||
+        snapshot.driver === "claudeAgent" ||
+        snapshot.driver === "codex" ||
+        snapshot.driver === "antigravity") &&
+      (next.usageLimits === undefined ||
+        next.usageLimits.unavailable !== undefined ||
+        next.usageLimits.needsUsageAccess === true ||
+        next.usageLimits.windows.length === 0)
+    ) {
+      next.usageLimits = buildDevMockUsageLimits(snapshot.driver);
     }
     return next;
   };
