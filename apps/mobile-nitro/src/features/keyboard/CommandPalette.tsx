@@ -127,7 +127,6 @@ const ACTION_ICONS: Readonly<Record<string, string>> = {
   environments: "desktopcomputer",
   scheduledTasks: "clock",
   usage: "chart.bar.xaxis",
-  wrapped: "star",
   archive: "archivebox",
   triage: "stethoscope",
   agents: "person.2",
@@ -476,13 +475,6 @@ function OpenCommandPaletteContent() {
         title: m(msg("Home Screen widgets")),
         searchTerms: ["widget"],
         run: () => openAppLink({ kind: "settings", screen: { name: "HomeWidgets" } }),
-      },
-      {
-        key: "wrapped",
-        kind: "action",
-        title: m(msg("Open Wrapped 2026")),
-        searchTerms: ["wrapped", "year", "recap", "review", "stats", "share"],
-        run: () => openAppLink({ kind: "wrapped" }),
       },
       {
         key: "usage",
