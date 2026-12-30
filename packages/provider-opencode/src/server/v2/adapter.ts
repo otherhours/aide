@@ -189,6 +189,7 @@ interface ActiveTurn {
       movedForSteer?: boolean;
     }
   >;
+  readonly unapprovedTools: Set<string>;
   readonly startedAt: Map<string, DateTime.Utc>;
   readonly ordinals: Map<string, number>;
   nextOrdinal: number;
@@ -298,6 +299,7 @@ interface OpenBlock {
   readonly kind: "text" | "reasoning";
   readonly startedAt: DateTime.Utc;
   text: string;
+  published: boolean;
   /** Who the block's node was last published for. A new call to a running child can move it. */
   publishedFor?: ThreadState["subagent"];
 }
@@ -442,6 +444,8 @@ interface PendingRequest {
         readonly action: string;
         readonly resources: ReadonlyArray<string>;
         readonly save: ReadonlyArray<string>;
+        readonly toolId?: string | undefined;
+        readonly toolTurn?: ActiveTurn | undefined;
       }
     | { readonly type: "form"; readonly id: string; readonly form: NativeForm };
 }
@@ -739,6 +743,7 @@ const usageLimitResetAt = (body: string | undefined) =>
   );
 
 const INTERRUPT_TIMEOUT = 10_000;
+const TEXT_COALESCE_WINDOW = "50 millis";
 const INSTRUCTIONS_KEY = "aide";
 const RECONNECT_ATTEMPTS = 5;
 const RECONNECT_DELAY = "2 seconds";
@@ -1114,8 +1119,48 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         if (sessionId == null) return effect;
         return sessionGates.withLock(sessionId, effect);
       };
-    const emit = (event: ProviderAdapter.ProviderAdapterEvent) =>
-      Queue.offer(events, event).pipe(Effect.asVoid);
+    // Later running snapshots of a published block wait here, and go out before any other event.
+    const pendingText = new Map<
+      OpenBlock,
+      { readonly state: ThreadState; readonly turn: ActiveTurn }
+    >();
+    let textFlushScheduled = false;
+    const drainPendingText = (now: DateTime.Utc) => {
+      const out: Array<ProviderAdapter.ProviderAdapterEvent> = [];
+      for (const [open, { state, turn }] of pendingText) {
+        if (state.active === turn) out.push(...textEvents(state, turn, open, false, now));
+      }
+      pendingText.clear();
+      return out;
+    };
+    // Runs in one step, so the timer needs no lock and slow work under it cannot hold text back.
+    const flushPendingText = () =>
+      Effect.map(DateTime.now, (now) => {
+        const out = drainPendingText(now);
+        if (out.length > 0) Queue.offerAllUnsafe(events, out);
+      });
+    const takePendingText = Effect.map(DateTime.now, drainPendingText);
+    const emit = (event: ProviderAdapter.ProviderAdapterEvent): Effect.Effect<void> =>
+      Effect.suspend(() => (pendingText.size > 0 ? flushPendingText() : Effect.void)).pipe(
+        Effect.andThen(Queue.offer(events, event)),
+        Effect.asVoid,
+      );
+    const scheduleTextFlush = Effect.suspend(() => {
+      if (textFlushScheduled) return Effect.void;
+      textFlushScheduled = true;
+      return Effect.sleep(TEXT_COALESCE_WINDOW).pipe(
+        Effect.andThen(
+          Effect.suspend(() => {
+            textFlushScheduled = false;
+            return flushPendingText();
+          }),
+        ),
+        Effect.forkIn(sessionScope),
+        Effect.asVoid,
+      );
+    });
+    // Closing stops the timer, and events sent while closing are still saved.
+    yield* Effect.addFinalizer(flushPendingText);
     // Only an accepted steer can be read by the step that backgrounding releases.
     const backgroundForSteers = Effect.fnUntraced(function* (state: ThreadState, turn: ActiveTurn) {
       const movable = [...turn.tools.values()].filter((tool) => tool.canBackground);
@@ -1415,7 +1460,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       updatedAt,
     });
 
-    const emitNode = (
+    const nodeEvent = (
       state: ThreadState,
       turn: ActiveTurn,
       nativeId: string,
@@ -1423,28 +1468,29 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       status: OrchestrationV2ExecutionNode["status"],
       startedAt: DateTime.Utc,
       completedAt: DateTime.Utc | null,
-    ) =>
-      emit({
-        type: "node.updated",
-        driver,
-        node: {
-          id: idAllocator.derive.nodeFromProviderItem({ driver, nativeItemId: nativeId }),
-          threadId: turn.input.threadId,
-          runId: turn.input.runId,
-          parentNodeId: turn.input.rootNodeId,
-          rootNodeId: turn.input.rootNodeId,
-          kind,
-          status,
-          countsForRun: false,
-          providerThreadId: state.providerThread.id,
-          providerTurnId: turn.providerTurn.id,
-          nativeItemRef: ref(nativeId),
-          runtimeRequestId: null,
-          checkpointScopeId: null,
-          startedAt,
-          completedAt,
-        },
-      });
+    ): ProviderAdapter.ProviderAdapterEvent => ({
+      type: "node.updated",
+      driver,
+      node: {
+        id: idAllocator.derive.nodeFromProviderItem({ driver, nativeItemId: nativeId }),
+        threadId: turn.input.threadId,
+        runId: turn.input.runId,
+        parentNodeId: turn.input.rootNodeId,
+        rootNodeId: turn.input.rootNodeId,
+        kind,
+        status,
+        countsForRun: false,
+        providerThreadId: state.providerThread.id,
+        providerTurnId: turn.providerTurn.id,
+        nativeItemRef: ref(nativeId),
+        runtimeRequestId: null,
+        checkpointScopeId: null,
+        startedAt,
+        completedAt,
+      },
+    });
+
+    const emitNode = (...args: Parameters<typeof nodeEvent>) => emit(nodeEvent(...args));
 
     const emitText = Effect.fnUntraced(function* (
       state: ThreadState,
@@ -1466,13 +1512,8 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         kind,
         startedAt: updatedAt,
         text: "",
+        published: false,
       };
-      // A reasoning node carries no text, so later deltas of an open block leave it unchanged.
-      const nodeUnchanged =
-        kind === "reasoning" &&
-        !completed &&
-        entry.text.length > 0 &&
-        entry.publishedFor === state.subagent;
       entry.text = update(entry.text);
       if (completed) turn.texts.delete(nativeId);
       else turn.texts.set(nativeId, entry);
@@ -1482,54 +1523,93 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       // Some models send a "\n\n" text block before tool calls; publishing it leaves an empty message.
       if (kind === "text" && !turn.ordinals.has(nativeId) && entry.text.trim().length === 0) return;
       if (completed && kind === "text") turn.closingText = entry;
+      if (!completed && entry.published && entry.publishedFor === state.subagent) {
+        pendingText.set(entry, { state, turn });
+        return yield* scheduleTextFlush;
+      }
+      pendingText.delete(entry);
+      yield* flushPendingText();
+      publishText(state, turn, entry, completed, updatedAt, phase);
+    });
+
+    const textEvents = (
+      state: ThreadState,
+      turn: ActiveTurn,
+      entry: OpenBlock,
+      completed: boolean,
+      updatedAt: DateTime.Utc,
+      phase?: "final_answer",
+    ) => {
+      const { block, kind } = entry;
+      const nativeId = `${block.assistantMessageID}:${kind}:${block.ordinal}`;
+      // A running snapshot must never land after the block's completion.
+      if (!completed && turn.texts.get(nativeId) !== entry) return [];
       const status = completed ? "completed" : "running";
       const completedAt = completed ? updatedAt : null;
-      if (!nodeUnchanged) {
-        entry.publishedFor = state.subagent;
-        const nodeKind = kind === "text" ? "assistant_message" : "reasoning";
-        yield* emitNode(state, turn, nativeId, nodeKind, status, entry.startedAt, completedAt);
-      }
+      const nodeKind = kind === "text" ? "assistant_message" : "reasoning";
       const base = itemBase(state, turn, nativeId, status, entry.startedAt, completedAt, updatedAt);
+      const out: Array<ProviderAdapter.ProviderAdapterEvent> = [];
+      const publishedFor = state.subagent;
+      // The node carries no text, so later snapshots of an open block leave it unchanged.
+      if (completed || !entry.published || entry.publishedFor !== publishedFor)
+        out.push(nodeEvent(state, turn, nativeId, nodeKind, status, entry.startedAt, completedAt));
       if (kind === "reasoning") {
-        yield* emit({
+        out.push({
           type: "turn_item.updated",
           driver,
           turnItem: { ...base, type: "reasoning", text: entry.text, streaming: !completed },
         });
-        return;
-      }
-      const messageId = idAllocator.derive.messageFromProviderItem({
-        driver,
-        nativeItemId: nativeId,
-      });
-      const message: OrchestrationV2ConversationMessage = {
-        createdBy: "agent",
-        creationSource: "provider",
-        id: messageId,
-        threadId: turn.input.threadId,
-        runId: turn.input.runId,
-        nodeId: base.nodeId,
-        role: "assistant",
-        text: entry.text,
-        attachments: [],
-        streaming: !completed,
-        createdAt: entry.startedAt,
-        updatedAt,
-      };
-      yield* emit({ type: "message.updated", driver, message });
-      yield* emit({
-        type: "turn_item.updated",
-        driver,
-        turnItem: {
-          ...base,
-          type: "assistant_message",
-          messageId,
+      } else {
+        const messageId = idAllocator.derive.messageFromProviderItem({
+          driver,
+          nativeItemId: nativeId,
+        });
+        const message: OrchestrationV2ConversationMessage = {
+          createdBy: "agent",
+          creationSource: "provider",
+          id: messageId,
+          threadId: turn.input.threadId,
+          runId: turn.input.runId,
+          nodeId: base.nodeId,
+          role: "assistant",
           text: entry.text,
+          attachments: [],
           streaming: !completed,
-          ...(phase === undefined ? {} : { phase }),
-        },
-      });
-    });
+          createdAt: entry.startedAt,
+          updatedAt,
+        };
+        out.push(
+          { type: "message.updated", driver, message },
+          {
+            type: "turn_item.updated",
+            driver,
+            turnItem: {
+              ...base,
+              type: "assistant_message",
+              messageId,
+              text: entry.text,
+              streaming: !completed,
+              ...(phase === undefined ? {} : { phase }),
+            },
+          },
+        );
+      }
+      entry.published = true;
+      entry.publishedFor = publishedFor;
+      return out;
+    };
+
+    const publishText = (
+      state: ThreadState,
+      turn: ActiveTurn,
+      entry: OpenBlock,
+      completed: boolean,
+      updatedAt: DateTime.Utc,
+      phase?: "final_answer",
+    ) => {
+      const out = textEvents(state, turn, entry, completed, updatedAt, phase);
+      if (out.length > 0) Queue.offerAllUnsafe(events, out);
+    };
 
     // Background reports delivered into a running turn never reach a wake, so show them here.
     const emitDeliveredReport = Effect.fnUntraced(function* (
@@ -1784,9 +1864,17 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }
       // Strip only a duplicate returned sentMessage so images and other fields stay on the wrapper
       // while nested send_to_user calls emit in their original call order.
+      if (settled === "completed") turn.unapprovedTools.delete(id);
+      const nonExecutionKind =
+        (settled === "interrupted" || settled === "failed") && turn.unapprovedTools.has(id)
+          ? settled === "interrupted"
+            ? "interrupted"
+            : "declined"
+          : undefined;
       const turnItem = openCodeToolTurnItem(
         {
           ...itemBase(state, turn, nativeId, settled, startedAt, completedAt, updatedAt),
+          ...(nonExecutionKind === undefined ? {} : { toolNonExecutionKind: nonExecutionKind }),
           ...(result?.nativeTaskId === undefined
             ? {}
             : { nativeItemRef: ref(result.nativeTaskId) }),
@@ -2063,6 +2151,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       answer: undefined,
       closingText: undefined,
       tools: new Map(),
+      unapprovedTools: new Set(),
       startedAt: new Map(),
       ordinals: new Map(),
       nextOrdinal: providerTurn.ordinal * 100 + 1,
@@ -3255,6 +3344,20 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       return true;
     });
 
+    const clearApprovedTool = (entry: PendingRequest) => {
+      if (entry.native.type !== "permission" || entry.native.toolId === undefined) return;
+      const { toolId } = entry.native;
+      const ownerTurn = entry.native.toolTurn ?? entry.turn;
+      const stillWaiting = [...pending.values()].some(
+        (other) =>
+          other !== entry &&
+          other.native.type === "permission" &&
+          (other.native.toolTurn ?? other.turn) === ownerTurn &&
+          other.native.toolId === toolId,
+      );
+      if (!stillWaiting) ownerTurn.unapprovedTools.delete(toolId);
+    };
+
     // The orchestrator already recorded aide-owned answers; only forget them here.
     const settleRequest = Effect.fnUntraced(function* (
       entry: PendingRequest,
@@ -3460,6 +3563,9 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       if (target === undefined) return;
       const { state, turn } = target;
       if ([...pending.values()].some((entry) => entry.native.id === native.id)) return;
+      if (native.type === "permission" && native.toolId !== undefined) {
+        (native.toolTurn ?? turn).unapprovedTools.add(native.toolId);
+      }
       const now = yield* DateTime.now;
       const requestId = yield* idAllocator.allocate.runtimeRequest({
         driver,
@@ -3583,7 +3689,14 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       const save = asksForAttachments ? [] : (data.save ?? []);
       yield* showRequest(
         data.sessionID,
-        { type: "permission", id: data.id, action: data.action, resources: data.resources, save },
+        {
+          type: "permission",
+          id: data.id,
+          action: data.action,
+          resources: data.resources,
+          save,
+          ...(data.source === undefined ? {} : { toolId: data.source.id, toolTurn: asker?.active }),
+        },
         {
           type: "approval_request",
           requestKind: openCodePermissionRequestKind(data.action, toolName),
@@ -4648,6 +4761,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         const answered =
           event.type === "form.replied" ||
           (event.type === "permission.replied" && event.data.reply !== "reject");
+        if (answered) clearApprovedTool(entry);
         return yield* settleRequest(entry, answered ? "resolved" : "cancelled");
       }
       if (sessionId === undefined) return;
@@ -6620,6 +6734,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         return session;
       },
       events: Stream.fromQueue(events),
+      flushPendingEvents: takePendingText,
       // Idle release must wait for background children and held wakes after parent settlement.
       hasPendingBackgroundWork: Effect.sync(() =>
         [...threads.values()].some(
@@ -7465,6 +7580,9 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
                     })
                 ).pipe(Effect.catchTags(formGone)),
               );
+          if (delivered && decision !== undefined && approves(decision)) {
+            clearApprovedTool(entry);
+          }
           yield* forgetRequest(entry);
           if (!delivered) {
             yield* abandonRequest(asker, "answer not delivered");

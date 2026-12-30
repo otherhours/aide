@@ -216,7 +216,11 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { resolveAttachmentPath } from "../../attachmentStore.ts";
+import {
+  isThreadAttachmentPath,
+  linkThreadAttachmentView,
+  resolveAttachmentPath,
+} from "../../attachmentStore.ts";
 import * as McpGateway from "../../mcp/McpGateway.ts";
 import { prepareClaudeStdio } from "./ClaudeStdio.ts";
 import { snapshotMcpApp } from "../../mcpApps/McpAppSnapshot.ts";
@@ -267,6 +271,7 @@ import {
 } from "../../provider/Drivers/ClaudeHome.ts";
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,
+  claudeAutoCompactModelSettings,
   resolveClaudeCatalogContextWindowTokens,
   type ClaudeModelCatalog,
   getClaudeCatalogModelCapabilities,
@@ -3360,7 +3365,6 @@ export function makeClaudeQueryOptions(input: {
   const additionalDirectories = [
     ...(input.cwd === null ? [] : [input.cwd]),
     ...(input.workspace?.extraRoots ?? []),
-    ...(input.attachmentsDir === undefined ? [] : [input.attachmentsDir]),
     ...claudeLaunchArgDirectories(input.settings?.launchArgs),
   ];
   const withDirectories =
@@ -4284,6 +4288,20 @@ const makeClaudeUserMessageWithAttachments = Effect.fnUntraced(function* (input:
     return message;
   }
 
+  // Claude is handed paths in its thread's own folder, never the folder every thread shares.
+  const viewPaths = new Map<string, string | null>();
+  for (const attachment of input.attachments) {
+    const storedPath = resolveAttachmentPath({ attachmentsDir: input.attachmentsDir, attachment });
+    const viewPath =
+      storedPath === null
+        ? null
+        : yield* linkThreadAttachmentView(input.fileSystem, storedPath).pipe(
+            Effect.catch((cause) =>
+              Effect.logWarning("Could not link a Claude attachment", cause).pipe(Effect.as(null)),
+            ),
+          );
+    viewPaths.set(attachment.id, viewPath);
+  }
   const textWithAttachmentPaths = yield* providerMessageTextWithAttachmentPaths({
     text: input.text,
     attachments: input.attachments,
@@ -4291,8 +4309,7 @@ const makeClaudeUserMessageWithAttachments = Effect.fnUntraced(function* (input:
       DocumentText.resolveExtractedTextPath(path).pipe(
         Effect.provideService(FileSystem.FileSystem, input.fileSystem),
       ),
-    resolveAttachmentPath: (attachment) =>
-      resolveAttachmentPath({ attachmentsDir: input.attachmentsDir, attachment }),
+    resolveAttachmentPath: (attachment) => viewPaths.get(attachment.id) ?? null,
   });
 
   const dispatch =
@@ -4676,6 +4693,23 @@ function withThreadSkillSettings(
             ...(thread.deniedMcpServers ?? []),
           ],
         }),
+  };
+}
+
+function withModelSettings(
+  settings: ClaudeSdkSettings | undefined,
+  additions: NonNullable<ClaudeSdkSettings["modelSettings"]>,
+): ClaudeSdkSettings | undefined {
+  const entries = Object.entries(additions);
+  if (entries.length === 0) return settings;
+  return {
+    ...settings,
+    modelSettings: {
+      ...settings?.modelSettings,
+      ...Object.fromEntries(
+        entries.map(([model, added]) => [model, { ...settings?.modelSettings?.[model], ...added }]),
+      ),
+    },
   };
 }
 
@@ -5277,6 +5311,124 @@ function claudeFileChangeText(output: ClaudeNativeToolOutput): string {
           },
           FILE_HEADERS_ONLY,
         );
+}
+
+// The prompt is persisted and sent on every snapshot while the card waits.
+const MAX_PROPOSED_FILE_CHANGE_LENGTH = 32_768;
+// The diff runs synchronously, so bound it instead of blocking the server.
+const MAX_PROPOSED_DIFF_EDIT_LENGTH = 2_000;
+const MAX_PROPOSED_DIFF_TIME_MS = 100;
+
+const decodeClaudeEditInput = Schema.decodeUnknownOption(
+  Schema.Struct({
+    file_path: Schema.String,
+    old_string: Schema.String,
+    new_string: Schema.String,
+    replace_all: Schema.optional(Schema.Boolean),
+  }),
+);
+const decodeClaudeWriteInput = Schema.decodeUnknownOption(
+  Schema.Struct({ file_path: Schema.String, content: Schema.String }),
+);
+
+const countOf = (count: number, unit: string) =>
+  `${count.toLocaleString("en-US")} ${unit}${count === 1 ? "" : "s"}`;
+
+// A preview over the cap keeps its start and end, so lines added after a long deletion stay
+// visible. Both cuts move to line breaks when each has one within half / 2 characters. `summary` is
+// passed only for an Edit, whose text is a diff with + and - prefixes; a Write's is file content.
+function boundProposedFileChange(text: string, summary = ""): string {
+  if (text.length <= MAX_PROPOSED_FILE_CHANGE_LENGTH) return text;
+  const notice = `Preview shortened.${summary}\n`;
+  const frame = (hidden: string) => `####\n${hidden} not shown\n####\n`;
+  // Room for the frame at the largest count it can show, a line break and a sign.
+  const half = Math.floor(
+    (MAX_PROPOSED_FILE_CHANGE_LENGTH -
+      notice.length -
+      frame(`${countOf(text.length, "character")} are`).length -
+      2) /
+      2,
+  );
+  const headBreak = text.lastIndexOf("\n", half - 1);
+  const tailBreak = text.indexOf("\n", text.length - half);
+  const onLines = headBreak > half / 2 && tailBreak >= 0 && tailBreak < text.length - half / 2;
+  const head = withoutTrailingHighSurrogate(text.slice(0, onLines ? headBreak + 1 : half));
+  const tailStart = onLines ? tailBreak + 1 : text.length - half;
+  // A cut inside a diff line drops its + or -, so the rest of the line repeats it.
+  const lineStart = text.lastIndexOf("\n", tailStart - 1) + 1;
+  const sign = summary !== "" && lineStart < tailStart ? text.charAt(lineStart) : "";
+  let tail = text.slice(tailStart);
+  // A code-unit slice can split a surrogate pair; drop the lone low half it leaves.
+  if (/^[\uDC00-\uDFFF]/.test(tail)) tail = tail.slice(1);
+  const hidden = text.slice(head.length, text.length - tail.length);
+  const n = onLines ? hidden.split("\n").length - 1 : hidden.length;
+  const count = `${countOf(n, onLines ? "line" : "character")} ${n === 1 ? "is" : "are"}`;
+  return `${notice}${head}${onLines ? "" : "\n"}${frame(count)}${sign}${tail}`;
+}
+
+// Every line of a Write's body is added, so the patch needs no diff. Storage cuts an oversized
+// patch with a marker, for which the Diff panel shows its size-limit banner.
+function claudeWritePatch(filePath: string, content: string): string | undefined {
+  if (content.length === 0) return undefined;
+  const lines = content.split("\n");
+  const endsWithNewline = lines.at(-1) === "";
+  if (endsWithNewline) lines.pop();
+  const body = lines.map((line) => `+${line}\n`).join("");
+  return `--- ${filePath}\n+++ ${filePath}\n@@ -0,0 +1,${lines.length} @@\n${body}${
+    endsWithNewline ? "" : "\\ No newline at end of file\n"
+  }`;
+}
+
+/** The change an Edit or Write asks to make, for the approval card (`prompt`) and the Diff panel. */
+function claudeProposedFileChange(
+  toolName: string,
+  input: ClaudeNativeToolInput,
+): { readonly prompt: string; readonly diffStr: string | undefined } | undefined {
+  if (input.type !== "record") return undefined;
+  const { normalizedName } = classifyClaudeNativeTool(toolName);
+  if (normalizedName === "write") {
+    const write = Option.getOrUndefined(decodeClaudeWriteInput(input.value));
+    if (write === undefined) return undefined;
+    // Write can replace an existing file, which is not read here, so the card shows the new body.
+    return {
+      prompt: boundProposedFileChange(
+        `Write replaces ${write.file_path} with:\n${write.content || "(empty file)"}`,
+      ),
+      diffStr: claudeWritePatch(write.file_path, write.content),
+    };
+  }
+  if (normalizedName !== "edit") return undefined;
+  const edit = Option.getOrUndefined(decodeClaudeEditInput(input.value));
+  if (edit === undefined) return undefined;
+  // old_string and new_string are fragments, not whole files. Diff them as if a line break
+  // followed each, as it usually does in the file: an unchanged last line stays context, and a
+  // line break the edit adds or removes still shows.
+  const eol = `${edit.old_string}${edit.new_string}`.includes("\r\n") ? "\r\n" : "\n";
+  const lines = (text: string) => (text.length === 0 ? text : `${text}${eol}`);
+  const patch = structuredPatch(
+    edit.file_path,
+    edit.file_path,
+    lines(edit.old_string),
+    lines(edit.new_string),
+    undefined,
+    undefined,
+    { maxEditLength: MAX_PROPOSED_DIFF_EDIT_LENGTH, timeout: MAX_PROPOSED_DIFF_TIME_MS },
+  );
+  const scope =
+    edit.replace_all === true ? "Every occurrence of the removed text is replaced.\n" : "";
+  if (patch === undefined) {
+    return {
+      prompt: `${scope}Edit changes ${edit.file_path}:\n… preview unavailable because the change is too large to show`,
+      diffStr: undefined,
+    };
+  }
+  if (patch.hunks.length === 0) return undefined;
+  const diffStr = formatPatch(patch, FILE_HEADERS_ONLY);
+  const changed = (sign: string) =>
+    patch.hunks.reduce((sum, hunk) => sum + hunk.lines.filter((l) => l.startsWith(sign)).length, 0);
+  const summary = ` Whole change: ${countOf(changed("-"), "line")} removed, ${changed("+").toLocaleString("en-US")} added.`;
+  // Storage cuts an oversized diff for the Diff panel, with its size-limit banner.
+  return { prompt: boundProposedFileChange(`${scope}${diffStr}`, summary), diffStr };
 }
 
 const isClaudeCommandResult = Schema.is(
@@ -7480,8 +7632,18 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
     cwd: string | null,
     launchArgSettings: ClaudeSdkSettings | undefined,
   ) {
-    const { readEnv, envSources } = yield* readSettingsSnapshot(cwd, launchArgSettings);
+    const { contents, readEnv, envSources } = yield* readSettingsSnapshot(cwd, launchArgSettings);
     return {
+      // With this override Claude Code compacts at a share of the full window, not of `auto`.
+      autoCompactModelSettings:
+        readEnv("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE") === undefined
+          ? claudeAutoCompactModelSettings(modelCatalog, [
+              launchArgSettings ?? {},
+              ...contents.map((raw) =>
+                Option.getOrElse(decodeClaudeCompactSettings(raw), () => ({})),
+              ),
+            ])
+          : {},
       toolSearchOverride: claudeToolSearchOverride(readEnv("ENABLE_TOOL_SEARCH")),
       allowMcpRetry: !envSources.some(hasMcpWait),
     };
@@ -9639,6 +9801,9 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             : { model: input.context.executedModel }),
         });
 
+        // Set only while an approval card waits, so an edit that never asks costs no diff.
+        const proposedDiffsByToolUseId = new Map<string, string>();
+
         const buildToolCallArtifacts = (input: {
           readonly context: ActiveClaudeTurnContext | null;
           readonly nativeItemId: string;
@@ -9773,6 +9938,12 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             itemType === "command_execution" && input.status === "failed"
               ? claudeCommandExitCode(outputText)
               : undefined;
+          const fileChangeDiff =
+            outputText.length > 0
+              ? outputText
+              : input.status === "running"
+                ? proposedDiffsByToolUseId.get(input.nativeItemId)
+                : undefined;
           const turnItem: OrchestrationV2TurnItem =
             itemType === "command_execution"
               ? {
@@ -9793,7 +9964,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                       input.classification.normalizedName,
                       input.output,
                     ),
-                    ...(outputText.length === 0 ? {} : { diffStr: outputText }),
+                    ...(fileChangeDiff === undefined ? {} : { diffStr: fileChangeDiff }),
                   }
                 : itemType === "web_search"
                   ? {
@@ -11364,6 +11535,36 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           childRootNodeId: subagent.childRootNodeId,
           nextOrdinal: () => ++subagent.nextChildItemOrdinal,
           toolCalls: subagentToolCalls,
+        });
+
+        /** Gives a running file change row the proposed patch; a row not there yet starts with it. */
+        const showProposedDiff = Effect.fnUntraced(function* (
+          context: ActiveClaudeTurnContext,
+          nativeItemId: string,
+          diffStr: string,
+        ) {
+          proposedDiffsByToolUseId.set(nativeItemId, diffStr);
+          const toolCall = findToolCall(context, nativeItemId);
+          if (toolCall === undefined) return;
+          yield* emitToolCallArtifacts(
+            buildToolCallArtifacts({
+              context,
+              nativeItemId,
+              toolName: toolCall.toolName,
+              classification: toolCall.classification,
+              toolInput: toolCall.input,
+              threadId: toolCall.threadId,
+              runId: toolCall.runId,
+              rootNodeId: toolCall.rootNodeId,
+              parentNodeId: toolCall.parentNodeId,
+              ordinal: toolCall.ordinal,
+              output: NO_CLAUDE_NATIVE_TOOL_OUTPUT,
+              status: "running",
+              startedAt: toolCall.startedAt,
+              updatedAt: yield* DateTime.now,
+              presentation: toolCall.presentation,
+            }),
+          );
         });
 
         const startSubagentToolCall = (
@@ -16650,6 +16851,25 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             } satisfies PermissionResult;
           }
 
+          const readPath =
+            toolName === "Read" && callbackOptions.matchedAskRule === undefined
+              ? inputRecordValue(nativeToolInput, "file_path")
+              : undefined;
+          if (
+            typeof readPath === "string" &&
+            isThreadAttachmentPath({
+              attachmentsDir,
+              threadId: context.input.appThread.id,
+              path: readPath,
+            })
+          ) {
+            return {
+              behavior: "allow",
+              updatedInput: toolInput,
+              toolUseID: callbackOptions.toolUseID,
+            } satisfies PermissionResult;
+          }
+
           if (
             context.input.runtimePolicy.interactionMode === "plan" &&
             context.input.runtimePolicy.approvalPolicy === "never"
@@ -16714,14 +16934,18 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           }
 
           const requestKind = providerRequestKindFromClaudeTool(toolName);
-          // The user approves the command itself; Claude's title and description only summarize it.
+          const proposedChange = claudeProposedFileChange(toolName, nativeToolInput);
+          // The user approves the change itself; Claude's title and description only summarize it.
           const command = inputRecordValue(nativeToolInput, "command");
-          const prompt =
-            (typeof command === "string" && command.trim() !== "" ? command : undefined) ??
+          const summaryPrompt =
             callbackOptions.title ??
             callbackOptions.description ??
             callbackOptions.decisionReason ??
             summarizeClaudeToolRequest(toolName, nativeToolInput);
+          const prompt =
+            (typeof command === "string" && command.trim() !== "" ? command : undefined) ??
+            proposedChange?.prompt ??
+            summaryPrompt;
           const artifacts = yield* buildApprovalRequestArtifacts({
             context,
             subagent: background,
@@ -16746,6 +16970,9 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             });
             return updated;
           });
+          if (proposedChange?.diffStr !== undefined) {
+            yield* showProposedDiff(context, nativeRequestId, proposedChange.diffStr);
+          }
           yield* Effect.all(
             [
               emitProviderEvent({
@@ -16774,8 +17001,34 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                 return updated;
               }),
             ),
+            Effect.ensuring(Effect.sync(() => proposedDiffsByToolUseId.delete(nativeRequestId))),
           );
-          if (!(yield* Deferred.isDone(decision))) yield* cancelWithdrawnRequest(artifacts);
+          // An answered card keeps only the summary: the change itself stays on the file change row.
+          // Cards the server closes without the adapter (restart recovery, session release, turn
+          // end, archive) keep the full preview until it moves out of `prompt` into its own field.
+          const answered =
+            proposedChange !== undefined && artifacts.turnItem.type === "approval_request"
+              ? { ...artifacts, turnItem: { ...artifacts.turnItem, prompt: summaryPrompt } }
+              : undefined;
+          if (!(yield* Deferred.isDone(decision))) {
+            yield* cancelWithdrawnRequest(answered ?? artifacts);
+          } else if (answered !== undefined) {
+            const now = yield* DateTime.now;
+            // Arrives after the orchestrator stored the answered card, so this version is kept.
+            yield* emitProviderEvent({
+              type: "turn_item.updated",
+              driver: CLAUDE_PROVIDER,
+              turnItem: {
+                ...answered.turnItem,
+                status:
+                  resolvedDecision.decision === "decline" || resolvedDecision.decision === "cancel"
+                    ? "cancelled"
+                    : "completed",
+                completedAt: now,
+                updatedAt: now,
+              },
+            });
+          }
 
           return permissionResultFromDecision({
             toolName,
@@ -17516,7 +17769,8 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               ],
               { concurrency: "unbounded" },
             );
-          const { toolSearchOverride, allowMcpRetry } = startupEnvSettings;
+          const { autoCompactModelSettings, toolSearchOverride, allowMcpRetry } =
+            startupEnvSettings;
           const closingExisting =
             existing !== null && (yield* Ref.get(queryContext)) === existing ? existing : null;
           const closedExistingNativeThreadId =
@@ -17560,11 +17814,14 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             turnInput.nativeThreadHasTurns ?? turnInput.providerTurnOrdinal > 1;
           const shouldResume =
             resumeSessionAt !== undefined || openedWithResume || hasPersistedProviderTurn;
-          const sdkSettings = withThreadSkillSettings(
-            launchArgSettings === undefined
-              ? undefined
-              : claudeSdkLaunchArgSettings(launchArgSettings),
-            mcpOverrides.sdkSettings,
+          const sdkSettings = withModelSettings(
+            withThreadSkillSettings(
+              launchArgSettings === undefined
+                ? undefined
+                : claudeSdkLaunchArgSettings(launchArgSettings),
+              mcpOverrides.sdkSettings,
+            ),
+            autoCompactModelSettings,
           );
           const queryOptions = makeClaudeQueryOptions({
             agentFeedback: turnInput.agentFeedback ?? "off",
