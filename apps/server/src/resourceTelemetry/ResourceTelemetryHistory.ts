@@ -6,7 +6,7 @@ import type {
   ResourceTelemetryHistoryBucket,
   ResourceTelemetryProcess,
   ResourceTelemetryProcessSummary,
-} from "@t3tools/contracts/resourceTelemetry";
+} from "@aide/contracts/resourceTelemetry";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 
@@ -435,7 +435,7 @@ export function buildResourceTelemetryHistory(
       }
     }
     let deltas: ReadonlyArray<ProcessDelta>;
-    let allT3: SampleTotals;
+    let allAide: SampleTotals;
     let backend: SampleTotals;
     if (layout !== undefined && layoutMatches(layout, snapshot)) {
       const sampledAt = DateTime.makeUnsafe(snapshot.sampledAtUnixMs);
@@ -473,7 +473,7 @@ export function buildResourceTelemetryHistory(
         }
       }
       deltas = replayedDeltas;
-      allT3 = { cpuPercent, rssBytes, processCount: replayedDeltas.length };
+      allAide = { cpuPercent, rssBytes, processCount: replayedDeltas.length };
       backend = {
         cpuPercent: backendCpuPercent,
         rssBytes: backendRssBytes,
@@ -498,10 +498,10 @@ export function buildResourceTelemetryHistory(
         previous.set(identityKey, state);
       }
       deltas = merged.deltas;
-      allT3 = {
-        cpuPercent: merged.groups.allT3.currentCpuPercent,
-        rssBytes: merged.groups.allT3.currentRssBytes,
-        processCount: merged.groups.allT3.processCount,
+      allAide = {
+        cpuPercent: merged.groups.allAide.currentCpuPercent,
+        rssBytes: merged.groups.allAide.currentRssBytes,
+        processCount: merged.groups.allAide.processCount,
       };
       backend = {
         cpuPercent: merged.groups.backend.currentCpuPercent,
@@ -562,7 +562,7 @@ export function buildResourceTelemetryHistory(
     processSampleCount += deltas.length;
     aggregateSamples.push({
       sampledAtMs: snapshot.sampledAtUnixMs,
-      ...allT3,
+      ...allAide,
       ioReadBytes: ioReadTotal,
       ioWriteBytes: ioWriteTotal,
     });

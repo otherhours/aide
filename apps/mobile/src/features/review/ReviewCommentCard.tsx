@@ -7,7 +7,7 @@ import {
   isFileReviewSectionId,
   isUserAuthoredReviewComment,
   resolveReviewCommentSectionTitle,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@aide/shared/reviewCommentFormat";
 import { useDiffColorOverrides } from "../diffs/useDiffColorOverrides";
 import { SelectableMarkdownText } from "../../native/SelectableMarkdownText";
 import { useMarkdownPreviewStyles } from "../files/FileMarkdownPreview";

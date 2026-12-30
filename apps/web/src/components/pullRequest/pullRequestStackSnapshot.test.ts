@@ -1,7 +1,7 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+import { ProjectId } from "@aide/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
 import { describe, expect, it } from "vite-plus/test";
-import { savedPullRequestStack } from "@t3tools/client-runtime/pull-request-stack";
+import { savedPullRequestStack } from "@aide/client-runtime/pull-request-stack";
 import { pullRequestStackView } from "./pullRequestStackSnapshot";
 
 const reference = {

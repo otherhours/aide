@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
 import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react-native";
 import { useMemo } from "react";
-import { visibleThreadRefs } from "@t3tools/client-runtime/state/threads";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { visibleThreadRefs } from "@aide/client-runtime/state/threads";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
 import {
   buildPendingNewTasks,
   isQueuedCreationSending,

@@ -3,7 +3,7 @@ import {
   type AccessEnvironment,
   permissionRows,
   permissionsSummary,
-} from "@t3tools/client-runtime/access-matrix";
+} from "@aide/client-runtime/access-matrix";
 import {
   ACCESS_SETTINGS,
   type AccessSettingId,
@@ -15,16 +15,16 @@ import {
   isAccessSettingSaving,
   tunnelOffQuestion,
   tunnelProblems,
-} from "@t3tools/client-runtime/access-settings";
+} from "@aide/client-runtime/access-settings";
 import {
   environmentWriteFailure,
   matrixState,
   matrixStateLabel,
-} from "@t3tools/client-runtime/environment-matrix";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
-import { scopedSwitch } from "@t3tools/client-runtime/scoped-switch";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/environment-matrix";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { managedRelaySessionAtom } from "@aide/client-runtime/relay";
+import { scopedSwitch } from "@aide/client-runtime/scoped-switch";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -38,7 +38,7 @@ import { environmentPresentations } from "../../state/presentation";
 import { relayEnvironmentDiscovery } from "../../state/relay";
 import { serverEnvironment } from "../../state/server";
 import { environmentSession } from "../../state/session";
-import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
+import { useRemoteRelayAuthPrompt } from "../clerk/useRemoteRelayAuthPrompt";
 import { textDirection } from "../../textDirection";
 import { Button } from "../ui/button";
 import {
@@ -93,7 +93,7 @@ export function useAccessSettingsEnvironment(environmentId: EnvironmentId) {
 
 const SEARCH_IDS = {
   approval: "connect-device-approval",
-  tunnel: "t3-connect",
+  tunnel: "remote-relay",
   preview: "preview-tunnel",
   activity: "publish-agent-activity",
   webhooks: "hold-webhooks-while-offline",
@@ -226,7 +226,7 @@ export function AccessSettingsSection() {
 
 /** On its own, because a build without remote relay has no account provider to ask. */
 function SignInButton() {
-  const { openAuthPrompt } = useT3ConnectAuthPrompt();
+  const { openAuthPrompt } = useRemoteRelayAuthPrompt();
   return (
     <Button size="sm" variant="outline" onClick={openAuthPrompt}>
       <T>Sign in</T>

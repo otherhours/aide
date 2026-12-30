@@ -1,17 +1,17 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import {
   AuthEnvironmentMaintainScope,
   sessionGrantsScope,
   type AuthSessionState,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type {
   ServerInstallation,
   ServerSelfUpdateCapability,
-} from "@t3tools/contracts/environment";
-import type { DesktopUpdateChannel } from "@t3tools/contracts/ipc";
-import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
+} from "@aide/contracts/environment";
+import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
+import { managedUpdatesDenial } from "@aide/client-runtime/contract-labels";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import { environmentSession } from "~/state/session";
 import {
@@ -20,12 +20,12 @@ import {
   splitMoreInfoLink,
   type ServerUpdateStage,
   type ServerUpdateState,
-} from "@t3tools/client-runtime/state/server";
+} from "@aide/client-runtime/state/server";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/runtime";
 import { CircleArrowUpIcon } from "lucide-react";
 import { type ComponentProps, useRef, useState } from "react";
 import { type M, mSource, msg, T, useGT, useMessages } from "gt-react";
@@ -41,7 +41,7 @@ import { useManagedPolicy } from "~/state/managedPolicy";
 import { environmentPresentations } from "~/state/presentation";
 import { ManagedControl } from "./ManagedPolicy";
 import { manualServerUpdateCommand } from "~/versionSkew";
-import { crossesReleaseTrack } from "@t3tools/shared/cliRelease";
+import { crossesReleaseTrack } from "@aide/shared/cliRelease";
 import { Button } from "./ui/button";
 import { toastManager } from "./ui/toast";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
@@ -207,7 +207,7 @@ export function useServerUpdate() {
         description:
           selfUpdate === "desktop-managed"
             ? m(msg`Desktop app relaunched on ${{ version: result.value.targetVersion }}.`)
-            : m(msg`Reconnected on t3@${{ version: result.value.targetVersion }}.`),
+            : m(msg`Reconnected on aide@${{ version: result.value.targetVersion }}.`),
       });
     }
     return { status: "updated" };
@@ -342,7 +342,7 @@ export function ServerUpdateAction({
   const updatesDenial = managedUpdatesDenial(useManagedPolicy(environmentId), messages);
   const update = useServerUpdate();
   const updatesInstall =
-    installation?.kind === "npm-global" || installation?.kind === "t3-launcher";
+    installation?.kind === "npm-global" || installation?.kind === "aide-launcher";
   const { copyToClipboard } = useCopyToClipboard<{ command: string }>({
     target: updatesInstall
       ? {
@@ -360,8 +360,8 @@ export function ServerUpdateAction({
         type: "success",
         title: updatesInstall ? gt`Update command copied` : gt`Relaunch command copied`,
         description: updatesInstall
-          ? gt`Run \`${{ command }}\` on ${{ serverLabel }}, then restart t3 with your usual options.`
-          : gt`Stop t3 on ${{ serverLabel }}, then relaunch with \`${{ command }}\` using the same subcommand and options. This does not update an installed t3 command.`,
+          ? gt`Run \`${{ command }}\` on ${{ serverLabel }}, then restart aide with your usual options.`
+          : gt`Stop aide on ${{ serverLabel }}, then relaunch with \`${{ command }}\` using the same subcommand and options. This does not update an installed aide command.`,
       });
     },
     onError: (error) => {
@@ -527,7 +527,7 @@ export function OutdatedServerUpdateAction({
       type: "success",
       title: m(msg`${{ serverLabel }} updated`),
       ...(switchedOn
-        ? { description: m(msg`Reconnected on t3@${{ version: result.value.targetVersion }}.`) }
+        ? { description: m(msg`Reconnected on aide@${{ version: result.value.targetVersion }}.`) }
         : {}),
     });
   };

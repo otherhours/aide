@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { GuestShareId } from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadGuestMessage, ThreadGuestShare } from "@t3tools/contracts/guestShare";
+} from "@aide/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
+import type { GuestShareId } from "@aide/contracts/baseSchemas";
+import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ThreadGuestMessage, ThreadGuestShare } from "@aide/contracts/guestShare";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { type ReactNode, useEffect, useMemo, useState } from "react";

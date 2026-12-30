@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
+import { scopedSettingsAreMixed } from "@aide/client-runtime/scoped-settings";
 import { SettingSwitch } from "./SettingSwitch.tsx";
 import {
   CUSTOM_WRITING_PLACEHOLDER,
@@ -11,10 +11,10 @@ import {
   type SourceControlModelSetting,
   targetsWithoutModel,
   uniformWritingStyle,
-} from "@t3tools/client-runtime/source-control-writing";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { type ServerSettings, SourceControlWritingStyleMode } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/source-control-writing";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { type ServerSettings, SourceControlWritingStyleMode } from "@aide/contracts/settings";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

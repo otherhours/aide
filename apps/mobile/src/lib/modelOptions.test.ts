@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
+import { ProjectId } from "@aide/contracts/baseSchemas";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ServerConfig } from "@aide/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
 
 import {
   buildModelOptions,

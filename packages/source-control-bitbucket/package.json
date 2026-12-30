@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/source-control-bitbucket",
+  "name": "@aide/source-control-bitbucket",
   "private": true,
   "type": "module",
   "exports": {
@@ -8,16 +8,16 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/provider-core": "workspace:*",
-    "@t3tools/shared": "workspace:*",
-    "@t3tools/source-control-core": "workspace:*",
+    "@aide/contracts": "workspace:*",
+    "@aide/provider-core": "workspace:*",
+    "@aide/shared": "workspace:*",
+    "@aide/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@t3tools/source-control-testing": "workspace:*",
+    "@aide/source-control-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

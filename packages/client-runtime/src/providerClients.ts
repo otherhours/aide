@@ -1,15 +1,15 @@
-import { isProviderDriverKind, ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@t3tools/contracts/settings";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@t3tools/provider-core/client";
-import { modelShortName } from "@t3tools/provider-core/modelShortName";
-import { copilotClient } from "@t3tools/provider-copilot/client";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { fxClient } from "@t3tools/provider-fx/client";
-import { kiroClient } from "@t3tools/provider-kiro/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
+import { isProviderDriverKind, ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@aide/contracts/settings";
+import { acpRegistryClient } from "@aide/provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@aide/provider-core/client";
+import { modelShortName } from "@aide/provider-core/modelShortName";
+import { copilotClient } from "@aide/provider-copilot/client";
+import { cursorClient } from "@aide/provider-cursor/client";
+import { fxClient } from "@aide/provider-fx/client";
+import { kiroClient } from "@aide/provider-kiro/client";
+import { museClient } from "@aide/provider-muse/client";
+import { openCodeClient } from "@aide/provider-opencode/client";
+import { piClient } from "@aide/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
 export const openRouterIcon: ProviderIcon = {

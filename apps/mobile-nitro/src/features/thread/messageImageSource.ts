@@ -1,21 +1,21 @@
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@t3tools/client-runtime/markdown-images";
-import { mediaReferenceFileName, mediaUrlReference } from "@t3tools/client-runtime/media-reference";
-import { resolveMediaSource } from "@t3tools/client-runtime/media-source";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/markdown-images";
+import { mediaReferenceFileName, mediaUrlReference } from "@aide/client-runtime/media-reference";
+import { resolveMediaSource } from "@aide/client-runtime/media-source";
+import type { AssetResource } from "@aide/contracts/assets";
+import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
 import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
-} from "@t3tools/shared/markdownLinks";
-import { splitFilePathPosition } from "@t3tools/shared/fileLinks";
+} from "@aide/shared/markdownLinks";
+import { splitFilePathPosition } from "@aide/shared/fileLinks";
 import {
   audioMimeTypeFromExtension,
   mediaMimeTypeFromExtension,
-} from "@t3tools/shared/mediaPreview";
-import { fileBasename } from "@t3tools/shared/path";
+} from "@aide/shared/mediaPreview";
+import { fileBasename } from "@aide/shared/path";
 
 import type { ImageGalleryItem } from "../files/FilePreviews.tsx";
 import { forgeMediaSource } from "../forge/forgeMediaSource.ts";

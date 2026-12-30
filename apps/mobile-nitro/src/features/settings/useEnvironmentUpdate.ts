@@ -2,18 +2,18 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   type EnvironmentUpdateCheck,
   environmentUpdateView,
-} from "@t3tools/client-runtime/environment-page";
-import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+} from "@aide/client-runtime/environment-page";
+import { managedUpdatesDenial } from "@aide/client-runtime/contract-labels";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthEnvironmentMaintainScope, sessionGrantsScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { sessionPermissionsUnavailableMessage } from "@t3tools/shared/authScopeOptions";
+} from "@aide/client-runtime/state/runtime";
+import { AuthEnvironmentMaintainScope, sessionGrantsScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { sessionPermissionsUnavailableMessage } from "@aide/shared/authScopeOptions";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";

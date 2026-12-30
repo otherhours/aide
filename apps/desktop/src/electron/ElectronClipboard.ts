@@ -1,4 +1,4 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aide/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -25,7 +25,7 @@ class ClipboardUnfocusedError extends Schema.TaggedError<ClipboardUnfocusedError
 
 type ClipboardFormats = ConstructorParameters<typeof Electron.ClipboardItem>[0];
 
-const OWN_COPY_FORMAT = 'electron application/osclipboard;format="application/x-t3code-copy"';
+const OWN_COPY_FORMAT = 'electron application/osclipboard;format="application/x-aide-copy"';
 
 export const windowFocused = Effect.callback<void>((resume) => {
   if (Electron.BrowserWindow.getFocusedWindow()) return resume(Effect.void);

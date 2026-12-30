@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "aideplatform"],
+  "apple": {
+    "moduleName": "AidePlatform"
+  },
+  "android": {
+    "namespace": ["app", "aideplatform"],
+    "cxxLibName": "AidePlatform"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

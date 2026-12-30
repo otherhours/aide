@@ -1,5 +1,5 @@
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { shortReleaseVersion } from "@t3tools/shared/cliRelease";
+import type { ServerConfig } from "@aide/contracts/server";
+import { shortReleaseVersion } from "@aide/shared/cliRelease";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 import type { ConnectionCatalogEntry, ConnectionRoute } from "./connection/catalog.ts";

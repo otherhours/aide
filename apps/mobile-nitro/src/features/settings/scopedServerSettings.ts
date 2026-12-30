@@ -1,12 +1,12 @@
 import type {
   EnvironmentConnectionPhase,
   EnvironmentServerConfig,
-} from "@t3tools/client-runtime/connection";
-import { patchProjectOverrides } from "@t3tools/client-runtime/scoped-settings";
-import { supportsSharedSettingsSync } from "@t3tools/client-runtime/state/shared-settings";
-import { environmentWorktreeCleanupPatch } from "@t3tools/client-runtime/worktree-cleanup-settings";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+} from "@aide/client-runtime/connection";
+import { patchProjectOverrides } from "@aide/client-runtime/scoped-settings";
+import { supportsSharedSettingsSync } from "@aide/client-runtime/state/shared-settings";
+import { environmentWorktreeCleanupPatch } from "@aide/client-runtime/worktree-cleanup-settings";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
 import {
   MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
@@ -14,11 +14,11 @@ import {
   type ProjectScopedServerSettingKey,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
-} from "@t3tools/shared/projectSettings";
+} from "@aide/shared/projectSettings";
 import * as Equal from "effect/Equal";
 import { msg } from "gt-i18n";
 

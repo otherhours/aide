@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { appSignInTargetForRemote } from "@t3tools/client-runtime/source-control-clients";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { appSignInTargetForRemote } from "@aide/client-runtime/source-control-clients";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
 import { getMessages, msg } from "gt-react";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";

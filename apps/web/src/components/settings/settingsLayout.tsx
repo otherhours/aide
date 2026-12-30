@@ -1,9 +1,9 @@
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
+import { scopedSettingsAreMixed } from "@aide/client-runtime/scoped-settings";
 import { SETTINGS_ROW_DIVIDERS, SettingsGroup } from "./SettingsGroup";
 import { textDirection } from "../../textDirection";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+import { AuthSettingsWriteScope } from "@aide/contracts/auth";
+import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
+import type { ServerSettings } from "@aide/contracts/settings";
 import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../state/environments";
 import { useEnvironmentScope, useEnvironmentsWithScope } from "../../state/session";
 import { useServerConfigs } from "../../state/entities";
@@ -471,8 +471,8 @@ export function SettingsRow({
     ? { state: "mixed", summary: gt`Mixed across selected environments` }
     : source === "project"
       ? { state: "overridden", summary: gt`Overridden for this project` }
-      : source === "t3.json"
-        ? { state: "inherited", summary: gt`Inherited from the repository's t3.json` }
+      : source === "aide.json"
+        ? { state: "inherited", summary: gt`Inherited from the repository's aide.json` }
         : source === "environment" && scopedKeys.length > 0
           ? {
               state: "inherited",

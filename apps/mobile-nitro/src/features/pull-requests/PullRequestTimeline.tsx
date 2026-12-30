@@ -1,8 +1,8 @@
 import {
   isGitLabApprovalWithdrawal,
   type ActivityFilter,
-} from "@t3tools/client-runtime/pull-request-activity-filter";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/pull-request-activity-filter";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
 import type {
   PullRequestComment,
   PullRequestCommit,
@@ -10,8 +10,8 @@ import type {
   PullRequestDetail,
   PullRequestReaction,
   PullRequestReactionContent,
-} from "@t3tools/contracts/pullRequest";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
+} from "@aide/contracts/pullRequest";
+import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
 import { memo, type ReactNode } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

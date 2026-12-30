@@ -1,14 +1,14 @@
-import { usageAccessReadsSentence } from "@t3tools/client-runtime/state/usage-access";
+import { usageAccessReadsSentence } from "@aide/client-runtime/state/usage-access";
 import {
   readInstanceCustomModels,
   withCustomModels,
-} from "@t3tools/client-runtime/custom-model-editor";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+} from "@aide/client-runtime/custom-model-editor";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
 import {
   nextProviderEnvironmentWithFieldSecret,
   nextProviderEnvironmentWithFieldValue,
   providerEnvironmentWithoutNames,
-} from "@t3tools/client-runtime/provider-environment-variables";
+} from "@aide/client-runtime/provider-environment-variables";
 import {
   canManageProviderAccount,
   managedInstanceLocks,
@@ -21,21 +21,21 @@ import {
   withProviderEnvironment,
   missingProviderProgram,
   signInKeyText,
-} from "@t3tools/client-runtime/provider-instance-settings";
-import { providerModelsForDisplay } from "@t3tools/client-runtime/provider-models";
-import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+} from "@aide/client-runtime/provider-instance-settings";
+import { providerModelsForDisplay } from "@aide/client-runtime/provider-models";
+import type { AcpRegistryUrlAuthAction } from "@aide/contracts/acpRegistry";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
 import {
   isProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   type ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { resolveProviderInstanceEnabled } from "@t3tools/contracts/settings";
-import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
-import type { CustomModelDefinition } from "@t3tools/shared/model";
+} from "@aide/contracts/providerInstance";
+import type { ServerProvider } from "@aide/contracts/server";
+import { resolveProviderInstanceEnabled } from "@aide/contracts/settings";
+import type { ProviderClientDefinition } from "@aide/provider-core/client";
+import type { CustomModelDefinition } from "@aide/shared/model";
 import { T, useGT, useMessages, Var } from "gt-react";
 import {
   AlertTriangleIcon,

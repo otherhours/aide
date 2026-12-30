@@ -1,5 +1,5 @@
 // Our forks ship as archives (apps/*/deps/*.tgz). An archive is accepted only when the fork's own
-// "T3 archive" workflow built and signed it on a push to the fork's T3 branch: then its source was
+// "T3 archive" workflow built and signed it on a push to the fork's aide branch: then its source was
 // merged there first, and nobody's local build ships. See apps/mobile/deps/README.md.
 const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
@@ -24,7 +24,7 @@ const run = (command, args) =>
   });
 const readJson = (archive, file) => JSON.parse(run("tar", ["-xzOf", archive, `package/${file}`]));
 
-function verify(archive, fork, workflow = "t3-archive.yml") {
+function verify(archive, fork, workflow = "aide-archive.yml") {
   const args = ["attestation", "verify", archive, "--repo", fork.repo].concat(
     ["--signer-workflow", `${fork.repo}/.github/workflows/${workflow}`],
     ["--source-ref", `refs/heads/${fork.branch}`],
@@ -48,7 +48,7 @@ function problemWith(archive) {
     /^apps\/[^/]+\/deps\/[^/]+\.tgz$/.test(archive) &&
     FORKS[readJson(archive, "package.json").name];
   if (!fork) return "is not an archive of a fork listed in .github/scripts/fork-archives.cjs.";
-  const record = readJson(archive, "t3-fork.json");
+  const record = readJson(archive, "aide-fork.json");
   const commit = record.commit ?? record.source;
   const branch = `${fork.repo}@${fork.branch}`;
   let signed;
@@ -58,7 +58,7 @@ function problemWith(archive) {
     return (
       `was not built by ${branch} (its source is ${commit}). Merge that commit into ${fork.branch} ` +
       `through a pull request on https://github.com/${fork.repo}, with a merge commit, then use the ` +
-      `archive from the t3-build-* release its CI publishes.\n${error.message}`
+      `archive from the aide-build-* release its CI publishes.\n${error.message}`
     );
   }
   const built = signed.map(
@@ -97,11 +97,11 @@ function audioCppProblem() {
     const actual = createHash("sha256").update(readFileSync(file)).digest("hex");
     if (actual !== hash) return `pins ${hash}, but ${asset.name} is ${actual}.`;
     try {
-      verify(file, AUDIO_CPP, "t3-signed-release.yml");
+      verify(file, AUDIO_CPP, "aide-signed-release.yml");
     } catch (error) {
       return (
-        `pins ${asset.name}, which was not published by ${repo}'s "T3 signed release" workflow. ` +
-        `See ci/t3/README.md there.\n${error.message}`
+        `pins ${asset.name}, which was not published by ${repo}'s "aide signed release" workflow. ` +
+        `See ci/aide/README.md there.\n${error.message}`
       );
     }
     console.log(`${asset.name}: published by ${repo}@${AUDIO_CPP.branch}`);

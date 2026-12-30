@@ -1,17 +1,17 @@
-import { AuthRelayReadScope, AuthRelayWriteScope } from "@t3tools/contracts/auth";
+import { AuthRelayReadScope, AuthRelayWriteScope } from "@aide/contracts/auth";
 import {
   type EnvironmentConnectReachability,
   EnvironmentHttpApi,
   formatConnectReachable,
-} from "@t3tools/contracts/environmentHttp";
+} from "@aide/contracts/environmentHttp";
 import type {
   RelayClientInstallProgressEvent,
   RelayClientInstallProgressStage,
-} from "@t3tools/contracts/relayClient";
-import { RelayOkResponse } from "@t3tools/contracts/relay";
-import { isLocalLoopbackHost } from "@t3tools/shared/hostClassification";
-import * as RelayClient from "@t3tools/shared/relayClient";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
+} from "@aide/contracts/relayClient";
+import { RelayOkResponse } from "@aide/contracts/relay";
+import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
+import * as RelayClient from "@aide/shared/relayClient";
+import { withRelayClientTracing } from "@aide/shared/relayTracing";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
@@ -223,8 +223,8 @@ function formatCloudStatus(
           : !status.desired
             ? `Run \`${commands.link}\` to enable remote relay.`
             : publishOnly
-              ? "Start T3 to provision the environment link."
-              : "Start T3 to provision the environment link and launch its managed tunnel.";
+              ? "Start aide to provision the environment link."
+              : "Start aide to provision the environment link and launch its managed tunnel.";
 
   return [
     "remote relay",
@@ -261,7 +261,7 @@ const CLOUD_CLI_LIVE_SERVER_TIMEOUT = Duration.seconds(5);
 const confirmRelayClientInstall = (version: string) =>
   Prompt.run(
     Prompt.Confirm({
-      message: `The T3 relay client is required for remote relay. Download and install version ${version}?`,
+      message: `The aide relay client is required for remote relay. Download and install version ${version}?`,
       initial: false,
     }),
   );
@@ -373,7 +373,7 @@ function formatAlertBox(text: string): string {
 }
 
 /**
- * Waits for the server that `t3 connect` just started to prove other devices
+ * Waits for the server that `aide connect` just started to prove other devices
  * can reach it, so a broken tunnel fails setup instead of looking green.
  */
 export const waitForReachability = Effect.fn("cloud.cli.wait_for_reachability")(function* () {
@@ -393,7 +393,7 @@ export const waitForReachability = Effect.fn("cloud.cli.wait_for_reachability")(
   yield* Console.error(
     formatAlertBox(
       last === null
-        ? "✕ Could not check remote relay\n  The T3 server on this machine did not answer.\n  Fix: run `t3 service status`, then `t3 connect status`."
+        ? "✕ Could not check remote relay\n  The aide server on this machine did not answer.\n  Fix: run `aide service status`, then `aide connect status`."
         : formatReachabilityFailure(last),
     ),
   );
@@ -487,11 +487,11 @@ const reportCloudDisconnectResults = Effect.fn("cloud.cli.report_disconnect_resu
       yield* Console.warn(
         input.clearAuthorization
           ? "Could not revoke the relay-side environment record before signing out.\nThe stored CLI authorization was still removed locally."
-          : `Could not revoke the relay-side environment record yet.\nRun \`${yield* resolveHostCliHint("connect unlink", input.baseDir)}\` again when the relay is reachable, or deregister it from the remote relay page of your T3 account.`,
+          : `Could not revoke the relay-side environment record yet.\nRun \`${yield* resolveHostCliHint("connect unlink", input.baseDir)}\` again when the relay is reachable, or deregister it from the remote relay page of your aide account.`,
       );
     } else if (input.relayResult.value.status === "not-authenticated") {
       yield* Console.warn(
-        `The relay-side environment record was not revoked.\nDeregister it from the remote relay page of your T3 account, or run \`${yield* resolveHostCliHint("connect login", input.baseDir)}\` and retry.`,
+        `The relay-side environment record was not revoked.\nDeregister it from the remote relay page of your aide account, or run \`${yield* resolveHostCliHint("connect login", input.baseDir)}\` and retry.`,
       );
     } else if (input.relayResult.value.status === "revoked") {
       yield* Console.log("Revoked the relay-side environment record.");
@@ -529,7 +529,7 @@ export const disconnectCloud = Effect.fn("cloud.cli.disconnect")(function* (opti
 
   if (options.clearAuthorization) {
     yield* Console.log(
-      "Signed out of remote relay locally.\nThe background service is managed separately with `t3 service`.",
+      "Signed out of remote relay locally.\nThe background service is managed separately with `aide service`.",
     );
   }
   return liveResult;
@@ -596,7 +596,7 @@ function formatRelayClientReady(version: string): string {
 const linkEnvironmentForConnect = Effect.fn("cloud.cli.link_environment")(function* (options: {
   readonly headless: boolean;
   readonly publishOnly?: boolean;
-  /** For `t3 up`, where the user already chose remote relay: install it quietly, without asking. */
+  /** For `aide up`, where the user already chose remote relay: install it quietly, without asking. */
   readonly installRelayClient?: boolean;
 }) {
   const publishOnly = options.publishOnly ?? false;
@@ -680,7 +680,7 @@ const connectLinkCommand = Command.make("link", {
           const next = Option.isSome(running)
             ? `A aide server is already running. Restart it to ${purpose}: run \`${yield* resolveHostCliHint("service restart", flags.baseDir)}\` for the background service, or stop the server and start it again.`
             : flags.publishOnly
-              ? `Start T3 to ${purpose}.`
+              ? `Start aide to ${purpose}.`
               : `Start the server with \`${yield* resolveHostCliHint("serve", flags.baseDir)}\` to ${purpose}.`;
           yield* Console.log(`✓ Authorized${connectedAs(linked.identity)}\n\nNext\n  ${next}`);
         }
@@ -892,13 +892,13 @@ const connectPublishCommand = Command.make("publish", {
         // A desired managed link already covers publishing and must not be downgraded.
         if (yield* CliState.readCliDesiredCloudLink) {
           yield* Console.log(
-            "A remote relay link is already pending. Start T3 to finish provisioning it; publishing starts once it links.",
+            "A remote relay link is already pending. Start aide to finish provisioning it; publishing starts once it links.",
           );
           return;
         }
         yield* CliState.setCliDesiredCloudLink(true, "publish_only");
         yield* Console.log(
-          "Restart T3 to finish authorizing this environment to publish (no managed tunnel is created).",
+          "Restart aide to finish authorizing this environment to publish (no managed tunnel is created).",
         );
       }),
     ),
@@ -923,7 +923,7 @@ const connectLogoutCommand = Command.make("logout", {
   ),
 );
 
-// `t3 connect` itself is `t3 up --connect`, in up.ts.
+// `aide connect` itself is `aide up --connect`, in up.ts.
 export const connectSubcommands = [
   connectLoginCommand,
   connectLinkCommand,

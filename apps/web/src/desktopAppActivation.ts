@@ -1,13 +1,13 @@
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
 import type {
   DesktopAppActivationFailure,
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-} from "@t3tools/contracts/desktopAppActivation";
+} from "@aide/contracts/desktopAppActivation";
 import type {
   ExecutionEnvironmentPlatformOs,
   ScopedProjectRef,
-} from "@t3tools/contracts/environment";
+} from "@aide/contracts/environment";
 
 export interface DesktopAppActivationProject {
   readonly id: ProjectId;

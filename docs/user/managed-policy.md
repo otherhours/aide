@@ -5,10 +5,10 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 ## Roll out a policy
 
 1. Author a JSON policy (see [Write a policy](#write-a-policy)). Do **not** include secrets—all local users can read the policy.
-2. Validate it: `t3 policy check policy.json`.
+2. Validate it: `aide policy check policy.json`.
 3. Deploy via MDM/GPO or a file to [one supported location](#where-the-policy-goes).
 4. Restart aide on the machine (policies load at startup only).
-5. Verify with `t3 policy show`.
+5. Verify with `aide policy show`.
 
 ## Write a policy
 
@@ -16,7 +16,7 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 {
   "schemaVersion": 1,
   "organization": "Example Corp",
-  "supportUrl": "https://it.example.com/t3",
+  "supportUrl": "https://it.example.com/aide",
   "settings": {
     "defaultRuntimeMode": { "value": "approval-required", "locked": false },
     "enableAgentBrowserAccess": { "value": false, "locked": true }
@@ -37,12 +37,12 @@ Use **one** source per machine (having both a native policy and a policy file pr
 
 | OS          | Native policy                                                                     | Policy file (admin-writable only)                 |
 | ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **macOS**   | Device configuration profile for `io.github.otherhours.aide`                             | `/Library/Application Support/T3Code/policy.json` |
-| **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\T3Tools\T3Code` | `C:\Program Files\T3Code\policy.json`             |
-| **Linux**   | —                                                                                 | `/etc/t3code/policy.json`                         |
+| **macOS**   | Device configuration profile for `io.github.otherhours.aide`                             | `/Library/Application Support/AideCode/policy.json` |
+| **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\AideTools\AideCode` | `C:\Program Files\AideCode\policy.json`             |
+| **Linux**   | —                                                                                 | `/etc/aide/policy.json`                         |
 
-- **macOS profile**: Generate `macos/t3code.mobileconfig` with `t3 policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o io.github.otherhours.aide.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
-- **Windows GPO**: Generate `windows/t3code.admx` and `windows/en-US/t3code.adml` with `t3 policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → aide**, set **Organization**, run `gpupdate /target:computer /force`, and restart aide.
+- **macOS profile**: Generate `macos/aide.mobileconfig` with `aide policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o io.github.otherhours.aide.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
+- **Windows GPO**: Generate `windows/aide.admx` and `windows/en-US/aide.adml` with `aide policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → aide**, set **Organization**, run `gpupdate /target:computer /force`, and restart aide.
 - **Windows registry**: Set `Policy` (`REG_SZ`) to single-line JSON (do not mix with GPO template values).
 
 ## Host the policy remotely
@@ -50,15 +50,15 @@ Use **one** source per machine (having both a native policy and a policy file pr
 Deploy a pointer once, then change the policy by replacing one file on a web server:
 
 1. Create a signing key: `openssl genpkey -algorithm ed25519 -out key.pem`, then `openssl pkey -in key.pem -pubout`. Keep `key.pem` private.
-2. Sign the policy and publish the result at an `https` URL that needs no sign-in and does not redirect: `t3 policy sign policy.json --key key.pem --url https://it.example.com/t3.jwt > t3.jwt`.
-3. Deploy this pointer in any location above, except the Windows GPO template: use the registry `Policy` value or the policy file there. It cannot hold `settings` or `limits` of its own. `t3 policy check` on the pointer confirms that the published policy works.
+2. Sign the policy and publish the result at an `https` URL that needs no sign-in and does not redirect: `aide policy sign policy.json --key key.pem --url https://it.example.com/aide.jwt > aide.jwt`.
+3. Deploy this pointer in any location above, except the Windows GPO template: use the registry `Policy` value or the policy file there. It cannot hold `settings` or `limits` of its own. `aide policy check` on the pointer confirms that the published policy works.
 
 ```json
 {
   "schemaVersion": 1,
   "organization": "Example Corp",
   "remote": {
-    "url": "https://it.example.com/t3.jwt",
+    "url": "https://it.example.com/aide.jwt",
     "publicKeys": ["-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"]
   }
 }
@@ -74,13 +74,13 @@ To change the signing key, deploy both public keys in `publicKeys`, publish a po
 
 ## Check what the server loaded
 
-Run `t3 policy show` as the user running aide to inspect the installed policy, fingerprint, and whether the running server has loaded it. After any policy change or removal, restart the desktop app or run `t3 service restart`. Removing a policy restores the user's own saved settings.
+Run `aide policy show` as the user running aide to inspect the installed policy, fingerprint, and whether the running server has loaded it. After any policy change or removal, restart the desktop app or run `aide service restart`. Removing a policy restores the user's own saved settings.
 
-> Note: aide **refuses to start** if a policy is unreadable, invalid, uses unknown keys from a newer version, or conflicts with another policy source. Always validate with `t3 policy check` and upgrade aide before deploying newer keys.
+> Note: aide **refuses to start** if a policy is unreadable, invalid, uses unknown keys from a newer version, or conflicts with another policy source. Always validate with `aide policy check` and upgrade aide before deploying newer keys.
 
 ## Settings
 
-Run `t3 policy settings` to list every manageable path from `settings.json` and its default.
+Run `aide policy settings` to list every manageable path from `settings.json` and its default.
 
 - `"locked": false` sets a default (users can override).
 - `"locked": true` enforces the value across Settings and project overrides.
@@ -117,7 +117,7 @@ Key constraints:
         }
       }
     },
-    "updates": { "mode": "auto", "feedUrl": "https://updates.example.com/t3code/" }
+    "updates": { "mode": "auto", "feedUrl": "https://updates.example.com/aide/" }
   }
 }
 ```
@@ -132,7 +132,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 
 `clients` allows any subset of `desktop`, `local-browser`, and `remote` (keep `desktop` on desktop machines).
 
-- Omitting `remote` restricts the server to loopback, revokes paired devices, disables LAN/Tailscale Serve/remote relay, and refuses startup if a Tailscale Serve route still forwards to aide (or if a legacy service has LAN enabled—run `t3 up --no-lan`).
+- Omitting `remote` restricts the server to loopback, revokes paired devices, disables LAN/Tailscale Serve/remote relay, and refuses startup if a Tailscale Serve route still forwards to aide (or if a legacy service has LAN enabled—run `aide up --no-lan`).
 - Set `"connect": false` to disable remote relay while allowing LAN/Tailscale remote access.
 
 ### Other capabilities
@@ -140,7 +140,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 - `webhookTasks: false`: Disables scheduled-task and workflow webhooks.
 - `browserCookieImport: false`: Disables importing cookies from other browsers.
 - `previewTunnel: false`: Disables remote `localhost` tunneling and port forwarding (streams tabs instead).
-- `worktreeLayoutCommands: false`: Disables `t3.json` `worktreeLayout` `create`/`remove` commands.
+- `worktreeLayoutCommands: false`: Disables `aide.json` `worktreeLayout` `create`/`remove` commands.
 - `linkedEnvironments: false`: Disables [linked environments](remote-access.md), including existing links: aide stops reading, waiting on, or interrupting threads through them and stops checking whether linked machines are reachable. Users can still unlink and revoke access. Policies that lock the older `linkedEnvironmentsEnabled` setting to `false` keep working and mean the same.
 - `mcpGateway: false`: Leaves [MCP](tools.md) sign-in to the agents, and starts aide's command servers with every Claude session. Policies that lock the older `mcpGatewayEnabled` setting to `false` keep working and mean the same.
 - `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `aide.invalid` or mobile).
@@ -153,11 +153,11 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 ### Updates
 
 - `mode`: `"auto"` or `"off"` (when updates are managed externally).
-- `feedUrl`: Custom update mirror matching GitHub Release layout (`latest*.yml` and installers at root; `t3-*` archives and `SHA256SUMS` under `v<version>/`).
+- `feedUrl`: Custom update mirror matching GitHub Release layout (`latest*.yml` and installers at root; `aide-*` archives and `SHA256SUMS` under `v<version>/`).
 - `allowNightly: false`: Disables the nightly channel.
 
 ## What a policy does not cover
 
 - **Provider CLIs**: Restrict underlying CLIs with their own managed settings (e.g., Claude Code managed settings).
-- **WSL**: Managed Windows desktop disables its WSL environment; a server started manually inside WSL reads `/etc/t3code/policy.json` in that distro.
+- **WSL**: Managed Windows desktop disables its WSL environment; a server started manually inside WSL reads `/etc/aide/policy.json` in that distro.
 - **Local admins / port forwarding**: Administrators can modify policies or aide binaries, and users can still port-forward loopback sockets with external tools. Use OS/MDM controls for binary integrity and network isolation.

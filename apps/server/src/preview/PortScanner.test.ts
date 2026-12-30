@@ -1,10 +1,10 @@
 import * as NodeNet from "node:net";
 
 import { it as effectIt } from "@effect/vitest";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { DiscoveredLocalServer } from "@t3tools/contracts/preview";
+import { ThreadId } from "@aide/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@aide/contracts/preview";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aide/shared/HostProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -1309,7 +1309,7 @@ effectIt.effect.each(["linux-proc", "linux-lsof", "darwin", "win32"] as const)(
                 return Effect.succeed(
                   reused
                     ? "PATH=/usr/bin\0"
-                    : `${PortScanner.AGENT_THREAD_ENV}=${threadA}\0T3CODE_LISTENER_OWNER=session-a/load-1\0`,
+                    : `${PortScanner.AGENT_THREAD_ENV}=${threadA}\0AIDE_LISTENER_OWNER=session-a/load-1\0`,
                 );
               }
               if (path === "/proc/4242/stat") return Effect.succeed("4242 (node) S 1 4242 4242 0");
@@ -1397,7 +1397,7 @@ effectIt.effect.each(["linux-proc", "linux-lsof", "darwin", "win32"] as const)(
               }
               return Effect.succeed(
                 processOutput(
-                  `  4242 1 4242 node dev-a.js ${reused ? "PATH=/usr/bin" : `${PortScanner.AGENT_THREAD_ENV}=${threadA} T3CODE_LISTENER_OWNER=session-a/load-1`}\n` +
+                  `  4242 1 4242 node dev-a.js ${reused ? "PATH=/usr/bin" : `${PortScanner.AGENT_THREAD_ENV}=${threadA} AIDE_LISTENER_OWNER=session-a/load-1`}\n` +
                     `  4243 1 4243 node dev-b.js ${PortScanner.AGENT_THREAD_ENV}=${threadB}\n` +
                     "  4500 1 4500 nginx PATH=/usr/bin\n" +
                     `  4300 ${process.pid} 4300 claude ${PortScanner.AGENT_THREAD_ENV}=${cliThread}\n` +

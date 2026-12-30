@@ -1,15 +1,15 @@
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import type {
   PullRequestDetail,
   PullRequestListEntry,
   PullRequestListInput,
   PullRequestListResult,
   PullRequestSummary,
-} from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aide/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
 import { it as effectIt } from "@effect/vitest";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { PullRequestAnswerHandlers } from "@t3tools/client-runtime/state/pull-requests";
+import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import type { PullRequestAnswerHandlers } from "@aide/client-runtime/state/pull-requests";
 import * as Cause from "effect/Cause";
 import * as TestClock from "effect/testing/TestClock";
 import * as Effect from "effect/Effect";
@@ -37,9 +37,9 @@ vi.mock("@effect/atom-react", async (importOriginal) => ({
   },
 }));
 vi.mock("../rpc/atomRegistry", () => ({ appAtomRegistry: registry }));
-vi.mock("@t3tools/client-runtime/state/pull-requests", async (importOriginal) => {
+vi.mock("@aide/client-runtime/state/pull-requests", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@t3tools/client-runtime/state/pull-requests")>();
+    await importOriginal<typeof import("@aide/client-runtime/state/pull-requests")>();
   return {
     ...actual,
     createPullRequestEnvironmentAtoms: (
@@ -192,7 +192,7 @@ describe("pull request list answers across a reload", () => {
       provider: SourceControlProviderKind.make("github"),
       host: "github.com",
       projectId: ProjectId.make("project-1"),
-      projectTitle: "t3code",
+      projectTitle: "aide",
       repository: "otherhours/aide",
       number,
       title: `Pull request ${number}`,
@@ -224,7 +224,7 @@ describe("pull request list answers across a reload", () => {
           detail: null,
         },
       ],
-      errors: [{ projectId: ProjectId.make("project-1"), projectTitle: "t3code", message: "boom" }],
+      errors: [{ projectId: ProjectId.make("project-1"), projectTitle: "aide", message: "boom" }],
       truncated: true,
       nextCursors: { "otherhours/aide": "cursor-1" },
     }) as PullRequestListResult;
@@ -280,7 +280,7 @@ describe("pull request list answers across a reload", () => {
   const project: EnvironmentProject = {
     id: checkout.projectId,
     environmentId: gitlabEnvironment,
-    title: "t3code",
+    title: "aide",
     workspaceRoot: "/repo",
     repositoryIdentity: {
       canonicalKey: "gitlab.com/otherhours/aide",

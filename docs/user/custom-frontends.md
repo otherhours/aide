@@ -23,7 +23,7 @@ running while you work.
 Open **View → Use Custom Frontend…** in the desktop app. On Windows and Linux, tap **Alt** to show the menu. Paste a development server URL or a build folder path, then choose **Trust and Use**. aide remembers this choice on this device.
 
 - **Live edits** — In a compatible aide checkout, run `vp run dev:web` and paste the **Local** URL. React and CSS changes usually appear without a page reload. Changes outside a component can reload the whole window.
-- **Built files** — Paste the full path to the folder containing `index.html`, such as `~/projects/t3code/apps/web/dist`, or choose **Browse…**. aide watches the folder and reloads when the build changes.
+- **Built files** — Paste the full path to the folder containing `index.html`, such as `~/projects/aide/apps/web/dist`, or choose **Browse…**. aide watches the folder and reloads when the build changes.
 
 Use a checkout compatible with your desktop app and servers. The URL option requires aide’s Vite plugin. For other build tools, use a build folder.
 
@@ -43,7 +43,7 @@ After the first build, choose **View → Use Custom Frontend…** and browse to 
 
 Keep these parts of the web app intact when customizing it.
 
-- Put `index.html` at the root of the build folder and keep asset URLs relative to the origin, such as `/assets/app.js`. Desktop serves the files at its own `t3code://app` address.
+- Put `index.html` at the root of the build folder and keep asset URLs relative to the origin, such as `/assets/app.js`. Desktop serves the files at its own `aide://app` address.
 - Keep desktop hash routing so reloading a thread returns you to that thread.
 - Let the desktop bridge supply the backend address. Leave `VITE_HTTP_URL` and `VITE_WS_URL` unset. Check that the installed app supports any new bridge methods before calling them.
 

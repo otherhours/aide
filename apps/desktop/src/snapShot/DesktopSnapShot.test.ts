@@ -1,7 +1,7 @@
 import * as MacPermissions from "../permissions/MacPermissions.ts";
 import { assert, it } from "@effect/vitest";
-import { DesktopPendingSnapShot, type DesktopSnapShotEvent } from "@t3tools/contracts/ipc";
-import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@t3tools/contracts/settings";
+import { DesktopPendingSnapShot, type DesktopSnapShotEvent } from "@aide/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@aide/contracts/settings";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -1483,7 +1483,7 @@ it.effect("keeps the macOS shortcut registered if the native helper exits before
         .configure(enabledSettings())
         .pipe(Effect.forkScoped({ startImmediately: true }));
       const native = spawnedPollers.at(-1)!;
-      assert.isTrue(native.command.endsWith("t3-mac-modifier-pair"));
+      assert.isTrue(native.command.endsWith("aide-mac-modifier-pair"));
       native.emitExit(1);
       yield* Fiber.join(enabled);
       const fallback = spawnedPollers.at(-1)!;

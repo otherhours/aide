@@ -1,11 +1,11 @@
-import { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
   injectMcpAppDocumentBootstrap,
   MCP_APP_DOCUMENT_MESSAGE,
   MCP_APP_DOCUMENT_TIMEOUT_MS,
-} from "@t3tools/shared/mcpApp";
+} from "@aide/shared/mcpApp";
 
 import "~/index.css";
 import { fakeTimers, render } from "../../../test/render";
@@ -189,7 +189,7 @@ describe("McpAppFrame", () => {
     );
   });
 
-  it("opens a same-environment thread link in T3 instead of a browser tab", async () => {
+  it("opens a same-environment thread link in aide instead of a browser tab", async () => {
     const target = "https://aide.invalid/threads/environment/other-thread";
     setup(
       injectMcpAppDocumentBootstrap(
@@ -324,7 +324,7 @@ describe("McpApp document link", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           source: frame.contentWindow,
-          data: { t3: MCP_APP_DOCUMENT_MESSAGE, proof: "other-document" },
+          data: { aide: MCP_APP_DOCUMENT_MESSAGE, proof: "other-document" },
           ports: [channel.port1],
         }),
       );

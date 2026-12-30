@@ -2,11 +2,11 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
-} from "@t3tools/client-runtime/connection";
+} from "@aide/client-runtime/connection";
 import {
   PULL_REQUEST_ROUTING_OPTIONS,
   routingEnvironmentLabel,
-} from "@t3tools/client-runtime/pull-request-routing-options";
+} from "@aide/client-runtime/pull-request-routing-options";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 

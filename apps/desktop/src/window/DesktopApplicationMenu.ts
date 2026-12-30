@@ -6,8 +6,8 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
-import { desktopDownloadPage } from "@t3tools/shared/cliRelease";
-import type { DesktopUpdateChannel } from "@t3tools/contracts/ipc";
+import { desktopDownloadPage } from "@aide/shared/cliRelease";
+import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
 
@@ -45,7 +45,7 @@ export class DesktopApplicationMenu extends Context.Service<
     readonly applySavedLanguage: Effect.Effect<void>;
     readonly configure: Effect.Effect<void>;
   }
->()("@t3tools/desktop/window/DesktopApplicationMenu") {}
+>()("@aide/desktop/window/DesktopApplicationMenu") {}
 
 type DesktopApplicationMenuRuntimeServices =
   | DesktopUpdates.DesktopUpdates

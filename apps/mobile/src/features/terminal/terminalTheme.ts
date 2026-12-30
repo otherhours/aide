@@ -1,4 +1,4 @@
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+import type { ThemeDefinition } from "@aide/shared/themePalettes";
 import {
   flattenThemeColor,
   getMobileThemeColors,
@@ -102,7 +102,7 @@ export function getMobileTerminalTheme(
   customThemes?: ReadonlyArray<ThemeDefinition>,
 ): TerminalTheme {
   const base = getPierreTerminalTheme(scheme);
-  const paletteId = themeId === "material-you" ? "t3-code" : themeId;
+  const paletteId = themeId === "material-you" ? "aide" : themeId;
   const palette = getMobileThemeColors(paletteId, scheme, customThemes);
   const colors = getMobileThemeVariables(paletteId, scheme, customThemes);
   // The native terminals only read opaque hex, and an added theme can have translucent colors.

@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { versionControlDetails, versionControlRows } from "@t3tools/client-runtime/version-control";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { versionControlDetails, versionControlRows } from "@aide/client-runtime/version-control";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import { msg } from "gt-i18n";
 
 import { useMessages } from "../../i18n/messages.ts";

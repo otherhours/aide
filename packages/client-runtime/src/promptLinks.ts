@@ -1,14 +1,14 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { repositoryGroupingKeyOf, type RepositoryIdentity } from "@t3tools/contracts/environment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { PullRequestLinkedThreadsResult } from "@t3tools/contracts/pullRequest";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { repositoryGroupingKeyOf, type RepositoryIdentity } from "@aide/contracts/environment";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { PullRequestLinkedThreadsResult } from "@aide/contracts/pullRequest";
+import type { ServerProvider } from "@aide/contracts/server";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@t3tools/contracts/threadPullRequest";
-import { canonicalRepositoryPath } from "@t3tools/shared/git";
-import { resolveSelectableModel, type SelectableModelOption } from "@t3tools/shared/model";
+} from "@aide/contracts/threadPullRequest";
+import { canonicalRepositoryPath } from "@aide/shared/git";
+import { resolveSelectableModel, type SelectableModelOption } from "@aide/shared/model";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type {
   NewThreadLink,
@@ -16,13 +16,13 @@ import type {
   PromptLinkRepository,
   PromptLinkResult,
   PromptLinkSourceControl,
-} from "@t3tools/shared/promptLinks";
+} from "@aide/shared/promptLinks";
 import {
   type PromptLinkFormatOptions,
   parseNewThreadLink as parseNewThreadLinkWith,
-} from "@t3tools/shared/promptLinksCopy";
-import { isSshRemoteUrl } from "@t3tools/shared/sourceControl";
-import { parseUrl } from "@t3tools/shared/url";
+} from "@aide/shared/promptLinksCopy";
+import { isSshRemoteUrl } from "@aide/shared/sourceControl";
+import { parseUrl } from "@aide/shared/url";
 import { mSource, type M } from "gt-i18n";
 import { sourceControlClients } from "./sourceControlClients.ts";
 import {

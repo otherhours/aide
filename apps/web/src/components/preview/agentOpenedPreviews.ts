@@ -2,13 +2,13 @@ import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { DeviceServiceState } from "@t3tools/contracts/device";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { PreviewSessionSnapshot } from "@t3tools/contracts/preview";
-import type { ServerConfig } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/environment";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { DeviceServiceState } from "@aide/contracts/device";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
+import type { ServerConfig } from "@aide/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

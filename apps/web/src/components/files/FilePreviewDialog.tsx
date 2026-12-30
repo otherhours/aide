@@ -1,8 +1,8 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { EditorId } from "@t3tools/contracts/editor";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
+import { scopedThreadKey } from "@aide/client-runtime/environment";
+import type { ProjectId } from "@aide/contracts/baseSchemas";
+import type { EditorId } from "@aide/contracts/editor";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
 import * as Schema from "effect/Schema";
 import { T } from "gt-react";
 import { PanelRightIcon } from "lucide-react";

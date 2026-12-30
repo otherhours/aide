@@ -11,7 +11,7 @@ import * as Flag from "effect/cli/Flag";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aide/shared/HostProcess";
 
 const CLANG_TARGETS = {
   arm64: ["arm64"],
@@ -57,7 +57,7 @@ const compile = Effect.fn("compileMacModifierPair")(function* (input: {
     directory: path.dirname(input.output),
     prefix: ".mac-modifier-pair-",
   });
-  const binary = path.join(scratch, "t3-mac-modifier-pair");
+  const binary = path.join(scratch, "aide-mac-modifier-pair");
   const exitCode = yield* spawner.exitCode(
     ChildProcess.make(
       "xcrun",
@@ -116,7 +116,7 @@ export const buildMacModifierPair = Effect.fn("buildMacModifierPair")(function* 
   );
   const source = path.join(root, "main.c");
   const output = Option.getOrElse(input.output, () =>
-    path.join(root, "build", arch, "t3-mac-modifier-pair"),
+    path.join(root, "build", arch, "aide-mac-modifier-pair"),
   );
 
   // Only the default output is keyed by architecture.

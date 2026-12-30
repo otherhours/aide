@@ -1,5 +1,5 @@
-import { loneVideoFrame } from "@t3tools/client-runtime/lone-video-frame";
-import type { VideoPlayerView as NativeVideoPlayerView } from "app-t3uikit";
+import { loneVideoFrame } from "@aide/client-runtime/lone-video-frame";
+import type { VideoPlayerView as NativeVideoPlayerView } from "app-aideuikit";
 import { msg } from "gt-i18n";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useRoute } from "nitro-ui-navigation";

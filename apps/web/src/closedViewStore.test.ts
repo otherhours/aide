@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { type EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { INCOGNITO_BROWSER_PROFILE_ID } from "@t3tools/contracts/browserProfile";
-import type { PreviewSessionSnapshot } from "@t3tools/contracts/preview";
+import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { type EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@aide/contracts/browserProfile";
+import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { type ClosedViewEntry, useClosedViewStore } from "./closedViewStore";

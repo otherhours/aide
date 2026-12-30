@@ -1,13 +1,13 @@
 import * as Dialog from "../components/ui/Dialog";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { Discovery } from "@t3tools/client-runtime/relay";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { Discovery } from "@aide/client-runtime/relay";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import { getMessages, useMessages, msg, type Msg, type M } from "gt-react-native";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
 
 import { hasCloudPublicConfig } from "../features/cloud/publicConfig";
 
@@ -30,9 +30,9 @@ import { connectPairingUrl as connectPairingUrlCommand } from "../connection/onb
 import { openAccount as openAccountSheet } from "../features/layout/account-presentation";
 
 const RELAY_REMOVAL_ACCOUNT_NOTE: Record<Discovery.RelayEnvironmentRegistration, string | Msg> = {
-  registered: msg`It stays on your ${{ connect: "remote relay" }} account and keeps its host space. Deregister it under ${{ account: "T3 Account" }} → ${{ connect: "remote relay" }} to free it.`,
+  registered: msg`It stays on your ${{ connect: "remote relay" }} account and keeps its host space. Deregister it under ${{ account: "aide Account" }} → ${{ connect: "remote relay" }} to free it.`,
   unregistered: msg`It's no longer on your ${{ connect: "remote relay" }} account.`,
-  unknown: msg`This doesn't change your ${{ connect: "remote relay" }} account. To deregister it there, use ${{ account: "T3 Account" }} → ${{ connect: "remote relay" }}.`,
+  unknown: msg`This doesn't change your ${{ connect: "remote relay" }} account. To deregister it there, use ${{ account: "aide Account" }} → ${{ connect: "remote relay" }}.`,
 };
 
 const connectionPairingUrlAtom = Atom.make("").pipe(
@@ -216,7 +216,7 @@ export function useRemoteConnections() {
         environmentId,
       );
       const openAccount = {
-        text: m(msg`Open ${{ account: "T3 Account" }}`),
+        text: m(msg`Open ${{ account: "aide Account" }}`),
         onPress: openAccountSheet,
       };
       const cancel = { text: m(msg("Cancel")), style: "cancel" } as const;

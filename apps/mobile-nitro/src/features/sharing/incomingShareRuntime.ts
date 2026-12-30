@@ -1,7 +1,7 @@
-import { fileAttachmentTooLargeMessage } from "@t3tools/client-runtime/state/attachments";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@t3tools/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { fileAttachmentTooLargeMessage } from "@aide/client-runtime/state/attachments";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aide/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
 import { msg } from "gt-i18n";
 
 import { m } from "../../i18n/messages.ts";
@@ -10,7 +10,7 @@ import {
   openNewChatWithDraft,
 } from "../../navigation/rootNavigation.ts";
 import { onAppStateChange } from "../../platform/deviceSignals.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { aidePlatform } from "../../platform/native.ts";
 import { addSharedAttachmentFiles } from "../../state/composerAttachments.ts";
 import { readComposerDraft, waitForComposerDraftsLoaded } from "../../state/composerDrafts.ts";
 import { environmentCatalog } from "../../state/environments.ts";
@@ -74,7 +74,7 @@ async function applyShareToTarget(
 }
 
 async function cleanupShareFiles(uris: ReadonlyArray<string>): Promise<void> {
-  const platform = t3Platform();
+  const platform = aidePlatform();
   await Promise.all(uris.map((uri) => platform.removeFileAtUri(uri).catch(() => undefined)));
 }
 
@@ -117,7 +117,7 @@ async function presentShare(share: ParsedIncomingShare): Promise<boolean> {
 }
 
 async function ingestOnce(): Promise<void> {
-  const platform = t3Platform();
+  const platform = aidePlatform();
   let payloads;
   try {
     payloads = platform.getIncomingSharePayloads();
@@ -179,7 +179,7 @@ export function installIncomingShareRuntime(): () => void {
   if (installed) return () => {};
   installed = true;
 
-  const platform = t3Platform();
+  const platform = aidePlatform();
   try {
     platform.setIncomingShareListener(() => triggerIngest());
   } catch {}

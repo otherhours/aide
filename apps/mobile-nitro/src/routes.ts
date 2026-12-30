@@ -1,25 +1,25 @@
-import type { GuideDiffFocus } from "@t3tools/client-runtime/review-guide-tour";
-import type { ScheduledTaskTemplate } from "@t3tools/client-runtime/scheduled-task-templates";
-import type { IssueCandidatesTarget } from "@t3tools/client-runtime/state/issues";
-import type { TextSettingKey } from "@t3tools/client-runtime/settings-text";
-import type { DefaultBranchConfirmableAction } from "@t3tools/client-runtime/state/vcs";
-import type { AssetResource } from "@t3tools/contracts/assets";
+import type { GuideDiffFocus } from "@aide/client-runtime/review-guide-tour";
+import type { ScheduledTaskTemplate } from "@aide/client-runtime/scheduled-task-templates";
+import type { IssueCandidatesTarget } from "@aide/client-runtime/state/issues";
+import type { TextSettingKey } from "@aide/client-runtime/settings-text";
+import type { DefaultBranchConfirmableAction } from "@aide/client-runtime/state/vcs";
+import type { AssetResource } from "@aide/contracts/assets";
 import type {
   EnvironmentId,
   MessageId,
   ProjectId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aide/contracts/baseSchemas";
+import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import type {
   PullRequestActor,
   PullRequestListEntry,
   PullRequestReviewPosition,
   PullRequestSummary,
-} from "@t3tools/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aide/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
 
 /** The root stack: just the tabs. `Tabs` params open a screen in a tab's stack. */
 export type RootRoutes = {

@@ -1,7 +1,7 @@
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { applyServerSettingsPatch, resolveModelPreferences } from "@t3tools/shared/serverSettings";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ServerProviderModel } from "@aide/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { applyServerSettingsPatch, resolveModelPreferences } from "@aide/shared/serverSettings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -2,7 +2,7 @@ import {
   type EnvironmentMachineKind,
   type ExecutionEnvironmentDescriptor,
   ENVIRONMENT_NAME_MAX_LENGTH,
-} from "@t3tools/contracts/environment";
+} from "@aide/contracts/environment";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 export const ENVIRONMENT_MACHINE_KIND_LABELS: Record<EnvironmentMachineKind, string | Msg> = {

@@ -5,16 +5,16 @@ import {
   resolveModifiedTerminalInput,
   type HostPlatform,
   type PendingModifier,
-} from "@t3tools/client-runtime/mobile-terminal-input";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { KnownTerminalSession } from "@t3tools/client-runtime/state/terminal";
+} from "@aide/client-runtime/mobile-terminal-input";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import type { KnownTerminalSession } from "@aide/client-runtime/state/terminal";
 import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
   sessionGrantsScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { DEFAULT_TERMINAL_ID, type TerminalWriteInput } from "@t3tools/contracts/terminal";
+} from "@aide/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { DEFAULT_TERMINAL_ID, type TerminalWriteInput } from "@aide/contracts/terminal";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useMemo, useRef, useState } from "react";
@@ -22,7 +22,7 @@ import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navi
 import { Text, View } from "nitro-ui-renderer";
 
 import { useFormattingLocale, useMessages } from "../../i18n/messages.ts";
-import { randomUUID, t3Platform } from "../../platform/native.ts";
+import { randomUUID, aidePlatform } from "../../platform/native.ts";
 import type { DetailRoutes } from "../../routes.ts";
 import { environmentCatalog, environmentPresentations } from "../../state/environments.ts";
 import {
@@ -455,7 +455,7 @@ function ThreadTerminal(props: {
         );
       },
     });
-  const readClipboard = async () => (await t3Platform().pastedText()) ?? "";
+  const readClipboard = async () => (await aidePlatform().pastedText()) ?? "";
 
   const writeModifiedInput = (data: string) => {
     if (pendingModifier === null) {

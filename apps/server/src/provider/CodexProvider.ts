@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
 import * as Function from "effect/Function";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -27,18 +27,18 @@ import {
   type ModelCapabilities,
   type ProviderOptionDescriptor,
   PREFERRED_DEFAULT_CODEX_MODELS,
-} from "@t3tools/contracts/model";
-import { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@aide/contracts/model";
+import { RuntimeMode } from "@aide/contracts/providerPolicy";
 import type {
   ServerProvider,
   ServerProviderState,
   ServerProviderModel,
   ServerProviderSkill,
-} from "@t3tools/contracts/server";
-import { type CodexSettings, ServerSettingsError } from "@t3tools/contracts/settings";
+} from "@aide/contracts/server";
+import { type CodexSettings, ServerSettingsError } from "@aide/contracts/settings";
 
-import { codexModelFamily, createModelCapabilities } from "@t3tools/shared/model";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
+import { codexModelFamily, createModelCapabilities } from "@aide/shared/model";
+import { resolveSpawnCommand } from "@aide/shared/shell";
 import {
   codexAppServerArgs,
   codexUsesStrictConfig,
@@ -52,16 +52,16 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@t3tools/provider-core/server/snapshotProbe";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
-import { makeUnavailableUsageLimits } from "@t3tools/provider-core/server/usageLimits";
+} from "@aide/provider-core/server/snapshotProbe";
+import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { makeUnavailableUsageLimits } from "@aide/provider-core/server/usageLimits";
 import {
   codexRateLimitsFailureMessage,
   codexRateLimitsToLimits,
   type CodexRateLimitSnapshot,
   type CodexResetCreditsSummary,
 } from "./codexUsageLimits.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aide/shared/HostProcess";
 import packageJson from "../../package.json" with { type: "json" };
 const isCodexAppServerSpawnError = Schema.is(CodexErrors.CodexAppServerSpawnError);
 
@@ -170,7 +170,7 @@ export interface CodexAppServerProviderSnapshot {
   readonly models: ReadonlyArray<ServerProviderModel> | undefined;
   readonly reasoningEffort?: string | undefined;
   readonly serviceTier?: string | undefined;
-  /** Undefined when `config/read` failed, so T3 cannot know Codex's default program. */
+  /** Undefined when `config/read` failed, so aide cannot know Codex's default program. */
   readonly daybreakEnabled?: boolean | undefined;
   readonly cyberAccessProgramsUnavailable?: boolean | undefined;
   readonly skills: ReadonlyArray<ServerProviderSkill>;

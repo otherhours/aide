@@ -2,7 +2,7 @@ import {
   hasRelayRoute,
   RelayConnectionRegistration,
   RelayConnectionTarget,
-} from "@t3tools/client-runtime/connection";
+} from "@aide/client-runtime/connection";
 import {
   createManagedRelayQueryManager,
   deregisterManagedRelayEnvironment,
@@ -10,17 +10,17 @@ import {
   managedRelaySessionAtom,
   readManagedRelaySnapshotState,
   setManagedRelaySession,
-} from "@t3tools/client-runtime/relay";
-import { createRelayEnvironmentDiscoveryAtoms } from "@t3tools/client-runtime/state/relay";
+} from "@aide/client-runtime/relay";
+import { createRelayEnvironmentDiscoveryAtoms } from "@aide/client-runtime/state/relay";
 import {
   createRuntimeCommand,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { RelayHostRequest } from "@t3tools/contracts/relay";
+} from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { RelayHostRequest } from "@aide/contracts/relay";
 import { useAtomValue } from "@effect/atom-react";
-import { T3Clerk } from "app-t3clerk";
+import { AideClerk } from "app-aideclerk";
 import * as Effect from "effect/Effect";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -112,8 +112,8 @@ export function useManagedRelayHostRequests() {
   };
 }
 
-let clerk: T3Clerk | undefined;
-const nativeClerk = () => (clerk ??= new T3Clerk());
+let clerk: AideClerk | undefined;
+const nativeClerk = () => (clerk ??= new AideClerk());
 
 let started: Promise<void> | undefined;
 let retryOnActiveInstalled = false;
@@ -189,7 +189,7 @@ export function startCloudAccount(): Promise<void> {
 }
 
 /**
- * Presents the T3 Account sheet (Clerk's sign-in, then its profile with `connectPage` as the
+ * Presents the aide Account sheet (Clerk's sign-in, then its profile with `connectPage` as the
  * "remote relay" page). Signing out from the profile drops this device's relay state too.
  * `onAccountSignedIn` runs once the sheet closes on an account that signed in while it was open.
  */

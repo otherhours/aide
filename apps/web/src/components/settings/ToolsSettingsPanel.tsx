@@ -4,18 +4,18 @@ import {
   type AgentMcpServer,
   type AgentMcpServerSource,
   type McpServerConfig,
-} from "@t3tools/contracts/agentTools";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import type { McpGatewayServer } from "@t3tools/contracts/provider";
-import { codexMcpToolApprovalKey, type ServerSettings } from "@t3tools/contracts/settings";
+} from "@aide/contracts/agentTools";
+import { AuthSettingsWriteScope } from "@aide/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
+import type { McpGatewayServer } from "@aide/contracts/provider";
+import { codexMcpToolApprovalKey, type ServerSettings } from "@aide/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
-import { T3_TOOLS_TITLE, alwaysAllowedCount } from "@t3tools/client-runtime/state/shared-settings";
+import { AIDE_TOOLS_TITLE, alwaysAllowedCount } from "@aide/client-runtime/state/shared-settings";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
+import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { writeAgentMcpServerOff } from "@aide/client-runtime/state/server";
+import { isAgentMcpServerOff } from "@aide/shared/agentTools";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import { BuildingIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
@@ -63,7 +63,7 @@ import {
   GATEWAY_OFF_MESSAGES,
   gatewayOffImpact,
   groupMcpServers,
-  isAgentMcpServerInT3,
+  isAgentMcpServerInAide,
   MCP_SERVER_GROUP_LABELS,
   mcpFailureKey,
   mcpFailureSettingPath,
@@ -80,7 +80,7 @@ import {
   type McpServerNote,
   type McpServerNoteTone,
   type McpServerSource,
-} from "@t3tools/client-runtime/tools-settings";
+} from "@aide/client-runtime/tools-settings";
 
 const TOOLS_GRID_ACTIONS =
   "@min-[42rem]/tools-table:grid @min-[42rem]/tools-table:grid-cols-[13rem_minmax(0,1fr)_max-content_max-content]";
@@ -93,7 +93,7 @@ const SUBGRID_ROW =
 
 /**
  * Settings → Tools: the environment's own MCP servers, which every agent there gets, the sign-ins
- * T3 holds for them, and the servers agents load from their own configs, ready to add. With a
+ * aide holds for them, and the servers agents load from their own configs, ready to add. With a
  * project selected, the servers that project adds come first.
  */
 export function ToolsSettingsPanel() {
@@ -329,7 +329,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
       {rememberedApprovals.length > 0 ? (
         <FoldedSettingsSection
           id="remembered-tool-approvals"
-          title={m(T3_TOOLS_TITLE)}
+          title={m(AIDE_TOOLS_TITLE)}
           summary={m(alwaysAllowedCount(rememberedApprovals.length))}
         >
           {rememberedApprovals.map((approval) => {
@@ -736,7 +736,7 @@ function McpGatewayServerRow({
   };
   const group = classifyMcpServerGroup(server);
   const offersSignIn = offersMcpSignIn(server);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
   useEffect(() => {
     if (!signInNext) return;
     onSignInNextHandled?.();
@@ -1165,7 +1165,7 @@ function AgentMcpServerRows({
           <span />
         </div>
         {servers.map((server, index) => {
-          const added = isAgentMcpServerInT3(server, configs);
+          const added = isAgentMcpServerInAide(server, configs);
           const unsupported = server.transport === undefined;
           const off = isAgentMcpServerOff(ownSettings, server.name);
           const quiet = added || unsupported || off;

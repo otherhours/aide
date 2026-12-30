@@ -7,20 +7,20 @@ import {
   type McpAppCallToolResult,
   type McpAppHost,
   type McpAppHostContext,
-} from "@t3tools/client-runtime/mcp-apps";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { turnItemDetailRevision } from "@t3tools/client-runtime/work-log/item-detail";
-import { type EnvironmentId, type TurnItemId, ThreadId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/mcp-apps";
+import { runAtomCommand, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import { turnItemDetailRevision } from "@aide/client-runtime/work-log/item-detail";
+import { type EnvironmentId, type TurnItemId, ThreadId } from "@aide/contracts/baseSchemas";
 import {
   clampMcpAppHeight,
   mcpAppAllowAttribute,
   mcpAppFileName,
   mcpAppReferencesEqual,
   type McpAppReference,
-} from "@t3tools/shared/mcpApp";
-import { parseThreadLinkHref } from "@t3tools/shared/threadLinks";
-import { mcpAppFromToolItem } from "@t3tools/shared/toolOutput";
+} from "@aide/shared/mcpApp";
+import { parseThreadLinkHref } from "@aide/shared/threadLinks";
+import { mcpAppFromToolItem } from "@aide/shared/toolOutput";
 import * as Predicate from "effect/Predicate";
 import { msg } from "gt-i18n";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -29,7 +29,7 @@ import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navi
 import { type EdgeInsets, Text, View } from "nitro-ui-renderer";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
-import { randomUUID, t3Platform } from "../../platform/native.ts";
+import { randomUUID, aidePlatform } from "../../platform/native.ts";
 import type { DetailRoutes } from "../../routes.ts";
 import { useAssetUrlState } from "../../state/assets.ts";
 import { mcpAppEnvironment } from "../../state/mcpApps.ts";
@@ -92,7 +92,7 @@ function storedToolCall(
 }
 
 function hostVersion(): string {
-  return t3Platform().getAppBuild().version || "0.0.0";
+  return aidePlatform().getAppBuild().version || "0.0.0";
 }
 
 function CenteredNote(props: { readonly text: string; readonly bordered?: boolean }) {
@@ -313,7 +313,7 @@ export function McpAppFrame(props: {
         platform: "mobile",
         locale: Intl.DateTimeFormat().resolvedOptions().locale,
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        userAgent: `t3-code/${hostVersion()}`,
+        userAgent: `aide-code/${hostVersion()}`,
         deviceCapabilities: { touch: true, hover: false },
         safeAreaInsets: isFullscreen
           ? { top: 0, right: insets.right, bottom: 0, left: insets.left }
@@ -329,7 +329,7 @@ export function McpAppFrame(props: {
       // Android's postToPage event has no source; the relay only trusts its own window.
       post: (message) =>
         runScript(
-          `window.postMessage(JSON.parse(${JSON.stringify(JSON.stringify({ t3Host: message }))}),"*");`,
+          `window.postMessage(JSON.parse(${JSON.stringify(JSON.stringify({ aideHost: message }))}),"*");`,
         ),
       hostContext,
       callTool: async ({ name, arguments: args }) => {
@@ -366,7 +366,7 @@ export function McpAppFrame(props: {
         });
       },
       openLink: async (url) => {
-        // WebViews cannot prove user activation; confirm links so a timer cannot leave T3.
+        // WebViews cannot prove user activation; confirm links so a timer cannot leave aide.
         if (
           !(await confirm(
             mNow(msg`Open a link from ${{ server: app.server }}?`),
@@ -406,7 +406,7 @@ export function McpAppFrame(props: {
           }
           return;
         }
-        if (!(await t3Platform().openURL(url))) {
+        if (!(await aidePlatform().openURL(url))) {
           throw new McpAppHostRefusal({ message: "The link could not be opened." });
         }
       },
@@ -631,11 +631,11 @@ export function McpAppFrame(props: {
             const message = envelope.message;
             if (
               Predicate.isObject(message) &&
-              (message.t3 === "navigated" || message.t3 === "unlinked")
+              (message.aide === "navigated" || message.aide === "unlinked")
             ) {
               currentHost.current = null;
               documentHost.dispose();
-              if (message.t3 === "navigated") setNavigatedAway(true);
+              if (message.aide === "navigated") setNavigatedAway(true);
               else setBridgeMissing(true);
               return;
             }

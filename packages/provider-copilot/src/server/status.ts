@@ -1,13 +1,13 @@
-import type { ServerProvider, ServerProviderSkill } from "@t3tools/contracts/server";
-import { causeErrorTag } from "@t3tools/shared/observability";
+import type { ServerProvider, ServerProviderSkill } from "@aide/contracts/server";
+import { causeErrorTag } from "@aide/shared/observability";
 import {
   brokenVersionDetail,
   type ProviderCompatibilityLookup,
-} from "@t3tools/provider-core/server/compatibility";
+} from "@aide/provider-core/server/compatibility";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   type ProviderMaintenanceCapabilities,
-} from "@t3tools/provider-core/server/maintenanceResolver";
+} from "@aide/provider-core/server/maintenanceResolver";
 import {
   buildServerProvider,
   COMPACT_SLASH_COMMAND,
@@ -15,7 +15,7 @@ import {
   type ProviderProbeResult,
   providerProbeEnvironment,
   resolveProviderProbeTimeoutMs,
-} from "@t3tools/provider-core/server/snapshotProbe";
+} from "@aide/provider-core/server/snapshotProbe";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

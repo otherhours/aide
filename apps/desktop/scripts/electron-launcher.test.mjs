@@ -8,21 +8,21 @@ import { devAppPattern } from "./dev-app-cleanup.ts";
 import { makeDevelopmentEnvironmentScript } from "./electron-launcher.mjs";
 
 it
-  // oxlint-disable-next-line t3code/no-global-process-runtime -- Native pgrep is unavailable on Windows.
+  // oxlint-disable-next-line aide/no-global-process-runtime -- Native pgrep is unavailable on Windows.
   .skipIf(NodeOS.platform() === "win32")
   .each([
-    "/tmp/t3-feature.one/apps/desktop",
-    "/tmp/t3-feature.one [two](three)+?^${four}|back\\slash*/apps/desktop",
+    "/tmp/aide-feature.one/apps/desktop",
+    "/tmp/aide-feature.one [two](three)+?^${four}|back\\slash*/apps/desktop",
   ])("dev cleanup matches only the literal root argument: %s", async (desktopDir) => {
   const pattern = devAppPattern(desktopDir);
-  const flag = `--t3code-dev-root=${desktopDir}`;
+  const flag = `--aide-dev-root=${desktopDir}`;
   const argvCases = [
     [flag],
     [flag, "main.cjs"],
     [flag.replace(".one", "Xone")],
     [`${flag}-two`],
     [`prefix${flag}`],
-    [`--t3code-dev-root=/other${desktopDir}`],
+    [`--aide-dev-root=/other${desktopDir}`],
   ];
   const children = [];
   try {
@@ -67,10 +67,10 @@ it
 it("dev environment script carries the desktop user data override into link cold starts", () => {
   const script = makeDevelopmentEnvironmentScript({
     VITE_DEV_SERVER_URL: "http://127.0.0.1:5733",
-    T3CODE_DESKTOP_USER_DATA_DIR: "/tmp/side-by-side-profile",
+    AIDE_DESKTOP_USER_DATA_DIR: "/tmp/side-by-side-profile",
   });
   assert.include(
     script,
-    `if [ -z "\${T3CODE_DESKTOP_USER_DATA_DIR:-}" ]; then export T3CODE_DESKTOP_USER_DATA_DIR='/tmp/side-by-side-profile'; fi`,
+    `if [ -z "\${AIDE_DESKTOP_USER_DATA_DIR:-}" ]; then export AIDE_DESKTOP_USER_DATA_DIR='/tmp/side-by-side-profile'; fi`,
   );
 });

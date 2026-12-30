@@ -1,15 +1,15 @@
 import type {
   PullRequestReviewCapabilities,
   PullRequestReviewerCapabilities,
-} from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aide/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,
-} from "@t3tools/source-control-core/server/discovery";
-import type { SourceControlDriverInstance } from "@t3tools/source-control-core/server/driver";
-import type { PullRequestProviderApi } from "@t3tools/source-control-core/server/PullRequestProvider";
-import type * as SourceControlProvider from "@t3tools/source-control-core/server/SourceControlProvider";
+} from "@aide/source-control-core/server/discovery";
+import type { SourceControlDriverInstance } from "@aide/source-control-core/server/driver";
+import type { PullRequestProviderApi } from "@aide/source-control-core/server/PullRequestProvider";
+import type * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
 import * as Effect from "effect/Effect";
 
 const FULL_REVIEW: PullRequestReviewCapabilities = {

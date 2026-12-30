@@ -1,5 +1,5 @@
 import { Spinner } from "~/components/ui/spinner";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
 import type {
   PullRequestActor,
   PullRequestCheck,
@@ -9,8 +9,8 @@ import type {
   PullRequestMergeability,
   PullRequestReviewDecision,
   PullRequestState,
-} from "@t3tools/contracts/pullRequest";
-import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
+} from "@aide/contracts/pullRequest";
+import { formatDiffCount } from "@aide/client-runtime/diff-count";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

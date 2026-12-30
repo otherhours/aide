@@ -1,16 +1,16 @@
-import { GuestShareId, MessageId, RunId, TurnItemId } from "@t3tools/contracts/baseSchemas";
+import { GuestShareId, MessageId, RunId, TurnItemId } from "@aide/contracts/baseSchemas";
 import {
   GUEST_COMMAND_OUTPUT_ROUTE,
   GUEST_HISTORY_ROUTE,
   GUEST_RENDER_ROUTE,
-} from "@t3tools/contracts/guestShare";
-import { GuestStreamEvent, type GuestShareView } from "@t3tools/contracts/guestStream";
+} from "@aide/contracts/guestShare";
+import { GuestStreamEvent, type GuestShareView } from "@aide/contracts/guestStream";
 import {
   OrchestrationV2ThreadHistoryPage,
   type OrchestrationV2Run,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@aide/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@aide/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -100,7 +100,7 @@ const items: ReadonlyArray<OrchestrationV2TurnItem> = [
   {
     ...itemBase("visual", 2),
     type: "dynamic_tool",
-    toolName: "mcp__t3-code__html_render",
+    toolName: "mcp__aide__html_render",
     input: null,
     output: { htmlRender: { attachmentId: "thread-a-1", title: "Chart", height: 200 } },
   },

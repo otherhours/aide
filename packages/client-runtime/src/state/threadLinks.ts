@@ -2,7 +2,7 @@ import {
   hasThreadLinks,
   parseThreadLinks,
   type ParsedThreadLinks,
-} from "@t3tools/shared/threadLinks";
+} from "@aide/shared/threadLinks";
 import * as Effect from "effect/Effect";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

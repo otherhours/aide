@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { DesktopSshEnvironmentTargetSchema } from "@t3tools/contracts/ipc";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { DesktopSshEnvironmentTargetSchema } from "@aide/contracts/ipc";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -24,7 +24,7 @@ export class BearerConnectionProfile extends Schema.TaggedClass<BearerConnection
     httpBaseUrl: Schema.String,
     wsBaseUrl: Schema.String,
     learned: Schema.optionalKey(Schema.Literal(true)),
-    authorization: Schema.optionalKey(Schema.Literal("t3-connect")),
+    authorization: Schema.optionalKey(Schema.Literal("remote-relay")),
     /**
      * "tailscale" on a learned route the server found on its Tailscale
      * interface. A bare 100.64.0.0/10 address could belong to any VPN.
@@ -34,7 +34,7 @@ export class BearerConnectionProfile extends Schema.TaggedClass<BearerConnection
      * Paired with a code minted over remote relay. The session is the host's own, but this device
      * holds it for the signed-in account, so signing out or switching accounts removes it.
      */
-    pairedOver: Schema.optionalKey(Schema.Literal("t3-connect")),
+    pairedOver: Schema.optionalKey(Schema.Literal("remote-relay")),
   },
 ) {}
 

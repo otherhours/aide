@@ -5,8 +5,8 @@
 # profiles and ProfileInstaller AOT-compile one-shot launch paths at install.
 
 # App entrypoint & native bridge
-Lcom/t3tools/t3code/**;
-HSPLcom/t3tools/t3code/**;->**(**)**
+Lcom/otherhours/aide/**;
+HSPLcom/otherhours/aide/**;->**(**)**
 
 # React Native Bridgeless / Fabric / Hermes / Yoga / SoLoader
 Lcom/facebook/react/**;
@@ -20,7 +20,7 @@ HSPLcom/facebook/jni/**;->**(**)**
 Lcom/facebook/yoga/**;
 HSPLcom/facebook/yoga/**;->**(**)**
 
-# Expo Modules Core, Kotlin reflection registration, Updates, Compose UI, T3 native controls
+# Expo Modules Core, Kotlin reflection registration, Updates, Compose UI, aide native controls
 Lexpo/modules/kotlin/**;
 HSPLexpo/modules/kotlin/**;->**(**)**
 Lexpo/modules/core/**;
@@ -35,8 +35,8 @@ Lexpo/modules/updates/**;
 HSPLexpo/modules/updates/**;->**(**)**
 Lexpo/modules/appmetrics/**;
 HSPLexpo/modules/appmetrics/**;->**(**)**
-Lexpo/modules/t3nativecontrols/**;
-HSPLexpo/modules/t3nativecontrols/**;->**(**)**
+Lexpo/modules/aidenativecontrols/**;
+HSPLexpo/modules/aidenativecontrols/**;->**(**)**
 Lexpo/modules/sqlite/**;
 HSPLexpo/modules/sqlite/**;->**(**)**
 Lexpo/modules/splashscreen/**;

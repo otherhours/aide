@@ -1,44 +1,44 @@
-import { backgroundActivityOverrideSettings } from "@t3tools/client-runtime/provider-advanced";
-import { isProviderUpdateActive } from "@t3tools/client-runtime/provider-update";
+import { backgroundActivityOverrideSettings } from "@aide/client-runtime/provider-advanced";
+import { isProviderUpdateActive } from "@aide/client-runtime/provider-update";
 import { SettingsGroup } from "./SettingsGroup";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
-import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
+import type { AcpRegistryUrlAuthAction } from "@aide/contracts/acpRegistry";
 import {
   AuthSettingsWriteScope,
   AuthProvidersManageScope,
   AuthOrchestrationReadScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
+} from "@aide/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
 import {
   ProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import { type ServerProvider, resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aide/contracts/providerInstance";
+import { type ServerProvider, resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import {
   resolveProviderInstanceEnabled,
   type ServerSettings,
   type ServerSettingsPatch,
   type UnifiedSettings,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import {
   type ModelPreferenceWrite,
   outstandingModelWrites,
   settleModelWrite,
-} from "@t3tools/client-runtime/provider-models";
+} from "@aide/client-runtime/provider-models";
 import {
   finishProviderInstanceSave,
   observeProviderInstance,
   rebaseProviderInstance,
   startProviderInstanceSave,
   trackProviderInstance,
-} from "@t3tools/client-runtime/provider-instance-saves";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
-import { providerAccountStatus } from "@t3tools/client-runtime/provider-sign-in";
+} from "@aide/client-runtime/provider-instance-saves";
+import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+import { providerAccountStatus } from "@aide/client-runtime/provider-sign-in";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage, thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@aide/client-runtime/errors";
 import {
   buildProviderInstanceOverridePatch,
   canManageProviderAccount,
@@ -58,16 +58,16 @@ import {
   resolveProviderInstanceEnablement,
   resolveRemoteOperateAccess,
   settleProviderInstanceSave,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@aide/client-runtime/provider-instance-settings";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/runtime";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
-} from "@t3tools/shared/backgroundActivitySettings";
+} from "@aide/shared/backgroundActivitySettings";
 import * as Arr from "effect/Array";
 import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";

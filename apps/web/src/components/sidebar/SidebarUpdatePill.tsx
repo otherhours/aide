@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
-import type { DesktopBridge, DesktopUpdateState } from "@t3tools/contracts/ipc";
-import { desktopDownloadPage } from "@t3tools/shared/cliRelease";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { managedUpdatesDenial } from "@aide/client-runtime/contract-labels";
+import type { DesktopBridge, DesktopUpdateState } from "@aide/contracts/ipc";
+import { desktopDownloadPage } from "@aide/shared/cliRelease";
 import * as Schema from "effect/Schema";
 import { ArrowUpCircleIcon, TriangleAlertIcon } from "lucide-react";
 import { getMessages, msg, T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, type ReactNode, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
 import { requestConfirmDialog } from "../../confirmDialog";
 import { isElectron } from "../../env";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
@@ -248,7 +248,7 @@ function ManualUpdateNotice({
 }) {
   const gt = useGT();
   const messages = useMessages();
-  const [dismissed, dismiss] = useLocalStorage("t3code:dismissed-manual-update", "", Schema.String);
+  const [dismissed, dismiss] = useLocalStorage("aide:dismissed-manual-update", "", Schema.String);
   if (dismissed === version) return null;
   const title = gt`Update ${{ version }} available`;
   return (

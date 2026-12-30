@@ -1,10 +1,10 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
+import { ProjectId } from "@aide/contracts/baseSchemas";
 import type {
   ThreadPullRequestLink,
   ThreadPullRequestSnapshot,
-} from "@t3tools/contracts/threadPullRequest";
+} from "@aide/contracts/threadPullRequest";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
-import { threadSearchPullRequests } from "@t3tools/shared/threadPullRequests";
+import { threadSearchPullRequests } from "@aide/shared/threadPullRequests";
 
 import {
   applyThreadPullRequestLinkUpdate,
@@ -245,7 +245,7 @@ describe("chain selection and badge state", () => {
 describe("threadSearchPullRequests", () => {
   const branchPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "PingDotGG/T3Code",
+    repository: "otherhours/aide",
     number: 42,
     url: "https://github.com/otherhours/aide/pull/42",
   };

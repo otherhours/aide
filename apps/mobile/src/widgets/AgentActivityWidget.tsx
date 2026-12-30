@@ -102,7 +102,7 @@ export function AgentActivityWidget(
   // scheme as a link prefix, so dev and preview builds route this too.
   const rowDeepLink = (row: AgentActivityRowProps | undefined): string | null =>
     row && row.deepLink.startsWith("/") && !row.deepLink.startsWith("//")
-      ? `t3code://${row.deepLink.slice(1)}`
+      ? `aide://${row.deepLink.slice(1)}`
       : null;
   const deepLink = rowDeepLink(rows[0]);
 
@@ -118,7 +118,7 @@ export function AgentActivityWidget(
     <HStack
       modifiers={[frame({ width: height * 1.5, height }), foregroundStyle(primaryForeground)]}
     >
-      <Image assetName="T3Mark" modifiers={[resizable()]} />
+      <Image assetName="AideMark" modifiers={[resizable()]} />
     </HStack>
   );
 

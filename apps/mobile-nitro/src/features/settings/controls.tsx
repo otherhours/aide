@@ -1,7 +1,7 @@
 import { Platform } from "nitro-ui-core";
 import { msg, type Msg } from "gt-i18n";
-import type { ScopedSwitch } from "@t3tools/client-runtime/scoped-switch";
-import { plainTypedText } from "@t3tools/client-runtime/typed-text";
+import type { ScopedSwitch } from "@aide/client-runtime/scoped-switch";
+import { plainTypedText } from "@aide/client-runtime/typed-text";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { type RefreshControl, Text, TextInput, View } from "nitro-ui-renderer";
 

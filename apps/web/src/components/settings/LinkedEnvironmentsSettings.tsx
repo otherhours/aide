@@ -3,24 +3,24 @@ import {
   linkBackBlockLabel,
   linkBatchFailureLabel,
   linkWithMintedCode,
-} from "@t3tools/client-runtime/link-batch";
-import { linkFormTarget, peerLinkStatusText } from "@t3tools/client-runtime/link-form";
+} from "@aide/client-runtime/link-batch";
+import { linkFormTarget, peerLinkStatusText } from "@aide/client-runtime/link-form";
 import {
   ANOTHER_ADDRESS,
   type LinkPairingInput,
   linkPairing,
   staleLinkChoices,
   linkRequestFailureMessage,
-} from "@t3tools/client-runtime/link-request";
-import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PeerLinkSummary } from "@t3tools/contracts/peerLink";
+} from "@aide/client-runtime/link-request";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@aide/contracts/peerLink";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { peerLinkHealth } from "@t3tools/client-runtime/state/peerLinks";
+} from "@aide/client-runtime/state/runtime";
+import { peerLinkHealth } from "@aide/client-runtime/state/peerLinks";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
@@ -704,7 +704,7 @@ export function LinkEnvironmentDialog({
                   onChange={(event) => setPasted({ key: targetKey, code: event.target.value })}
                   placeholder={
                     machine === null
-                      ? gt`From Sharing & access there, or t3 pair`
+                      ? gt`From Sharing & access there, or aide pair`
                       : gt`Paste the code`
                   }
                   disabled={busy}

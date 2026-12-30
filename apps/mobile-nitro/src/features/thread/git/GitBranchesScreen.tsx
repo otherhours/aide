@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolveCheckoutBranch } from "@t3tools/client-runtime/checkout-branch";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
-import type { VcsRef } from "@t3tools/contracts/git";
-import { sanitizeNewRefName } from "@t3tools/shared/git";
+import { resolveCheckoutBranch } from "@aide/client-runtime/checkout-branch";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
+import type { VcsRef } from "@aide/contracts/git";
+import { sanitizeNewRefName } from "@aide/shared/git";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";

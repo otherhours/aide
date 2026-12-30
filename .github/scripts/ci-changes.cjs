@@ -21,31 +21,31 @@ const RUNS_EVERYTHING = [
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@t3tools/desktop", "@t3tools/mobile", "@t3tools/web", "t3"]],
+  [/^scripts\/lib\//, ["@aide/desktop", "@aide/mobile", "@aide/web", "aide"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
-  [/^apps\/desktop\/gnome-extension\//, ["@t3tools/scripts"]],
-  [/^native\/browser-secret\//, ["@t3tools/desktop"]],
-  [/^native\/kde-snap-shot\//, ["@t3tools/desktop"]],
-  [/^native\/mac-modifier-pair\//, ["@t3tools/desktop"]],
-  [/^native\/libghostty-vt\//, ["@t3tools/web", "@t3tools/mobile-nitro"]],
+  [/^apps\/desktop\/gnome-extension\//, ["@aide/scripts"]],
+  [/^native\/browser-secret\//, ["@aide/desktop"]],
+  [/^native\/kde-snap-shot\//, ["@aide/desktop"]],
+  [/^native\/mac-modifier-pair\//, ["@aide/desktop"]],
+  [/^native\/libghostty-vt\//, ["@aide/web", "@aide/mobile-nitro"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
-  [/^docs\/user\/t3-connect-troubleshooting\.md$/, ["t3"]],
+  [/^docs\/user\/remote-relay-troubleshooting\.md$/, ["aide"]],
   // apps/mobile-nitro imports/bundles/symlinks shared catalogs, assets, browser streams, and native sources from apps/mobile.
-  [/^apps\/mobile\/gt\.config\.json$/, ["@t3tools/mobile-nitro"]],
-  [/^apps\/mobile\/src\/i18n\/translations\//, ["@t3tools/mobile-nitro"]],
-  [/^apps\/mobile\/assets\//, ["@t3tools/mobile-nitro"]],
+  [/^apps\/mobile\/gt\.config\.json$/, ["@aide/mobile-nitro"]],
+  [/^apps\/mobile\/src\/i18n\/translations\//, ["@aide/mobile-nitro"]],
+  [/^apps\/mobile\/assets\//, ["@aide/mobile-nitro"]],
   [
     /^apps\/mobile\/src\/features\/(browser\/preview-stream|devices\/device-stream)\.browser\.ts$/,
-    ["@t3tools/mobile-nitro"],
+    ["@aide/mobile-nitro"],
   ],
-  [/^apps\/mobile\/modules\/(t3-highlights|t3-terminal)\//, ["@t3tools/mobile-nitro"]],
+  [/^apps\/mobile\/modules\/(aide-highlights|aide-terminal)\//, ["@aide/mobile-nitro"]],
   [
-    /^apps\/mobile\/modules\/t3-preview-tunnel\/ios\/T3SocksListener\.swift$/,
-    ["@t3tools/mobile-nitro"],
+    /^apps\/mobile\/modules\/aide-preview-tunnel\/ios\/AideSocksListener\.swift$/,
+    ["@aide/mobile-nitro"],
   ],
   [
-    /^apps\/mobile\/modules\/t3-native-controls\/android\/src\/main\/java\/com\/t3tools\/media\//,
-    ["@t3tools/mobile-nitro"],
+    /^apps\/mobile\/modules\/aide-native-controls\/android\/src\/main\/java\/com\/aide\/media\//,
+    ["@aide/mobile-nitro"],
   ],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
@@ -54,24 +54,24 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text, and each client's search
   // order to test where results land.
-  "@t3tools/evals": [
-    "t3",
-    "@t3tools/client-runtime",
-    "@t3tools/mobile",
-    "@t3tools/mobile-nitro",
-    "@t3tools/web",
+  "@aide/evals": [
+    "aide",
+    "@aide/client-runtime",
+    "@aide/mobile",
+    "@aide/mobile-nitro",
+    "@aide/web",
   ],
-  "@t3tools/provider-pi": ["@t3tools/client-runtime"],
-  "@t3tools/scripts": [
-    "@t3tools/desktop",
-    "@t3tools/mobile",
-    "@t3tools/web",
-    "t3",
-    "@t3tools/provider-cursor",
+  "@aide/provider-pi": ["@aide/client-runtime"],
+  "@aide/scripts": [
+    "@aide/desktop",
+    "@aide/mobile",
+    "@aide/web",
+    "aide",
+    "@aide/provider-cursor",
   ],
 };
 // The server bundles the web build without importing it.
-const BUILD_ONLY_DEPS = { t3: ["@t3tools/web"] };
+const BUILD_ONLY_DEPS = { aide: ["@aide/web"] };
 
 const MOBILE_NATIVE =
   /^apps\/mobile\/.*\.(swift|kt|kts)$|^apps\/mobile\/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts\/mobile-native-static-check\.ts$|^package\.json$|^\.github\/workflows\/ci\.yml$|^\.github\/scripts\/ci-changes\.cjs$|^\.github\/actions\/ci-changes\//s;
@@ -93,49 +93,49 @@ const DESKTOP_LAUNCH = [
 
 // The vendored terminal library, and what builds it or checks it.
 const GHOSTTY =
-  /^native\/libghostty-vt\/|^packages\/terminal-ghostty\/src\/vendor\/|^apps\/mobile\/modules\/t3-terminal\/(Vendor|scripts|android\/src\/main\/jniLibs)\/|^apps\/web\/scripts\/(build-libghostty-wasm\.sh|ghostty-write-pty\.zig)$|^\.github\/scripts\/ghostty-binaries\.sh$/;
+  /^native\/libghostty-vt\/|^packages\/terminal-ghostty\/src\/vendor\/|^apps\/mobile\/modules\/aide-terminal\/(Vendor|scripts|android\/src\/main\/jniLibs)\/|^apps\/web\/scripts\/(build-libghostty-wasm\.sh|ghostty-write-pty\.zig)$|^\.github\/scripts\/ghostty-binaries\.sh$/;
 
-const OWN_TEST_JOB = new Set(["t3", "@t3tools/web", "@t3tools/monorepo"]);
+const OWN_TEST_JOB = new Set(["aide", "@aide/web", "@aide/monorepo"]);
 // Packages whose `test` task lives in vite.config.ts (for Vite+ caching) rather than package.json scripts.
 const VITE_TASK_TEST_PACKAGES = new Set([
-  "@t3tools/client-runtime",
-  "@t3tools/contracts",
-  "@t3tools/desktop",
-  "@t3tools/evals",
-  "@t3tools/issue-tracker-jira",
-  "@t3tools/issue-tracker-linear",
-  "@t3tools/mobile",
-  "@t3tools/oxlint-plugin-t3code",
-  "@t3tools/provider-acp",
-  "@t3tools/provider-acp-registry",
-  "@t3tools/provider-copilot",
-  "@t3tools/provider-core",
-  "@t3tools/provider-cursor",
-  "@t3tools/provider-fx",
-  "@t3tools/provider-kiro",
-  "@t3tools/provider-muse",
-  "@t3tools/provider-opencode",
-  "@t3tools/provider-pi",
-  "@t3tools/provider-testing",
-  "@t3tools/secret-provider-core",
-  "@t3tools/secret-provider-onepassword",
-  "@t3tools/shared",
-  "@t3tools/source-control-azure-devops",
-  "@t3tools/source-control-bitbucket",
-  "@t3tools/source-control-bitbucket-data-center",
-  "@t3tools/source-control-core",
-  "@t3tools/source-control-cursor-origin",
-  "@t3tools/source-control-forgejo",
-  "@t3tools/source-control-gitcafe",
-  "@t3tools/source-control-github",
-  "@t3tools/source-control-gitlab",
-  "@t3tools/source-control-tanstack-source",
-  "@t3tools/ssh",
-  "@t3tools/tailscale",
-  "@t3tools/task-cache",
+  "@aide/client-runtime",
+  "@aide/contracts",
+  "@aide/desktop",
+  "@aide/evals",
+  "@aide/issue-tracker-jira",
+  "@aide/issue-tracker-linear",
+  "@aide/mobile",
+  "@aide/oxlint-plugin-aide",
+  "@aide/provider-acp",
+  "@aide/provider-acp-registry",
+  "@aide/provider-copilot",
+  "@aide/provider-core",
+  "@aide/provider-cursor",
+  "@aide/provider-fx",
+  "@aide/provider-kiro",
+  "@aide/provider-muse",
+  "@aide/provider-opencode",
+  "@aide/provider-pi",
+  "@aide/provider-testing",
+  "@aide/secret-provider-core",
+  "@aide/secret-provider-onepassword",
+  "@aide/shared",
+  "@aide/source-control-azure-devops",
+  "@aide/source-control-bitbucket",
+  "@aide/source-control-bitbucket-data-center",
+  "@aide/source-control-core",
+  "@aide/source-control-cursor-origin",
+  "@aide/source-control-forgejo",
+  "@aide/source-control-gitcafe",
+  "@aide/source-control-github",
+  "@aide/source-control-gitlab",
+  "@aide/source-control-tanstack-source",
+  "@aide/ssh",
+  "@aide/tailscale",
+  "@aide/task-cache",
   "effect-acp",
   "effect-codex-app-server",
-  "t3code-relay",
+  "aide-relay",
 ]);
 
 function readWorkspace() {
@@ -185,7 +185,7 @@ function ownersOf(file, roots) {
   if (path.posix.basename(file) === "package.json") return null;
   if (RUNS_EVERYTHING.some((pattern) => pattern.test(file))) return null;
   // scripts/build-desktop-artifact.test.ts reads the crates' sources.
-  if (RUST.test(file)) return ["@t3tools/scripts", ...extra];
+  if (RUST.test(file)) return ["@aide/scripts", ...extra];
 
   let end = file.lastIndexOf("/");
   while (end > 0) {
@@ -229,7 +229,7 @@ function decide(files, packages, full) {
         }
       }
     }
-    scriptsChanged = affected.has("@t3tools/scripts");
+    scriptsChanged = affected.has("@aide/scripts");
     for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
       if (deps.some((dep) => affected.has(dep))) affected.add(name);
     }
@@ -248,13 +248,13 @@ function decide(files, packages, full) {
   return {
     affected: [...affected].sort(),
     outputs: {
-      build: has("@t3tools/desktop") || has("t3") || has("@t3tools/web") || desktopLaunch,
+      build: has("@aide/desktop") || has("aide") || has("@aide/web") || desktopLaunch,
       desktop_launch: desktopLaunch,
       test: tested.length > 0,
       // Empty means every package the Test job covers.
       test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
-      test_web: has("@t3tools/web"),
-      test_server: has("t3"),
+      test_web: has("@aide/web"),
+      test_server: has("aide"),
       rust: everything || rust,
       release_smoke: scriptsChanged,
       ghostty: files === null || files.some((file) => GHOSTTY.test(file)),

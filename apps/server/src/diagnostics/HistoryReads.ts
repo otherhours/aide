@@ -1,10 +1,10 @@
-import type { ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
+import type { ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { makeAsyncRotatingFileSink } from "@t3tools/shared/logging";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+} from "@aide/contracts/orchestrationV2";
+import { makeAsyncRotatingFileSink } from "@aide/shared/logging";
+import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -50,7 +50,7 @@ type Observe = (
       ]
 ) => void;
 
-export class HistoryReads extends Context.Reference<Observe | null>("t3/diagnostics/HistoryReads", {
+export class HistoryReads extends Context.Reference<Observe | null>("aide/diagnostics/HistoryReads", {
   defaultValue: () => null,
 }) {}
 
@@ -97,7 +97,7 @@ const batch = () => ({
 });
 
 const encode = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
-const flag = Config.String("T3CODE_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
+const flag = Config.String("AIDE_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
 
 const make = Effect.gen(function* () {
   if ((yield* flag.parse(ConfigProvider.fromEnv())) !== "1") return null;

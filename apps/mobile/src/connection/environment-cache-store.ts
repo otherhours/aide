@@ -9,11 +9,11 @@ import {
   makeThreadCacheWriteOrder,
   storedThreadIsOlderThan,
   yieldToHostTimer,
-} from "@t3tools/client-runtime/platform";
-import { decodeStoredShellSnapshot } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { VcsListRefsResult } from "@t3tools/contracts/git";
-import { ServerConfig, ServerProviders } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/platform";
+import { decodeStoredShellSnapshot } from "@aide/client-runtime/state/shell";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { VcsListRefsResult } from "@aide/contracts/git";
+import { ServerConfig, ServerProviders } from "@aide/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

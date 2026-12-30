@@ -2,15 +2,15 @@ import type {
   ManagedProviderInstance,
   ManagedProviderLimits,
   ManagedPolicySummary,
-} from "@t3tools/contracts/managedPolicy";
+} from "@aide/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   type ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@aide/contracts/providerInstance";
+import type { RuntimeMode } from "@aide/contracts/providerPolicy";
 import {
   AntigravitySettings,
   ClaudeSettings,
@@ -18,16 +18,16 @@ import {
   disallowedProviderMessage,
   resolveProviderInstanceEnabled,
   type ServerSettings,
-} from "@t3tools/contracts/settings";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { copilotClient } from "@t3tools/provider-copilot/client";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { fxClient } from "@t3tools/provider-fx/client";
-import { kiroClient } from "@t3tools/provider-kiro/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
-import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
+} from "@aide/contracts/settings";
+import { acpRegistryClient } from "@aide/provider-acp-registry/client";
+import { copilotClient } from "@aide/provider-copilot/client";
+import { cursorClient } from "@aide/provider-cursor/client";
+import { fxClient } from "@aide/provider-fx/client";
+import { kiroClient } from "@aide/provider-kiro/client";
+import { museClient } from "@aide/provider-muse/client";
+import { openCodeClient } from "@aide/provider-opencode/client";
+import { piClient } from "@aide/provider-pi/client";
+import type { ProviderClientDefinition } from "@aide/provider-core/client";
 
 interface KnownDriver {
   readonly label: string;
@@ -58,7 +58,7 @@ const PACKAGED_CLIENTS: ReadonlyArray<ProviderClientDefinition> = [
 ];
 
 /**
- * Fields that make an instance launch without the settings a pin sets: managed Codex runs T3's own
+ * Fields that make an instance launch without the settings a pin sets: managed Codex runs aide's own
  * runtime against OpenAI, and a server URL points OpenCode at a server it does not start. A policy
  * that owns a pin owns these too, holding each at the value given here, which clients still send
  * when they add an instance.
@@ -158,7 +158,7 @@ export const disallowedDriverReason = (
  * server they are ignored under any policy, which can lock launch arguments in more than one way;
  * from an instance's own variables they are ignored when the policy locks launch arguments.
  */
-const LAUNCH_OVERRIDE_VARIABLES = ["T3CODE_CODEX_LAUNCH_ARGS"] as const;
+const LAUNCH_OVERRIDE_VARIABLES = ["AIDE_CODEX_LAUNCH_ARGS"] as const;
 
 /** The environment provider drivers launch from under the policy clients were told about. */
 export const providerHostEnvironment = (

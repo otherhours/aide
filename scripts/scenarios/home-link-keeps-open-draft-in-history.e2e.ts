@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aide.ts";
 
 test(
   "Going back once after repeated aide home clicks returns to the thread",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("demo");
-    const thread = await t3.thread({ project, title: "First work", messages: ["First start"] });
-    await t3.open(thread);
+  async ({ aide, app, browser, screen }) => {
+    const project = await aide.project("demo");
+    const thread = await aide.thread({ project, title: "First work", messages: ["First start"] });
+    await aide.open(thread);
     await screen.getByText("First start", { exact: true }).waitFor({ timeout: 60_000 });
     const threadPath = await browser.evaluate(() => location.pathname);
 

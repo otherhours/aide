@@ -3,30 +3,30 @@ import {
   DEFAULT_ACTIVITY_FILTER,
   filterPullRequestActivity,
   type ActivityFilter,
-} from "@t3tools/client-runtime/pull-request-activity-filter";
+} from "@aide/client-runtime/pull-request-activity-filter";
 import {
   pullRequestChecksRefreshIntervalMs,
   resolvePullRequestDetailChecks,
-} from "@t3tools/client-runtime/pull-request-checks";
+} from "@aide/client-runtime/pull-request-checks";
 import {
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@t3tools/client-runtime/pull-request-editing";
-import { reviewGuideState, stopFilePaths } from "@t3tools/client-runtime/review-guide-tour";
-import { pullRequestReferenceHostTarget } from "@t3tools/client-runtime/change-request-links";
+} from "@aide/client-runtime/pull-request-editing";
+import { reviewGuideState, stopFilePaths } from "@aide/client-runtime/review-guide-tour";
+import { pullRequestReferenceHostTarget } from "@aide/client-runtime/change-request-links";
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@aide/client-runtime/source-control-clients";
 import {
   pullRequestArtifactPage,
   type PullRequestArtifactPage,
   type PullRequestArtifactSelection,
-} from "@t3tools/client-runtime/state/pull-requests";
-import { executeAtomQuery, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { workflowRunsAboutPullRequest } from "@t3tools/client-runtime/workflows";
-import { pullRequestArtifactDocument } from "@t3tools/shared/pullRequestArtifact";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/state/pull-requests";
+import { executeAtomQuery, runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { workflowRunsAboutPullRequest } from "@aide/client-runtime/workflows";
+import { pullRequestArtifactDocument } from "@aide/shared/pullRequestArtifact";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type {
   PullRequestActivity,
   PullRequestComment,
@@ -36,9 +36,9 @@ import type {
   PullRequestListEntry,
   PullRequestStack,
   PullRequestSummary,
-} from "@t3tools/contracts/pullRequest";
-import type { PullRequestReviewGuideStop } from "@t3tools/contracts/pullRequestReviewGuide";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aide/contracts/pullRequest";
+import type { PullRequestReviewGuideStop } from "@aide/contracts/pullRequestReviewGuide";
+import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -131,7 +131,7 @@ import {
 } from "./PullRequestOverview.tsx";
 import { usePullRequestStack } from "./pullRequestStack.ts";
 import { usePullRequestPermissions } from "./pullRequestPermissions.ts";
-import { canPerformPullRequestAction } from "@t3tools/client-runtime/pull-request-actions";
+import { canPerformPullRequestAction } from "@aide/client-runtime/pull-request-actions";
 import { pullRequestActivityEvents } from "./pullRequestTimeline.ts";
 import {
   ActivityFilters,

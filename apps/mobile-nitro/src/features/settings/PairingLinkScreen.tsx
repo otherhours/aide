@@ -1,10 +1,10 @@
 import { environmentPresentations } from "../../state/environments.ts";
 import { useAtomValue } from "@effect/atom-react";
-import { toServerClock } from "@t3tools/client-runtime/clock";
+import { toServerClock } from "@aide/client-runtime/clock";
 import {
   createdPairingLinksAtom,
   rememberCreatedPairingLink,
-} from "@t3tools/client-runtime/created-pairing-links";
+} from "@aide/client-runtime/created-pairing-links";
 import {
   delegatableScopes,
   matchingPairingScopePreset,
@@ -13,17 +13,17 @@ import {
   pairingScopeHint,
   selectedPairingScopes,
   togglePairingScopeSelection,
-} from "@t3tools/client-runtime/environment-access";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { rereadAuthAccess } from "@t3tools/client-runtime/state/auth";
+} from "@aide/client-runtime/environment-access";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { rereadAuthAccess } from "@aide/client-runtime/state/auth";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type AuthGrantScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { AUTH_SCOPE_OPTIONS } from "@t3tools/shared/authScopeOptions";
+} from "@aide/client-runtime/state/runtime";
+import { AuthAccessWriteScope, type AuthGrantScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AUTH_SCOPE_OPTIONS } from "@aide/shared/authScopeOptions";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-i18n";
 import { useNavigation, useRoute } from "nitro-ui-navigation";

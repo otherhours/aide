@@ -1,9 +1,9 @@
-import type { RunId } from "@t3tools/contracts/baseSchemas";
+import type { RunId } from "@aide/contracts/baseSchemas";
 import type {
   OrchestrationV2Run,
   OrchestrationV2RunStatus,
-} from "@t3tools/contracts/orchestrationV2";
-import { latestExecutedRun } from "@t3tools/shared/orchestrationV2ThreadError";
+} from "@aide/contracts/orchestrationV2";
+import { latestExecutedRun } from "@aide/shared/orchestrationV2ThreadError";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

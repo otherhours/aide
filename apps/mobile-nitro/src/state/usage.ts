@@ -3,22 +3,22 @@ import {
   refreshUsage,
   usageSummaryInput,
   withoutUsageProviders,
-} from "@t3tools/client-runtime/state/usage";
+} from "@aide/client-runtime/state/usage";
 import {
   mayAskForUsageAccess,
   resolveUsageAccess,
   unansweredUsageAccessRequests,
-} from "@t3tools/client-runtime/state/usage-access";
-import { AuthDiagnosticsReadScope, AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/state/usage-access";
+import { AuthDiagnosticsReadScope, AuthProvidersManageScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import {
   USAGE_CONTRACT_VERSION,
   type UsageAccessRequest,
   type UsageProviderKind,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@t3tools/contracts/usage";
-import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@t3tools/shared/usageMerge";
+} from "@aide/contracts/usage";
+import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@aide/shared/usageMerge";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg } from "gt-i18n";

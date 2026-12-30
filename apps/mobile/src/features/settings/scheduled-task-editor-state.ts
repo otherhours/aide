@@ -1,6 +1,6 @@
-import { rebaseMobileScheduledTaskDraft } from "@t3tools/client-runtime/scheduled-task-draft-rebase";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScheduledTask } from "@t3tools/contracts/scheduledTask";
+import { rebaseMobileScheduledTaskDraft } from "@aide/client-runtime/scheduled-task-draft-rebase";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ScheduledTask } from "@aide/contracts/scheduledTask";
 import type { NavigationState, PartialState } from "@react-navigation/native";
 import * as Atom from "effect/reactivity/Atom";
 

@@ -2,13 +2,13 @@ import {
   AuthProvidersManageScope,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import {
   isManagedDriverAllowed,
   isManagedSettingPath,
   type ManagedPolicySummary,
-} from "@t3tools/contracts/managedPolicy";
+} from "@aide/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
@@ -16,9 +16,9 @@ import {
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   type ProviderInstanceMutation,
-} from "@t3tools/contracts/providerInstance";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ServerConfig, ServerProvider } from "@t3tools/contracts/server";
+} from "@aide/contracts/providerInstance";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ServerConfig, ServerProvider } from "@aide/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   disallowedProviderMessage,
@@ -29,8 +29,8 @@ import {
   type ProjectSettingsOverrides,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@t3tools/contracts/settings";
-import type { ProviderSignInKey } from "@t3tools/provider-core/client";
+} from "@aide/contracts/settings";
+import type { ProviderSignInKey } from "@aide/provider-core/client";
 import { mSource, msg, type M } from "gt-i18n";
 
 import {

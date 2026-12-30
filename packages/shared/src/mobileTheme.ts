@@ -1,9 +1,9 @@
-import type { ProjectIconColor } from "@t3tools/contracts/project";
+import type { ProjectIconColor } from "@aide/contracts/project";
 import {
   BUILT_IN_THEMES,
-  T3_CHAT_THEME,
-  T3_CODE_LIGHT_THEME_COLORS,
-  T3_CODE_DARK_THEME_COLORS,
+  PLUM_THEME,
+  AIDE_CODE_LIGHT_THEME_COLORS,
+  AIDE_CODE_DARK_THEME_COLORS,
   getThemeColorsForAppearance,
   MOBILE_DEFAULT_THEME_ID,
   MOBILE_THEME_IDS as SHARED_MOBILE_THEME_IDS,
@@ -14,11 +14,11 @@ import {
   type ThemeColorRole,
   type ThemeColors,
   type ThemeDefinition,
-} from "@t3tools/shared/themePalettes";
+} from "@aide/shared/themePalettes";
 import {
   STANDARD_THEME_PREVIEW_COLORS,
   type ThemePreviewColors,
-} from "@t3tools/shared/themePreview";
+} from "@aide/shared/themePreview";
 
 export const PROJECT_ICON_COLORS: Record<ProjectIconColor, string> = {
   gray: "#6b7280",
@@ -43,7 +43,7 @@ export const PROJECT_ICON_COLORS: Record<ProjectIconColor, string> = {
 
 export const DEFAULT_MOBILE_THEME_ID = MOBILE_DEFAULT_THEME_ID;
 export const MOBILE_THEME_IDS = [...SHARED_MOBILE_THEME_IDS, "material-you"] as const;
-/** A theme the user added. The prefix keeps it apart from "t3-code" and "material-you". */
+/** A theme the user added. The prefix keeps it apart from "aide" and "material-you". */
 export type CustomMobileThemeId = `custom:${string}`;
 export type MobileThemeId = SharedMobileThemeId | "material-you" | CustomMobileThemeId;
 export type MobileThemeAppearance = ThemeAppearance;
@@ -119,7 +119,7 @@ function readSavedThemeColors(
 ): ThemeColors | null {
   if (typeof value !== "object" || value === null) return null;
   const saved = value as Partial<Record<ThemeColorRole, unknown>>;
-  const fallback = appearance === "dark" ? T3_CODE_DARK_THEME_COLORS : T3_CODE_LIGHT_THEME_COLORS;
+  const fallback = appearance === "dark" ? AIDE_CODE_DARK_THEME_COLORS : AIDE_CODE_LIGHT_THEME_COLORS;
   return Object.fromEntries(
     THEME_COLOR_ROLES.map((role) => {
       const color = saved[role];
@@ -786,9 +786,9 @@ export function getMobileThemeColors(
     return custom ?? getMobileThemeColors(DEFAULT_MOBILE_THEME_ID, appearance);
   }
   if (themeId === DEFAULT_MOBILE_THEME_ID) {
-    return appearance === "dark" ? T3_CODE_DARK_THEME_COLORS : T3_CODE_LIGHT_THEME_COLORS;
+    return appearance === "dark" ? AIDE_CODE_DARK_THEME_COLORS : AIDE_CODE_LIGHT_THEME_COLORS;
   }
-  const theme = BUILT_IN_THEMES.find((candidate) => candidate.id === themeId) ?? T3_CHAT_THEME;
+  const theme = BUILT_IN_THEMES.find((candidate) => candidate.id === themeId) ?? PLUM_THEME;
   return getThemeColorsForAppearance(theme, appearance) ?? theme.colors;
 }
 
@@ -837,7 +837,7 @@ export function getMobileThemeVariables(
       ? appearance === "light"
         ? colors.toolbarControlHover
         : colors.sidebarRowActive
-      : themeId === "t3-chat"
+      : themeId === "plum"
         ? appearance === "light"
           ? colors.toolbarControl
           : colors.surface
@@ -859,9 +859,9 @@ export function getMobileThemeVariables(
     mobileColors,
     appearance,
     groupedCard,
-    themeId === "t3-chat" && appearance === "dark"
+    themeId === "plum" && appearance === "dark"
       ? [colors.messageActionForeground, colors.messageAction]
-      : themeId !== DEFAULT_MOBILE_THEME_ID && themeId !== "t3-chat"
+      : themeId !== DEFAULT_MOBILE_THEME_ID && themeId !== "plum"
         ? [colors.messageAction, colors.messageActionForeground]
         : undefined,
   );

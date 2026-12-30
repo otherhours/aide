@@ -1,14 +1,14 @@
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestAction, PullRequestListEntry } from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { PullRequestAction, PullRequestListEntry } from "@aide/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
 import {
   comparePullRequestsByRecency,
   mergePullRequestLists,
   type EnvironmentPullRequestEntry,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import { toSortableTimestamp } from "@t3tools/client-runtime/state/thread-sort";
-import { pullRequestMergeReadinessTier } from "@t3tools/client-runtime/thread-pull-requests";
-import { matchesPullRequestQuery } from "@t3tools/shared/pullRequestComposerTrigger";
+} from "@aide/client-runtime/pull-request-list-merge";
+import { toSortableTimestamp } from "@aide/client-runtime/state/thread-sort";
+import { pullRequestMergeReadinessTier } from "@aide/client-runtime/thread-pull-requests";
+import { matchesPullRequestQuery } from "@aide/shared/pullRequestComposerTrigger";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -45,7 +45,7 @@ function entry(
     provider: SourceControlProviderKind.make("github"),
     host: "github.com",
     projectId: "project-1",
-    projectTitle: "t3code",
+    projectTitle: "aide",
     repository: "otherhours/aide",
     title: "Add the pull requests page",
     url: `https://github.com/otherhours/aide/pull/${overrides.number}`,

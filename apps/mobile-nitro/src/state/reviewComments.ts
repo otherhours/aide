@@ -1,27 +1,27 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { scopedThreadKey } from "@aide/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
 import {
   COMPOSER_CONTEXT_MAX_RECORDS,
   ReviewCommentContextRecord,
   type ComposerContextId,
   type OrchestrationMessageContext,
-} from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aide/contracts/composerContext";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
 import {
   formatComposerContextReference,
   reidentifyComposerContext,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aide/shared/composerContextReferences";
 import {
   buildReviewCommentContextRecord,
   relocateReviewComment,
   type ReviewCommentTarget,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@aide/shared/reviewCommentFormat";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 
 import { clearWhenEnvironmentRemoved } from "../connection/environmentOwnedData.ts";
 import { readDocumentFileMovedFromCache } from "../platform/documentFile.ts";
-import { randomUUID, t3Platform } from "../platform/native.ts";
+import { randomUUID, aidePlatform } from "../platform/native.ts";
 import { appAtomRegistry } from "./registry.ts";
 
 /** A review comment waiting in the thread's draft: its chip and the record the chip names. */
@@ -101,7 +101,7 @@ function mergePendingComments(
 
 function load(): Promise<void> {
   loading ??= Promise.resolve()
-    .then(() => readDocumentFileMovedFromCache(t3Platform(), COMMENTS_FILE))
+    .then(() => readDocumentFileMovedFromCache(aidePlatform(), COMMENTS_FILE))
     .catch(() => undefined)
     .then((raw) => {
       const document = raw === undefined ? undefined : decodeDocument(raw);
@@ -139,7 +139,7 @@ function save(): Promise<void> {
           items.length === 0 ? [] : [[key, items.map((item) => item.record)] as const],
         ),
       );
-      return t3Platform().writeDocumentFile(
+      return aidePlatform().writeDocumentFile(
         COMMENTS_FILE,
         encodeDocument({ version: 1, comments }),
       );

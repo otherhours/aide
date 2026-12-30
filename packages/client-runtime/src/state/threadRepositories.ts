@@ -1,22 +1,22 @@
 import { mSource, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { CheckpointScopeId, RunId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadTurnRepositoryDiff } from "@t3tools/contracts/checkpointDiff";
-import type { VcsStatusResult } from "@t3tools/contracts/git";
+import type { CheckpointScopeId, RunId } from "@aide/contracts/baseSchemas";
+import type { ThreadTurnRepositoryDiff } from "@aide/contracts/checkpointDiff";
+import type { VcsStatusResult } from "@aide/contracts/git";
 import {
   repositoryRewindCheckpoint,
   type OrchestrationV2Checkpoint,
   type OrchestrationV2CheckpointFileTotals,
   type OrchestrationV2CheckpointScope,
   type OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aide/contracts/orchestrationV2";
 import {
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   type TaskFolder,
   type WorkspaceFolder,
-} from "@t3tools/contracts/workspaceFolders";
-import { quoteGitPatchPath, unquoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
-import { fileBasename, isAbsolutePath } from "@t3tools/shared/path";
+} from "@aide/contracts/workspaceFolders";
+import { quoteGitPatchPath, unquoteGitPatchPath } from "@aide/shared/gitPatchPath";
+import { fileBasename, isAbsolutePath } from "@aide/shared/path";
 
 type ChangedFiles = OrchestrationV2Checkpoint["files"];
 
@@ -834,7 +834,7 @@ function patchInFolder(patch: string, folder: string): string {
       const after =
         line === `Binary files ${paths[0]} and /dev/null differ` ? "/dev/null" : paths[1];
       return line === `Binary files ${before} and ${after} differ`
-        ? // oxlint-disable-next-line t3code/no-untranslated-copy -- a line of Git patch text, parsed as a diff
+        ? // oxlint-disable-next-line aide/no-untranslated-copy -- a line of Git patch text, parsed as a diff
           `Binary files ${pathInFolder(before, folder, "a/")} and ${pathInFolder(after, folder, "b/")} differ`
         : line;
     })

@@ -12,7 +12,7 @@ import {
   type DesktopCaptureConfigApplied,
   type DesktopSnapShotEvent,
   type DesktopSnapShotId,
-} from "@t3tools/contracts/ipc";
+} from "@aide/contracts/ipc";
 import {
   DEFAULT_CLIENT_SETTINGS,
   isModifierPairShortcut,
@@ -22,7 +22,7 @@ import {
   type SnapShotModifier,
   type SnapShotModifierPairShortcut,
   type SnapShotShortcut,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -94,8 +94,8 @@ import {
   snapShotShortcutRegistrationFailureMessage,
   snapShotShortcutSystemConflict,
 } from "./snapShot.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { readImageDimensions } from "@t3tools/shared/imageDimensions";
+import * as HostProcess from "@aide/shared/HostProcess";
+import { readImageDimensions } from "@aide/shared/imageDimensions";
 
 const isCaptureSetupRequiredError = Schema.is(CaptureSetupRequiredError);
 
@@ -223,7 +223,7 @@ export class DesktopSnapShot extends Context.Service<
     readonly dismissAnimation: (id: string) => Effect.Effect<void>;
     readonly acknowledge: (id: string) => Effect.Effect<void, DesktopSnapShotError>;
   }
->()("@t3tools/desktop/snapShot/DesktopSnapShot") {}
+>()("@aide/desktop/snapShot/DesktopSnapShot") {}
 
 export class DesktopSnapShotSetupError extends Schema.TaggedError<DesktopSnapShotSetupError>()(
   "DesktopSnapShotSetupError",
@@ -826,14 +826,14 @@ export const make = Effect.gen(function* () {
   };
   const shiftShortcutWorkerPath = path.join(__dirname, "snapShot", "GlobalShiftShortcutWorker.cjs");
   const macModifierPairHelperPath = environment.isPackaged
-    ? path.join(environment.resourcesPath, "mac-modifier-pair", "t3-mac-modifier-pair")
+    ? path.join(environment.resourcesPath, "mac-modifier-pair", "aide-mac-modifier-pair")
     : path.join(
         environment.rootDir,
         "native",
         "mac-modifier-pair",
         "build",
         environment.processArch,
-        "t3-mac-modifier-pair",
+        "aide-mac-modifier-pair",
       );
   const shortcutConfig = new CaptureShortcutConfig(home);
   const accessibilityWorkerPath = path.join(
@@ -1424,7 +1424,7 @@ export const make = Effect.gen(function* () {
       yield* Effect.scoped(
         Effect.gen(function* () {
           const directory = yield* fileSystem
-            .makeTempDirectoryScoped({ prefix: "t3-snapshot-test-" })
+            .makeTempDirectoryScoped({ prefix: "aide-snapshot-test-" })
             .pipe(
               Effect.mapError(
                 (cause) => new DesktopSnapShotSetupError({ action, reason: "setup-failed", cause }),

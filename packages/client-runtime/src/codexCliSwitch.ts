@@ -1,12 +1,12 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
 import type {
   ProviderInstanceConfig,
   ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@t3tools/contracts/server";
-import type { ServerSettings } from "@t3tools/contracts/settings";
-import { usesChatGptSharing } from "@t3tools/shared/usageLimits";
+} from "@aide/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
+import type { ServerSettings } from "@aide/contracts/settings";
+import { usesChatGptSharing } from "@aide/shared/usageLimits";
 import * as Schema from "effect/Schema";
 
 import {

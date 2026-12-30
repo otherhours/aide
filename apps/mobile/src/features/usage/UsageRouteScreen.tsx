@@ -2,22 +2,22 @@ import { useEnvironmentSymbol } from "../../state/environmentSymbol";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { ChatGptUsageSummary } from "./ChatGptUsageSummary";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { USAGE_CONTRACT_VERSION, type UsageProviderKind } from "@t3tools/contracts/usage";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { USAGE_CONTRACT_VERSION, type UsageProviderKind } from "@aide/contracts/usage";
 import { type RouteProp, useIsFocused, useRoute } from "@react-navigation/native";
-import { toggleUsageProvider } from "@t3tools/client-runtime/state/usage";
+import { toggleUsageProvider } from "@aide/client-runtime/state/usage";
 import {
   updatingProvidersLabel,
   usageEnvironmentProgress,
   usageProgress,
-} from "@t3tools/client-runtime/state/usage-progress";
+} from "@aide/client-runtime/state/usage-progress";
 import {
   isCompatibleUsageContractVersion,
   isModelCostUnknown,
   splitOutputTokens,
   type DailyTotals,
   type MergedUsage,
-} from "@t3tools/shared/usageMerge";
+} from "@aide/shared/usageMerge";
 import {
   enumerateDays,
   enumerateHourStarts,
@@ -26,12 +26,12 @@ import {
   formatTokens,
   formatUsd,
   makeWindow,
-} from "@t3tools/shared/usageFormat";
+} from "@aide/shared/usageFormat";
 import {
   formatUsageContractMismatch,
   formatCacheSavings,
   usageSourceMessages,
-} from "@t3tools/shared/usageFormatCopy";
+} from "@aide/shared/usageFormatCopy";
 import {
   msg,
   T,
@@ -62,7 +62,7 @@ import { NativeWorkspaceTabActivityContext } from "../../native/v5-workspace-con
 import { useUsage, type EnvironmentUsageStatus } from "../../state/usage";
 import { SettingsSection } from "../settings/components/SettingsSection";
 import { usageAxisDayLabel, usageAxisHourLabel } from "./usageAxisLabels";
-import type { UsageAccessPrompt } from "@t3tools/client-runtime/state/usage-access";
+import type { UsageAccessPrompt } from "@aide/client-runtime/state/usage-access";
 import { UsageAccessCard } from "./UsageAccessCard";
 import { UsageDailyChart } from "./UsageDailyChart";
 import { toggleUsageEnvironment } from "./usageEnvironmentSelection";
@@ -556,7 +556,7 @@ function ChartCard(props: {
       className={`gap-4 rounded-[24px] border-continuous bg-grouped-card p-4${props.fill ? " flex-1" : ""}`}
     >
       {props.title ? (
-        <Text className="text-sm font-t3-medium text-foreground">{props.title}</Text>
+        <Text className="text-sm font-aide-medium text-foreground">{props.title}</Text>
       ) : (
         <UsageSummary merged={merged} metric={metric} />
       )}
@@ -626,7 +626,7 @@ function UsageSummary({
       className="gap-0.5"
     >
       <Text
-        className="text-4xl font-t3-bold tabular-nums text-foreground"
+        className="text-4xl font-aide-bold tabular-nums text-foreground"
         adjustsFontSizeToFit
         numberOfLines={1}
       >
@@ -704,7 +704,7 @@ function UsageRows({
           >
             <ProviderIcon provider={provider === "claude" ? "claudeAgent" : provider} size={20} />
             <View className="min-w-0 flex-1 gap-0.5">
-              <Text className="text-base font-t3-medium text-foreground" numberOfLines={2}>
+              <Text className="text-base font-aide-medium text-foreground" numberOfLines={2}>
                 {name}
               </Text>
               <View className="flex-row items-center gap-1.5">
@@ -720,7 +720,7 @@ function UsageRows({
               </View>
             </View>
             <View className="max-w-[46%] items-end gap-0.5">
-              <Text className="text-base font-t3-medium tabular-nums text-foreground">
+              <Text className="text-base font-aide-medium tabular-nums text-foreground">
                 {cost ? amount : tokens}
               </Text>
               <Text className="text-sm tabular-nums text-foreground-muted">
@@ -972,7 +972,7 @@ function MetricCell(props: {
   return (
     <View accessible className="gap-0.5 px-2" style={{ width: `${100 / props.columns}%` }}>
       <Text className="text-sm text-foreground-muted">{props.label}</Text>
-      <Text className="text-xl font-t3-medium tabular-nums text-foreground">{props.value}</Text>
+      <Text className="text-xl font-aide-medium tabular-nums text-foreground">{props.value}</Text>
       {props.detail ? (
         <Text className="text-xs text-foreground-tertiary">{props.detail}</Text>
       ) : null}

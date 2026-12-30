@@ -1,16 +1,16 @@
-import { recordServerClock } from "@t3tools/client-runtime/clock";
+import { recordServerClock } from "@aide/client-runtime/clock";
 import {
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
-} from "@t3tools/client-runtime/environment";
+} from "@aide/client-runtime/environment";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
   BearerConnectionRegistration,
   BearerConnectionTarget,
-} from "@t3tools/client-runtime/connection";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/connection";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
 import {
   EnvironmentId,
   EventId,
@@ -20,25 +20,25 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ThreadLaunchInput,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
-import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
+} from "@aide/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { WS_METHODS } from "@aide/contracts/rpc";
+import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
-} from "@t3tools/shared/composerContextClipboard";
+} from "@aide/shared/composerContextClipboard";
 import {
   HTML_RENDER_SELECTION_SCRIPT,
   injectHtmlRenderBootstrap,
-} from "@t3tools/shared/htmlRender";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
-import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
+} from "@aide/shared/htmlRender";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
+import { formatComposerContextReference } from "@aide/shared/composerContextReferences";
 import type * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
@@ -387,7 +387,7 @@ it("a waiting send follows Auto balance to another machine, but not a project sw
 
   using _files = answerRpc(WS_METHODS.projectsReadFile, () =>
     Effect.succeed({
-      relativePath: "t3.json",
+      relativePath: "aide.json",
       contents: "",
       byteLength: 0,
       truncated: false,
@@ -1258,7 +1258,7 @@ it("pastes oversized local files as path chips in full access and keeps the limi
   }
   await vi.waitFor(() =>
     expect(readComposerDraftPrompt(threadRef)).toMatch(
-      /^check this \[note\.txt\]\(t3-context:\/\/v1\/file\/[^)]+\) \[Fight Night Round 3 \(USA\)\.7z\]\(\/tmp\/Fight%20Night%20Round%203%20%28USA%29\.7z\) please$/,
+      /^check this \[note\.txt\]\(aide-context:\/\/v1\/file\/[^)]+\) \[Fight Night Round 3 \(USA\)\.7z\]\(\/tmp\/Fight%20Night%20Round%203%20%28USA%29\.7z\) please$/,
     ),
   );
   await act(() => {
@@ -1742,7 +1742,7 @@ async function openBootstrapThread(codex: Record<string, unknown>) {
   return stack.move();
 }
 
-// `t3` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
+// `aide` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
 it("the empty thread the server made on Codex uses the agent that is set up", async () => {
   await using _app = await openBootstrapThread({
     ...CODEX_PROVIDER,
@@ -1961,7 +1961,7 @@ it("the Cite shortcut quotes HTML preview text when the last input in the chat w
             completedAt: reply.completedAt,
             updatedAt: reply.updatedAt,
             type: "dynamic_tool",
-            toolName: "mcp__t3-code__html_render",
+            toolName: "mcp__aide__html_render",
             input: { title: "Chart", height: 200 },
             output: {
               structuredContent: {

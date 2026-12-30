@@ -3,17 +3,17 @@ import {
   type EnvironmentWriteOutcome,
   environmentWriteFailure,
   matrixEnvironmentIds,
-} from "@t3tools/client-runtime/environment-matrix";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { McpServerCommands } from "@t3tools/client-runtime/tools-settings";
+} from "@aide/client-runtime/environment-matrix";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import type { McpServerCommands } from "@aide/client-runtime/tools-settings";
 import {
   buildToolRows,
   createToolsEnvironmentsAtom,
   type ToolsEnvironment,
   toolsEnvironmentsInScope,
   type ToolsProjectGroup,
-} from "@t3tools/client-runtime/tools-matrix";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/tools-matrix";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { getMessages, msg } from "gt-react-native";
 
 import * as Dialog from "../../components/ui/Dialog";

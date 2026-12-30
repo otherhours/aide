@@ -8,12 +8,12 @@ import {
   type EnvironmentPresentation,
   pendingRouteOrder,
   type SupervisorConnectionState,
-} from "@t3tools/client-runtime/connection";
+} from "@aide/client-runtime/connection";
 import {
   CONNECTION_ROUTE_ICONS,
   connectionRouteStatus,
-} from "@t3tools/client-runtime/environment-page";
-import { dropIndex, gapShift, type RowPlace } from "@t3tools/client-runtime/grouped-row-drag";
+} from "@aide/client-runtime/environment-page";
+import { dropIndex, gapShift, type RowPlace } from "@aide/client-runtime/grouped-row-drag";
 import * as Haptics from "expo-haptics";
 import * as Option from "effect/Option";
 import { useGT, useMessages } from "gt-react-native";

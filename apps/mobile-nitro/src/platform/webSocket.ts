@@ -1,7 +1,7 @@
-import { T3WebSocket } from "app-t3platform";
+import { AideWebSocket } from "app-aideplatform";
 import * as Layer from "effect/Layer";
 import * as Socket from "effect/socket/Socket";
-import { ORCHESTRATION_V2_WS_METHODS } from "@t3tools/contracts/orchestrationV2";
+import { ORCHESTRATION_V2_WS_METHODS } from "@aide/contracts/orchestrationV2";
 import { WebSocket as NitroWebSocket } from "nitro-networking";
 import { Platform } from "nitro-ui-core";
 import { markStartupPhase, startupTraceIsActive } from "./startupTrace.ts";
@@ -9,7 +9,7 @@ import { markStartupPhase, startupTraceIsActive } from "./startupTrace.ts";
 import { makeConstructor, usesNitroNetworking, type NativeSocket } from "./webSocketConnection.ts";
 
 function openPlatformSocket(url: string, headers: Readonly<Record<string, string>>): NativeSocket {
-  const socket = new T3WebSocket(url, { ...headers });
+  const socket = new AideWebSocket(url, { ...headers });
   return {
     send: (data) => socket.send(data),
     close: () => socket.close(),

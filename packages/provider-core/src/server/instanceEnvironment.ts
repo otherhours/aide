@@ -1,7 +1,7 @@
-import type { ProviderInstanceEnvironment } from "@t3tools/contracts/providerInstance";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/appImageRuntimeEnv";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { vendorCliInstallDirectories } from "@t3tools/shared/vendorCliInstall";
+import type { ProviderInstanceEnvironment } from "@aide/contracts/providerInstance";
+import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
+import * as HostProcess from "@aide/shared/HostProcess";
+import { vendorCliInstallDirectories } from "@aide/shared/vendorCliInstall";
 import * as Effect from "effect/Effect";
 
 import { expandHomeVariable } from "./pathExpansion.ts";

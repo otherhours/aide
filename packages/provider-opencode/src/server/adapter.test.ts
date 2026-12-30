@@ -14,24 +14,24 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ProviderOptionSelection } from "@t3tools/contracts/model";
+} from "@aide/contracts/baseSchemas";
+import type { ProviderOptionSelection } from "@aide/contracts/model";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderTurn,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+} from "@aide/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
 import {
   EMPTY_MCP_PROVIDER_SESSION_TOOLS,
   type McpProviderSessionTools,
-} from "@t3tools/provider-core/server/mcpSession";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@aide/provider-core/server/mcpSession";
+import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
+import { toolOutputImages } from "@aide/shared/toolOutput";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -159,7 +159,7 @@ const setUserTools = Effect.fn("setUserTools")(function* (
     threadId,
     providerSessionId: `mcp-${threadId}`,
     providerInstanceId: ProviderInstanceId.make("opencode-test"),
-    endpoint: "http://t3.invalid/mcp",
+    endpoint: "http://aide.invalid/mcp",
     authorizationHeader: "Bearer test",
     browserToolsAvailable: false,
     tools: { ...EMPTY_MCP_PROVIDER_SESSION_TOOLS, ...tools },
@@ -1318,7 +1318,7 @@ it.layer(testLayer)("OpenCodeAdapter", (it) => {
           yield* Fiber.join(opened);
           return added;
         });
-        assert.deepEqual(yield* register("mcp-owned", true), ["t3-code", "hangs", "reports"]);
+        assert.deepEqual(yield* register("mcp-owned", true), ["aide", "hangs", "reports"]);
         assert.deepEqual(yield* register("mcp-ext", false), []);
 
         const enabled = yield* Ref.make(true);
@@ -2783,7 +2783,7 @@ it.layer(testLayer)("OpenCodeAdapter", (it) => {
                 type: "text",
                 text: "since",
                 synthetic: true,
-                metadata: { t3CompactedFrom: { id: head, count: msgs.length, snapshot } },
+                metadata: { aideCompactedFrom: { id: head, count: msgs.length, snapshot } },
               },
             ],
           },
@@ -3503,13 +3503,13 @@ it.layer(testLayer)("OpenCodeAdapter", (it) => {
       idleDuringAdmission: true,
     });
 
-    const [t1, syn, t3] = [
+    const [t1, syn, aide] = [
       pTurn("turn:1", 1, "msg-user-1"),
       pTurn("turn:2", 2, null),
       pTurn("turn:3", 3, "msg-user-3"),
     ];
-    assert.equal(openCodeBoundaryAfterProviderTurn([t3, t1, syn], t1.id), "msg-user-3");
-    assert.isUndefined(openCodeBoundaryAfterProviderTurn([t1, syn, t3], t3.id));
+    assert.equal(openCodeBoundaryAfterProviderTurn([aide, t1, syn], t1.id), "msg-user-3");
+    assert.isUndefined(openCodeBoundaryAfterProviderTurn([t1, syn, aide], aide.id));
   });
 });
 

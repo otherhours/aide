@@ -1,19 +1,19 @@
-import { builtInSourceControlDefinitions } from "@t3tools/source-control-definitions/registry";
+import { builtInSourceControlDefinitions } from "@aide/source-control-definitions/registry";
 import {
   HostCredentialSettings,
   readSourceControlHostSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@t3tools/source-control-core/shared/definition";
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
-import { PullRequestUnavailableError } from "@t3tools/contracts/pullRequest";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+} from "@aide/source-control-core/shared/definition";
+import type { RepositoryIdentity } from "@aide/contracts/environment";
+import { PullRequestUnavailableError } from "@aide/contracts/pullRequest";
+import type { ServerSettings } from "@aide/contracts/settings";
 import type {
   SourceControlAppAccessInput,
   SourceControlProviderDiscoveryItem,
   SourceControlProviderKind,
-} from "@t3tools/contracts/sourceControl";
-import { parseGitRemoteRepository } from "@t3tools/shared/git";
+} from "@aide/contracts/sourceControl";
+import { parseGitRemoteRepository } from "@aide/shared/git";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { mSource, msg, type M } from "gt-i18n";
@@ -34,7 +34,7 @@ export {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlIcon,
-} from "@t3tools/source-control-core/shared/definition";
+} from "@aide/source-control-core/shared/definition";
 
 export const sourceControlClients = builtInSourceControlDefinitions;
 

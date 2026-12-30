@@ -3,9 +3,9 @@ import {
   workflowReferenceLabel,
   workflowReferencePullRequest,
   workflowReferenceThreadId,
-} from "@t3tools/client-runtime/workflows";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { WorkflowRunSubject } from "@t3tools/contracts/workflow";
+} from "@aide/client-runtime/workflows";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { WorkflowRunSubject } from "@aide/contracts/workflow";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 
 import { openUrl } from "../../platform/native.ts";

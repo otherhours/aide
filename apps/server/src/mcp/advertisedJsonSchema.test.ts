@@ -58,7 +58,7 @@ it("advertises only string enum values, which Gemini requires", () => {
       else collect(value);
     }
   };
-  collect(advertisedJsonSchema(ThemeToolkit.tools.t3_theme_set));
+  collect(advertisedJsonSchema(ThemeToolkit.tools.aide_theme_set));
 
   expect(enumValues.filter((value) => typeof value !== "string")).toEqual([]);
 });
@@ -95,8 +95,8 @@ it("advertises target.options and modelSelection.options as an object map, not a
   expect(delegate).not.toHaveProperty("anyOf");
 
   for (const tool of [
-    ProjectToolkit.tools.t3_thread_launch,
-    ThreadToolkit.tools.t3_thread_configure,
+    ProjectToolkit.tools.aide_thread_launch,
+    ThreadToolkit.tools.aide_thread_configure,
   ]) {
     const options = advertisedOptions(tool, ["modelSelection", "options"]);
     expect(options, tool.name).toMatchObject({ type: "object" });
@@ -107,10 +107,10 @@ it("advertises target.options and modelSelection.options as an object map, not a
 
 it("advertises instanceId as a required string wherever an agent picks a model", () => {
   for (const [tool, key] of [
-    [ProjectToolkit.tools.t3_thread_launch, "modelSelection"],
-    [ThreadToolkit.tools.t3_thread_configure, "modelSelection"],
-    [ProjectToolkit.tools.t3_project_create, "defaultModelSelection"],
-    [ProjectToolkit.tools.t3_project_update, "defaultModelSelection"],
+    [ProjectToolkit.tools.aide_thread_launch, "modelSelection"],
+    [ThreadToolkit.tools.aide_thread_configure, "modelSelection"],
+    [ProjectToolkit.tools.aide_project_create, "defaultModelSelection"],
+    [ProjectToolkit.tools.aide_project_update, "defaultModelSelection"],
   ] as const) {
     const selection = advertisedOptions(tool, [key]);
     expect(selection, tool.name).toMatchObject({
@@ -128,14 +128,14 @@ it("advertises instanceId as a required string wherever an agent picks a model",
   }
 });
 
-it("tells agents which attachment ids t3_thread_launch accepts", () => {
-  expect(advertisedOptions(ProjectToolkit.tools.t3_thread_launch, ["attachments"])).toMatchObject({
-    description: expect.stringContaining("t3_attachment_prepare_upload"),
+it("tells agents which attachment ids aide_thread_launch accepts", () => {
+  expect(advertisedOptions(ProjectToolkit.tools.aide_thread_launch, ["attachments"])).toMatchObject({
+    description: expect.stringContaining("aide_attachment_prepare_upload"),
   });
 });
 
-it("advertises null for t3_queue beforeRunId, which moves a queued message to the end", () => {
-  const schema = advertisedJsonSchema(ThreadToolkit.tools.t3_queue) as {
+it("advertises null for aide_queue beforeRunId, which moves a queued message to the end", () => {
+  const schema = advertisedJsonSchema(ThreadToolkit.tools.aide_queue) as {
     properties: Record<string, unknown>;
   };
   expect(schema.properties.beforeRunId).toEqual({
@@ -143,9 +143,9 @@ it("advertises null for t3_queue beforeRunId, which moves a queued message to th
   });
 });
 
-it("advertises null for the nested model selection ids t3_thread_import accepts as null", () => {
+it("advertises null for the nested model selection ids aide_thread_import accepts as null", () => {
   expect(
-    advertisedOptions(ProjectToolkit.tools.t3_thread_import, ["modelSelection"]),
+    advertisedOptions(ProjectToolkit.tools.aide_thread_import, ["modelSelection"]),
   ).toMatchObject({
     properties: {
       provider: { anyOf: [{ type: "string" }, { type: "null" }] },

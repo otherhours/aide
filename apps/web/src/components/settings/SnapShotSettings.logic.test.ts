@@ -1,6 +1,6 @@
 import { expect, it } from "vite-plus/test";
-import type { DesktopSnapShotState } from "@t3tools/contracts/ipc";
-import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
+import type { DesktopSnapShotState } from "@aide/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
 
 import {
   snapShotStatus,

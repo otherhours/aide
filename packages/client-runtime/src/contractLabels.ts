@@ -1,26 +1,26 @@
 /**
- * Translatable copies of the English labels in `@t3tools/contracts` helpers. Same ids, same
+ * Translatable copies of the English labels in `@aide/contracts` helpers. Same ids, same
  * English; apps call these instead of the contracts helpers so the text follows the UI language.
  */
-import type { BrowserImportFailureReason } from "@t3tools/contracts/browserImport";
+import type { BrowserImportFailureReason } from "@aide/contracts/browserImport";
 import {
   managedCapabilityDenial as contractsManagedCapabilityDenial,
   managedUpdatesDenial as contractsManagedUpdatesDenial,
   type ManagedPolicySummary,
-} from "@t3tools/contracts/managedPolicy";
+} from "@aide/contracts/managedPolicy";
 import {
   CHECKPOINT_TOO_LARGE_NOTICE,
   RUN_STOPPED_BY_PROVIDER_REASON,
   RUN_STOPPED_BY_USER_REASON,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProjectCloneSnapshot, ProjectCloneStage } from "@t3tools/contracts/projectClone";
-import { isRuntimeModeAbove, type RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import type { ProviderRuntimeModeLimit } from "@t3tools/contracts/server";
+} from "@aide/contracts/orchestrationV2";
+import type { ProjectCloneSnapshot, ProjectCloneStage } from "@aide/contracts/projectClone";
+import { isRuntimeModeAbove, type RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimit } from "@aide/contracts/server";
 import {
   type WorktreeSetupStageId,
   worktreeSetupStageLabel as contractsWorktreeSetupStageLabel,
-} from "@t3tools/contracts/worktreeSetup";
-import type { IdleCompactionMode } from "@t3tools/contracts/settings";
+} from "@aide/contracts/worktreeSetup";
+import type { IdleCompactionMode } from "@aide/contracts/settings";
 import { mSource, msg, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

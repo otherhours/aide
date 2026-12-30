@@ -16,11 +16,11 @@ import {
   type AuthMcpTokenResult,
   type AuthMcpClientAccess,
   type AuthEnvironmentScope,
-} from "@t3tools/contracts/auth";
-import { managedCapabilityDenial } from "@t3tools/contracts/managedPolicy";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { DEFAULT_HOSTED_APP_URL } from "@t3tools/shared/connectAuth";
-import { encodeOAuthScope } from "@t3tools/shared/oauthScope";
+} from "@aide/contracts/auth";
+import { managedCapabilityDenial } from "@aide/contracts/managedPolicy";
+import type { RuntimeMode } from "@aide/contracts/providerPolicy";
+import { DEFAULT_HOSTED_APP_URL } from "@aide/shared/connectAuth";
+import { encodeOAuthScope } from "@aide/shared/oauthScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -242,7 +242,7 @@ export class McpOAuth extends Context.Service<
       readonly token: AuthMcpTokenRequest;
     }) => Effect.Effect<AuthMcpTokenResult, AuthMcpTokenError>;
   }
->()("t3/auth/McpOAuth") {}
+>()("aide/auth/McpOAuth") {}
 
 const redirectWith = (
   redirectUri: string,

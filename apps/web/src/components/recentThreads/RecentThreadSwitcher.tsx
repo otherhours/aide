@@ -3,16 +3,16 @@ import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
-import { threadKey } from "@t3tools/client-runtime/state/entities";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { threadSearchRecency } from "@t3tools/client-runtime/state/thread-search";
-import { threadWokeAt } from "@t3tools/client-runtime/state/thread-settled";
-import { resolveThreadActivityTimestamp } from "@t3tools/client-runtime/state/thread-sort";
-import { movedThreadCopyKeys } from "@t3tools/client-runtime/state/threads";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import { isMacPlatform } from "@t3tools/shared/keybindings";
-import { threadRecentUse } from "@t3tools/shared/paletteSearch";
+} from "@aide/client-runtime/environment";
+import { threadKey } from "@aide/client-runtime/state/entities";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import { threadSearchRecency } from "@aide/client-runtime/state/thread-search";
+import { threadWokeAt } from "@aide/client-runtime/state/thread-settled";
+import { resolveThreadActivityTimestamp } from "@aide/client-runtime/state/thread-sort";
+import { movedThreadCopyKeys } from "@aide/client-runtime/state/threads";
+import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+import { isMacPlatform } from "@aide/shared/keybindings";
+import { threadRecentUse } from "@aide/shared/paletteSearch";
 import { useRouter, type AnyRouter } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

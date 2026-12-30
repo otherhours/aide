@@ -3,13 +3,13 @@ import { parsePatchFiles } from "@pierre/diffs/utils/parsePatchFiles";
 import type {
   PullRequestDiffResult,
   PullRequestReviewThread,
-} from "@t3tools/contracts/pullRequest";
+} from "@aide/contracts/pullRequest";
 import type {
   PullRequestReviewGuideExcerpt,
   PullRequestReviewGuideResult,
   PullRequestReviewGuideStop,
-} from "@t3tools/contracts/pullRequestReviewGuide";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
+} from "@aide/contracts/pullRequestReviewGuide";
+import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
 import { mSource, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
 

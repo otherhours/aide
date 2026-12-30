@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import {
   PullRequestInvolvement,
   PullRequestListFilters,
@@ -6,8 +6,8 @@ import {
   resolvePullRequestAuthorFilter,
   type PullRequestListEntry,
   type PullRequestListResult,
-} from "@t3tools/contracts/pullRequest";
-import { foldPullRequestCompletionSearch } from "@t3tools/shared/pullRequestComposerTrigger";
+} from "@aide/contracts/pullRequest";
+import { foldPullRequestCompletionSearch } from "@aide/shared/pullRequestComposerTrigger";
 import * as Schema from "effect/Schema";
 
 import { pullRequestFilterProjects } from "./pullRequestProjectFilter.ts";

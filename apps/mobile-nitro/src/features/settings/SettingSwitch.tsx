@@ -1,6 +1,6 @@
-import { scopedSwitch } from "@t3tools/client-runtime/scoped-switch";
-import { settingSwitchTargets } from "@t3tools/client-runtime/setting-switch";
-import type { ServerSettings, ServerSettingsPatch } from "@t3tools/contracts/settings";
+import { scopedSwitch } from "@aide/client-runtime/scoped-switch";
+import { settingSwitchTargets } from "@aide/client-runtime/setting-switch";
+import type { ServerSettings, ServerSettingsPatch } from "@aide/contracts/settings";
 import { type ComponentProps, useState } from "react";
 
 import { useMessages } from "../../i18n/messages.ts";

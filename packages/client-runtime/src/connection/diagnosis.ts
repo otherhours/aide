@@ -1,8 +1,8 @@
 import {
-  t3ConnectTroubleshootingUrl,
-  type T3ConnectTroubleshootingSection,
-} from "@t3tools/contracts/environmentHttp";
-import type { RelayEnvironmentStatusResponse } from "@t3tools/contracts/relay";
+  remoteRelayTroubleshootingUrl,
+  type RemoteRelayTroubleshootingSection,
+} from "@aide/contracts/environmentHttp";
+import type { RelayEnvironmentStatusResponse } from "@aide/contracts/relay";
 import * as DateTime from "effect/DateTime";
 
 import type {
@@ -163,7 +163,7 @@ function headline(
       return resolve(msg("This device could not prepare the connection"));
     case "relay":
       if (failure?.reason === "timeout") {
-        return resolve(msg`${{ host: T3_CONNECT_NAME }} did not answer in time`);
+        return resolve(msg`${{ host: REMOTE_RELAY_NAME }} did not answer in time`);
       }
       return failure?.reason === "authentication"
         ? resolve(msg("remote relay did not accept this device's sign-in"))
@@ -193,7 +193,7 @@ function steps(
   resolve: M,
 ): string[] {
   const checkHost = resolve(
-    msg`On ${{ host }}, check Settings > Sharing & access or run \`t3 connect status\`.`,
+    msg`On ${{ host }}, check Settings > Sharing & access or run \`aide connect status\`.`,
   );
   switch (located.cause) {
     case "offline":
@@ -220,7 +220,7 @@ function steps(
               msg`On a device already connected to ${{ host }}, open Settings > Sharing & access and approve this device.`,
             ),
         resolve(
-          msg`Or run \`t3 auth connect-device approve ${{ code: code ?? "<code>" }}\` on ${{ host }}.`,
+          msg`Or run \`aide auth connect-device approve ${{ code: code ?? "<code>" }}\` on ${{ host }}.`,
         ),
       ];
     }
@@ -376,12 +376,12 @@ function steps(
 function helpSection(
   located: Located,
   failure: ConnectionAttemptError | null,
-): T3ConnectTroubleshootingSection {
+): RemoteRelayTroubleshootingSection {
   switch (located.cause) {
     case "offline":
-      return "this-device-cant-reach-t3-connect";
+      return "this-device-cant-reach-remote-relay";
     case "outdated":
-      return "the-host-runs-an-older-t3-code";
+      return "the-host-runs-an-older-aide-code";
     case "clock_skew":
       return "the-clock-is-off";
     case "session_pending":
@@ -395,22 +395,22 @@ function helpSection(
     case "tunnel_not_enabled":
       return "sign-in-account-or-link-problems";
     case "relay_error":
-      return "t3-connect-returned-an-error";
+      return "remote-relay-returned-an-error";
     case "released":
     case "tunnel_down":
     case "tunnel_pending":
       return "the-hosts-tunnel-is-offline";
     case "server_error":
-      return "t3-code-on-the-host-returned-an-error";
+      return "aide-code-on-the-host-returned-an-error";
     case "origin_unreachable":
     case "invalid_response":
-      return "the-tunnel-works-but-t3-code-does-not-answer";
+      return "the-tunnel-works-but-aide-code-does-not-answer";
     case "dns":
     case "tls":
     case "refused":
     case "timeout":
     case "unknown":
-      return "the-t3-connect-address-does-not-resolve-or-answer";
+      return "the-remote-relay-address-does-not-resolve-or-answer";
     case null:
       break;
   }
@@ -420,21 +420,21 @@ function helpSection(
     failure?.reason === "timeout";
   switch (located.hop) {
     case "device":
-      return "this-device-cant-reach-t3-connect";
+      return "this-device-cant-reach-remote-relay";
     case "relay":
       return failure?.reason === "authentication"
         ? "sign-in-account-or-link-problems"
-        : "this-device-cant-reach-t3-connect";
+        : "this-device-cant-reach-remote-relay";
     case "tunnel":
-      return onThisDevice ? "this-device-cant-reach-t3-connect" : "the-hosts-tunnel-is-offline";
+      return onThisDevice ? "this-device-cant-reach-remote-relay" : "the-hosts-tunnel-is-offline";
     case "server":
       return failure?.reason === "authentication" || failure?.reason === "permission"
         ? "sign-in-account-or-link-problems"
-        : "the-tunnel-works-but-t3-code-does-not-answer";
+        : "the-tunnel-works-but-aide-code-does-not-answer";
   }
 }
 
-const T3_CONNECT_NAME = "remote relay";
+const REMOTE_RELAY_NAME = "remote relay";
 
 const HOP_ORDER = {
   relay: ["device", "relay", "tunnel", "server"],
@@ -446,7 +446,7 @@ function hopLabel(hop: ConnectionHop, host: string, resolve: M): string {
     case "device":
       return resolve(msg("This device"));
     case "relay":
-      return T3_CONNECT_NAME;
+      return REMOTE_RELAY_NAME;
     case "tunnel":
       return resolve(msg`${{ host }} tunnel`);
     case "server":
@@ -523,7 +523,7 @@ export function presentConnectionDiagnosis(
     facts,
     moreInfoUrl:
       relayPath || located.cause === "session_pending" || located.cause === "sign_in_missing"
-        ? t3ConnectTroubleshootingUrl(helpSection(located, failure))
+        ? remoteRelayTroubleshootingUrl(helpSection(located, failure))
         : null,
   };
 }

@@ -2,7 +2,7 @@ import type {
   ServerProvider,
   ServerProviderCompatibilityAdvisory,
   ServerProviderVersionAdvisory,
-} from "@t3tools/contracts/server";
+} from "@aide/contracts/server";
 import { type M, mSource, msg } from "gt-i18n";
 
 import { getProviderVersionLabel } from "./providerStatus.ts";

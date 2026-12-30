@@ -1,5 +1,5 @@
-import { settlePromise } from "@t3tools/client-runtime/state/runtime";
-import type { ClientSettings } from "@t3tools/contracts/settings";
+import { settlePromise } from "@aide/client-runtime/state/runtime";
+import type { ClientSettings } from "@aide/contracts/settings";
 import { useGT } from "gt-react";
 import { useState } from "react";
 

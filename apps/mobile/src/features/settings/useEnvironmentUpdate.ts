@@ -1,13 +1,13 @@
 import { useAtom, useAtomValue } from "@effect/atom-react";
-import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
-import { environmentUpdateView } from "@t3tools/client-runtime/environment-page";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { managedUpdatesDenial } from "@aide/client-runtime/contract-labels";
+import { environmentUpdateView } from "@aide/client-runtime/environment-page";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { sessionPermissionsUnavailableMessage } from "@t3tools/shared/authScopeOptions";
+} from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { sessionPermissionsUnavailableMessage } from "@aide/shared/authScopeOptions";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useGT, useMessages } from "gt-react-native";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -115,7 +115,7 @@ export function useEnvironmentUpdate(input: {
     (allowed && config !== null && managedUpdatesDenial(config.managedPolicy, m) === undefined);
   const checkOnce = useEffectEvent(runCheck);
   const checked = useRef(false);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- looks for an update once, as soon as the open page's connection allows it
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- looks for an update once, as soon as the open page's connection allows it
   useEffect(() => {
     if (!mayCheck || checked.current) return;
     checked.current = true;

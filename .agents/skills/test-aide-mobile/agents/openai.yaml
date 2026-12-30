@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test aide Mobile"
+  short_description: "Test iOS and Android in aide's Device panel"
+  default_prompt: "Use $test-aide-mobile to verify the affected native mobile flow through aide's Device panel and AgentDevice."

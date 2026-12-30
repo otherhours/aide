@@ -1,9 +1,9 @@
-import { errorDisplayMessage, gitCommandErrorDetail } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage, gitCommandErrorDetail } from "@aide/client-runtime/errors";
 import {
   createIssueEnvironmentAtoms,
   createMergedIssueCandidatesAtoms,
   createMergedIssueListAtoms,
-} from "@t3tools/client-runtime/state/issues";
+} from "@aide/client-runtime/state/issues";
 import {
   createPullRequestEnvironmentAtoms,
   createPullRequestStackAtomFamily,
@@ -11,20 +11,20 @@ import {
   patchPullRequestListEntries,
   pullRequestPendingEditsAtom,
   withObservedPullRequestMergeability,
-} from "@t3tools/client-runtime/state/pull-requests";
+} from "@aide/client-runtime/state/pull-requests";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/state/runtime";
+import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import type {
   PullRequestListEntry,
   PullRequestListInput,
   PullRequestRef,
   PullRequestSummary,
-} from "@t3tools/contracts/pullRequest";
+} from "@aide/contracts/pullRequest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

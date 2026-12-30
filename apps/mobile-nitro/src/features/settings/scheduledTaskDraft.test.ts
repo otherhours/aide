@@ -4,10 +4,10 @@ import {
   EnvironmentId,
   ScheduledTaskId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ScheduledTask } from "@t3tools/contracts/scheduledTask";
-import { cannotInheritWebhookSettings } from "@t3tools/client-runtime/scheduled-task-webhook";
+} from "@aide/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ScheduledTask } from "@aide/contracts/scheduledTask";
+import { cannotInheritWebhookSettings } from "@aide/client-runtime/scheduled-task-webhook";
 
 import {
   changeDraftProject,

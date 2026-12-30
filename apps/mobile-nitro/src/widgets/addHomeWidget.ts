@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { HomeWidget } from "@t3tools/contracts/homeWidget";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { HomeWidget } from "@aide/contracts/homeWidget";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 
 import type { MessageResolver } from "../i18n/messages.ts";
-import { t3Platform } from "../platform/native.ts";
+import { aidePlatform } from "../platform/native.ts";
 import { showAlert } from "../ui/uikit.ts";
 import { homeWidgetKey } from "./homeWidgets.ts";
 
@@ -17,7 +17,7 @@ export function addHomeWidgetToHomeScreen(
   environmentId: EnvironmentId,
   widget: HomeWidget,
 ): void {
-  if (t3Platform().requestPinHomeWidget(homeWidgetKey(environmentId, widget.id))) return;
+  if (aidePlatform().requestPinHomeWidget(homeWidgetKey(environmentId, widget.id))) return;
   const title = widget.title;
   void showAlert(
     m(msg("Add to Home Screen")),

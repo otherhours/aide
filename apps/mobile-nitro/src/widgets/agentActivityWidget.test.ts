@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { RelayAgentActivityAggregateState } from "@t3tools/contracts/relay";
+import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { RelayAgentActivityAggregateState } from "@aide/contracts/relay";
 import { describe, expect, it } from "vite-plus/test";
 import {
   AGENT_ACTIVITY_WIDGET_STALE_AFTER_MS,
@@ -28,7 +28,7 @@ describe("agentActivityWidget", () => {
           {
             environmentId: EnvironmentId.make("env-1"),
             threadId: ThreadId.make("thread-1"),
-            projectTitle: "t3code",
+            projectTitle: "aide",
             threadTitle: "Build widgets",
             modelTitle: "Claude",
             phase: "running",
@@ -55,7 +55,7 @@ describe("agentActivityWidget", () => {
           {
             environmentId: EnvironmentId.make("env-1"),
             threadId: ThreadId.make("thread-1"),
-            projectTitle: "t3code",
+            projectTitle: "aide",
             threadTitle: "Shipped",
             modelTitle: "Claude",
             phase: "completed",

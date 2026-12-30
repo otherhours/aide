@@ -3,7 +3,7 @@ import { useNavigation } from "@react-navigation/native";
 import {
   type HiddenSettingsState,
   isHiddenSettingsPhrase,
-} from "@t3tools/client-runtime/hidden-settings";
+} from "@aide/client-runtime/hidden-settings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { Keyboard } from "react-native";
 

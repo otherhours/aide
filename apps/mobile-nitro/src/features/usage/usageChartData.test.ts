@@ -1,5 +1,5 @@
-import type { UsageProviderKind } from "@t3tools/contracts/usage";
-import type { DailyTotals } from "@t3tools/shared/usageMerge";
+import type { UsageProviderKind } from "@aide/contracts/usage";
+import type { DailyTotals } from "@aide/shared/usageMerge";
 import { describe, expect, it } from "vite-plus/test";
 
 import { buildChartBars, buildChartDays } from "./usageChartData.ts";
