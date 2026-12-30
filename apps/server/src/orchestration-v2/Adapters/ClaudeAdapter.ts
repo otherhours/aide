@@ -216,7 +216,11 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { resolveAttachmentPath } from "../../attachmentStore.ts";
+import {
+  isThreadAttachmentPath,
+  linkThreadAttachmentView,
+  resolveAttachmentPath,
+} from "../../attachmentStore.ts";
 import * as McpGateway from "../../mcp/McpGateway.ts";
 import { prepareClaudeStdio } from "./ClaudeStdio.ts";
 import { snapshotMcpApp } from "../../mcpApps/McpAppSnapshot.ts";
@@ -267,6 +271,7 @@ import {
 } from "../../provider/Drivers/ClaudeHome.ts";
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,
+  claudeAutoCompactModelSettings,
   resolveClaudeCatalogContextWindowTokens,
   type ClaudeModelCatalog,
   getClaudeCatalogModelCapabilities,
@@ -3360,7 +3365,6 @@ export function makeClaudeQueryOptions(input: {
   const additionalDirectories = [
     ...(input.cwd === null ? [] : [input.cwd]),
     ...(input.workspace?.extraRoots ?? []),
-    ...(input.attachmentsDir === undefined ? [] : [input.attachmentsDir]),
     ...claudeLaunchArgDirectories(input.settings?.launchArgs),
   ];
   const withDirectories =
@@ -4283,6 +4287,20 @@ const makeClaudeUserMessageWithAttachments = Effect.fnUntraced(function* (input:
     return message;
   }
 
+  // Claude is handed paths in its thread's own folder, never the folder every thread shares.
+  const viewPaths = new Map<string, string | null>();
+  for (const attachment of input.attachments) {
+    const storedPath = resolveAttachmentPath({ attachmentsDir: input.attachmentsDir, attachment });
+    const viewPath =
+      storedPath === null
+        ? null
+        : yield* linkThreadAttachmentView(input.fileSystem, storedPath).pipe(
+            Effect.catch((cause) =>
+              Effect.logWarning("Could not link a Claude attachment", cause).pipe(Effect.as(null)),
+            ),
+          );
+    viewPaths.set(attachment.id, viewPath);
+  }
   const textWithAttachmentPaths = yield* providerMessageTextWithAttachmentPaths({
     text: input.text,
     attachments: input.attachments,
@@ -4290,8 +4308,7 @@ const makeClaudeUserMessageWithAttachments = Effect.fnUntraced(function* (input:
       DocumentText.resolveExtractedTextPath(path).pipe(
         Effect.provideService(FileSystem.FileSystem, input.fileSystem),
       ),
-    resolveAttachmentPath: (attachment) =>
-      resolveAttachmentPath({ attachmentsDir: input.attachmentsDir, attachment }),
+    resolveAttachmentPath: (attachment) => viewPaths.get(attachment.id) ?? null,
   });
 
   const dispatch =
@@ -4675,6 +4692,23 @@ function withThreadSkillSettings(
             ...(thread.deniedMcpServers ?? []),
           ],
         }),
+  };
+}
+
+function withModelSettings(
+  settings: ClaudeSdkSettings | undefined,
+  additions: NonNullable<ClaudeSdkSettings["modelSettings"]>,
+): ClaudeSdkSettings | undefined {
+  const entries = Object.entries(additions);
+  if (entries.length === 0) return settings;
+  return {
+    ...settings,
+    modelSettings: {
+      ...settings?.modelSettings,
+      ...Object.fromEntries(
+        entries.map(([model, added]) => [model, { ...settings?.modelSettings?.[model], ...added }]),
+      ),
+    },
   };
 }
 
@@ -7479,8 +7513,18 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
     cwd: string | null,
     launchArgSettings: ClaudeSdkSettings | undefined,
   ) {
-    const { readEnv, envSources } = yield* readSettingsSnapshot(cwd, launchArgSettings);
+    const { contents, readEnv, envSources } = yield* readSettingsSnapshot(cwd, launchArgSettings);
     return {
+      // With this override Claude Code compacts at a share of the full window, not of `auto`.
+      autoCompactModelSettings:
+        readEnv("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE") === undefined
+          ? claudeAutoCompactModelSettings(modelCatalog, [
+              launchArgSettings ?? {},
+              ...contents.map((raw) =>
+                Option.getOrElse(decodeClaudeCompactSettings(raw), () => ({})),
+              ),
+            ])
+          : {},
       toolSearchOverride: claudeToolSearchOverride(readEnv("ENABLE_TOOL_SEARCH")),
       allowMcpRetry: !envSources.some(hasMcpWait),
     };
@@ -16649,6 +16693,25 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             } satisfies PermissionResult;
           }
 
+          const readPath =
+            toolName === "Read" && callbackOptions.matchedAskRule === undefined
+              ? inputRecordValue(nativeToolInput, "file_path")
+              : undefined;
+          if (
+            typeof readPath === "string" &&
+            isThreadAttachmentPath({
+              attachmentsDir,
+              threadId: context.input.appThread.id,
+              path: readPath,
+            })
+          ) {
+            return {
+              behavior: "allow",
+              updatedInput: toolInput,
+              toolUseID: callbackOptions.toolUseID,
+            } satisfies PermissionResult;
+          }
+
           if (
             context.input.runtimePolicy.interactionMode === "plan" &&
             context.input.runtimePolicy.approvalPolicy === "never"
@@ -17515,7 +17578,8 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               ],
               { concurrency: "unbounded" },
             );
-          const { toolSearchOverride, allowMcpRetry } = startupEnvSettings;
+          const { autoCompactModelSettings, toolSearchOverride, allowMcpRetry } =
+            startupEnvSettings;
           const closingExisting =
             existing !== null && (yield* Ref.get(queryContext)) === existing ? existing : null;
           const closedExistingNativeThreadId =
@@ -17559,11 +17623,14 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             turnInput.nativeThreadHasTurns ?? turnInput.providerTurnOrdinal > 1;
           const shouldResume =
             resumeSessionAt !== undefined || openedWithResume || hasPersistedProviderTurn;
-          const sdkSettings = withThreadSkillSettings(
-            launchArgSettings === undefined
-              ? undefined
-              : claudeSdkLaunchArgSettings(launchArgSettings),
-            mcpOverrides.sdkSettings,
+          const sdkSettings = withModelSettings(
+            withThreadSkillSettings(
+              launchArgSettings === undefined
+                ? undefined
+                : claudeSdkLaunchArgSettings(launchArgSettings),
+              mcpOverrides.sdkSettings,
+            ),
+            autoCompactModelSettings,
           );
           const queryOptions = makeClaudeQueryOptions({
             agentFeedback: turnInput.agentFeedback ?? "off",

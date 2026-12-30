@@ -12,6 +12,11 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | --- | --- | --- | --- | --- |
 | 2026-12-25 | `54edf6af83e7` | baseline | Original pre-push fork baseline at `v0.1.18` (`old-baseline-v0.1.18`) | Superseded by `baseline-70a2ec50d19` before first push |
 | 2026-12-30 | `70a2ec50d199` | baseline | Promoted detached baseline to `70a2ec50d19` (`baseline-70a2ec50d19`) | Includes Antigravity sign-in/model fix after restart (`#69340`); do not merge `upstream/main` |
+| 2026-12-30 | `PR #66555` | opencode | Only classify exact native OpenCode tool names so MCP tools like `<server>_edit` are not shown as changed files | Applied cleanly |
+| 2026-12-30 | `PR #62941` | opencode | Coalesce OpenCode 2 streaming text/reasoning deltas in 50ms windows and flush before releasing subscribers | Adapted `INSTRUCTIONS_KEY` context to `aide` |
+| 2026-12-30 | `PR #65230` | claude | Default 1M Claude models to Claude Code's 400K auto-compact window while respecting user/project settings | Adapted `CLAUDE_CODE_ENTRYPOINT` context to `aide` and test `maxTokens` rows |
+| 2026-12-30 | `PR #65541` | codex | Resolve symlinked workspace roots and extras for sandboxed Codex turns; retry thread load in physical folder on symlink error | Preserved `withListenerOwner`; rebranded test temp prefix to `aide-codex-symlink-` |
+| 2026-12-30 | `PR #57961` | claude/security | Isolate Claude attachment access to per-thread hard-linked view folders instead of granting the shared attachments root | Kept `canReadThreadAttachment` for OpenCode2/ProviderHostLive; rebranded test prefix to `aide-attachment-view-` |
 | 2026-12-30 | `PR #68327` | web/settings | Add `Editor` option to `Open file links in` setting | Code-only port (stripped mobile/i18n) |
 | 2026-12-30 | `PR #67983` | web/chat | Add Context compaction action to Thread Details Context menu | Code-only port (stripped docs) |
 | 2026-12-30 | `PR #61962` | web/settings | Add setting to turn off the text selection toolbar | Code-only port (stripped mobile/i18n) |
