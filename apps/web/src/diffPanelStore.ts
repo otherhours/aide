@@ -25,6 +25,8 @@ export type DiffPanelSelection =
   | ({ kind: "tool-call" } & ToolCallDiffTarget)
   | { kind: "branch"; baseRef: string | null }
   | { kind: "unstaged" }
+  | { kind: "unstaged-only" }
+  | { kind: "staged" }
   /** Follows the thread's newest turn, falling back to the branch while it has none. */
   | { kind: "latest-turn" }
   | { kind: "commit"; sha: string; baseRef: string | null }
@@ -40,11 +42,18 @@ export type DiffPanelSelection =
     };
 
 /** The scope picked last in the panel's menu; threads without their own pick open on it. */
-export type DiffPanelDefaultScope = "branch" | "unstaged" | "latest-turn";
+export type DiffPanelDefaultScope =
+  | "branch"
+  | "unstaged"
+  | "unstaged-only"
+  | "staged"
+  | "latest-turn";
 
 const DEFAULT_SELECTIONS: Record<DiffPanelDefaultScope, DiffPanelSelection> = {
   branch: { kind: "branch", baseRef: null },
   unstaged: { kind: "unstaged" },
+  "unstaged-only": { kind: "unstaged-only" },
+  staged: { kind: "staged" },
   "latest-turn": { kind: "latest-turn" },
 };
 
@@ -54,7 +63,10 @@ interface DiffPanelStoreState {
   branchBaseRefByThreadKey: Record<string, string | null>;
   /** A tracked repository the Git scopes read instead of the thread's folder. */
   gitRepositoryPathByThreadKey: Record<string, string>;
-  selectGitScope: (ref: ScopedThreadRef, scope: "branch" | "unstaged") => void;
+  selectGitScope: (
+    ref: ScopedThreadRef,
+    scope: "branch" | "unstaged" | "unstaged-only" | "staged",
+  ) => void;
   selectDefaultScope: (ref: ScopedThreadRef) => void;
   setDefaultScope: (scope: DiffPanelDefaultScope) => void;
   selectBranchBaseRef: (ref: ScopedThreadRef, baseRef: string | null) => void;

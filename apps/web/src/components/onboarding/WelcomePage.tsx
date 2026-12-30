@@ -18,6 +18,7 @@ import {
   ThreadId,
 } from "@t3tools/contracts/baseSchemas";
 import type { ScopedProjectRef } from "@t3tools/contracts/environment";
+import { isPersonalDriverAllowed } from "../../lib/personalAllowlist";
 import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";
 import {
   type ProviderInstanceConfig,
@@ -556,8 +557,13 @@ function useWelcomeAgents(environmentId: EnvironmentId) {
   return {
     providers,
     serverConfig,
-    ...groupWelcomeAgents(providers, serverConfig?.settings, agentName, (provider) =>
-      isManagedDriverAllowed(managedPolicy, provider.driver),
+    ...groupWelcomeAgents(
+      providers,
+      serverConfig?.settings,
+      agentName,
+      (provider) =>
+        isPersonalDriverAllowed(provider.driver) &&
+        isManagedDriverAllowed(managedPolicy, provider.driver),
     ),
   };
 }
@@ -608,7 +614,9 @@ function AgentsSection({
     setMoreOpen(true);
   }
   const showMore = moreOpen ?? false;
-  const acpAllowed = isManagedDriverAllowed(serverConfig?.managedPolicy, ACP_REGISTRY_DRIVER_KIND);
+  const acpAllowed =
+    isPersonalDriverAllowed(ACP_REGISTRY_DRIVER_KIND) &&
+    isManagedDriverAllowed(serverConfig?.managedPolicy, ACP_REGISTRY_DRIVER_KIND);
   const settings = serverConfig?.settings;
   const stateOf = (provider: ServerProvider) => welcomeAgentState(provider, settings);
   /** A ChatGPT account instance on the CLI; null for the others, and where it has to stay. */

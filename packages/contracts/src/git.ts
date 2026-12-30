@@ -247,6 +247,7 @@ const VcsStatusLocalShape = {
         path: GitFilePath,
         insertions: NonNegativeInt,
         deletions: NonNegativeInt,
+        staged: Schema.optional(Schema.Boolean),
       }),
     ),
     filesOmitted: Schema.optional(Schema.Boolean),

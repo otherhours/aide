@@ -74,6 +74,7 @@ import {
   shouldShowInstanceBadge,
   type ProviderInstanceEntry,
 } from "../../providerInstances";
+import { isPersonalDriverAllowed } from "../../lib/personalAllowlist";
 import { providerModelKey, sortProviderModelItems } from "@t3tools/client-runtime/model-ordering";
 import { hasRuntimeModelCatalog } from "../../providerModels";
 
@@ -606,6 +607,9 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
       if (!entry) {
         continue;
       }
+      if (!isPersonalDriverAllowed(entry.driverKind) && instanceId !== props.activeInstanceId) {
+        continue;
+      }
       for (const model of models) {
         const key = modelPickerModelKey(instanceId, model.slug);
         if (
@@ -698,7 +702,11 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
     return disabled;
   })();
   const sidebarInstanceEntries = (() => {
-    const enabledEntries = instanceEntries.filter(isProviderInstancePickerVisible);
+    const enabledEntries = instanceEntries.filter(
+      (entry) =>
+        isProviderInstancePickerVisible(entry) ||
+        (entry.enabled && entry.instanceId === props.activeInstanceId),
+    );
     if (!isLocked) {
       return enabledEntries;
     }

@@ -23,12 +23,15 @@ export function describeClientError(error: unknown) {
   };
 }
 
+// Personal fork: keep automatic client crash/error reporting disabled regardless of saved tier.
+const isClientErrorReportingHardDisabled = (): boolean => true;
+
 /**
  * Reports an error to the primary host as its class and app frames, never its message. It leaves
  * only when this device and that host are both at Full, so a Minimal host never receives it.
  */
 export function reportClientError(source: ClientErrorSource, error: unknown): void {
-  if (getClientTelemetryTier() !== "full") return;
+  if (isClientErrorReportingHardDisabled() || getClientTelemetryTier() !== "full") return;
   const environmentId = appAtomRegistry.get(primaryEnvironmentIdAtom);
   const status = appAtomRegistry.get(primaryServerConfigAtom)?.observability.telemetry;
   if (environmentId === null || status === undefined || sendingTelemetryTier(status) !== "full") {

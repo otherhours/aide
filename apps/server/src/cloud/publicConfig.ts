@@ -70,11 +70,14 @@ const buildTimeRelayClientTracing = {
   ),
 } as const;
 
+// Personal fork: never configure outbound relay tracing endpoints.
+const isRelayClientTracingHardDisabled = (): boolean => true;
+
 export function resolveRelayClientTracingConfig(
   env: Readonly<Record<string, string | undefined>> = process.env,
   fallback = buildTimeRelayClientTracing,
 ) {
-  if (!isRelayTracingEnabled(env)) {
+  if (isRelayClientTracingHardDisabled() || !isRelayTracingEnabled(env)) {
     return null;
   }
 

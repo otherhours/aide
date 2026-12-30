@@ -39,12 +39,15 @@ import {
   type VcsStatusResult,
 } from "@t3tools/contracts/git";
 import type {
+  ReviewApplyHunkInput,
   ReviewBranchCommitsInput,
   ReviewBranchCommitsResult,
   ReviewDiffPreviewInput,
   ReviewDiffPreviewResult,
   ReviewDiffFileContentsInput,
   ReviewDiffFileContentsResult,
+  ReviewMutationResult,
+  ReviewStageFilesInput,
 } from "@t3tools/contracts/review";
 import {
   VcsCheckpointLinkRemovalError,
@@ -546,6 +549,12 @@ export class GitVcsDriver extends Context.Service<
     readonly getReviewDiffFileContents: (
       input: ReviewDiffFileContentsInput,
     ) => Effect.Effect<ReviewDiffFileContentsResult, GitCommandError>;
+    readonly stageReviewFiles: (
+      input: ReviewStageFilesInput,
+    ) => Effect.Effect<ReviewMutationResult, GitCommandError>;
+    readonly applyReviewHunk: (
+      input: ReviewApplyHunkInput,
+    ) => Effect.Effect<ReviewMutationResult, GitCommandError>;
     readonly readConfigValue: (
       cwd: string,
       key: string,

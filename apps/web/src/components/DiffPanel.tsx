@@ -6,7 +6,8 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@t3tools/client-runtime/errors";
+import { safeErrorLogAttributes, thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
 import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
 import type { EnvironmentThreadStructure } from "@t3tools/client-runtime/state/shell";
 import type { RunId } from "@t3tools/contracts/baseSchemas";
@@ -20,7 +21,9 @@ import {
   Columns2Icon,
   FlaskConicalOffIcon,
   FolderTreeIcon,
+  MinusIcon,
   PilcrowIcon,
+  PlusIcon,
   Rows3Icon,
   TextWrapIcon,
   ChevronRightIcon,
@@ -96,7 +99,12 @@ import { DiffFilePathCopyButton } from "./DiffFilePathCopyButton";
 import { DiffPanelLoadingState, DiffPanelShell, type DiffPanelMode } from "./DiffPanelShell";
 import { useDiffWorkerPool, useDiffWorkerPoolReady } from "./DiffWorkerPoolProvider";
 import { DiffStatLabel } from "./chat/DiffStatLabel";
-import { AnnotatableCodeView, type AnnotatableCodeViewHandle } from "./diffs/AnnotatableCodeView";
+import {
+  AnnotatableCodeView,
+  type AnnotatableCodeViewHandle,
+  type HunkActionAnnotation,
+} from "./diffs/AnnotatableCodeView";
+import { extractFilePatchSection, parseFilePatchHunks } from "./diffs/hunkPatch";
 import { DiffFileTree } from "./diffs/DiffFileTree";
 import { FileExplorerPane } from "./files/FileExplorerPane";
 import { diffFileTreeEntries } from "./diffs/diffFileTree.logic";
@@ -128,6 +136,8 @@ import {
 import { Tooltip, TooltipPopup, TooltipTrigger } from "./ui/tooltip";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 import { useEnvironmentQuery, useEnvironmentQueryRefresh } from "../state/query";
+import { useEnvironmentScope } from "../state/session";
+import { toastManager } from "./ui/toast";
 import { useAtomCommand } from "../state/use-atom-command";
 import { serverEnvironment } from "../state/server";
 import { reviewEnvironment } from "../state/review";
@@ -227,6 +237,9 @@ const DiffFileHeaderSuffix = memo(function DiffFileHeaderSuffix({
   error,
   truncated,
   onRetry,
+  stageAction,
+  stageDisabled,
+  onStageToggle,
 }: {
   filePath: string;
   workspaceRoot: string | undefined;
@@ -234,9 +247,41 @@ const DiffFileHeaderSuffix = memo(function DiffFileHeaderSuffix({
   error: boolean;
   truncated: boolean;
   onRetry: (path: string) => void;
+  stageAction?: "stage" | "unstage" | null;
+  stageDisabled?: boolean;
+  onStageToggle?: (path: string, mode: "stage" | "unstage") => void;
 }) {
+  const gt = useGT();
   return (
     <>
+      {stageAction && onStageToggle ? (
+        <SharedTooltipTrigger
+          render={
+            <Button
+              type="button"
+              size="icon-micro"
+              variant="ghost"
+              disabled={stageDisabled}
+              aria-label={
+                stageAction === "stage"
+                  ? gt`Stage ${{ path: filePath }}`
+                  : gt`Unstage ${{ path: filePath }}`
+              }
+              onClick={(event) => {
+                event.stopPropagation();
+                onStageToggle(filePath, stageAction);
+              }}
+            />
+          }
+          label={stageAction === "stage" ? gt`Stage file` : gt`Unstage file`}
+        >
+          {stageAction === "stage" ? (
+            <PlusIcon className="size-3.5" />
+          ) : (
+            <MinusIcon className="size-3.5" />
+          )}
+        </SharedTooltipTrigger>
+      ) : null}
       <span data-diff-copy-path className="inline-flex">
         <DiffFilePathCopyButton filePath={filePath} workspaceRoot={workspaceRoot} />
       </span>
@@ -481,6 +526,8 @@ export default function DiffPanel({
   const isGitSelection =
     diffSelection.kind === "branch" ||
     diffSelection.kind === "unstaged" ||
+    diffSelection.kind === "unstaged-only" ||
+    diffSelection.kind === "staged" ||
     diffSelection.kind === "commit";
   const toolCallItems = useQuietThreadVisibleTurnItems(toolCallSelection ? threadRef : null);
   const toolCallTarget =
@@ -544,7 +591,10 @@ export default function DiffPanel({
 
   const selectedRunId = diffSelection.kind === "turn" ? diffSelection.turnId : null;
   const selectedGitScope =
-    diffSelection.kind === "unstaged" || diffSelection.kind === "commit"
+    diffSelection.kind === "unstaged" ||
+    diffSelection.kind === "unstaged-only" ||
+    diffSelection.kind === "staged" ||
+    diffSelection.kind === "commit"
       ? diffSelection.kind
       : "branch";
   const selectedCommitSha = diffSelection.kind === "commit" ? diffSelection.sha : null;
@@ -634,7 +684,11 @@ export default function DiffPanel({
                 sourceKind:
                   selectedGitScope === "unstaged"
                     ? ("working-tree" as const)
-                    : ("branch-range" as const),
+                    : selectedGitScope === "unstaged-only"
+                      ? ("unstaged" as const)
+                      : selectedGitScope === "staged"
+                        ? ("staged" as const)
+                        : ("branch-range" as const),
               }
             : {}),
         }
@@ -650,7 +704,9 @@ export default function DiffPanel({
       : null,
   );
   const statusRevision =
-    selectedGitScope === "unstaged"
+    selectedGitScope === "unstaged" ||
+    selectedGitScope === "unstaged-only" ||
+    selectedGitScope === "staged"
       ? workingTreeStatusRevision(gitCwdStatusQuery.data)
       : branchChangesStatusRevision(gitCwdStatusQuery.data);
   // Read under the workspace mutation id so mutations made while hidden still refetch on show.
@@ -702,9 +758,13 @@ export default function DiffPanel({
       source.kind ===
       (selectedGitScope === "unstaged"
         ? "working-tree"
-        : selectedGitScope === "commit"
-          ? "commit"
-          : "branch-range"),
+        : selectedGitScope === "unstaged-only"
+          ? "unstaged"
+          : selectedGitScope === "staged"
+            ? "staged"
+            : selectedGitScope === "commit"
+              ? "commit"
+              : "branch-range"),
   );
   const comparisonHeadRef =
     selectedGitSource?.headRef ??
@@ -723,7 +783,11 @@ export default function DiffPanel({
       ? (selectedCommitSubject ?? gt`Commit ${{ sha: selectedCommitSha.slice(0, 7) }}`)
       : selectedGitScope === "unstaged"
         ? gt`Uncommitted`
-        : gt`Changes`;
+        : selectedGitScope === "unstaged-only"
+          ? gt`Unstaged`
+          : selectedGitScope === "staged"
+            ? gt`Staged`
+            : gt`Changes`;
   const selectedTurnLabel = gt`Turn ${{ count: selectedCheckpointTurnCount ?? "?" }}`;
   const selectedScopeLabel = toolCallSelection
     ? gt`Tool call`
@@ -823,9 +887,13 @@ export default function DiffPanel({
       ? gt`Loading checkpoint diff...`
       : selectedGitScope === "unstaged"
         ? gt`Loading uncommitted changes...`
-        : selectedGitScope === "commit"
-          ? gt`Loading commit...`
-          : gt`Loading changes...`;
+        : selectedGitScope === "unstaged-only"
+          ? gt`Loading unstaged changes...`
+          : selectedGitScope === "staged"
+            ? gt`Loading staged changes...`
+            : selectedGitScope === "commit"
+              ? gt`Loading commit...`
+              : gt`Loading changes...`;
   const hasResolvedPatch = typeof selectedPatch === "string";
   const hasNoNetChanges =
     hasResolvedPatch &&
@@ -951,6 +1019,7 @@ export default function DiffPanel({
   const {
     isPending: areFilePatchesPending,
     fileStates,
+    rawPatchesByPath,
     retry,
     requestFile,
     renderableFiles,
@@ -1171,6 +1240,7 @@ export default function DiffPanel({
     codeViewReveal,
     collapseScopeKey,
     externalRevealKey,
+    queuedExternalRevealRef,
     rememberExternalReveal,
     revealDiffFile,
     scopedExternalRevealKey,
@@ -1325,12 +1395,195 @@ export default function DiffPanel({
     updateCollapsedDiffFiles((current) => toggleAllDiffFiles(shownFileKeys, current));
   };
 
+  const canWriteSourceControl = useEnvironmentScope(
+    activeThread?.environmentId ?? null,
+    AuthSourceControlWriteScope,
+  );
+  const stageFilesCommand = useAtomCommand(reviewEnvironment.stageFiles, { reportFailure: false });
+  const applyHunkCommand = useAtomCommand(reviewEnvironment.applyHunk, { reportFailure: false });
+  const [isMutatingGit, setIsMutatingGit] = useState(false);
+  const [confirmingRevertKey, setConfirmingRevertKey] = useState<string | null>(null);
+  const isStageableScope =
+    selectedGitScope === "unstaged" ||
+    selectedGitScope === "unstaged-only" ||
+    selectedGitScope === "staged";
+  const fileStageAction: "stage" | "unstage" | null =
+    selectedGitScope === "staged"
+      ? "unstage"
+      : selectedGitScope === "unstaged" || selectedGitScope === "unstaged-only"
+        ? "stage"
+        : null;
+  const refreshAfterGitMutation = useStableCallback(() => {
+    if (!activeThread || !gitCwd) return;
+    reviewEnvironment.bumpDiffPreviewRevision(atomRegistry, activeThread.environmentId, gitCwd);
+    if (branchDiffPreviewInput) {
+      reviewEnvironment.markDiffPreviewUserRefresh(atomRegistry, {
+        environmentId: activeThread.environmentId,
+        input: branchDiffPreviewInput,
+      });
+    }
+    refreshPreviewQuery();
+    gitCwdStatusQuery.refresh();
+  });
+  const handleStageFiles = useStableCallback(
+    async (mode: "stage" | "unstage", filePaths: ReadonlyArray<string>, all?: boolean) => {
+      if (!activeThread || !gitCwd || !canWriteSourceControl || isMutatingGit) return;
+      setIsMutatingGit(true);
+      setConfirmingRevertKey(null);
+      const result = await stageFilesCommand({
+        environmentId: activeThread.environmentId,
+        input: { cwd: gitCwd, mode, filePaths: [...filePaths], ...(all ? { all: true } : {}) },
+      });
+      setIsMutatingGit(false);
+      refreshAfterGitMutation();
+      if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
+        const detail = thrownErrorMessage(squashAtomCommandFailure(result), messages);
+        toastManager.add({
+          type: "error",
+          title: mode === "stage" ? gt`Could not stage changes` : gt`Could not unstage changes`,
+          ...(detail ? { description: detail } : {}),
+        });
+      }
+    },
+  );
+  const handleFileStageToggle = useStableCallback((path: string, mode: "stage" | "unstage") => {
+    void handleStageFiles(mode, [path]);
+  });
+  const handleApplyHunk = useStableCallback(
+    async (operation: "stage" | "unstage" | "revert", patch: string) => {
+      if (!activeThread || !gitCwd || !canWriteSourceControl || isMutatingGit) return;
+      setIsMutatingGit(true);
+      setConfirmingRevertKey(null);
+      const result = await applyHunkCommand({
+        environmentId: activeThread.environmentId,
+        input: { cwd: gitCwd, operation, patch },
+      });
+      setIsMutatingGit(false);
+      refreshAfterGitMutation();
+      if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
+        const detail = thrownErrorMessage(squashAtomCommandFailure(result), messages);
+        toastManager.add({
+          type: "error",
+          title:
+            operation === "stage"
+              ? gt`Could not stage hunk`
+              : operation === "unstage"
+                ? gt`Could not unstage hunk`
+                : gt`Could not revert hunk`,
+          ...(detail ? { description: detail } : {}),
+        });
+      }
+    },
+  );
+  const hunkAnnotationsByFilePath = (() => {
+    if (!isStageableScope || !canRefreshGitDiff) return undefined;
+    const map = new Map<string, ReadonlyArray<HunkActionAnnotation>>();
+    for (const { filePath } of codeViewFiles) {
+      const rawSection = lazySource
+        ? rawPatchesByPath.get(filePath)
+        : typeof selectedPatch === "string"
+          ? extractFilePatchSection(selectedPatch, filePath)
+          : null;
+      if (!rawSection) continue;
+      const parsed = parseFilePatchHunks(rawSection);
+      if (parsed.isBinary) {
+        map.set(filePath, [
+          {
+            key: `${filePath}:binary`,
+            side: "additions",
+            lineNumber: 1,
+            render: () => (
+              <div className="flex items-center justify-between border-y border-border/60 bg-muted/40 px-3 py-1 text-2xs text-muted-foreground">
+                <span>
+                  <T>Binary file: hunk actions unavailable</T>
+                </span>
+              </div>
+            ),
+          },
+        ]);
+        continue;
+      }
+      if (parsed.hunks.length === 0) continue;
+      const actions: HunkActionAnnotation[] = parsed.hunks.map((hunk) => {
+        const revertKey = `${selectedGitScope}:${filePath}:${hunk.index}`;
+        const isConfirming = confirmingRevertKey === revertKey;
+        return {
+          key: `${revertKey}:${isConfirming ? "confirm" : "idle"}:${isMutatingGit ? "busy" : "ready"}`,
+          side: hunk.side,
+          lineNumber: hunk.lineNumber,
+          render: () => (
+            <div className="flex flex-wrap items-center justify-end gap-1 border-y border-border/60 bg-muted/30 px-2 py-1 text-2xs">
+              {selectedGitScope === "staged" ? (
+                <Button
+                  type="button"
+                  size="xs"
+                  variant="ghost"
+                  disabled={!canWriteSourceControl || isMutatingGit}
+                  onClick={() => void handleApplyHunk("unstage", hunk.patch)}
+                >
+                  <T>Unstage hunk</T>
+                </Button>
+              ) : (
+                <>
+                  <Button
+                    type="button"
+                    size="xs"
+                    variant="ghost"
+                    disabled={!canWriteSourceControl || isMutatingGit}
+                    onClick={() => void handleApplyHunk("stage", hunk.patch)}
+                  >
+                    <T>Stage hunk</T>
+                  </Button>
+                  {isConfirming ? (
+                    <>
+                      <Button
+                        type="button"
+                        size="xs"
+                        variant="destructive"
+                        disabled={!canWriteSourceControl || isMutatingGit}
+                        onClick={() => void handleApplyHunk("revert", hunk.patch)}
+                      >
+                        <T>Confirm revert</T>
+                      </Button>
+                      <Button
+                        type="button"
+                        size="xs"
+                        variant="ghost"
+                        disabled={isMutatingGit}
+                        onClick={() => setConfirmingRevertKey(null)}
+                      >
+                        <T>Cancel</T>
+                      </Button>
+                    </>
+                  ) : (
+                    <Button
+                      type="button"
+                      size="xs"
+                      variant="ghost"
+                      disabled={!canWriteSourceControl || isMutatingGit}
+                      onClick={() => setConfirmingRevertKey(revertKey)}
+                    >
+                      <T>Revert hunk</T>
+                    </Button>
+                  )}
+                </>
+              )}
+            </div>
+          ),
+        };
+      });
+      map.set(filePath, actions);
+    }
+    return map;
+  })();
+
   const selectTurn = (runId: RunId) => {
     if (!threadRef) return;
     useDiffPanelStore.getState().selectTurn(threadRef, runId);
   };
-  const selectGitScope = (scope: "branch" | "unstaged") => {
+  const selectGitScope = (scope: "branch" | "unstaged" | "unstaged-only" | "staged") => {
     if (!panelThreadRef) return;
+    setConfirmingRevertKey(null);
     useDiffPanelStore.getState().selectGitScope(panelThreadRef, scope);
   };
   const selectBranchBaseRef = (baseRef: string | null) => {
@@ -1345,7 +1598,13 @@ export default function DiffPanel({
     // A commit or base ref of the repository being left means nothing in the next one.
     if (selectedCommitSha === null && rememberedBaseRef === null) return;
     selectBranchBaseRef(null);
-    if (selectedGitScope === "unstaged") selectGitScope("unstaged");
+    if (
+      selectedGitScope === "unstaged" ||
+      selectedGitScope === "unstaged-only" ||
+      selectedGitScope === "staged"
+    ) {
+      selectGitScope(selectedGitScope);
+    }
   };
   const selectedTurnValue = selectedTurn ? `turn:${selectedTurn.runId}` : "";
   const selectedCommitValue = selectedCommitSha !== null ? `commit:${selectedCommitSha}` : "";
@@ -1363,7 +1622,12 @@ export default function DiffPanel({
       .selectTurnRepository(threadRef, selectedTurn.runId, key === ALL_REPOSITORIES ? null : key);
   };
   const selectScopeValue = (value: string) => {
-    if (value === "unstaged" || value === "branch") {
+    if (
+      value === "unstaged" ||
+      value === "unstaged-only" ||
+      value === "staged" ||
+      value === "branch"
+    ) {
       selectGitScope(value);
       useDiffPanelStore.getState().setDefaultScope(value);
     } else if (value === selectedCommitValue) {
@@ -1448,6 +1712,16 @@ export default function DiffPanel({
                   <DropdownMenuRadioItem value="unstaged" closeOnClick>
                     <span>
                       <T>Uncommitted</T>
+                    </span>
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="unstaged-only" closeOnClick>
+                    <span>
+                      <T>Unstaged</T>
+                    </span>
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="staged" closeOnClick>
+                    <span>
+                      <T>Staged</T>
                     </span>
                   </DropdownMenuRadioItem>
                 </>
@@ -1868,6 +2142,18 @@ export default function DiffPanel({
             />
           </span>
         ) : null}
+        {fileStageAction &&
+          (shownFileKeys.length > 0 || Boolean(selectedGitSource?.files?.length)) && (
+            <Button
+              type="button"
+              size="xs"
+              variant="ghost"
+              disabled={!canWriteSourceControl || isMutatingGit}
+              onClick={() => void handleStageFiles(fileStageAction, [], true)}
+            >
+              {fileStageAction === "stage" ? <T>Stage all</T> : <T>Unstage all</T>}
+            </Button>
+          )}
         {canRefreshGitDiff && (
           <SharedTooltipTrigger
             render={
@@ -2163,9 +2449,13 @@ export default function DiffPanel({
                           error={state?.error ?? false}
                           truncated={state?.truncated ?? false}
                           onRetry={retry}
+                          stageAction={fileStageAction}
+                          stageDisabled={!canWriteSourceControl || isMutatingGit}
+                          onStageToggle={handleFileStageToggle}
                         />
                       );
                     }}
+                    {...(hunkAnnotationsByFilePath ? { hunkAnnotationsByFilePath } : {})}
                     {...(lazySource
                       ? {
                           unsafeCSSExtra:

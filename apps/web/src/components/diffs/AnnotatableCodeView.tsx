@@ -40,6 +40,15 @@ interface DiffCommentAnnotationEntry {
 interface DiffCommentAnnotationGroup {
   entries: DiffCommentAnnotationEntry[];
   imagePath?: string;
+  hunkKey?: string;
+  renderHunkBar?: () => ReactNode;
+}
+
+export interface HunkActionAnnotation {
+  readonly key: string;
+  readonly side: AnnotationSide;
+  readonly lineNumber: number;
+  readonly render: () => ReactNode;
 }
 
 type DiffCommentLineAnnotation = DiffLineAnnotation<DiffCommentAnnotationGroup>;
@@ -190,6 +199,7 @@ interface AnnotatableCodeViewProps {
   /** Git sends no patch for an image, so its row can show the file at this path instead. */
   imagePreviewPath?: (fileDiff: FileDiffMetadata) => string | null;
   renderImagePreview?: (path: string) => ReactNode;
+  hunkAnnotationsByFilePath?: ReadonlyMap<string, ReadonlyArray<HunkActionAnnotation>>;
 }
 
 interface DiffSelectionContext {
@@ -217,6 +227,7 @@ export function AnnotatableCodeView({
   onFileCollapsedChange,
   imagePreviewPath,
   renderImagePreview,
+  hunkAnnotationsByFilePath,
 }: AnnotatableCodeViewProps) {
   const addReviewComment = useComposerDraftStore((store) => store.addReviewComment);
   const removeReviewComment = useComposerDraftStore((store) => store.removeReviewComment);
@@ -352,11 +363,24 @@ export function AnnotatableCodeView({
             metadata: { entries: [], imagePath },
           });
         }
+        const hunkActions = hunkAnnotationsByFilePath?.get(filePath);
+        if (hunkActions) {
+          for (const action of hunkActions) {
+            annotations.push({
+              side: action.side,
+              lineNumber: action.lineNumber,
+              metadata: { entries: [], hunkKey: action.key, renderHunkBar: action.render },
+            });
+          }
+        }
       }
       let versionInput = `${fileVersion}:${collapsed ? "1" : "0"}:${imagePath ?? ""}:`;
       if (annotations.length > 0) {
         let firstEntry = true;
         for (const annotation of annotations) {
+          if (annotation.metadata.hunkKey) {
+            versionInput += `:h:${annotation.metadata.hunkKey}`;
+          }
           for (const entry of annotation.metadata.entries) {
             versionInput += `${firstEntry ? "" : ":"}${entry.id}:${entry.rangeLabel}:${entry.text}`;
             firstEntry = false;
@@ -455,6 +479,9 @@ export function AnnotatableCodeView({
           : null
       }
       renderAnnotation={(...[annotation]) => {
+        if (annotation.metadata.renderHunkBar !== undefined) {
+          return annotation.metadata.renderHunkBar();
+        }
         if (annotation.metadata.imagePath !== undefined) {
           return renderImagePreview?.(annotation.metadata.imagePath) ?? null;
         }

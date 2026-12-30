@@ -275,6 +275,12 @@ export function createReviewEnvironmentAtoms<R, E>(
   });
   // Kept alive so a swept node does not reset the count and fake a Refresh.
   const userRefreshes = Atom.family((_previewKey: string) => Atom.make(0).pipe(Atom.keepAlive));
+  // Bumped after every stage/unstage/hunk mutation so all scopes bypass staleTimeMs immediately.
+  const reviewMutationRevisions = Atom.family((_cwdKey: string) =>
+    Atom.make(0).pipe(Atom.keepAlive),
+  );
+  const cwdRevisionKey = (environmentId: string, cwd: string) =>
+    JSON.stringify([environmentId, cwd]);
   const previewKey = (target: { readonly environmentId: string; readonly input: unknown }) =>
     JSON.stringify([target.environmentId, target.input]);
   const diffFileScheduler = createAtomCommandScheduler();
@@ -284,7 +290,10 @@ export function createReviewEnvironmentAtoms<R, E>(
     staleTimeMs: 5_000,
     refreshTrigger: ({ environmentId, input }) =>
       input.commitSha === undefined
-        ? projectFileWriteRevision(environmentId, input.cwd)
+        ? Atom.make(
+            (get) =>
+              `${get(projectFileWriteRevision(environmentId, input.cwd))}:${get(reviewMutationRevisions(cwdRevisionKey(environmentId, input.cwd)))}`,
+          )
         : undefined,
     execute: Effect.fn("review.diffPreview")(function* (
       input: ReviewDiffPreviewInput,
@@ -418,6 +427,19 @@ export function createReviewEnvironmentAtoms<R, E>(
       registry: AtomRegistry.AtomRegistry,
       target: Parameters<typeof diffPreview>[0],
     ) => registry.update(userRefreshes(previewKey(target)), (count) => count + 1),
+    bumpDiffPreviewRevision: (
+      registry: AtomRegistry.AtomRegistry,
+      environmentId: EnvironmentId,
+      cwd: string,
+    ) => registry.update(reviewMutationRevisions(cwdRevisionKey(environmentId, cwd)), (n) => n + 1),
+    stageFiles: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:review:stage-files",
+      tag: WS_METHODS.reviewStageFiles,
+    }),
+    applyHunk: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:review:apply-hunk",
+      tag: WS_METHODS.reviewApplyHunk,
+    }),
     diffFilePatch: createEnvironmentQueryAtomFamily(runtime, {
       label: "environment-data:review:diff-file-patch",
       staleTimeMs: 5 * 60_000,

@@ -22,10 +22,14 @@ const stores = [
   },
 ];
 
+// Personal fork: hide mobile app download/pairing QR row in desktop/web Settings.
+const isMobileAppRowHidden = (): boolean => true;
+
 export function MobileAppSettingsRow() {
   const searchableSetting = useSearchableSetting();
   const gt = useGT();
   const m = useMessages();
+  if (isMobileAppRowHidden()) return null;
   return (
     <SettingsRow
       {...searchableSetting("mobile-app")}

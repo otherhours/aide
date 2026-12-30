@@ -249,7 +249,7 @@ const EMPTY_DRAFT: DraftState = {
   startFromOrigin: true,
   existingWorktreePath: "",
   modelSelection: null,
-  runtimeMode: "full-access",
+  runtimeMode: "approval-required",
   interactionMode: "default",
   gateScript: "",
   signatureEnabled: false,

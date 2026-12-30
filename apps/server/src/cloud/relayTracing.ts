@@ -22,11 +22,15 @@ const relayClientTracingConfig = resolveRelayClientTracingConfig();
  * the desktop has read the login shell, a shell-profile opt-out is still unknown, so tracing
  * stays off.
  */
+// Personal fork: keep outbound relay tracing disabled even if env vars or saved tiers change.
+const isRelayTracingHardDisabled = (): boolean => true;
+
 export const allowedFor = (
   env: Readonly<Record<string, string | undefined>>,
   policy: ManagedPolicySummary | undefined,
   configuredTier?: TelemetryTier,
 ) =>
+  !isRelayTracingHardDisabled() &&
   policy?.limits?.telemetry !== false &&
   env.T3CODE_DESKTOP_SHELL_DISCOVERY_PENDING !== "1" &&
   isRelayTracingEnabled(env, { configuredTier });

@@ -99,6 +99,9 @@ const RETRY_MAX_DELAY_MS = 300_000;
 // These statuses reject the batch itself; unlike 408/429, retrying cannot help.
 const REJECTED_BATCH_STATUSES = new Set([400, 401, 413]);
 
+// Personal fork kill switch: keep telemetry types and settings status intact, but never record or upload outbound telemetry.
+const isOutboundTelemetryDisabled = (): boolean => true;
+
 const IDLE_DELIVERY: DeliveryState = {
   failedBatch: [],
   batchAttempts: 0,
@@ -357,6 +360,7 @@ export const make = Effect.gen(function* () {
   }
 
   const postEvents = (tier: SendingTier, events: ReadonlyArray<BufferedAnalyticsEvent>) => {
+    if (isOutboundTelemetryDisabled()) return Effect.void;
     const installId = events[0]?.installId ?? null;
     return HttpClientRequest.post(`${telemetryConfig.ingestHost}/v2/events`).pipe(
       HttpClientRequest.bodyJson({
@@ -459,6 +463,7 @@ export const make = Effect.gen(function* () {
 
   const record: AnalyticsService["Service"]["record"] = Effect.fn("AnalyticsService.record")(
     function* (event, properties) {
+      if (isOutboundTelemetryDisabled()) return false;
       const tier = yield* sendingTier;
       if (tier === "off") return false;
       const projected = projectEvent(tier, event, properties);
@@ -500,6 +505,7 @@ export const make = Effect.gen(function* () {
   const recordError: AnalyticsService["Service"]["recordError"] = Effect.fn(
     "AnalyticsService.recordError",
   )(function* (report) {
+    if (isOutboundTelemetryDisabled()) return false;
     if ((yield* sendingTier) !== "full") return false;
     const appFrames = report.appFrames ?? [];
     const errorTag = scrubErrorTag(report.errorTag);
@@ -579,6 +585,7 @@ export const make = Effect.gen(function* () {
   const recordOwners: AnalyticsService["Service"]["recordOwners"] = Effect.fn(
     "AnalyticsService.recordOwners",
   )(function* (owners, observedBy) {
+    if (isOutboundTelemetryDisabled()) return;
     // An owner refused now stays unrecorded, so it is sent when it is next observed.
     if ((yield* sendingTier) === "off") return;
     yield* Effect.forEach(

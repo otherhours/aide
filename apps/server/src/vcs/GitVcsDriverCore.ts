@@ -699,6 +699,43 @@ export const gitVersionAtLeast = (versionOutput: string, minor: number): boolean
   return major > 2 || (major === 2 && Number(match[2]) >= minor);
 };
 
+const UNTRACKED_LINE_COUNT_MAX_BYTES = 2 * 1024 * 1024;
+
+function countTextLinesFromBytes(bytes: Uint8Array): number {
+  if (bytes.length === 0) return 0;
+  let newlines = 0;
+  for (let i = 0; i < bytes.length; i += 1) {
+    const byte = bytes[i]!;
+    if (byte === 0) return 0;
+    if (byte === 0x0a) newlines += 1;
+  }
+  return bytes[bytes.length - 1] === 0x0a ? newlines : newlines + 1;
+}
+
+function formatGitDiffPath(relPath: string): string {
+  const needsQuote = /[\s"\\]/.test(relPath) || /[^\x20-\x7e]/.test(relPath);
+  if (!needsQuote) return relPath;
+  const escaped = relPath
+    .replaceAll("\\", "\\\\")
+    .replaceAll('"', '\\"')
+    .replaceAll("\t", "\\t")
+    .replaceAll("\n", "\\n")
+    .replaceAll("\r", "\\r");
+  return `"${escaped}"`;
+}
+
+function normalizeNoIndexNewFilePatch(rawPatch: string, relPath: string): string {
+  const lines = rawPatch.split("\n");
+  const quoted = formatGitDiffPath(relPath);
+  const plusLine = lines.find((line) => line.startsWith("+++ "));
+  const dstPath = plusLine ? plusLine.slice(4) : `b/${quoted}`;
+  const srcPath = dstPath.startsWith("b/") ? `a/${dstPath.slice(2)}` : `a/${quoted}`;
+  if (lines[0]?.startsWith("diff --git ")) {
+    lines[0] = `diff --git ${srcPath} ${dstPath}`;
+  }
+  return lines.join("\n");
+}
+
 function commitPathspecs(filePaths: readonly string[], fromStdin: boolean) {
   // Status paths are repository-relative, while cwd can be a subdirectory.
   const pathspecs = filePaths.map((file) => `:(top,literal)${file}`);
@@ -5762,6 +5799,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     // Status numstat has no change types. A staged deletion stays deleted even when
     // an untracked file appears at the same path before the UTF-16 read.
     const stagedDeletions = new Set<string>();
+    const stagedPaths = new Set<string>();
     const untrackedRoots: string[] = [];
 
     const statusRecords = statusStdout.split("\0");
@@ -5810,6 +5848,9 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         if (pathValue) {
           changedFilesWithoutNumstat.add(pathValue);
           if (line.startsWith("1 D")) stagedDeletions.add(pathValue);
+          if ((line.startsWith("1 ") || line.startsWith("2 ")) && line[2] !== ".") {
+            stagedPaths.add(pathValue);
+          }
           if (line.startsWith("? ")) untrackedRoots.push(pathValue);
         }
         // A rename record is followed by its original path as a separate record. Listing it
@@ -5819,6 +5860,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           if (originalPath) {
             changedFilesWithoutNumstat.add(originalPath);
             if (line.startsWith("2 R")) stagedDeletions.add(originalPath);
+            if (line[2] !== ".") stagedPaths.add(originalPath);
           }
         }
       }
@@ -5909,12 +5951,46 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       fileStatMap.set(entry.path, stat);
     }
 
+    // `git diff-index --numstat` skips untracked files, leaving them at +0 / -0.
+    // Count lines directly for bounded non-binary untracked text files.
+    if (includeNumstat && untrackedRoots.length > 0 && repositoryPaths?.worktreeRoot) {
+      const untrackedRoot = repositoryPaths.worktreeRoot;
+      const expandedUntracked = yield* Effect.forEach(
+        untrackedRoots.slice(0, 200),
+        (entry) =>
+          entry.endsWith("/")
+            ? listUntrackedReviewPaths(untrackedRoot, [`:(top,literal)${entry}`], true).pipe(
+                Effect.orElseSucceed(() => [] as string[]),
+              )
+            : Effect.succeed([entry]),
+        { concurrency: 4 },
+      ).pipe(Effect.map((groups) => groups.flat().slice(0, 200)));
+      const counts = yield* Effect.forEach(
+        expandedUntracked,
+        (relPath) =>
+          countUntrackedTextLines(untrackedRoot, relPath).pipe(
+            Effect.map((lines) => [relPath, lines] as const),
+          ),
+        { concurrency: 8 },
+      );
+      for (const [relPath, lines] of counts) {
+        if (!fileStatMap.has(relPath)) {
+          fileStatMap.set(relPath, { insertions: lines, deletions: 0 });
+        }
+      }
+    }
+
     let insertions = 0;
     let deletions = 0;
     const files = Array.from(fileStatMap.entries()).map(([filePath, stat]) => {
       insertions += stat.insertions;
       deletions += stat.deletions;
-      return { path: filePath, insertions: stat.insertions, deletions: stat.deletions };
+      return {
+        path: filePath,
+        insertions: stat.insertions,
+        deletions: stat.deletions,
+        ...(stagedPaths.has(filePath) ? { staged: true } : {}),
+      };
     });
 
     const isDefaultBranch = isDefaultRefName(refName, defaultBranch);
@@ -5973,7 +6049,12 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
 
     for (const filePath of changedFilesWithoutNumstat) {
       if (fileStatMap.has(filePath)) continue;
-      files.push({ path: filePath, insertions: 0, deletions: 0 });
+      files.push({
+        path: filePath,
+        insertions: 0,
+        deletions: 0,
+        ...(stagedPaths.has(filePath) ? { staged: true } : {}),
+      });
     }
     files.sort((a, b) => a.path.localeCompare(b.path));
 
@@ -6153,6 +6234,19 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       },
       { concurrency: 4 },
     ).pipe(Effect.map((paths) => paths.flat()));
+
+  const countUntrackedTextLines = Effect.fn("countUntrackedTextLines")(
+    function* (root: string, relPath: string) {
+      const target = path.resolve(root, relPath);
+      const info = yield* fileSystem.stat(target);
+      if (info.type !== "File" || Number(info.size) > UNTRACKED_LINE_COUNT_MAX_BYTES) {
+        return 0;
+      }
+      const bytes = yield* fileSystem.readFile(target);
+      return countTextLinesFromBytes(bytes);
+    },
+    Effect.orElseSucceed(() => 0),
+  );
 
   const stageCommitChanges = Effect.fnUntraced(function* (
     cwd: string,
@@ -8763,8 +8857,14 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       input.commitSha === undefined &&
       input.file?.sourceKind !== "commit" &&
       sourceKind !== "working-tree" &&
+      sourceKind !== "unstaged" &&
+      sourceKind !== "staged" &&
       previewMergeBase === undefined;
-    const reusesTracked = input.file === undefined && input.commitSha === undefined;
+    const reusesTracked =
+      input.file === undefined &&
+      input.commitSha === undefined &&
+      sourceKind !== "unstaged" &&
+      sourceKind !== "staged";
     const tracked = reusesTracked ? yield* takeTrackedReviewPreview(input) : undefined;
     const repository =
       tracked?.repository ??
@@ -9837,6 +9937,199 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       };
     }
 
+    if (sourceKind === "staged") {
+      const submoduleConfigArgs = yield* readReviewSubmoduleConfigArgs(cwd);
+      const diffArgs = [
+        ...submoduleConfigArgs,
+        ...REVIEW_DIFF_ARGS,
+        "--cached",
+        ...(input.ignoreWhitespace ? ["--ignore-all-space"] : []),
+      ];
+      const readStagedStat = (ref: string) =>
+        executeGit(
+          "GitVcsDriver.getReviewDiffPreview.stagedStat",
+          cwd,
+          [...diffArgs, "--raw", "--no-abbrev", "--numstat", "-z", ref, "--", ...pathArgs],
+          { allowNonZeroExit: true, maxOutputBytes: REVIEW_METADATA_MAX_OUTPUT_BYTES },
+        );
+      let statResult = yield* readStagedStat("HEAD");
+      let ref = "HEAD";
+      if (statResult.exitCode !== 0 && isUnbornHeadStderr(statResult.stderr)) {
+        ref = yield* readEmptyTreeHash(cwd);
+        statResult = yield* readStagedStat(ref);
+      }
+      if (statResult.exitCode !== 0) {
+        return yield* new GitCommandError({
+          operation: "GitVcsDriver.getReviewDiffPreview.stagedStat",
+          cwd,
+          command: "git diff --cached --numstat",
+          detail: statResult.stderr.trim() || "Could not read staged diff statistics.",
+          exitCode: statResult.exitCode,
+        });
+      }
+      const parsed = parseReviewNumstatWithMeta(statResult.stdout);
+      const files = yield* attachFileFingerprints(parsed, { comparesWorktree: false });
+      const patch =
+        input.metadataOnly && !input.file
+          ? { stdout: "", stdoutTruncated: false }
+          : yield* executeGit(
+              "GitVcsDriver.getReviewDiffPreview.stagedPatch",
+              cwd,
+              [...diffArgs, ...patchArgs, ref, "--", ...pathArgs],
+              { maxOutputBytes: patchLimit, appendTruncationMarker: true },
+            ).pipe(Effect.map(finishPatch));
+      const rendered = yield* renderReview(parsed, files, patch);
+      const diffHash = yield* hashReviewDiff(cwd, rendered.stdout, rendered.files);
+      return {
+        cwd: input.cwd,
+        generatedAt: yield* DateTime.now,
+        sources: [
+          {
+            id: "staged",
+            kind: "staged" as const,
+            title: "Staged",
+            baseRef: "HEAD",
+            headRef: null,
+            diff: rendered.stdout,
+            files: rendered.files,
+            diffHash,
+            truncated: rendered.stdoutTruncated,
+            ...(input.metadataOnly && !input.file ? { patchesDeferred: true } : {}),
+          },
+        ],
+      };
+    }
+
+    if (sourceKind === "unstaged") {
+      const submoduleConfigArgs = yield* readReviewSubmoduleConfigArgs(cwd);
+      const diffArgs = [
+        ...submoduleConfigArgs,
+        ...REVIEW_DIFF_ARGS,
+        ...(input.ignoreWhitespace ? ["--ignore-all-space"] : []),
+      ];
+      const includeTracked = untracked === undefined;
+      const trackedStat = includeTracked
+        ? yield* executeGit(
+            "GitVcsDriver.getReviewDiffPreview.unstagedStat",
+            cwd,
+            [...diffArgs, "--raw", "--no-abbrev", "--numstat", "-z", "--", ...pathArgs],
+            { maxOutputBytes: REVIEW_METADATA_MAX_OUTPUT_BYTES },
+          )
+        : null;
+      const parsed = trackedStat
+        ? parseReviewNumstatWithMeta(trackedStat.stdout)
+        : parseReviewNumstatWithMeta("");
+      const trackedFiles = trackedStat
+        ? yield* attachFileFingerprints(parsed, { comparesWorktree: true })
+        : [];
+      const trackedPatch =
+        trackedStat && !(input.metadataOnly && !input.file)
+          ? yield* executeGit(
+              "GitVcsDriver.getReviewDiffPreview.unstagedPatch",
+              cwd,
+              [...diffArgs, ...patchArgs, "--", ...pathArgs],
+              { maxOutputBytes: patchLimit, appendTruncationMarker: true },
+            ).pipe(Effect.map(finishPatch))
+          : { stdout: "", stdoutTruncated: false };
+      const trackedRendered = yield* renderReview(parsed, trackedFiles, trackedPatch);
+
+      const untrackedPaths = input.trackedOnly
+        ? []
+        : (
+            untracked ??
+            (yield* listUntrackedReviewPaths(repository.worktreeRoot, pathArgs, true).pipe(
+              Effect.orElseSucceed(() => [] as string[]),
+            ))
+          )
+            .filter(
+              (candidate) =>
+                !candidate.endsWith("/") &&
+                !isNulFile(candidate, hostPlatform) &&
+                (group.length === 0 || group.some((file) => file.path === candidate)),
+            )
+            .slice(0, REVIEW_UNTRACKED_MAX_FILES);
+
+      const untrackedFiles: ReviewDiffFileStat[] = [];
+      let untrackedDiff = "";
+      let untrackedTruncated = false;
+      let remainingBytes = Math.max(0, patchLimit - Buffer.byteLength(trackedRendered.stdout));
+      const wantPatch = !(input.metadataOnly && !input.file);
+      for (const relPath of untrackedPaths) {
+        const lineCount = yield* countUntrackedTextLines(repository.worktreeRoot, relPath);
+        const fingerprint = yield* fileSystem
+          .stat(path.resolve(repository.worktreeRoot, relPath))
+          .pipe(
+            Effect.map(
+              (info) =>
+                `untracked:${String(info.size)}:${String(Option.getOrUndefined(info.mtime)?.getTime() ?? 0)}`,
+            ),
+            Effect.orElseSucceed(() => undefined),
+          );
+        untrackedFiles.push({
+          path: relPath,
+          previousPath: null,
+          changeType: "new",
+          additions: lineCount,
+          deletions: 0,
+          ...(fingerprint ? { fingerprint } : {}),
+        });
+        if (!wantPatch || remainingBytes <= 0) {
+          if (wantPatch && remainingBytes <= 0) untrackedTruncated = true;
+          continue;
+        }
+        const noIndex = yield* executeGit(
+          "GitVcsDriver.getReviewDiffPreview.untrackedPatch",
+          repository.worktreeRoot,
+          [
+            ...WORKSPACE_GIT_HARDENED_CONFIG_ARGS,
+            "-c",
+            "diff.suppressBlankEmpty=false",
+            "diff",
+            "--no-index",
+            "--no-color",
+            "--no-ext-diff",
+            "--no-textconv",
+            ...PATCH_RENDER_PREFIX_ARGS,
+            ...(input.ignoreWhitespace ? ["--ignore-all-space"] : []),
+            "--",
+            "/dev/null",
+            relPath,
+          ],
+          { allowNonZeroExit: true, maxOutputBytes: remainingBytes, appendTruncationMarker: true },
+        );
+        if (noIndex.stdout) {
+          const normalized = normalizeNoIndexNewFilePatch(noIndex.stdout, relPath);
+          untrackedDiff += normalized;
+          remainingBytes -= Buffer.byteLength(normalized);
+        }
+        if (noIndex.stdoutTruncated) untrackedTruncated = true;
+      }
+
+      const combinedFiles = [...trackedRendered.files, ...untrackedFiles].sort((left, right) =>
+        left.path < right.path ? -1 : left.path > right.path ? 1 : 0,
+      );
+      const combinedDiff = trackedRendered.stdout + untrackedDiff;
+      const diffHash = yield* hashReviewDiff(cwd, combinedDiff, combinedFiles);
+      return {
+        cwd: input.cwd,
+        generatedAt: yield* DateTime.now,
+        sources: [
+          {
+            id: "unstaged",
+            kind: "unstaged" as const,
+            title: "Unstaged",
+            baseRef: "HEAD",
+            headRef: null,
+            diff: combinedDiff,
+            files: combinedFiles,
+            diffHash,
+            truncated: trackedRendered.stdoutTruncated || untrackedTruncated,
+            ...(input.metadataOnly && !input.file ? { patchesDeferred: true } : {}),
+          },
+        ],
+      };
+    }
+
     const dirtyRef = sourceKind === "branch-range" ? null : "HEAD";
     const [review, submoduleConfigArgs] = yield* Effect.all(
       [
@@ -10195,7 +10488,9 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     if (repository === null || reviewPathspecs(files).join(" ").length > 8_000) {
       return { ...answer, sources: [] };
     }
-    if (sourceKind === "commit") return { ...answer, sources: yield* readParts([{ files }]) };
+    if (sourceKind === "commit" || sourceKind === "staged") {
+      return { ...answer, sources: yield* readParts([{ files }]) };
+    }
     const others = files.filter((file) => file.previousPath === null);
     const maybeUntracked = others.filter((file) => file.changeType !== "change");
     const listed =
@@ -10228,6 +10523,101 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     return files === undefined
       ? yield* readReviewDiffPreview(input)
       : yield* readReviewFileGroup(input, files);
+  });
+
+  const stageReviewFiles: GitVcsDriver.GitVcsDriver["Service"]["stageReviewFiles"] = Effect.fn(
+    "stageReviewFiles",
+  )(function* (input) {
+    if (!input.all && input.filePaths.length === 0) {
+      return { cwd: input.cwd };
+    }
+    const fromStdin = input.all ? false : yield* supportsPathspecFromFile(input.cwd);
+    const selection = input.all
+      ? { args: ["--", ":(top)"], stdin: undefined }
+      : commitPathspecs(input.filePaths, fromStdin);
+    if (input.mode === "stage") {
+      const args = input.all ? ["add", "-A"] : ["add", "-A", ...selection.args];
+      const result = yield* executeGit("GitVcsDriver.stageReviewFiles.stage", input.cwd, args, {
+        allowNonZeroExit: true,
+        stdin: selection.stdin,
+      });
+      if (result.exitCode !== 0) {
+        return yield* new GitCommandError({
+          operation: "GitVcsDriver.stageReviewFiles.stage",
+          cwd: input.cwd,
+          command: "git add",
+          detail: result.stderr.trim() || "Failed to stage files.",
+          exitCode: result.exitCode,
+        });
+      }
+      return { cwd: input.cwd };
+    }
+    const head = yield* executeGit(
+      "GitVcsDriver.stageReviewFiles.head",
+      input.cwd,
+      ["rev-parse", "--verify", "--quiet", "HEAD"],
+      { allowNonZeroExit: true },
+    );
+    const hasHead = head.exitCode === 0;
+    const args = hasHead
+      ? ["restore", "--staged", ...selection.args]
+      : ["rm", "--cached", "-r", "--quiet", ...selection.args];
+    const result = yield* executeGit("GitVcsDriver.stageReviewFiles.unstage", input.cwd, args, {
+      allowNonZeroExit: true,
+      stdin: selection.stdin,
+    });
+    // `git rm --cached -r` exits 128 on an empty unborn index when unstaging all.
+    if (
+      result.exitCode !== 0 &&
+      !(!hasHead && input.all && /did not match any files/i.test(result.stderr))
+    ) {
+      return yield* new GitCommandError({
+        operation: "GitVcsDriver.stageReviewFiles.unstage",
+        cwd: input.cwd,
+        command: hasHead ? "git restore --staged" : "git rm --cached",
+        detail: result.stderr.trim() || "Failed to unstage files.",
+        exitCode: result.exitCode,
+      });
+    }
+    return { cwd: input.cwd };
+  });
+
+  const applyReviewHunk: GitVcsDriver.GitVcsDriver["Service"]["applyReviewHunk"] = Effect.fn(
+    "applyReviewHunk",
+  )(function* (input) {
+    if (/\n(?:GIT binary patch|Binary files )/.test(input.patch)) {
+      return yield* new GitCommandError({
+        operation: "GitVcsDriver.applyReviewHunk",
+        cwd: input.cwd,
+        command: "git apply",
+        detail: "Cannot apply hunk actions to a binary file.",
+      });
+    }
+    const args = [
+      "apply",
+      ...(input.operation === "stage"
+        ? ["--cached"]
+        : input.operation === "unstage"
+          ? ["--cached", "--reverse"]
+          : ["--reverse"]),
+      ...(input.unidiffZero ? ["--unidiff-zero"] : []),
+      "-",
+    ];
+    const stdin = input.patch.endsWith("\n") ? input.patch : `${input.patch}\n`;
+    const result = yield* executeGit("GitVcsDriver.applyReviewHunk", input.cwd, args, {
+      allowNonZeroExit: true,
+      stdin,
+    });
+    if (result.exitCode !== 0) {
+      return yield* new GitCommandError({
+        operation: "GitVcsDriver.applyReviewHunk",
+        cwd: input.cwd,
+        command: `git ${args.slice(0, -1).join(" ")}`,
+        detail: result.stderr.trim() || "git apply failed.",
+        exitCode: result.exitCode,
+      });
+    }
+    return { cwd: input.cwd };
   });
 
   const reviewDiffFileError = (
@@ -13253,6 +13643,8 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       );
     }),
     getReviewDiffFileContents,
+    stageReviewFiles,
+    applyReviewHunk,
     readConfigValue,
     readBranchBase,
     resolveBranchName,

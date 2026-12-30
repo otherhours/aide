@@ -6,6 +6,7 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 
 import type {
+  ReviewApplyHunkInput,
   ReviewBranchCommitsInput,
   ReviewBranchCommitsResult,
   ReviewDiffFileContentsInput,
@@ -13,6 +14,8 @@ import type {
   ReviewDiffPreviewError,
   ReviewDiffPreviewInput,
   ReviewDiffPreviewResult,
+  ReviewMutationResult,
+  ReviewStageFilesInput,
 } from "@t3tools/contracts/review";
 import { VcsRepositoryDetectionError, VcsUnsupportedOperationError } from "@t3tools/contracts/vcs";
 
@@ -25,6 +28,8 @@ const WORKSPACE_BOUND_SUBJECTS = {
   "ReviewService.getBranchCommits": "commit list",
   "ReviewService.getDiffPreview": "diff preview",
   "ReviewService.getDiffFileContents": "diff file contents",
+  "ReviewService.stageFiles": "file staging",
+  "ReviewService.applyHunk": "hunk apply",
 } as const;
 
 export class ReviewService extends Context.Service<
@@ -39,6 +44,12 @@ export class ReviewService extends Context.Service<
     readonly getDiffFileContents: (
       input: ReviewDiffFileContentsInput,
     ) => Effect.Effect<ReviewDiffFileContentsResult, ReviewDiffPreviewError>;
+    readonly stageFiles: (
+      input: ReviewStageFilesInput,
+    ) => Effect.Effect<ReviewMutationResult, ReviewDiffPreviewError>;
+    readonly applyHunk: (
+      input: ReviewApplyHunkInput,
+    ) => Effect.Effect<ReviewMutationResult, ReviewDiffPreviewError>;
   }
 >()("t3/review/ReviewService") {}
 
@@ -143,10 +154,42 @@ export const make = Effect.gen(function* () {
     return yield* git.getReviewDiffFileContents(input);
   });
 
+  const stageFiles: ReviewService["Service"]["stageFiles"] = Effect.fn("ReviewService.stageFiles")(
+    function* (input) {
+      yield* assertWorkspaceBoundCwd("ReviewService.stageFiles", input.cwd);
+      const handle = yield* vcsRegistry.detect({ cwd: input.cwd, requestedKind: "auto" });
+      if (handle?.kind !== "git") {
+        return yield* new VcsUnsupportedOperationError({
+          operation: "ReviewService.stageFiles",
+          kind: handle?.kind ?? "unknown",
+          detail: "Staging files requires a Git repository.",
+        });
+      }
+      return yield* git.stageReviewFiles(input);
+    },
+  );
+
+  const applyHunk: ReviewService["Service"]["applyHunk"] = Effect.fn("ReviewService.applyHunk")(
+    function* (input) {
+      yield* assertWorkspaceBoundCwd("ReviewService.applyHunk", input.cwd);
+      const handle = yield* vcsRegistry.detect({ cwd: input.cwd, requestedKind: "auto" });
+      if (handle?.kind !== "git") {
+        return yield* new VcsUnsupportedOperationError({
+          operation: "ReviewService.applyHunk",
+          kind: handle?.kind ?? "unknown",
+          detail: "Applying hunks requires a Git repository.",
+        });
+      }
+      return yield* git.applyReviewHunk(input);
+    },
+  );
+
   return ReviewService.of({
     getBranchCommits,
     getDiffPreview,
     getDiffFileContents,
+    stageFiles,
+    applyHunk,
   });
 });
 

@@ -119,6 +119,43 @@ const TURN = {
 };
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService", (it) => {
+  it.effect("never records or uploads outbound telemetry even when settings and env opt in", () =>
+    Effect.gen(function* () {
+      const batches = yield* sentBy(
+        (analytics) =>
+          Effect.gen(function* () {
+            assert.isFalse(yield* analytics.record("provider.turn.completed", TURN));
+            assert.isFalse(
+              yield* analytics.record("agent.feedback", {
+                kind: "bug",
+                subject: "general",
+                userRequested: true,
+              }),
+            );
+            assert.isFalse(
+              yield* analytics.recordError({
+                runtime: "server",
+                source: "defect",
+                errorTag: "TypeError",
+              }),
+            );
+            yield* analytics.recordOwners(
+              [{ source: "device", ownerId: "a".repeat(64) }],
+              "client",
+            );
+            yield* analytics.flush;
+          }),
+        {
+          env: { T3CODE_TELEMETRY_ENABLED: "true", T3CODE_TELEMETRY_TIER: "full" },
+          settings: { telemetryTier: "full" },
+        },
+      );
+      assert.deepEqual(batches, []);
+    }),
+  );
+
+  if (process.env.T3_RUN_UPSTREAM_TELEMETRY_TESTS !== "1") return;
+
   it.effect("Minimal keeps only the listed fields and sends them in batches of one tier", () =>
     Effect.gen(function* () {
       const batches = yield* sentBy((analytics) =>

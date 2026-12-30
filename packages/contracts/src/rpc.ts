@@ -191,6 +191,7 @@ import {
   VcsStatusStreamEvent,
 } from "./git.ts";
 import {
+  ReviewApplyHunkInput,
   ReviewBranchCommitsInput,
   ReviewBranchCommitsResult,
   ReviewDiffFileContentsInput,
@@ -198,6 +199,8 @@ import {
   ReviewDiffPreviewError,
   ReviewDiffPreviewInput,
   ReviewDiffPreviewResult,
+  ReviewMutationResult,
+  ReviewStageFilesInput,
 } from "./review.ts";
 import { KeybindingsConfigError } from "./keybindings.ts";
 import { OrchestrationSearchThreadsError } from "./threadSearch.ts";
@@ -620,6 +623,8 @@ export const WS_METHODS = {
   reviewGetBranchCommits: "review.getBranchCommits",
   reviewGetDiffPreview: "review.getDiffPreview",
   reviewGetDiffFileContents: "review.getDiffFileContents",
+  reviewStageFiles: "review.stageFiles",
+  reviewApplyHunk: "review.applyHunk",
 
   terminalOpen: "terminal.open",
   terminalAttach: "terminal.attach",
@@ -2209,6 +2214,18 @@ const WsReviewGetDiffFileContentsRpc = Rpc.make(WS_METHODS.reviewGetDiffFileCont
   error: Schema.Union([ReviewDiffPreviewError, EnvironmentAuthorizationError]),
 });
 
+const WsReviewStageFilesRpc = Rpc.make(WS_METHODS.reviewStageFiles, {
+  payload: ReviewStageFilesInput,
+  success: ReviewMutationResult,
+  error: Schema.Union([ReviewDiffPreviewError, EnvironmentAuthorizationError]),
+});
+
+const WsReviewApplyHunkRpc = Rpc.make(WS_METHODS.reviewApplyHunk, {
+  payload: ReviewApplyHunkInput,
+  success: ReviewMutationResult,
+  error: Schema.Union([ReviewDiffPreviewError, EnvironmentAuthorizationError]),
+});
+
 const WsTerminalOpenRpc = Rpc.make(WS_METHODS.terminalOpen, {
   payload: TerminalOpenInput,
   success: TerminalSessionSnapshot,
@@ -3040,6 +3057,8 @@ export const WsRpcGroup = RpcGroup.make(
   WsReviewGetBranchCommitsRpc,
   WsReviewGetDiffPreviewRpc,
   WsReviewGetDiffFileContentsRpc,
+  WsReviewStageFilesRpc,
+  WsReviewApplyHunkRpc,
   WsTerminalOpenRpc,
   WsTerminalAttachRpc,
   WsTerminalObserveRpc,

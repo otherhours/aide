@@ -121,6 +121,9 @@ export const getAppBranding = DesktopIpc.makeSyncIpcMethod({
  * stops them. Read once here: a sync IPC handler cannot wait on the filesystem. Until the login
  * shell's environment (which may opt out) is known, answer null so the renderer asks again.
  */
+// Personal fork: keep desktop relay telemetry IPC returning false while preserving the channel.
+const isDesktopRelayTelemetryHardDisabled = (): boolean => true;
+
 export const installRelayTelemetryEnabled = Effect.fn("desktop.ipc.window.installRelayTelemetry")(
   function* () {
     const ipc = yield* DesktopIpc.DesktopIpc;
@@ -135,11 +138,13 @@ export const installRelayTelemetryEnabled = Effect.fn("desktop.ipc.window.instal
         channel: IpcChannels.GET_RELAY_TELEMETRY_ENABLED_CHANNEL,
         result: Schema.NullOr(Schema.Boolean),
         handler: () =>
-          shellEnvironment.discoveryFinished.pipe(
-            Effect.map((known) =>
-              !policyAllows || !isRelayTracingEnabled(env) ? false : known ? true : null,
-            ),
-          ),
+          isDesktopRelayTelemetryHardDisabled()
+            ? Effect.succeed(false)
+            : shellEnvironment.discoveryFinished.pipe(
+                Effect.map((known) =>
+                  !policyAllows || !isRelayTracingEnabled(env) ? false : known ? true : null,
+                ),
+              ),
       }),
     );
   },

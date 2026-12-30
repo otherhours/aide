@@ -7517,7 +7517,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const status = yield* driver.statusDetails(nestedCwd);
 
         assert.deepEqual(status.workingTree.files, [
-          { path: "nested/new.txt", insertions: 0, deletions: 0 },
+          { path: "nested/new.txt", insertions: 1, deletions: 0 },
           { path: "nested/tracked.txt", insertions: 1, deletions: 0 },
           { path: "README.md", insertions: 1, deletions: 0 },
         ]);
@@ -13275,3 +13275,136 @@ it.effect("PR discovery follows HEAD and remote defaults without scanning the in
     }),
   ).pipe(Effect.provide(layerTest)),
 );
+
+describe("interactive review staging and hunks", () => {
+  it.effect(
+    "stages and unstages files with spaces/special chars and counts untracked text lines",
+    () =>
+      Effect.scoped(
+        Effect.gen(function* () {
+          const driver = yield* makeGitVcsDriverCore();
+          const cwd = yield* makeTmpDir();
+          yield* initRepoWithCommit(cwd);
+          const specialPath = "dir with spaces/file (1) [ok].txt";
+          yield* writeTextFile(cwd, specialPath, "alpha\nbeta\ngamma\n");
+
+          const statusBefore = yield* driver.statusDetails(cwd);
+          assert.deepInclude(statusBefore.workingTree.files, {
+            path: specialPath,
+            insertions: 3,
+            deletions: 0,
+          });
+
+          const unstagedBefore = yield* driver.getReviewDiffPreview({
+            cwd,
+            sourceKind: "unstaged",
+          });
+          const unstagedSource = unstagedBefore.sources.find(
+            (source) => source.kind === "unstaged",
+          );
+          assert.isDefined(unstagedSource);
+          assert.deepInclude(unstagedSource?.files?.[0], {
+            path: specialPath,
+            changeType: "new",
+            additions: 3,
+            deletions: 0,
+          });
+          assert.include(unstagedSource?.diff ?? "", "+alpha");
+
+          yield* driver.stageReviewFiles({ cwd, mode: "stage", filePaths: [specialPath] });
+          const statusStaged = yield* driver.statusDetails(cwd);
+          assert.isTrue(
+            statusStaged.workingTree.files.some((file) => file.path === specialPath && file.staged),
+          );
+          const stagedPreview = yield* driver.getReviewDiffPreview({ cwd, sourceKind: "staged" });
+          const stagedFiles = stagedPreview.sources[0]?.files ?? [];
+          assert.equal(stagedFiles.length, 1);
+          assert.equal(stagedFiles[0]?.path, specialPath);
+
+          yield* driver.stageReviewFiles({ cwd, mode: "unstage", filePaths: [specialPath] });
+          const stagedAfter = yield* driver.getReviewDiffPreview({ cwd, sourceKind: "staged" });
+          assert.isEmpty(stagedAfter.sources[0]?.files ?? []);
+        }),
+      ).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("stages one hunk out of two in the same file, then unstages and reverts cleanly", () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const driver = yield* makeGitVcsDriverCore();
+        const cwd = yield* makeTmpDir();
+        yield* initRepoWithCommit(cwd);
+        const original =
+          Array.from({ length: 24 }, (_, idx) => `line ${idx + 1}`).join("\n") + "\n";
+        yield* writeTextFile(cwd, "multi.txt", original);
+        yield* git(cwd, ["add", "multi.txt"]);
+        yield* git(cwd, ["commit", "-m", "add multi.txt"]);
+
+        const edited = original.replace("line 2\n", "LINE 2\n").replace("line 22\n", "LINE 22\n");
+        yield* writeTextFile(cwd, "multi.txt", edited);
+
+        const unstaged = yield* driver.getReviewDiffPreview({ cwd, sourceKind: "unstaged" });
+        const diff = unstaged.sources[0]?.diff ?? "";
+        const firstHunkStart = diff.indexOf("@@ ");
+        const secondHunkStart = diff.indexOf("@@ ", firstHunkStart + 3);
+        assert.isAbove(firstHunkStart, 0);
+        assert.isAbove(secondHunkStart, firstHunkStart);
+        const header = diff.slice(0, firstHunkStart);
+        const firstHunkPatch = header + diff.slice(firstHunkStart, secondHunkStart);
+        const secondHunkPatch = header + diff.slice(secondHunkStart);
+
+        yield* driver.applyReviewHunk({ cwd, operation: "stage", patch: firstHunkPatch });
+        const staged = yield* driver.getReviewDiffPreview({ cwd, sourceKind: "staged" });
+        assert.include(staged.sources[0]?.diff ?? "", "+LINE 2\n");
+        assert.notInclude(staged.sources[0]?.diff ?? "", "+LINE 22\n");
+
+        const remaining = yield* driver.getReviewDiffPreview({ cwd, sourceKind: "unstaged" });
+        assert.notInclude(remaining.sources[0]?.diff ?? "", "+LINE 2\n");
+        assert.include(remaining.sources[0]?.diff ?? "", "+LINE 22\n");
+
+        yield* driver.applyReviewHunk({ cwd, operation: "revert", patch: secondHunkPatch });
+        const afterRevert = yield* driver.getReviewDiffPreview({ cwd, sourceKind: "unstaged" });
+        assert.isEmpty(afterRevert.sources[0]?.files ?? []);
+
+        yield* driver.applyReviewHunk({ cwd, operation: "unstage", patch: firstHunkPatch });
+        const stagedFinal = yield* driver.getReviewDiffPreview({ cwd, sourceKind: "staged" });
+        assert.isEmpty(stagedFinal.sources[0]?.files ?? []);
+      }),
+    ).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("rejects binary hunk apply cleanly", () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const driver = yield* makeGitVcsDriverCore();
+        const cwd = yield* makeTmpDir();
+        yield* initRepoWithCommit(cwd);
+        const binaryPatch = [
+          "diff --git a/img.png b/img.png",
+          "index 1111111..2222222 100644",
+          "Binary files a/img.png and b/img.png differ",
+          "",
+        ].join("\n");
+        const error = yield* Effect.flip(
+          driver.applyReviewHunk({ cwd, operation: "stage", patch: binaryPatch }),
+        );
+        assert.include(error.detail, "binary");
+      }),
+    ).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("handles unstaging on an unborn HEAD without failing", () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const driver = yield* makeGitVcsDriverCore();
+        const cwd = yield* makeTmpDir();
+        yield* git(cwd, ["init"]);
+        yield* writeTextFile(cwd, "first.txt", "hello\n");
+        yield* driver.stageReviewFiles({ cwd, mode: "stage", filePaths: ["first.txt"] });
+        yield* driver.stageReviewFiles({ cwd, mode: "unstage", filePaths: ["first.txt"] });
+        const staged = yield* driver.getReviewDiffPreview({ cwd, sourceKind: "staged" });
+        assert.isEmpty(staged.sources[0]?.files ?? []);
+      }),
+    ).pipe(Effect.provide(layerTest)),
+  );
+});

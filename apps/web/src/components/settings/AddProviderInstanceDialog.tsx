@@ -38,6 +38,7 @@ import {
   useEnvironmentSettings,
   usePersistEnvironmentProviderInstanceMutation,
 } from "../../hooks/useSettings";
+import { isPersonalDriverAllowed } from "../../lib/personalAllowlist";
 import { cn } from "../../lib/utils";
 import { useManagedPolicy } from "../../state/managedPolicy";
 import { providersIgnoringCheckedAtAtom } from "../../state/server";
@@ -300,10 +301,14 @@ export function AddProviderInstanceDialog({
   const serverProviders = useAtomValue(providersIgnoringCheckedAtAtom(environmentId));
   // Drivers the administrator's policy leaves out are not offered at all.
   const managedPolicy = useManagedPolicy(environmentId);
-  const options = PROVIDER_OPTIONS.filter((option) =>
-    isManagedDriverAllowed(managedPolicy, option.driverKind),
+  const options = PROVIDER_OPTIONS.filter(
+    (option) =>
+      isPersonalDriverAllowed(option.driverKind) &&
+      isManagedDriverAllowed(managedPolicy, option.driverKind),
   );
-  const agentsAllowed = isManagedDriverAllowed(managedPolicy, ACP_DRIVER_KIND);
+  const agentsAllowed =
+    isPersonalDriverAllowed(ACP_DRIVER_KIND) &&
+    isManagedDriverAllowed(managedPolicy, ACP_DRIVER_KIND);
   const addedDrivers = new Set<string>(
     deriveProviderInstanceRows(settings, serverProviders).map((row) => row.driver),
   );

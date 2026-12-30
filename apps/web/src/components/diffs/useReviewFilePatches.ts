@@ -204,8 +204,15 @@ export function useReviewFilePatches({
       ] as const;
     }),
   );
+  const rawPatchesByPath = new Map<string, string>();
+  for (const [index, file] of files.entries()) {
+    const patch = patches.get(index);
+    const value = patch && Option.getOrUndefined(AsyncResult.value(patch));
+    if (value?.source.diff) rawPatchesByPath.set(file.path, value.source.diff);
+  }
   return {
     fileStates,
+    rawPatchesByPath,
     isPending:
       enabled &&
       [...livePatches.values()].some((patch) => patch._tag === "Initial" || patch.waiting),

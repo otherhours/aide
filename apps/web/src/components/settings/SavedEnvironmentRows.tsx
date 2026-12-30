@@ -677,6 +677,9 @@ function T3ConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | 
   );
 }
 
+// Personal fork: keep the Publish agent activity row hidden in desktop/web Settings.
+const isPublishActivityRowVisible = (): boolean => false;
+
 function ConfiguredCloudLinkRow({
   environmentId,
   canManageRelay,
@@ -916,7 +919,7 @@ function ConfiguredCloudLinkRow({
           description={gt`Run \`t3 connect link\` on the host, then restart T3 Code there.`}
         />
       )}
-      {signedOut && showSwitch ? null : (
+      {signedOut && showSwitch ? null : isPublishActivityRowVisible() ? (
         <SettingsRow
           title={setting("publish-agent-activity").title}
           description={
@@ -939,7 +942,7 @@ function ConfiguredCloudLinkRow({
             )
           }
         />
-      )}
+      ) : null}
       {managedTunnelActive && !signedOut ? (
         <SettingsRow
           title={setting("hold-webhooks-while-offline").title}

@@ -99,6 +99,9 @@ const SEARCH_IDS = {
   webhooks: "hold-webhooks-while-offline",
 } as const satisfies Record<AccessSettingId, string>;
 
+const isPersonalHiddenAccessSetting = (id: AccessSettingId): boolean =>
+  id === "tunnel" || id === "activity";
+
 /** Switches that write to every environment at once, and what this client may do on each. */
 export function AccessSettingsSection() {
   const gt = useGT();
@@ -126,6 +129,7 @@ export function AccessSettingsSection() {
           description={gt`A change applies to every environment that is connected and allows it.`}
         >
           {ACCESS_SETTINGS.map(({ id }) => {
+            if (isPersonalHiddenAccessSetting(id)) return null;
             const { title } = setting(SEARCH_IDS[id]);
             const presence = accessSettingPresence(id, settings);
             if (presence === "hidden") return null;

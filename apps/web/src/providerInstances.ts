@@ -12,6 +12,7 @@ import type {
   ServerProviderModel,
   ServerProviderState,
 } from "@t3tools/contracts/server";
+import { isPersonalDriverAllowed } from "./lib/personalAllowlist";
 import { resolveReportedProviderEnabled, type ServerSettings } from "@t3tools/contracts/settings";
 import {
   isProviderSnapshotHealthy,
@@ -71,7 +72,7 @@ export function isProviderInstancePickerReady(entry: ProviderInstanceEntry): boo
 }
 
 export function isProviderInstancePickerVisible(entry: ProviderInstanceEntry): boolean {
-  return entry.enabled;
+  return entry.enabled && isPersonalDriverAllowed(entry.driverKind);
 }
 
 export function deriveProviderInstanceEntries(

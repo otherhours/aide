@@ -20,7 +20,7 @@ export type ReviewDiffChangeType = typeof ReviewDiffChangeType.Type;
 const ReviewDiffFileInput = Schema.Struct({
   path: Schema.NonEmptyString,
   previousPath: Schema.NullOr(Schema.NonEmptyString),
-  sourceKind: Schema.Literals(["working-tree", "branch-range", "commit"]),
+  sourceKind: Schema.Literals(["working-tree", "unstaged", "staged", "branch-range", "commit"]),
   // The preview's change type; the server still confirms a tracked path before relying on it.
   changeType: Schema.optionalKey(ReviewDiffChangeType),
 });
@@ -35,7 +35,9 @@ export const ReviewDiffPreviewInput = Schema.Struct({
   mergeBase: Schema.optionalKey(ReviewMergeBase),
   commitSha: Schema.optional(TrimmedNonEmptyString),
   ignoreWhitespace: Schema.optionalKey(Schema.Boolean),
-  sourceKind: Schema.optionalKey(Schema.Literals(["working-tree", "branch-range"])),
+  sourceKind: Schema.optionalKey(
+    Schema.Literals(["working-tree", "unstaged", "staged", "branch-range"]),
+  ),
   trackedOnly: Schema.optionalKey(Schema.Boolean),
   /** From a trackedOnly result, so the complete read adds only the untracked files. */
   completionToken: Schema.optionalKey(Schema.String),
@@ -79,6 +81,8 @@ export type ReviewBranchCommitsResult = typeof ReviewBranchCommitsResult.Type;
 
 export const ReviewDiffPreviewSourceKind = Schema.Literals([
   "working-tree",
+  "unstaged",
+  "staged",
   "branch-range",
   "commit",
 ]);
@@ -142,3 +146,24 @@ export type ReviewDiffPreviewResult = typeof ReviewDiffPreviewResult.Type;
 
 export const ReviewDiffPreviewError = Schema.Union([VcsError, GitCommandError]);
 export type ReviewDiffPreviewError = typeof ReviewDiffPreviewError.Type;
+
+export const ReviewStageFilesInput = Schema.Struct({
+  cwd: NonBlankString,
+  mode: Schema.Literals(["stage", "unstage"]),
+  filePaths: Schema.Array(Schema.NonEmptyString),
+  all: Schema.optionalKey(Schema.Boolean),
+});
+export type ReviewStageFilesInput = typeof ReviewStageFilesInput.Type;
+
+export const ReviewApplyHunkInput = Schema.Struct({
+  cwd: NonBlankString,
+  operation: Schema.Literals(["stage", "unstage", "revert"]),
+  patch: Schema.NonEmptyString,
+  unidiffZero: Schema.optionalKey(Schema.Boolean),
+});
+export type ReviewApplyHunkInput = typeof ReviewApplyHunkInput.Type;
+
+export const ReviewMutationResult = Schema.Struct({
+  cwd: NonBlankString,
+});
+export type ReviewMutationResult = typeof ReviewMutationResult.Type;

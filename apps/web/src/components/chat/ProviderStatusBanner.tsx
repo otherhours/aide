@@ -1,6 +1,7 @@
 import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { isPersonalDriverAllowed } from "../../lib/personalAllowlist";
 import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { ServerProvider } from "@t3tools/contracts/server";
@@ -201,7 +202,10 @@ export const ProviderStatusBanner = memo(function ProviderStatusBanner({
     )?.managedPolicy;
     const allowed = (
       appAtomRegistry.get(serverEnvironment.providersValueAtom(environmentId)) ?? []
-    ).filter((provider) => isManagedDriverAllowed(policy, provider.driver));
+    ).filter(
+      (provider) =>
+        isPersonalDriverAllowed(provider.driver) && isManagedDriverAllowed(policy, provider.driver),
+    );
     const instanceId = status.instanceId;
     if (welcomeGuidesInstance(allowed, instanceId)) {
       void navigate({

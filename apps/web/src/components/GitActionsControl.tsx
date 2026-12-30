@@ -1059,6 +1059,7 @@ function CheckoutGitActionsControl({
   const threadToastData = activeThreadRef ? { threadRef: activeThreadRef } : undefined;
   const canCreateFeatureBranch = canWriteSourceControl && (branchFollower?.canFollow() ?? true);
   const [isCommitDialogOpen, setIsCommitDialogOpen] = useState(false);
+  const [needsStagedPreselect, setNeedsStagedPreselect] = useState(false);
   const [dialogCommitMessage, setDialogCommitMessage] = useState("");
   const [excludedFiles, setExcludedFiles] = useState<ReadonlySet<string>>(new Set());
   const failedCommitKey = JSON.stringify([activeEnvironmentId, gitCwd]);
@@ -1181,6 +1182,13 @@ function CheckoutGitActionsControl({
   const commitFilesError = isCommitFilesLoading ? null : rawCommitFilesError;
   const hasCurrentCommitFiles = hasFullCommitFiles && rawCommitFilesError === null;
   const allFiles = hasCurrentCommitFiles ? commitFilesStatus.workingTree.files : [];
+  // Preselect only staged entries when the index already has staged files on a fresh open.
+  if (isCommitDialogOpen && needsStagedPreselect && hasCurrentCommitFiles) {
+    setNeedsStagedPreselect(false);
+    if (allFiles.some((file) => file.staged === true)) {
+      setExcludedFiles(new Set(allFiles.filter((file) => file.staged !== true).map((f) => f.path)));
+    }
+  }
   // Changed-file paths are repository-relative, so they must resolve against
   // the worktree root from the same status snapshot, not the project cwd.
   const workingTreeRoot = commitFilesStatus?.workingTree.rootPath ?? null;
@@ -1453,6 +1461,7 @@ function CheckoutGitActionsControl({
   const closeCommitDialog = () => {
     failedCommits.delete(failedCommitKey);
     setIsCommitDialogOpen(false);
+    setNeedsStagedPreselect(false);
     setDialogCommitMessage("");
     setExcludedFiles(new Set());
     setIsEditingFiles(false);
@@ -1535,6 +1544,7 @@ function CheckoutGitActionsControl({
       );
     }
     setIsEditingFiles(false);
+    setNeedsStagedPreselect(!(saved && !dialogCommitMessage && excludedFiles.size === 0));
     setIsCommitDialogOpen(true);
   };
 

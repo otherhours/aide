@@ -126,6 +126,7 @@ import { ProviderSetupSection, useProviderProgramActions } from "./ProviderSetup
 import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
 import { useCodexCliSwitch } from "./CodexCliSwitch";
 import { CodexSetupSection, CodexManagedRuntimeFields } from "./CodexSetupSection";
+import { isPersonalDriverAllowed } from "../../lib/personalAllowlist";
 import { providerClients } from "./providerDriverMeta";
 import { useSearchableSetting, useSettingsSubsection } from "./settingsSearch";
 import { CompactIdleThreadsRow } from "./SettingsPanels";
@@ -525,7 +526,9 @@ export function EnvironmentProviderSettings({
     },
   );
 
-  const rows = deriveProviderInstanceRows(settings, serverProviders, openInstanceId);
+  const rows = deriveProviderInstanceRows(settings, serverProviders, openInstanceId).filter(
+    (row) => isPersonalDriverAllowed(row.driver) || row.instanceId === openInstanceId,
+  );
   // A provider that was asked for but is gone is not swapped for another account.
   const openRow = rows.find(
     (row) => openInstanceId === undefined || row.instanceId === openInstanceId,

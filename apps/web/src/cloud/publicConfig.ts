@@ -81,9 +81,13 @@ let serverRelayTelemetry: boolean | null = null;
 // This device's telemetry choice. Unknown until it loads, and nothing is sent until then.
 let clientTelemetryTier: TelemetryTier | null = null;
 
+// Personal fork: never allow relay tracing or relay telemetry to leave the browser/desktop client.
+const isRelayTelemetryHardDisabled = (): boolean => true;
+
 /** Relay traces need this device's choice and the permission of its server or desktop shell. */
 export const relayTracingConsent = makeConsent(
   () =>
+    !isRelayTelemetryHardDisabled() &&
     clientTelemetryTier !== null &&
     clientTelemetryTier !== "off" &&
     relayTelemetryEnabled() === true,
@@ -110,6 +114,7 @@ export function setClientLabsReader(read: () => ReadonlyArray<string>): void {
 export const getClientLabs = () => (clientTelemetryTier === "full" ? readClientLabs() : []);
 
 export function relayTelemetryEnabled(): boolean | null {
+  if (isRelayTelemetryHardDisabled()) return false;
   if (typeof window === "undefined") return true;
   if (window.desktopBridge) {
     desktopRelayTelemetry ??= window.desktopBridge.getRelayTelemetryEnabled();
@@ -134,6 +139,7 @@ export function resolveRelayTracingConfig() {
 }
 
 export function hasCloudPublicConfig(config = resolveCloudPublicConfig()): boolean {
+  if (isRelayTelemetryHardDisabled()) return false;
   if (!config.clerkPublishableKey || !config.clerkJwtTemplate || !config.relayUrl) {
     return false;
   }
