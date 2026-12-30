@@ -157,7 +157,7 @@ describe("DesktopAppIdentity", () => {
     ),
   );
 
-  it.effect("uses the Beta runtime name and About panel title", () => {
+  it.effect("uses the base runtime name and About panel title for Latest builds", () => {
     const calls: ElectronAppCalls = {
       setAboutPanelOptions: [],
       setDockIcon: [],
@@ -169,8 +169,8 @@ describe("DesktopAppIdentity", () => {
         const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
         yield* identity.configure;
 
-        assert.strictEqual(calls.setName[0], "aide Beta");
-        assert.strictEqual(calls.setAboutPanelOptions[0]?.applicationName, "aide (Beta)");
+        assert.strictEqual(calls.setName[0], "aide");
+        assert.strictEqual(calls.setAboutPanelOptions[0]?.applicationName, "aide");
       }),
       { calls },
     );

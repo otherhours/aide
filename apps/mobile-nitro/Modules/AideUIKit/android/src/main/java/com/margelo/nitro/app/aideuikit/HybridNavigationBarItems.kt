@@ -338,27 +338,6 @@ private constructor(
         ViewGroup.LayoutParams.WRAP_CONTENT,
       ).apply { marginStart = dp(context, 5.25f) },
     )
-    val badge = TextView(context).apply {
-      text = "BETA"
-      setTextColor(palette.headerMuted)
-      setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f)
-      typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
-      letterSpacing = 0.1f
-      maxLines = 1
-      setPadding(dp(context, 5.25f), dp(context, 1.75f), dp(context, 5.25f), dp(context, 1.75f))
-      background = GradientDrawable().apply {
-        shape = GradientDrawable.RECTANGLE
-        cornerRadius = dp(context, 99f).toFloat()
-        setColor(palette.subtleBg)
-      }
-    }
-    row.addView(
-      badge,
-      LinearLayout.LayoutParams(
-        ViewGroup.LayoutParams.WRAP_CONTENT,
-        ViewGroup.LayoutParams.WRAP_CONTENT,
-      ).apply { marginStart = dp(context, 5.25f) },
-    )
     return row
   }
 
