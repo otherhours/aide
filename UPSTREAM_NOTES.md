@@ -14,3 +14,4 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | 2026-12-30 | `70a2ec50d199` | baseline | Promoted detached baseline to `70a2ec50d19` (`baseline-70a2ec50d19`) | Includes Antigravity sign-in/model fix after restart (`#69340`); do not merge `upstream/main` |
 | 2026-12-30 | `PR #65730` | permissions/acp | Prevent ACP plan approval from picking bypass options outside Full access | Rebranded comment wording to `aide` |
 | 2026-12-30 | `PR #64157` | mcp/claude | Mark `aide_thread_read` as read-only and allow `mcp__aide__aide_thread_read` in Claude read-only MCP allowlist | Adapted tool/server prefix to `aide` |
+| 2026-12-30 | `PR #32209` | permissions/codex | Force `approval_policy="never"` on Codex read-only text-generation helpers | Rebranded test env var to `AIDE_CODEX_LAUNCH_ARGS` |
