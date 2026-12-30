@@ -14,3 +14,4 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | 2026-12-30 | `70a2ec50d199` | baseline | Promoted detached baseline to `70a2ec50d19` (`baseline-70a2ec50d19`) | Includes Antigravity sign-in/model fix after restart (`#69340`); do not merge `upstream/main` |
 | 2026-12-30 | `PR #69218` | antigravity | Resume Antigravity turn after declining a single action instead of ending the whole turn | Rebranded docs wording to `aide` |
 | 2026-12-30 | `PR #41147` | antigravity | Link/copy `~/.gemini/config/AGENTS.md` and `GEMINI.md` into Antigravity profiles | Applied cleanly |
+| 2026-12-30 | `PR #66007` | antigravity | Preserve user's `settings.json` permission rules and other keys across launches; fail on invalid JSON | Rebranded wording to `aide` |

@@ -6,6 +6,7 @@ import type { AntigravityAuthMethod } from "@aide/contracts/settings";
 import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
 import * as HostProcess from "@aide/shared/HostProcess";
 import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@aide/shared/nodeRuntime";
+import { fromJsonStringPretty, fromLenientJson } from "@aide/shared/schemaJson";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
@@ -41,16 +42,9 @@ const maxStdoutLineBytes = 16 * 1024 * 1024;
 const authPrefixBytes = new TextEncoder().encode(ANTIGRAVITY_AUTH_STDOUT_PREFIX);
 const decodeUrl = Schema.decodeUnknownEffect(Schema.URLFromString);
 const decodeBrowserHelperUrl = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.String));
-const ProfileSettingsFile = Schema.Struct({
-  auth: Schema.Struct({ type: Schema.String }),
-  gcp: Schema.optional(
-    Schema.Struct({
-      project: Schema.optional(Schema.String),
-      location: Schema.optional(Schema.String),
-    }),
-  ),
-});
-const encodeProfileSettings = Schema.encodeSync(Schema.fromJsonString(ProfileSettingsFile));
+const ProfileSettings = Schema.Record(Schema.String, Schema.Unknown);
+const decodeProfileSettings = Schema.decodeEffect(fromLenientJson(ProfileSettings));
+const encodeProfileSettings = Schema.encodeSync(fromJsonStringPretty(ProfileSettings));
 const isAcpRequestError = Schema.is(AcpErrors.AcpRequestError);
 const isAcpTransportError = Schema.is(AcpErrors.AcpTransportError);
 
@@ -143,14 +137,20 @@ export function antigravityAuthConfigIssue(auth: AntigravityAuthConfig): string 
 
 /**
  * `auth.type` names the selected method so a native logout clears only that method's credentials
- * instead of every stored token. Never holds a credential.
+ * instead of every stored token. Never holds a credential. aide owns `auth` and `gcp`; every other
+ * key belongs to the user.
  */
-function antigravityProfileSettings(auth: AntigravityAuthConfig): string {
+function antigravityProfileSettings(
+  auth: AntigravityAuthConfig,
+  stored: typeof ProfileSettings.Type,
+): string {
+  const { gcp: _gcp, ...kept } = stored;
   const gcp = {
     ...(auth.gcpProject ? { project: auth.gcpProject } : {}),
     ...(auth.gcpLocation ? { location: auth.gcpLocation } : {}),
   };
   return `${encodeProfileSettings({
+    ...kept,
     auth: { type: auth.authMethod },
     ...(Object.keys(gcp).length > 0 ? { gcp } : {}),
   })}\n`;
@@ -181,6 +181,50 @@ export class AntigravityHelperResourceError extends Schema.TaggedError<Antigravi
     return ANTIGRAVITY_HELPER_RESOURCE_MESSAGE;
   }
 }
+
+/** The user's settings.json is not a JSON object, so their permission rules cannot be kept. */
+export class AntigravityProfileSettingsError extends Schema.TaggedError<AntigravityProfileSettingsError>()(
+  "AntigravityProfileSettingsError",
+  { settingsPath: Schema.String, cause: Schema.Defect() },
+) {
+  override get message(): string {
+    return `Antigravity's settings file is not valid JSON. Fix or delete ${this.settingsPath}, then try again.`;
+  }
+}
+
+/**
+ * An unreadable file fails the launch: replacing it would silently drop the user's deny rules, and
+ * agy reports it as signed out.
+ */
+const writeAntigravityProfileSettings = Effect.fn("writeAntigravityProfileSettings")(function* (
+  settingsPath: string,
+  auth: AntigravityAuthConfig,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const current = yield* fs.readFileString(settingsPath).pipe(
+    Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed("")),
+    Effect.mapError((cause) =>
+      authSupportError("The Antigravity profile settings could not be read.", cause),
+    ),
+  );
+  const stored =
+    current.trim() === ""
+      ? {}
+      : yield* decodeProfileSettings(current).pipe(
+          Effect.mapError((cause) => {
+            const error = new AntigravityProfileSettingsError({ settingsPath, cause });
+            return authSupportError(error.message, error);
+          }),
+        );
+  const contents = antigravityProfileSettings(auth, stored);
+  if (contents === current) return;
+  // Atomic, so a session starting at the same time never reads a partial file.
+  yield* writeFileStringAtomically({ filePath: settingsPath, contents }).pipe(
+    Effect.mapError((cause) =>
+      authSupportError("The Antigravity profile settings could not be written.", cause),
+    ),
+  );
+});
 
 // The 1.5 CLI answers `authenticate` with this internal error when it has no sign-in and no display.
 const NATIVE_CLI_NO_BROWSER_PREFIX = "No browser is available here";
@@ -783,13 +827,7 @@ export const prepareAntigravityProfile = Effect.fn("prepareAntigravityProfile")(
         );
     }
   }
-  yield* fs
-    .writeFileString(path.join(acpDirectory, "settings.json"), antigravityProfileSettings(auth))
-    .pipe(
-      Effect.mapError(() =>
-        authSupportError("The Antigravity profile settings could not be written."),
-      ),
-    );
+  yield* writeAntigravityProfileSettings(path.join(acpDirectory, "settings.json"), auth);
   const skillsSync = yield* syncAntigravityUserSkillsConfig({
     profileDirectory: geminiHome,
     userHome,
