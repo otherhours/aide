@@ -36,8 +36,8 @@ it lands.
   friction before committing.
 - **Local and quiet by default.** Zero default telemetry, no analytics campaigns,
   no forced accounts, and no cloud relay flows pushed on startup.
-- **Supervised by default.** New threads start in `Supervised`
-  (`approval-required`) mode rather than granting silent full access.
+- **Auto by default.** New threads start in `Auto` (`auto`) mode rather than
+  granting silent full access.
 - **A sharp, focused surface.** Desktop and web first, centered on a tight set
   of local coding agents (Antigravity, Claude Code, Codex, and OpenCode).
 
