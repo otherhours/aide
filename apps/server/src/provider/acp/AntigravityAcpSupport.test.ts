@@ -25,6 +25,7 @@ import {
   makeAntigravityAcpRuntime,
   readAntigravityProfileMcpNames,
 } from "./AntigravityAcpSupport.ts";
+import { withAntigravityAideMcpServerName } from "./AntigravityProtocol.ts";
 
 const modelConfig = {
   id: "model",
@@ -234,6 +235,26 @@ describe("Antigravity Auto", () => {
         request("MCP Tool create_issue", { ServerName: "aide", ToolName: "delegate_task" }),
       ]) {
         expect(antigravityPermissionDisposition(policy, otherCall)).toBe("ask");
+      }
+      // A shared agy renames aide's server in every session after the first. The runtime names it
+      // aide again unless the session has a server of its own under that name.
+      for (const renamedCall of [
+        request("Run mcp_aide_deadbeef_preview_status?"),
+        request("Run mcp_aide_deadbeef_tool_call?", { name: "preview_status", arguments: {} }),
+        request("MCP Tool preview_status", {
+          ServerName: "aide_deadbeef",
+          ToolName: "preview_status",
+        }),
+      ]) {
+        const seenBy = (configured: ReadonlyArray<string>) => ({
+          ...renamedCall,
+          toolCall: withAntigravityAideMcpServerName(renamedCall.toolCall, (name) =>
+            configured.includes(name),
+          ),
+        });
+        expect(antigravityPermissionDisposition(policy, renamedCall)).toBe("ask");
+        expect(antigravityPermissionDisposition(policy, seenBy([]))).toBe("allow");
+        expect(antigravityPermissionDisposition(policy, seenBy(["aide_deadbeef"]))).toBe("ask");
       }
     },
   );

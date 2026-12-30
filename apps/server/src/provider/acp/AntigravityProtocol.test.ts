@@ -1045,6 +1045,60 @@ describe("Antigravity served reads", () => {
     });
   });
 
+  it("names aide's server aide when a shared agy renamed it, and leaves other servers alone", () => {
+    const normalized = (
+      title: string,
+      rawInput: Record<string, unknown>,
+      configured: ReadonlyArray<string> = [],
+    ) => {
+      const { update } = normalizeAntigravitySessionUpdate(
+        {
+          sessionId: "session-1",
+          update: {
+            sessionUpdate: "tool_call",
+            toolCallId: "call_renamed",
+            title,
+            kind: "other",
+            status: "in_progress",
+            rawInput,
+          },
+        },
+        (name) => configured.includes(name),
+      );
+      return update.sessionUpdate === "tool_call"
+        ? { title: update.title, rawInput: update.rawInput }
+        : undefined;
+    };
+    expect(
+      normalized("Run mcp_aide_304930ae_tool_call", {
+        name: "html_render",
+        arguments: { html: "<p>Chart</p>" },
+        toolSummary: "Render chart",
+      }),
+    ).toEqual({
+      title: "Run mcp_aide_tool_call",
+      rawInput: { name: "html_render", arguments: { html: "<p>Chart</p>" } },
+    });
+    const proxied = {
+      ServerName: "aide_304930ae",
+      ToolName: "html_render",
+      Arguments: { html: "<p>Chart</p>" },
+    };
+    expect(normalized("MCP Tool html_render", proxied)).toEqual({
+      title: "MCP Tool html_render",
+      rawInput: { ...proxied, ServerName: "aide" },
+    });
+    for (const [title, rawInput, configured] of [
+      ["Run mcp_aide_304930ae_html_render", { html: "<p>Chart</p>" }, ["aide_304930ae"]],
+      ["MCP Tool html_render", proxied, ["aide_304930ae"]],
+      ["Run mcp_aide-deadbeef_get_weather", { city: "Oslo" }, []],
+      ["Run mcp_aide_deadbeef_get_weather", { city: "Oslo" }, []],
+      ["MCP Tool get_weather", { ServerName: "aide_deadbeef", ToolName: "get_weather" }, []],
+    ] as const) {
+      expect(normalized(title, rawInput, configured)).toEqual({ title, rawInput });
+    }
+  });
+
   it("drops agy's toolSummary from aide MCP call arguments only", () => {
     const aideCall = normalizeAntigravityToolCall(
       parseToolUpdate(

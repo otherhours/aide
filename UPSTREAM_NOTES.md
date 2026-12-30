@@ -16,3 +16,4 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | 2026-12-30 | `PR #41147` | antigravity | Link/copy `~/.gemini/config/AGENTS.md` and `GEMINI.md` into Antigravity profiles | Applied cleanly |
 | 2026-12-30 | `PR #66007` | antigravity | Preserve user's `settings.json` permission rules and other keys across launches; fail on invalid JSON | Rebranded wording to `aide` |
 | 2026-12-30 | `PR #65606` | antigravity | Do not ask approval for aide `tool_call` targets that can only error | Kept `TOOL_SEARCH` allowance and adapted server name to `aide` |
+| 2026-12-30 | `PR #69314` | antigravity | Restore aide MCP server identity when shared `agy` processes rename it (`aide_<8 hex>`) | Adapted MCP server name/regexes to `aide` and kept `TOOL_SEARCH` |

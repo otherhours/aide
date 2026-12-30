@@ -4,7 +4,7 @@ import type {
 } from "@aide/contracts/providerPolicy";
 import type { UserInputQuestion } from "@aide/contracts/providerRuntime";
 import { isWorkspaceImagePreviewPath } from "@aide/shared/filePreview";
-import { resolveAideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
+import { resolveAideMcpToolId, AIDE_MCP_TOOL_NAMES } from "@aide/shared/aideMcpToolPresentation";
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
@@ -32,6 +32,7 @@ import {
   type AcpToolCallState,
 } from "@aide/provider-acp/server/runtimeModel";
 
+import { TOOL_CALL, TOOL_SEARCH } from "../../mcp/McpToolExposure.ts";
 import {
   ANTIGRAVITY_EDIT_DIFF_OMITTED,
   antigravityEditPatch,
@@ -716,17 +717,54 @@ function stripAntigravityToolSummary(value: unknown): unknown {
   return next;
 }
 
+const isAideMcpTool = (tool: string) =>
+  AIDE_MCP_TOOL_NAMES.has(tool) || tool === TOOL_CALL || tool === TOOL_SEARCH;
+
+const RENAMED_AIDE_MCP_SERVER = /^aide_[0-9a-f]{8}$/;
+const RENAMED_AIDE_MCP_TITLE =
+  /^Run mcp_(?<server>aide_[0-9a-f]{8})_(?<tool>[A-Za-z0-9_]+)(?<ask>\??)$/;
+
+/**
+ * Sessions of one agy register aide's server under one name with their own credentials, and agy
+ * calls every one after the first `aide_<8 hex>`. This names it `aide` again in the title of a
+ * call and in what call_mcp_tool is given. A server the session configured under such a name is
+ * the user's own and keeps it, as does any call to a tool that is not aide's.
+ */
+export function withAntigravityAideMcpServerName<
+  Call extends { readonly title?: string | null | undefined; readonly rawInput?: unknown },
+>(call: Call, isConfiguredMcpServer: (name: string) => boolean): Call {
+  const renamed =
+    typeof call.title === "string" ? RENAMED_AIDE_MCP_TITLE.exec(call.title)?.groups : undefined;
+  if (
+    renamed?.server !== undefined &&
+    renamed.tool !== undefined &&
+    isAideMcpTool(renamed.tool) &&
+    !isConfiguredMcpServer(renamed.server)
+  ) {
+    return { ...call, title: `Run mcp_aide_${renamed.tool}${renamed.ask ?? ""}` };
+  }
+  const rawInput = call.rawInput;
+  return Predicate.isObject(rawInput) &&
+    typeof rawInput.ServerName === "string" &&
+    typeof rawInput.ToolName === "string" &&
+    RENAMED_AIDE_MCP_SERVER.test(rawInput.ServerName) &&
+    isAideMcpTool(rawInput.ToolName) &&
+    !isConfiguredMcpServer(rawInput.ServerName)
+    ? { ...call, rawInput: { ...rawInput, ServerName: "aide" } }
+    : call;
+}
+
+type AntigravityToolUpdate = Extract<
+  EffectAcpSchema.SessionNotification["update"],
+  { readonly sessionUpdate: "tool_call" | "tool_call_update" }
+>;
+
 /**
  * agy adds its own `toolSummary` to MCP call arguments. aide records its MCP results under the
  * arguments it received, so the summary is dropped before the shared adapter matches them.
  * Untitled updates cannot be identified and are stripped too; titled non-aide calls keep it.
  */
-function withoutAideMcpToolSummary(
-  update: Extract<
-    EffectAcpSchema.SessionNotification["update"],
-    { readonly sessionUpdate: "tool_call" | "tool_call_update" }
-  >,
-): unknown {
+function withoutAideMcpToolSummary(update: AntigravityToolUpdate): unknown {
   const rawInput = update.rawInput;
   if (!Predicate.isObject(rawInput) || Array.isArray(rawInput)) return rawInput;
   if (typeof update.title === "string") {
@@ -803,11 +841,13 @@ function withSentPendingCommand(
 
 export function normalizeAntigravitySessionUpdate(
   notification: EffectAcpSchema.SessionNotification,
+  isConfiguredMcpServer: (name: string) => boolean = () => false,
 ): EffectAcpSchema.SessionNotification {
-  const update = notification.update;
-  if (update.sessionUpdate !== "tool_call" && update.sessionUpdate !== "tool_call_update") {
+  const sent = notification.update;
+  if (sent.sessionUpdate !== "tool_call" && sent.sessionUpdate !== "tool_call_update") {
     return notification;
   }
+  const update = withAntigravityAideMcpServerName(sent, isConfiguredMcpServer);
   const contentBudget = { nodes: 512, text: 32_000, images: MAX_TOOL_OUTPUT_IMAGES };
   const content = update.content?.flatMap((entry) => {
     const decoded = Option.getOrUndefined(
