@@ -1997,7 +1997,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       assert.isFalse(settings.enablePreviewTunnel);
       assert.isFalse(settings.enableAgentBrowserAccess);
       assert.isFalse(settings.promptSuggestionsEnabled);
-      assert.equal(settings.defaultRuntimeMode, "approval-required");
+      assert.equal(settings.defaultRuntimeMode, "auto");
       assert.deepEqual(settings.projectSettingsOverrides, {});
 
       assert.equal(yield* fileSystem.readFileString(serverConfig.settingsPath), broken);
@@ -2176,7 +2176,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
         yield* fs.writeFileString(
           config.settingsPath,
           JSON.stringify({
-            defaultRuntimeMode: "auto",
+            defaultRuntimeMode: "full-access",
             projectSettingsOverrides: {
               [raised]: { defaultRuntimeMode: "full-access" },
               [supervised]: { defaultRuntimeMode: "approval-required" },
@@ -2197,7 +2197,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
 
         yield* service.updateSettings({ defaultAutoPull: true });
         const stored = JSON.parse(yield* fs.readFileString(config.settingsPath));
-        assert.equal(stored.defaultRuntimeMode, "auto");
+        assert.equal(stored.defaultRuntimeMode, "full-access");
         assert.equal(stored.projectSettingsOverrides[raised].defaultRuntimeMode, "full-access");
       }).pipe(
         Effect.provide(

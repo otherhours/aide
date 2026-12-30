@@ -47,24 +47,25 @@ it("reaches Permissions with arrow keys, previews, and picks with Enter", async 
   await userEvent.tab();
   await expect.element(trigger).toHaveFocus();
   await userEvent.keyboard("{ArrowDown}");
-  const supervised = page.getByRole("menuitemradio", { name: "Supervised" });
-  await expect.element(supervised).toHaveFocus();
-  await expect
-    .element(supervised)
-    .toHaveAccessibleDescription("Ask before commands and file changes.");
-
-  await userEvent.keyboard("{ArrowRight}");
-  await expect
-    .element(page.getByRole("menuitemradio", { name: "Auto-accept edits" }))
-    .toHaveFocus();
-  await userEvent.keyboard("{ArrowLeft}{ArrowLeft}");
-  await expect.element(page.getByRole("menuitemradio", { name: "Supervised" })).toHaveFocus();
-
-  await userEvent.keyboard("{ArrowDown}{Enter}");
-  await expect.element(screen.getByRole("status")).toHaveTextContent("auto-accept-edits");
+  const autoAcceptEdits = page.getByRole("menuitemradio", { name: "Auto-accept edits" });
   await expect
     .element(page.getByRole("menuitemradio", { name: "Supervised" }))
     .not.toBeInTheDocument();
+  await expect.element(autoAcceptEdits).toHaveFocus();
+  await expect
+    .element(autoAcceptEdits)
+    .toHaveAccessibleDescription("Auto-approve edits, ask before other actions.");
+
+  await userEvent.keyboard("{ArrowRight}");
+  await expect
+    .element(page.getByRole("menuitemradio", { name: "Auto", exact: true }))
+    .toHaveFocus();
+  await userEvent.keyboard("{ArrowLeft}{ArrowLeft}");
+  await expect.element(autoAcceptEdits).toHaveFocus();
+
+  await userEvent.keyboard("{ArrowDown}{Enter}");
+  await expect.element(screen.getByRole("status")).toHaveTextContent("auto");
+  await expect.element(autoAcceptEdits).not.toBeInTheDocument();
   await expect.element(trigger).toHaveFocus();
 });
 
@@ -74,7 +75,7 @@ function ContextPermissions() {
     <ComposerContextPermissions
       environmentId={null}
       runtimeMode={mode}
-      supportedRuntimeModes={["approval-required", "full-access"]}
+      supportedRuntimeModes={["approval-required", "auto-accept-edits", "full-access"]}
       instanceId={undefined}
       cwd={null}
       onRuntimeModeChange={setMode}
@@ -91,15 +92,18 @@ it("opens permissions directly from the context strip and applies a supported mo
   await expect
     .element(page.getByRole("menuitemradio", { name: "Auto", exact: true }))
     .not.toBeInTheDocument();
-  await userEvent.click(page.getByRole("menuitemradio", { name: "Supervised" }));
-  const trigger = screen.getByRole("button", { name: "Permissions: Supervised" });
-  await expect.element(trigger).toBeVisible();
   await expect
     .element(page.getByRole("menuitemradio", { name: "Supervised" }))
     .not.toBeInTheDocument();
+  await userEvent.click(page.getByRole("menuitemradio", { name: "Auto-accept edits" }));
+  const trigger = screen.getByRole("button", { name: "Permissions: Auto-accept edits" });
+  await expect.element(trigger).toBeVisible();
+  await expect
+    .element(page.getByRole("menuitemradio", { name: "Auto-accept edits" }))
+    .not.toBeInTheDocument();
   await userEvent.click(trigger);
   await expect
-    .element(page.getByRole("menuitemradio", { name: "Supervised" }))
+    .element(page.getByRole("menuitemradio", { name: "Auto-accept edits" }))
     .toHaveAttribute("aria-checked", "true");
   await userEvent.keyboard("{Escape}");
   await expect.element(trigger).toHaveFocus();
