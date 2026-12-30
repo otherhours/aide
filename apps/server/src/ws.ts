@@ -125,7 +125,10 @@ import {
   encodeSparseServerSettings,
   type ServerSettings as ContractServerSettings,
 } from "@aide/contracts/settings";
-import type { TerminalMetadataStreamEvent } from "@aide/contracts/terminal";
+import {
+  type TerminalMetadataStreamEvent,
+  TerminalWorktreeMissingError,
+} from "@aide/contracts/terminal";
 import { OrchestrationSearchThreadsError } from "@aide/contracts/threadSearch";
 import { WorkflowRequestError } from "@aide/contracts/workflow";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside the pure provider mapping.
@@ -315,7 +318,7 @@ import { linkCreatedPullRequest } from "./git/linkCreatedPullRequest.ts";
 import * as ReviewService from "./review/ReviewService.ts";
 import * as ProjectEnrichmentService from "./project/ProjectEnrichmentService.ts";
 import * as ProjectService from "./project/ProjectService.ts";
-import { threadWorkspaceRoot } from "./project/threadWorkspaceRoot.ts";
+import { readyThreadWorkspaceRoot, threadWorkspaceRoot } from "./project/threadWorkspaceRoot.ts";
 import * as ManagedProjectFolders from "./project/ManagedProjectFolders.ts";
 import * as ThreadWorkspaceService from "./project/ThreadWorkspaceService.ts";
 import { mutateProjectWithClone } from "./project/ProjectMutation.ts";
@@ -1341,6 +1344,7 @@ export const VcsStatusAndWorkspaceWsRpcGroup = pickServerWsRpcGroup(
 const TERMINAL_WS_RPC_TAGS = [
   WS_METHODS.terminalOpen,
   WS_METHODS.terminalAttach,
+  WS_METHODS.terminalRun,
   WS_METHODS.terminalWrite,
   WS_METHODS.terminalResize,
   WS_METHODS.terminalClear,
@@ -3400,6 +3404,14 @@ export const layerTerminalWsRpc = TerminalWsRpcGroup.toLayer(
               .pipe(Effect.provideService(TerminalManager.TerminalCwdRecovery, launch.recover)),
           ),
         ),
+      [WS_METHODS.terminalRun]: Effect.fnUntraced(function* ({ threadId, command }) {
+        const cwd = yield* readyThreadWorkspaceRoot(ThreadId.make(threadId));
+        if (cwd === undefined) return yield* new TerminalWorktreeMissingError({ threadId });
+        const launch = yield* prepareTerminalLaunch({ threadId, cwd, command });
+        return yield* terminalManager
+          .run(launch.input)
+          .pipe(Effect.provideService(TerminalManager.TerminalCwdRecovery, launch.recover));
+      }),
       [WS_METHODS.terminalAttach]: (input, metadata) =>
         Stream.unwrap(
           prepareTerminalLaunch(input).pipe(
