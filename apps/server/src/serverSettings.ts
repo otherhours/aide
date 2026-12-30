@@ -855,7 +855,7 @@ const unreadableSettings = (
   requireConnectDeviceApproval: true,
   enablePreviewTunnel: false,
   enableAgentBrowserAccess: false,
-  defaultRuntimeMode: "approval-required",
+  defaultRuntimeMode: "auto",
   sidebarAutoSettleAfterDays: null,
   sidebarAutoSettleOnMerge: false,
   promptSuggestionsEnabled: false,
