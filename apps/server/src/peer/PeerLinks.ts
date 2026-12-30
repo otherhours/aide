@@ -3,19 +3,19 @@ import {
   AuthMcpRegistrationError,
   AuthMcpTokenError,
   MCP_PEER_LINK_SOFTWARE_ID,
-} from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ExecutionEnvironmentCapabilities } from "@t3tools/contracts/environment";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
-import { managedCapabilityDenial } from "@t3tools/contracts/managedPolicy";
+} from "@aide/contracts/auth";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@aide/contracts/environment";
+import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
+import { managedCapabilityDenial } from "@aide/contracts/managedPolicy";
 import {
   type PeerLink,
   type PeerLinkCreateInput,
   type PeerLinkName,
   type PeerLinkSummary,
   PeerLinkError,
-} from "@t3tools/contracts/peerLink";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+} from "@aide/contracts/peerLink";
+import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -40,8 +40,8 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
 import * as NodeNet from "node:net";
-import { isLocalLoopbackHost, isTailnetHost } from "@t3tools/shared/hostClassification";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { isLocalLoopbackHost, isTailnetHost } from "@aide/shared/hostClassification";
+import * as HostProcess from "@aide/shared/HostProcess";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
@@ -54,7 +54,7 @@ const PeerHttpApi = HttpApi.make(EnvironmentHttpApi.identifier)
   .annotateMerge(EnvironmentHttpApi.annotations);
 
 /** The redirect registered for a link. Nothing ever listens there: the code comes back in the response. */
-const LINK_REDIRECT_URI = "http://127.0.0.1/t3code-peer-link";
+const LINK_REDIRECT_URI = "http://127.0.0.1/aide-peer-link";
 /**
  * How long a peer's descriptor or MCP handshake may take before a route counts
  * as unreachable. A tailnet or relayed route to a machine that is waking up takes longer.
@@ -144,7 +144,7 @@ export class PeerLinks extends Context.Service<
       expiresAt: DateTime.Utc,
     ) => Effect.Effect<void>;
   }
->()("t3/peer/PeerLinks") {}
+>()("aide/peer/PeerLinks") {}
 
 interface PeerLinkRow {
   readonly environment_id: string;
@@ -283,14 +283,14 @@ const probeFailure = (
     );
   }
   return new PeerLinkError({
-    reason: "not_a_t3_environment",
+    reason: "not_a_aide_environment",
     message: `${origin} answered, but not as a aide environment this version understands.`,
   });
 };
 
 /** Whether a host is this machine's own loopback. Tests serve their peers there, so they narrow it. */
 export const LoopbackHost = Context.Reference<(host: string) => boolean>(
-  "t3/peer/PeerLinks/LoopbackHost",
+  "aide/peer/PeerLinks/LoopbackHost",
   { defaultValue: () => isLocalLoopbackHost },
 );
 
@@ -895,7 +895,7 @@ const make = Effect.gen(function* () {
       }
       const notLinked = new PeerLinkError({
         reason: "unknown_link",
-        message: `This environment is not linked to ${environmentId}. t3_environment_links lists the linked ones.`,
+        message: `This environment is not linked to ${environmentId}. aide_environment_links lists the linked ones.`,
       });
       let row = yield* readRow(environmentId);
       if (Option.isNone(row)) return yield* notLinked;

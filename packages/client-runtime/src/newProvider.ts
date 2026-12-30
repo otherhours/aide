@@ -1,6 +1,6 @@
-import type { AcpRegistrySearchAgent } from "@t3tools/contracts/acpRegistry";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
+import type { AcpRegistrySearchAgent } from "@aide/contracts/acpRegistry";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
@@ -8,11 +8,11 @@ import {
   type ProviderInstanceEnvironmentVariable,
   ProviderInstanceId,
   type ProviderInstanceMutation,
-} from "@t3tools/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@t3tools/contracts/server";
-import type { ServerSettings } from "@t3tools/contracts/settings";
-import { containsSecretReference } from "@t3tools/contracts/settingsSecretValue";
-import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
+} from "@aide/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
+import type { ServerSettings } from "@aide/contracts/settings";
+import { containsSecretReference } from "@aide/contracts/settingsSecretValue";
+import type { ProviderClientDefinition } from "@aide/provider-core/client";
 import { type M, mSource, msg, type Msg } from "gt-i18n";
 
 import {

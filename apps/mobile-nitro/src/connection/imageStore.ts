@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { imageMimeTypeFromBytes } from "@aide/shared/image";
 
 const MAX_FOLDER_BYTES = 64 * 1024 * 1024;
 

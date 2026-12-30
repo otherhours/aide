@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { threadSupportsProviderHandoff } from "@t3tools/client-runtime/state/thread-workflows";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import { threadSupportsProviderHandoff } from "@aide/client-runtime/state/thread-workflows";
 
 type ThreadStartMarkers = Pick<
   EnvironmentThreadShell,

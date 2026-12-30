@@ -1,12 +1,12 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@aide/client-runtime/machine-symbols";
 import {
   type environmentFormTargets,
   environmentFormFixedNote,
   environmentFormProblem,
   type FormEnvironment,
-} from "@t3tools/client-runtime/environment-form";
-import type { MatrixEnvironment } from "@t3tools/client-runtime/environment-matrix";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/environment-form";
+import type { MatrixEnvironment } from "@aide/client-runtime/environment-matrix";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { msg, type Msg } from "gt-i18n";
 
 import { useMessages } from "../../i18n/messages.ts";

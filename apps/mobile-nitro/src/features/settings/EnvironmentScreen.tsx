@@ -4,7 +4,7 @@ import {
   iconPickerAtom,
   renamingAtom,
   savingNameAtom,
-} from "@t3tools/client-runtime/environment-editing";
+} from "@aide/client-runtime/environment-editing";
 import {
   connectionErrorText,
   connectionRouteId,
@@ -13,19 +13,19 @@ import {
   type EnvironmentPresentation,
   hostFreezeNotice,
   pendingRouteOrder,
-} from "@t3tools/client-runtime/connection";
-import { environmentNameToSave } from "@t3tools/client-runtime/environment-identity";
+} from "@aide/client-runtime/connection";
+import { environmentNameToSave } from "@aide/client-runtime/environment-identity";
 import {
   connectionRouteStatus,
   CONNECTION_ROUTE_ICONS,
   ENVIRONMENT_ACTIONS,
   environmentPageActions,
-} from "@t3tools/client-runtime/environment-page";
-import { connectionRouteKind } from "@t3tools/client-runtime/connection";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { firstSentence } from "@t3tools/client-runtime/provider-page-text";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessReadScope } from "@t3tools/contracts/auth";
+} from "@aide/client-runtime/environment-page";
+import { connectionRouteKind } from "@aide/client-runtime/connection";
+import { offersLinkedEnvironments } from "@aide/client-runtime/link-request";
+import { firstSentence } from "@aide/client-runtime/provider-page-text";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { AuthAccessReadScope } from "@aide/contracts/auth";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";

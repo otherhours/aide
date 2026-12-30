@@ -1,10 +1,10 @@
-import { atomCommandFailureMessage, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { atomCommandFailureMessage, runAtomCommand } from "@aide/client-runtime/state/runtime";
 import {
   EnvironmentId,
   ProjectId,
   ScheduledTaskId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -13,7 +13,7 @@ import { Platform } from "nitro-ui-core";
 
 import { m } from "../../i18n/messages.ts";
 import { openAppLink } from "../../navigation/rootNavigation.ts";
-import { randomUUID, t3Platform } from "../../platform/native.ts";
+import { randomUUID, aidePlatform } from "../../platform/native.ts";
 import { environmentPresentations } from "../../state/environments.ts";
 import { startNewChat } from "../../state/newChat.ts";
 import { readThreadCanSteer } from "../../state/threadRun.ts";
@@ -258,7 +258,7 @@ async function perform(request: IntentRequest, expiresAt: number | undefined): P
  * iOS intent pickers' catalog.
  */
 export function installAppIntents(): () => void {
-  const platform = t3Platform();
+  const platform = aidePlatform();
   platform.setIntentListener((envelopeJson) => {
     const envelope = decodeEnvelope(envelopeJson);
     if (envelope._tag === "None") return;

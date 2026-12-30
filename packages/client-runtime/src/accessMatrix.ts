@@ -9,10 +9,10 @@ import {
   type AuthSessionState,
   AuthTerminalOperateScope,
   sessionGrantsScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import { AUTH_SCOPE_OPTIONS } from "@t3tools/shared/authScopeOptions";
+} from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { AUTH_SCOPE_OPTIONS } from "@aide/shared/authScopeOptions";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

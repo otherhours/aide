@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { AccessEnvironment } from "@t3tools/client-runtime/access-matrix";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import type { AccessEnvironment } from "@aide/client-runtime/access-matrix";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import {
   createSharedThreadsAtom,
   type SharedThread,
   sharedThreadDetails,
   sharedThreadLine,
   type UnreadSharedThreads,
-} from "@t3tools/client-runtime/shared-threads";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/shared-threads";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { useGT, useMessages } from "gt-react-native";
 
 import { type AppSymbolName, SymbolView } from "../../components/ui/AppSymbol";

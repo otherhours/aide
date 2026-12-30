@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

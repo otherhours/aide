@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { hasRelayRoute } from "@t3tools/client-runtime/connection";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { hasRelayRoute } from "@aide/client-runtime/connection";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { useNavigation } from "nitro-ui-navigation";
@@ -75,7 +75,7 @@ export function ConnectOnboardingScreen() {
             style={{ background: theme.groupedCard, cornerRadius: 24 }}
           >
             <Text fontSize={14} color={theme.muted} numberOfLines={0}>
-              {m(msg`Sign in to your T3 account to set up ${{ product: "remote relay" }}.`)}
+              {m(msg`Sign in to your aide account to set up ${{ product: "remote relay" }}.`)}
             </Text>
           </View>
         ) : (

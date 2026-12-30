@@ -2,35 +2,35 @@ import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import {
   withRememberedModelOptions,
   withStoredModelOptions,
-} from "@t3tools/client-runtime/model-option-memory";
-import { rankModelPickerSearch } from "@t3tools/client-runtime/model-search";
+} from "@aide/client-runtime/model-option-memory";
+import { rankModelPickerSearch } from "@aide/client-runtime/model-search";
 import {
   isReasoningSelect,
   selectableProviderOptionChoices,
-} from "@t3tools/client-runtime/model-traits";
-import { textGenerationConfig } from "@t3tools/client-runtime/settings-models";
-import { pinnedQueuedEditModel } from "@t3tools/client-runtime/queued-run-edit";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { resolveUnstartedThreadModelSelection } from "@t3tools/client-runtime/state/unstarted-thread-model";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { managedRuntimeModeDenial } from "@t3tools/contracts/managedPolicy";
-import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/model-traits";
+import { textGenerationConfig } from "@aide/client-runtime/settings-models";
+import { pinnedQueuedEditModel } from "@aide/client-runtime/queued-run-edit";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { resolveUnstartedThreadModelSelection } from "@aide/client-runtime/state/unstarted-thread-model";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { managedRuntimeModeDenial } from "@aide/contracts/managedPolicy";
+import type { ProviderOptionDescriptor } from "@aide/contracts/model";
+import type { ServerProvider } from "@aide/contracts/server";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { RuntimeMode } from "@aide/contracts/providerPolicy";
+import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
 import {
   getProviderOptionCurrentLabel,
   getProviderOptionCurrentValue,
   normalizeSelectionOptions,
-} from "@t3tools/shared/model";
-import { themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
+} from "@aide/shared/model";
+import { themeColorWithAlpha } from "@aide/shared/mobileTheme";
 import {
   modelFavoriteChanges,
   resolveModelFavoriteSlug,
   resolveModelPreferences,
-} from "@t3tools/shared/serverSettings";
-import { T3UIKit } from "app-t3uikit";
+} from "@aide/shared/serverSettings";
+import { AideUIKit } from "app-aideuikit";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import {
@@ -1260,8 +1260,8 @@ function ModelPickerContent() {
   );
 }
 
-let native: T3UIKit | undefined;
-const uikit = () => (native ??= new T3UIKit());
+let native: AideUIKit | undefined;
+const uikit = () => (native ??= new AideUIKit());
 let sheet: ViewController | undefined;
 
 function presentModelSheet(target: PickerTarget): void {

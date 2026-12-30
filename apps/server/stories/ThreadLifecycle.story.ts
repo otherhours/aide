@@ -1,7 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
-import { EnvironmentId, NodeId, ScheduledTaskId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { projectThreadAwarenessV2 } from "@t3tools/shared/agentAwareness";
+import { EnvironmentId, NodeId, ScheduledTaskId } from "@aide/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { projectThreadAwarenessV2 } from "@aide/shared/agentAwareness";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

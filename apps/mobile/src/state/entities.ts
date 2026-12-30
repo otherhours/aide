@@ -1,23 +1,23 @@
 import { useAtomValue } from "@effect/atom-react";
-import { deriveReportedModelSelection } from "@t3tools/client-runtime/state/thread-execution";
+import { deriveReportedModelSelection } from "@aide/client-runtime/state/thread-execution";
 
 import { appAtomRegistry } from "./atom-registry";
-import type { EnvironmentThreadOutline } from "@t3tools/client-runtime/state/models";
+import type { EnvironmentThreadOutline } from "@aide/client-runtime/state/models";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
-import { allowsPreviewTunnel } from "@t3tools/contracts/managedPolicy";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { quietThreadShellList } from "@t3tools/client-runtime/state/threads";
+} from "@aide/client-runtime/state/shell";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
+import { allowsPreviewTunnel } from "@aide/contracts/managedPolicy";
+import type { ServerConfig } from "@aide/contracts/server";
+import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { quietThreadShellList } from "@aide/client-runtime/state/threads";
 import {
   guessThreadLinkRef,
   threadLinkCandidates,
   type ThreadLink,
-} from "@t3tools/shared/threadLinks";
+} from "@aide/shared/threadLinks";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 

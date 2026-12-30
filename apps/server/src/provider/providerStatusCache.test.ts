@@ -2,9 +2,9 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
-} from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { createModelCapabilities } from "@t3tools/shared/model";
+} from "@aide/contracts/providerInstance";
+import type { ServerProvider } from "@aide/contracts/server";
+import { createModelCapabilities } from "@aide/shared/model";
 import { assert, it } from "@effect/vitest";
 
 import { hydrateCachedProvider } from "./providerStatusCache.ts";

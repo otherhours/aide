@@ -4,7 +4,7 @@ const IDLE_LIMIT_MS = 20_000;
 
 // Only Android has this function, and only in builds that ship it.
 const native = requireOptionalNativeModule<{ dropIdleFetchConnections?(): void }>(
-  "T3NativeControls",
+  "AideNativeControls",
 );
 
 const answeredAt = new Map<string, number>();

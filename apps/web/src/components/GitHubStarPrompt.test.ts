@@ -3,15 +3,15 @@ import {
   AuthSettingsWriteScope,
   type AuthEnvironmentScope,
   type AuthSessionState,
-} from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/auth";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
 import {
   DEFAULT_CLIENT_SETTINGS,
   DEFAULT_SERVER_SETTINGS,
   type ClientSettings,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -151,7 +151,7 @@ vi.mock("../state/server", () => ({
   },
 }));
 vi.mock("../state/session", async () => {
-  const { sessionGrantsScope } = await import("@t3tools/contracts/auth");
+  const { sessionGrantsScope } = await import("@aide/contracts/auth");
   return {
     environmentSession: {
       sessionStateAtom: (environmentId: EnvironmentId) => getSessionAtom(environmentId),
@@ -200,7 +200,7 @@ vi.mock("../hooks/useSettings", () => ({
   },
 }));
 vi.mock("../state/sourceControl", () => ({ sourceControlEnvironment: sourceControlCommands }));
-vi.mock("@t3tools/client-runtime/state/runtime", () => ({
+vi.mock("@aide/client-runtime/state/runtime", () => ({
   runAtomCommand: async (
     _registry: unknown,
     command: unknown,
@@ -235,7 +235,7 @@ vi.mock("@t3tools/client-runtime/state/runtime", () => ({
 
 const environmentId = EnvironmentId.make("environment-1");
 const IDLE_MS = 30_000;
-const DISMISSED_KEY = "t3code:github-star-prompt:dismissed";
+const DISMISSED_KEY = "aide:github-star-prompt:dismissed";
 
 function setEnvironment(id: EnvironmentId, state: Partial<MockEnvState> = {}) {
   const next: MockEnvState = {
@@ -261,7 +261,7 @@ function setEnvironment(id: EnvironmentId, state: Partial<MockEnvState> = {}) {
         policy: "desktop-managed-local" as const,
         bootstrapMethods: ["desktop-bootstrap"] as const,
         sessionMethods: ["bearer-access-token"] as const,
-        sessionCookieName: "t3_session",
+        sessionCookieName: "aide_session",
       },
       sessionMethod: "bearer-access-token" as const,
       scopes: next.scopes,
@@ -328,7 +328,7 @@ function setup({
   clientSettingsState.listeners.clear();
   clientSettingsState.hydrationListeners.clear();
 
-  const store = new Map<string, string>([["t3code:github-star-prompt:sent", String(sent)]]);
+  const store = new Map<string, string>([["aide:github-star-prompt:sent", String(sent)]]);
   if (localDismissed) store.set(DISMISSED_KEY, "true");
   vi.stubGlobal("document", {
     hasFocus: () => page.focused,

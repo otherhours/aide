@@ -3,22 +3,22 @@ import {
   AuthOrchestrationReadScope,
   AuthProvidersManageScope,
   sessionGrantsScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { RelayClientEnvironmentRecord } from "@t3tools/contracts/relay";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import { UsageDay, type UsageSummary } from "@t3tools/contracts/usage";
-import { WRAPPED_UNTIL } from "@t3tools/shared/wrappedEveryone";
+} from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { RelayClientEnvironmentRecord } from "@aide/contracts/relay";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { UsageDay, type UsageSummary } from "@aide/contracts/usage";
+import { WRAPPED_UNTIL } from "@aide/shared/wrappedEveryone";
 import {
   type WrappedMachineSource,
   wrappedMachines,
   wrappedSpendSince,
-} from "@t3tools/shared/wrappedMachines";
+} from "@aide/shared/wrappedMachines";
 import {
   buildWrappedReport,
   WRAPPED_MIN_PROMPTS,
   type WrappedReport,
-} from "@t3tools/shared/wrappedReport";
+} from "@aide/shared/wrappedReport";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -72,7 +72,7 @@ export const WRAPPED_START = {
   accent: "#3B1A9E",
 } as const;
 
-export const T3_WORDMARK_PATH =
+export const AIDE_WORDMARK_PATH =
   "M53.5 37A27 27 0 1 0 53.5 91A27 27 0 0 0 67.5 87.1L67.5 91L80.5 91L80.5 37L67.5 37L67.5 40.9A27 27 0 0 0 53.5 37ZM53.5 50A14 14 0 1 1 53.5 78A14 14 0 1 1 53.5 50ZM94 76A7.5 7.5 0 1 1 94 91A7.5 7.5 0 1 1 94 76Z";
 
 const STATUS_ORDER = ["ready", "loading", "outdated", "denied", "failed", "offline"] as const;
@@ -142,7 +142,7 @@ export function wrappedWebDocument(input: {
     __WRAPPED_SAVES__: input.savesImages === true,
   };
   const translations = input.bundle.translations[input.locale] ?? "{}";
-  // oxlint-disable-next-line t3code/no-untranslated-copy -- page markup, not copy
+  // oxlint-disable-next-line aide/no-untranslated-copy -- page markup, not copy
   return `<!doctype html>
 <html>
 <head>

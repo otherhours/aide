@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { PullRequestArtifactsInput, PullRequestRef } from "@t3tools/contracts/pullRequest";
-import { pullRequestArtifactDocument } from "@t3tools/shared/pullRequestArtifact";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { PullRequestArtifactsInput, PullRequestRef } from "@aide/contracts/pullRequest";
+import { pullRequestArtifactDocument } from "@aide/shared/pullRequestArtifact";
 import { T, useGT } from "gt-react";
 import {
   ChevronRightIcon,

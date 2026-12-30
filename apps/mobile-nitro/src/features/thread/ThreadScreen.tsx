@@ -1,37 +1,37 @@
-import { resolveThreadRequest } from "@t3tools/client-runtime/state/thread-status";
-import { cutOffRun } from "@t3tools/client-runtime/state/thread-history-merge";
-import { hasPendingMergeBack } from "@t3tools/client-runtime/state/thread-workflows";
+import { resolveThreadRequest } from "@aide/client-runtime/state/thread-status";
+import { cutOffRun } from "@aide/client-runtime/state/thread-history-merge";
+import { hasPendingMergeBack } from "@aide/client-runtime/state/thread-workflows";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import {
   resolveThreadWorkingStartedAt,
   type ThreadStructure,
   threadRuntimeCanArchive,
-} from "@t3tools/client-runtime/state/models";
+} from "@aide/client-runtime/state/models";
 import {
   threadCanChangeProject,
   threadHandoffClosesComposer,
-} from "@t3tools/client-runtime/state/peerLinks";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+} from "@aide/client-runtime/state/peerLinks";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { scopedThreadKey } from "@aide/client-runtime/environment";
 import {
   finishThreadMessageJump,
   pendingThreadMessageJump,
   subscribeThreadMessageJump,
   threadMessageJumpStep,
-} from "@t3tools/client-runtime/thread-message-jump";
-import { iosThreadMenuTitle } from "@t3tools/client-runtime/mobile-thread-title";
-import { resolveProjectDisplayTitle } from "@t3tools/client-runtime/state/project-grouping";
-import { scratchProjectDefaultLabel } from "@t3tools/client-runtime/state/scratch-project-title";
+} from "@aide/client-runtime/thread-message-jump";
+import { iosThreadMenuTitle } from "@aide/client-runtime/mobile-thread-title";
+import { resolveProjectDisplayTitle } from "@aide/client-runtime/state/project-grouping";
+import { scratchProjectDefaultLabel } from "@aide/client-runtime/state/scratch-project-title";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/runtime";
 import {
   type EnvironmentProject,
   SYNCING_SHOW_DELAY_MS,
-} from "@t3tools/client-runtime/state/shell";
+} from "@aide/client-runtime/state/shell";
 import {
   backgroundWorkRefusedRunId,
   deriveProviderSubagentStatus,
@@ -42,12 +42,12 @@ import {
   formatModelSelectionEffort,
   isBackgroundWorkRefusal,
   threadRuntimeHasInterruptibleRun,
-} from "@t3tools/client-runtime/state/thread-execution";
+} from "@aide/client-runtime/state/thread-execution";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   threadErrorText,
-} from "@t3tools/client-runtime/state/threads";
-import { workspacePreparationRetryRunIds } from "@t3tools/client-runtime/state/turn-item-presentation";
+} from "@aide/client-runtime/state/threads";
+import { workspacePreparationRetryRunIds } from "@aide/client-runtime/state/turn-item-presentation";
 import {
   buildThreadFeed,
   createThreadFeedCache,
@@ -62,17 +62,17 @@ import {
   type ThreadFeedLatestRun,
   type WorkRowCopyCoordinator,
   threadFeedRunIsUnsettled,
-} from "@t3tools/client-runtime/work-log/thread-feed";
-import { resolveUserMessageGrouping } from "@t3tools/client-runtime/user-message";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { MessageId, RunId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadGuestMessage } from "@t3tools/contracts/guestShare";
-import { isProviderNativeSubagentThread } from "@t3tools/contracts/orchestrationV2";
-import { imageMimeType } from "@t3tools/shared/image";
-import { formatModelSlugName } from "@t3tools/shared/model";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@aide/client-runtime/work-log/thread-feed";
+import { resolveUserMessageGrouping } from "@aide/client-runtime/user-message";
+import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
+import type { MessageId, RunId } from "@aide/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ThreadGuestMessage } from "@aide/contracts/guestShare";
+import { isProviderNativeSubagentThread } from "@aide/contracts/orchestrationV2";
+import { imageMimeType } from "@aide/shared/image";
+import { formatModelSlugName } from "@aide/shared/model";
+import { voiceMessageDuration } from "@aide/shared/speech";
+import { videoMimeType } from "@aide/shared/video";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -115,7 +115,7 @@ import { usePromptSuggestion } from "./usePromptSuggestion.ts";
 import { useCanMoveThreads } from "../../state/peerLinks.ts";
 import { useServerBrowserEnabled, useThreadServerBrowserTabCount } from "../../state/preview.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { isScratchProject } from "@aide/client-runtime/state/projects";
 import { preferencesAtom, readPreferences, savePreferences } from "../../state/preferences.ts";
 import {
   readEnvironmentScope,

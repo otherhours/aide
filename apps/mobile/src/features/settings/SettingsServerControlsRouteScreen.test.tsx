@@ -1,6 +1,6 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { ProjectId } from "@aide/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -277,7 +277,7 @@ describe("SettingsServerControlsRouteScreen", () => {
     const approval = {
       projectId: ProjectId.make("project"),
       instanceId: ProviderInstanceId.make("codex"),
-      server: "t3-code-direct",
+      server: "aide-code-direct",
       tool: "delegate_task",
     } as const;
     const second = { ...approval, projectId: ProjectId.make("second-checkout") };
@@ -307,10 +307,10 @@ describe("SettingsServerControlsRouteScreen", () => {
     const delegate = {
       projectId: ProjectId.make("project"),
       instanceId: ProviderInstanceId.make("codex"),
-      server: "t3-code-direct",
+      server: "aide-code-direct",
       tool: "delegate_task",
     } as const;
-    const schedule = { ...delegate, server: "t3-code", tool: "schedule_task" } as const;
+    const schedule = { ...delegate, server: "aide", tool: "schedule_task" } as const;
     local.serverConfig.settings.codexMcpToolApprovals = [
       delegate,
       schedule,

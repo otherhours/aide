@@ -3,9 +3,9 @@ import type {
   IssueAssigneeCandidate,
   IssueDetail,
   IssueLabelCandidate,
-} from "@t3tools/contracts/issue";
-import { foldSearchText } from "@t3tools/shared/path";
-import { foldPullRequestCompletionSearch } from "@t3tools/shared/pullRequestComposerTrigger";
+} from "@aide/contracts/issue";
+import { foldSearchText } from "@aide/shared/path";
+import { foldPullRequestCompletionSearch } from "@aide/shared/pullRequestComposerTrigger";
 
 import {
   isSelected,

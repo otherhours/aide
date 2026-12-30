@@ -5,18 +5,18 @@ import {
   REVIEW_GUIDE_INSTRUCTIONS_PLACEHOLDER,
   SOURCE_CONTROL_WRITING_STYLES,
   uniformWritingStyle,
-} from "@t3tools/client-runtime/source-control-writing";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { isProviderCheckoutInvestigationCapable } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/source-control-writing";
+import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { isProviderCheckoutInvestigationCapable } from "@aide/contracts/server";
 import {
   type SourceControlWritingStyleMode,
   DEFAULT_UNIFIED_SETTINGS,
-} from "@t3tools/contracts/settings";
-import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
+} from "@aide/contracts/settings";
+import { createModelSelection, pickModelSelection } from "@aide/shared/model";
 import {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@t3tools/shared/serverSettings";
+} from "@aide/shared/serverSettings";
 import { T, useGT, useMessages } from "gt-react";
 
 import {

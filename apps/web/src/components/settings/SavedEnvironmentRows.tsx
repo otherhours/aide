@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import {
   ChevronRightIcon,
@@ -12,13 +12,13 @@ import {
 } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { useEffect, useEffectEvent, useState } from "react";
-import { AuthRelayWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { AuthRelayWriteScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import {
   connectReachabilityHelpUrl,
   formatConnectReachable,
-} from "@t3tools/contracts/environmentHttp";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aide/contracts/environmentHttp";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import {
   connectionRoutes,
   hasSavedBearerRoute,
@@ -27,7 +27,7 @@ import {
   environmentMcpUrl,
   localEnvironmentMcpUrl,
   type ConnectionCatalogEntry,
-} from "@t3tools/client-runtime/connection";
+} from "@aide/client-runtime/connection";
 import * as Option from "effect/Option";
 import { mSource, msg, T, useGT, useMessages, plural, part } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
@@ -59,15 +59,15 @@ import {
   supportsDesktopAppUpdate,
 } from "~/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { useT3ConnectTurnOn } from "~/cloud/useT3ConnectTurnOn";
-import { accessSettingTarget, tunnelOffQuestion } from "@t3tools/client-runtime/access-settings";
+import { useRemoteRelayTurnOn } from "~/cloud/useRemoteRelayTurnOn";
+import { accessSettingTarget, tunnelOffQuestion } from "@aide/client-runtime/access-settings";
 import { requestConfirmDialog } from "~/confirmDialog";
 import { useAccessSettingsEnvironment } from "./AccessSettingsSection";
 import { useCloudLinkController } from "~/cloud/useCloudLinkController";
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
-import { t3ConnectMcpUrl } from "@t3tools/client-runtime/t3-connect-state";
+import { remoteRelayMcpUrl } from "@aide/client-runtime/remote-relay-state";
 import { useManagedTunnelUsage } from "~/cloud/managedRelayState";
-import { useT3ConnectAccountPage } from "../clerk/T3ConnectAccountPages";
+import { useRemoteRelayAccountPage } from "../clerk/RemoteRelayAccountPages";
 import { TunnelLimitAlert, TunnelUsageMeter, TunnelUsageMeterSkeleton } from "../cloud/TunnelUsage";
 import { environmentCatalog } from "~/connection/catalog";
 import { isLoopbackHostname } from "~/environments/primary/target";
@@ -84,7 +84,7 @@ import {
   ServerUpdateProgress,
 } from "../ServerUpdateAction";
 import { CloudEnvironmentConnectRows } from "../cloud/CloudEnvironmentConnectList";
-import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
+import { useRemoteRelayAuthPrompt } from "../clerk/useRemoteRelayAuthPrompt";
 
 type SavedBackendListRowProps = {
   environment: EnvironmentPresentation;
@@ -150,7 +150,7 @@ function useCopyMcpUrl() {
       toastManager.add({
         type: "success",
         title: gt`MCP URL copied`,
-        description: gt`Add it to an agent, e.g. claude mcp add --transport http t3 ${{ url }}`,
+        description: gt`Add it to an agent, e.g. claude mcp add --transport http aide ${{ url }}`,
       });
     },
     onError: (error) => {
@@ -415,7 +415,7 @@ export function SavedBackendListRow({
         <OutdatedServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a T3 server inside sentences such as {serverLabel} updated",
+            context: "names a aide server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           fromVersion={lastDescriptor?.serverVersion}
           targetVersion={APP_VERSION}
@@ -427,7 +427,7 @@ export function SavedBackendListRow({
         <ServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a T3 server inside sentences such as {serverLabel} updated",
+            context: "names a aide server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           selfUpdate={resolveServerSelfUpdateCapability(environment.serverConfig)}
           installation={environment.serverConfig?.environment.capabilities.serverInstallation}
@@ -554,7 +554,7 @@ export function LocalEnvironmentMcpUrlRow({ entry }: { readonly entry: Connectio
   const setting = useSearchableSetting();
   const gt = useGT();
   const { copyToClipboard: copyMcpUrl } = useCopyMcpUrl();
-  const tunnelMcpUrl = t3ConnectMcpUrl({
+  const tunnelMcpUrl = remoteRelayMcpUrl({
     thisMachine: true,
     tunnelHostname: cloudLink.data?.tunnelHostname,
     relayEndpoint: undefined,
@@ -620,9 +620,9 @@ function CloudLinkSwitch({
 }
 
 /** Tunnel meter, plus the upgrade prompt after the relay refuses a tunnel at the cap. */
-function T3ConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | null }) {
+function RemoteRelayTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | null }) {
   const usage = useManagedTunnelUsage();
-  const accountPage = useT3ConnectAccountPage();
+  const accountPage = useRemoteRelayAccountPage();
   const openAccountPage = accountPage.open;
   // Usage when the relay refused. The relay also counts tunnels still being set up, so only
   // a freed tunnel or a higher cap clears the alert, not a meter that merely shows room.
@@ -643,12 +643,8 @@ function T3ConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | 
         limit={usage.limit}
         action={
           // At the cap the alert below carries the same actions.
-          !openAccountPage || showLimitAlert ? null : usage.upgrade ? (
-            <InlineButton onClick={() => openAccountPage("t3-chat")}>
-              <T>Get more tunnels</T>
-            </InlineButton>
-          ) : usage.used >= usage.limit ? (
-            <InlineButton onClick={() => openAccountPage("t3-connect")}>
+          !openAccountPage || showLimitAlert ? null : usage.used >= usage.limit ? (
+            <InlineButton onClick={() => openAccountPage("remote-relay")}>
               <T>Manage tunnels</T>
             </InlineButton>
           ) : null
@@ -664,9 +660,7 @@ function T3ConnectTunnelUsage({ tunnelLimit }: { readonly tunnelLimit: number | 
           {meter}
           {showLimitAlert ? (
             <TunnelLimitAlert
-              upgrade={usage.upgrade}
-              onLinkT3Chat={openAccountPage ? () => openAccountPage("t3-chat") : null}
-              onManageTunnels={openAccountPage ? () => openAccountPage("t3-connect") : null}
+              onManageTunnels={openAccountPage ? () => openAccountPage("remote-relay") : null}
             />
           ) : null}
         </div>
@@ -705,7 +699,7 @@ function ConfiguredCloudLinkRow({
     needsRelayConfiguration,
     reconcileCloudState,
   } = useCloudLinkController(environmentId);
-  const { openAuthPrompt } = useT3ConnectAuthPrompt();
+  const { openAuthPrompt } = useRemoteRelayAuthPrompt();
   // The server unlinks and refuses relay changes under such a policy; unlinking stays possible.
   const messages = useMessages();
   const connectDenial = managedCapabilityDenial(
@@ -713,7 +707,7 @@ function ConfiguredCloudLinkRow({
     "connect",
     messages,
   );
-  const turnOn = useT3ConnectTurnOn(environmentId);
+  const turnOn = useRemoteRelayTurnOn(environmentId);
   const accessSettings = useAccessSettingsEnvironment(environmentId);
   const tunnelOffBlocked =
     accessSettings?.connection.throughTunnel === true
@@ -760,7 +754,7 @@ function ConfiguredCloudLinkRow({
   });
   // The server rechecks reachability when the tunnel's 30 s readiness poll changes.
   // Poll while mounted, so a failed read does not stop later ones.
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- refreshes the cloud link state on open and every 30 s while mounted
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- refreshes the cloud link state on open and every 30 s while mounted
   useEffect(() => {
     refreshOnOpen();
     const interval = window.setInterval(() => refreshLinkState(), 30_000);
@@ -860,7 +854,7 @@ function ConfiguredCloudLinkRow({
     <>
       {showSwitch ? (
         <SettingsRow
-          title={setting("t3-connect").title}
+          title={setting("remote-relay").title}
           description={
             connectDenial !== undefined && !managedTunnelActive
               ? connectDenial
@@ -905,18 +899,18 @@ function ConfiguredCloudLinkRow({
           }
         >
           {signedOut || connectDenial !== undefined ? null : (
-            <T3ConnectTunnelUsage tunnelLimit={tunnelLimit} />
+            <RemoteRelayTunnelUsage tunnelLimit={tunnelLimit} />
           )}
         </SettingsRow>
       ) : linkRevoked ? (
         <SettingsRow
-          title={setting("t3-connect").title}
-          description={gt`This environment was removed from remote relay. Run \`t3 connect link\` on the host to link it again.`}
+          title={setting("remote-relay").title}
+          description={gt`This environment was removed from remote relay. Run \`aide connect link\` on the host to link it again.`}
         />
       ) : (
         <SettingsRow
-          title={setting("t3-connect").title}
-          description={gt`Run \`t3 connect link\` on the host, then restart aide there.`}
+          title={setting("remote-relay").title}
+          description={gt`Run \`aide connect link\` on the host, then restart aide there.`}
         />
       )}
       {signedOut && showSwitch ? null : isPublishActivityRowVisible() ? (

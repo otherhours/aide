@@ -2,11 +2,11 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { DiscoveredLocalServer } from "@t3tools/contracts/preview";
+} from "@aide/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { AuthOrchestrationReadScope } from "@aide/contracts/auth";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { DiscoveredLocalServer } from "@aide/contracts/preview";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 

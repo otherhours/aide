@@ -1,21 +1,21 @@
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import type { WrappedHistory, WrappedModel } from "@t3tools/contracts/wrapped";
+} from "@aide/contracts/orchestrationV2";
+import type { ServerConfig } from "@aide/contracts/server";
+import type { WrappedHistory, WrappedModel } from "@aide/contracts/wrapped";
 import {
   COMPARED_FROM,
   EVERYONE,
   WRAPPED_FROM,
   WRAPPED_UNTIL,
-} from "@t3tools/shared/wrappedEveryone";
+} from "@aide/shared/wrappedEveryone";
 import {
   retiredVendorName,
   WRAPPED_VENDOR_NAMES,
   wrappedFamilyOf,
   wrappedModelName,
-} from "@t3tools/shared/wrappedReport";
+} from "@aide/shared/wrappedReport";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

@@ -1,15 +1,15 @@
 import { errorDisplayMessage } from "./errors/translatable.ts";
-import type { AuthMcpClientAccess } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
+import type { AuthMcpClientAccess } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
 import type {
   PeerLinkRequestAnswerInput,
   PeerLinkName,
   PeerLinkSummary,
-} from "@t3tools/contracts/peerLink";
-import { resolveEnvironmentMachineKind, type ServerConfig } from "@t3tools/contracts/server";
-import { isLocalLoopbackHost } from "@t3tools/shared/hostClassification";
+} from "@aide/contracts/peerLink";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@aide/contracts/server";
+import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
 import * as Option from "effect/Option";
 
 import {
@@ -145,7 +145,7 @@ const isLoopbackUrl = (url: string) => {
 };
 
 /**
- * The catalog's machines other than the thread's own, in catalog order, then those only T3
+ * The catalog's machines other than the thread's own, in catalog order, then those only aide
  * Connect knows. `links` are the thread environment's; an expired one no longer counts as
  * linked. `connect` is what relay discovery found, and a server reaches a machine there as a
  * browser does, so its Connect address is usable.

@@ -1,9 +1,9 @@
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { DiscoveredLocalServer } from "@t3tools/contracts/preview";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { DiscoveredLocalServer } from "@aide/contracts/preview";
 import {
   mapAtomCommandResult,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/runtime";
 
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";

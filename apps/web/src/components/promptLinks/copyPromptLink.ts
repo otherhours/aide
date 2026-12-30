@@ -1,19 +1,19 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { promptLinkRepositoryOf } from "@t3tools/client-runtime/prompt-links";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { promptLinkRepositoryOf } from "@aide/client-runtime/prompt-links";
+import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { trimMessageText } from "@t3tools/shared/model";
+} from "@aide/shared/composerContextReferences";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ServerProvider } from "@aide/contracts/server";
+import { trimMessageText } from "@aide/shared/model";
 import {
   buildNewThreadLink,
   PROMPT_LINK_MAX_PROMPT_LENGTH,
   type PromptLinkRepository,
   sanitizeLinkedPrompt,
-} from "@t3tools/shared/promptLinks";
+} from "@aide/shared/promptLinks";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";

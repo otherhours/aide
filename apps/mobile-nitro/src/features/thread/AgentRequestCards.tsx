@@ -8,7 +8,7 @@ import {
   type FeedbackRequestItem,
   feedbackTraceLines,
   feedbackTraceSummary,
-} from "@t3tools/client-runtime/feedback-request";
+} from "@aide/client-runtime/feedback-request";
 import {
   secretRequestAnswerInput,
   secretRequestDisplay,
@@ -23,31 +23,31 @@ import {
   type SecretRequestItem,
   type SecretRequestReply,
   type SecretRequestSource,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aide/client-runtime/secret-request";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@aide/client-runtime/state/runtime";
+import { hasFeatureFlag } from "@aide/client-runtime/state/server";
 import {
   isFeedbackRequestActivityGroup,
   isHandoffRequestActivityGroup,
   isLinkRequestActivityGroup,
   isSecretRequestActivityGroup,
   type ThreadFeedEntry,
-} from "@t3tools/client-runtime/work-log/thread-feed";
-import type { AgentFeedbackPreview } from "@t3tools/contracts/agentFeedback";
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ProjectedTurnItem } from "@t3tools/contracts/orchestrationV2";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/work-log/thread-feed";
+import type { AgentFeedbackPreview } from "@aide/contracts/agentFeedback";
+import { AuthProvidersManageScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@aide/contracts/orchestrationV2";
+import type { SecretProviderId } from "@aide/contracts/secretReference";
+import type { ServerSettings } from "@aide/contracts/settings";
 import {
   POP_DIRECTIONAL_ISOLATE,
   textDirectionIsolate,
   withTextDirectionMark,
-} from "@t3tools/shared/textDirection";
+} from "@aide/shared/textDirection";
 import { msg } from "gt-i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
@@ -438,7 +438,7 @@ function PendingSecretRequest(props: {
   );
 }
 
-const FEEDBACK_TITLE = msg("Feedback for the T3 team");
+const FEEDBACK_TITLE = msg("Feedback for the aide team");
 
 function FeedbackRequestCard(props: {
   readonly environmentId: EnvironmentId;
@@ -520,7 +520,7 @@ function PendingFeedbackRequest(props: {
     <Card>
       <View layout={{ gap: 4 }}>
         <Text fontSize={16} fontWeight="bold" color={theme.foreground}>
-          {m(msg("Send this report to the T3 team?"))}
+          {m(msg("Send this report to the aide team?"))}
         </Text>
         <RequestNote>
           {m(

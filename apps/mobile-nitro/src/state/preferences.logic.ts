@@ -1,33 +1,33 @@
 import {
   DEFAULT_THREAD_SWIPES,
   ThreadSwipePreferences,
-} from "@t3tools/client-runtime/state/thread-list";
-import { ModelOptionMemory } from "@t3tools/client-runtime/model-option-memory";
-import { ReviewPromptHistory } from "@t3tools/client-runtime/app-store";
-import { HostPressureDismissal } from "@t3tools/client-runtime/host-pressure-dismissals";
+} from "@aide/client-runtime/state/thread-list";
+import { ModelOptionMemory } from "@aide/client-runtime/model-option-memory";
+import { ReviewPromptHistory } from "@aide/client-runtime/app-store";
+import { HostPressureDismissal } from "@aide/client-runtime/host-pressure-dismissals";
 import {
   PullRequestListControls,
   PullRequestSavedView,
-} from "@t3tools/client-runtime/pull-request-list";
-import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
-import { readSearchQueryHistory } from "@t3tools/client-runtime/search-query-history";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { IssueInvolvement, IssueListSort, IssueListState } from "@t3tools/contracts/issue";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { PullRequestMergeMethod } from "@t3tools/contracts/pullRequest";
+} from "@aide/client-runtime/pull-request-list";
+import { SavedViewIdentity } from "@aide/client-runtime/saved-views";
+import { readSearchQueryHistory } from "@aide/client-runtime/search-query-history";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { IssueInvolvement, IssueListSort, IssueListState } from "@aide/contracts/issue";
+import { ModelSelection } from "@aide/contracts/modelSelection";
+import { PullRequestMergeMethod } from "@aide/contracts/pullRequest";
 import {
   DiffColorScheme,
   SidebarProjectGroupingMode,
   ToolCallVisibility,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import {
   MOBILE_THEME_IDS,
   type MobileThemeId,
   readSavedMobileThemes,
-} from "@t3tools/shared/mobileTheme";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+} from "@aide/shared/mobileTheme";
+import type { ThemeDefinition } from "@aide/shared/themePalettes";
 
 import { NAVIGATION_TAB_ORDER, type NavigationTab } from "../navigation/navigationTabs.ts";
 
@@ -346,8 +346,8 @@ export type Preferences = typeof Preferences.Type;
 export const DEFAULT_PREFERENCES: Preferences = {
   language: "en",
   theme: "auto",
-  lightThemeId: "t3-code",
-  darkThemeId: "t3-code",
+  lightThemeId: "aide",
+  darkThemeId: "aide",
   customThemes: [],
   toolCallVisibility: "showAll",
   fontId: null,

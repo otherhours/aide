@@ -1,7 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ScheduledTaskId, type ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ChatAttachmentId, ChatFileAttachment } from "@t3tools/contracts/chatAttachment";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ScheduledTaskId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { ChatAttachmentId, ChatFileAttachment } from "@aide/contracts/chatAttachment";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import * as ProviderRegistry from "../src/provider/ProviderRegistry.ts";
 import type { ProviderEventBuilder } from "../testkit/story/ProviderEvents.ts";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";

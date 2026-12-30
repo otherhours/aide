@@ -3,8 +3,8 @@
 aide can add MCP servers to the agent sessions on an environment and hide skills from its
 agents. Add, edit and remove servers in **Settings → Tools**, or ask an agent to add one: it asks you
 for any key in a private card. Either way, a value marked **Secret** goes to aide's secret store,
-never into settings.json. You can also edit the environment's `<t3-home>/userdata/settings.json`
-(`~/.t3/userdata/settings.json` by default) yourself. aide reads the file as soon as it's saved.
+never into settings.json. You can also edit the environment's `<aide-home>/userdata/settings.json`
+(`~/.aide/userdata/settings.json` by default) yourself. aide reads the file as soon as it's saved.
 Agent sessions get the change when they next start.
 
 The mobile app lists each server once for all your environments. Tap one to sign in, change it, or add
@@ -106,8 +106,8 @@ If a server must start right away, such as to watch files or open a port, edit i
 and turn on **Start with every session**. A server only one project uses has its
 own choice; select the project first.
 
-Set `"enabled": false` on a server to switch it off without removing it. The names `t3-code` and
-`t3-code-direct` are taken by aide's own servers.
+Set `"enabled": false` on a server to switch it off without removing it. The names `aide-code` and
+`aide-code-direct` are taken by aide's own servers.
 
 These servers come on top of the ones each agent loads from its own config, which aide never
 edits. Claude, Codex, Grok Build, OpenCode, GitHub Copilot and the ACP agents (such as Kiro and Antigravity) get

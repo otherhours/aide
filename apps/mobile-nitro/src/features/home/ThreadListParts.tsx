@@ -1,19 +1,19 @@
-import type { HomeProjectScope } from "@t3tools/client-runtime/state/home-project-scopes";
-import { groupIconFallbacks } from "@t3tools/client-runtime/state/project-grouping";
+import type { HomeProjectScope } from "@aide/client-runtime/state/home-project-scopes";
+import { groupIconFallbacks } from "@aide/client-runtime/state/project-grouping";
 import {
   THREAD_LIST_SETTLED_PAGE_COUNT,
   resolveThreadListSnoozeMenuSelection,
   resolveThreadListSnoozePresets,
   type ProjectFolderDot,
   type ThreadListGroupHeading,
-} from "@t3tools/client-runtime/state/thread-list";
-import { scopedProjectKey } from "@t3tools/client-runtime/environment";
+} from "@aide/client-runtime/state/thread-list";
+import { scopedProjectKey } from "@aide/client-runtime/environment";
 import {
   threadGroupPinnable,
   type ThreadGroupDestination,
-} from "@t3tools/client-runtime/state/thread-groups";
-import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
-import { flattenThemeColor, themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
+} from "@aide/client-runtime/state/thread-groups";
+import type { SnoozePresetSetting } from "@aide/contracts/settings";
+import { flattenThemeColor, themeColorWithAlpha } from "@aide/shared/mobileTheme";
 import { msg, plural, part } from "gt-i18n";
 import { useNavigation, type StackNavigationProp } from "nitro-ui-navigation";
 import type { DetailRoutes } from "../../routes.ts";

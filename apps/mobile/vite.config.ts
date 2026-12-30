@@ -79,7 +79,7 @@ const babel: {
   ) => Promise<{ code?: string | null; map?: { mappings: string } | null } | null>;
 } = require("@babel/core");
 const babelConfig = require("./babel.config.js")({ cache: () => {} });
-const testPlatform = process.env.T3_MOBILE_TEST_PLATFORM === "android" ? "android" : "ios";
+const testPlatform = process.env.AIDE_MOBILE_TEST_PLATFORM === "android" ? "android" : "ios";
 
 // The CI package step always sets TEST_PACKAGES, including for a full run.
 // Keep local file filters on the single Vitest command.
@@ -88,7 +88,7 @@ const testCache = {
   // Vitest reads and rewrites these caches while running otherwise unchanged tests.
   input: [{ auto: true }, "!**/node_modules/.vite/**", "!**/node_modules/.vitest-cache/**"],
   output: [],
-  env: ["T3_MOBILE_TEST_PLATFORM"],
+  env: ["AIDE_MOBILE_TEST_PLATFORM"],
   untrackedEnv: ["GITHUB_ACTIONS", "GITHUB_STEP_SUMMARY"],
 };
 

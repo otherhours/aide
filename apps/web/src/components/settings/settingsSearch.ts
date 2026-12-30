@@ -1,17 +1,17 @@
 import { HOSTED_APP_CHANNEL } from "~/branding";
 import { isElectron } from "~/env";
 import { isMacPlatform, isWindowsPlatform, normalizeSearchText } from "~/lib/utils";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@t3tools/contracts/keybindings";
-import { hiddenSettingsTitle } from "@t3tools/client-runtime/hidden-settings";
-import { languageSearchTerms } from "@t3tools/client-runtime/locales";
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@aide/contracts/keybindings";
+import { hiddenSettingsTitle } from "@aide/client-runtime/hidden-settings";
+import { languageSearchTerms } from "@aide/client-runtime/locales";
+import type { EnvironmentConnectionPhase } from "@aide/client-runtime/connection";
 import {
   sourceControlClients,
   type SourceControlDefinition,
   sourceControlProviderName,
-} from "@t3tools/client-runtime/source-control-clients";
-import { DEFAULT_KEYBINDINGS } from "@t3tools/shared/keybindings";
+} from "@aide/client-runtime/source-control-clients";
+import { DEFAULT_KEYBINDINGS } from "@aide/shared/keybindings";
 import * as Schema from "effect/Schema";
 import { mSource, msg, useMessages, type Msg } from "gt-react";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";
@@ -657,7 +657,7 @@ const SETTINGS_ROWS = [
     title: msg("Guest links"),
     to: "/settings/labs",
     scope: "environment-defaults",
-    searchTerms: [msg("beta share guest invite link teammate watch t3 connect tunnel")],
+    searchTerms: [msg("beta share guest invite link teammate watch aide connect tunnel")],
   },
   {
     id: "shared-threads",
@@ -1119,7 +1119,7 @@ const SETTINGS_ROWS = [
     scope: "project-defaults",
     searchTerms: [
       msg({ context: "settings section about creating worktrees" })`Creation`,
-      msg("git submodule init recursive top-level none worktree t3.json"),
+      msg("git submodule init recursive top-level none worktree aide.json"),
     ],
   },
   {
@@ -1217,7 +1217,7 @@ const SETTINGS_ROWS = [
   },
   {
     id: "cli-command",
-    title: msg("t3 command"),
+    title: msg("aide command"),
     to: "/settings/about",
     searchTerms: [msg("cli terminal shell path install command line")],
     desktopOnly: true,
@@ -1276,7 +1276,7 @@ const SETTINGS_ROWS = [
     scope: "environment-defaults",
     agentFeedbackOnly: true,
     searchTerms: [
-      msg("report bug problem t3 team send feedback agents tools automatic when i ask"),
+      msg("report bug problem aide team send feedback agents tools automatic when i ask"),
     ],
   },
   {
@@ -1653,7 +1653,7 @@ const SETTINGS_ROWS = [
     title: msg("Actions"),
     to: "/settings/projects",
     scope: "project-defaults",
-    searchTerms: [msg("commands scripts setup run dev server checkout worktree t3.json import")],
+    searchTerms: [msg("commands scripts setup run dev server checkout worktree aide.json import")],
   },
   {
     id: "project-repositories",
@@ -1713,12 +1713,12 @@ const SETTINGS_ROWS = [
     wslAvailableOnly: true,
   },
   {
-    id: "t3-connect",
+    id: "remote-relay",
     localEnvironmentOnly: true,
     title: msg("remote relay"),
     to: "/settings/access",
     targetId: "access-settings",
-    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit t3 chat")],
+    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit")],
     desktopOnly: true,
     cloudOnly: true,
   },
@@ -1736,7 +1736,7 @@ const SETTINGS_ROWS = [
     to: "/settings/access",
     targetId: "access-settings",
     searchTerms: [
-      msg("t3 connect devices approve deny trust revoke pairing code security account"),
+      msg("aide connect devices approve deny trust revoke pairing code security account"),
     ],
     cloudOnly: true,
     managedTunnelOnly: true,
@@ -1747,7 +1747,7 @@ const SETTINGS_ROWS = [
     title: msg("Hold webhooks while offline"),
     to: "/settings/access",
     targetId: "access-settings",
-    searchTerms: [msg("webhook automations offline queue mailbox t3 connect")],
+    searchTerms: [msg("webhook automations offline queue mailbox aide connect")],
     cloudOnly: true,
     managedTunnelOnly: true,
   },
@@ -1791,7 +1791,7 @@ const SETTINGS_ROWS = [
     id: "remote-environments",
     title: msg("Environments"),
     to: "/settings/connections",
-    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved t3 connect")],
+    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved aide connect")],
   },
   {
     id: "load-balancing",

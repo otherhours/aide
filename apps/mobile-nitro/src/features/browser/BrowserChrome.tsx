@@ -1,5 +1,5 @@
-import { resolveBrowserAddressEdit } from "@t3tools/client-runtime/browser-address-edit";
-import { isDarkThemeColor, themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
+import { resolveBrowserAddressEdit } from "@aide/client-runtime/browser-address-edit";
+import { isDarkThemeColor, themeColorWithAlpha } from "@aide/shared/mobileTheme";
 import { msg } from "gt-i18n";
 import type { ReactNode } from "react";
 import { Platform } from "nitro-ui-core";

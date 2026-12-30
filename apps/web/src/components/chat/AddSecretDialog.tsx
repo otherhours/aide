@@ -6,12 +6,12 @@ import {
   secretRequestReference,
   type PastedSecretSource,
   type SecretRequestSource,
-} from "@t3tools/client-runtime/secret-request";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/secret-request";
+import { hasFeatureFlag } from "@aide/client-runtime/state/server";
+import { AuthProvidersManageScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { SecretProviderId } from "@aide/contracts/secretReference";
+import type { ServerSettings } from "@aide/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { EyeIcon, EyeOffIcon } from "lucide-react";

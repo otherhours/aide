@@ -12,7 +12,7 @@ import {
   withCodexSetupMode,
   withProviderAccentColor,
   withProviderEnabled,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@aide/client-runtime/provider-instance-settings";
 import {
   applyProviderDraft,
   clearedProviderDraft,
@@ -24,15 +24,15 @@ import {
   savedProviderText,
   withProviderDraftArguments,
   withProviderDraftText,
-} from "@t3tools/client-runtime/provider-instance-draft";
+} from "@aide/client-runtime/provider-instance-draft";
 import {
   getProviderRestartNotice,
   isProviderUpdateActive,
-} from "@t3tools/client-runtime/provider-update";
-import { providerPageStatus } from "@t3tools/client-runtime/provider-page-text";
-import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
-import type { ProviderSecretSetting } from "@t3tools/client-runtime/provider-secret-forms";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aide/client-runtime/provider-update";
+import { providerPageStatus } from "@aide/client-runtime/provider-page-text";
+import { normalizeProviderAccentColor } from "@aide/client-runtime/state/provider-instance-display";
+import type { ProviderSecretSetting } from "@aide/client-runtime/provider-secret-forms";
+import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

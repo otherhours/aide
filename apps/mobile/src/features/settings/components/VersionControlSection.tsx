@@ -3,9 +3,9 @@ import {
   type VersionControlRow,
   versionControlDetails,
   versionControlRows,
-} from "@t3tools/client-runtime/version-control";
-import { VERSION_CONTROL_ICONS } from "@t3tools/client-runtime/version-control-icons";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/version-control";
+import { VERSION_CONTROL_ICONS } from "@aide/client-runtime/version-control-icons";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import { useGT, useMessages } from "gt-react-native";
 
 import * as Dialog from "../../../components/ui/Dialog";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderThreadId } from "@aide/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,

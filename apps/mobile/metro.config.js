@@ -5,7 +5,7 @@ const config = require("./metro.base.js");
 
 const workspaceRoot = path.resolve(__dirname, "../..");
 const generatedLicenseModuleRoot =
-  config.resolver.extraNodeModules["@t3tools/mobile-third-party-licenses"];
+  config.resolver.extraNodeModules["@aide/mobile-third-party-licenses"];
 const licenseGeneratorSource = path.join(
   workspaceRoot,
   "scripts",

@@ -9,12 +9,12 @@ import {
   makeThreadCacheWriteOrder,
   storedThreadIsOlderThan,
   yieldToHostTimer,
-} from "@t3tools/client-runtime/platform";
-import { EnvironmentQueryStore } from "@t3tools/client-runtime/state/query-persistence";
-import { decodeStoredShellSnapshot } from "@t3tools/client-runtime/state/shell";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ServerConfig, ServerProviders } from "@t3tools/contracts/server";
-import { ServerSettingsFullWire } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/platform";
+import { EnvironmentQueryStore } from "@aide/client-runtime/state/query-persistence";
+import { decodeStoredShellSnapshot } from "@aide/client-runtime/state/shell";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { ServerConfig, ServerProviders } from "@aide/contracts/server";
+import { ServerSettingsFullWire } from "@aide/contracts/settings";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
@@ -22,7 +22,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { t3Platform, toArrayBuffer } from "../platform/native.ts";
+import { aidePlatform, toArrayBuffer } from "../platform/native.ts";
 import { onLiveThreadShellDrawn } from "../platform/startupTrace.ts";
 import { isListScrolling, waitForScrollIdle } from "../ui/uikit.ts";
 import { createImageStore } from "./imageStore.ts";
@@ -277,48 +277,48 @@ const paths = {
 };
 
 const sharedQueryStore = createEnvironmentQueryStore({
-  readFile: (path) => t3Platform().readCacheFile(path),
-  writeFile: (path, contents) => t3Platform().writeCacheFile(path, contents),
+  readFile: (path) => aidePlatform().readCacheFile(path),
+  writeFile: (path, contents) => aidePlatform().writeCacheFile(path, contents),
   waitUntilIdle: waitUntilScrollIdle,
 });
 
 export const queryStoreLayer = Layer.succeed(EnvironmentQueryStore, sharedQueryStore.store);
 
 export const imageStore = createImageStore({
-  readFile: (path) => t3Platform().readCacheFileBytes(path),
-  writeFile: (path, bytes) => t3Platform().writeCacheFileBytes(path, bytes),
-  removeFiles: (path) => t3Platform().removeCacheFiles(path),
-  filesSize: (path) => t3Platform().cacheFilesSize(path),
+  readFile: (path) => aidePlatform().readCacheFileBytes(path),
+  writeFile: (path, bytes) => aidePlatform().writeCacheFileBytes(path, bytes),
+  removeFiles: (path) => aidePlatform().removeCacheFiles(path),
+  filesSize: (path) => aidePlatform().cacheFilesSize(path),
   fileName: (key) =>
     Hex.encode(
-      new Uint8Array(t3Platform().digest("SHA-256", toArrayBuffer(new TextEncoder().encode(key)))),
+      new Uint8Array(aidePlatform().digest("SHA-256", toArrayBuffer(new TextEncoder().encode(key)))),
     ),
 });
 
 /** Bytes the environment's cached files take on disk; 0 when it has none or the read fails. */
 export const environmentCacheSize = (environmentId: EnvironmentId): Promise<number> =>
-  t3Platform()
+  aidePlatform()
     .cacheFilesSize(paths.environment(environmentId))
     .catch(() => 0);
 
 const read = (path: string, operation: Operation) =>
   Effect.tryPromise({
-    try: () => t3Platform().readCacheFile(path),
+    try: () => aidePlatform().readCacheFile(path),
     catch: persistenceError(operation),
   });
 const write = (path: string, contents: string, operation: Operation) =>
   Effect.tryPromise({
-    try: () => t3Platform().writeCacheFile(path, contents),
+    try: () => aidePlatform().writeCacheFile(path, contents),
     catch: persistenceError(operation),
   });
 const writeThread = (path: string, contents: string) =>
   Effect.tryPromise({
-    try: () => t3Platform().writeCompressedCacheFile(path, contents),
+    try: () => aidePlatform().writeCompressedCacheFile(path, contents),
     catch: persistenceError("save-thread"),
   });
 const remove = (path: string, operation: Operation) =>
   Effect.tryPromise({
-    try: () => t3Platform().removeCacheFiles(path),
+    try: () => aidePlatform().removeCacheFiles(path),
     catch: persistenceError(operation),
   });
 

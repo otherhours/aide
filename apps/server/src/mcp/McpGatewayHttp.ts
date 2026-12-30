@@ -1,8 +1,8 @@
 // HTTP routes relay bytes verbatim, except Antigravity's quoted argument keys, and add the upstream
 // token on the last hop.
 // Claude command routes use the same session check before bridging JSON-RPC to stdio.
-import { mcpServerVariableRecord } from "@t3tools/contracts/agentTools";
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { mcpServerVariableRecord } from "@aide/contracts/agentTools";
+import type { ThreadId } from "@aide/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

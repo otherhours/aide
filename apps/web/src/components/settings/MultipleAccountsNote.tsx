@@ -2,9 +2,9 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   hasSignedInAccount,
   MULTIPLE_ACCOUNTS_FAQ_URL,
-} from "@t3tools/client-runtime/new-provider";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@aide/client-runtime/new-provider";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
 import { T, Var } from "gt-react";
 import { ExternalLinkIcon, InfoIcon } from "lucide-react";
 

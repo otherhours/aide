@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestSummary } from "@t3tools/contracts/pullRequest";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { PullRequestSummary } from "@aide/contracts/pullRequest";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

@@ -1,11 +1,11 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import { foldSearchText } from "@t3tools/shared/path";
+import { MACHINE_SYMBOLS } from "@aide/client-runtime/machine-symbols";
+import { foldSearchText } from "@aide/shared/path";
 import { useAtomValue } from "@effect/atom-react";
-import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
+import { orderPinnedEnvironmentsFirst } from "@aide/client-runtime/state/presentation";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@aide/client-runtime/state/shell";
 import {
   buildThreadListItems,
   canLeadThreadList,
@@ -22,13 +22,13 @@ import {
   type ThreadListGroupHeading,
   type ThreadListProjectFolders,
   type ThreadListThreadRow,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@aide/client-runtime/state/thread-list";
 import {
   createThreadGroupDestinationsCache,
   toggleThreadGroupCollapse,
-} from "@t3tools/client-runtime/state/thread-groups";
-import { threadJumpHintLabels } from "@t3tools/client-runtime/thread-jump-hints";
-import { computeThreadMoveAvailability } from "@t3tools/client-runtime/state/thread-order";
+} from "@aide/client-runtime/state/thread-groups";
+import { threadJumpHintLabels } from "@aide/client-runtime/thread-jump-hints";
+import { computeThreadMoveAvailability } from "@aide/client-runtime/state/thread-order";
 import {
   areAllVisibleThreadsSelected,
   beginThreadSelectionDelete,
@@ -42,7 +42,7 @@ import {
   toggleSelectAllThreads,
   toggleThreadSelection,
   type ThreadSelectionState,
-} from "@t3tools/client-runtime/state/thread-selection";
+} from "@aide/client-runtime/state/thread-selection";
 import {
   filterSearchableThreads,
   groupProjectIdsByEnvironment,
@@ -52,11 +52,11 @@ import {
   threadSearchSubject,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@t3tools/client-runtime/state/thread-search";
+} from "@aide/client-runtime/state/thread-search";
 import {
   deriveHomeEmptyState,
   workspaceConnectionStatusPresentation,
-} from "@t3tools/client-runtime/state/workspace";
+} from "@aide/client-runtime/state/workspace";
 import {
   buildBoringProjectFolderScopes,
   buildHomeProjectScopes,
@@ -67,21 +67,21 @@ import {
   sortHomeProjectScopes,
   toProjectFolderGroups,
   type HomeProjectScope,
-} from "@t3tools/client-runtime/state/home-project-scopes";
+} from "@aide/client-runtime/state/home-project-scopes";
 import {
   pickableProjectGroups,
   sameProjects,
-} from "@t3tools/client-runtime/state/project-grouping";
-import { createThreadRowProviderInstanceResolver } from "@t3tools/client-runtime/state/thread-provider-instance";
+} from "@aide/client-runtime/state/project-grouping";
+import { createThreadRowProviderInstanceResolver } from "@aide/client-runtime/state/thread-provider-instance";
 import {
   MOBILE_DEFAULT_STORED_LAYOUT,
   resolveSidebarRowLayout,
   withoutSidebarRowItem,
-} from "@t3tools/client-runtime/thread-row-layout";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@t3tools/contracts/keybindings";
-import { foldSearchQuery, rankMessageMatches } from "@t3tools/shared/paletteSearch";
+} from "@aide/client-runtime/thread-row-layout";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@aide/contracts/keybindings";
+import { foldSearchQuery, rankMessageMatches } from "@aide/shared/paletteSearch";
 import { msg } from "gt-i18n";
 import {
   useCallback,

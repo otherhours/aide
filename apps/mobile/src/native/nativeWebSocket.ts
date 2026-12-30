@@ -5,7 +5,7 @@ import { requireOptionalNativeModule } from "expo";
 // Android uses React Native's own WebSocket, which ignores a close before the socket opens and still
 // opens it. Only this module can cancel one, so an app built without it sends no headers.
 const native = requireOptionalNativeModule<{ cancelConnecting(socketId: number): void }>(
-  "T3WebSocket",
+  "AideWebSocket",
 );
 
 export const supportsHeaders = native !== null;

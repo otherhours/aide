@@ -1,21 +1,21 @@
 import {
   AcpRegistryDriver,
   type AcpRegistryDriverEnv,
-} from "@t3tools/provider-acp-registry/server/driver";
+} from "@aide/provider-acp-registry/server/driver";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
-import { CopilotDriver, type CopilotDriverEnv } from "@t3tools/provider-copilot/server";
-import { CursorDriver, type CursorDriverEnv } from "@t3tools/provider-cursor/server";
-import { FxDriver, type FxDriverEnv } from "@t3tools/provider-fx/server";
-import { OpenCodeDriver, type OpenCodeDriverEnv } from "@t3tools/provider-opencode/server/driver";
-import { MuseDriver, type MuseDriverEnv } from "@t3tools/provider-muse/server/driver";
-import { PiDriver, type PiDriverEnv } from "@t3tools/provider-pi/server/driver";
+import { CopilotDriver, type CopilotDriverEnv } from "@aide/provider-copilot/server";
+import { CursorDriver, type CursorDriverEnv } from "@aide/provider-cursor/server";
+import { FxDriver, type FxDriverEnv } from "@aide/provider-fx/server";
+import { OpenCodeDriver, type OpenCodeDriverEnv } from "@aide/provider-opencode/server/driver";
+import { MuseDriver, type MuseDriverEnv } from "@aide/provider-muse/server/driver";
+import { PiDriver, type PiDriverEnv } from "@aide/provider-pi/server/driver";
 import type {
   AnyProviderDriver,
   ProviderUsageReaderEnv,
-} from "@t3tools/provider-core/server/driver";
-import { KiroDriver, type KiroDriverEnv } from "@t3tools/provider-kiro/server";
+} from "@aide/provider-core/server/driver";
+import { KiroDriver, type KiroDriverEnv } from "@aide/provider-kiro/server";
 
 export type BuiltInDriversEnv =
   | AcpRegistryDriverEnv

@@ -1,7 +1,7 @@
 import {
   type ConnectionDiagnosis,
   connectionDiagnosisText,
-} from "@t3tools/client-runtime/connection";
+} from "@aide/client-runtime/connection";
 import { msg } from "gt-i18n";
 import { Text, View } from "nitro-ui-renderer";
 

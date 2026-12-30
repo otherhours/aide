@@ -7,14 +7,14 @@ import {
   threadRepositorySections,
   type ThreadRepositorySection,
   type ThreadRepositorySections as RepositorySections,
-} from "@t3tools/client-runtime/state/thread-repositories";
+} from "@aide/client-runtime/state/thread-repositories";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { TaskFolder } from "@t3tools/contracts/workspaceFolders";
+} from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { TaskFolder } from "@aide/contracts/workspaceFolders";
 import { useAtomValue } from "@effect/atom-react";
 import {
   ChevronDownIcon,

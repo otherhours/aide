@@ -32,7 +32,7 @@ function sidebarFromReadme() {
 export default defineConfig({
   title: "aide Docs",
   description:
-    "Documentation for aide, an unofficial fork based on the T3 Code source code.",
+    "Documentation for aide, an unofficial fork based on the aide source code.",
   logo: { image: "/logo.svg", text: "aide", href: "https://github.com/otherhours/aide" },
   github: { owner: "otherhours", repo: "aide", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },
@@ -43,7 +43,7 @@ export default defineConfig({
     repo: false,
   },
   footer: {
-    copyright: `Unofficial fork based on the T3 Code source code · MIT licensed`,
+    copyright: `Unofficial fork based on the aide source code · MIT licensed`,
     links: [
       { label: "GitHub", href: "https://github.com/otherhours/aide" },
       { label: "Releases", href: "https://github.com/otherhours/aide/releases" },

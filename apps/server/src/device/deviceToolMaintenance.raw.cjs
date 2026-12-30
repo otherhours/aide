@@ -1,4 +1,4 @@
-// oxlint-disable t3code/no-global-process-runtime -- This script runs on the device host without T3 dependencies.
+// oxlint-disable aide/no-global-process-runtime -- This script runs on the device host without aide dependencies.
 const maintenanceFs = require("node:fs");
 const maintenancePath = require("node:path");
 const maintenanceAlive = (pid) => {

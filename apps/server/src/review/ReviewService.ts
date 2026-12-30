@@ -16,8 +16,8 @@ import type {
   ReviewDiffPreviewResult,
   ReviewMutationResult,
   ReviewStageFilesInput,
-} from "@t3tools/contracts/review";
-import { VcsRepositoryDetectionError, VcsUnsupportedOperationError } from "@t3tools/contracts/vcs";
+} from "@aide/contracts/review";
+import { VcsRepositoryDetectionError, VcsUnsupportedOperationError } from "@aide/contracts/vcs";
 
 import * as ServerConfig from "../config.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
@@ -51,7 +51,7 @@ export class ReviewService extends Context.Service<
       input: ReviewApplyHunkInput,
     ) => Effect.Effect<ReviewMutationResult, ReviewDiffPreviewError>;
   }
->()("t3/review/ReviewService") {}
+>()("aide/review/ReviewService") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

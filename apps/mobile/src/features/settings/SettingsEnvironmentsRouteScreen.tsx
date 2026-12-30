@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
-import { groupEnvironments } from "@t3tools/client-runtime/environment-page";
-import { pullRequestRoutingSummary } from "@t3tools/client-runtime/pull-request-routing-options";
-import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
+import { groupEnvironments } from "@aide/client-runtime/environment-page";
+import { pullRequestRoutingSummary } from "@aide/client-runtime/pull-request-routing-options";
+import { managedRelaySessionAtom } from "@aide/client-runtime/relay";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
 import { View } from "react-native";
@@ -209,7 +209,7 @@ function NoEnvironments(props: { readonly onAdd: () => void }) {
           type="monochrome"
         />
       </View>
-      <Text className="text-xl font-t3-bold text-foreground">{gt`No machines yet`}</Text>
+      <Text className="text-xl font-aide-bold text-foreground">{gt`No machines yet`}</Text>
       <Text className="mb-2 text-center text-base text-foreground-muted">
         {gt`Add the computer where your agents run.`}
       </Text>

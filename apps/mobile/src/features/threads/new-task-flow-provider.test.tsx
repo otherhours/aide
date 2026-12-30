@@ -1,11 +1,11 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { EnvironmentRegistry } from "@t3tools/client-runtime/connection";
-import { createEnvironmentSubscriptionAtomFamily } from "@t3tools/client-runtime/state/runtime";
-import { AuthFilesystemReadScope } from "@t3tools/contracts/auth";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { VcsListRefsResult } from "@t3tools/contracts/git";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import { EnvironmentRegistry } from "@aide/client-runtime/connection";
+import { createEnvironmentSubscriptionAtomFamily } from "@aide/client-runtime/state/runtime";
+import { AuthFilesystemReadScope } from "@aide/contracts/auth";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { VcsListRefsResult } from "@aide/contracts/git";
+import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";

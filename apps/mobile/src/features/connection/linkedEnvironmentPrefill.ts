@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 /**

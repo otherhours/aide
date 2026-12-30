@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import type { EnvironmentPresentation } from "@t3tools/client-runtime/connection";
-import { linkedEnvironmentsUnavailable } from "@t3tools/client-runtime/link-request";
-import { AuthAccessReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentPresentation } from "@aide/client-runtime/connection";
+import { linkedEnvironmentsUnavailable } from "@aide/client-runtime/link-request";
+import { AuthAccessReadScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";
@@ -131,7 +131,7 @@ function Diagnosis({ presentation }: { readonly presentation: EnvironmentPresent
   const { moreInfoUrl } = diagnosis;
   return (
     <>
-      <Text className="px-2 text-xl font-t3-bold text-foreground">{diagnosis.headline}</Text>
+      <Text className="px-2 text-xl font-aide-bold text-foreground">{diagnosis.headline}</Text>
       <SettingsSection separated>
         {diagnosis.hops.map((hop) => (
           <ListRowLayout

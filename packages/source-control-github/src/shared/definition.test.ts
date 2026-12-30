@@ -1,4 +1,4 @@
-import { recognizeRemoteWith } from "@t3tools/source-control-core/shared/definition";
+import { recognizeRemoteWith } from "@aide/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";
@@ -7,11 +7,11 @@ const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
 
 describe("GitHub change request URLs", () => {
   it("reads a pull request on any host, lower-casing host and repository", () => {
-    expect(parse("https://github.com/T3Tools/T3Code/pull/123/files?w=1#diff")).toEqual({
+    expect(parse("https://github.com/otherhours/aide/pull/123/files?w=1#diff")).toEqual({
       host: "github.com",
-      repository: "t3tools/t3code",
+      repository: "otherhours/aide",
       number: 123,
-      repositoryUrl: "https://github.com/T3Tools/T3Code",
+      repositoryUrl: "https://github.com/otherhours/aide",
     });
     expect(parse("https://GHE.Example.com:8443/acme/web/pull/42/")).toEqual({
       host: "ghe.example.com",
@@ -74,14 +74,14 @@ describe("GitHub commit URLs", () => {
 
   it("reads pull request changes commit URLs and rejects ranges or files paths", () => {
     const sha = "0123456789abcdef0123456789abcdef01234567";
-    expect(parseCommit(`https://github.com/t3tools/t3code/pull/42/changes/${sha}`)).toEqual({
+    expect(parseCommit(`https://github.com/otherhours/aide/pull/42/changes/${sha}`)).toEqual({
       host: "github.com",
-      repository: "t3tools/t3code",
+      repository: "otherhours/aide",
       sha,
     });
     for (const url of [
-      `https://github.com/t3tools/t3code/pull/42/changes/${sha}..${sha}`,
-      `https://github.com/t3tools/t3code/pull/42/files/${sha}`,
+      `https://github.com/otherhours/aide/pull/42/changes/${sha}..${sha}`,
+      `https://github.com/otherhours/aide/pull/42/files/${sha}`,
     ]) {
       expect(parseCommit(url), url).toBeNull();
     }

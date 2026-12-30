@@ -1,5 +1,5 @@
-import type { ProviderInstallState } from "@t3tools/contracts/providerSetup";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ProviderInstallState } from "@aide/contracts/providerSetup";
+import type { ServerProvider } from "@aide/contracts/server";
 import { expect, it } from "vite-plus/test";
 
 import { providerInstallStep, providerProgram } from "./providerInstall.ts";

@@ -1,15 +1,15 @@
 import { useAtom, useAtomValue } from "@effect/atom-react";
-import type { EnvironmentPresentation } from "@t3tools/client-runtime/connection";
+import type { EnvironmentPresentation } from "@aide/client-runtime/connection";
 import {
   environmentDraftAtom,
   iconPickerAnchor,
   iconPickerAtom,
   renamingAtom,
-} from "@t3tools/client-runtime/environment-editing";
-import { environmentPageLine } from "@t3tools/client-runtime/environment-page";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ENVIRONMENT_NAME_MAX_LENGTH } from "@t3tools/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/environment-editing";
+import { environmentPageLine } from "@aide/client-runtime/environment-page";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { ENVIRONMENT_NAME_MAX_LENGTH } from "@aide/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import { useGT, useMessages } from "gt-react-native";
 import { type RefObject, useRef } from "react";
 import { Keyboard, Pressable, View, type ViewInstance } from "react-native";
@@ -110,7 +110,7 @@ function MachineIcon({ presentation, access, pageRef }: HeaderProps) {
   );
 }
 
-const NAME_CLASS_NAME = "text-center text-2xl font-t3-bold text-foreground";
+const NAME_CLASS_NAME = "text-center text-2xl font-aide-bold text-foreground";
 
 /** The drawn name keeps its place under the field, so both are as high and wide. */
 function Name({ presentation, access, saving, onSubmitName }: HeaderProps) {

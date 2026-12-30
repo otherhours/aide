@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { type M, msg, T, useGT, useMessages, type Msg } from "gt-react";
 import { useId, useRef, useState } from "react";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { DeviceEasAccount, EasDeviceHostConfig } from "@t3tools/contracts/device";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { DeviceEasAccount, EasDeviceHostConfig } from "@aide/contracts/device";
 import {
   isSecretReference,
   type SettingsSecretValue,
-} from "@t3tools/contracts/settingsSecretValue";
+} from "@aide/contracts/settingsSecretValue";
 import { XIcon } from "lucide-react";
 
 import { deviceEasAccountCheck, deviceEnvironment } from "../../state/device";

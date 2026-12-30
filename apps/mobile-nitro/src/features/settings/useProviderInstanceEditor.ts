@@ -5,7 +5,7 @@ import {
   savedProviderInstanceRow,
   startProviderInstanceSave,
   trackProviderInstance,
-} from "@t3tools/client-runtime/provider-instance-saves";
+} from "@aide/client-runtime/provider-instance-saves";
 import {
   buildProviderInstanceOverridePatch,
   canWriteProviderOverride,
@@ -14,15 +14,15 @@ import {
   providerInstanceFailureText,
   removedInstanceManagedAgent,
   settleProviderInstanceSave,
-} from "@t3tools/client-runtime/provider-instance-settings";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/provider-instance-settings";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
+import type { ProjectId } from "@aide/contracts/baseSchemas";
 import type {
   ProviderInstanceConfig,
   ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aide/contracts/providerInstance";
+import type { ServerProvider } from "@aide/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";

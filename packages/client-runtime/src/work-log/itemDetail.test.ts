@@ -5,9 +5,9 @@ import {
   NodeId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aide/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import {
@@ -395,7 +395,7 @@ describe("MCP app tool output", () => {
   it("shows the tool result, not the app wrapper", () => {
     const text = "Notice\nview\tcount\n/home\t42";
     const item = toolItem({
-      t3McpApp: {
+      aideMcpApp: {
         attachmentId: "app-html",
         server: "repro",
         tool: "aggregate_rum_events",

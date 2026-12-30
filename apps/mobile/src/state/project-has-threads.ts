@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { createProjectHasThreadsAtom } from "@t3tools/client-runtime/state/threads";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { createProjectHasThreadsAtom } from "@aide/client-runtime/state/threads";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentThreadShells, olderSettledThreads } from "./threads";

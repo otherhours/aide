@@ -17,7 +17,7 @@ import {
   frontendFingerprint,
   frontendProof,
   isDevProxiedPath,
-} from "@t3tools/shared/devProxy";
+} from "@aide/shared/devProxy";
 
 // Keep the private key outside Vite's served workspace. A new checkout at a reused path
 // must not inherit the trust granted to the previous one.
@@ -46,10 +46,10 @@ function worktreeKey(root: string, directory: string) {
 }
 
 export function desktopFrontendPlugin(
-  keyDirectory = NodePath.join(NodeOS.homedir(), ".t3", "frontend-keys"),
+  keyDirectory = NodePath.join(NodeOS.homedir(), ".aide", "frontend-keys"),
 ): Plugin {
   return {
-    name: "t3code:desktop-frontend",
+    name: "aide:desktop-frontend",
     apply: "serve",
     configureServer(server) {
       let identity: ReturnType<typeof worktreeKey> | undefined;

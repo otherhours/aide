@@ -1,9 +1,9 @@
 import {
   projectHasReadyProvider,
   resolveNewThreadProject,
-} from "@t3tools/client-runtime/state/new-thread-project";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+} from "@aide/client-runtime/state/new-thread-project";
+import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
 
 import { appAtomRegistry } from "./atom-registry";
 import { connectedEnvironmentIdsAtom } from "./presentation";

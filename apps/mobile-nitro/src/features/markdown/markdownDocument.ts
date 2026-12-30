@@ -1,9 +1,9 @@
-import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
-import { splitCodexArtifactTemplateMarkdown } from "@t3tools/shared/codexMarkdownDirectives";
-import { fileLinkLabel } from "@t3tools/shared/fileLinks";
-import { markdownWithWholeDisplayMath, mayContainMath } from "@t3tools/shared/markdownDisplayMath";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
-import { resolveMarkdownFileIcon } from "@t3tools/shared/markdownFileIcon";
+import type { CodexArtifactTemplate } from "@aide/shared/codexArtifactTemplates";
+import { splitCodexArtifactTemplateMarkdown } from "@aide/shared/codexMarkdownDirectives";
+import { fileLinkLabel } from "@aide/shared/fileLinks";
+import { markdownWithWholeDisplayMath, mayContainMath } from "@aide/shared/markdownDisplayMath";
+import { markdownMathRanges } from "@aide/shared/markdownMath";
+import { resolveMarkdownFileIcon } from "@aide/shared/markdownFileIcon";
 import {
   decodeMarkdownString,
   extractInlineCodeSpans,
@@ -15,13 +15,13 @@ import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   visitMarkdownLines,
-} from "@t3tools/shared/markdownLinks";
+} from "@aide/shared/markdownLinks";
 import {
   markdownWithNativeAutolinks as wrapNativeAutolinks,
   mayShareUnfinishedHtmlTag,
-} from "@t3tools/shared/markdownNativeAutolinks";
-import { markdownWithProseFileLinks } from "@t3tools/shared/markdownProseFileLinks";
-import { createMarkdownBlockFold } from "@t3tools/shared/markdownStreamBlocks";
+} from "@aide/shared/markdownNativeAutolinks";
+import { markdownWithProseFileLinks } from "@aide/shared/markdownProseFileLinks";
+import { createMarkdownBlockFold } from "@aide/shared/markdownStreamBlocks";
 
 // apps/mobile's useEnrichedLinkVariants pill geometry.
 const PILL = { radius: 6, paddingHorizontal: 5, paddingVertical: 2 };
@@ -1155,7 +1155,7 @@ export function inlineVideoLinks<T extends { readonly name: string }>(
     if (shared || targets.has(encoded)) {
       let suffix = 0;
       do {
-        destination = `${encoded}#t3-video-${suffix++}`;
+        destination = `${encoded}#aide-video-${suffix++}`;
       } while (rendered.includes(destination) || targets.has(destination));
     }
     if (destination !== href) aliases.push(destination);

@@ -1,13 +1,13 @@
 import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
-} from "@t3tools/client-runtime/providerSkills";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestContextMetadata } from "@t3tools/contracts/composerContext";
-import type { EnvironmentMachineKind, ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ServerProviderSkill, ServerProviderSlashCommand } from "@t3tools/contracts/server";
-import type { ComposerTriggerKind } from "@t3tools/shared/composerTrigger";
-import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
+} from "@aide/client-runtime/providerSkills";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { PullRequestContextMetadata } from "@aide/contracts/composerContext";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@aide/contracts/environment";
+import type { ServerProviderSkill, ServerProviderSlashCommand } from "@aide/contracts/server";
+import type { ComposerTriggerKind } from "@aide/shared/composerTrigger";
+import { formatProviderSkillDisplayName } from "@aide/shared/inlineSkills";
 import { LegendList } from "@legendapp/list/react-native";
 import { type M, msg, useMessages } from "gt-react-native";
 import { memo } from "react";
@@ -227,7 +227,7 @@ const CommandRow = memo(function CommandRow(props: {
       ) : null}
       <Text
         className={cn(
-          "shrink-0 text-base font-t3-medium text-foreground",
+          "shrink-0 text-base font-aide-medium text-foreground",
           props.item.type === "thread" && "max-w-[45%]",
         )}
         numberOfLines={1}
@@ -271,13 +271,13 @@ export const ComposerCommandPopover = memo(function ComposerCommandPopover(
     <PopoverSurface>
       {label ? (
         <View className="px-3.5 pt-2.5 pb-1">
-          <Text className="text-3xs font-t3-bold tracking-[0.8px] text-foreground-muted">
+          <Text className="text-3xs font-aide-bold tracking-[0.8px] text-foreground-muted">
             {label.toUpperCase()}
           </Text>
         </View>
       ) : null}
       {props.items.length > MAX_PLAIN_ROWS ? (
-        // oxlint-disable-next-line t3code/require-registered-list-scroll -- Floats above the composer, outside the screen's own scroll view.
+        // oxlint-disable-next-line aide/require-registered-list-scroll -- Floats above the composer, outside the screen's own scroll view.
         <LegendList
           data={props.items}
           keyExtractor={(item) => item.id}

@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { formatConjunctionList } from "@t3tools/client-runtime/list-format";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { formatConjunctionList } from "@aide/client-runtime/list-format";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/runtime";
 import {
   findServerUpdates,
   type ServerUpdatePlanEntry,
@@ -15,8 +15,8 @@ import {
   updateServers,
   type UpdateServersResult,
   updateServersResultText,
-} from "@t3tools/client-runtime/update-servers";
-import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
+} from "@aide/client-runtime/update-servers";
+import { AuthEnvironmentMaintainScope } from "@aide/contracts/auth";
 import * as Effect from "effect/Effect";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

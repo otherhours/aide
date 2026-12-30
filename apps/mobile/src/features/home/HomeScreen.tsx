@@ -1,13 +1,13 @@
 import {
   createListedThreadGroupsCache,
   createThreadGroupDestinationsCache,
-} from "@t3tools/client-runtime/state/thread-groups";
+} from "@aide/client-runtime/state/thread-groups";
 import {
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
   threadGroupHeadingPermissions,
   threadListRowsAreEqual,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@aide/client-runtime/state/thread-list";
 import { useGT, useMessages } from "gt-react-native";
 
 import { useContentTopInset } from "../../components/ui/useBarInset";
@@ -23,14 +23,14 @@ import { THREAD_LIST_ROW_LAYOUT } from "../threads/threadListAnimations";
 import {
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import { pickableProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
-import { threadSearchMatchKey } from "@t3tools/client-runtime/state/thread-search";
-import type { ThreadSelectionState } from "@t3tools/client-runtime/state/thread-selection";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@t3tools/contracts/environment";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import type { SidebarProjectGroupingMode } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/state/shell";
+import { pickableProjectGroups } from "@aide/client-runtime/state/project-grouping";
+import { threadSearchMatchKey } from "@aide/client-runtime/state/thread-search";
+import type { ThreadSelectionState } from "@aide/client-runtime/state/thread-selection";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@aide/contracts/environment";
+import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
+import type { SidebarProjectGroupingMode } from "@aide/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
 import {
   use,
@@ -76,7 +76,7 @@ import {
 } from "../../native/native-layout-metrics";
 import { useWorkspaceListEmptyTopInset } from "../layout/workspace/workspace-list-insets";
 import { useNativeWorkspaceColumnsSupported } from "../../native/NativeWorkspaceColumns";
-import { requestThreadMessageJump } from "@t3tools/client-runtime/thread-message-jump";
+import { requestThreadMessageJump } from "@aide/client-runtime/thread-message-jump";
 import { useThreadListSearchMatches } from "../threads/useThreadListSearchMatches";
 import {
   useThreadListProjectFolders,
@@ -372,7 +372,7 @@ export function HomeScreen(props: HomeScreenProps) {
   };
   // Status-bar, accessibility and programmatic scrolls bypass the gate; activate visible rows after settling.
   const activationTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- clears the row activation timer on unmount
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- clears the row activation timer on unmount
   useEffect(() => () => clearTimeout(activationTimerRef.current), []);
   const hasSearchQuery = props.searchQuery.trim().length > 0;
   const handleListScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -600,7 +600,7 @@ export function HomeScreen(props: HomeScreenProps) {
   );
   const hasVisibleThreads = visibleThreads.length > 0;
   const { onHasSelectableThreadsChange } = props;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- mirrors filtered visible thread availability up to HomeRouteScreen's Android header filter menu
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- mirrors filtered visible thread availability up to HomeRouteScreen's Android header filter menu
   useEffect(() => {
     onHasSelectableThreadsChange?.(hasVisibleThreads);
   }, [hasVisibleThreads, onHasSelectableThreadsChange]);
@@ -680,7 +680,7 @@ export function HomeScreen(props: HomeScreenProps) {
     selectThread,
     props.onSelectPendingTask,
   );
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- reads the list's visible range after commit to enable swipe gestures on those rows
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- reads the list's visible range after commit to enable swipe gestures on those rows
   useEffect(() => {
     if (swipeEnabled) activateVisibleRows(homeListItems);
   }, [activateVisibleRows, homeListItems, swipeEnabled]);
@@ -954,7 +954,7 @@ export function HomeScreen(props: HomeScreenProps) {
   const awaitsColumnInsets =
     sidebarSurface && tabActive && usesNativeWorkspaceColumns && columnMetrics === null;
   const holdsLaunchSplash = hasRowsToLayOut || awaitsColumnInsets;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- holds the native launch splash, which is outside React, until the rows are gone or this list unmounts; a layout effect runs before the splash hides in this commit
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- holds the native launch splash, which is outside React, until the rows are gone or this list unmounts; a layout effect runs before the splash hides in this commit
   useLayoutEffect(() => {
     return holdsLaunchSplash ? holdLaunchSplashForHomeRows() : undefined;
   }, [holdsLaunchSplash]);

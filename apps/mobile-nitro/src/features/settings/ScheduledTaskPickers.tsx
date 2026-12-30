@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scheduledTaskDestinationRows } from "@t3tools/client-runtime/scheduled-task-destination";
+import { scheduledTaskDestinationRows } from "@aide/client-runtime/scheduled-task-destination";
 import {
   scheduledTaskBaseBranches,
   scheduledTaskWorktreeBaseRef,
-} from "@t3tools/client-runtime/scheduled-task-worktree";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { quietThreadShellList } from "@t3tools/client-runtime/state/threads";
-import { mergeBranchRefPages } from "@t3tools/client-runtime/state/vcs";
+} from "@aide/client-runtime/scheduled-task-worktree";
+import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import { quietThreadShellList } from "@aide/client-runtime/state/threads";
+import { mergeBranchRefPages } from "@aide/client-runtime/state/vcs";
 import {
   trimAsciiWhitespace,
   type EnvironmentId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { VcsListRefsResult, VcsRef } from "@t3tools/contracts/git";
-import { sanitizeNewRefName } from "@t3tools/shared/git";
+} from "@aide/contracts/baseSchemas";
+import type { VcsListRefsResult, VcsRef } from "@aide/contracts/git";
+import { sanitizeNewRefName } from "@aide/shared/git";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";

@@ -1,11 +1,11 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aide/contracts/environment";
 import {
   USAGE_CONTRACT_VERSION,
   UsageProviderKind,
   type UsageSummary,
-} from "@t3tools/contracts/usage";
-import type { WrappedHistory } from "@t3tools/contracts/wrapped";
+} from "@aide/contracts/usage";
+import type { WrappedHistory } from "@aide/contracts/wrapped";
 import * as Schema from "effect/Schema";
 
 import { type ComputerUsage, usageByComputer } from "./usageMerge.ts";
@@ -15,7 +15,7 @@ export interface WrappedMachine {
   readonly label: string;
   readonly kind: EnvironmentMachineKind;
   /** API-price USD of what aide ran. */
-  readonly t3Usd: number;
+  readonly aideUsd: number;
   /** API-price USD in every tool, or aide's alone when nothing else could be read. */
   readonly usd: number;
   readonly countsOtherTools: boolean;
@@ -26,7 +26,7 @@ export interface WrappedMachine {
 export interface WrappedMachines {
   /** Most first. */
   readonly list: ReadonlyArray<WrappedMachine>;
-  readonly t3Usd: number;
+  readonly aideUsd: number;
   readonly usd: number;
   readonly countsOtherTools: boolean;
   /** False when a machine is missing here or has more than could be counted. */
@@ -45,8 +45,8 @@ export interface WrappedMachineSource {
 }
 
 /** What aide ran as the history shows it, or all of it for a provider whose sessions have no known id. */
-const knownUsd = (spend: { readonly usd: number; readonly t3Usd: number } | undefined) =>
-  spend === undefined ? 0 : spend.t3Usd > 0 ? spend.t3Usd : spend.usd;
+const knownUsd = (spend: { readonly usd: number; readonly aideUsd: number } | undefined) =>
+  spend === undefined ? 0 : spend.aideUsd > 0 ? spend.aideUsd : spend.usd;
 
 const NOT_READ: ComputerUsage["spend"] = new Map();
 
@@ -101,21 +101,21 @@ export function wrappedMachines(
 
   const list = groups
     .map(({ environmentIds, spend }): WrappedMachine => {
-      const inT3 = new Map<UsageProviderKind | null, number>();
+      const inAide = new Map<UsageProviderKind | null, number>();
       const byEnvironment = new Map(environmentIds.map((id) => [id, 0]));
       for (const { source, driver, usd } of claims.values()) {
         const known = byEnvironment.get(source.environmentId);
         if (known === undefined) continue;
         byEnvironment.set(source.environmentId, known + usd);
         const provider = usageProviderOf(driver);
-        inT3.set(provider, (inT3.get(provider) ?? 0) + usd);
+        inAide.set(provider, (inAide.get(provider) ?? 0) + usd);
       }
-      let t3Usd = 0;
+      let aideUsd = 0;
       let usd = 0;
-      for (const provider of new Set([...inT3.keys(), ...spend.keys()])) {
+      for (const provider of new Set([...inAide.keys(), ...spend.keys()])) {
         const onDisk = provider === null ? undefined : spend.get(provider);
-        const ran = Math.max(inT3.get(provider) ?? 0, onDisk?.t3Usd ?? 0);
-        t3Usd += ran;
+        const ran = Math.max(inAide.get(provider) ?? 0, onDisk?.aideUsd ?? 0);
+        aideUsd += ran;
         usd += Math.max(ran, onDisk?.usd ?? 0);
       }
       // One computer can run several servers. It goes by the name of the one used most.
@@ -125,7 +125,7 @@ export function wrappedMachines(
         id: busiest,
         label,
         kind,
-        t3Usd,
+        aideUsd,
         usd,
         countsOtherTools: spend.size > 0,
         isComplete:
@@ -135,7 +135,7 @@ export function wrappedMachines(
               hasUnreadAgents && environmentIds.includes(environmentId),
           ) &&
           // History that lacks what aide itself ran was deleted or not read, and so may be the rest.
-          Array.from(inT3).every(
+          Array.from(inAide).every(
             ([provider, ran]) =>
               provider === null ||
               ran < 1 ||
@@ -148,7 +148,7 @@ export function wrappedMachines(
   if (list.length === 0) return undefined;
   return {
     list,
-    t3Usd: list.reduce((total, { t3Usd }) => total + t3Usd, 0),
+    aideUsd: list.reduce((total, { aideUsd }) => total + aideUsd, 0),
     usd: list.reduce((total, { usd }) => total + usd, 0),
     countsOtherTools: list.some(({ countsOtherTools }) => countsOtherTools),
     // An older aide cannot say what its turns cost.

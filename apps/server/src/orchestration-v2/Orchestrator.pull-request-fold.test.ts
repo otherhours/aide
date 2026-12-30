@@ -2,7 +2,7 @@ import { assert, it } from "@effect/vitest";
 import type {
   ThreadPullRequestLink,
   ThreadPullRequestWatch,
-} from "@t3tools/contracts/threadPullRequest";
+} from "@aide/contracts/threadPullRequest";
 
 import { foldDuplicatesInto } from "./Orchestrator.ts";
 
@@ -36,7 +36,7 @@ const link = (
 it("keeps a visible, watched companion duplicate over a dismissed first link", () => {
   const dismissed = link("otherhours/aide.private", { source: "stack-dismissed" });
   const visible = link("otherhours/aide", { watch });
-  const other = link("pingdotgg/other");
+  const other = link("otherhours/other");
 
   const folded = foldDuplicatesInto(dismissed, [dismissed, other, visible]);
 

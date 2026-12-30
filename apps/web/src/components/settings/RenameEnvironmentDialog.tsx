@@ -1,8 +1,8 @@
-import { environmentRenameLock } from "@t3tools/client-runtime/environment-identity";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ENVIRONMENT_NAME_MAX_LENGTH } from "@t3tools/contracts/environment";
-import type { ServerConfig } from "@t3tools/contracts/server";
+import { environmentRenameLock } from "@aide/client-runtime/environment-identity";
+import { AuthSettingsWriteScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { ENVIRONMENT_NAME_MAX_LENGTH } from "@aide/contracts/environment";
+import type { ServerConfig } from "@aide/contracts/server";
 import { useRef, useState } from "react";
 import { T, useGT, useMessages } from "gt-react";
 

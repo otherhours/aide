@@ -1,16 +1,16 @@
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
-import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { scopedSettingsAreMixed } from "@aide/client-runtime/scoped-settings";
+import { EnvironmentAuthorizationError } from "@aide/contracts/auth";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
+import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
 import * as Cause from "effect/Cause";
-import { resolveWorktreeCleanup } from "@t3tools/shared/projectSettings";
+import { resolveWorktreeCleanup } from "@aide/shared/projectSettings";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 

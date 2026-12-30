@@ -1,8 +1,8 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { OrchestrationV2ShellHttpSnapshot } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { OrchestrationV2ShellHttpSnapshot } from "@aide/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

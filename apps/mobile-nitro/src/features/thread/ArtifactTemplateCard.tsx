@@ -1,6 +1,6 @@
-import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@t3tools/shared/codexArtifactTemplatesCopy";
-import { textDirection } from "@t3tools/shared/textDirection";
+import type { CodexArtifactTemplate } from "@aide/shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@aide/shared/codexArtifactTemplatesCopy";
+import { textDirection } from "@aide/shared/textDirection";
 import { msg } from "gt-i18n";
 import { Text, View } from "nitro-ui-renderer";
 

@@ -1,14 +1,14 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import type { VcsStatusResult } from "@t3tools/contracts/git";
-import type { PullRequestSummary } from "@t3tools/contracts/pullRequest";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import type { VcsStatusResult } from "@aide/contracts/git";
+import type { PullRequestSummary } from "@aide/contracts/pullRequest";
 import type {
   ThreadPullRequestKey,
   ThreadPullRequestLink,
-} from "@t3tools/contracts/threadPullRequest";
+} from "@aide/contracts/threadPullRequest";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@aide/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
 
 import {
@@ -16,7 +16,7 @@ import {
   resolveThreadCurrentPullRequestLink,
   resolveThreadPullRequestBadge,
   threadPullRequestKeyOf,
-} from "@t3tools/client-runtime/thread-pull-requests";
+} from "@aide/client-runtime/thread-pull-requests";
 import { mSource, msg, select, part, plural } from "gt-react-native";
 
 import type { MessageResolver } from "../i18n/messages";

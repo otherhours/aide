@@ -1,6 +1,6 @@
-import { ENVIRONMENT_MACHINE_KIND_LABELS } from "@t3tools/client-runtime/environment-identity";
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
+import { ENVIRONMENT_MACHINE_KIND_LABELS } from "@aide/client-runtime/environment-identity";
+import { MACHINE_SYMBOLS } from "@aide/client-runtime/machine-symbols";
+import type { EnvironmentMachineKind } from "@aide/contracts/environment";
 import { useMessages } from "gt-react-native";
 
 import { SymbolView, type AppSymbolName } from "./ui/AppSymbol";

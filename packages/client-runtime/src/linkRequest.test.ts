@@ -1,6 +1,6 @@
-import { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import type { RelayEnvironmentStatusResponse } from "@t3tools/contracts/relay";
+import { EnvironmentId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import type { ServerConfig } from "@aide/contracts/server";
+import type { RelayEnvironmentStatusResponse } from "@aide/contracts/relay";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -120,8 +120,8 @@ const discovered = (
     environmentId: EnvironmentId.make(id),
     label,
     endpoint: {
-      httpBaseUrl: `https://${id}.t3.example`,
-      wsBaseUrl: `wss://${id}.t3.example`,
+      httpBaseUrl: `https://${id}.aide.example`,
+      wsBaseUrl: `wss://${id}.aide.example`,
       providerKind: "cloudflare_tunnel",
     },
     linkedAt: "2026-10-01T00:00:00.000Z",
@@ -133,8 +133,8 @@ const discovered = (
       : Option.some({
           environmentId: EnvironmentId.make(id),
           endpoint: {
-            httpBaseUrl: `https://${id}.t3.example`,
-            wsBaseUrl: `wss://${id}.t3.example`,
+            httpBaseUrl: `https://${id}.aide.example`,
+            wsBaseUrl: `wss://${id}.aide.example`,
             providerKind: "cloudflare_tunnel",
           },
           status: "online",
@@ -224,7 +224,7 @@ describe("linkableMachines", () => {
       links: [],
       connect: new Map([[box.environmentId, discovered(box.environmentId, "Box")]]),
     });
-    expect(listed?.urls).toEqual(["https://environment-box.t3.example"]);
+    expect(listed?.urls).toEqual(["https://environment-box.aide.example"]);
     // Until discovery has found it, there is no address to offer.
     expect(
       linkableMachines({
@@ -264,7 +264,7 @@ describe("linkableMachines", () => {
       connectOnly: true,
       linked: false,
       saved: null,
-      urls: ["https://environment-mini.t3.example"],
+      urls: ["https://environment-mini.aide.example"],
     });
     expect(listed[2]).toMatchObject({ machine: "server", linked: true });
 

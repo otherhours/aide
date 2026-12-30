@@ -1,8 +1,8 @@
 import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@t3tools/contracts/desktopBootstrap";
-import * as NetService from "@t3tools/shared/Net";
+} from "@aide/contracts/desktopBootstrap";
+import * as NetService from "@aide/shared/Net";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -111,7 +111,7 @@ export class DesktopBackendPool extends Context.Service<
       id: BackendInstanceId,
     ) => Effect.Effect<void, DesktopBackendPoolCannotUnregisterPrimaryError>;
   }
->()("@t3tools/desktop/backend/DesktopBackendPool") {}
+>()("@aide/desktop/backend/DesktopBackendPool") {}
 
 export type BackendInstanceFactoryRequirements =
   | FileSystem.FileSystem
@@ -276,7 +276,7 @@ export const layer = Layer.effect(
 
     const handlePrimaryStateDirOwned = Effect.fn("desktop.backendPool.primaryStateDirOwned")(
       function* (
-        run: Pick<DesktopBackendManager.DesktopBackendStartConfig, "runningDistro" | "wslT3Home">,
+        run: Pick<DesktopBackendManager.DesktopBackendStartConfig, "runningDistro" | "wslAideHome">,
       ) {
         let message: string;
         if (run.runningDistro === undefined) {
@@ -300,9 +300,9 @@ export const layer = Layer.effect(
           message = DesktopHomeOwner.homeOwnedMessage(owner, environment.baseDir);
         } else {
           // A WSL primary owns the distro's home, so the desktop home's owner record says nothing about it.
-          message = DesktopHomeOwner.unknownHomeOwnerMessage(run.wslT3Home ?? null);
+          message = DesktopHomeOwner.unknownHomeOwnerMessage(run.wslAideHome ?? null);
         }
-        yield* electronDialog.showErrorBox(m(msg("This T3 home is unavailable")), message);
+        yield* electronDialog.showErrorBox(m(msg("This aide home is unavailable")), message);
         yield* electronApp.quit;
       },
       Effect.provideContext(homeOwnerContext),

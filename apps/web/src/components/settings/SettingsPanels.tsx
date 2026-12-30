@@ -1,5 +1,5 @@
-import { scopedIdleCompaction } from "@t3tools/client-runtime/provider-advanced";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { scopedIdleCompaction } from "@aide/client-runtime/provider-advanced";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
 
 import { useAtomValue } from "@effect/atom-react";
 import { BoringSidebarRow } from "./BoringSidebarSettings";
@@ -16,8 +16,8 @@ import { CheckIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import type { DesktopUpdateChannel } from "@t3tools/contracts/ipc";
-import { ProviderDriverKind, type ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
+import { ProviderDriverKind, type ProviderInstanceId } from "@aide/contracts/providerInstance";
 import {
   AgentFeedbackMode,
   IDLE_COMPACTION_MODES,
@@ -33,14 +33,14 @@ import {
   type DiffLayout,
   type ResponseStreamingMode,
   type QuitConfirmationMode,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import {
   managedUpdatesDenial,
   managedUpdatesMessage,
-} from "@t3tools/client-runtime/contract-labels";
-import { desktopDownloadPage, desktopUpdateChannelOf } from "@t3tools/shared/cliRelease";
-import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
-import { resolvePastedPath } from "@t3tools/shared/path";
+} from "@aide/client-runtime/contract-labels";
+import { desktopDownloadPage, desktopUpdateChannelOf } from "@aide/shared/cliRelease";
+import { createModelSelection, pickModelSelection } from "@aide/shared/model";
+import { resolvePastedPath } from "@aide/shared/path";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
 import { HOSTED_APP_CHANNEL, HOSTED_APP_CHANNEL_LABEL } from "../../branding";
@@ -131,7 +131,7 @@ import {
   SettingsSection,
 } from "./settingsLayout";
 import { useSearchableSetting, useSettingsSubsection } from "./settingsSearch";
-import { nativeLanguageName, SYSTEM_LANGUAGE } from "@t3tools/client-runtime/locales";
+import { nativeLanguageName, SYSTEM_LANGUAGE } from "@aide/client-runtime/locales";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { BackgroundActivitySettingsRow } from "./BackgroundActivitySettings";
 import { AdvancedSettings } from "./AdvancedSettings";
@@ -2597,12 +2597,12 @@ const AGENT_FEEDBACK_MODE_LABELS: Record<AgentFeedbackMode, string> = {
   auto: msg("Automatic"),
 };
 const AGENT_FEEDBACK_MODE_DESCRIPTIONS: Record<AgentFeedbackMode, string> = {
-  off: msg("Agents send no feedback to the T3 team."),
+  off: msg("Agents send no feedback to the aide team."),
   "on-request": msg(
-    "When you ask, agents show you a short report about aide and send it to the T3 team if you approve.",
+    "When you ask, agents show you a short report about aide and send it to the aide team if you approve.",
   ),
   auto: msg(
-    "Agents also report aide problems they hit on their own, such as a T3 tool that failed.",
+    "Agents also report aide problems they hit on their own, such as a aide tool that failed.",
   ),
 };
 

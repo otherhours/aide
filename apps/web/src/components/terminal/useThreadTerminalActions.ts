@@ -1,9 +1,9 @@
-import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import { isAtomCommandInterrupted } from "@t3tools/client-runtime/state/runtime";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@t3tools/shared/projectScripts";
-import { nextTerminalId } from "@t3tools/shared/terminalLabels";
+import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@aide/contracts/auth";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { isAtomCommandInterrupted } from "@aide/client-runtime/state/runtime";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@aide/shared/projectScripts";
+import { nextTerminalId } from "@aide/shared/terminalLabels";
 import { useComposerDraftStore } from "../../composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";

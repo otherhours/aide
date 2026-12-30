@@ -1,34 +1,34 @@
 import { useAtomValue } from "@effect/atom-react";
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { toServerClock } from "@aide/client-runtime/clock";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { formatMessageTimestamp } from "@t3tools/shared/messageTimestamp";
-import { commandNotificationLabel } from "@t3tools/shared/toolActivity";
-import { notificationChildThreadId } from "@t3tools/client-runtime/state/thread-execution";
+} from "@aide/client-runtime/state/runtime";
+import type { CodexArtifactTemplate } from "@aide/shared/codexArtifactTemplates";
+import { voiceMessageDuration } from "@aide/shared/speech";
+import { formatMessageTimestamp } from "@aide/shared/messageTimestamp";
+import { commandNotificationLabel } from "@aide/shared/toolActivity";
+import { notificationChildThreadId } from "@aide/client-runtime/state/thread-execution";
 import {
   type SubagentThreadTarget,
   subagentThreadTarget,
-} from "@t3tools/client-runtime/state/thread-subagents";
+} from "@aide/client-runtime/state/thread-subagents";
 import {
   resolveUserMessageFileCards,
   resolveUserMessageDelivery,
   resolveUserMessagePresentation,
   splitUserMessageFileQuotes,
   withoutVoiceReferences,
-} from "@t3tools/client-runtime/user-message";
+} from "@aide/client-runtime/user-message";
 import {
   isJsonToolText,
   threadReadTarget,
   toolCallLines,
   turnItemDetailRevision,
   turnItemOutputText,
-} from "@t3tools/client-runtime/work-log/item-detail";
+} from "@aide/client-runtime/work-log/item-detail";
 import {
   formatItemFullDetail,
   formatLiveThoughtPreview,
@@ -38,35 +38,35 @@ import {
   type ThreadFeedEntry,
   type WorkRowCopyRequest,
   workEntryRowLabel,
-} from "@t3tools/client-runtime/work-log/thread-feed";
+} from "@aide/client-runtime/work-log/thread-feed";
 import {
   getQuestionAnswerHistory,
   userInputRequestQuestions,
-} from "@t3tools/client-runtime/work-log/user-input";
+} from "@aide/client-runtime/work-log/user-input";
 import {
   resolveWorkEntryToolPresentation,
   type ToolGroupSummaryKind,
   toolGroupAction,
-} from "@t3tools/client-runtime/work-log/presentation";
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
-import { type EnvironmentId, type RunId, MessageId } from "@t3tools/contracts/baseSchemas";
-import type { ToolActivityIcon } from "@t3tools/contracts/providerRuntime";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ReviewCommentContextRecord } from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadGuestMessage } from "@t3tools/contracts/guestShare";
-import type { OrchestrationV2ProjectedTurnItem } from "@t3tools/contracts/orchestrationV2";
-import { isThreadMoveMessage } from "@t3tools/contracts/orchestratorMcp";
+} from "@aide/client-runtime/work-log/presentation";
+import type { AssistantCitation } from "@aide/contracts/assistantCitations";
+import { type EnvironmentId, type RunId, MessageId } from "@aide/contracts/baseSchemas";
+import type { ToolActivityIcon } from "@aide/contracts/providerRuntime";
+import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { ReviewCommentContextRecord } from "@aide/contracts/composerContext";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ThreadGuestMessage } from "@aide/contracts/guestShare";
+import type { OrchestrationV2ProjectedTurnItem } from "@aide/contracts/orchestrationV2";
+import { isThreadMoveMessage } from "@aide/contracts/orchestratorMcp";
 import {
   assistantCitationLabel,
   assistantCitationsToPlainText,
   collectAssistantCitations,
-} from "@t3tools/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";
-import { blankCodexQuestionFences } from "@t3tools/shared/codexQuestionBlocks";
-import { formatWholeSecondsDuration } from "@t3tools/shared/orchestrationTimingCopy";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@t3tools/shared/proposedPlanText";
-import { hostedThreadLink } from "@t3tools/shared/threadLinks";
+} from "@aide/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@aide/shared/composerContextReferences";
+import { blankCodexQuestionFences } from "@aide/shared/codexQuestionBlocks";
+import { formatWholeSecondsDuration } from "@aide/shared/orchestrationTimingCopy";
+import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@aide/shared/proposedPlanText";
+import { hostedThreadLink } from "@aide/shared/threadLinks";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, plural, part } from "gt-i18n";
@@ -251,7 +251,7 @@ const SUMMARY_TOOL_SYMBOL = {
   browser: "safari",
   device: "iphone",
   "pull-request": "arrow.triangle.pull",
-  "t3-code": "sparkles",
+  "aide": "sparkles",
 } as const;
 
 // apps/mobile's toolGroupSummarySymbolName.
@@ -877,7 +877,7 @@ const UserMessage = memo(function UserMessage(props: {
   return (
     <View>
       <View layout={USER_OUTER_LAYOUT}>
-        {presentation.attribution === "t3code" ? (
+        {presentation.attribution === "aide" ? (
           <Text
             fontSize={11}
             fontWeight="medium"
@@ -1685,7 +1685,7 @@ const WorkRow = memo(function WorkRow(props: {
   const readTitle = readShellTitle || readTarget?.title;
   const mcpSignIn = useMcpSignIn(threadRef.environmentId, item);
   const sourceIcon = row.workEntry.toolIcon ?? row.workEntry.toolSource?.icon;
-  // The icon T3 found for the row's MCP server, when the provider sent none.
+  // The icon aide found for the row's MCP server, when the provider sent none.
   const serverIcon = useMcpServerIcon(
     threadRef.environmentId,
     sourceIcon === undefined ? row.workEntry.toolSource?.key : undefined,

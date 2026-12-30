@@ -3,26 +3,26 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { T3_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { AIDE_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
 
-const DEFINITION = `export default T3.workflow("review-links", { version: 1, payload: Schema.Struct({}) },
+const DEFINITION = `export default aide.workflow("review-links", { version: 1, payload: Schema.Struct({}) },
   Effect.fn(function* () {
-    yield* T3.step("Check draft", { returns: Schema.String },
+    yield* aide.step("Check draft", { returns: Schema.String },
       Effect.fail("See [Review [draft]](https://example.com/a_(b))."));
   }));
 `;
 
-test("Workflow timeline keeps nested link labels", WEB, async ({ t3, app, screen }) => {
+test("Workflow timeline keeps nested link labels", WEB, async ({ aide, app, screen }) => {
   const definition = await runPromise(
     Effect.gen(function* () {
-      return (yield* Path.Path).join(T3_HOME, "workflows", "review-links.ts");
+      return (yield* Path.Path).join(AIDE_HOME, "workflows", "review-links.ts");
     }),
   );
   const workflowsOn = (on: boolean) =>
     runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(T3_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({ patch: { workflowsEnabled: on } });
       }).pipe(Effect.scoped),
     );
@@ -36,13 +36,13 @@ test("Workflow timeline keeps nested link labels", WEB, async ({ t3, app, screen
         yield* fs.writeFileString(definition, DEFINITION);
       }),
     );
-    await t3.project("demo");
+    await aide.project("demo");
     await workflowsOn(true);
     const started = await runPromise(
-      makeState(T3_HOME).cli(["workflow", "start", "review-links", "--key", "one", "--json"]),
+      makeState(AIDE_HOME).cli(["workflow", "start", "review-links", "--key", "one", "--json"]),
     );
     const { run } = JSON.parse(started.stdout);
-    await t3.open(`/workflows?run=${run.runId}`);
+    await aide.open(`/workflows?run=${run.runId}`);
 
     const step = screen.getByRole("button", /^Check draft See/);
     const summary = step.getByText(/^See /);

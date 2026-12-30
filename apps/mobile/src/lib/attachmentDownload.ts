@@ -1,4 +1,4 @@
-import type { ChatFileAttachment } from "@t3tools/contracts/chatAttachment";
+import type { ChatFileAttachment } from "@aide/contracts/chatAttachment";
 import * as Schema from "effect/Schema";
 import type { Directory, File as ExpoFile } from "expo-file-system";
 import type { SharingOptions } from "expo-sharing";
@@ -8,7 +8,7 @@ import { Platform } from "react-native";
 import { beginForegroundHandoff } from "./foreground-handoff";
 import { uuidv4 } from "./uuid";
 
-const ATTACHMENT_DOWNLOAD_DIRECTORY = "t3-attachment-downloads";
+const ATTACHMENT_DOWNLOAD_DIRECTORY = "aide-attachment-downloads";
 const DOWNLOAD_RETENTION_MS = 24 * 60 * 60_000;
 const DOWNLOAD_DIRECTORY_NAME = /^(\d+)-[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
 const activeDirectories = new Set<string>();
@@ -263,7 +263,7 @@ export async function openAttachmentInViewer(input: {
     const endHandoff = beginForegroundHandoff();
     try {
       await requireNativeModule<{ openFile(uri: string, mimeType: string): Promise<void> }>(
-        "T3NativeControls",
+        "AideNativeControls",
       ).openFile(
         cached.file.uri,
         input.attachment.mimeType.split(";", 1)[0]?.trim() || "application/octet-stream",
@@ -354,7 +354,7 @@ async function beginBackgroundDownload(name: string): Promise<() => void> {
     const downloads = requireNativeModule<{
       begin(name: string): Promise<number>;
       end(id: number): Promise<void>;
-    }>("T3BackgroundDownloads");
+    }>("AideBackgroundDownloads");
     const id = await downloads.begin(name);
     return id === 0 ? () => {} : () => void downloads.end(id).catch(() => {});
   } catch (error) {

@@ -1,4 +1,4 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
+import { ProjectId } from "@aide/contracts/baseSchemas";
 import { expect, it } from "@effect/vitest";
 
 import {

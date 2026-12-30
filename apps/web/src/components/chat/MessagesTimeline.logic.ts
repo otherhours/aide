@@ -6,33 +6,33 @@ import {
   turnItemFoldReplyEntry,
   wakeFoldTargets,
   type TurnFoldReplyEntry,
-} from "@t3tools/client-runtime/turn-fold-replies";
+} from "@aide/client-runtime/turn-fold-replies";
 import {
   worktreeSetupAgentStarted,
   worktreeSetupSettledTurn,
-} from "@t3tools/client-runtime/worktree-setup";
-import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
+} from "@aide/client-runtime/worktree-setup";
+import { resolveUserMessagePresentation } from "@aide/client-runtime/user-message";
 import {
   isLiveSubagentTurnItem,
   countLiveSubagentTurnItems,
   createSubagentWakeMatcher,
   isMonitorWake,
   waitingOnSubagentsLabel,
-} from "@t3tools/client-runtime/state/subagentRuntime";
+} from "@aide/client-runtime/state/subagentRuntime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
-import { claudeResumeCompactionAge } from "@t3tools/shared/claudeCompaction";
+import { claudeResumeCompactionAge } from "@aide/shared/claudeCompaction";
 import {
   IDLE_COMPACTING_LABELS,
   IDLE_COMPACTION_TITLES,
-} from "@t3tools/client-runtime/user-message";
-import type { CutOffRun } from "@t3tools/client-runtime/state/thread-history-merge";
-import type { HandoffTimelineRun } from "@t3tools/client-runtime/handoff";
+} from "@aide/client-runtime/user-message";
+import type { CutOffRun } from "@aide/client-runtime/state/thread-history-merge";
+import type { HandoffTimelineRun } from "@aide/client-runtime/handoff";
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@t3tools/client-runtime/work-log/command-label";
+} from "@aide/client-runtime/work-log/command-label";
 import {
   commandlessCommandLabel,
   workEntryCommandDescription,
@@ -55,7 +55,7 @@ import {
   collapseWorkEntryWhitespace,
   workEntryHiddenByToolCallVisibility,
   workEntryIsFoldableTrailingActivity,
-} from "@t3tools/client-runtime/work-log/presentation";
+} from "@aide/client-runtime/work-log/presentation";
 import {
   deriveRevertTurnCountByUserMessageId,
   isStreamingMessageTextUpdate,
@@ -76,7 +76,7 @@ import {
   type ThreadId,
   type TurnItemId,
   RunId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/baseSchemas";
 import {
   idleCompactionOf,
   isCompactionCommandMessage,
@@ -84,25 +84,25 @@ import {
   type OrchestrationV2IdleCompaction,
   type OrchestrationV2ThreadReference,
   type OrchestrationV2ProjectedTurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import type { WorktreeSetupSnapshot } from "@t3tools/contracts/worktreeSetup";
-import type { ThreadRunSummary } from "@t3tools/client-runtime/state/shell";
-import type { ThreadHistoryGapSeam } from "@t3tools/client-runtime/state/threads";
-import type { ToolCallVisibility } from "@t3tools/contracts/settings";
-import { resolveT3McpToolDefinition } from "@t3tools/shared/t3McpToolPresentation";
-import { compactDynamicToolOutput } from "@t3tools/shared/toolOutput";
-import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@t3tools/shared/htmlRender";
-import { mcpAppReferencesEqual, type McpAppReference } from "@t3tools/shared/mcpApp";
-import { formatWholeSecondsDuration } from "@t3tools/shared/orchestrationTimingCopy";
+} from "@aide/contracts/orchestrationV2";
+import type { WorktreeSetupSnapshot } from "@aide/contracts/worktreeSetup";
+import type { ThreadRunSummary } from "@aide/client-runtime/state/shell";
+import type { ThreadHistoryGapSeam } from "@aide/client-runtime/state/threads";
+import type { ToolCallVisibility } from "@aide/contracts/settings";
+import { resolveAideMcpToolDefinition } from "@aide/shared/aideMcpToolPresentation";
+import { compactDynamicToolOutput } from "@aide/shared/toolOutput";
+import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@aide/shared/htmlRender";
+import { mcpAppReferencesEqual, type McpAppReference } from "@aide/shared/mcpApp";
+import { formatWholeSecondsDuration } from "@aide/shared/orchestrationTimingCopy";
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 import type { MessageResolver } from "../../i18n/messages";
-import { collectToolFilePaths } from "@t3tools/shared/toolActivity";
+import { collectToolFilePaths } from "@aide/shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@t3tools/shared/toolActivityCopy";
-import { isHostPath } from "@t3tools/shared/path";
+} from "@aide/shared/toolActivityCopy";
+import { isHostPath } from "@aide/shared/path";
 
 export function timelineEntryRunId(entry: TimelineEntry): RunId | null {
   if (entry.kind === "message") {
@@ -1810,7 +1810,7 @@ function withoutSubagentDelegationRows(entries: ReadonlyArray<TimelineEntry>) {
       item?.type !== "dynamic_tool" ||
       item.runId === null ||
       (item.status !== "running" && item.status !== "completed") ||
-      resolveT3McpToolDefinition(item.toolName)?.summaryAction !== "delegate"
+      resolveAideMcpToolDefinition(item.toolName)?.summaryAction !== "delegate"
     )
       return true;
     const output = compactDynamicToolOutput(item.output);

@@ -1,5 +1,5 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import {
   ClientSettingsSchema,
   globalIdleCompaction,
@@ -10,22 +10,22 @@ import {
   type ProjectScopedServerSettingKey,
   type ProjectSettingsOverrides,
   type ServerSettingsPatch,
-} from "@t3tools/contracts/settings";
-import type { T3ProjectFile } from "@t3tools/contracts/t3ProjectFile";
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import { patchProjectOverrides } from "@t3tools/client-runtime/scoped-settings";
+} from "@aide/contracts/settings";
+import type { AideProjectFile } from "@aide/contracts/aideProjectFile";
+import type { EnvironmentConnectionPhase } from "@aide/client-runtime/connection";
+import { patchProjectOverrides } from "@aide/client-runtime/scoped-settings";
 import {
   createSettingsSaveQueue,
   droppedSettingKeys,
-} from "@t3tools/client-runtime/settings-save-queue";
-import { isSettingsConfigPending } from "@t3tools/client-runtime/state/shared-settings";
-import { environmentWorktreeCleanupPatch } from "@t3tools/client-runtime/worktree-cleanup-settings";
+} from "@aide/client-runtime/settings-save-queue";
+import { isSettingsConfigPending } from "@aide/client-runtime/state/shared-settings";
+import { environmentWorktreeCleanupPatch } from "@aide/client-runtime/worktree-cleanup-settings";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
   type ProjectSettingSource,
-} from "@t3tools/shared/projectSettings";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
+} from "@aide/shared/projectSettings";
+import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Cause from "effect/Cause";
 import * as Atom from "effect/reactivity/Atom";
@@ -164,7 +164,7 @@ export function resolveScopedSettingsTargets(
   scope: ResolvedSettingsScope,
   connectedEnvironments: readonly ScopedSettingsEnvironment[],
   // A member absent here has no file tier yet; null is a missing or invalid file.
-  projectFiles?: ReadonlyMap<string, T3ProjectFile | null>,
+  projectFiles?: ReadonlyMap<string, AideProjectFile | null>,
 ): readonly ScopedSettingsTarget[] {
   const byId = new Map(
     connectedEnvironments.map((environment) => [environment.environmentId, environment]),
@@ -243,8 +243,8 @@ export function scopedSettingsSource(
     ? "mixed"
     : sources.has("project")
       ? "project"
-      : sources.has("t3.json")
-        ? "t3.json"
+      : sources.has("aide.json")
+        ? "aide.json"
         : "environment";
 }
 

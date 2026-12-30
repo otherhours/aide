@@ -1,8 +1,8 @@
-import { wordDiffCannotStayWithinCoverage } from "@t3tools/client-runtime/word-diff-coverage";
-import { cutLineNoteStart } from "@t3tools/shared/diffCutLines";
-import { diffChangeMarker, findDiffExcerptInRows } from "@t3tools/shared/diffExcerpt";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
-import { isFileReviewSectionId } from "@t3tools/shared/reviewCommentFormat";
+import { wordDiffCannotStayWithinCoverage } from "@aide/client-runtime/word-diff-coverage";
+import { cutLineNoteStart } from "@aide/shared/diffCutLines";
+import { diffChangeMarker, findDiffExcerptInRows } from "@aide/shared/diffExcerpt";
+import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
+import { isFileReviewSectionId } from "@aide/shared/reviewCommentFormat";
 import type { NativeReviewDiffRow, NativeReviewDiffTheme } from "../diffs/nativeReviewDiffSurface";
 import type { NativeReviewDiffFile } from "../diffs/nativeReviewDiffTypes";
 import * as Arr from "effect/Array";

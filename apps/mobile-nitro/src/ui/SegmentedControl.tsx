@@ -1,5 +1,5 @@
-import { flattenThemeColor, themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
-import { SegmentedControlView } from "app-t3uikit";
+import { flattenThemeColor, themeColorWithAlpha } from "@aide/shared/mobileTheme";
+import { SegmentedControlView } from "app-aideuikit";
 import { useCallback, useLayoutEffect, useRef } from "react";
 import { registerView, type SharedViewProps, viewPropsSetters } from "nitro-ui-renderer";
 

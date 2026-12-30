@@ -1,8 +1,8 @@
-import type { VideoPlayerView as NativeVideoPlayerView } from "app-t3uikit";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { imageMimeType } from "@t3tools/shared/image";
-import { videoMimeType } from "@t3tools/shared/video";
+import type { VideoPlayerView as NativeVideoPlayerView } from "app-aideuikit";
+import type { AssetResource } from "@aide/contracts/assets";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { imageMimeType } from "@aide/shared/image";
+import { videoMimeType } from "@aide/shared/video";
 import { msg } from "gt-i18n";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";
@@ -16,7 +16,7 @@ import {
   openUrl,
   randomUUID,
   subscribeClipboardWriteStart,
-  t3Platform,
+  aidePlatform,
 } from "../../platform/native.ts";
 import type { DetailRoutes } from "../../routes.ts";
 import { useAssetUrl } from "../../state/assets.ts";
@@ -148,7 +148,7 @@ export function SystemFilePreview(props: { readonly url: string | null; readonly
         // Open pressed again: the first download stays cached until this screen unmounts.
         // The directory holds only that file; its size is 0 once the system has evicted it.
         if (cached.current === path) {
-          const size = await t3Platform()
+          const size = await aidePlatform()
             .cacheFilesSize(directory)
             .catch(() => 0);
           if (controller.signal.aborted) return;
@@ -169,7 +169,7 @@ export function SystemFilePreview(props: { readonly url: string | null; readonly
           setState({ error: m(msg("This file is too large to preview.")) });
           return;
         }
-        await t3Platform().writeCacheFileBytes(path, bytes.buffer);
+        await aidePlatform().writeCacheFileBytes(path, bytes.buffer);
         cached.current = path;
         if (controller.signal.aborted) return;
         previewCacheFile(path, name);
@@ -183,7 +183,7 @@ export function SystemFilePreview(props: { readonly url: string | null; readonly
   }, [opening, url, directory, path, name, m]);
   useEffect(
     () => () =>
-      void t3Platform()
+      void aidePlatform()
         .removeCacheFiles(directory)
         .catch(() => undefined),
     [directory],

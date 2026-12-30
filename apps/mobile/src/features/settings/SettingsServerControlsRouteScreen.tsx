@@ -1,20 +1,20 @@
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
 import { ENVIRONMENT_MACHINE_SYMBOLS } from "../../components/EnvironmentMachineSymbol";
 import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SettingsRow } from "./components/SettingsRow";
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
+import { scopedSettingsAreMixed } from "@aide/client-runtime/scoped-settings";
 import {
   CUSTOM_WRITING_PLACEHOLDER,
   REVIEW_GUIDE_INSTRUCTIONS_PLACEHOLDER,
   uniformWritingStyle,
-} from "@t3tools/client-runtime/source-control-writing";
-import { settingSwitch } from "@t3tools/client-runtime/scoped-switch";
-import type { TextSettingKey } from "@t3tools/client-runtime/settings-text";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadEnvMode, WorktreeSubmodules } from "@t3tools/contracts/environment";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+} from "@aide/client-runtime/source-control-writing";
+import { settingSwitch } from "@aide/client-runtime/scoped-switch";
+import type { TextSettingKey } from "@aide/client-runtime/settings-text";
+import { AuthSettingsWriteScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ThreadEnvMode, WorktreeSubmodules } from "@aide/contracts/environment";
+import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
 import {
   codexMcpToolApprovalKey,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
@@ -23,7 +23,7 @@ import {
   type ServerSettings,
   type ServerSettingsPatch,
   type ProjectScopedServerSettingKey,
-} from "@t3tools/contracts/settings";
+} from "@aide/contracts/settings";
 import { readEnvironmentScope } from "../../state/session";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -80,11 +80,11 @@ import { MERGE_METHODS } from "../pull-requests/pullRequestActions";
 import { PullRequestGlyph } from "../pull-requests/pullRequestGlyphs";
 import { AutoSettleSettingsRows } from "./ThreadSettingsSections";
 import {
-  T3_TOOLS_TITLE,
+  AIDE_TOOLS_TITLE,
   alwaysAllowedCount,
   projectToolApprovals,
   revokeToolApprovalWrites,
-} from "@t3tools/client-runtime/state/shared-settings";
+} from "@aide/client-runtime/state/shared-settings";
 
 type SettingsPage = "threads" | "source-control" | "worktrees" | "maintenance";
 
@@ -136,7 +136,7 @@ const SUBMODULE_CHOICES: ReadonlyArray<{
   {
     mode: null,
     label: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or initialize recursively."),
+    description: msg("Use the repository's aide.json, or initialize recursively."),
   },
   {
     mode: "recursive",
@@ -163,7 +163,7 @@ const WORKSPACE_CHOICES: ReadonlyArray<{
   {
     mode: null,
     label: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or the current checkout."),
+    description: msg("Use the repository's aide.json, or the current checkout."),
   },
   {
     mode: "local",
@@ -316,7 +316,7 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
     });
   };
 
-  // Older environments always use the T3 home folder.
+  // Older environments always use the aide home folder.
   const offersLocation =
     props.page === "worktrees" &&
     !projectSelected &&
@@ -600,7 +600,7 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                       accessibilityRole="button"
                       accessibilityState={{ expanded: approvalsOpen }}
                       accessibilityLabel={[
-                        m(T3_TOOLS_TITLE),
+                        m(AIDE_TOOLS_TITLE),
                         m(alwaysAllowedCount(rememberedApprovals.length)),
                       ].join(", ")}
                       className="min-h-14 flex-row items-center gap-3 px-4 py-3 active:opacity-60"
@@ -612,7 +612,7 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                         tintColorClassName="accent-icon"
                       />
                       <Text textRole="body" className="flex-1 text-foreground">
-                        {m(T3_TOOLS_TITLE)}
+                        {m(AIDE_TOOLS_TITLE)}
                       </Text>
                       <Text
                         textRole="footnote"
@@ -658,7 +658,7 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                                   )
                                 }
                               >
-                                <Text className="text-sm font-t3-medium text-primary-text">{gt`Revoke`}</Text>
+                                <Text className="text-sm font-aide-medium text-primary-text">{gt`Revoke`}</Text>
                               </Pressable>
                             </View>
                           );
@@ -986,7 +986,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   readonly label: string;
   readonly description: string;
 }> = [
-  { mode: "off", label: msg("Off"), description: msg("Agents send no feedback to the T3 team.") },
+  { mode: "off", label: msg("Off"), description: msg("Agents send no feedback to the aide team.") },
   {
     mode: "on-request",
     label: msg("When I ask"),
@@ -1056,7 +1056,7 @@ function AgentFeedbackSection({
       })}
       <Text className="px-2 text-sm text-foreground-muted">
         <T>
-          Reports go to the T3 team. A report you ask for is shown to you first in a card, with an
+          Reports go to the aide team. A report you ask for is shown to you first in a card, with an
           outline of recent turns. Turn on Include the conversation there to add the messages of the
           turns the report is about.
         </T>

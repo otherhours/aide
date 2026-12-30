@@ -1,30 +1,30 @@
 import { useAtomValue } from "@effect/atom-react";
-import { environmentDraftAtom } from "@t3tools/client-runtime/environment-editing";
+import { environmentDraftAtom } from "@aide/client-runtime/environment-editing";
 import {
   connectionDiagnosisText,
   type EnvironmentPresentation,
   environmentMcpUrl,
   hasRelayRoute,
   hasSavedBearerRoute,
-} from "@t3tools/client-runtime/connection";
+} from "@aide/client-runtime/connection";
 import {
   environmentIconLock,
   environmentRenameLock,
-} from "@t3tools/client-runtime/environment-identity";
+} from "@aide/client-runtime/environment-identity";
 import {
   activeConnectionRoute,
   type EnvironmentAction,
-} from "@t3tools/client-runtime/environment-page";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { Discovery } from "@t3tools/client-runtime/relay";
+} from "@aide/client-runtime/environment-page";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { Discovery } from "@aide/client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ServerSettingsPatch } from "@aide/contracts/settings";
 import * as Option from "effect/Option";
 import { msg, type Msg } from "gt-i18n";
 import { useState } from "react";
@@ -38,7 +38,7 @@ import { environmentSession, serverEnvironment, useEnvironmentScope } from "../.
 import { showAlert } from "../../ui/uikit.ts";
 import { connectionDiagnosis, connectionState } from "./environmentStatus.ts";
 import { showReason } from "./ProblemRow.tsx";
-import { openAccount } from "./T3ConnectProfilePage.tsx";
+import { openAccount } from "./RemoteRelayProfilePage.tsx";
 
 /** apps/mobile's useRetryEnvironment: a retry does nothing while the environment is switched off. */
 export function reconnectEnvironment(environmentId: EnvironmentId): void {
@@ -60,9 +60,9 @@ export function setEnvironmentPinned(environmentId: EnvironmentId, pinned: boole
 }
 
 const RELAY_REMOVAL_ACCOUNT_NOTE: Record<Discovery.RelayEnvironmentRegistration, string | Msg> = {
-  registered: msg`It stays on your ${{ connect: "remote relay" }} account and keeps its host space. Deregister it under ${{ account: "T3 Account" }} → ${{ connect: "remote relay" }} to free it.`,
+  registered: msg`It stays on your ${{ connect: "remote relay" }} account and keeps its host space. Deregister it under ${{ account: "aide Account" }} → ${{ connect: "remote relay" }} to free it.`,
   unregistered: msg`It's no longer on your ${{ connect: "remote relay" }} account.`,
-  unknown: msg`This doesn't change your ${{ connect: "remote relay" }} account. To deregister it there, use ${{ account: "T3 Account" }} → ${{ connect: "remote relay" }}.`,
+  unknown: msg`This doesn't change your ${{ connect: "remote relay" }} account. To deregister it there, use ${{ account: "aide Account" }} → ${{ connect: "remote relay" }}.`,
 };
 
 /** apps/mobile's onRemoveEnvironmentPress: confirms, and resolves whether it removed. */
@@ -86,7 +86,7 @@ export async function removeEnvironment(environmentId: EnvironmentId): Promise<b
       `${m(msg`Forget ${{ name }} and its cached threads on this device.`)}\n\n${m(RELAY_REMOVAL_ACCOUNT_NOTE[registration])}`,
       [
         { title: m(msg("Cancel")), style: "cancel" },
-        ...(withAccount ? [{ title: m(msg`Open ${{ account: "T3 Account" }}`) }] : []),
+        ...(withAccount ? [{ title: m(msg`Open ${{ account: "aide Account" }}`) }] : []),
         { title: m(msg("Remove")), style: "destructive" },
       ],
     );

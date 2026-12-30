@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentProject } from "@aide/client-runtime/state/models";
+import type { EnvironmentConnectionPhase } from "@aide/client-runtime/connection";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { pullRequestFallbackEnvironment } from "./pullRequestEnvironmentFallback";
 
 const project = (environmentId: string, id: string, canonicalKey: string) =>
@@ -12,13 +12,13 @@ const project = (environmentId: string, id: string, canonicalKey: string) =>
   }) as unknown as EnvironmentProject;
 
 const projects = [
-  project("laptop", "t3", "github.com/otherhours/aide"),
-  project("desktop", "other", "github.com/pingdotgg/other"),
-  project("server", "t3-copy", "github.com/otherhours/aide"),
+  project("laptop", "aide", "github.com/otherhours/aide"),
+  project("desktop", "other", "github.com/otherhours/other"),
+  project("server", "aide-copy", "github.com/otherhours/aide"),
 ];
 const target = {
   environmentId: "laptop",
-  projectId: "t3",
+  projectId: "aide",
   repository: "otherhours/aide",
   host: "github.com",
 };
@@ -35,7 +35,7 @@ describe("pullRequestFallbackEnvironment", () => {
         environment("desktop"),
         environment("server"),
       ]),
-    ).toEqual({ environmentId: "server", projectId: "t3-copy" });
+    ).toEqual({ environmentId: "server", projectId: "aide-copy" });
   });
 
   it("stays put while the original is connected or nothing else holds the repository", () => {

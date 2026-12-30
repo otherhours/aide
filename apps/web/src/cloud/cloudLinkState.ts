@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthRelayReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@t3tools/contracts/environmentHttp";
-import { type CloudLinkTarget, createCloudLinkStateAtom } from "@t3tools/client-runtime/cloud-link";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { AuthRelayReadScope } from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
+import { type CloudLinkTarget, createCloudLinkStateAtom } from "@aide/client-runtime/cloud-link";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

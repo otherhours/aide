@@ -1,23 +1,23 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { writeAgentMcpServerOff } from "@aide/client-runtime/state/server";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+} from "@aide/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@aide/contracts/auth";
 import type {
   EnvironmentId,
   ProjectId,
   ProviderThreadId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
-import type { ServerSettings } from "@t3tools/contracts/settings";
-import { isAgentMcpServerOff, isT3McpServer } from "@t3tools/shared/agentTools";
-import { T3UIKit } from "app-t3uikit";
+} from "@aide/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { ServerSettings } from "@aide/contracts/settings";
+import { isAgentMcpServerOff, isAideMcpServer } from "@aide/shared/agentTools";
+import { AideUIKit } from "app-aideuikit";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-i18n";
 import * as Atom from "effect/reactivity/Atom";
@@ -25,7 +25,7 @@ import { useRef, useState } from "react";
 import { renderRoot, Text, ViewController } from "nitro-ui-renderer";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { aidePlatform } from "../../platform/native.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { serverEnvironment, useEnvironmentScope } from "../../state/server.ts";
 import { threadEnvironment } from "../../state/threads.ts";
@@ -41,7 +41,7 @@ type McpSignInTarget =
       readonly providerThreadId: ProviderThreadId;
       readonly server: string;
     }
-  /** A server of the environment's or a project's, signed in from Settings → Tools; T3 keeps it. */
+  /** A server of the environment's or a project's, signed in from Settings → Tools; aide keeps it. */
   | { readonly gateway: true; readonly server: string; readonly projectId?: ProjectId };
 
 const NOT_SIGNED_IN = Atom.make(false);
@@ -89,9 +89,9 @@ const sheetTargetAtom = Atom.make<(SheetTarget & { readonly session: number }) |
   Atom.keepAlive,
 );
 let sheet: ViewController | undefined;
-let native: T3UIKit | undefined;
+let native: AideUIKit | undefined;
 let sessions = 0;
-const uikit = () => (native ??= new T3UIKit());
+const uikit = () => (native ??= new AideUIKit());
 
 export function openMcpSignInSheet(target: SheetTarget) {
   const session = ++sessions;
@@ -149,7 +149,7 @@ function McpSignIn(props: {
   const canDismiss = useEnvironmentScope(props.environmentId, AuthSettingsWriteScope);
   const settings = useAtomValue(serverEnvironment.settingsValueAtom(props.environmentId));
   const dismissedServers = settings?.dismissedMcpSignIns;
-  // A server T3 gives agents is switched in Settings; the agent's own one is turned off.
+  // A server aide gives agents is switched in Settings; the agent's own one is turned off.
   // Codex config overrides split keys on every dot, so a dotted name cannot be turned off there.
   const target = props.target;
   const gateway = "gateway" in target;
@@ -160,7 +160,7 @@ function McpSignIn(props: {
   const ownServer =
     !gateway &&
     settings != null &&
-    !isT3McpServer(settings, props.target.server) &&
+    !isAideMcpServer(settings, props.target.server) &&
     !props.target.server.includes(".");
   const [url, setUrl] = useState<string | null>(null);
   const callbackUrl = useRef("");
@@ -219,7 +219,7 @@ function McpSignIn(props: {
       setUrl(page);
     }
     setBusy(false);
-    if (!(await t3Platform().openURL(page)))
+    if (!(await aidePlatform().openURL(page)))
       setError(mNow(msg("Could not open the sign-in page.")));
   };
   const finish = async () => {

@@ -1,7 +1,7 @@
-import type { T3Platform } from "app-t3platform";
+import type { AidePlatform } from "app-aideplatform";
 
 type Files = Pick<
-  T3Platform,
+  AidePlatform,
   "readDocumentFile" | "writeDocumentFile" | "readCacheFile" | "removeCacheFiles"
 >;
 

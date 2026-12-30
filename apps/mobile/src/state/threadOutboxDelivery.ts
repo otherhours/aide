@@ -1,31 +1,31 @@
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { trimMessageText } from "@t3tools/shared/model";
+import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { trimMessageText } from "@aide/shared/model";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
-import { setBackgroundUse } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { isBackgroundWorkRefusal } from "@t3tools/client-runtime/state/thread-execution";
+import { setBackgroundUse } from "@aide/client-runtime/connection";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { isBackgroundWorkRefusal } from "@aide/client-runtime/state/thread-execution";
 import * as Dialog from "../components/ui/Dialog";
 import {
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@aide/client-runtime/state/shell";
 import {
   type AtomCommand,
   type AtomCommandResult,
   awaitAtomResult,
   reportAtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { threadFamilyRead, type ThreadFamilyRead } from "@t3tools/client-runtime/state/threads";
-import { currentThreadGroup } from "@t3tools/client-runtime/state/thread-groups";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
-import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import { CommandId, MessageId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chatAttachment";
+} from "@aide/client-runtime/state/runtime";
+import { threadFamilyRead, type ThreadFamilyRead } from "@aide/client-runtime/state/threads";
+import { currentThreadGroup } from "@aide/client-runtime/state/thread-groups";
+import { deriveThreadTitleSeed } from "@aide/client-runtime/operations";
+import { managedRuntimeModeDenial } from "@aide/client-runtime/contract-labels";
+import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
+import { CommandId, MessageId, type EnvironmentId } from "@aide/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
 import {
   DEFAULT_PROVIDER_INTERACTION_MODE,
   DEFAULT_RUNTIME_MODE,
-} from "@t3tools/contracts/providerPolicy";
+} from "@aide/contracts/providerPolicy";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

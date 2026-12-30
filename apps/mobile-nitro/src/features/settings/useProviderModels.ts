@@ -2,18 +2,18 @@ import {
   describeProviderInstance,
   providerInstanceFailureText,
   selectedProjectIds,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@aide/client-runtime/provider-instance-settings";
 import {
   type ModelPreferenceWrite,
   outstandingModelWrites,
   providerModelLists,
   providerModelLocks,
   settleModelWrite,
-} from "@t3tools/client-runtime/provider-models";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/provider-models";
+import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@aide/contracts/auth";
+import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ServerSettingsPatch } from "@aide/contracts/settings";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 

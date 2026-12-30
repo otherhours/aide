@@ -1,13 +1,13 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { hasManagedProgram, providerProgram } from "@t3tools/client-runtime/provider-install";
-import { providerVersionRow } from "@t3tools/client-runtime/provider-page-text";
-import { providerVersionState } from "@t3tools/client-runtime/provider-update";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { hasManagedProgram, providerProgram } from "@aide/client-runtime/provider-install";
+import { providerVersionRow } from "@aide/client-runtime/provider-page-text";
+import { providerVersionState } from "@aide/client-runtime/provider-update";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/state/runtime";
+import type { ServerProvider } from "@aide/contracts/server";
 import { useGT, useMessages } from "gt-react-native";
 import { type ReactNode, useRef, useState } from "react";
 

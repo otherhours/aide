@@ -1,7 +1,7 @@
-import { RunId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import { RunId } from "@aide/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ServerProvider } from "@aide/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 import {
   resolveModelSwitchChange,
@@ -141,7 +141,7 @@ describe("model switch change", () => {
     expect(
       resolveModelSwitchChange(
         {
-          from: selection("retired", { variant: "t3:default" }),
+          from: selection("retired", { variant: "aide:default" }),
           to: selection("retired", { variant: "high" }),
         },
         providers,

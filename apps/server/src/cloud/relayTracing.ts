@@ -1,12 +1,12 @@
-import type { ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
-import type { TelemetryTier } from "@t3tools/contracts/settings";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
+import type { TelemetryTier } from "@aide/contracts/settings";
+import * as HostProcess from "@aide/shared/HostProcess";
 import {
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
-} from "@t3tools/shared/observability";
-import { isRelayTracingEnabled } from "@t3tools/shared/otelEnvironment";
-import * as RelayTracing from "@t3tools/shared/relayTracing";
+} from "@aide/shared/observability";
+import { isRelayTracingEnabled } from "@aide/shared/otelEnvironment";
+import * as RelayTracing from "@aide/shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
@@ -32,7 +32,7 @@ export const allowedFor = (
 ) =>
   !isRelayTracingHardDisabled() &&
   policy?.limits?.telemetry !== false &&
-  env.T3CODE_DESKTOP_SHELL_DISCOVERY_PENDING !== "1" &&
+  env.AIDE_DESKTOP_SHELL_DISCOVERY_PENDING !== "1" &&
   isRelayTracingEnabled(env, { configuredTier });
 
 /** Gives `set` the saved tier now and after each settings change. Unreadable settings read `off`. */
@@ -87,7 +87,7 @@ export const relayLayer = <E, R>(
 
 export const layerHeadlessRelayClient = relayLayer(
   {
-    serviceName: "t3code-server",
+    serviceName: "aide-server",
     runtime: "node",
     attributes: nodeProcessRuntimeAttributes(),
     client: "headless-cli",
@@ -97,7 +97,7 @@ export const layerHeadlessRelayClient = relayLayer(
 
 export const layerServerRelayBroker = relayLayer(
   {
-    serviceName: "t3code-server",
+    serviceName: "aide-server",
     runtime: "node",
     attributes: nodeProcessRuntimeAttributes(),
     client: "environment-server",

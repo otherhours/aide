@@ -1,17 +1,17 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { threadCanStartHandoff } from "@aide/client-runtime/state/peerLinks";
 import {
   isMoveThreadTarget,
   sortProjectsByGroupOrder,
-} from "@t3tools/client-runtime/state/project-grouping";
+} from "@aide/client-runtime/state/project-grouping";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import type { ProjectId } from "@aide/contracts/baseSchemas";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

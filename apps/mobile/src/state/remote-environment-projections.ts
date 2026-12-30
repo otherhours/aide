@@ -1,10 +1,10 @@
 import type {
   EnvironmentPresentation,
   PreparedConnection,
-} from "@t3tools/client-runtime/connection";
-import { connectionCatalogDisplayUrl } from "@t3tools/client-runtime/connection";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerConfig } from "@t3tools/contracts/server";
+} from "@aide/client-runtime/connection";
+import { connectionCatalogDisplayUrl } from "@aide/client-runtime/connection";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ServerConfig } from "@aide/contracts/server";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 

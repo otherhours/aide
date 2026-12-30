@@ -1,10 +1,10 @@
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { EVERYONE } from "@t3tools/shared/wrappedEveryone";
+import type { ServerProvider } from "@aide/contracts/server";
+import { EVERYONE } from "@aide/shared/wrappedEveryone";
 import {
   retiredVendorName,
   WRAPPED_VENDOR_NAMES,
   wrappedModelName,
-} from "@t3tools/shared/wrappedReport";
+} from "@aide/shared/wrappedReport";
 
 import { BUNDLED_MODEL_MANIFEST } from "../provider/ModelManifest.ts";
 import { listsVendorModels, modelIdCandidates } from "../telemetry/ProviderDimensions.ts";

@@ -1,5 +1,5 @@
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chatAttachment";
-import type { IncomingSharePayload } from "app-t3platform";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
+import type { IncomingSharePayload } from "app-aideplatform";
 
 export interface ParsedIncomingShare {
   readonly fingerprint: string;

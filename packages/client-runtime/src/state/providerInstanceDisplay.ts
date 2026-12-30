@@ -1,11 +1,11 @@
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
+import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
 import {
   defaultInstanceIdForDriver,
   type ProviderDriverKind,
   type ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { ServerConfig, ServerProvider } from "@t3tools/contracts/server";
-import { graphemeCutIndex } from "@t3tools/shared/String";
+} from "@aide/contracts/providerInstance";
+import type { ServerConfig, ServerProvider } from "@aide/contracts/server";
+import { graphemeCutIndex } from "@aide/shared/String";
 
 function humanizeSlug(slug: string): string {
   return slug

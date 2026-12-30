@@ -14,10 +14,10 @@ const webIconSource = NodeFS.readFileSync(
   NodePath.join(repositoryRoot, "apps/web/src/pierre-icons.ts"),
   "utf8",
 );
-const customSprite = webIconSource.match(/const T3_FILE_ICON_SPRITE = `([\s\S]*?)`;/)?.[1];
+const customSprite = webIconSource.match(/const AIDE_FILE_ICON_SPRITE = `([\s\S]*?)`;/)?.[1];
 
 if (!customSprite) {
-  throw new Error("Could not read the T3 Pierre icon sprite from apps/web/src/pierre-icons.ts");
+  throw new Error("Could not read the aide Pierre icon sprite from apps/web/src/pierre-icons.ts");
 }
 
 const colors = {
@@ -87,17 +87,17 @@ const colors = {
 };
 
 const customIcons = {
-  agents: "t3-file-icon-agents",
-  csharp: "t3-file-icon-csharp",
-  elixir: "t3-file-icon-elixir",
-  javascript_test: "t3-file-icon-javascript-test",
-  kotlin: "t3-file-icon-kotlin",
-  objc: "t3-file-icon-objc",
-  pnpm: "t3-file-icon-pnpm",
-  rolldown: "t3-file-icon-rolldown",
-  typescript_test: "t3-file-icon-typescript-test",
-  video: "t3-file-icon-video",
-  vitest: "t3-file-icon-vitest",
+  agents: "aide-file-icon-agents",
+  csharp: "aide-file-icon-csharp",
+  elixir: "aide-file-icon-elixir",
+  javascript_test: "aide-file-icon-javascript-test",
+  kotlin: "aide-file-icon-kotlin",
+  objc: "aide-file-icon-objc",
+  pnpm: "aide-file-icon-pnpm",
+  rolldown: "aide-file-icon-rolldown",
+  typescript_test: "aide-file-icon-typescript-test",
+  video: "aide-file-icon-video",
+  vitest: "aide-file-icon-vitest",
 };
 
 function symbolFromSprite(sprite, id) {

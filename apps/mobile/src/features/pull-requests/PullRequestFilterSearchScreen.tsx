@@ -6,12 +6,12 @@ import {
   applyPullRequestFilterChange,
   parsePullRequestQuery,
   pullRequestMenuFilters,
-} from "@t3tools/client-runtime/pull-request-query";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/pull-request-query";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import type {
   PullRequestFilterOptionKind,
   PullRequestFilterOptionsInput,
-} from "@t3tools/contracts/pullRequest";
+} from "@aide/contracts/pullRequest";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

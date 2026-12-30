@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ServerProvider } from "@aide/contracts/server";
 import { type M, mSource, msg } from "gt-i18n";
 
 import {

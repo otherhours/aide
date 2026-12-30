@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { DesktopSshEnvironmentTarget } from "@t3tools/contracts/ipc";
+import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
 import { expect } from "@effect/vitest";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -243,7 +243,7 @@ export const Onboarding = {
                 label,
                 httpBaseUrl: options.httpBaseUrl,
                 wsBaseUrl: options.wsBaseUrl,
-                pairedOver: "t3-connect",
+                pairedOver: "remote-relay",
               }),
               credential: new BearerConnectionCredential({ token: "stale-tok" }),
             }),
@@ -404,7 +404,7 @@ export const Onboarding = {
             (r) =>
               Option.isSome(r.profile) &&
               r.profile.value._tag === "BearerConnectionProfile" &&
-              r.profile.value.pairedOver === "t3-connect",
+              r.profile.value.pairedOver === "remote-relay",
           );
           expect(paired).toBeDefined();
           if (

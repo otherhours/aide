@@ -202,7 +202,7 @@ function layerFromModule(native: NativeModule): Layer.Layer<Socket.WebSocketCons
   );
 }
 
-const native = requireOptionalNativeModule<NativeModule>("T3WebSocket");
+const native = requireOptionalNativeModule<NativeModule>("AideWebSocket");
 
 export const supportsHeaders = typeof native?.connectWithHeaders === "function";
 

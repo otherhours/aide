@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { isStaleProcessSignalMessage } from "@t3tools/client-runtime/process-signal";
+import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { isStaleProcessSignalMessage } from "@aide/client-runtime/process-signal";
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
-import type { BackgroundBooleanState } from "@t3tools/contracts/background";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { AuthEnvironmentMaintainScope } from "@aide/contracts/auth";
+import type { BackgroundBooleanState } from "@aide/contracts/background";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type {
   ResourceAttributionEntry,
   ResourceTelemetryAggregate,
@@ -14,8 +14,8 @@ import type {
   ResourceTelemetryProcessSummary,
   ResourceTelemetrySourceHealth,
   ResourceTelemetrySourceStatus,
-} from "@t3tools/contracts/resourceTelemetry";
-import type { ServerProcessSignal } from "@t3tools/contracts/server";
+} from "@aide/contracts/resourceTelemetry";
+import type { ServerProcessSignal } from "@aide/contracts/server";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
   ActivityIcon,
@@ -36,7 +36,7 @@ import { useContext, useRef, useState, type ReactNode } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aide/client-runtime/state/runtime";
 import { mSource, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
 
@@ -112,8 +112,8 @@ function categoryLabel(
       return resolve(msg("Electron utility"));
     case "resource-monitor":
       return resolve(msg("Monitor"));
-    case "unknown-t3":
-      return resolve(msg("T3 process"));
+    case "unknown-aide":
+      return resolve(msg("aide process"));
   }
 }
 
@@ -924,7 +924,7 @@ function ResourceTelemetryDiagnosticsBody({
   const signalingKeysRef = useRef<ReadonlySet<string>>(new Set());
   const [isRetrying, setIsRetrying] = useState(false);
   const snapshot = telemetry.data;
-  const allT3 = snapshot?.groups.allT3;
+  const allAide = snapshot?.groups.allAide;
 
   const signalProcess = async (process: ResourceTelemetryProcess, signal: ServerProcessSignal) => {
     const targetEnvironmentId = environmentId;
@@ -993,7 +993,7 @@ function ResourceTelemetryDiagnosticsBody({
           toastManager.add({
             type: "info",
             title: gt`Process already exited`,
-            description: gt`The process is not a child of the T3 Server. It might already have exited.`,
+            description: gt`The process is not a child of the aide Server. It might already have exited.`,
           });
           return;
         }
@@ -1104,7 +1104,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="flex flex-col gap-3 border-b border-border/60 bg-linear-to-r from-muted/45 via-muted/20 to-transparent px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div>
               <div className="text-3xs font-semibold uppercase tracking-widest text-muted-foreground/70">
-                <T>T3 system footprint</T>
+                <T>aide system footprint</T>
               </div>
               <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground">
                 <T>
@@ -1131,40 +1131,40 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<CpuIcon className="size-3.5" />}
               label={gt`Current CPU`}
-              value={allT3 ? `${formatCpuPercent(allT3.currentCpuPercent)}%` : "..."}
+              value={allAide ? `${formatCpuPercent(allAide.currentCpuPercent)}%` : "..."}
               detail={
-                allT3
-                  ? gt`${{ time: formatCpuTime(allT3.cpuTimeMs / 1_000, messages) }} observed CPU time`
+                allAide
+                  ? gt`${{ time: formatCpuTime(allAide.cpuTimeMs / 1_000, messages) }} observed CPU time`
                   : undefined
               }
             />
             <IconStat
               icon={<MemoryStickIcon className="size-3.5" />}
               label={gt`Resident memory`}
-              value={allT3 ? formatBytes(allT3.currentRssBytes) : "..."}
+              value={allAide ? formatBytes(allAide.currentRssBytes) : "..."}
               detail={
-                allT3
-                  ? gt`${{ bytes: formatBytes(allT3.peakRssBytes) }} combined process peaks`
+                allAide
+                  ? gt`${{ bytes: formatBytes(allAide.peakRssBytes) }} combined process peaks`
                   : undefined
               }
             />
             <IconStat
               icon={<ActivityIcon className="size-3.5" />}
               label={gt`Process count`}
-              value={allT3 ? String(allT3.processCount) : "..."}
+              value={allAide ? String(allAide.processCount) : "..."}
               detail={
-                allT3
+                allAide
                   ? gt`${plural(
-                      { processStarts: allT3.processStarts },
+                      { processStarts: allAide.processStarts },
                       {
-                        one: part`${{ processStarts: allT3.processStarts }} start`,
-                        other: part`${{ processStarts: allT3.processStarts }} starts`,
+                        one: part`${{ processStarts: allAide.processStarts }} start`,
+                        other: part`${{ processStarts: allAide.processStarts }} starts`,
                       },
                     )} · ${plural(
-                      { processExits: allT3.processExits },
+                      { processExits: allAide.processExits },
                       {
-                        one: part`${{ processExits: allT3.processExits }} exit`,
-                        other: part`${{ processExits: allT3.processExits }} exits`,
+                        one: part`${{ processExits: allAide.processExits }} exit`,
+                        other: part`${{ processExits: allAide.processExits }} exits`,
                       },
                     )}`
                   : undefined
@@ -1173,20 +1173,20 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<HardDriveIcon className="size-3.5" />}
               label={gt`Read throughput`}
-              value={allT3 ? formatRate(allT3.ioReadBytesPerSecond) : "..."}
-              detail={allT3 ? gt`${{ bytes: formatBytes(allT3.ioReadBytes) }} observed` : undefined}
+              value={allAide ? formatRate(allAide.ioReadBytesPerSecond) : "..."}
+              detail={allAide ? gt`${{ bytes: formatBytes(allAide.ioReadBytes) }} observed` : undefined}
             />
             <IconStat
               icon={<DatabaseIcon className="size-3.5" />}
               label={gt`Write throughput`}
-              value={allT3 ? formatRate(allT3.ioWriteBytesPerSecond) : "..."}
+              value={allAide ? formatRate(allAide.ioWriteBytesPerSecond) : "..."}
               detail={
-                allT3 ? gt`${{ bytes: formatBytes(allT3.ioWriteBytes) }} observed` : undefined
+                allAide ? gt`${{ bytes: formatBytes(allAide.ioWriteBytes) }} observed` : undefined
               }
               tone={
-                allT3 && allT3.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
+                allAide && allAide.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
                   ? "danger"
-                  : allT3 && allT3.ioWriteBytesPerSecond >= 1_024 * 1_024
+                  : allAide && allAide.ioWriteBytesPerSecond >= 1_024 * 1_024
                     ? "warning"
                     : "default"
               }
@@ -1443,7 +1443,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="bg-muted/15 px-4 py-3 text-2xs leading-relaxed text-muted-foreground sm:px-5">
             <T>
               Native counters identify which process is reading or writing. These application-level
-              counters identify known T3 operations so process spikes can be correlated with
+              counters identify known aide operations so process spikes can be correlated with
               specific persistence and logging paths.
             </T>
           </div>

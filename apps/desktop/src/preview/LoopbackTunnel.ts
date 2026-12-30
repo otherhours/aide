@@ -5,10 +5,10 @@
 import * as NodeSocket from "@effect/platform-node/NodeSocket";
 import * as NodeSocketServer from "@effect/platform-node/NodeSocketServer";
 import * as NodeWS from "@effect/platform-node/NodeWS";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { DesktopPortForward, DesktopPreviewTunnelAccessRequest } from "@t3tools/contracts/ipc";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { DesktopPortForward, DesktopPreviewTunnelAccessRequest } from "@aide/contracts/ipc";
+import * as HostProcess from "@aide/shared/HostProcess";
+import * as NetService from "@aide/shared/Net";
 import type * as Arr from "effect/Array";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -139,7 +139,7 @@ const isTunnelEndpoint = (tunnelUrl: string, port: number) => {
 
 /** Opens a connection to the destination; `ws` pauses its socket, so a slow page slows the tunnel. */
 /** Set by the environment's /api/preview/tunnel when it reached the port and nothing listens. */
-const PORT_REFUSED_HEADER = "x-t3-tunnel-port-refused";
+const PORT_REFUSED_HEADER = "x-aide-tunnel-port-refused";
 
 const dialDestination = Effect.fn("LoopbackTunnel.dialDestination")(function* (
   tunnelUrl: string,
@@ -329,7 +329,7 @@ export class LoopbackTunnel extends Context.Service<
       listener: (forwards: ReadonlyArray<DesktopPortForward>) => Effect.Effect<void>,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@t3tools/desktop/preview/LoopbackTunnel") {}
+>()("@aide/desktop/preview/LoopbackTunnel") {}
 
 const make = Effect.gen(function* () {
   const electronWindow = yield* ElectronWindow.ElectronWindow;

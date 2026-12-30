@@ -1,19 +1,19 @@
-import type { EditQueuedRunInput } from "@t3tools/client-runtime/operations";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { EditQueuedRunInput } from "@aide/client-runtime/operations";
+import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
 import {
   MessageId,
   RunId,
   EnvironmentId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { ChatAttachmentId } from "@t3tools/contracts/chatAttachment";
-import { ComposerContextId } from "@t3tools/contracts/composerContext";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aide/contracts/baseSchemas";
+import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
+import { ComposerContextId } from "@aide/contracts/composerContext";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import {
   formatComposerContextReference,
   threadContextRecord,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aide/shared/composerContextReferences";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
@@ -54,8 +54,8 @@ const {
   importAttachmentFiles: vi.fn(),
 }));
 
-vi.mock("app-t3uikit", () => ({
-  T3UIKit: vi.fn(function () {
+vi.mock("app-aideuikit", () => ({
+  AideUIKit: vi.fn(function () {
     return { importAttachmentFiles };
   }),
 }));
@@ -65,7 +65,7 @@ vi.mock("./preferences.ts", () => ({
 }));
 vi.mock("../platform/native.ts", () => ({
   randomUUID: () => "id",
-  t3Platform: () => ({
+  aidePlatform: () => ({
     readDocumentFile: async () => undefined,
     readCacheFile: async () => undefined,
     writeDocumentFile: async () => {},
@@ -96,8 +96,8 @@ vi.mock("./server.ts", () => ({
   serverEnvironment: { configValueAtom: (id: string) => configAtoms.get(id) },
   sessionHasScope: () => true,
 }));
-vi.mock("@t3tools/client-runtime/state/attachments", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@t3tools/client-runtime/state/attachments")>()),
+vi.mock("@aide/client-runtime/state/attachments", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aide/client-runtime/state/attachments")>()),
   createAttachmentEnvironmentAtoms: () => ({}),
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload: () => Effect.succeed({ status: "verified" }),
@@ -421,8 +421,8 @@ it("attaches a document pasted on iOS under its original name, within the server
     environmentId,
     existingCount: 0,
     fileURLs: [
-      `file:///tmp/t3-composer-paste/${staged}-Q3%20report%20100%25.pdf`,
-      `file:///tmp/t3-composer-paste/${staged}-scan.pdf`,
+      `file:///tmp/aide-composer-paste/${staged}-Q3%20report%20100%25.pdf`,
+      `file:///tmp/aide-composer-paste/${staged}-scan.pdf`,
     ],
     providerFailed: false,
     onFailure,

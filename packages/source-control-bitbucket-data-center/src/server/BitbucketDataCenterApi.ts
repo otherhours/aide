@@ -1,14 +1,14 @@
-import { trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
-import { requireSettingsSecretLiteral } from "@t3tools/contracts/settingsSecretValue";
-import type { SourceControlProviderInfo } from "@t3tools/contracts/sourceControl";
-import { collectUint8StreamText } from "@t3tools/provider-core/server/collectStreamText";
-import * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
+import { trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
+import { requireSettingsSecretLiteral } from "@aide/contracts/settingsSecretValue";
+import type { SourceControlProviderInfo } from "@aide/contracts/sourceControl";
+import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
+import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
 import {
   parseGitRemoteHost,
   readSourceControlHostSettings,
-} from "@t3tools/source-control-core/shared/definition";
-import { isSshRemoteUrl } from "@t3tools/shared/sourceControl";
+} from "@aide/source-control-core/shared/definition";
+import { isSshRemoteUrl } from "@aide/shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -142,7 +142,7 @@ export class BitbucketDataCenterApi extends Context.Service<
       remoteUrl: string,
     ) => Effect.Effect<SourceControlProviderInfo | null, BitbucketDataCenterError>;
   }
->()("@t3tools/source-control-bitbucket-data-center/server/BitbucketDataCenterApi") {}
+>()("@aide/source-control-bitbucket-data-center/server/BitbucketDataCenterApi") {}
 
 /** The server URL as saved, tolerating a missing scheme and trailing slashes. */
 function normalizeBaseUrl(value: string): string | null {

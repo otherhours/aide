@@ -10,18 +10,18 @@ import {
   isAccessSettingSaving,
   tunnelOffQuestion,
   tunnelProblems,
-} from "@t3tools/client-runtime/access-settings";
-import type { AccessEnvironment } from "@t3tools/client-runtime/access-matrix";
+} from "@aide/client-runtime/access-settings";
+import type { AccessEnvironment } from "@aide/client-runtime/access-matrix";
 import {
   createCloudLinkCommands,
   createCloudLinkStateAtom,
   requireRelayClient,
-} from "@t3tools/client-runtime/cloud-link";
-import { environmentWriteFailure } from "@t3tools/client-runtime/environment-matrix";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
-import { scopedSwitch } from "@t3tools/client-runtime/scoped-switch";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/client-runtime/cloud-link";
+import { environmentWriteFailure } from "@aide/client-runtime/environment-matrix";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { managedRelaySessionAtom } from "@aide/client-runtime/relay";
+import { scopedSwitch } from "@aide/client-runtime/scoped-switch";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import { msg } from "gt-i18n";
 import { type ReactNode, useEffect } from "react";
@@ -42,7 +42,7 @@ import { useIsFocused } from "../../lib/screenState.ts";
 import { GroupedSection } from "../../ui/Grouped.tsx";
 import { ScopedToggleRow } from "./controls.tsx";
 import { MatrixListRow } from "./EnvironmentMatrix.tsx";
-import { openAccount } from "./T3ConnectProfilePage.tsx";
+import { openAccount } from "./RemoteRelayProfilePage.tsx";
 
 const linkStateAtom = createCloudLinkStateAtom(connectionAtomRuntime);
 

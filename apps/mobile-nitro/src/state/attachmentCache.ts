@@ -1,8 +1,8 @@
-import { PastedTextAttachmentSource } from "@t3tools/contracts/chatAttachment";
-import type { PickedAttachment } from "app-t3uikit";
+import { PastedTextAttachmentSource } from "@aide/contracts/chatAttachment";
+import type { PickedAttachment } from "app-aideuikit";
 import * as Schema from "effect/Schema";
 
-import { t3Platform } from "../platform/native.ts";
+import { aidePlatform } from "../platform/native.ts";
 import { whenLaunchSettled } from "../platform/startupTrace.ts";
 
 export const SavedDraftAttachment = Schema.Struct({
@@ -35,7 +35,7 @@ export async function keepAttachmentFiles(
   for (const path of paths) kept.add(path);
   try {
     await whenLaunchSettled();
-    await t3Platform().keepCacheFiles(paths);
+    await aidePlatform().keepCacheFiles(paths);
   } catch {
     // The cached files still work, and the next save or launch tries again.
     for (const path of paths) kept.delete(path);
@@ -45,11 +45,11 @@ export async function keepAttachmentFiles(
 /** Deletes the attachments' files. */
 export function discardAttachmentFiles(attachments: ReadonlyArray<PickedAttachment>): void {
   for (const attachment of attachments) {
-    void t3Platform()
+    void aidePlatform()
       .removeCacheFiles(attachment.path)
       .catch(() => undefined);
     if (attachment.thumbnailPath !== "") {
-      void t3Platform()
+      void aidePlatform()
         .removeCacheFiles(attachment.thumbnailPath)
         .catch(() => undefined);
     }

@@ -1,17 +1,17 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentNotRegisteredError } from "@t3tools/client-runtime/connection";
-import { isTransportConnectionErrorMessage } from "@t3tools/client-runtime/errors";
-import { EnvironmentRpcUnavailableError } from "@t3tools/client-runtime/rpc";
-import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
+import { EnvironmentNotRegisteredError } from "@aide/client-runtime/connection";
+import { isTransportConnectionErrorMessage } from "@aide/client-runtime/errors";
+import { EnvironmentRpcUnavailableError } from "@aide/client-runtime/rpc";
+import { EnvironmentAuthorizationError } from "@aide/contracts/auth";
 import {
   CommandId,
   EnvironmentId,
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { OrchestrationDispatchCommandError } from "@t3tools/contracts/orchestrationDispatch";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aide/contracts/baseSchemas";
+import { OrchestrationDispatchCommandError } from "@aide/contracts/orchestrationDispatch";
+import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import { mSource } from "gt-react-native";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as RpcClientError from "effect/rpc/RpcClientError";
@@ -616,8 +616,8 @@ describe("thread outbox", () => {
             name: "photo.png",
             mimeType: "image/png",
             sizeBytes: 3,
-            fileUri: "file:///documents/t3-composer-attachments/photo.png",
-            previewUri: "file:///documents/t3-composer-attachments/photo.png",
+            fileUri: "file:///documents/aide-composer-attachments/photo.png",
+            previewUri: "file:///documents/aide-composer-attachments/photo.png",
             uploadedAttachmentId: "pending-photo-png",
             uploadEnvironmentId: EnvironmentId.make("environment-1"),
           },

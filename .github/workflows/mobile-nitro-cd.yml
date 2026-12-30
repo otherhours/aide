@@ -21,10 +21,10 @@ on:
       - apps/mobile/deps/**
       - apps/mobile/src/features/browser/preview-stream.browser.ts
       - apps/mobile/src/features/devices/device-stream.browser.ts
-      - apps/mobile/modules/t3-highlights/**
-      - apps/mobile/modules/t3-terminal/**
-      - apps/mobile/modules/t3-preview-tunnel/ios/T3SocksListener.swift
-      - apps/mobile/modules/t3-native-controls/android/src/main/java/com/t3tools/media/**
+      - apps/mobile/modules/aide-highlights/**
+      - apps/mobile/modules/aide-terminal/**
+      - apps/mobile/modules/aide-preview-tunnel/ios/AideSocksListener.swift
+      - apps/mobile/modules/aide-native-controls/android/src/main/java/com/aide/media/**
       - native/libghostty-vt/**
       - .github/workflows/mobile-nitro-cd.yml
       - .github/actions/build-nitro-android/**
@@ -82,7 +82,7 @@ jobs:
             exit 1
           fi
 
-      # Full checkout: Modules/T3Terminal/Vendor symlinks to apps/mobile/modules/t3-terminal/Vendor/*.a.
+      # Full checkout: Modules/AideTerminal/Vendor symlinks to apps/mobile/modules/aide-terminal/Vendor/*.a.
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
@@ -108,16 +108,16 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          task-cache-read-token: ${{ secrets.T3_TASK_CACHE_READ_TOKEN }}
-          install-args: --filter=@t3tools/mobile-nitro...
+          task-cache-read-token: ${{ secrets.AIDE_TASK_CACHE_READ_TOKEN }}
+          install-args: --filter=@aide/mobile-nitro...
           # On a Mac a hit saves about 3s of install and each save takes about 17s.
           save-pnpm-store: false
 
-      - name: Cache T3Markdown vendor
+      - name: Cache AideMarkdown vendor
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: apps/mobile-nitro/Modules/T3Markdown/vendor
-          key: nitro-t3markdown-vendor-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/mobile-nitro/Modules/T3Markdown/scripts/vendor.sh', 'apps/mobile/deps/react-native-enriched-markdown-*.tgz', 'apps/mobile/assets/link-icons/**', 'apps/mobile/assets/file-icons/**') }}
+          path: apps/mobile-nitro/Modules/AideMarkdown/vendor
+          key: nitro-aidemarkdown-vendor-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/mobile-nitro/Modules/AideMarkdown/scripts/vendor.sh', 'apps/mobile/deps/react-native-enriched-markdown-*.tgz', 'apps/mobile/assets/link-icons/**', 'apps/mobile/assets/file-icons/**') }}
 
       - name: Cache SwiftPM SourcePackages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -130,7 +130,7 @@ jobs:
             nitro-swiftpm-v1-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Prepare native iOS project
-        run: vp run --filter @t3tools/mobile-nitro prepare:native
+        run: vp run --filter @aide/mobile-nitro prepare:native
 
       # The trigger paths cover every package the app might import, so most pushes change
       # nothing it ships. The identity is the native inputs plus the release bundle; the
@@ -227,7 +227,7 @@ jobs:
         if: steps.shipped.outputs.unchanged != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/Library/Caches/t3-nitro-xcode-cas
+          path: ~/Library/Caches/aide-nitro-xcode-cas
           key: nitro-ios-xcode-cas-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.release.outputs.native }}
           restore-keys: |
             nitro-ios-xcode-cas-v1-${{ runner.os }}-${{ runner.arch }}-
@@ -259,7 +259,7 @@ jobs:
             AppIdentifierPrefix="${team_id}." \
             CURRENT_PROJECT_VERSION="$NEXT_BUILD" \
             COMPILATION_CACHE_ENABLE_CACHING=YES \
-            COMPILATION_CACHE_CAS_PATH="$HOME/Library/Caches/t3-nitro-xcode-cas"
+            COMPILATION_CACHE_CAS_PATH="$HOME/Library/Caches/aide-nitro-xcode-cas"
 
       - name: Export and upload to TestFlight
         if: steps.shipped.outputs.unchanged != 'true' && (github.event_name == 'push' || inputs.upload)
@@ -359,7 +359,7 @@ jobs:
       - name: Build Android release APK
         uses: ./.github/actions/build-nitro-android
         with:
-          task-cache-read-token: ${{ secrets.T3_TASK_CACHE_READ_TOKEN }}
+          task-cache-read-token: ${{ secrets.AIDE_TASK_CACHE_READ_TOKEN }}
           version-code: ${{ github.run_number }}
 
       - name: Name the APK artifact

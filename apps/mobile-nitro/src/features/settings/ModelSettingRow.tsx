@@ -6,9 +6,9 @@ import {
   skipTargetsWithoutModel,
   UNSET_MODEL_LABELS,
   unsetModelSetting,
-} from "@t3tools/client-runtime/settings-models";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aide/client-runtime/settings-models";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ServerSettingsPatch } from "@aide/contracts/settings";
 import * as Atom from "effect/reactivity/Atom";
 import { useLayoutEffect, useRef } from "react";
 

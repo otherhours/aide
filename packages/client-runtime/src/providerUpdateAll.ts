@@ -1,11 +1,11 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
 import {
   defaultInstanceIdForDriver,
   type ProviderDriverKind,
   type ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aide/contracts/providerInstance";
+import type { ServerProvider } from "@aide/contracts/server";
 import { type M, mSource, msg, part, plural } from "gt-i18n";
 
 import { thrownErrorMessage } from "./errors/translatable.ts";

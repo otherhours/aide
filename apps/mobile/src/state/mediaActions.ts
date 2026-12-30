@@ -1,6 +1,6 @@
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { projectPanelPath } from "@aide/client-runtime/project-entry-path";
+import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@aide/client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
 import type { AttachPreviewFile, MediaActionsSource } from "../lib/mediaActionsSource";
 import { useNavigation } from "@react-navigation/native";
@@ -9,13 +9,13 @@ import { useMessages, msg, useGT } from "gt-react-native";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
-} from "@t3tools/client-runtime/media-actions";
+} from "@aide/client-runtime/media-actions";
 import {
   AuthFilesystemReadScope,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aide/contracts/auth";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { normalizeNativeMarkdownUrl } from "../lib/markdownLinks";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { VideoPlayer } from "expo-video";
@@ -87,7 +87,7 @@ export function useMediaActions(
     "share" | "save-to-library" | "attach-file" | "copy-video-frame" | null
   >(null);
   const [saved, setSaved] = useState(false);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- cancels page-owned work and stops updating busy state on unmount
+  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- cancels page-owned work and stops updating busy state on unmount
   useEffect(
     () => () => {
       controller.current?.abort();

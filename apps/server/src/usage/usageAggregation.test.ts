@@ -7,7 +7,7 @@ import {
   UsageAggregator,
 } from "./usageAggregation.ts";
 import type { RateTable } from "./usagePricing.ts";
-import type { UsageRecord } from "@t3tools/provider-core/server/usage";
+import type { UsageRecord } from "@aide/provider-core/server/usage";
 
 const rates: RateTable = new Map([
   [
@@ -256,12 +256,12 @@ it("counts a forked session's shared usage once, as aide's when it ran either fo
     sinceDay: "2026-08-01",
     untilDay: "2026-08-31",
     rates,
-    t3Sessions: new Set(["t3-fork"]),
+    aideSessions: new Set(["aide-fork"]),
   });
   aggregator.add(record({ sessionId: "original", dedupeKey: "shared" }));
-  aggregator.add(record({ sessionId: "t3-fork", dedupeKey: "shared" }));
+  aggregator.add(record({ sessionId: "aide-fork", dedupeKey: "shared" }));
   aggregator.add(record({ sessionId: "elsewhere", dedupeKey: "own" }));
   const [bucket] = aggregator.finish().buckets;
   expect(bucket?.records).toBe(2);
-  expect(bucket?.t3CostUsd).toBeCloseTo(bucket!.costUsd / 2);
+  expect(bucket?.aideCostUsd).toBeCloseTo(bucket!.costUsd / 2);
 });

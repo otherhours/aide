@@ -1,15 +1,15 @@
-import { CommandId, MessageId, ThreadId, type ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import { CommandId, MessageId, ThreadId, type ProjectId } from "@aide/contracts/baseSchemas";
+import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { OrchestrationMessageContext } from "@aide/contracts/composerContext";
+import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
+import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
 import {
   deriveThreadTitleSeed,
   threadTitleTextFromPrompt,
-} from "@t3tools/client-runtime/operations";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
-import { graphemeCutIndex, trimCutPrefix } from "@t3tools/shared/String";
+} from "@aide/client-runtime/operations";
+import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
+import { graphemeCutIndex, trimCutPrefix } from "@aide/shared/String";
 import { mSource, msg, plural, part } from "gt-react-native";
 
 import type { MessageResolver } from "../i18n/messages";

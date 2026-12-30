@@ -2,25 +2,25 @@ import {
   type FileDiffFoldChoices,
   isFileDiffCollapsed,
   withFileDiffFold,
-} from "@t3tools/client-runtime/pull-request-diff-fold";
+} from "@aide/client-runtime/pull-request-diff-fold";
 import { useAtomValue } from "@effect/atom-react";
-import { deriveThreadCheckpointSummaries } from "@t3tools/client-runtime/state/thread-checkpoints";
-import { reviewTurnDiffText } from "@t3tools/client-runtime/state/thread-repositories";
-import { buildCheckpointDiffTargets } from "@t3tools/client-runtime/state/threads";
+import { deriveThreadCheckpointSummaries } from "@aide/client-runtime/state/thread-checkpoints";
+import { reviewTurnDiffText } from "@aide/client-runtime/state/thread-repositories";
+import { buildCheckpointDiffTargets } from "@aide/client-runtime/state/threads";
 import {
   branchChangesStatusRevision,
   revisionedQuery,
   workingTreeStatusRevision,
-} from "@t3tools/client-runtime/state/revisionedQuery";
-import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { VcsStatusResult } from "@t3tools/contracts/git";
+} from "@aide/client-runtime/state/revisionedQuery";
+import { executeAtomQuery } from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { VcsStatusResult } from "@aide/contracts/git";
 import {
   buildReviewCommentTarget,
   formatReviewSelectedRangeLabel,
   getSelectedReviewCommentLines,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@aide/shared/reviewCommentFormat";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, plural, part } from "gt-i18n";
 import { useEffect, useMemo, useRef, useState } from "react";

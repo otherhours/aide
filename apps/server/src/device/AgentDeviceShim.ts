@@ -1,6 +1,6 @@
 import { ensureDeviceDirectory } from "./DeviceDirectory.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveNodeExecutable } from "@t3tools/shared/nodeRuntime";
+import * as HostProcess from "@aide/shared/HostProcess";
+import { resolveNodeExecutable } from "@aide/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -171,7 +171,7 @@ const launcherTemplate = rawAsset("device/agentDeviceLauncher.raw.mjs");
 
 // Help gets no bound flags (agent-device reads --config even for help); only args before `--` are flags.
 // agent-device 0.21.31 refuses some bound flags per command; connect/disconnect/auth/daemon would
-// replace T3's connection; device status reads this machine's claims. It reports a sandboxed shell and a
+// replace aide's connection; device status reads this machine's claims. It reports a sandboxed shell and a
 // dropped tunnel alike, so check first, at --daemon-base-url if given, as agent-device prefers it.
 const launcherSource = (
   node: string,

@@ -1,10 +1,10 @@
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
-import type { ServerSettings, ServerSettingsPatch } from "@t3tools/contracts/settings";
+import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { ServerSettings, ServerSettingsPatch } from "@aide/contracts/settings";
 import type {
   SourceControlDiscoveryResult,
   SourceControlProviderAuth,
   SourceControlProviderKind,
-} from "@t3tools/contracts/sourceControl";
+} from "@aide/contracts/sourceControl";
 import { type M, msg } from "gt-i18n";
 
 import {

@@ -1,10 +1,10 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { MOBILE_THEME_IDS } from "@t3tools/shared/themePalettes";
+import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { MOBILE_THEME_IDS } from "@aide/shared/themePalettes";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@t3tools/shared/usageLimits";
+} from "@aide/shared/usageLimits";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

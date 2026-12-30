@@ -4,9 +4,9 @@ import {
   resolveV2ItemSupport,
   v2ItemSupportEqual,
   type V2ItemSupport,
-} from "@t3tools/client-runtime/state/item-support";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+} from "@aide/client-runtime/state/item-support";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { scopeThreadRef } from "@aide/client-runtime/environment";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentThreadDetails } from "./threads";

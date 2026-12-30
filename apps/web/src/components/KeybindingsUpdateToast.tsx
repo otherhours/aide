@@ -1,4 +1,4 @@
-import type { ServerConfigIssue } from "@t3tools/contracts/server";
+import type { ServerConfigIssue } from "@aide/contracts/server";
 import { getMessages, msg } from "gt-react";
 
 import type { AppRouter } from "../router";

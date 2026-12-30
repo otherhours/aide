@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { diffWordsWithSpace } from "diff";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestDiffResult } from "@t3tools/contracts/pullRequest";
+import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { PullRequestDiffResult } from "@aide/contracts/pullRequest";
 
 import { combinePullRequestDiffPages } from "../pull-requests/pullRequestDiffPages";
 import { createPullRequestDiffHighlightFiles } from "../pull-requests/pullRequestDiffHighlightFiles";

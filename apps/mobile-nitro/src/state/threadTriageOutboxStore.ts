@@ -1,12 +1,12 @@
 import {
   makeThreadTriageOutboxStore,
   ThreadTriageOutboxStorageError,
-} from "@t3tools/client-runtime/platform";
+} from "@aide/client-runtime/platform";
 import * as Effect from "effect/Effect";
 
 import { clearWhenEnvironmentRemoved } from "../connection/environmentOwnedData.ts";
 import { readDocumentFileMovedFromCache } from "../platform/documentFile.ts";
-import { t3Platform } from "../platform/native.ts";
+import { aidePlatform } from "../platform/native.ts";
 import { whenLaunchSettled } from "../platform/startupTrace.ts";
 
 const OUTBOX_FILE = "thread-triage-outbox.json";
@@ -29,11 +29,11 @@ export const nitroThreadTriageOutboxStore = makeThreadTriageOutboxStore((next) =
           // The outbox reads on every shell status, the first ones during cold launch. The file
           // waits for the first Chats rows; the replay of what it holds waits on this read.
           await whenLaunchSettled();
-          stored = (await readDocumentFileMovedFromCache(t3Platform(), OUTBOX_FILE)) ?? null;
+          stored = (await readDocumentFileMovedFromCache(aidePlatform(), OUTBOX_FILE)) ?? null;
         }
         const value = next(stored);
         if (value === null) return;
-        await t3Platform().writeDocumentFile(OUTBOX_FILE, value);
+        await aidePlatform().writeDocumentFile(OUTBOX_FILE, value);
         stored = value;
       });
       settled = update.catch(() => undefined);
