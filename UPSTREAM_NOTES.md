@@ -12,6 +12,10 @@ Tracks isolated fixes cherry-picked from `upstream` (`pingdotgg/t3code`) onto `a
 | --- | --- | --- | --- | --- |
 | 2026-12-25 | `54edf6af83e7` | baseline | Original pre-push fork baseline at `v0.1.18` (`old-baseline-v0.1.18`) | Superseded by `baseline-70a2ec50d19` before first push |
 | 2026-12-30 | `70a2ec50d199` | baseline | Promoted detached baseline to `70a2ec50d19` (`baseline-70a2ec50d19`) | Includes Antigravity sign-in/model fix after restart (`#69340`); do not merge `upstream/main` |
+| 2026-12-30 | `PR #69430` | perf/desktop | Pass `--no-memory-pool` to desktop backend and compile-cache generator to avoid Electron 44 V8 RSS leak | Rebranded test temp prefix to `aide-` |
+| 2026-12-30 | `PR #64166` | perf/web | Rotate a wrapper `<span>` in `Spinner` instead of the `<svg>` to avoid HiDPI restyles | Applied cleanly |
+| 2026-12-30 | `PR #69453` | perf/web | Step streamed Markdown fade (`steps(6)`) to cut high-refresh repaints | Applied cleanly |
+| 2026-12-30 | `PR #68579` | web/shortcuts | Ignore `event.repeat` on Escape so holding Escape does not clear sidebar selection | Stripped mobile hunks |
 | 2026-12-30 | `PR #65730` | permissions/acp | Prevent ACP plan approval from picking bypass options outside Full access | Rebranded comment wording to `aide` |
 | 2026-12-30 | `PR #64157` | mcp/claude | Mark `aide_thread_read` as read-only and allow `mcp__aide__aide_thread_read` in Claude read-only MCP allowlist | Adapted tool/server prefix to `aide` |
 | 2026-12-30 | `PR #32209` | permissions/codex | Force `approval_policy="never"` on Codex read-only text-generation helpers | Rebranded test env var to `AIDE_CODEX_LAUNCH_ARGS` |
