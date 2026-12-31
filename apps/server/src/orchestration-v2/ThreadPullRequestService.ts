@@ -1,12 +1,12 @@
-import { CommandId, type ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+import { CommandId, type ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { PullRequestSummary } from "@aide/contracts/pullRequest";
-import type { ThreadLinkedPullRequest } from "@aide/contracts/threadPullRequest";
-import { makeDrainableWorker } from "@aide/shared/DrainableWorker";
+} from "@platy/contracts/orchestrationV2";
+import type { PullRequestSummary } from "@platy/contracts/pullRequest";
+import type { ThreadLinkedPullRequest } from "@platy/contracts/threadPullRequest";
+import { makeDrainableWorker } from "@platy/shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -44,7 +44,7 @@ class ThreadPullRequestServiceV2 extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly drain: Effect.Effect<void>;
   }
->()("aide/orchestration-v2/ThreadPullRequestService/ThreadPullRequestServiceV2") {}
+>()("platy/orchestration-v2/ThreadPullRequestService/ThreadPullRequestServiceV2") {}
 
 function samePullRequest(
   left: ThreadLinkedPullRequest | null | undefined,

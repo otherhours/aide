@@ -6,8 +6,8 @@ import {
   QUIT_HOLD_DURATION_MS,
 } from "./QuitHold.ts";
 import type { QuitHoldKeyInput } from "./QuitHold.ts";
-import type { QuitShortcutHintEvent } from "@aide/contracts/ipc";
-import type { QuitConfirmationMode } from "@aide/contracts/settings";
+import type { QuitShortcutHintEvent } from "@platy/contracts/ipc";
+import type { QuitConfirmationMode } from "@platy/contracts/settings";
 
 function makeInput(overrides: Partial<QuitHoldKeyInput>): QuitHoldKeyInput {
   return {

@@ -1,8 +1,8 @@
 import {
   createAccessEnvironmentsAtom,
   refreshAccessEnvironment,
-} from "@aide/client-runtime/access-matrix";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/access-matrix";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { authEnvironment } from "../../state/auth";

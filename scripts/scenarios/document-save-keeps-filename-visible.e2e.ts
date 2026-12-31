@@ -2,12 +2,12 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Save appearing in the document toolbar keeps the filename visible",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     const filename = "december-backup.zip";
     const path =
       "finance-and-operations/quarterly-reports/approved-for-publication/archived-deliverables/" +
@@ -15,8 +15,8 @@ test(
     const archive = await new JSZip()
       .file("notes.txt", "Backup notes")
       .generateAsync({ type: "uint8array" });
-    await aide.project("demo", { [path]: archive });
-    await aide.open();
+    await platy.project("demo", { [path]: archive });
+    await platy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
 
     await browser.keyboard.press("Control+p");

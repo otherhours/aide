@@ -1,10 +1,10 @@
-import { AuthTerminalOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@aide/shared/projectScripts";
-import { resolveTerminalSessionLabel } from "@aide/shared/terminalLabelsCopy";
+import { AuthTerminalOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@platy/shared/projectScripts";
+import { resolveTerminalSessionLabel } from "@platy/shared/terminalLabelsCopy";
 import { useMessages } from "gt-react";
 import { memo, Suspense, useEffect } from "react";
 import { useComposerDraftStore } from "../composerDraftStore";
@@ -133,7 +133,7 @@ export const PersistentThreadTerminalDrawer = memo(function PersistentThreadTerm
   const storeCloseTerminal = useTerminalUiStateStore((state) => state.closeTerminal);
   const reconcileTerminalIds = useTerminalUiStateStore((state) => state.reconcileTerminalIds);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- feeds the server's terminal list into the terminal UI store, which owns how local ids follow it
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- feeds the server's terminal list into the terminal UI store, which owns how local ids follow it
   useEffect(() => {
     if (snapshotId === undefined) return;
     reconcileTerminalIds(threadRef, serverOrderedTerminalIds, snapshotId);
@@ -398,7 +398,7 @@ export const PersistentThreadTerminalPanel = memo(function PersistentThreadTermi
 export function RightPanelTerminalReconciler({ threadRef }: { threadRef: ScopedThreadRef }) {
   const metadata = useTerminalDrawerSessions(threadRef.environmentId, threadRef.threadId);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- feeds the server's terminal list into the right panel store, which drops panel terminals it no longer lists
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- feeds the server's terminal list into the right panel store, which drops panel terminals it no longer lists
   useEffect(() => {
     if (!metadata) return;
     useRightPanelStore.getState().reconcileTerminalSurfaces(

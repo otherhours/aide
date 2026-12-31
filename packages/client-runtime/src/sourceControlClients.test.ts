@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import { appSignInTargetForRemote, sourceControlClients } from "./sourceControlClients.ts";
@@ -13,19 +13,19 @@ const kindOf = (url: string) => sourceControlClients.parseChangeRequestUrl(url)?
 
 describe("sourceControlClients.parseChangeRequestUrl", () => {
   it("reads a GitHub pull request, lower-casing the repository", () => {
-    expect(parse("https://github.com/otherhours/aide/pull/123")).toEqual({
+    expect(parse("https://github.com/otherhours/platy/pull/123")).toEqual({
       host: "github.com",
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number: 123,
     });
   });
 
   it("reads a GitCafe pull request at its canonical /pull/ path and the older /pulls/ path", () => {
     for (const path of ["pull", "pulls"]) {
-      const url = `https://git.cafe/otherhours/aide/${path}/23897`;
+      const url = `https://git.cafe/otherhours/platy/${path}/23897`;
       expect(parse(url), path).toEqual({
         host: "git.cafe",
-        repository: "otherhours/aide",
+        repository: "otherhours/platy",
         number: 23897,
       });
       expect(kindOf(url), path).toBe("gitcafe");
@@ -73,9 +73,9 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   });
 
   it("reads a GitLab merge request on any host, nested groups and all", () => {
-    expect(parse("https://gitlab.com/aide/platform/aide/-/merge_requests/42")).toEqual({
+    expect(parse("https://gitlab.com/platy/platform/platy/-/merge_requests/42")).toEqual({
       host: "gitlab.com",
-      repository: "aide/platform/aide",
+      repository: "platy/platform/platy",
       number: 42,
     });
     expect(parse("https://code.acme.test/team/project/-/merge_requests/9")).toEqual({
@@ -103,41 +103,41 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       repository: "workspace/repo",
       number: 5,
     });
-    expect(parse("https://dev.azure.com/acme/platform/_git/aide/pullrequest/17")).toEqual({
+    expect(parse("https://dev.azure.com/acme/platform/_git/platy/pullrequest/17")).toEqual({
       host: "dev.azure.com",
-      repository: "acme/platform/_git/aide",
+      repository: "acme/platform/_git/platy",
       number: 17,
     });
-    expect(parse("https://acme.visualstudio.com/platform/_git/aide/pullrequest/17")).toEqual({
+    expect(parse("https://acme.visualstudio.com/platform/_git/platy/pullrequest/17")).toEqual({
       host: "acme.visualstudio.com",
-      repository: "platform/_git/aide",
+      repository: "platform/_git/platy",
       number: 17,
     });
   });
 
   it("survives trailing segments, a trailing slash and a query string", () => {
-    expect(parse("https://github.com/otherhours/aide/pull/123/files?w=1")).toEqual({
+    expect(parse("https://github.com/otherhours/platy/pull/123/files?w=1")).toEqual({
       host: "github.com",
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number: 123,
     });
-    expect(parse("https://github.com/otherhours/aide/pull/123/")).toEqual({
+    expect(parse("https://github.com/otherhours/platy/pull/123/")).toEqual({
       host: "github.com",
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number: 123,
     });
   });
 
   it("claims nothing it cannot be sure of", () => {
     for (const link of [
-      "https://github.com/otherhours/aide/issues/123",
-      "https://git.cafe/otherhours/aide/issues/23897",
-      "https://git.cafe/otherhours/aide/pull/abc",
-      "https://git.cafe/otherhours/aide",
-      "https://github.com/otherhours/aide/commit/0a1b2c3",
-      "https://github.com/otherhours/aide",
-      "https://github.com/otherhours/aide/pull/abc",
-      "https://gitlab.com/otherhours/aide/-/issues/12",
+      "https://github.com/otherhours/platy/issues/123",
+      "https://git.cafe/otherhours/platy/issues/23897",
+      "https://git.cafe/otherhours/platy/pull/abc",
+      "https://git.cafe/otherhours/platy",
+      "https://github.com/otherhours/platy/commit/0a1b2c3",
+      "https://github.com/otherhours/platy",
+      "https://github.com/otherhours/platy/pull/abc",
+      "https://gitlab.com/otherhours/platy/-/issues/12",
       "https://blog.example.test/2026/updates/archive/pull/3",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo",
       "https://scm.example.test/tfs/Collection/Project/pullrequest/123",
@@ -145,7 +145,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/0",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/9007199254740992",
       "ftp://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/123",
-      "javascript:alert(1)//github.com/otherhours/aide/pull/1",
+      "javascript:alert(1)//github.com/otherhours/platy/pull/1",
       "not a url",
     ]) {
       expect(parse(link), link).toBeNull();
@@ -164,13 +164,13 @@ describe("sourceControlClients.parseCommitUrl", () => {
 });
 
 describe("sourceControlClients.isSameChangeRequest", () => {
-  const linked = "https://github.com/otherhours/aide/pull/42";
+  const linked = "https://github.com/otherhours/platy/pull/42";
 
   it("matches the same pull request whatever its case or trailing path", () => {
     expect(
       sourceControlClients.isSameChangeRequest(
         linked,
-        "https://github.com/otherhours/aide/pull/42/files",
+        "https://github.com/otherhours/platy/pull/42/files",
       ),
     ).toBe(true);
   });
@@ -199,9 +199,9 @@ describe("sourceControlClients.recognizeRemote", () => {
 describe("sourceControlClients repository keys", () => {
   // Persisted as `repositoryIdentity.canonicalKey` and in thread pull request keys.
   it.each([
-    ["git@github.com:otherhours/aide.git", "github.com/otherhours/aide"],
+    ["git@github.com:otherhours/platy.git", "github.com/otherhours/platy"],
     ["ssh://git@gitlab.company.com:2222/team/project.git", "gitlab.company.com/team/project"],
-    ["git@ssh.dev.azure.com:v3/Aide/Platform/Aide", "dev.azure.com/aide/platform/_git/aide"],
+    ["git@ssh.dev.azure.com:v3/Platy/Platform/Platy", "dev.azure.com/platy/platform/_git/platy"],
   ])("keys %s as %s", (remote, key) => {
     expect(sourceControlClients.repositoryKeyFromRemote(remote)).toBe(key);
   });

@@ -1,6 +1,6 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import { toKindScopedComposerContextId } from "@aide/shared/composerContextReferences";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@platy/contracts/chatAttachment";
+import { toKindScopedComposerContextId } from "@platy/shared/composerContextReferences";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { type EnvironmentId, type ThreadId, RuntimeRequestId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { Project } from "@aide/contracts/project";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { type EnvironmentId, type ThreadId, RuntimeRequestId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
+import type { Project } from "@platy/contracts/project";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import { projectThreadAwarenessV2, subagentUserWait } from "./agentAwareness.ts";
@@ -11,7 +11,7 @@ import { projectThreadAwarenessV2, subagentUserWait } from "./agentAwareness.ts"
 const NOW = "2026-05-22T12:00:00.000Z";
 
 const project = {
-  title: "aide",
+  title: "platy",
 } satisfies Pick<Project, "title">;
 
 describe("projectThreadAwarenessV2", () => {

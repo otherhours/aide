@@ -1,8 +1,8 @@
-import type { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ProviderOptionDescriptor } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import * as Schema from "effect/Schema";
-import { createModelCapabilities, getModelSelectionStringOptionValue } from "@aide/shared/model";
+import { createModelCapabilities, getModelSelectionStringOptionValue } from "@platy/shared/model";
 
 import {
   needsExperimentalMode,

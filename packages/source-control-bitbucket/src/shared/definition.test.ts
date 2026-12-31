@@ -1,7 +1,7 @@
 import {
   makeSourceControlDefinitionRegistry,
   recognizeRemoteWith,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";

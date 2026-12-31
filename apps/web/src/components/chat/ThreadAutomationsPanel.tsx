@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages, Var } from "gt-react";
@@ -7,14 +7,14 @@ import type { MessageResolver } from "~/i18n/messages";
 import { CalendarClockIcon, PencilIcon, PlayIcon, Settings2Icon } from "lucide-react";
 import { useState } from "react";
 import { textDirection } from "~/textDirection";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { type ScheduledTask, reportedScheduledRunStatus } from "@aide/contracts/scheduledTask";
-import type { TimestampFormat } from "@aide/contracts/settings";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { type ScheduledTask, reportedScheduledRunStatus } from "@platy/contracts/scheduledTask";
+import type { TimestampFormat } from "@platy/contracts/settings";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 
 import { ThreadDetailsSection } from "./ThreadDetailsSection";
 import { useClientSettings } from "../../hooks/useSettings";

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test platy Mobile"
+  short_description: "Test iOS and Android in platy's Device panel"
+  default_prompt: "Use $test-platy-mobile to verify the affected native mobile flow through platy's Device panel and AgentDevice."

@@ -3,10 +3,10 @@ import {
   ChatAttachmentId,
   getProviderAttachmentLimitError,
   type ChatAttachment,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { isSvgAttachment } from "@aide/shared/image";
+import { isSvgAttachment } from "@platy/shared/image";
 
 import { attachmentStoragePaths, extractedTextPath } from "../attachmentPaths.ts";
 import {

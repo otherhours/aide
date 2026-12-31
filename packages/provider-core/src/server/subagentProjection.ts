@@ -1,4 +1,4 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@platy/shared/graphemes";
 
 import type {
   EventId,
@@ -8,8 +8,8 @@ import type {
   ProviderTurnId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2Actor,
@@ -22,10 +22,10 @@ import {
   type OrchestrationV2TurnItem,
   isOrchestrationV2WorkActive,
   latestProviderTurnForAttempt,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { backgroundWorkHoldsCompletion } from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@aide/shared/orchestrationV2ThreadError";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { backgroundWorkHoldsCompletion } from "@platy/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@platy/shared/orchestrationV2ThreadError";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Struct from "effect/Struct";

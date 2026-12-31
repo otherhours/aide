@@ -6,10 +6,10 @@ import {
   linkBatchSummary,
   linkListState,
   runLinkBatch,
-} from "@aide/client-runtime/link-batch";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/link-batch";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages, plural, part, n } from "gt-react";
 import { useId, useRef, useState } from "react";

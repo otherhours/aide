@@ -1,13 +1,13 @@
 {
-  "name": "@aide/tailscale",
+  "name": "@platy/tailscale",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

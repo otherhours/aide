@@ -4,26 +4,26 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   ProviderReplayEntry,
   type ProviderReplayTranscript,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Duration from "effect/Duration";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import { OpenCodeAdapterDriver } from "@aide/provider-opencode/server";
-import { OpenCodeDriver } from "@aide/provider-opencode/server/driver";
-import * as OpenCodeRuntime from "@aide/provider-opencode/server/OpenCodeRuntime";
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { ProviderAdapterDriverCreateError } from "@aide/provider-core/server/adapterDriver";
+import { OpenCodeAdapterDriver } from "@platy/provider-opencode/server";
+import { OpenCodeDriver } from "@platy/provider-opencode/server/driver";
+import * as OpenCodeRuntime from "@platy/provider-opencode/server/OpenCodeRuntime";
+import * as TestProviderHost from "@platy/provider-testing/TestProviderHost";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import { ProviderAdapterDriverCreateError } from "@platy/provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import { type OrchestratorV2ProviderReplayHarness } from "../../../testkit/ProviderReplayHarness.ts";
 import {
   OPENCODE_DEFAULT_INSTANCE_ID,
   OPENCODE_PROVIDER,
   OPENCODE_SDK_PROTOCOL,
-} from "@aide/provider-opencode/testing";
+} from "@platy/provider-opencode/testing";
 
 const OPENCODE_SDK_REPLAY_PROTOCOL = OPENCODE_SDK_PROTOCOL;
 

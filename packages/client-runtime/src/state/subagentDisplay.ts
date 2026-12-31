@@ -1,13 +1,13 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
 import type {
   OrchestrationV2TurnItemStatus,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { ServerProvider } from "@aide/contracts/server";
-import { formatModelSlugName, resolveSelectableModel } from "@aide/shared/model";
-import { fileDisplayName } from "@aide/shared/path";
-import { graphemeCutIndex, trimCutPrefix } from "@aide/shared/String";
+} from "@platy/contracts/orchestrationV2";
+import type { ServerProvider } from "@platy/contracts/server";
+import { formatModelSlugName, resolveSelectableModel } from "@platy/shared/model";
+import { fileDisplayName } from "@platy/shared/path";
+import { graphemeCutIndex, trimCutPrefix } from "@platy/shared/String";
 import { resolveModelShortName } from "../providerClients.ts";
 import { isTerminalSubagentStatus } from "./subagentRuntime.ts";
 import { mSource, msg, plural, part } from "gt-i18n";

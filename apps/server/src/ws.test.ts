@@ -9,15 +9,15 @@ import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Builds FIFO paths outside Effect services.
 import * as NodePath from "node:path";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
 import {
   defaultProviderContinuationIdentity,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
-import { fromRunner } from "@aide/provider-core/server/textGenerationOperations";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@platy/provider-core/server/maintenanceResolver";
+import { fromRunner } from "@platy/provider-core/server/textGenerationOperations";
+import * as FeatureFlags from "@platy/shared/FeatureFlags";
+import * as HostProcess from "@platy/shared/HostProcess";
 import { assert, it } from "@effect/vitest";
 import {
   AuthAccessReadScope,
@@ -25,7 +25,7 @@ import {
   AuthOrchestrationReadScope,
   AuthSettingsWriteScope,
   type AuthAccessStreamEvent,
-} from "@aide/contracts/auth";
+} from "@platy/contracts/auth";
 import {
   AuthSessionId,
   CheckpointId,
@@ -40,14 +40,14 @@ import {
   TurnItemId,
   ProviderSessionId,
   RunId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
-} from "@aide/contracts/environment";
-import { GitManagerError } from "@aide/contracts/git";
-import type { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+} from "@platy/contracts/environment";
+import { GitManagerError } from "@platy/contracts/git";
+import type { ProviderOptionDescriptor } from "@platy/contracts/model";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2ThreadFamily,
@@ -62,16 +62,16 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { UsageLimitSourceSnapshot } from "@aide/contracts/providerUsageLimits";
-import { CALM_HOST_PRESSURE } from "@aide/contracts/resourceTelemetry";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { UsageLimitSourceSnapshot } from "@platy/contracts/providerUsageLimits";
+import { CALM_HOST_PRESSURE } from "@platy/contracts/resourceTelemetry";
 import {
   WS_METHODS,
   WsRpcGroup,
   WsServerRefreshProvidersRpc,
   WsSubscribeServerConfigRpc,
-} from "@aide/contracts/rpc";
+} from "@platy/contracts/rpc";
 import {
   ServerConfigStreamEvent,
   applyServerProviderDeltas,
@@ -79,18 +79,18 @@ import {
   expandProviderModelCapabilities,
   serverConfigSnapshotDigest,
   type ServerProvider,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import {
   SERVER_SETTINGS_DEFAULTS_DIGEST,
   ServerSettingsUpdateResult,
   applyServerSettingsWirePatch,
-} from "@aide/contracts/settings";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@platy/contracts/settings";
+import { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   KEYBINDINGS_DEFAULTS_DIGEST,
   mergeWithDefaultKeybindings,
-} from "@aide/shared/keybindings";
+} from "@platy/shared/keybindings";
 import * as Deferred from "effect/Deferred";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -149,7 +149,7 @@ import * as EventLoopMonitor from "./observability/EventLoopMonitor.ts";
 import * as RpcInstrumentation from "./observability/RpcInstrumentation.ts";
 import * as HostResources from "./resourceTelemetry/HostResources.ts";
 import * as SecretResolver from "./secrets/SecretResolver.ts";
-import { USAGE_LIMITS_COMMAND } from "@aide/shared/usageLimits";
+import { USAGE_LIMITS_COMMAND } from "@platy/shared/usageLimits";
 import * as ServerSettings from "./serverSettings.ts";
 
 import { CodexProviderCapabilities } from "./orchestration-v2/Adapters/CodexAdapterSupport.ts";
@@ -432,7 +432,7 @@ const makeServerConfigRpcLayer = (id: string, scopes: ReadonlyArray<AuthEnvironm
 
 const makeLayerConfigSources = () => {
   const base = ServerEnvironment.layerIdentity.pipe(
-    Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "aide-ws-config-" })),
+    Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "platy-ws-config-" })),
   );
   const platform = Layer.mergeAll(
     FeatureFlags.layer,
@@ -536,7 +536,7 @@ const ReplayTestLayer = Layer.mergeAll(
   OrchestrationEventStore.layer,
   ThreadViewers.layer,
   CommandOutputHub.layer,
-).pipe(Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "aide-ws-replay-" })));
+).pipe(Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "platy-ws-replay-" })));
 
 const resumeSkipsUnknownTypes = (scope: "thread" | "shell") =>
   Effect.gen(function* () {
@@ -1705,7 +1705,7 @@ it.live.each([
   Effect.gen(function* () {
     const url = yield* serveWebSocketRoute(subject);
     const socket = yield* Effect.acquireRelease(
-      Effect.sync(() => new WebSocket(url, { origin: "aide://app" })),
+      Effect.sync(() => new WebSocket(url, { origin: "platy://app" })),
       (socket) => Effect.sync(() => socket.terminate()),
     );
     yield* Effect.promise(
@@ -1764,7 +1764,7 @@ it.live.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
 
       yield* Effect.acquireRelease(
         Effect.sync(() => {
-          const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-ws-wedge-"));
+          const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-ws-wedge-"));
           const fifos = Array.from({ length: 4 }, (_, index) => NodePath.join(dir, `${index}`));
           NodeChildProcess.execFileSync("mkfifo", fifos);
           for (const fifo of fifos) NodeFS.open(fifo, "r", () => {});
@@ -2112,7 +2112,7 @@ it.effect(
         overrideService(ManagedProjectFolders.ManagedProjectFolders, {
           scratchRoot: Effect.succeedNone,
           settledScratchRoot: Deferred.await(finishScratch).pipe(
-            Effect.as(Option.some("/aide/scratch")),
+            Effect.as(Option.some("/platy/scratch")),
           ),
           namedProjectsRoot: process.cwd(),
         }),
@@ -2192,7 +2192,7 @@ it.effect(
       yield* Deferred.succeed(finishScratch, undefined);
       const recovered = yield* Queue.take(responses);
       if (recovered.type !== "snapshot") return yield* Effect.die("Expected a config snapshot");
-      assert.equal(recovered.config.scratchWorkspaceRoot, "/aide/scratch");
+      assert.equal(recovered.config.scratchWorkspaceRoot, "/platy/scratch");
       assert.deepEqual(recovered.config.observability.telemetry, off);
       assert.isFalse(recovered.config.observability.relayTracingAllowed);
       yield* acknowledge;
@@ -3346,7 +3346,7 @@ it.effect(
       const t0 = DateTime.makeUnsafe("2026-10-13T00:00:00.000Z");
       const t1 = DateTime.makeUnsafe("2026-10-13T00:00:01.000Z");
       const t2 = DateTime.makeUnsafe("2026-10-13T00:00:02.000Z");
-      const aide = DateTime.makeUnsafe("2026-10-13T00:00:03.000Z");
+      const platy = DateTime.makeUnsafe("2026-10-13T00:00:03.000Z");
       const t4 = DateTime.makeUnsafe("2026-10-13T00:00:04.000Z");
       const threadId = ThreadId.make("thread:text-deltas-resume");
       const projectId = ProjectId.make("project:text-deltas-resume");
@@ -3489,18 +3489,18 @@ it.effect(
       });
       yield* persistEvent({
         type: "message.updated",
-        occurredAt: aide,
-        payload: makeReply("Hello, world", true, aide),
+        occurredAt: platy,
+        payload: makeReply("Hello, world", true, platy),
       });
       yield* persistEvent({
         type: "turn-item.updated",
-        occurredAt: aide,
-        payload: makeReplyItem("Hello, world", true, aide),
+        occurredAt: platy,
+        payload: makeReplyItem("Hello, world", true, platy),
       });
       const replayEndSequence = yield* persistEvent({
         type: "turn-item.updated",
-        occurredAt: aide,
-        payload: makeToolItem("item:resume-tool-3", 4, aide),
+        occurredAt: platy,
+        payload: makeToolItem("item:resume-tool-3", 4, platy),
       });
 
       // Live tail events arriving after resume completes the turn.
@@ -3726,11 +3726,11 @@ it.effect.each([
       `;
       const identity = isRepository
         ? ({
-            canonicalKey: "github.com/aide/idle",
+            canonicalKey: "github.com/platy/idle",
             locator: {
               source: "git-remote",
               remoteName: "origin",
-              remoteUrl: "git@github.com:aide/idle",
+              remoteUrl: "git@github.com:platy/idle",
             },
           } as const)
         : null;
@@ -4840,7 +4840,7 @@ it.effect(
         parentCheckpointId: null,
         ordinalWithinScope: 1,
         appRunOrdinal: 1,
-        ref: CheckpointRef.make("refs/aide/1"),
+        ref: CheckpointRef.make("refs/platy/1"),
         status: "ready",
         files: [{ path: "src/index.ts", kind: "modified", additions: 10, deletions: 2 }],
         capturedAt: now,

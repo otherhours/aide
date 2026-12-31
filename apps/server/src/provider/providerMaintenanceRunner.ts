@@ -2,16 +2,16 @@ import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
+} from "@platy/contracts/providerInstance";
 import {
   ServerProviderUpdateError,
   type ServerProvider,
   type ServerProviderUpdatedPayload,
   type ServerProviderUpdateState,
-} from "@aide/contracts/server";
-import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+} from "@platy/contracts/server";
+import { stripAppImageRuntimeEnv } from "@platy/shared/appImageRuntimeEnv";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveSpawnCommand } from "@platy/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -41,10 +41,10 @@ import {
   resolveLatestProviderUpdateAction,
   resolveLatestProviderVersion,
   type ProviderMaintenanceCommandAction,
-} from "@aide/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import type { ProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
+} from "@platy/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@platy/provider-core/server/ProviderLatestVersions";
+import type { ProviderMaintenanceCapabilities } from "@platy/provider-core/server/maintenanceResolver";
+import { collectUint8StreamText } from "@platy/provider-core/server/collectStreamText";
 const isServerProviderUpdateError = Schema.is(ServerProviderUpdateError);
 
 const UPDATE_OUTPUT_MAX_BYTES = 10_000;
@@ -88,7 +88,7 @@ export interface ProviderMaintenanceRunnerShape {
 export class ProviderMaintenanceRunner extends Context.Service<
   ProviderMaintenanceRunner,
   ProviderMaintenanceRunnerShape
->()("aide/provider/providerMaintenanceRunner") {}
+>()("platy/provider/providerMaintenanceRunner") {}
 
 class ProviderMaintenanceCommandError extends Schema.TaggedError<ProviderMaintenanceCommandError>()(
   "ProviderMaintenanceCommandError",
@@ -140,7 +140,7 @@ const runProviderMaintenanceCommandWithSpawner = Effect.fn("ProviderMaintenanceR
           // Let curl fail a stalled fetch while Homebrew still owns the install and its locks.
           environment.HOMEBREW_CURLRC = yield* Effect.gen(function* () {
             const path = yield* input.fileSystem.makeTempFileScoped({
-              prefix: "aide-homebrew-curl-",
+              prefix: "platy-homebrew-curl-",
             });
             yield* input.fileSystem.writeFileString(
               path,
@@ -684,7 +684,7 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
                       ? "This version is no longer recommended or this installer cannot install a specific version. Refresh provider settings."
                       : unverifiedLatest
                         ? "Could not verify the latest provider version. Check the network connection and try again."
-                        : "The latest provider version is incompatible with this aide release. Review provider settings.",
+                        : "The latest provider version is incompatible with this platy release. Review provider settings.",
                 }),
               );
             }
@@ -774,7 +774,7 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
                             rechecked.advisory?.status === "unsupported"
                           ) {
                             postDrainFailure =
-                              "The latest provider version is incompatible with this aide release. Review provider settings.";
+                              "The latest provider version is incompatible with this platy release. Review provider settings.";
                             return MANAGED_UPDATE_SUCCEEDED;
                           }
                         }
@@ -885,9 +885,9 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
                 message: couldNotVerify
                   ? startupFailure
                     ? `Update command completed, but the provider cannot start: ${startupFailure.trim()}`
-                    : "Update command completed, but aide could not verify the provider version."
+                    : "Update command completed, but platy could not verify the provider version."
                   : stillOutdated
-                    ? "Update command completed, but aide still detects an outdated provider version."
+                    ? "Update command completed, but platy still detects an outdated provider version."
                     : needsOpenCodeServerRestart(verifiedProviders)
                       ? OPENCODE_SERVER_RESTART_MESSAGE
                       : "Provider updated.",

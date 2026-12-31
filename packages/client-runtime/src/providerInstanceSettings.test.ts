@@ -1,9 +1,9 @@
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
+import { AuthProvidersManageScope } from "@platy/contracts/auth";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@platy/contracts/managedPolicy";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { ServerSettings } from "@platy/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

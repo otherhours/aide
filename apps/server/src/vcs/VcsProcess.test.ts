@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, expect, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -16,7 +16,7 @@ import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { VcsProcessExitError, VcsProcessSpawnError } from "@aide/contracts/vcs";
+import { VcsProcessExitError, VcsProcessSpawnError } from "@platy/contracts/vcs";
 import * as ProcessRunner from "../processRunner.ts";
 import * as VcsProcess from "./VcsProcess.ts";
 
@@ -57,7 +57,7 @@ describe("VcsProcess.run", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-index-lock-" });
+      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "platy-index-lock-" });
       const git = (args: readonly string[]) =>
         run({ operation: "test.checkpoint.restore", command: "git", cwd, args });
       yield* git(["init"]);
@@ -149,17 +149,17 @@ describe("VcsProcess.run", () => {
       }),
   );
 
-  it("stops Git discovery at the aide home and keeps the user's own ceilings", () => {
-    expect(VcsProcess.ceilingDirectoriesEnv({}, "/home/me/.aide", "linux")).toEqual({
-      GIT_CEILING_DIRECTORIES: "/home/me/.aide",
+  it("stops Git discovery at the platy home and keeps the user's own ceilings", () => {
+    expect(VcsProcess.ceilingDirectoriesEnv({}, "/home/me/.platy", "linux")).toEqual({
+      GIT_CEILING_DIRECTORIES: "/home/me/.platy",
     });
     expect(
       VcsProcess.ceilingDirectoriesEnv(
         { GIT_CEILING_DIRECTORIES: "D:\\work" },
-        "C:\\aide",
+        "C:\\platy",
         "win32",
       ),
-    ).toEqual({ GIT_CEILING_DIRECTORIES: "C:\\aide;D:\\work" });
+    ).toEqual({ GIT_CEILING_DIRECTORIES: "C:\\platy;D:\\work" });
   });
 
   it("appends server Git config after inherited entries and updates every count spelling", () => {
@@ -266,13 +266,13 @@ describe("VcsProcess.run", () => {
     },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/aide/checkpoints/x': cannot update ref 'refs/aide/checkpoints/x': couldn't write '/Volumes/share/.git/refs/aide/checkpoints/x.lock'",
+        "fatal: update_ref failed for ref 'refs/platy/checkpoints/x': cannot update ref 'refs/platy/checkpoints/x': couldn't write '/Volumes/share/.git/refs/platy/checkpoints/x.lock'",
       fsyncMethods: ["fsync", "writeout-only"],
     },
     { stderr: "fatal: Operation not supported", fsyncMethods: ["fsync"] },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/aide/checkpoints/x': cannot update ref 'refs/aide/checkpoints/x': couldn't write '/Volumes/share/.git/refs/aide/checkpoints/x.lock': Input/output error",
+        "fatal: update_ref failed for ref 'refs/platy/checkpoints/x': cannot update ref 'refs/platy/checkpoints/x': couldn't write '/Volumes/share/.git/refs/platy/checkpoints/x.lock': Input/output error",
       fsyncMethods: ["fsync"],
     },
     {
@@ -296,7 +296,7 @@ describe("VcsProcess.run", () => {
     },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/aide/checkpoints/x': cannot update ref 'refs/aide/checkpoints/x': couldn't write '/Volumes/share/.git/refs/aide/checkpoints/x.lock'",
+        "fatal: update_ref failed for ref 'refs/platy/checkpoints/x': cannot update ref 'refs/platy/checkpoints/x': couldn't write '/Volumes/share/.git/refs/platy/checkpoints/x.lock'",
       fsyncMethods: ["batch", "writeout-only"],
     },
   ] as const)(
@@ -486,7 +486,7 @@ describe("VcsProcess.run", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-vcs-bare-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-vcs-bare-" });
       yield* fileSystem.makeDirectory(path.join(cwd, "objects", "info"), { recursive: true });
       yield* fileSystem.makeDirectory(path.join(cwd, "refs", "heads"), { recursive: true });
       yield* fileSystem.writeFileString(path.join(cwd, "HEAD"), "ref: refs/heads/main\n");
@@ -563,7 +563,7 @@ describe("VcsProcess.run", () => {
       const secretArgument = "--token=super-secret-token";
       const error = yield* run({
         operation: "test.spawn",
-        command: "definitely-not-a-aide-executable",
+        command: "definitely-not-a-platy-executable",
         args: [secretArgument],
         cwd: process.cwd(),
       }).pipe(Effect.flip);
@@ -571,7 +571,7 @@ describe("VcsProcess.run", () => {
       expect(error).toBeInstanceOf(VcsProcessSpawnError);
       expect(error).toMatchObject({
         operation: "test.spawn",
-        command: "definitely-not-a-aide-executable",
+        command: "definitely-not-a-platy-executable",
         argumentCount: 1,
       });
       expect(error).toHaveProperty("cause");

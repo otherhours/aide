@@ -105,7 +105,7 @@ describe("collectComposerInlineTokens", () => {
 
   it("ignores `$` in file links and context references wherever they sit", () => {
     const text =
-      "$a$ [cost $a+b$](aide-context://v1/image/ctx_abc) [posts.$id.tsx](posts.$id.tsx) and $x$ ok";
+      "$a$ [cost $a+b$](platy-context://v1/image/ctx_abc) [posts.$id.tsx](posts.$id.tsx) and $x$ ok";
     expect(
       composerMathRanges(text, markdownMathRanges).map(({ source, start }) => [source, start]),
     ).toEqual([
@@ -389,10 +389,10 @@ describe("collectComposerInlineTokens", () => {
 
   it("leaves a context reference link alone", () => {
     expect(
-      collectComposerInlineTokens("see [checkout.png](aide-context://v1/image/ctx_abc) ok"),
+      collectComposerInlineTokens("see [checkout.png](platy-context://v1/image/ctx_abc) ok"),
     ).toEqual([]);
     expect(
-      collectComposerInlineTokens("see ![ctx_abc](aide-context://v1/image/ctx_abc) ok"),
+      collectComposerInlineTokens("see ![ctx_abc](platy-context://v1/image/ctx_abc) ok"),
     ).toEqual([]);
   });
 

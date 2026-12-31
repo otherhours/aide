@@ -4,10 +4,10 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
-const EDITOR_ARGS = `${AIDE_HOME}/editor-args.txt`;
+const EDITOR_ARGS = `${PLATY_HOME}/editor-args.txt`;
 
 /** The file's lines, or none while it does not exist. */
 const readLines = (file: string) =>
@@ -42,7 +42,7 @@ const LINKS = [
 test(
   "Ctrl+click on a terminal file URI opens the exact file it names, even one ending like a position",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     await removeEditorArgs();
     const files: Record<string, string> = {
       "build:2026/keep.txt": "keep\n",
@@ -56,9 +56,9 @@ test(
       files[`print-${index}.sh`] =
         `for i in $(seq 1 100); do ${link.print}; done; touch printed-${index}\n`;
     }
-    const project = await aide.project("demo", files);
-    const thread = await aide.thread({ project, title: "List", messages: ["List it"] });
-    await aide.open(thread);
+    const project = await platy.project("demo", files);
+    const thread = await platy.thread({ project, title: "List", messages: ["List it"] });
+    await platy.open(thread);
 
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const input = screen.getByRole("textbox", "Terminal input");

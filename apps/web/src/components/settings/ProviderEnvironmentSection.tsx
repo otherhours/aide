@@ -10,14 +10,14 @@ import {
   reconcileEnvironmentDraft,
   seedEnvironmentDraft,
   withEnvironmentRowSecret,
-} from "@aide/client-runtime/provider-environment-variables";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceEnvironmentVariable } from "@aide/contracts/providerInstance";
-import type { ProviderSignInKey } from "@aide/provider-core/client";
+} from "@platy/client-runtime/provider-environment-variables";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceEnvironmentVariable } from "@platy/contracts/providerInstance";
+import type { ProviderSignInKey } from "@platy/provider-core/client";
 import { LockIcon, LockOpenIcon, PlusIcon, XIcon } from "lucide-react";
 import { useId, useState } from "react";
 import { T, useGT, useMessages } from "gt-react";
-import type { SecretReference } from "@aide/contracts/secretReference";
+import type { SecretReference } from "@platy/contracts/secretReference";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
 import { DraftInput } from "../ui/draft-input";

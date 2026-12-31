@@ -2,13 +2,13 @@ import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DeviceServiceState } from "@aide/contracts/device";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@platy/client-runtime/environment";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { DeviceServiceState } from "@platy/contracts/device";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PreviewSessionSnapshot } from "@platy/contracts/preview";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

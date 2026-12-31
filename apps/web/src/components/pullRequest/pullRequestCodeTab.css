@@ -5,7 +5,7 @@
 }
 
 /* Files with cut lines cannot expand the unchanged lines around them. */
-::highlight(aide-cut-line-note) {
+::highlight(platy-cut-line-note) {
   color: var(--color-warning-foreground);
   background-color: color-mix(in srgb, var(--color-warning) 18%, transparent);
 }

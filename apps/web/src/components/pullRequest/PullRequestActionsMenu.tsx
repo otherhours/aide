@@ -3,17 +3,17 @@ import {
   canEditPullRequestMaintainerEdits,
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@aide/client-runtime/pull-request-editing";
-import type { ChangeRequestTerminology } from "@aide/client-runtime/source-control-clients";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/pull-request-editing";
+import type { ChangeRequestTerminology } from "@platy/client-runtime/source-control-clients";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   PullRequestAction,
   PullRequestDetail,
   PullRequestMergeMethod,
   PullRequestRef,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import {
   ArrowUpRightIcon,
   BookOpenIcon,

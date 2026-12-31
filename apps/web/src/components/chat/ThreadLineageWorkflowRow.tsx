@@ -2,12 +2,12 @@ import {
   workflowMemberModelSelection,
   type SubagentWorkflowGroup,
   type RuntimeSubagent,
-} from "@aide/client-runtime/state/subagentRuntime";
-import type { SideThreadOpenIntent } from "@aide/client-runtime/side-thread";
+} from "@platy/client-runtime/state/subagentRuntime";
+import type { SideThreadOpenIntent } from "@platy/client-runtime/side-thread";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
 import { ChevronDownIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";

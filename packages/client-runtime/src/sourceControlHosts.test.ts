@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import type { SourceControlDiscoveryResult } from "@aide/contracts/sourceControl";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
+import type { SourceControlDiscoveryResult } from "@platy/contracts/sourceControl";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { mSource } from "gt-i18n";

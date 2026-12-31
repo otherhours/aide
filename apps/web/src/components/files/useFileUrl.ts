@@ -1,6 +1,6 @@
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { AuthFilesystemReadScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import { AuthFilesystemReadScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { useGT } from "gt-react";
 
 import { resolveAssetUrl } from "~/assets/assetUrls";

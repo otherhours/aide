@@ -1,6 +1,6 @@
 import * as DateTime from "effect/DateTime";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { exhaustedUsageWindow } from "@aide/shared/usageLimits";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { exhaustedUsageWindow } from "@platy/shared/usageLimits";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { visibleLinkedThreads } from "@aide/client-runtime/state/threads";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { threadIssueKeysEqual, type IssueDetail, type IssueRef } from "@aide/contracts/issue";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import { visibleLinkedThreads } from "@platy/client-runtime/state/threads";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { threadIssueKeysEqual, type IssueDetail, type IssueRef } from "@platy/contracts/issue";
 import { Link2Icon, Link2OffIcon, MessageSquareIcon } from "lucide-react";
 import { useMessages, msg, T, useGT, plural, part } from "gt-react";
 import { useRef, useState } from "react";

@@ -1,4 +1,4 @@
-import type { EditorId } from "@aide/contracts/editor";
+import type { EditorId } from "@platy/contracts/editor";
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";

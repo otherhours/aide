@@ -2,9 +2,9 @@ import type {
   ProviderUsageLimitsUpdate,
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
-import { planUsageWindows } from "@aide/shared/usageLimits";
+} from "@platy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@platy/contracts/server";
+import { planUsageWindows } from "@platy/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

@@ -1,14 +1,14 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ClaudeSettings, CodexSettings } from "@aide/contracts/settings";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { ClaudeSettings, CodexSettings } from "@platy/contracts/settings";
 import {
   AcpProviderCapabilities,
   makeAcpAdapter,
   type AcpAdapterFlavor,
-} from "@aide/provider-acp/server/adapter";
-import { AcpScript, makeAcpContractDriver } from "@aide/provider-acp/testing";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as AdapterContract from "@aide/provider-testing/adapterContract";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+} from "@platy/provider-acp/server/adapter";
+import { AcpScript, makeAcpContractDriver } from "@platy/provider-acp/testing";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as AdapterContract from "@platy/provider-testing/adapterContract";
+import { resolveSelfInvocation } from "@platy/shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -93,7 +93,7 @@ const makeTestClaudeAdapter = (queryOptions: FakeClaudeQueryOptions = {}) =>
     const random = yield* SecureRandom.SecureRandom;
     const idAllocator = yield* IdAllocator.IdAllocatorV2;
     const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "aide-claude-contract-att-",
+      prefix: "platy-claude-contract-att-",
     });
     const fake = yield* makeFakeClaudeQueryRunner(queryOptions);
     const adapter = yield* ClaudeAdapter.makeClaudeAdapter({
@@ -198,7 +198,7 @@ const DEFAULT_CODEX_SETTINGS = Schema.decodeSync(CodexSettings)({});
 
 const codexExtraLayer = Layer.mergeAll(
   PortScanner.layerTest,
-  ServerConfig.layerTest(process.cwd(), { prefix: "aide-codex-contract-" }),
+  ServerConfig.layerTest(process.cwd(), { prefix: "platy-codex-contract-" }),
 );
 
 const makeTestCodexAdapter = (clientOptions: FakeCodexClientOptions = {}) =>

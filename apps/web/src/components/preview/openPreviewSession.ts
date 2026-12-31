@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   PreviewAppearancePreference,
   PreviewOpenInput,
@@ -7,8 +7,8 @@ import type {
   PreviewSessionSnapshot,
   PreviewViewportSetting,
   PreviewZoomFactor,
-} from "@aide/contracts/preview";
-import type { AtomCommandResult } from "@aide/client-runtime/state/runtime";
+} from "@platy/contracts/preview";
+import type { AtomCommandResult } from "@platy/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 

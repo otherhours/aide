@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { useMessages, msg } from "gt-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   type ProjectListEntriesResult,
   type ProjectReadFileResult,
   ProjectReadFileError,
-} from "@aide/contracts/project";
-import { AIDE_PROJECT_FILE_NAME } from "@aide/contracts/aideProjectFile";
+} from "@platy/contracts/project";
+import { PLATY_PROJECT_FILE_NAME } from "@platy/contracts/platyProjectFile";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -18,10 +18,10 @@ import type { MessageResolver } from "~/i18n/messages";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { useFilesystemReadAccess } from "~/state/filesystem";
 import { projectEnvironment } from "~/state/projects";
-import type { OptimisticProjectFile } from "@aide/client-runtime/state/projects";
+import type { OptimisticProjectFile } from "@platy/client-runtime/state/projects";
 import { useProjectPathSearch } from "~/state/queries";
-import { revisionedQuery } from "@aide/client-runtime/state/revisionedQuery";
-import { fileContentRevision } from "@aide/shared/fileContentRevision";
+import { revisionedQuery } from "@platy/client-runtime/state/revisionedQuery";
+import { fileContentRevision } from "@platy/shared/fileContentRevision";
 
 const EMPTY_PROJECT_FILE_PATH = "";
 const EMPTY_PROJECT_ENTRIES_QUERY_ATOM = Atom.make(
@@ -85,7 +85,7 @@ export function getProjectFileQueryAtom(
     input: {
       cwd,
       relativePath: relativePath ?? EMPTY_PROJECT_FILE_PATH,
-      ...(relativePath === AIDE_PROJECT_FILE_NAME ? { allowMissing: true } : {}),
+      ...(relativePath === PLATY_PROJECT_FILE_NAME ? { allowMissing: true } : {}),
     },
   });
 }

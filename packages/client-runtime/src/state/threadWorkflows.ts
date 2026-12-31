@@ -1,11 +1,11 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
 import {
   isCompactionCommandMessage,
   type OrchestrationV2ProviderCapabilities,
-} from "@aide/contracts/orchestrationV2";
-import { copySorted } from "@aide/shared/Array";
-import { isSlashCommand } from "@aide/shared/composerTrigger";
+} from "@platy/contracts/orchestrationV2";
+import { copySorted } from "@platy/shared/Array";
+import { isSlashCommand } from "@platy/shared/composerTrigger";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

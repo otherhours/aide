@@ -1,17 +1,17 @@
-import { CommandId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_MODEL } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { Project } from "@aide/contracts/project";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@aide/contracts/providerPolicy";
-import { sendingTelemetryTier } from "@aide/contracts/server";
+import { CommandId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_MODEL } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { Project } from "@platy/contracts/project";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@platy/contracts/providerPolicy";
+import { sendingTelemetryTier } from "@platy/contracts/server";
 import {
   DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL,
   DEFAULT_SERVER_SETTINGS,
   resolveProviderInstanceEnabled,
-} from "@aide/contracts/settings";
-import { replaceHiddenModel } from "@aide/shared/listedModels";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@platy/contracts/settings";
+import { replaceHiddenModel } from "@platy/shared/listedModels";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Console from "effect/Console";
 import * as Clock from "effect/Clock";
@@ -89,7 +89,7 @@ export class ServerRuntimeStartup extends Context.Service<
       effect: Effect.Effect<A, E>,
     ) => Effect.Effect<A, E | ServerRuntimeStartupError>;
   }
->()("aide/serverRuntimeStartup") {}
+>()("platy/serverRuntimeStartup") {}
 
 interface QueuedCommand {
   readonly run: Effect.Effect<void, never>;
@@ -434,7 +434,7 @@ const resolveAutoBootstrapWelcomeTargets = Effect.gen(function* () {
 
 /** Prints the one-time admin pairing URL to stdout only; logger records reach trace files and collectors. */
 export const announceStartupPairingUrl = (pairingUrl: string) =>
-  Effect.logInfo("Authentication required. Open aide using the pairing URL.").pipe(
+  Effect.logInfo("Authentication required. Open platy using the pairing URL.").pipe(
     Effect.andThen(Console.log(`  pairingUrl: ${pairingUrl}`)),
   );
 

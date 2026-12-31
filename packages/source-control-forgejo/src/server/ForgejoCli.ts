@@ -17,12 +17,12 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { VcsProcessExitError } from "@aide/contracts/vcs";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
-import type { SourceControlProviderContext } from "@aide/source-control-core/server/SourceControlProvider";
+import { VcsProcessExitError } from "@platy/contracts/vcs";
+import { decodeJsonResult } from "@platy/shared/schemaJson";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
+import { collectUint8StreamText } from "@platy/provider-core/server/collectStreamText";
+import type { SourceControlProviderContext } from "@platy/source-control-core/server/SourceControlProvider";
 
 // A Gitea list page can hold 50 pull request bodies; gt's output is otherwise capped at 1 MB.
 const API_MAX_OUTPUT_BYTES = 16 * 1024 * 1024;
@@ -223,7 +223,7 @@ export class ForgejoCli extends Context.Service<
       input: ForgejoApiInput,
     ) => Effect.Effect<SourceControlHost.SourceControlProcessOutput, ForgejoCliError>;
   }
->()("@aide/source-control-forgejo/server/ForgejoCli") {}
+>()("@platy/source-control-forgejo/server/ForgejoCli") {}
 
 export const NO_DEFAULT_GT_SERVER =
   "Several gt servers are signed in and gt's default server has no account. Choose one with `gt config set default_host <server-url>`.";
@@ -458,7 +458,7 @@ export const make = Effect.gen(function* () {
         return yield* new ForgejoCliError({
           command: "gt",
           cwd: input.cwd,
-          detail: "`gt auth status` failed. Run it on the aide server to see what gt reports.",
+          detail: "`gt auth status` failed. Run it on the platy server to see what gt reports.",
         });
       // Only a rejected command says so; a gt that could not be asked fails as it did.
       if (!isVcsProcessExitError(version.failure.cause)) return yield* version.failure;

@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 // A valid ODS whose only cell is typed time with no optional <text:p> display paragraph.
 const TIME_ONLY_ODS =
@@ -9,12 +9,12 @@ const TIME_ONLY_ODS =
 test(
   "An ODS time cell without a display paragraph shows its value",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo", {
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("demo", {
       "shifts.ods": Buffer.from(TIME_ONLY_ODS, "base64"),
     });
-    const thread = await aide.thread({ project, title: "Shifts", messages: ["Start"] });
-    await aide.open(thread);
+    const thread = await platy.thread({ project, title: "Shifts", messages: ["Start"] });
+    await platy.open(thread);
 
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByRole("button", "Files F").tap();

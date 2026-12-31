@@ -45,7 +45,7 @@ export function useRestingComposerControlsLayout(
     });
   };
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- observes control resize, DOM mutations and font loading to measure which controls fit
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- observes control resize, DOM mutations and font loading to measure which controls fit
   useLayoutEffect(() => {
     const currentHost = useControlsAsHost ? controls : host;
     if (!currentHost || !controls) return;

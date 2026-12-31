@@ -1,7 +1,7 @@
 import { DeviceHostUpdates } from "./DeviceHostUpdates";
-import type { DevicePlatform, DeviceSummary } from "@aide/contracts/device";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { groupDevices } from "@aide/client-runtime/state/device";
+import type { DevicePlatform, DeviceSummary } from "@platy/contracts/device";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { groupDevices } from "@platy/client-runtime/state/device";
 import { ArrowUpRight, CircleAlert, Play, Smartphone, Square, X } from "lucide-react";
 import { useAtomMount } from "@effect/atom-react";
 import { T, useGT, useMessages, Var } from "gt-react";

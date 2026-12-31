@@ -1,4 +1,4 @@
-import type { ChangeRequestTerminology } from "@aide/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@platy/client-runtime/source-control-clients";
 import { type M, msg, select } from "gt-react";
 
 import { changeRequestTermKind } from "./changeRequestTerm";

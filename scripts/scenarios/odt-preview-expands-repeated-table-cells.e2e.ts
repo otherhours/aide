@@ -1,7 +1,7 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 // A 2 by 2 table stored the compact way ODF allows: one row repeated twice, one cell repeated twice.
 async function repeatedTableOdt() {
@@ -19,10 +19,10 @@ async function repeatedTableOdt() {
 test(
   "An ODT preview shows every cell of a table stored with repeated rows and cells",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo", { "decisions.odt": await repeatedTableOdt() });
-    const thread = await aide.thread({ project, title: "Review decisions", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("demo", { "decisions.odt": await repeatedTableOdt() });
+    const thread = await platy.thread({ project, title: "Review decisions", messages: ["Start"] });
+    await platy.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 
     await browser.keyboard.press("Control+p");

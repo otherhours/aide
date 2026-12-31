@@ -10,10 +10,10 @@ import type {
   SteerAckOutcome,
 } from "@cursor/sdk";
 import * as NodeAsyncHooks from "node:async_hooks";
-import { NonNegativeInt, type ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ProviderSession } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderAdapterTurnInput } from "@aide/provider-core/server/ProviderAdapter";
+import { NonNegativeInt, type ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ProviderSession } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ProviderAdapterTurnInput } from "@platy/provider-core/server/ProviderAdapter";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -24,7 +24,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import * as CursorSdk from "./CursorSdk.ts";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
 
 export const CURSOR_AGENT_SDK_PROTOCOL = "cursor-agent-sdk.local" as const;
 export const CURSOR_PROVIDER = ProviderDriverKind.make("cursor");
@@ -234,7 +234,7 @@ export class CursorAgentSdkRunner extends Context.Service<
       input: CursorAgentSdkTextGenerateInput,
     ) => Effect.Effect<RunResult, CursorAgentSdkRunnerError>;
   }
->()("@aide/provider-cursor/server/CursorAgentSdk/CursorAgentSdkRunner") {}
+>()("@platy/provider-cursor/server/CursorAgentSdk/CursorAgentSdkRunner") {}
 
 export interface CursorAgentSdkLoggedAgentOptions {
   readonly model?: AgentOptions["model"];
@@ -555,7 +555,7 @@ function listeningForPromptReady<A>(listener: () => Promise<void>, start: () => 
   return promptReadyListener.run(listener, start);
 }
 
-// The SDK keeps shells alive between turns but only the patch exposes their handles to aide.
+// The SDK keeps shells alive between turns but only the patch exposes their handles to platy.
 const BACKGROUND_SHELL_HOOK = Symbol.for("@cursor/sdk.backgroundShell");
 const backgroundShellListeners = new Map<string, (event: CursorBackgroundShellEvent) => void>();
 
@@ -647,7 +647,7 @@ export const makeCursorAgentSdkRunner = Effect.fn("makeCursorAgentSdkRunner")(fu
           Effect.map((opened) => {
             if (opened === undefined) return undefined;
             const lease: WorkspaceStoreLease = {
-              // aide persists its own event log and does not tail SDK run events.
+              // platy persists its own event log and does not tail SDK run events.
               store: Object.assign(opened, { persistRunEvents: false }),
               users: 1,
             };

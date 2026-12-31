@@ -3,7 +3,7 @@ import type {
   OrchestrationV2ProviderFailure,
   OrchestrationV2Run,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 type ErrorTurnItem = Extract<OrchestrationV2TurnItem, { type: "error" }>;

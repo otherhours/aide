@@ -1,7 +1,7 @@
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { buildRemoteOpenUrl, type EditorId } from "@aide/contracts/editor";
-import type { ContextMenuItem, ContextMenuSource } from "@aide/contracts/ipc";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { buildRemoteOpenUrl, type EditorId } from "@platy/contracts/editor";
+import type { ContextMenuItem, ContextMenuSource } from "@platy/contracts/ipc";
 
 import { contextMenuSourceOf } from "./contextMenuSource";
 import { joinDiffFilePath, resolveDiffPathForWorkspace } from "./diffFileActions";

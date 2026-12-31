@@ -1,4 +1,4 @@
-import { graphemeBounds } from "@aide/shared/graphemes";
+import { graphemeBounds } from "@platy/shared/graphemes";
 import { type ClipboardEvent, type ComponentProps, useLayoutEffect, useRef } from "react";
 
 import { observeResize } from "~/lib/observeResize";
@@ -24,7 +24,7 @@ export function MiddleTruncate({
   const split = raw && collapseSegments(raw);
   const headRef = useRef<HTMLSpanElement>(null);
   const head = split?.head;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- fits the head span's DOM text and refits it through a ResizeObserver
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- fits the head span's DOM text and refits it through a ResizeObserver
   useLayoutEffect(() => {
     const element = headRef.current;
     // A new head can keep the same box size, so refit here, not only on resize.

@@ -41,7 +41,7 @@ beforeEach(() => {
   forkMock.mockReset().mockReturnValue(worker);
 });
 
-it("keeps aide alive when Zoom crashes accessibility extraction", async () => {
+it("keeps platy alive when Zoom crashes accessibility extraction", async () => {
   const process = startSnapShotAccessibilityProcess("accessibility.cjs");
   const read = process.read(request);
   worker.emit("message", "ready");

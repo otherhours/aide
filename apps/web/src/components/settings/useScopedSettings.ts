@@ -1,13 +1,13 @@
-import { scopedSettingsAreMixed } from "@aide/client-runtime/scoped-settings";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { scopedSettingsAreMixed } from "@platy/client-runtime/scoped-settings";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   requiredScopesForServerSettingsPatch,
   DEFAULT_SERVER_SETTINGS,
   type ProjectScopedServerSettingKey,
   type ServerSettings,
   type UnifiedSettings,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import { useEnvironmentsWithScope } from "../../state/session";
 import { readEnvironmentScope } from "../../state/session";
 import * as Cause from "effect/Cause";

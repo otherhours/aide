@@ -2,7 +2,7 @@ import {
   chunkTerminalWrite,
   terminalWritePhase,
   type TerminalWriteInput,
-} from "@aide/contracts/terminal";
+} from "@platy/contracts/terminal";
 
 export type PendingModifier = "ctrl" | "meta";
 export type HostPlatform = "mac" | "linux" | "windows" | "unknown";

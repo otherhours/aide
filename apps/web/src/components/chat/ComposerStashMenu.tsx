@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { composerModelMentionsToPlainText } from "@aide/client-runtime/composer-model-mentions";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { composerModelMentionsToPlainText } from "@platy/client-runtime/composer-model-mentions";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { graphemePrefix } from "@platy/shared/graphemes";
 import { mSource, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { BookmarkIcon, FileIcon, FileTextIcon } from "lucide-react";
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
-import { assistantCitationsToPlainText } from "@aide/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@aide/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@aide/shared/composerInlineTokens";
+import { assistantCitationsToPlainText } from "@platy/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@platy/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@platy/shared/composerInlineTokens";
 
 import { RelativeTime } from "../RelativeTime";
 import type { MessageResolver } from "~/i18n/messages";
@@ -279,7 +279,7 @@ export const ComposerStashMenu = memo(function ComposerStashMenu(props: {
     if (!textbox?.contains(view.document.activeElement)) drawer.focus({ preventScroll: true });
   });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- registers the drawer's form, moves initial focus when opened from outside the composer and subscribes capture-phase listeners
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- registers the drawer's form, moves initial focus when opened from outside the composer and subscribes capture-phase listeners
   useEffect(() => {
     const drawer = drawerRef.current;
     if (drawer) drawerForms.set(drawer, composerFormRef);

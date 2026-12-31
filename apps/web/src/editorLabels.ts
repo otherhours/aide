@@ -1,4 +1,4 @@
-import { EDITORS, type EditorId } from "@aide/contracts/editor";
+import { EDITORS, type EditorId } from "@platy/contracts/editor";
 
 import { getLocalFileManagerName } from "~/lib/utils";
 import { mSource, msg } from "gt-react";

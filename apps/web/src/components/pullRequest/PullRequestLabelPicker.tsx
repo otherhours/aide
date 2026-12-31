@@ -1,13 +1,13 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestLabelCandidate, PullRequestRef } from "@aide/contracts/pullRequest";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestLabelCandidate, PullRequestRef } from "@platy/contracts/pullRequest";
 import { CheckIcon, TagIcon } from "lucide-react";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
 import {
   emptySelection,
   isSelected,
@@ -15,7 +15,7 @@ import {
   matchingPullRequestLabels,
   selectionChanges,
   toggleSelection,
-} from "@aide/client-runtime/pull-request-selection";
+} from "@platy/client-runtime/pull-request-selection";
 
 import { textDirection } from "~/textDirection";
 import { toastManager } from "../ui/toast";

@@ -1,25 +1,25 @@
 import { mSource, getMessages, msg, type Msg } from "gt-react";
-import { AuthOrchestrationOperateScope, AuthOrchestrationReadScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthOrchestrationOperateScope, AuthOrchestrationReadScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
   type ChatAttachment,
-} from "@aide/contracts/chatAttachment";
-import { parseScopedThreadKey } from "@aide/client-runtime/environment";
-import { translatableError, errorDisplayMessage } from "@aide/client-runtime/errors";
-import { resolveAssetUrl } from "@aide/client-runtime/state/assets";
+} from "@platy/contracts/chatAttachment";
+import { parseScopedThreadKey } from "@platy/client-runtime/environment";
+import { translatableError, errorDisplayMessage } from "@platy/client-runtime/errors";
+import { resolveAssetUrl } from "@platy/client-runtime/state/assets";
 import {
   ATTACHMENT_UPLOADS_PER_ENVIRONMENT,
   attachmentUploadError,
   createAttachmentUploadRegistry,
-} from "@aide/client-runtime/state/attachment-uploads";
+} from "@platy/client-runtime/state/attachment-uploads";
 import {
   deletePendingAttachmentUpload,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
   type PersistedAttachmentVerification,
-} from "@aide/client-runtime/state/attachments";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/attachments";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
 import { create } from "zustand";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

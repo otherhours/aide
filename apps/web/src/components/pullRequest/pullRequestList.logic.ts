@@ -1,12 +1,12 @@
 import {
   pullRequestAuthorPriority,
   pullRequestMergeReadinessTier,
-} from "@aide/client-runtime/thread-pull-requests";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+} from "@platy/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
 import {
   resolvePullRequestAuthorFilter,
   type PullRequestListEntry,
@@ -21,19 +21,19 @@ import {
   type PullRequestListState,
   type PullRequestState,
   type PullRequestSummary,
-} from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestSnapshot } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/pullRequest";
+import type { ThreadPullRequestSnapshot } from "@platy/contracts/threadPullRequest";
 
-import { isStalePullRequestReply } from "@aide/client-runtime/pull-request-reply";
+import { isStalePullRequestReply } from "@platy/client-runtime/pull-request-reply";
 import {
   compareUpdateTimestamps,
   sortPullRequestsByRecency,
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
-} from "@aide/client-runtime/pull-request-list-merge";
-import { toSortableTimestamp } from "@aide/client-runtime/state/thread-sort";
-import { resolveEventKeys, type ShortcutEventLike } from "@aide/shared/keybindingMatching";
-import { foldPullRequestCompletionSearch } from "@aide/shared/pullRequestComposerTrigger";
+} from "@platy/client-runtime/pull-request-list-merge";
+import { toSortableTimestamp } from "@platy/client-runtime/state/thread-sort";
+import { resolveEventKeys, type ShortcutEventLike } from "@platy/shared/keybindingMatching";
+import { foldPullRequestCompletionSearch } from "@platy/shared/pullRequestComposerTrigger";
 import type { PullRequestListSort } from "./pullRequestListPreferences";
 
 export interface EnvironmentPullRequestStat extends PullRequestDiffStat {

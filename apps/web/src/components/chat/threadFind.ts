@@ -1,6 +1,6 @@
-import type { RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2SearchThreadInput } from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2SearchThreadInput } from "@platy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 
 export type ThreadFindStart = NonNullable<OrchestrationV2SearchThreadInput["start"]>;
 export type ThreadFindPositionReader = (query: string) => ThreadFindStart | undefined;

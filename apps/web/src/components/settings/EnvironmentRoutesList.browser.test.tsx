@@ -4,8 +4,8 @@ import {
   type ConnectionCatalogEntry,
   type ConnectionRoute,
   mergeLearnedRoutes,
-} from "@aide/client-runtime/connection";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/connection";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 

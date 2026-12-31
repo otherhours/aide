@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ShellSnapshot } from "@aide/contracts/orchestrationV2";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ShellSnapshot } from "@platy/contracts/orchestrationV2";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

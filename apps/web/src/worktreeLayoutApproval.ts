@@ -1,8 +1,8 @@
-import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
-import { runAtomCommand, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { WorktreeLayoutCommand } from "@aide/contracts/workspaceFolders";
+import { managedCapabilityDenial } from "@platy/client-runtime/contract-labels";
+import { runAtomCommand, squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { WorktreeLayoutCommand } from "@platy/contracts/workspaceFolders";
 import { getMessages, msg } from "gt-react";
 
 import { appAtomRegistry } from "./rpc/atomRegistry";

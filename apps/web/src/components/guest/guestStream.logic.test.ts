@@ -5,12 +5,12 @@ import {
   MessageId,
   RunId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
-import type { ThreadGuestMessage } from "@aide/contracts/guestShare";
-import type { GuestShareView, GuestStreamEvent } from "@aide/contracts/guestStream";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/baseSchemas";
+import { ChatAttachmentId } from "@platy/contracts/chatAttachment";
+import type { ThreadGuestMessage } from "@platy/contracts/guestShare";
+import type { GuestShareView, GuestStreamEvent } from "@platy/contracts/guestStream";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

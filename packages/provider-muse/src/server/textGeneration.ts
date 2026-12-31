@@ -1,14 +1,14 @@
-import { TextGenerationError } from "@aide/contracts/git";
+import { TextGenerationError } from "@platy/contracts/git";
 import {
   DEFAULT_TEXT_GENERATION_REASONING_EFFORT,
   MUSE_DEFAULT_MODEL,
-} from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerProviderModel } from "@aide/contracts/server";
+} from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import type { MuseSettings } from "../settings.ts";
-import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@aide/shared/git";
-import { getModelSelectionStringOptionValue } from "@aide/shared/model";
-import { extractJsonObject } from "@aide/shared/schemaJson";
+import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@platy/shared/git";
+import { getModelSelectionStringOptionValue } from "@platy/shared/model";
+import { extractJsonObject } from "@platy/shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -22,24 +22,24 @@ import {
 } from "./sdk.ts";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import { isMuseUsageLimitFailure } from "./usageLimits.ts";
-import type { ProviderTextGeneration } from "@aide/provider-core/server/textGeneration";
+import type { ProviderTextGeneration } from "@platy/provider-core/server/textGeneration";
 import {
   generatedThreadTitle,
   investigationUnsupported,
   timeoutResponse,
   TranscriptionPostProcessingOutput,
-} from "@aide/provider-core/server/textGenerationOperations";
+} from "@platy/provider-core/server/textGenerationOperations";
 import {
   buildBranchNamePrompt,
   buildCommitMessagePrompt,
   buildPrContentPrompt,
   buildThreadTitlePrompt,
-} from "@aide/provider-core/server/textGenerationPrompts";
+} from "@platy/provider-core/server/textGenerationPrompts";
 import {
   sanitizeCommitSubject,
   sanitizePrTitle,
   toJsonSchemaObject,
-} from "@aide/provider-core/server/textGenerationUtils";
+} from "@platy/provider-core/server/textGenerationUtils";
 
 const SessionStarted = Schema.Struct({ session: Schema.Struct({ sessionId: Schema.String }) });
 const ItemNotification = Schema.Struct({
@@ -104,10 +104,10 @@ function museFailureDetail(cause: unknown): string {
   if (error?.quota !== undefined || isMuseUsageLimitFailure(error?.message))
     return "Muse Code usage limit reached. Try again after it resets.";
   if (error?.kind === "authRequired")
-    return "Muse Code is not signed in. Run `muse login` on this aide server host.";
+    return "Muse Code is not signed in. Run `muse login` on this platy server host.";
   if (error?.kind === "modelError")
     return "Muse Code's model request failed. Try again or choose another Muse model.";
-  return "Muse Code text generation failed. Check Muse login and availability on this aide server host.";
+  return "Muse Code text generation failed. Check Muse login and availability on this platy server host.";
 }
 
 async function generateMuseText(
@@ -150,7 +150,7 @@ async function generateMuseText(
       await host.connection.command("userInput/cancel", {
         sessionId,
         userInputId: request.userInputId,
-        reason: "aide text generation cannot request user input.",
+        reason: "platy text generation cannot request user input.",
       });
     }
   };
@@ -199,7 +199,7 @@ async function generateMuseText(
   });
   host.connection.onProtocolError(rejectCompletion);
   host.connection.onServerRequest(async () => {
-    const error = new Error("aide text generation cannot approve interactive requests.");
+    const error = new Error("platy text generation cannot approve interactive requests.");
     rejectCompletion(error);
     throw error;
   });
@@ -277,7 +277,7 @@ export const makeMuseTextGeneration = Effect.fn("makeMuseTextGeneration")(functi
     );
     const response = yield* Effect.gen(function* () {
       // Metadata requests already include their context and do not need checkout configuration.
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-muse-text-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-muse-text-" });
       const host = yield* Effect.acquireRelease(
         createMuseSdkHostEffect(
           {

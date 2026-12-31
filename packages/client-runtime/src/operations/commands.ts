@@ -1,7 +1,7 @@
 import { msg } from "gt-i18n";
 import { translatableMessage } from "../errors/translatable.ts";
-import { remapComposerContextAttachments } from "@aide/shared/composerContextReferences";
-import type { ThreadToolOverrides } from "@aide/contracts/agentTools";
+import { remapComposerContextAttachments } from "@platy/shared/composerContextReferences";
+import type { ThreadToolOverrides } from "@platy/contracts/agentTools";
 import {
   CommandId,
   CheckpointId,
@@ -15,10 +15,10 @@ import {
   type ThreadId,
   type GuestMessageId,
   type GuestShareId,
-} from "@aide/contracts/baseSchemas";
-import type { ChatAttachment, UploadChatAttachment } from "@aide/contracts/chatAttachment";
-import type { ThreadEnvMode } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ChatAttachment, UploadChatAttachment } from "@platy/contracts/chatAttachment";
+import type { ThreadEnvMode } from "@platy/contracts/environment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2CheckpointUnavailableError,
@@ -26,22 +26,22 @@ import {
   type OrchestrationV2CreationSource,
   type OrchestrationV2GetThreadProjectionInput,
   type ThreadGroup,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import type {
   ProjectIconOverride,
   ProjectScript,
   ProjectTrackedFolder,
-} from "@aide/contracts/project";
+} from "@platy/contracts/project";
 import type {
   ProviderApprovalDecision,
   ProviderInteractionMode,
   ProviderUserInputAnswers,
   RuntimeMode,
-} from "@aide/contracts/providerPolicy";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { ThreadLinkedPullRequest } from "@aide/contracts/threadPullRequest";
-import { derivePendingBackgroundWork } from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { visibleThreadPullRequests } from "@aide/shared/threadPullRequests";
+} from "@platy/contracts/providerPolicy";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import type { ThreadLinkedPullRequest } from "@platy/contracts/threadPullRequest";
+import { derivePendingBackgroundWork } from "@platy/shared/orchestrationV2PendingBackgroundWork";
+import { visibleThreadPullRequests } from "@platy/shared/threadPullRequests";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";
@@ -155,7 +155,7 @@ export type MarkThreadUnreadInput = ThreadCommandInput;
 
 export interface UpdateThreadMetadataInput extends ThreadCommandInput {
   readonly limitRecovery?:
-    | import("@aide/contracts/orchestrationV2").OrchestrationV2LimitRecoveryUpdate
+    | import("@platy/contracts/orchestrationV2").OrchestrationV2LimitRecoveryUpdate
     | null;
   readonly title?: string;
   readonly modelSelection?: ModelSelection;
@@ -226,8 +226,8 @@ export interface StartThreadTurnInput extends ThreadCommandInput {
     readonly role: "user";
     readonly text: string;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@aide/contracts/composerContext").OrchestrationMessageContext;
-    readonly idleCompaction?: import("@aide/contracts/orchestrationV2").OrchestrationV2IdleCompaction;
+    readonly context?: import("@platy/contracts/composerContext").OrchestrationMessageContext;
+    readonly idleCompaction?: import("@platy/contracts/orchestrationV2").OrchestrationV2IdleCompaction;
   };
   readonly modelSelection?: ModelSelection;
   readonly titleSeed?: string;
@@ -265,7 +265,7 @@ export interface RespondToThreadUserInputInput extends ThreadCommandInput {
   readonly requestId: RuntimeRequestId;
   readonly answers: ProviderUserInputAnswers;
   readonly modelSelection?: ModelSelection;
-  readonly attachmentsByQuestionId?: import("@aide/contracts/providerPolicy").UserInputAttachments;
+  readonly attachmentsByQuestionId?: import("@platy/contracts/providerPolicy").UserInputAttachments;
 }
 
 export interface DismissThreadUserInputInput extends ThreadCommandInput {
@@ -333,7 +333,7 @@ export interface EditQueuedRunInput extends ThreadCommandInput {
   readonly edit?: {
     readonly messageId: MessageId;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@aide/contracts/composerContext").OrchestrationMessageContext;
+    readonly context?: import("@platy/contracts/composerContext").OrchestrationMessageContext;
   };
 }
 

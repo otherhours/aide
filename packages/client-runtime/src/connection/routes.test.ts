@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
 import { mSource } from "gt-i18n";

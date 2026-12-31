@@ -1,4 +1,4 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -14,7 +14,7 @@ export class ProviderEventLoggers extends Context.Service<
     readonly native: EventNdjsonLogger | undefined;
     readonly canonical: EventNdjsonLogger | undefined;
   }
->()("@aide/provider-core/server/ProviderEventLoggers") {}
+>()("@platy/provider-core/server/ProviderEventLoggers") {}
 
 export const NoOpProviderEventLoggers: ProviderEventLoggers["Service"] = {
   native: undefined,

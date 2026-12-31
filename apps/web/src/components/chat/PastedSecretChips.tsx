@@ -1,8 +1,8 @@
 import {
   pastedSecretNameProblem,
   secretRequestPrivacyNote,
-} from "@aide/client-runtime/secret-request";
-import type { SecretReference } from "@aide/contracts/secretReference";
+} from "@platy/client-runtime/secret-request";
+import type { SecretReference } from "@platy/contracts/secretReference";
 import { T, useGT, useMessages } from "gt-react";
 import {
   ChevronDownIcon,

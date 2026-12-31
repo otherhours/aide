@@ -1,18 +1,18 @@
 import { assert, describe, it } from "@effect/vitest";
-import { EnvironmentId, ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderUserInputAnswers, RuntimeMode } from "@aide/contracts/providerPolicy";
-import * as AcpRegistryRuntimeCoordinator from "@aide/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as AcpRegistrySupport from "@aide/provider-acp-registry/server/AcpRegistrySupport";
-import { AcpRegistryAdapterDriver } from "@aide/provider-acp-registry/server";
-import { AcpRegistryDriver } from "@aide/provider-acp-registry/server/driver";
+import { EnvironmentId, ProviderSessionId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderUserInputAnswers, RuntimeMode } from "@platy/contracts/providerPolicy";
+import * as AcpRegistryRuntimeCoordinator from "@platy/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistrySupport from "@platy/provider-acp-registry/server/AcpRegistrySupport";
+import { AcpRegistryAdapterDriver } from "@platy/provider-acp-registry/server";
+import { AcpRegistryDriver } from "@platy/provider-acp-registry/server/driver";
 import {
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapter,
   type AcpRegistryLiveConfiguration,
-} from "@aide/provider-acp-registry/testing";
-import { ACP_SESSION_MODE_OPTION_ID } from "@aide/provider-acp/server/sessionConfig";
+} from "@platy/provider-acp-registry/testing";
+import { ACP_SESSION_MODE_OPTION_ID } from "@platy/provider-acp/server/sessionConfig";
 import {
   acpRequestError,
   acpTransportError,
@@ -21,17 +21,17 @@ import {
   type FakeAcpRuntimeAttachment,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@aide/provider-acp/testing";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import { aideAcpPromptWithInstructions } from "@aide/provider-core/server/orchestrationInstructions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type { ProviderContinuationRequest } from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { resolveSelfInvocation, selfInvocationArgs } from "@aide/shared/nodeRuntime";
-import { pendingBackgroundTurnItems } from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@platy/provider-acp/testing";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import { platyAcpPromptWithInstructions } from "@platy/provider-core/server/orchestrationInstructions";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import type { ProviderContinuationRequest } from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import { buildRuntimeInstructions } from "@platy/provider-core/server/runtimeInstructions";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { resolveSelfInvocation, selfInvocationArgs } from "@platy/shared/nodeRuntime";
+import { pendingBackgroundTurnItems } from "@platy/shared/orchestrationV2PendingBackgroundWork";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -95,7 +95,7 @@ const selectOpt = (
 
 const toSessionUpdate = (update: Record<string, unknown>): EffectAcpSchema.SessionUpdate =>
   (update.sessionUpdate === "subagent_update" || update.sessionUpdate === "session_message"
-    ? { sessionUpdate: "_aide_unknown", originalSessionUpdate: update.sessionUpdate, raw: update }
+    ? { sessionUpdate: "_platy_unknown", originalSessionUpdate: update.sessionUpdate, raw: update }
     : update) as unknown as EffectAcpSchema.SessionUpdate;
 
 const u = {
@@ -290,7 +290,7 @@ const openRegistryHarness = Effect.fn("openRegistryHarness")(function* (
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
   const cwd =
-    options.cwd ?? (yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-acp-reg-" }));
+    options.cwd ?? (yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-acp-reg-" }));
   const instanceId = options.instanceId ?? ProviderInstanceId.make("acp-registry-test");
   const threadId = options.threadId ?? ThreadId.make("thread-acp-registry-test");
   const settings = yield* decodeRegistrySettings(
@@ -1122,24 +1122,24 @@ describe("AcpRegistryAdapter", () => {
       const http = (authorization: string, exposure: string) => [
         {
           type: "http",
-          name: "aide",
+          name: "platy",
           url: endpoint,
           headers: [
             { name: "Authorization", value: authorization },
-            { name: "aide-tool-exposure", value: exposure },
+            { name: "platy-tool-exposure", value: exposure },
           ],
         },
       ];
       const stdio = (authorization: string, proxy: boolean) => [
         {
-          name: "aide",
+          name: "platy",
           command: selfInvocation.command,
           args: [...selfInvocationArgs(selfInvocation, ["acp-mcp-bridge"])],
           env: [
             { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-            { name: "AIDE_ACP_MCP_ENDPOINT", value: endpoint },
-            { name: "AIDE_ACP_MCP_AUTHORIZATION", value: authorization },
-            ...(proxy ? [{ name: "AIDE_ACP_MCP_TOOL_EXPOSURE", value: "deferred-proxy" }] : []),
+            { name: "PLATY_ACP_MCP_ENDPOINT", value: endpoint },
+            { name: "PLATY_ACP_MCP_AUTHORIZATION", value: authorization },
+            ...(proxy ? [{ name: "PLATY_ACP_MCP_TOOL_EXPOSURE", value: "deferred-proxy" }] : []),
           ],
         },
       ];
@@ -1147,7 +1147,7 @@ describe("AcpRegistryAdapter", () => {
       const copilot = yield* inspectTransport({ agentId: "github-copilot-cli" });
       assert.deepEqual(copilot.initial.httpMcpServers, http("Bearer opened-token", "deferred"));
       assert.deepEqual(copilot.initial.acpMcpServers, [
-        { type: "acp", name: "aide", serverId: "aide" },
+        { type: "acp", name: "platy", serverId: "platy" },
       ]);
       assert.deepEqual(copilot.initial.mcpServers, stdio("Bearer opened-token", false));
       assert.deepEqual(
@@ -1156,12 +1156,12 @@ describe("AcpRegistryAdapter", () => {
       );
       assert.deepEqual(copilot.loadActivation?.mcpServers, stdio("Bearer rotated-token", false));
       assert.equal(
-        copilot.initial.processEnvironment?.AIDE_THREAD_ID,
+        copilot.initial.processEnvironment?.PLATY_THREAD_ID,
         "thread-acp-registry-mcp-transport",
       );
-      assert.equal(copilot.initial.processEnvironment?.AIDE_ACP_MCP_ENDPOINT, endpoint);
+      assert.equal(copilot.initial.processEnvironment?.PLATY_ACP_MCP_ENDPOINT, endpoint);
       assert.equal(
-        copilot.initial.processEnvironment?.AIDE_ACP_MCP_AUTHORIZATION,
+        copilot.initial.processEnvironment?.PLATY_ACP_MCP_AUTHORIZATION,
         "Bearer opened-token",
       );
 
@@ -1199,11 +1199,11 @@ describe("AcpRegistryAdapter", () => {
             type: "text",
             text:
               n === 1
-                ? aideAcpPromptWithInstructions({
+                ? platyAcpPromptWithInstructions({
                     prompt: "test prompt",
                     state: {
                       interactionMode: "default",
-                      hasAideMcp: false,
+                      hasPlatyMcp: false,
                       hasDeviceTools: false,
                       hasBrowserTools: false,
                     },
@@ -1478,8 +1478,8 @@ describe("AcpRegistryAdapter", () => {
           }),
         },
       });
-      const planMode = "aide interaction mode: Plan";
-      const defaultMode = "aide interaction mode: Default";
+      const planMode = "platy interaction mode: Plan";
+      const defaultMode = "platy interaction mode: Default";
       yield* reg.thread.turn("one");
       yield* reg.thread.turn("two", { runtimePolicy: { interactionMode: "plan" } });
       assert.include(prompts[0], defaultMode);
@@ -2381,7 +2381,7 @@ describe("AcpRegistryAdapter", () => {
           [
             "grandchild",
             u.term("nested-terminal", {
-              command: "/usr/bin/node /srv/aide/bin.ts acp-mcp-call orchestrator_capabilities {}",
+              command: "/usr/bin/node /srv/platy/bin.ts acp-mcp-call orchestrator_capabilities {}",
             }),
           ],
           ["grandchild", u.termChunk("nested-terminal", "{}\n")],
@@ -2444,7 +2444,7 @@ describe("AcpRegistryAdapter", () => {
                 i.type === "dynamic_tool" &&
                 i.nativeItemRef?.nativeId === "agent-1:session:grandchild:tool:terminal-tool" &&
                 i.threadId === resumedRow?.childThreadId &&
-                i.toolName === "aide.orchestrator_capabilities",
+                i.toolName === "platy.orchestrator_capabilities",
             ),
         );
         assert.isTrue(yield* reg.harness.session.hasPendingBackgroundWork!);
@@ -2927,7 +2927,7 @@ describe("AcpRegistryAdapter", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-reg-elicit-" });
+        const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-reg-elicit-" });
         const expectedResult =
           typeof fixture.expected === "function" ? fixture.expected(dir, path) : fixture.expected;
         let preparedAnswers = fixture.answers;

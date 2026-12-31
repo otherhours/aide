@@ -1,9 +1,9 @@
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2RunStatus } from "@aide/contracts/orchestrationV2";
+import type { RunId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@platy/contracts/orchestrationV2";
 import {
   backgroundWorkHoldsCompletion,
   monitorHoldsWakeCompletion,
-} from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@platy/shared/orchestrationV2PendingBackgroundWork";
 
 import { mSource, msg } from "gt-react";
 
@@ -12,7 +12,7 @@ import type { SidebarThreadSummary } from "../types";
 import {
   runOutcomeText,
   THREAD_STATUS_TEXT,
-} from "@aide/client-runtime/state/thread-activity-announcement";
+} from "@platy/client-runtime/state/thread-activity-announcement";
 
 export interface BackgroundThreadSnapshot {
   readonly key: string;

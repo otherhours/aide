@@ -1,18 +1,18 @@
-import type { EnvironmentId, ThreadId, RuntimeRequestId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { EnvironmentId, ThreadId, RuntimeRequestId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2RuntimeRequest,
   OrchestrationV2UserInputQuestion,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import type {
   ProviderApprovalFullAccessOverride,
   ProviderApprovalOption,
   ProviderApprovalPushHooks,
   ProviderApprovalDecision,
   ProviderRequestKind,
-} from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/providerPolicy";
 import * as Atom from "effect/reactivity/Atom";
 import { parseThreadKey, threadKey } from "./entities.ts";
 import {
@@ -65,7 +65,7 @@ export interface ThreadPendingApproval {
   readonly reason?: string;
   readonly fullAccessOverride?: ProviderApprovalFullAccessOverride;
   readonly appName?: string;
-  /** Set when aide itself asks to run a repository's push hooks; `detail` is the same in one sentence. */
+  /** Set when platy itself asks to run a repository's push hooks; `detail` is the same in one sentence. */
   readonly pushHooks?: ProviderApprovalPushHooks;
   readonly options?: ReadonlyArray<ProviderApprovalOption>;
   readonly responseCapability: "live" | "not_resumable";
@@ -331,7 +331,7 @@ export function fullAccessOverrideExplanation(
       )
     : resolve(
         msg(
-          "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. aide can't turn these off, so check the request and approve it if it's what you expect.",
+          "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. platy can't turn these off, so check the request and approve it if it's what you expect.",
         ),
       );
 }

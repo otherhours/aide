@@ -1,12 +1,12 @@
 import {
   trimOptionalString as trimmed,
   normalizeRefName,
-} from "@aide/source-control-core/server/pullRequestUtils";
+} from "@platy/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { GitRefName, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+import { GitRefName, TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestCheck,
@@ -15,8 +15,8 @@ import type {
   PullRequestMergeMethod,
   PullRequestMergeability,
   PullRequestState,
-} from "@aide/contracts/pullRequest";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
+} from "@platy/contracts/pullRequest";
+import { decodeJsonResult } from "@platy/shared/schemaJson";
 
 import { azureDevOpsPullRequestWebUrl } from "./azureDevOpsPullRequests.ts";
 

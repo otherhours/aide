@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type {
   PullRequestRefreshEvent,
   PullRequestRefreshScope,
   PullRequestRefreshSignal,
-} from "@aide/contracts/pullRequest";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/pullRequest";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -175,7 +175,7 @@ export class PullRequestRefreshes extends Context.Service<
       environmentId: EnvironmentId,
     ) => Stream.Stream<string, LinkedThreadRefreshError>;
   }
->()("@aide/client-runtime/state/pullRequestRefreshes") {}
+>()("@platy/client-runtime/state/pullRequestRefreshes") {}
 
 // Matches the atom TTL these subscriptions had before they were shared.
 const IDLE_TIME_TO_LIVE = "5 minutes";

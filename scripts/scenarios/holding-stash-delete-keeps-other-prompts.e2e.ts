@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "holding the stash delete shortcut removes only one prompt",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
-    await aide.open();
+  async ({ platy, app, screen, browser }) => {
+    await platy.project("demo");
+    await platy.open();
 
     const composer = screen.getByRole("textbox");
     await composer.fill("Keep this prompt");

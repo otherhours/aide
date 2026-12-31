@@ -1,17 +1,17 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import type { EasDeviceHostConfig } from "@aide/contracts/device";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import { ThreadId } from "@platy/contracts/baseSchemas";
+import type { EasDeviceHostConfig } from "@platy/contracts/device";
+import { SecretProviderId } from "@platy/contracts/secretReference";
+import * as SecretResolver from "@platy/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Scope from "effect/Scope";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
@@ -87,10 +87,10 @@ const fakeExpo = (
       expect(request.headers.authorization).toBe("Bearer expo-token");
       const operation = /(?:query|mutation) (\w+)/.exec(body.query)?.[1] ?? "unknown";
       calls.push({ operation, variables: body.variables });
-      if (operation === "AideCreateEasSimulatorSession") {
+      if (operation === "PlatyCreateEasSimulatorSession") {
         createdName = body.variables.input?.name ?? "";
       }
-      if (operation === "AideStopEasSimulatorSession" && options.failStop?.()) {
+      if (operation === "PlatyStopEasSimulatorSession" && options.failStop?.()) {
         return HttpClientResponse.fromWeb(request, new Response("bad gateway", { status: 502 }));
       }
       // The account's feature gate is off, as for an Expo admin whom the create still admits.
@@ -112,9 +112,9 @@ const fakeExpo = (
         );
       }
       const data =
-        operation === "AideCreateEasSimulatorSession"
+        operation === "PlatyCreateEasSimulatorSession"
           ? { deviceRunSession: { createDeviceRunSession: { id: `session-${++created}` } } }
-          : operation === "AideActiveEasSimulatorSessions"
+          : operation === "PlatyActiveEasSimulatorSessions"
             ? {
                 app: {
                   byId: {
@@ -125,7 +125,7 @@ const fakeExpo = (
                           node: {
                             id: "someone-else",
                             status: "IN_PROGRESS",
-                            name: "aide · Expo Simulators · 000000",
+                            name: "platy · Expo Simulators · 000000",
                           },
                         },
                       ],
@@ -133,7 +133,7 @@ const fakeExpo = (
                   },
                 },
               }
-            : operation === "AideEasSimulatorSession"
+            : operation === "PlatyEasSimulatorSession"
               ? {
                   deviceRunSessions: {
                     byId: {
@@ -158,7 +158,7 @@ const fakeExpo = (
     }),
   );
   const named = (operation: string) => calls.filter((call) => call.operation === operation);
-  const stopped = () => named("AideStopEasSimulatorSession").map((call) => call.variables.id);
+  const stopped = () => named("PlatyStopEasSimulatorSession").map((call) => call.variables.id);
   return { http, named, stopped, releases, previews };
 };
 
@@ -173,7 +173,7 @@ const makeSecretResolver = (values: Record<string, string> = {}) =>
 const layerWith = (secrets: Layer.Layer<SecretResolver.SecretResolver>) =>
   Layer.mergeAll(
     ProcessRunner.layer,
-    ServerConfig.layerTest(process.cwd(), { prefix: "aide-eas-host-" }),
+    ServerConfig.layerTest(process.cwd(), { prefix: "platy-eas-host-" }),
     secrets,
   ).pipe(Layer.provideMerge(NodeServices.layer));
 
@@ -203,7 +203,7 @@ describe("Expo Simulators host", () => {
       ]);
 
       expect(yield* ready.devices.boot(catalog[0]!)).toBe("session-1");
-      expect(expo.named("AideCreateEasSimulatorSession")[0]?.variables.input).toMatchObject({
+      expect(expo.named("PlatyCreateEasSimulatorSession")[0]?.variables.input).toMatchObject({
         appId: APP_ID,
         platform: "IOS",
         type: "AGENT_DEVICE",
@@ -240,7 +240,7 @@ describe("Expo Simulators host", () => {
       ).toBeNull();
 
       yield* Scope.close(scope, Exit.void);
-      expect(expo.named("AideStopEasSimulatorSession").map((call) => call.variables.id)).toEqual([
+      expect(expo.named("PlatyStopEasSimulatorSession").map((call) => call.variables.id)).toEqual([
         "session-1",
       ]);
     }).pipe(Effect.scoped, Effect.provide(layer)),
@@ -271,7 +271,7 @@ describe("Expo Simulators host", () => {
       const [catalogDevice] = (yield* ready.devices.list).devices;
       const failure = yield* ready.devices.boot(catalogDevice!).pipe(Effect.flip);
       expect(failure.message).toContain('secret provider "homelab"');
-      expect(expo.named("AideCreateEasSimulatorSession")).toHaveLength(0);
+      expect(expo.named("PlatyCreateEasSimulatorSession")).toHaveLength(0);
     }).pipe(Effect.scoped, Effect.provide(layer)),
   );
 
@@ -288,7 +288,7 @@ describe("Expo Simulators host", () => {
       const [ios, android] = (yield* ready.devices.list).devices;
       expect(yield* ready.devices.boot(ios!)).toBe("session-1");
       expect(yield* ready.devices.boot(android!)).toBe("session-2");
-      expect(expo.named("AideCreateEasSimulatorSession")[1]?.variables.input).toMatchObject({
+      expect(expo.named("PlatyCreateEasSimulatorSession")[1]?.variables.input).toMatchObject({
         platform: "ANDROID",
       });
       const running = (yield* ready.devices.list).devices.find(
@@ -335,7 +335,7 @@ describe("Expo Simulators host", () => {
       expect(refused.message).toBe(
         "Expo Simulators is unavailable: Expo Simulators is limited to 1 running session. Close one in the Device panel first.",
       );
-      expect(expo.named("AideCreateEasSimulatorSession")).toHaveLength(1);
+      expect(expo.named("PlatyCreateEasSimulatorSession")).toHaveLength(1);
     }).pipe(Effect.scoped, Effect.provide(layer)),
   );
 

@@ -1,25 +1,25 @@
 import { useMessages, msg } from "gt-react";
 
-import { ConnectionBlockedError, ConnectionTransientError } from "@aide/client-runtime/connection";
-import { EnvironmentRpcUnavailableError } from "@aide/client-runtime/rpc";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { ConnectionBlockedError, ConnectionTransientError } from "@platy/client-runtime/connection";
+import { EnvironmentRpcUnavailableError } from "@platy/client-runtime/rpc";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import {
   type AttachmentAddition,
   beginAttachmentAddition,
   endAttachmentAddition,
   isSameAttachmentFile,
-} from "@aide/client-runtime/state/attachments";
+} from "@platy/client-runtime/state/attachments";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import type { RefObject } from "react";
 import type { ChatComposerProps } from "./ChatComposer";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-} from "@aide/contracts/chatAttachment";
-import type { ComposerContextRecord } from "@aide/contracts/composerContext";
-import type { ComposerContextClipboardFragment } from "@aide/contracts/composerContextClipboard";
+} from "@platy/contracts/chatAttachment";
+import type { ComposerContextRecord } from "@platy/contracts/composerContext";
+import type { ComposerContextClipboardFragment } from "@platy/contracts/composerContextClipboard";
 import {
   type ComposerFileAttachment,
   type ComposerImageAttachment,
@@ -55,7 +55,7 @@ import {
 import {
   collectInlineContextIds,
   formatInlineContextReference,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@platy/client-runtime/composer-editor/inline-context-references";
 import { elementContextToPreviewAnnotation } from "../../lib/elementContext";
 import { orchestrationEnvironment } from "~/state/orchestration";
 import { pendingDraftWork } from "./pendingDraftWork";
@@ -71,7 +71,7 @@ import { resolveAssetUrl } from "~/assets/assetUrls";
 import {
   replaceComposerContextReferences,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextReferences";
 import { toastManager } from "../ui/toast";
 import {
   type ComposerDraftContextRecords,

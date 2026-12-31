@@ -3,9 +3,9 @@ import type {
   IssueAssigneeCandidate,
   IssueDetail,
   IssueLabelCandidate,
-} from "@aide/contracts/issue";
-import { foldSearchText } from "@aide/shared/path";
-import { foldPullRequestCompletionSearch } from "@aide/shared/pullRequestComposerTrigger";
+} from "@platy/contracts/issue";
+import { foldSearchText } from "@platy/shared/path";
+import { foldPullRequestCompletionSearch } from "@platy/shared/pullRequestComposerTrigger";
 
 import {
   isSelected,

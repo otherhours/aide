@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import { parseScopedProjectKey, scopedProjectKey } from "@aide/client-runtime/environment";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { ProjectCloneSnapshot } from "@aide/contracts/projectClone";
+import { parseScopedProjectKey, scopedProjectKey } from "@platy/client-runtime/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
+import type { ProjectCloneSnapshot } from "@platy/contracts/projectClone";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { create } from "zustand";

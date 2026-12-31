@@ -1,4 +1,4 @@
-import type { DesktopUpdateState } from "@aide/contracts/ipc";
+import type { DesktopUpdateState } from "@platy/contracts/ipc";
 import { expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

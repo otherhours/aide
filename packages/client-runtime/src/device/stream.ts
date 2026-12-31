@@ -10,7 +10,7 @@ import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";
 import { createCanvasFrameSink, type DeviceFrameSink } from "./frame.ts";
 import { type DeviceHubAccess, withDeviceHubQuery } from "./hubAccess.ts";
-import type { DevicePlatform } from "@aide/contracts/device";
+import type { DevicePlatform } from "@platy/contracts/device";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

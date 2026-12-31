@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

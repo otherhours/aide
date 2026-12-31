@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { connectionStatusTitle } from "@aide/client-runtime/connection";
-import type { PeerLinkHealth } from "@aide/client-runtime/state/peerLinks";
-import { peerLinkStatusText } from "@aide/client-runtime/link-form";
-import { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { connectionStatusTitle } from "@platy/client-runtime/connection";
+import type { PeerLinkHealth } from "@platy/client-runtime/state/peerLinks";
+import { peerLinkStatusText } from "@platy/client-runtime/link-form";
+import { AuthMcpClientAccess } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages, plural, part, n } from "gt-react";
 import { ArrowRightIcon, ClockAlertIcon, PlusIcon, TriangleAlertIcon, XIcon } from "lucide-react";
@@ -39,7 +39,7 @@ import {
   isLinkEdge,
   linkNeedsAttention,
   linkTroubleRank,
-} from "@aide/client-runtime/environments-map";
+} from "@platy/client-runtime/environments-map";
 import { useForgetPeerLink } from "./LinkedEnvironmentsSettings";
 import { savedBackendStatus } from "./SavedEnvironmentRows";
 

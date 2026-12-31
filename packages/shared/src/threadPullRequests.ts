@@ -1,7 +1,7 @@
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/threadPullRequest";
 
 import { parseUrl } from "./url.ts";
 

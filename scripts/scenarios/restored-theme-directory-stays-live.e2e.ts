@@ -2,17 +2,17 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Appearance reflects new edits after the environment theme directory is restored",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("theme-directory");
-    const themes = `${AIDE_HOME}/userdata/themes`;
-    const previous = `${AIDE_HOME}/themes-before-restore`;
-    const restored = `${AIDE_HOME}/themes-to-restore`;
+  async ({ platy, app, screen }) => {
+    await platy.project("theme-directory");
+    const themes = `${PLATY_HOME}/userdata/themes`;
+    const previous = `${PLATY_HOME}/themes-before-restore`;
+    const restored = `${PLATY_HOME}/themes-to-restore`;
     const file = "restore-fixture.json";
     const contents = (name: string) =>
       JSON.stringify({
@@ -30,7 +30,7 @@ test(
       }),
     );
     try {
-      await aide.open("/settings/appearance");
+      await platy.open("/settings/appearance");
       await screen.getByRole("button", "Use Original Palette theme", { exact: true }).waitFor();
       await runPromise(
         Effect.gen(function* () {

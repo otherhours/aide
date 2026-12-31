@@ -17,7 +17,7 @@ import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
   type AuthGrantScope,
-} from "@aide/contracts/auth";
+} from "@platy/contracts/auth";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

@@ -1,7 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
-import { EnvironmentId, NodeId, ScheduledTaskId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { projectThreadAwarenessV2 } from "@aide/shared/agentAwareness";
+import { EnvironmentId, NodeId, ScheduledTaskId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { projectThreadAwarenessV2 } from "@platy/shared/agentAwareness";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
@@ -405,7 +405,7 @@ describe("Spec: Thread Lifecycle (Settle and Archive)", () => {
       Story.shell(t1, (shell) => {
         assert.deepEqual(shell.pendingBackgroundTasks, [
           {
-            taskId: "pull-request-watch:github.com/otherhours/aide#7",
+            taskId: "pull-request-watch:github.com/otherhours/platy#7",
             description: "Watching pull request #7",
             kind: "monitor",
             awaited: true,

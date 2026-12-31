@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ORCHESTRATION_V2_WS_METHODS } from "@aide/contracts/orchestrationV2";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ORCHESTRATION_V2_WS_METHODS } from "@platy/contracts/orchestrationV2";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import * as HostProcess from "@platy/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
@@ -90,7 +90,7 @@ const runServer = (
     );
     const stopped = JSON.parse(yield* fileSystem.readFileString(statePath));
     return { events, running, stopped };
-  }).pipe(Effect.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-health-" })));
+  }).pipe(Effect.provide(ServerConfig.layerTest(process.cwd(), { prefix: "platy-health-" })));
 
 it.layer(NodeServices.layer)("HealthTelemetry", (it) => {
   it.effect("reports an unclean exit only when the level was Full then and is Full now", () =>
@@ -177,8 +177,8 @@ it.layer(NodeServices.layer)("HealthTelemetry", (it) => {
 describe("tool names", () => {
   it("counts a name from the closed list, and any other name as other", () => {
     assert.equal(toolNameKey("Read"), "Read");
-    assert.equal(toolNameKey("mcp__aide__delegate_task"), "aide.delegate_task");
-    assert.equal(toolNameKey("aide-code.delegate_task"), "aide.delegate_task");
+    assert.equal(toolNameKey("mcp__platy__delegate_task"), "platy.delegate_task");
+    assert.equal(toolNameKey("platy-code.delegate_task"), "platy.delegate_task");
     for (const custom of ["mcp__acme-internal__deploy", "acme.deploy", "Run manage_task", null]) {
       assert.equal(toolNameKey(custom), "other");
     }

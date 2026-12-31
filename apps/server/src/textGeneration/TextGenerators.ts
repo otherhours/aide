@@ -1,5 +1,5 @@
-import { TextGenerationError } from "@aide/contracts/git";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { TextGenerationError } from "@platy/contracts/git";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   type ListTextGeneratorModelsInput,
   type ListTextGeneratorModelsResult,
@@ -7,9 +7,9 @@ import {
   type TextGeneratorModel,
   TextGeneratorError,
   textGeneratorForSelection,
-} from "@aide/contracts/settings";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+} from "@platy/contracts/settings";
+import * as TextGenerationOperations from "@platy/provider-core/server/textGenerationOperations";
+import * as SecretResolver from "@platy/secret-provider-core/server/SecretResolver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
@@ -39,7 +39,7 @@ export class TextGenerators extends Context.Service<
       input: ListTextGeneratorModelsInput,
     ) => Effect.Effect<ListTextGeneratorModelsResult, TextGeneratorError>;
   }
->()("aide/textGeneration/TextGenerators") {}
+>()("platy/textGeneration/TextGenerators") {}
 
 interface CachedModels {
   readonly config: TextGeneratorConfig;

@@ -1,8 +1,8 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
-import { groupIconFallbacks } from "@aide/client-runtime/state/project-grouping";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import { groupIconFallbacks } from "@platy/client-runtime/state/project-grouping";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@platy/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
 import { part, plural, T, useGT } from "gt-react";
 import { CheckIcon, FolderIcon, FolderPlusIcon, ListFilterIcon, SettingsIcon } from "lucide-react";
 import {

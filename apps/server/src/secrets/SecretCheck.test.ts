@@ -1,17 +1,17 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SecretProviderId, type SecretReference } from "@aide/contracts/secretReference";
-import type { ServerProvider } from "@aide/contracts/server";
-import { SecretProviderKind } from "@aide/contracts/settings";
-import { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
-import type { AnyProviderDriver, ProviderInstance } from "@aide/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
-import { defineSecretProviderDriver } from "@aide/secret-provider-core/server/driver";
-import { defineSecretProvider } from "@aide/secret-provider-core/shared/definition";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { SecretProviderId, type SecretReference } from "@platy/contracts/secretReference";
+import type { ServerProvider } from "@platy/contracts/server";
+import { SecretProviderKind } from "@platy/contracts/settings";
+import { SettingsSecretValue } from "@platy/contracts/settingsSecretValue";
+import type { AnyProviderDriver, ProviderInstance } from "@platy/provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@platy/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@platy/provider-core/server/ProviderLatestVersions";
+import * as SecretResolver from "@platy/secret-provider-core/server/SecretResolver";
+import { defineSecretProviderDriver } from "@platy/secret-provider-core/server/driver";
+import { defineSecretProvider } from "@platy/secret-provider-core/shared/definition";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
@@ -167,7 +167,7 @@ const setup = Effect.fn("SecretCheckTest.setup")(function* (
 });
 
 const layerTest = Layer.mergeAll(
-  ServerConfig.layerTest(process.cwd(), { prefix: "aide-secret-check-" }),
+  ServerConfig.layerTest(process.cwd(), { prefix: "platy-secret-check-" }),
   ModelManifest.layerTest,
   ProviderLatestVersions.layer,
   ServerSettings.layerTest(),

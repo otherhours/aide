@@ -1,5 +1,5 @@
-import { BearerConnectionTarget, SshConnectionTarget } from "@aide/client-runtime/connection";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { BearerConnectionTarget, SshConnectionTarget } from "@platy/client-runtime/connection";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { canFallbackLocalFileToPath, folderDropTarget } from "./folderDrop";

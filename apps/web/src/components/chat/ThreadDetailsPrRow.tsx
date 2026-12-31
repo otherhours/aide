@@ -1,5 +1,5 @@
-import { resolvePullRequestDetailChecks } from "@aide/client-runtime/pull-request-checks";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { resolvePullRequestDetailChecks } from "@platy/client-runtime/pull-request-checks";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
 import { T, useGT, useMessages, Var, select, plural, part as gtPart } from "gt-react";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
@@ -7,10 +7,10 @@ import { PullRequestChangeBreakdownRows } from "../pullRequest/PullRequestChange
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { preloadPullRequestDetailPanel } from "./rightPanelSurfacePreload";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { selectEnvironmentQueryData } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
+import { selectEnvironmentQueryData } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
 import {
   ArrowUpRightIcon,
   EyeIcon,
@@ -44,7 +44,7 @@ import {
   resolvePullRequestMergeMethod,
   resolveThreadPanelPullRequestAction,
 } from "../pullRequest/pullRequestDetail.logic";
-import { allowedPullRequestMergeMethods } from "@aide/client-runtime/pull-request-actions";
+import { allowedPullRequestMergeMethods } from "@platy/client-runtime/pull-request-actions";
 import { PullRequestChecksPopover } from "../pullRequest/PullRequestChecksPopover";
 import {
   pullRequestChecksState,

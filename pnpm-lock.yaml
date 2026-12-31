@@ -434,19 +434,19 @@ importers:
 
   apps/desktop:
     dependencies:
-      '@aide/client-runtime':
+      '@platy/client-runtime':
         specifier: workspace:*
         version: link:../../packages/client-runtime
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@aide/ssh':
+      '@platy/ssh':
         specifier: workspace:*
         version: link:../../packages/ssh
-      '@aide/tailscale':
+      '@platy/tailscale':
         specifier: workspace:*
         version: link:../../packages/tailscale
       '@clerk/electron':
@@ -537,73 +537,73 @@ importers:
 
   apps/server:
     dependencies:
-      '@aide/issue-tracker-jira':
+      '@platy/issue-tracker-jira':
         specifier: workspace:*
         version: link:../../packages/issue-tracker-jira
-      '@aide/issue-tracker-linear':
+      '@platy/issue-tracker-linear':
         specifier: workspace:*
         version: link:../../packages/issue-tracker-linear
-      '@aide/provider-acp':
+      '@platy/provider-acp':
         specifier: workspace:*
         version: link:../../packages/provider-acp
-      '@aide/provider-acp-registry':
+      '@platy/provider-acp-registry':
         specifier: workspace:*
         version: link:../../packages/provider-acp-registry
-      '@aide/provider-copilot':
+      '@platy/provider-copilot':
         specifier: workspace:*
         version: link:../../packages/provider-copilot
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../../packages/provider-core
-      '@aide/provider-cursor':
+      '@platy/provider-cursor':
         specifier: workspace:*
         version: link:../../packages/provider-cursor
-      '@aide/provider-fx':
+      '@platy/provider-fx':
         specifier: workspace:*
         version: link:../../packages/provider-fx
-      '@aide/provider-kiro':
+      '@platy/provider-kiro':
         specifier: workspace:*
         version: link:../../packages/provider-kiro
-      '@aide/provider-muse':
+      '@platy/provider-muse':
         specifier: workspace:*
         version: link:../../packages/provider-muse
-      '@aide/provider-opencode':
+      '@platy/provider-opencode':
         specifier: workspace:*
         version: link:../../packages/provider-opencode
-      '@aide/provider-pi':
+      '@platy/provider-pi':
         specifier: workspace:*
         version: link:../../packages/provider-pi
-      '@aide/source-control-azure-devops':
+      '@platy/source-control-azure-devops':
         specifier: workspace:*
         version: link:../../packages/source-control-azure-devops
-      '@aide/source-control-bitbucket':
+      '@platy/source-control-bitbucket':
         specifier: workspace:*
         version: link:../../packages/source-control-bitbucket
-      '@aide/source-control-bitbucket-data-center':
+      '@platy/source-control-bitbucket-data-center':
         specifier: workspace:*
         version: link:../../packages/source-control-bitbucket-data-center
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../../packages/source-control-core
-      '@aide/source-control-cursor-origin':
+      '@platy/source-control-cursor-origin':
         specifier: workspace:*
         version: link:../../packages/source-control-cursor-origin
-      '@aide/source-control-definitions':
+      '@platy/source-control-definitions':
         specifier: workspace:*
         version: link:../../packages/source-control-definitions
-      '@aide/source-control-forgejo':
+      '@platy/source-control-forgejo':
         specifier: workspace:*
         version: link:../../packages/source-control-forgejo
-      '@aide/source-control-gitcafe':
+      '@platy/source-control-gitcafe':
         specifier: workspace:*
         version: link:../../packages/source-control-gitcafe
-      '@aide/source-control-github':
+      '@platy/source-control-github':
         specifier: workspace:*
         version: link:../../packages/source-control-github
-      '@aide/source-control-gitlab':
+      '@platy/source-control-gitlab':
         specifier: workspace:*
         version: link:../../packages/source-control-gitlab
-      '@aide/source-control-tanstack-source':
+      '@platy/source-control-tanstack-source':
         specifier: workspace:*
         version: link:../../packages/source-control-tanstack-source
       '@anthropic-ai/claude-agent-sdk':
@@ -706,37 +706,37 @@ importers:
         specifier: ^4.6.5
         version: 4.6.7
     devDependencies:
-      '@aide/audio-cpp':
+      '@platy/audio-cpp':
         specifier: workspace:*
         version: link:../../packages/audio-cpp
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@aide/provider-testing':
+      '@platy/provider-testing':
         specifier: workspace:*
         version: link:../../packages/provider-testing
-      '@aide/secret-provider-core':
+      '@platy/secret-provider-core':
         specifier: workspace:*
         version: link:../../packages/secret-provider-core
-      '@aide/secret-provider-definitions':
+      '@platy/secret-provider-definitions':
         specifier: workspace:*
         version: link:../../packages/secret-provider-definitions
-      '@aide/secret-provider-onepassword':
+      '@platy/secret-provider-onepassword':
         specifier: workspace:*
         version: link:../../packages/secret-provider-onepassword
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@aide/source-control-testing':
+      '@platy/source-control-testing':
         specifier: workspace:*
         version: link:../../packages/source-control-testing
-      '@aide/ssh':
+      '@platy/ssh':
         specifier: workspace:*
         version: link:../../packages/ssh
-      '@aide/tailscale':
+      '@platy/tailscale':
         specifier: workspace:*
         version: link:../../packages/tailscale
-      '@aide/web':
+      '@platy/web':
         specifier: workspace:*
         version: link:../web
       '@effect/graphql-generator':
@@ -775,25 +775,25 @@ importers:
 
   apps/web:
     dependencies:
-      '@aide/client-runtime':
+      '@platy/client-runtime':
         specifier: workspace:*
         version: link:../../packages/client-runtime
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../../packages/provider-core
-      '@aide/secret-provider-definitions':
+      '@platy/secret-provider-definitions':
         specifier: workspace:*
         version: link:../../packages/secret-provider-definitions
-      '@aide/secret-provider-onepassword':
+      '@platy/secret-provider-onepassword':
         specifier: workspace:*
         version: link:../../packages/secret-provider-onepassword
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@aide/terminal-ghostty':
+      '@platy/terminal-ghostty':
         specifier: workspace:*
         version: link:../../packages/terminal-ghostty
       '@base-ui/react':
@@ -1043,13 +1043,13 @@ importers:
 
   evals:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../packages/contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../packages/provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../packages/shared
       '@effect/platform-node':
@@ -1069,7 +1069,7 @@ importers:
         specifier: 1.12.0
         version: 1.12.0(@types/node@24.12.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.28(typescript@6.0.3))(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(typescript@6.0.3)(yaml@2.9.0)
 
-  oxlint-plugin-aide:
+  oxlint-plugin-platy:
     dependencies:
       '@oxlint/plugins':
         specifier: ^1.63.0
@@ -1099,49 +1099,49 @@ importers:
 
   packages/client-runtime:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/issue-tracker-linear':
+      '@platy/issue-tracker-linear':
         specifier: workspace:*
         version: link:../issue-tracker-linear
-      '@aide/provider-acp-registry':
+      '@platy/provider-acp-registry':
         specifier: workspace:*
         version: link:../provider-acp-registry
-      '@aide/provider-copilot':
+      '@platy/provider-copilot':
         specifier: workspace:*
         version: link:../provider-copilot
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/provider-cursor':
+      '@platy/provider-cursor':
         specifier: workspace:*
         version: link:../provider-cursor
-      '@aide/provider-fx':
+      '@platy/provider-fx':
         specifier: workspace:*
         version: link:../provider-fx
-      '@aide/provider-kiro':
+      '@platy/provider-kiro':
         specifier: workspace:*
         version: link:../provider-kiro
-      '@aide/provider-muse':
+      '@platy/provider-muse':
         specifier: workspace:*
         version: link:../provider-muse
-      '@aide/provider-opencode':
+      '@platy/provider-opencode':
         specifier: workspace:*
         version: link:../provider-opencode
-      '@aide/provider-pi':
+      '@platy/provider-pi':
         specifier: workspace:*
         version: link:../provider-pi
-      '@aide/secret-provider-definitions':
+      '@platy/secret-provider-definitions':
         specifier: workspace:*
         version: link:../secret-provider-definitions
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
-      '@aide/source-control-definitions':
+      '@platy/source-control-definitions':
         specifier: workspace:*
         version: link:../source-control-definitions
       '@pierre/diffs':
@@ -1298,10 +1298,10 @@ importers:
 
   packages/issue-tracker-jira:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -1329,10 +1329,10 @@ importers:
 
   packages/issue-tracker-linear:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -1354,13 +1354,13 @@ importers:
 
   packages/provider-acp:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       diff:
@@ -1388,16 +1388,16 @@ importers:
 
   packages/provider-acp-registry:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-acp':
+      '@platy/provider-acp':
         specifier: workspace:*
         version: link:../provider-acp
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       '@noble/hashes':
@@ -1407,7 +1407,7 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/provider-testing':
+      '@platy/provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@effect/platform-node':
@@ -1428,16 +1428,16 @@ importers:
 
   packages/provider-copilot:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-acp':
+      '@platy/provider-acp':
         specifier: workspace:*
         version: link:../provider-acp
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       '@microsoft/copilot-sdk':
@@ -1447,7 +1447,7 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/provider-testing':
+      '@platy/provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@effect/vitest':
@@ -1462,10 +1462,10 @@ importers:
 
   packages/provider-core:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1487,13 +1487,13 @@ importers:
 
   packages/provider-cursor:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       '@cursor/sdk':
@@ -1509,7 +1509,7 @@ importers:
         specifier: ^2.9.0
         version: 2.9.0
     devDependencies:
-      '@aide/provider-testing':
+      '@platy/provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@effect/platform-node':
@@ -1527,16 +1527,16 @@ importers:
 
   packages/provider-fx:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-acp':
+      '@platy/provider-acp':
         specifier: workspace:*
         version: link:../provider-acp
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1561,16 +1561,16 @@ importers:
 
   packages/provider-kiro:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-acp':
+      '@platy/provider-acp':
         specifier: workspace:*
         version: link:../provider-acp
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1592,13 +1592,13 @@ importers:
 
   packages/provider-muse:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       '@muse-code/sdk':
@@ -1608,7 +1608,7 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/provider-testing':
+      '@platy/provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@effect/platform-node':
@@ -1626,13 +1626,13 @@ importers:
 
   packages/provider-opencode:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       '@opencode-ai/sdk':
@@ -1651,7 +1651,7 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/provider-testing':
+      '@platy/provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@effect/platform-node':
@@ -1669,20 +1669,20 @@ importers:
 
   packages/provider-pi:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/provider-testing':
+      '@platy/provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@earendil-works/pi-coding-agent':
@@ -1706,13 +1706,13 @@ importers:
 
   packages/provider-testing:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       '@effect/platform-node':
@@ -1734,7 +1734,7 @@ importers:
 
   packages/secret-provider-core:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
       effect:
@@ -1756,25 +1756,25 @@ importers:
 
   packages/secret-provider-definitions:
     dependencies:
-      '@aide/secret-provider-core':
+      '@platy/secret-provider-core':
         specifier: workspace:*
         version: link:../secret-provider-core
-      '@aide/secret-provider-onepassword':
+      '@platy/secret-provider-onepassword':
         specifier: workspace:*
         version: link:../secret-provider-onepassword
 
   packages/secret-provider-onepassword:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/secret-provider-core':
+      '@platy/secret-provider-core':
         specifier: workspace:*
         version: link:../secret-provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1796,7 +1796,7 @@ importers:
 
   packages/shared:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
       '@lezer/markdown':
@@ -1920,13 +1920,13 @@ importers:
 
   packages/source-control-azure-devops:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       diff:
@@ -1936,7 +1936,7 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/source-control-testing':
+      '@platy/source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@effect/platform-node':
@@ -1954,23 +1954,23 @@ importers:
 
   packages/source-control-bitbucket:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/source-control-testing':
+      '@platy/source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@effect/platform-node':
@@ -1988,26 +1988,26 @@ importers:
 
   packages/source-control-bitbucket-data-center:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-bitbucket':
+      '@platy/source-control-bitbucket':
         specifier: workspace:*
         version: link:../source-control-bitbucket
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/source-control-testing':
+      '@platy/source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@effect/platform-node':
@@ -2025,10 +2025,10 @@ importers:
 
   packages/source-control-core:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -2047,16 +2047,16 @@ importers:
 
   packages/source-control-cursor-origin:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       '@effect/platform-node':
@@ -2078,56 +2078,56 @@ importers:
 
   packages/source-control-definitions:
     dependencies:
-      '@aide/source-control-azure-devops':
+      '@platy/source-control-azure-devops':
         specifier: workspace:*
         version: link:../source-control-azure-devops
-      '@aide/source-control-bitbucket':
+      '@platy/source-control-bitbucket':
         specifier: workspace:*
         version: link:../source-control-bitbucket
-      '@aide/source-control-bitbucket-data-center':
+      '@platy/source-control-bitbucket-data-center':
         specifier: workspace:*
         version: link:../source-control-bitbucket-data-center
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
-      '@aide/source-control-cursor-origin':
+      '@platy/source-control-cursor-origin':
         specifier: workspace:*
         version: link:../source-control-cursor-origin
-      '@aide/source-control-forgejo':
+      '@platy/source-control-forgejo':
         specifier: workspace:*
         version: link:../source-control-forgejo
-      '@aide/source-control-gitcafe':
+      '@platy/source-control-gitcafe':
         specifier: workspace:*
         version: link:../source-control-gitcafe
-      '@aide/source-control-github':
+      '@platy/source-control-github':
         specifier: workspace:*
         version: link:../source-control-github
-      '@aide/source-control-gitlab':
+      '@platy/source-control-gitlab':
         specifier: workspace:*
         version: link:../source-control-gitlab
-      '@aide/source-control-tanstack-source':
+      '@platy/source-control-tanstack-source':
         specifier: workspace:*
         version: link:../source-control-tanstack-source
 
   packages/source-control-forgejo:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/source-control-testing':
+      '@platy/source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@effect/platform-node':
@@ -2145,23 +2145,23 @@ importers:
 
   packages/source-control-gitcafe:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/source-control-testing':
+      '@platy/source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@effect/vitest':
@@ -2176,16 +2176,16 @@ importers:
 
   packages/source-control-github:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/provider-core':
+      '@platy/provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       '@effect/platform-node':
@@ -2198,7 +2198,7 @@ importers:
         specifier: ^2.9.0
         version: 2.9.0
     devDependencies:
-      '@aide/source-control-testing':
+      '@platy/source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@effect/graphql-generator':
@@ -2216,20 +2216,20 @@ importers:
 
   packages/source-control-gitlab:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/source-control-testing':
+      '@platy/source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@effect/platform-node':
@@ -2247,20 +2247,20 @@ importers:
 
   packages/source-control-tanstack-source:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
     devDependencies:
-      '@aide/source-control-testing':
+      '@platy/source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@effect/vitest':
@@ -2275,13 +2275,13 @@ importers:
 
   packages/source-control-testing:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
-      '@aide/source-control-core':
+      '@platy/source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       '@effect/platform-node':
@@ -2297,10 +2297,10 @@ importers:
 
   packages/ssh:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -2322,10 +2322,10 @@ importers:
 
   packages/tailscale:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -2344,22 +2344,22 @@ importers:
 
   packages/terminal-ghostty:
     dependencies:
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../shared
 
   scripts:
     dependencies:
-      '@aide/contracts':
+      '@platy/contracts':
         specifier: workspace:*
         version: link:../packages/contracts
-      '@aide/provider-testing':
+      '@platy/provider-testing':
         specifier: workspace:*
         version: link:../packages/provider-testing
-      '@aide/shared':
+      '@platy/shared':
         specifier: workspace:*
         version: link:../packages/shared
-      '@aide/tailscale':
+      '@platy/tailscale':
         specifier: workspace:*
         version: link:../packages/tailscale
       '@e2e-dev/web':

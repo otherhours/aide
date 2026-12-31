@@ -6,9 +6,9 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { IssueTrackerKind } from "@aide/contracts/issue";
-import type { StandaloneIssueTrackerApi } from "@aide/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@aide/source-control-core/server/IssueTrackerHost";
+import { IssueTrackerKind } from "@platy/contracts/issue";
+import type { StandaloneIssueTrackerApi } from "@platy/source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@platy/source-control-core/server/IssueTrackerHost";
 
 import * as LinearApi from "./LinearApi.ts";
 import * as LinearIssueTracker from "./LinearIssueTracker.ts";
@@ -181,12 +181,12 @@ describe("LinearIssueTracker", () => {
   it.effect("lists a team's issues as summaries keyed by identifier", () =>
     Effect.gen(function* () {
       const { tracker, requests } = fakeLinear({
-        AideViewer: () => ({
+        PlatyViewer: () => ({
           viewer: JULIUS,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
-        AideIssues: (variables) => {
+        PlatyIssues: (variables) => {
           expect(variables.filter).toMatchObject({
             team: { key: { eq: "ENG" } },
             state: { type: { nin: ["completed", "canceled", "duplicate"] } },
@@ -247,7 +247,7 @@ describe("LinearIssueTracker", () => {
       // Linear's reset header is an absolute time in epoch milliseconds.
       const resetAt = 4_102_444_800_000;
       const limited = fakeLinear({
-        AideIssues: () =>
+        PlatyIssues: () =>
           new Response(JSON.stringify({ errors: [{ message: "Rate limited" }] }), {
             status: 429,
             headers: {
@@ -272,12 +272,12 @@ describe("LinearIssueTracker", () => {
   it.effect("reads an issue with its comments, reactions, history and linked pull requests", () =>
     Effect.gen(function* () {
       const { tracker } = fakeLinear({
-        AideViewer: () => ({
+        PlatyViewer: () => ({
           viewer: JULIUS,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
-        AideIssue: () => ({
+        PlatyIssue: () => ({
           issue: issue("ENG-7", {
             comments: {
               nodes: [
@@ -376,8 +376,8 @@ describe("LinearIssueTracker", () => {
       let limited = true;
       const deleted: unknown[] = [];
       const { tracker } = fakeLinear({
-        AideIssue: () => ({ issue: bareDetail("ENG-7") }),
-        AideIssueReactions: () => ({
+        PlatyIssue: () => ({ issue: bareDetail("ENG-7") }),
+        PlatyIssueReactions: () => ({
           issue: {
             reactions: [
               { id: "theirs", emoji: "rocket", user: THEO },
@@ -385,11 +385,11 @@ describe("LinearIssueTracker", () => {
             ],
           },
         }),
-        AideViewer: () =>
+        PlatyViewer: () =>
           limited
             ? new Response(null, { status: 429 })
             : { viewer: JULIUS, organization: { urlKey: "acme" }, teams: { nodes: [] } },
-        AideReactionDelete: ({ id }) => {
+        PlatyReactionDelete: ({ id }) => {
           deleted.push(id);
           return { reactionDelete: { success: true } };
         },
@@ -424,19 +424,19 @@ describe("LinearIssueTracker", () => {
       const pageInfo = { hasNextPage: false, endCursor: null };
       const updates: Array<unknown> = [];
       const { tracker } = fakeLinear({
-        AideViewer: () => ({
+        PlatyViewer: () => ({
           viewer: JULIUS,
           organization: { urlKey: "acme" },
           teams: { nodes: [] },
         }),
-        AideIssue: () => ({
+        PlatyIssue: () => ({
           issue: {
             ...bareDetail("ENG-7"),
             labels: { nodes: labels.slice(0, 50) },
             allLabels: { nodes: labels },
           },
         }),
-        AideTeam: () => ({
+        PlatyTeam: () => ({
           teams: {
             nodes: [
               {
@@ -455,7 +455,7 @@ describe("LinearIssueTracker", () => {
           },
           issueLabels: { nodes: [], pageInfo },
         }),
-        AideIssueUpdate: (variables) => {
+        PlatyIssueUpdate: (variables) => {
           updates.push(variables.input);
           return { issueUpdate: { success: true } };
         },
@@ -483,8 +483,8 @@ describe("LinearIssueTracker", () => {
       const updates: Array<unknown> = [];
       const { tracker, requests } = fakeLinear(
         {
-          AideIssue: (variables) => ({ issue: bareDetail(String(variables.id)) }),
-          AideTeam: () => ({
+          PlatyIssue: (variables) => ({ issue: bareDetail(String(variables.id)) }),
+          PlatyTeam: () => ({
             teams: {
               nodes: [
                 {
@@ -503,7 +503,7 @@ describe("LinearIssueTracker", () => {
             },
             issueLabels: { nodes: [], pageInfo },
           }),
-          AideIssueUpdate: (variables) => {
+          PlatyIssueUpdate: (variables) => {
             updates.push(variables.input);
             return { issueUpdate: { success: true } };
           },
@@ -511,9 +511,9 @@ describe("LinearIssueTracker", () => {
         "lin_api_stored",
         (operation) => {
           const started =
-            operation === "AideIssue"
+            operation === "PlatyIssue"
               ? issueStarted
-              : operation === "AideTeam"
+              : operation === "PlatyTeam"
                 ? teamStarted
                 : undefined;
           return started === undefined
@@ -547,7 +547,7 @@ describe("LinearIssueTracker", () => {
       const updates: Array<Record<string, unknown>> = [];
       const { tracker } = fakeLinear(
         {
-          AideIssueUpdate: (variables) => {
+          PlatyIssueUpdate: (variables) => {
             updates.push(variables);
             return { issueUpdate: { success: true } };
           },
@@ -561,8 +561,8 @@ describe("LinearIssueTracker", () => {
       expect(unauthenticated.reason).toBe("unauthenticated");
 
       const connected = fakeLinear({
-        AideIssue: (variables) => ({ issue: bareDetail(String(variables.id)) }),
-        AideIssueUpdate: (variables) => {
+        PlatyIssue: (variables) => ({ issue: bareDetail(String(variables.id)) }),
+        PlatyIssueUpdate: (variables) => {
           updates.push(variables);
           return { issueUpdate: { success: true } };
         },
@@ -582,7 +582,7 @@ describe("LinearIssueTracker", () => {
         { stateId: "st_canceled" },
         { stateId: "st_todo" },
       ]);
-      expect(connected.requests.map((request) => request.operation)).not.toContain("AideTeam");
+      expect(connected.requests.map((request) => request.operation)).not.toContain("PlatyTeam");
     }),
   );
 });

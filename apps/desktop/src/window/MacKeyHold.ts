@@ -13,7 +13,7 @@ let macKeyboard: Promise<MacKeyboard> | undefined;
 
 const loadMacKeyboard = (): Promise<MacKeyboard> =>
   (macKeyboard ??= import("ffi-rs").then(({ DataType, load, open }) => {
-    const library = "aide-macos-core-graphics";
+    const library = "platy-macos-core-graphics";
     open({ library, path: "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics" });
     return {
       isDown: (keyCode) =>

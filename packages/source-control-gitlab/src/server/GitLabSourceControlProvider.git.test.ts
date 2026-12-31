@@ -3,16 +3,16 @@ import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import type { GitCommandError } from "@aide/contracts/git";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { GitCommandError } from "@platy/contracts/git";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@platy/source-control-testing/TestSourceControlHost";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import * as GitLabSourceControlProvider from "./GitLabSourceControlProvider.ts";
@@ -171,7 +171,7 @@ const withRepository = <A, E>(
     const host = yield* SourceControlHost.SourceControlHost;
     const cwd = yield* Effect.acquireRelease(
       Effect.sync(() =>
-        NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-gitlab-template-")),
+        NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-gitlab-template-")),
       ),
       (directory) => Effect.sync(() => NodeFS.rmSync(directory, { recursive: true, force: true })),
     );

@@ -11,13 +11,13 @@ import {
   type IssueCapabilities,
   type IssueEvent,
   type IssueViewerPermissions,
-} from "@aide/contracts/issue";
+} from "@platy/contracts/issue";
 import {
   IssueTrackerError,
   type IssueInvolvementFilter,
   type IssueTrackerApi,
   type TrackerIssueSummary,
-} from "@aide/source-control-core/server/IssueTracker";
+} from "@platy/source-control-core/server/IssueTracker";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import {

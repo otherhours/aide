@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
-test("Thread search starts snippets with a whole emoji", WEB, async ({ aide, app, screen }) => {
-  const project = await aide.project("demo");
-  const thread = await aide.thread({ project, title: "Weekly notes", messages: ["Start"] });
-  await aide.open(thread);
+test("Thread search starts snippets with a whole emoji", WEB, async ({ platy, app, screen }) => {
+  const project = await platy.project("demo");
+  const thread = await platy.thread({ project, title: "Weekly notes", messages: ["Start"] });
+  await platy.open(thread);
 
   const composer = screen.getByRole("textbox");
   await composer.fill(`x${"👩‍💻".repeat(6)}--needlesample`);

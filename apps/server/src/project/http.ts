@@ -1,6 +1,6 @@
-import { AuthOrchestrationReadScope } from "@aide/contracts/auth";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
-import { requiredScopesForProjectMutation } from "@aide/contracts/settings";
+import { AuthOrchestrationReadScope } from "@platy/contracts/auth";
+import { EnvironmentHttpApi } from "@platy/contracts/environmentHttp";
+import { requiredScopesForProjectMutation } from "@platy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 

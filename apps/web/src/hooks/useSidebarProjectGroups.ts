@@ -2,15 +2,15 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import { filterVisibleThreadListThreads } from "@aide/client-runtime/state/thread-list";
+} from "@platy/client-runtime/state/project-grouping";
+import { filterVisibleThreadListThreads } from "@platy/client-runtime/state/thread-list";
 import {
   getThreadSortTimestamp,
   toSortableTimestamp,
-} from "@aide/client-runtime/state/thread-sort";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { SidebarProjectSortOrder } from "@aide/contracts/settings";
+} from "@platy/client-runtime/state/thread-sort";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
+import type { SidebarProjectSortOrder } from "@platy/contracts/settings";
 import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react";
 

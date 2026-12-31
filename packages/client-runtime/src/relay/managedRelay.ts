@@ -31,11 +31,11 @@ import {
   RelayUnregisterDeviceEndpoint,
   type RelayHostRequest,
   type RelayHostRequestId,
-} from "@aide/contracts/relay";
-import { encodeOAuthScope, oauthScopeSetEquals } from "@aide/shared/oauthScope";
-import { decodeRelayJwt } from "@aide/shared/relayJwt";
-import { withRelayClientTracing } from "@aide/shared/relayTracing";
-import { normalizeSecureRelayUrl } from "@aide/shared/relayUrl";
+} from "@platy/contracts/relay";
+import { encodeOAuthScope, oauthScopeSetEquals } from "@platy/shared/oauthScope";
+import { decodeRelayJwt } from "@platy/shared/relayJwt";
+import { withRelayClientTracing } from "@platy/shared/relayTracing";
+import { normalizeSecureRelayUrl } from "@platy/shared/relayUrl";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -345,7 +345,7 @@ export class ManagedRelayDpopSigner extends Context.Service<
       input: ManagedRelayDpopProofInput,
     ) => Effect.Effect<string, ManagedRelayDpopProofCreationError>;
   }
->()("@aide/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
+>()("@platy/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
 
 const MANAGED_RELAY_REQUEST_TIMEOUT_MS = 10_000;
 
@@ -443,7 +443,7 @@ export class ManagedRelayClient extends Context.Service<
     }) => Effect.Effect<RelayAgentActivitySnapshotResponse, ManagedRelayClientError>;
     readonly resetTokenCache: Effect.Effect<void>;
   }
->()("@aide/client-runtime/relay/managedRelay/ManagedRelayClient") {}
+>()("@platy/client-runtime/relay/managedRelay/ManagedRelayClient") {}
 
 const isRelayProtectedError = Schema.is(RelayProtectedError);
 

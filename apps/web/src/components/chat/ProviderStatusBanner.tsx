@@ -1,10 +1,10 @@
-import { isProviderCheckPending } from "@aide/client-runtime/state/provider-instance-display";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { isProviderCheckPending } from "@platy/client-runtime/state/provider-instance-display";
+import { AuthProvidersManageScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { isPersonalDriverAllowed } from "../../lib/personalAllowlist";
-import { isManagedDriverAllowed } from "@aide/contracts/managedPolicy";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { isManagedDriverAllowed } from "@platy/contracts/managedPolicy";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { mSource, msg, T, useGT, useMessages } from "gt-react";

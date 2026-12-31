@@ -360,7 +360,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "aide-hyprland-snap-shot"
+name = "platy-hyprland-snap-shot"
 version = "0.1.0"
 dependencies = [
  "bitflags",

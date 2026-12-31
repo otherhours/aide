@@ -1,4 +1,4 @@
-import { managedRelaySessionAtom } from "@aide/client-runtime/relay";
+import { managedRelaySessionAtom } from "@platy/client-runtime/relay";
 import * as Effect from "effect/Effect";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 

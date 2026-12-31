@@ -2,11 +2,11 @@ import { create } from "zustand";
 import {
   readSearchQueryHistory,
   rememberSearchQuery,
-} from "@aide/client-runtime/search-query-history";
+} from "@platy/client-runtime/search-query-history";
 
 import { subscribeLocalStorageKey } from "./hooks/useLocalStorage";
 
-const STORAGE_KEY = "aide:thread-search-history:v1";
+const STORAGE_KEY = "platy:thread-search-history:v1";
 let lastStoredValue: string | null | undefined;
 
 function readQueries(fallback: ReadonlyArray<string>): ReadonlyArray<string> {

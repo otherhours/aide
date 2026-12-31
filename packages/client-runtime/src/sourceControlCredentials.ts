@@ -1,5 +1,5 @@
-import type { SecretReference } from "@aide/contracts/secretReference";
-import type { ServerSettings, ServerSettingsPatch } from "@aide/contracts/settings";
+import type { SecretReference } from "@platy/contracts/secretReference";
+import type { ServerSettings, ServerSettingsPatch } from "@platy/contracts/settings";
 
 type Settings = Pick<ServerSettings, "sourceControlHosts">;
 type CredentialPatch = (latest: Settings) => ServerSettingsPatch;

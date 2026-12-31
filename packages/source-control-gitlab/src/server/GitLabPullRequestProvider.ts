@@ -1,13 +1,13 @@
-import { removeAgentCredits } from "@aide/source-control-core/server/mergeMessage";
+import { removeAgentCredits } from "@platy/source-control-core/server/mergeMessage";
 import type {
   PullRequestActor,
   PullRequestCapabilities,
   PullRequestReaction,
   PullRequestThreadComment,
   PullRequestViewerPermissions,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { VcsProcessExitError } from "@aide/contracts/vcs";
+} from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import { VcsProcessExitError } from "@platy/contracts/vcs";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -22,7 +22,7 @@ import {
   type ProviderChangeRequestActivity,
   type ProviderChangeRequestDetail,
   type PullRequestProviderApi,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@platy/source-control-core/server/PullRequestProvider";
 import { definition } from "../shared/definition.ts";
 
 const CAPABILITIES: PullRequestCapabilities = {

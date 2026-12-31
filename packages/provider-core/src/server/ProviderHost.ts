@@ -1,7 +1,7 @@
-import type { BackgroundScope } from "@aide/contracts/background";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { ServerSettings, ServerSettingsError } from "@aide/contracts/settings";
+import type { BackgroundScope } from "@platy/contracts/background";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import type { ServerSettings, ServerSettingsError } from "@platy/contracts/settings";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
@@ -22,7 +22,7 @@ export interface ProviderHostPaths {
 
 export interface ProviderCredentials {
   /** Instances whose bindings are equal share these credentials. */
-  readonly binding: { readonly owner: "aide"; readonly key: string };
+  readonly binding: { readonly owner: "platy"; readonly key: string };
   readonly get: Effect.Effect<Option.Option<Uint8Array>, ProviderCredentialError>;
   readonly set: (credentials: Uint8Array) => Effect.Effect<void, ProviderCredentialError>;
   readonly remove: Effect.Effect<void, ProviderCredentialError>;
@@ -57,7 +57,7 @@ export class ProviderHost extends Context.Service<
     readonly resolveExtractedTextPath?: (path: string) => Effect.Effect<string | undefined>;
     /**
      * Counts a running agent for local server discovery, so listeners carrying its
-     * AIDE_THREAD_ID show under its thread. Call the returned function when it stops.
+     * PLATY_THREAD_ID show under its thread. Call the returned function when it stops.
      */
     readonly trackAgent?: () => () => void;
     readonly credentials: (
@@ -67,4 +67,4 @@ export class ProviderHost extends Context.Service<
     /** A driver declares its minimum version in the policy and asks here, not in a constant. */
     readonly compatibility: ProviderCompatibilityLookup;
   }
->()("@aide/provider-core/server/ProviderHost") {}
+>()("@platy/provider-core/server/ProviderHost") {}

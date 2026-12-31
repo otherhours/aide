@@ -1,12 +1,12 @@
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
 import {
   isCompactionCommandMessage,
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
-} from "@aide/contracts/orchestrationV2";
-import { assistantCitationsToPlainText } from "@aide/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@aide/shared/composerContextReferences";
-import { voiceMessageDuration } from "@aide/shared/speech";
+} from "@platy/contracts/orchestrationV2";
+import { assistantCitationsToPlainText } from "@platy/shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@platy/shared/composerContextReferences";
+import { voiceMessageDuration } from "@platy/shared/speech";
 
 export type ThreadTitleMessage = {
   readonly role: "user" | "assistant" | "system" | "reasoning";

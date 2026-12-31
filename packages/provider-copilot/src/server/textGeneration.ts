@@ -1,7 +1,7 @@
-import { TextGenerationError } from "@aide/contracts/git";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
-import { AgentScope } from "@aide/shared/AgentScope";
+import { TextGenerationError } from "@platy/contracts/git";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import * as TextGenerationOperations from "@platy/provider-core/server/textGenerationOperations";
+import { AgentScope } from "@platy/shared/AgentScope";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

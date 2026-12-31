@@ -3,13 +3,13 @@ import type {
   ServerProviderResetCredits,
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@aide/contracts/providerUsageLimits";
+} from "@platy/contracts/providerUsageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import type * as CodexErrors from "effect-codex-app-server/errors";
 
-import { clampPercent, makeUsageLimits } from "@aide/provider-core/server/usageLimits";
-import { planUsageWindows } from "@aide/shared/usageLimits";
+import { clampPercent, makeUsageLimits } from "@platy/provider-core/server/usageLimits";
+import { planUsageWindows } from "@platy/shared/usageLimits";
 
 interface CodexRateLimitWindow {
   readonly usedPercent: number;

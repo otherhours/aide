@@ -1,12 +1,12 @@
 import { T, Var, msg, useGT, useMessages, type Msg } from "gt-react";
 import { textDirection } from "~/textDirection";
-import { runStopReasonLabel } from "@aide/client-runtime/contract-labels";
+import { runStopReasonLabel } from "@platy/client-runtime/contract-labels";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { AgentElapsed } from "./AgentElapsed";
-import { projectedSubagentsToRuntime } from "@aide/client-runtime/state/subagentRuntime";
+import { projectedSubagentsToRuntime } from "@platy/client-runtime/state/subagentRuntime";
 import { use, type ReactNode } from "react";
 import { useThreadShell, useProject } from "../../state/entities";
-import type { SideThreadOpenIntent } from "@aide/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@platy/client-runtime/side-thread";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useLinkedThreadOpener } from "../../state/linkedThreadView";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
@@ -14,7 +14,7 @@ import { BACKGROUND_WORK_TOOLTIP } from "./threadDetailsPanelStyles";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
-import { scopeThreadRef, scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef, scopeProjectRef } from "@platy/client-runtime/environment";
 import { environmentThreadDetails } from "../../state/threads";
 import {
   EMPTY_SERVER_PROVIDERS,
@@ -32,13 +32,13 @@ import {
   type HandoffEndpoints,
   type HandoffTimelineRun,
   resolveModelSwitchLabel,
-} from "@aide/client-runtime/handoff";
+} from "@platy/client-runtime/handoff";
 import {
   formatSubagentDisplayTitle,
   subagentCardDetail,
-} from "@aide/client-runtime/state/subagent-display";
-import type { ThreadId, EnvironmentId, NodeId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/state/subagent-display";
+import type { ThreadId, EnvironmentId, NodeId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   OrchestrationV2ModelSwitch,
   OrchestrationV2Notification,
@@ -46,10 +46,10 @@ import type {
   OrchestrationV2TurnItem,
   OrchestrationV2RemoteTaskChild,
   OrchestrationV2Subagent,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, type ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { TimestampFormat } from "@aide/contracts/settings";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, type ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { TimestampFormat } from "@platy/contracts/settings";
 import {
   BotIcon,
   CheckIcon,
@@ -82,9 +82,9 @@ import { TimelineSystemDivider } from "./TimelineSystemDivider";
 import { subagentResumedSince } from "./V2LifecycleRow.logic";
 import { Button, InlineButton } from "../ui/button";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { AideWordmark } from "../AideWordmark";
+import { PlatyWordmark } from "../PlatyWordmark";
 
-export type { HandoffTimelineRun } from "@aide/client-runtime/handoff";
+export type { HandoffTimelineRun } from "@platy/client-runtime/handoff";
 
 export function V2LifecycleRow(props: {
   readonly item: OrchestrationV2TurnItem;
@@ -191,7 +191,7 @@ export function V2LifecycleRow(props: {
     return (
       <WorkLogRow
         data-v2-item-type={item.type}
-        icon={<AideWordmark className="size-4 text-icon-muted" aria-hidden />}
+        icon={<PlatyWordmark className="size-4 text-icon-muted" aria-hidden />}
         label={
           item.title ? (
             <T>

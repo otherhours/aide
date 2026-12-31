@@ -1,28 +1,28 @@
 import { makeForegroundWorkTracker } from "../orchestration-v2/foregroundWork.ts";
 import type { AgentAwarenessThread } from "../orchestration-v2/ProjectionStore.ts";
-import { ThreadId, type EnvironmentId } from "@aide/contracts/baseSchemas";
+import { ThreadId, type EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   isListedThreadLineage,
   type OrchestrationV2DomainEvent,
-} from "@aide/contracts/orchestrationV2";
-import type { Project } from "@aide/contracts/project";
+} from "@platy/contracts/orchestrationV2";
+import type { Project } from "@platy/contracts/project";
 import {
   RelayApi,
   RelayAgentActivityPublishRateLimitedError,
   RelayAuthInvalidError,
   type RelayAgentActivityPublishProofPayload,
   type RelayAgentActivityState,
-} from "@aide/contracts/relay";
+} from "@platy/contracts/relay";
 import {
   type SubagentRequestAwareness,
   projectThreadAwarenessV2,
   subagentUserWait,
   turnItemCanChangeUserWait,
-} from "@aide/shared/agentAwareness";
-import { turnItemUpdateCanEndBackgroundWork } from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { makeDrainableWorker } from "@aide/shared/DrainableWorker";
-import { withRelayClientTracing } from "@aide/shared/relayTracing";
-import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@aide/shared/relayJwt";
+} from "@platy/shared/agentAwareness";
+import { turnItemUpdateCanEndBackgroundWork } from "@platy/shared/orchestrationV2PendingBackgroundWork";
+import { makeDrainableWorker } from "@platy/shared/DrainableWorker";
+import { withRelayClientTracing } from "@platy/shared/relayTracing";
+import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@platy/shared/relayJwt";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -68,7 +68,7 @@ export class AgentAwarenessRelay extends Context.Service<
     readonly forgetLink: Effect.Effect<void>;
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
   }
->()("aide/relay/AgentAwarenessRelay") {}
+>()("platy/relay/AgentAwarenessRelay") {}
 
 function eventThreadId(event: OrchestrationV2DomainEvent): ThreadId {
   return event.threadId;
@@ -294,7 +294,7 @@ const makePublishProof = Effect.fn("makePublishProof")(function* (input: {
   const now = yield* DateTime.now;
   const expiresAt = DateTime.add(now, { minutes: 5 });
   const payload = {
-    iss: `aide-env:${input.environmentId}`,
+    iss: `platy-env:${input.environmentId}`,
     aud: normalizeRelayIssuer(input.relayIssuer),
     sub: input.environmentId,
     jti: input.jti,
@@ -1129,7 +1129,7 @@ export const makeWithSource = Effect.fn("AgentAwarenessRelay.makeWithSource")(fu
   });
 
   // Many environments never link, so while unlinked the retry backs off from 5
-  // s to 60 s. A linked environment keeps the 5 s retry, because `aide connect
+  // s to 60 s. A linked environment keeps the 5 s retry, because `platy connect
   // publish` can turn publishing on from another process. Keep this untraced:
   // an unlinked environment can retry for the lifetime of the process.
   const publishActiveThreadsWhenConfigured = Effect.fnUntraced(function* (

@@ -1,6 +1,6 @@
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { UsageProviderKind } from "@aide/contracts/usage";
+import { PROVIDER_DISPLAY_NAMES } from "@platy/contracts/model";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { UsageProviderKind } from "@platy/contracts/usage";
 
 import type { UsageMetric } from "./usageShortcuts";
 

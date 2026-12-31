@@ -4,9 +4,9 @@ import type {
   PullRequestCheck,
   PullRequestReaction,
   PullRequestViewerPermissions,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { removeAgentCredits } from "@aide/source-control-core/server/mergeMessage";
+} from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import { removeAgentCredits } from "@platy/source-control-core/server/mergeMessage";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
@@ -14,7 +14,7 @@ import * as Exit from "effect/Exit";
 import * as Hash from "effect/Hash";
 import * as Effect from "effect/Effect";
 
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubPullRequestApi from "./GitHubPullRequestApi.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
@@ -25,7 +25,7 @@ import {
   type ProviderChangeRequestDetail,
   type PullRequestProviderApi,
   type ProviderRepositoryRef,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@platy/source-control-core/server/PullRequestProvider";
 import { reviewBody, toMergeability, workflowRunIdOf } from "./gitHubPullRequestJson.ts";
 import * as Arr from "effect/Array";
 import type {

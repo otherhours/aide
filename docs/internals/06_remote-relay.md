@@ -51,7 +51,7 @@ Deployment and Clerk configuration live in the [Connect setup runbook](../operat
 
   Older builds never fetch manifests: from step 3 they reject every relay token, so remote relay
   stops working for them. Updating fixes that on its own, because the updated server follows the
-  manifests from the key it pinned. Otherwise the user must relink (`aide connect link`), which pins
+  manifests from the key it pinned. Otherwise the user must relink (`platy connect link`), which pins
   the relay's current key. Relinking does not help once the relay signs only with a post-quantum
   key, since those builds can pin only an Ed25519 one, so they must update.
 
@@ -113,7 +113,7 @@ Deployment and Clerk configuration live in the [Connect setup runbook](../operat
   only the tailnet: a provider can put other customers on the VM's private network, and not every
   provider answers the metadata check that recognizes a cloud. The server's own host
   stays loopback: session cookies, pairing URLs, and the auth policy follow that value, so widening
-  it instead would sign browsers out. An explicit `AIDE_HOST` turns this off; `AIDE_LAN=false`
+  it instead would sign browsers out. An explicit `PLATY_HOST` turns this off; `PLATY_LAN=false`
   does not, because every new service is installed with it.
 - **Anti-hijack and anti-SSRF rules.** Managed tunnels expose only the server's own loopback HTTP
   origin (ignoring caller-supplied origins). The relay refuses to relink an active environment ID
@@ -143,7 +143,7 @@ Deployment and Clerk configuration live in the [Connect setup runbook](../operat
 
 ## Host requests
 
-`aide connect --for <email>` lets a host wait for approval after the CLI exits. The usual device
+`platy connect --for <email>` lets a host wait for approval after the CLI exits. The usual device
 grant expires too soon for unattended setup and would sign the host into the account.
 
 The relay matches a verified account address and binds approval to the host key the user saw.

@@ -1,7 +1,7 @@
 import {
   codexFeedbackNotice,
   type CodexFeedbackSubmission,
-} from "@aide/client-runtime/state/threads";
+} from "@platy/client-runtime/state/threads";
 import { mSource, msg } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 

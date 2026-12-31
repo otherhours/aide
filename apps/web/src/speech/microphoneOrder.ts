@@ -1,4 +1,4 @@
-import type { ClientSettings, VoiceMicrophoneEntry } from "@aide/contracts/settings";
+import type { ClientSettings, VoiceMicrophoneEntry } from "@platy/contracts/settings";
 
 import type { BrowserMicrophone } from "./browserMicrophones";
 

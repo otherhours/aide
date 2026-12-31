@@ -6,12 +6,12 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { IssueTemplateList } from "@aide/contracts/issue";
+import { IssueTemplateList } from "@platy/contracts/issue";
 import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubRest from "./GitHubRest.ts";
 import * as GitHubQuota from "./GitHubQuota.ts";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import * as GitHubIssueTracker from "./GitHubIssueTracker.ts";
 
 const DETAIL_RESPONSE = JSON.stringify({

@@ -520,7 +520,7 @@ test("resolves wire and client wire artifacts without selecting unused server ba
       },
     },
     context: {
-      repo: { owner: "pingdotgg", repo: "aide" },
+      repo: { owner: "pingdotgg", repo: "platy" },
       payload: {
         workflow_run: {
           id: 2,
@@ -561,7 +561,7 @@ test("preserves a fuller same-SHA comment when a partial rerun produces fewer or
           {
             id: 9,
             user: { login: "github-actions[bot]" },
-            body: `<!-- aide-thread-transfer-report -->\n<!-- aide-thread-transfer-result-sha:${sha} -->\n<!-- aide-thread-transfer-coverage:${sha}:${existingBits} -->`,
+            body: `<!-- platy-thread-transfer-report -->\n<!-- platy-thread-transfer-result-sha:${sha} -->\n<!-- platy-thread-transfer-coverage:${sha}:${existingBits} -->`,
           },
         ],
         rest: {
@@ -579,7 +579,7 @@ test("preserves a fuller same-SHA comment when a partial rerun produces fewer or
           },
         },
       },
-      { repo: { owner: "pingdotgg", repo: "aide" } },
+      { repo: { owner: "pingdotgg", repo: "platy" } },
       { info: () => {} },
       5350,
       sha,

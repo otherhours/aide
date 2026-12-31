@@ -1,7 +1,7 @@
-import { MessageId, ProviderThreadId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2Notification } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { Quiescence } from "@aide/shared/Quiescence";
+import { MessageId, ProviderThreadId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2Notification } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import { Quiescence } from "@platy/shared/Quiescence";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -50,7 +50,7 @@ export class ProviderContinuationRequests extends Context.Reference<{
   readonly track?: (threadId: ThreadId) => () => void;
   /** Ends when the next run on its way for the thread settles. Undefined when there is none. */
   readonly settled?: (threadId: ThreadId) => Effect.Effect<void> | undefined;
-}>("@aide/provider-core/server/ProviderContinuationRequests", {
+}>("@platy/provider-core/server/ProviderContinuationRequests", {
   defaultValue: () => ({ offer: () => Effect.void, take: Effect.never }),
 }) {}
 

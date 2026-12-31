@@ -11,14 +11,14 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { Project } from "@aide/contracts/project";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { RelayAgentActivityState } from "@aide/contracts/relay";
+} from "@platy/contracts/orchestrationV2";
+import type { Project } from "@platy/contracts/project";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { RelayAgentActivityState } from "@platy/contracts/relay";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -177,7 +177,7 @@ const makeTestRelay = Effect.fnUntraced(function* (
   const layerPlatform = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer);
   const configContext = yield* Layer.build(
     ServerConfig.layerTest(process.cwd(), {
-      prefix: "aide-agent-awareness-relay-test-",
+      prefix: "platy-agent-awareness-relay-test-",
     }).pipe(Layer.provide(NodeServices.layer)),
   );
   const layerConfig = Layer.succeedContext(configContext);
@@ -1053,7 +1053,7 @@ it.effect("sends a deleted thread's failed removal after a restart", () =>
         : new Response("unavailable", { status: 503 });
     const sharedConfigContext = yield* Layer.build(
       ServerConfig.layerTest(process.cwd(), {
-        prefix: "aide-agent-awareness-restart-test-",
+        prefix: "platy-agent-awareness-restart-test-",
       }).pipe(Layer.provide(NodeServices.layer)),
     );
     const sharedSecrets = yield* ServerSecretStore.ServerSecretStore.pipe(
@@ -1234,7 +1234,7 @@ const runTerminalRestartCase = (phase: "completed" | "failed") =>
         : new Response("unavailable", { status: 503 });
     const sharedConfigContext = yield* Layer.build(
       ServerConfig.layerTest(process.cwd(), {
-        prefix: `aide-agent-awareness-${phase}-restart-test-`,
+        prefix: `platy-agent-awareness-${phase}-restart-test-`,
       }).pipe(Layer.provide(NodeServices.layer)),
     );
     const sharedSecrets = yield* ServerSecretStore.ServerSecretStore.pipe(

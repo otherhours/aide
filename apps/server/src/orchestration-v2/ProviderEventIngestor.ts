@@ -9,8 +9,8 @@ import {
   RunId,
   ThreadId,
   type RuntimeRequestId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   isOrchestrationV2WorkActive,
   OrchestrationV2DomainEvent,
@@ -20,8 +20,8 @@ import {
   type OrchestrationV2Run,
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as Context from "effect/Context";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -30,8 +30,8 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as SqlError from "effect/sql/SqlError";
 
-import { AgentScope } from "@aide/shared/AgentScope";
-import { modelSelectionsEqual } from "@aide/shared/model";
+import { AgentScope } from "@platy/shared/AgentScope";
+import { modelSelectionsEqual } from "@platy/shared/model";
 import {
   ProviderTurnAnalytics,
   type ProviderTurnAnalyticsContext,
@@ -44,9 +44,9 @@ import { UsageLimitResetFallback } from "../usage/UsageLimitSources.ts";
 import * as EventSink from "./EventSink.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import { isDelegatedResultItem, isLaunchNoticeItem } from "./NotificationMailbox.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import { makeProviderFailureTurnItem } from "@aide/provider-core/server/failure";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import { makeProviderFailureTurnItem } from "@platy/provider-core/server/failure";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import { stripUnservedToolOutputImageBytes } from "./toolOutputImageBytes.ts";
 import { capToolItemForStorage } from "./toolItemStorage.ts";
@@ -259,7 +259,7 @@ export interface ProviderEventIngestorV2Shape {
 export class ProviderEventIngestorV2 extends Context.Service<
   ProviderEventIngestorV2,
   ProviderEventIngestorV2Shape
->()("aide/orchestration-v2/ProviderEventIngestor/ProviderEventIngestorV2") {}
+>()("platy/orchestration-v2/ProviderEventIngestor/ProviderEventIngestorV2") {}
 
 function compactUndefined<T extends Record<string, unknown>>(record: T): T {
   return Object.fromEntries(Object.entries(record).filter(([, value]) => value !== undefined)) as T;

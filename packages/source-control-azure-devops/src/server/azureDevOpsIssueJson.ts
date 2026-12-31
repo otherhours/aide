@@ -16,9 +16,9 @@ import type {
   IssueReaction,
   IssueReactionContent,
   IssueState,
-} from "@aide/contracts/issue";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
-import type { TrackerIssueSummary } from "@aide/source-control-core/server/IssueTracker";
+} from "@platy/contracts/issue";
+import { decodeJsonResult } from "@platy/shared/schemaJson";
+import type { TrackerIssueSummary } from "@platy/source-control-core/server/IssueTracker";
 
 /** Lowercased names of the states a project treats as finished, read by `closedStateNames`. */
 export type ClosedStates = ReadonlySet<string>;

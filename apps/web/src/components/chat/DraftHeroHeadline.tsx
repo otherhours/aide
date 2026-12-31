@@ -1,13 +1,13 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
 import type { DraftId } from "~/composerDraftStore";
 import { useComposerDraftStore } from "~/composerDraftStore";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind, ScopedProjectRef } from "@aide/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
-import { scopedProjectKey, scopeProjectRef } from "@aide/client-runtime/environment";
-import { isScratchProject } from "@aide/client-runtime/state/projects";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind, ScopedProjectRef } from "@platy/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
+import { scopedProjectKey, scopeProjectRef } from "@platy/client-runtime/environment";
+import { isScratchProject } from "@platy/client-runtime/state/projects";
 import { T, useGT, Var } from "gt-react";
 import { FolderPlusIcon, ListTreeIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
@@ -24,14 +24,14 @@ import { useProjectPin } from "~/hooks/useProjectGroupUpdate";
 import { useScratchProject } from "~/hooks/useScratchProject";
 import { textDirection } from "~/textDirection";
 import { useClientSettings } from "~/hooks/useSettings";
-import { isTriagePrompt } from "@aide/shared/triagePrompt";
+import { isTriagePrompt } from "@platy/shared/triagePrompt";
 import {
   groupIconFallbacks,
   isPickableProjectMember,
   pickableProjectGroups,
   resolveProjectDisplayTitle,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@platy/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,

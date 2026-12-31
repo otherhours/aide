@@ -5,7 +5,7 @@ import {
   terminalSequenceEnd,
   terminalSequenceStateAfter,
   type TerminalSessionSnapshot,
-} from "@aide/contracts/terminal";
+} from "@platy/contracts/terminal";
 
 export interface TerminalOutputChunk {
   readonly startOffset: number;

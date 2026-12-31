@@ -1,8 +1,8 @@
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { canPerformPullRequestAction } from "@aide/client-runtime/pull-request-actions";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
+import { canPerformPullRequestAction } from "@platy/client-runtime/pull-request-actions";
 import { useAtomCommand } from "~/state/use-atom-command";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestDetailView, PullRequestRef } from "@aide/contracts/pullRequest";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestDetailView, PullRequestRef } from "@platy/contracts/pullRequest";
 import { SendIcon } from "lucide-react";
 import { getMessages, msg, T, useGT, select } from "gt-react";
 import { useEffect, useState, type RefObject } from "react";
@@ -71,7 +71,7 @@ export function PullRequestCommentForm({
     disabled: !active || locked,
   });
   const { cancel } = speech;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- discards a recording when the hidden form can no longer be submitted
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- discards a recording when the hidden form can no longer be submitted
   useEffect(() => {
     if (!active) cancel();
   }, [active, cancel]);

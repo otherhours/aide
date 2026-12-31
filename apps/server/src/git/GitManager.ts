@@ -24,7 +24,7 @@ import * as Stream from "effect/Stream";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's realPath keeps the requested letter case on macOS.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeUtil from "node:util";
-import { type ProjectId, type ThreadId, trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
+import { type ProjectId, type ThreadId, trimAsciiWhitespace } from "@platy/contracts/baseSchemas";
 import {
   GitActionProgressEvent,
   GitActionProgressPhase,
@@ -46,31 +46,31 @@ import {
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
   type GitManagerFailureReason,
-} from "@aide/contracts/git";
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
-import { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/git";
+import { PROVIDER_DISPLAY_NAMES } from "@platy/contracts/model";
+import { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import type {
   PullRequestDetail,
   PullRequestDiffResult,
   PullRequestRef,
-} from "@aide/contracts/pullRequest";
-import type { SourceControlWritingStyleSettings } from "@aide/contracts/settings";
-import { SourceControlProviderError, type ChangeRequest } from "@aide/contracts/sourceControl";
-import type { ThreadPullRequestKey } from "@aide/contracts/threadPullRequest";
-import { hasProjectSettingsOverrides, resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@platy/contracts/pullRequest";
+import type { SourceControlWritingStyleSettings } from "@platy/contracts/settings";
+import { SourceControlProviderError, type ChangeRequest } from "@platy/contracts/sourceControl";
+import type { ThreadPullRequestKey } from "@platy/contracts/threadPullRequest";
+import { hasProjectSettingsOverrides, resolveProjectSettings } from "@platy/shared/projectSettings";
 import {
   formatGeneratedBranchName,
   mergeGitStatusParts,
   resolveAutoFeatureBranchName,
   sanitizeBranchFragment,
   sanitizeFeatureBranchName,
-} from "@aide/shared/git";
-import { isSshRemoteUrl } from "@aide/shared/sourceControl";
+} from "@platy/shared/git";
+import { isSshRemoteUrl } from "@platy/shared/sourceControl";
 import {
   type ChangeRequestTerminology,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 import {
   normalizeThreadPullRequestKey,
   threadPullRequestKeyOf,
@@ -82,7 +82,7 @@ import {
   renderHistory,
   limitCommandOutput,
   selectHistory,
-} from "@aide/provider-core/server/handoffBudget";
+} from "@platy/provider-core/server/handoffBudget";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import {
   conventionalCommitsTextGenerationPolicy,
@@ -92,18 +92,18 @@ import {
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.ts";
-import type { ProviderChangeRequestActivity } from "@aide/source-control-core/server/PullRequestProvider";
+import type { ProviderChangeRequestActivity } from "@platy/source-control-core/server/PullRequestProvider";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import { createdPullRequestKey } from "./linkCreatedPullRequest.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import { extractBranchNameFromRemoteRef } from "./remoteRefs.ts";
 import { detachStackFrame } from "./detachStackFrame.ts";
 import * as ServerSettings from "../serverSettings.ts";
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@platy/shared/graphemes";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import { isAliasOfUpstreamHead, isNonRepositoryGitStderr } from "../vcs/GitVcsDriverCore.ts";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlProvider from "@platy/source-control-core/server/SourceControlProvider";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import type { WithLocalChanges } from "../workspace/workspaceLease.ts";
 
@@ -251,7 +251,7 @@ export class GitManager extends Context.Service<
       readonly cwd: string;
       readonly commit: string;
     }) => Effect.Effect<GitBranchPullRequest | null, GitManagerServiceError>;
-    /** Whether aide checked this pull request out onto the branch, which ties it to later threads. */
+    /** Whether platy checked this pull request out onto the branch, which ties it to later threads. */
     readonly checkedOutPullRequest: (input: {
       readonly cwd: string;
       readonly branch: string;
@@ -327,7 +327,7 @@ export class GitManager extends Context.Service<
       Scope.Scope
     >;
   }
->()("aide/git/GitManager") {}
+>()("platy/git/GitManager") {}
 
 const COMMIT_TIMEOUT_MS = 10 * 60_000;
 const MAX_PROGRESS_TEXT_LENGTH = 500;
@@ -383,7 +383,7 @@ interface SharedPrLookupGitReads {
 }
 
 const prLookupGitReads = Context.Reference<SharedPrLookupGitReads | null>(
-  "aide/GitManager/prLookupGitReads",
+  "platy/GitManager/prLookupGitReads",
   { defaultValue: () => null },
 );
 
@@ -469,7 +469,7 @@ function resolveHeadRepositoryNameWithOwner(pullRequest: PullRequestHeadRemoteIn
 
 // Both names `resolvePullRequestWorktreeLocalBranchName` gives a fork pull request's branch.
 function isPullRequestWorktreeLocalBranchName(branch: string): boolean {
-  return /^aide[/-]pr-\d+[/-]/u.test(branch);
+  return /^platy[/-]pr-\d+[/-]/u.test(branch);
 }
 
 const isCommitSha = (value: string) => /^[0-9a-f]{7,64}$/i.test(value);
@@ -488,18 +488,18 @@ function resolvePullRequestWorktreeLocalBranchName(
 
   const sanitizedHeadBranch = sanitizeBranchFragment(pullRequest.headBranch).trim();
   const suffix = sanitizedHeadBranch.length > 0 ? sanitizedHeadBranch : "head";
-  // Git cannot create a ref whose path is a parent or child of an existing one (`aide` blocks `aide/...`).
+  // Git cannot create a ref whose path is a parent or child of an existing one (`platy` blocks `platy/...`).
   const isCreatable = (name: string) =>
     !name
       .split("/")
       .slice(0, -1)
       .some((_, index, segments) => localBranches.has(segments.slice(0, index + 1).join("/"))) &&
     ![...localBranches].some((branch) => branch.startsWith(`${name}/`));
-  const preferred = `aide/pr-${pullRequest.number}/${suffix}`;
+  const preferred = `platy/pr-${pullRequest.number}/${suffix}`;
   if (isCreatable(preferred)) {
     return preferred;
   }
-  const flat = `aide-pr-${pullRequest.number}-${suffix.replaceAll("/", "-")}`;
+  const flat = `platy-pr-${pullRequest.number}-${suffix.replaceAll("/", "-")}`;
   for (let attempt = 1; ; attempt++) {
     const candidate = attempt === 1 ? flat : `${flat}-${attempt}`;
     if (isCreatable(candidate)) {
@@ -1071,8 +1071,8 @@ export const make = Effect.gen(function* () {
         ),
       ),
   );
-  // Hands the base aide recorded for a branch to the host, whose own tools may keep it elsewhere.
-  // Best-effort: nothing aide does reads it back from there.
+  // Hands the base platy recorded for a branch to the host, whose own tools may keep it elsewhere.
+  // Best-effort: nothing platy does reads it back from there.
   const shareBranchBase = Effect.fn("GitManager.shareBranchBase")(function* (
     cwd: string,
     branch: string,
@@ -2878,7 +2878,7 @@ export const make = Effect.gen(function* () {
   ) {
     const configuredRef = yield* gitCore.readConfigValue(
       cwd,
-      `branch.${branch}.aide-merge-base-ref`,
+      `branch.${branch}.platy-merge-base-ref`,
     );
     if (configuredRef?.startsWith("refs/heads/") || configuredRef?.startsWith("refs/remotes/")) {
       const configuredBranch = yield* gitCore.resolveBranchName(cwd, configuredRef);
@@ -3337,7 +3337,7 @@ export const make = Effect.gen(function* () {
     });
     const bodyFile = path.join(
       tempDir,
-      `aide-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
+      `platy-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
     );
     yield* fileSystem.writeFileString(bodyFile, generated.body).pipe(
       Effect.mapError(
@@ -3548,7 +3548,7 @@ export const make = Effect.gen(function* () {
       preferredName: companion.repository.split("/")[0] || "private",
       url: companion.url,
     });
-    // Recorded before the push, so a later push of this branch, by aide or by plain `git push`,
+    // Recorded before the push, so a later push of this branch, by platy or by plain `git push`,
     // goes to the companion too and never publishes the branch.
     const pushRemoteKey = `branch.${branch}.pushRemote`;
     const readPushRemote = gitCore
@@ -3627,7 +3627,7 @@ export const make = Effect.gen(function* () {
     }
     const bodyFile = path.join(
       tempDir,
-      `aide-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
+      `platy-pr-body-${process.pid}-${yield* randomUUIDv4(cwd)}.md`,
     );
     yield* fileSystem.writeFileString(bodyFile, input.body).pipe(
       Effect.mapError((cause) =>
@@ -3933,7 +3933,7 @@ export const make = Effect.gen(function* () {
     ) {
       return remembered.value;
     }
-    // invalidateStatus bumps the epoch. A read that started before a aide git
+    // invalidateStatus bumps the epoch. A read that started before a platy git
     // action, or before a newer read finished, must not replace their state.
     const epoch = prLookupEpoch(cwd);
     const memoized = getMemoized?.();
@@ -4260,7 +4260,7 @@ export const make = Effect.gen(function* () {
     };
   });
 
-  const checkedOutPullRequestKey = (branch: string) => `branch.${branch}.aide-pull-request`;
+  const checkedOutPullRequestKey = (branch: string) => `branch.${branch}.platy-pull-request`;
 
   const branchPullRequest: GitManager["Service"]["branchPullRequest"] = Effect.fn(
     "branchPullRequest",

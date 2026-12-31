@@ -6,9 +6,9 @@ import {
   providerInstanceGlyphs,
   providerInstanceInitials,
   providerInstanceTabMetrics,
-} from "@aide/client-runtime/state/provider-instance-display";
+} from "@platy/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import {
   AnthropicIcon,
   AntigravityIcon,

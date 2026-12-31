@@ -1,7 +1,7 @@
-import { trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
-import { normalizeGitRemoteUrl } from "@aide/shared/git";
-import { isSshRemoteUrl } from "@aide/shared/sourceControl";
-import { parseGitRemoteHost } from "@aide/source-control-core/shared/definition";
+import { trimAsciiWhitespace } from "@platy/contracts/baseSchemas";
+import { normalizeGitRemoteUrl } from "@platy/shared/git";
+import { isSshRemoteUrl } from "@platy/shared/sourceControl";
+import { parseGitRemoteHost } from "@platy/source-control-core/shared/definition";
 import { definition } from "../shared/definition.ts";
 import { isGitHubHost } from "./GitHubCredentials.ts";
 

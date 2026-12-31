@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerConfig } from "@aide/contracts/server";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

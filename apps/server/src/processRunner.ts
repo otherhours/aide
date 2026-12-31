@@ -12,13 +12,13 @@ import type * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSpawnCommand, runsGitWithoutConsole } from "@aide/shared/shell";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveSpawnCommand, runsGitWithoutConsole } from "@platy/shared/shell";
 import {
   collectUint8StreamText,
   decodeUtf8,
   type CollectedUint8StreamText,
-} from "@aide/provider-core/server/collectStreamText";
+} from "@platy/provider-core/server/collectStreamText";
 
 export interface ProcessRunInput {
   readonly command: string;
@@ -153,7 +153,7 @@ export class ProcessRunner extends Context.Service<
   {
     readonly run: (input: ProcessRunInput) => Effect.Effect<ProcessRunOutput, ProcessRunError>;
   }
->()("aide/processRunner") {}
+>()("platy/processRunner") {}
 
 const DEFAULT_TIMEOUT = "60 seconds";
 // Keep SIGTERM-ignoring helpers from blocking timeouts or graceful shutdown.

@@ -9,10 +9,10 @@ import {
   type ProcessExit,
   type SpawnedMspConnection,
 } from "@muse-code/sdk";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import { envTrampoline, supportsEnvChdir } from "@aide/shared/envTrampoline";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import { envTrampoline, supportsEnvChdir } from "@platy/shared/envTrampoline";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -151,7 +151,7 @@ export function museServeArgs(
 
 export function museInitializeParams(readOnly = false) {
   return {
-    clientInfo: { name: "aide_code", title: "aide", version: "1" },
+    clientInfo: { name: "platy_code", title: "platy", version: "1" },
     capabilities: { requestedCapabilities: readOnly ? [] : ["sessionMcp"] },
   };
 }

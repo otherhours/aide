@@ -1,6 +1,6 @@
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
-import { speechLanguageLabel } from "@aide/client-runtime/speech-model-search";
+import { speechLanguageLabel } from "@platy/client-runtime/speech-model-search";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { plural, part, T, useGT, useLocale, Var } from "gt-react";
 import * as Option from "effect/Option";
@@ -14,10 +14,10 @@ import {
   linkSpeechSynthesisModels,
   removeSpeechSynthesisModel,
   speechModelDownloadErrorDetail,
-} from "@aide/client-runtime/voice-input";
-import type { PreparedConnection } from "@aide/client-runtime/connection";
-import { AuthFilesystemReadScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/voice-input";
+import type { PreparedConnection } from "@platy/client-runtime/connection";
+import { AuthFilesystemReadScope, AuthSettingsWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   CloudSpeechSynthesisProvider,
   READ_ALOUD_LABELS,
@@ -28,9 +28,9 @@ import {
   type SpeechSynthesisCatalog,
   type SpeechSynthesisModelInstall,
   type SpeechSynthesisProvider,
-} from "@aide/contracts/readAloud";
-import { CLOUD_SPEECH_PROVIDER_NAMES } from "@aide/contracts/speech";
-import { foldSearchText } from "@aide/shared/path";
+} from "@platy/contracts/readAloud";
+import { CLOUD_SPEECH_PROVIDER_NAMES } from "@platy/contracts/speech";
+import { foldSearchText } from "@platy/shared/path";
 import {
   getClientSettings,
   useClientSettings,
@@ -115,7 +115,7 @@ function LocalSpeechModel({
   const removeLabel = install?.linkedFrom
     ? gt`Stop using your ${{ name: model.name }} file; the file stays on disk`
     : gt`Delete ${{ name: model.name }}`;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Poll the environment's download progress while it runs.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Poll the environment's download progress while it runs.
   useEffect(() => {
     if ((!downloading && !requesting) || refreshing) return;
     const timer = window.setTimeout(onChanged, 1_000);
@@ -294,7 +294,7 @@ function WordTimingRow({
   const [requesting, setRequesting] = useState(false);
   const [error, setError] = useState("");
   const downloading = install.state === "downloading" || install.state === "verifying";
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Poll the environment's download progress while it runs.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Poll the environment's download progress while it runs.
   useEffect(() => {
     if ((!downloading && !requesting) || refreshing) return;
     const timer = window.setTimeout(onChanged, 1_000);
@@ -608,7 +608,7 @@ export function ReadAloudSettingsSection() {
     settings.provider === "local" ? catalog.models.filter((entry) => entry.install) : [];
   const refreshCatalog = () => setCatalogVersion((value) => value + 1);
   const [systemVoices, setSystemVoices] = useState<SpeechSynthesisVoice[]>([]);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- The preview belongs to this page, so closing settings stops it.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- The preview belongs to this page, so closing settings stops it.
   useEffect(
     () => () => {
       if (readAloudController.getSnapshot().id === "read-aloud-preview") readAloudController.stop();
@@ -624,7 +624,7 @@ export function ReadAloudSettingsSection() {
     readAloudController.stop();
     void updateClientSettings({ readAloud: { ...settings, ...patch } });
   };
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- The browser loads its installed voices asynchronously.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- The browser loads its installed voices asynchronously.
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
     const refresh = () => setSystemVoices(speechSynthesis.getVoices());
@@ -632,7 +632,7 @@ export function ReadAloudSettingsSection() {
     speechSynthesis.addEventListener("voiceschanged", refresh);
     return () => speechSynthesis.removeEventListener("voiceschanged", refresh);
   }, []);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Fetch speech model and voice choices from the selected environment.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Fetch speech model and voice choices from the selected environment.
   useEffect(() => {
     if (!remote || !prepared) return;
     const abort = new AbortController();
@@ -1023,7 +1023,7 @@ export function ReadAloudSettingsSection() {
                     ? readAloudController.stop()
                     : void readAloudController.start(
                         "read-aloud-preview",
-                        gt`This is aide. Your agent’s response is ready to read aloud.`,
+                        gt`This is platy. Your agent’s response is ready to read aloud.`,
                         settings,
                       )
                 }

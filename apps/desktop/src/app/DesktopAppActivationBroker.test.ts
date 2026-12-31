@@ -1,5 +1,5 @@
-import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DesktopAppActivationRequest } from "@aide/contracts/desktopAppActivation";
+import { ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { DesktopAppActivationRequest } from "@platy/contracts/desktopAppActivation";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { DesktopAppActivationBroker } from "./DesktopAppActivationBroker.ts";

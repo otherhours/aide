@@ -1,12 +1,12 @@
 /// <reference lib="dom" />
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { ServerSettings } from "@aide/contracts/settings";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import type { ServerSettings } from "@platy/contracts/settings";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 function matchingActions(settings: ServerSettings) {
   return Object.values(settings.projectSettingsOverrides)
@@ -18,7 +18,7 @@ const readConfig = (origin: string) =>
   runPromise(
     Effect.scoped(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, origin);
+        const client = yield* rpcClient(PLATY_HOME, origin);
         return yield* client[WS_METHODS.serverGetConfig]({});
       }),
     ),
@@ -27,9 +27,9 @@ const readConfig = (origin: string) =>
 test(
   "Retrying a shortcut file error saves the shortcut for the original action",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Project work", messages: ["Start"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Project work", messages: ["Start"] });
     const origin = app.baseUrl ?? "";
     const { keybindingsConfigPath } = await readConfig(origin);
     const original = await runPromise(
@@ -43,7 +43,7 @@ test(
       );
 
     await browser.setViewport({ width: 1920, height: 1000 });
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", "Add project script", { exact: true }).tap();
     await browser.locator("#script-name").fill("Run smoke checks");
     await browser.locator("#script-command").fill("echo checks");

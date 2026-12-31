@@ -2,17 +2,17 @@ import type {
   AttachmentCreateUploadUrlInput,
   AttachmentCreateUploadUrlResult,
   AttachmentDeleteInput,
-} from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/assets";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_DIRECT_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@aide/contracts/chatAttachment";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/chatAttachment";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
-import { GENERIC_MIME_TYPES, imageMimeTypeFromBytes } from "@aide/shared/image";
+import { GENERIC_MIME_TYPES, imageMimeTypeFromBytes } from "@platy/shared/image";
 import { mSource, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";

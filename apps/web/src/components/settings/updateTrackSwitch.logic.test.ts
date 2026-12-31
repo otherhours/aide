@@ -1,4 +1,4 @@
-import type { DesktopUpdateChannel, DesktopUpdateState } from "@aide/contracts/ipc";
+import type { DesktopUpdateChannel, DesktopUpdateState } from "@platy/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import { prepareLocalTrackSwitch } from "./updateTrackSwitch.logic";

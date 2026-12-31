@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { AuthPreviewOperateScope, AuthTerminalOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DiscoveredLocalServer } from "@aide/contracts/preview";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { AuthPreviewOperateScope, AuthTerminalOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@platy/contracts/preview";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { isLoopbackHost } from "@aide/shared/preview";
+} from "@platy/client-runtime/state/runtime";
+import { isLoopbackHost } from "@platy/shared/preview";
 import { useMessages, T, useGT, Var } from "gt-react";
 
 import { CableIcon, GlobeIcon, SquareIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";

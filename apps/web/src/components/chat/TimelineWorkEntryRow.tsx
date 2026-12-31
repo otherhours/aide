@@ -1,37 +1,37 @@
 import { TimelinePendingApprovalRow } from "./TimelinePendingApprovalRow";
-import { workEntryIconName } from "@aide/client-runtime/work-log/entry-icon";
+import { workEntryIconName } from "@platy/client-runtime/work-log/entry-icon";
 import { WorkLogDetails, WorkLogRow } from "./WorkLog";
 import {
   getQuestionAnswerHistory,
   getQuestionTextPreview,
   userInputRequestQuestions,
-} from "@aide/client-runtime/work-log/user-input";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/work-log/user-input";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type OrchestrationV2ThreadReference,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { splitThreadNames } from "@aide/client-runtime/thread-origin";
+} from "@platy/contracts/orchestrationV2";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { splitThreadNames } from "@platy/client-runtime/thread-origin";
 import { useSyncLayout } from "@legendapp/list/react";
 import { Link } from "@tanstack/react-router";
-import { notificationChildThreadId } from "@aide/client-runtime/state/thread-execution";
+import { notificationChildThreadId } from "@platy/client-runtime/state/thread-execution";
 import {
   resolveViewedImageAsset,
   resolveWorkEntryToolPresentation,
   toolGroupAction,
   workEntryViewedImageDimensions,
   workEntryViewedImagePath,
-} from "@aide/client-runtime/work-log/presentation";
-import { aideToolResultIndicatesFailure } from "@aide/client-runtime/aideToolSummary";
+} from "@platy/client-runtime/work-log/presentation";
+import { platyToolResultIndicatesFailure } from "@platy/client-runtime/platyToolSummary";
 import {
   threadActionReference,
   threadReadTarget,
   turnItemDetailRevision,
   turnItemNeedsDetailFetch,
-} from "@aide/client-runtime/work-log/item-detail";
-import { claudeSkillInvocation, commandNotificationLabel } from "@aide/shared/toolActivity";
+} from "@platy/client-runtime/work-log/item-detail";
+import { claudeSkillInvocation, commandNotificationLabel } from "@platy/shared/toolActivity";
 import { msg, T, useGT, useMessages, Var, select, part } from "gt-react";
 import { memo, use, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
@@ -55,7 +55,7 @@ import {
   XIcon,
   RotateCcwIcon,
 } from "lucide-react";
-import type { SideThreadOpenIntent } from "@aide/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@platy/client-runtime/side-thread";
 import { Button, InlineButton } from "../ui/button";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useAssetUrls } from "../../assets/assetUrls";
@@ -140,7 +140,7 @@ function threadReadStatus(
 ): ThreadReadStatus | null {
   const payload = entry.structuredPayload;
   if (payload?.type !== "dynamic_tool") return null;
-  if (aideToolResultIndicatesFailure(payload.output)) return "failed";
+  if (platyToolResultIndicatesFailure(payload.output)) return "failed";
   for (const resolver of [resolve, undefined]) {
     for (const status of THREAD_READ_STATUSES) {
       const presentation = resolveWorkEntryToolPresentation(
@@ -464,7 +464,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
   const labelOnly = item !== undefined && inspectorRepeatsLabel(item, previewText);
   // An opened edit row wraps a cut-off file name, since its panel no longer repeats the path.
   const opensFileName = expanded && item?.type === "file_change";
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- only layout knows whether the label fits on one line
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- only layout knows whether the label fits on one line
   useLayoutEffect(() => {
     const label = labelRef.current;
     const measures = labelOnly ? !expanded : opensFileName && !labelCutOff;
@@ -992,7 +992,7 @@ function QuestionAnswerHistory({
   hidden,
   revealRef,
 }: {
-  answer: import("@aide/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
+  answer: import("@platy/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
   questions: ReturnType<typeof userInputRequestQuestions>;
   hidden: boolean;
   revealRef: ReturnType<typeof findRevealRef>;

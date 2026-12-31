@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@aide/client-runtime/pull-request-link-input";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+} from "@platy/client-runtime/pull-request-link-input";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useRef, useState } from "react";
 

@@ -1,11 +1,11 @@
 import { Debouncer } from "@tanstack/react-pacer";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { clampHtmlRenderFitHeight, HTML_RENDER_MAX_FIT_HEIGHT } from "@aide/shared/htmlRender";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { clampHtmlRenderFitHeight, HTML_RENDER_MAX_FIT_HEIGHT } from "@platy/shared/htmlRender";
 import * as Schema from "effect/Schema";
 
 import { readLocalStorageValue, writeLocalStorageValue } from "~/hooks/useLocalStorage";
 
-const STORAGE_KEY = "aide:html-render-heights:v1";
+const STORAGE_KEY = "platy:html-render-heights:v1";
 const MAX_MEASUREMENTS = 200;
 const Measurements = Schema.Array(Schema.Tuple([Schema.String, Schema.Int]));
 

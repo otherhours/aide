@@ -1,14 +1,14 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { repositoryGroupingKeyOf, type RepositoryIdentity } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { PullRequestLinkedThreadsResult } from "@aide/contracts/pullRequest";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { repositoryGroupingKeyOf, type RepositoryIdentity } from "@platy/contracts/environment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { PullRequestLinkedThreadsResult } from "@platy/contracts/pullRequest";
+import type { ServerProvider } from "@platy/contracts/server";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
-import { canonicalRepositoryPath } from "@aide/shared/git";
-import { resolveSelectableModel, type SelectableModelOption } from "@aide/shared/model";
+} from "@platy/contracts/threadPullRequest";
+import { canonicalRepositoryPath } from "@platy/shared/git";
+import { resolveSelectableModel, type SelectableModelOption } from "@platy/shared/model";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type {
   NewThreadLink,
@@ -16,13 +16,13 @@ import type {
   PromptLinkRepository,
   PromptLinkResult,
   PromptLinkSourceControl,
-} from "@aide/shared/promptLinks";
+} from "@platy/shared/promptLinks";
 import {
   type PromptLinkFormatOptions,
   parseNewThreadLink as parseNewThreadLinkWith,
-} from "@aide/shared/promptLinksCopy";
-import { isSshRemoteUrl } from "@aide/shared/sourceControl";
-import { parseUrl } from "@aide/shared/url";
+} from "@platy/shared/promptLinksCopy";
+import { isSshRemoteUrl } from "@platy/shared/sourceControl";
+import { parseUrl } from "@platy/shared/url";
 import { mSource, type M } from "gt-i18n";
 import { sourceControlClients } from "./sourceControlClients.ts";
 import {
@@ -83,7 +83,7 @@ function readRepository(value: string): PromptLinkRepository | null {
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
   if (url.hostname.toLowerCase() === "www.github.com") url.hostname = "github.com";
-  // A link may only clone from a host aide knows.
+  // A link may only clone from a host platy knows.
   const kind = sourceControlClients.recognizeRemote(url.href)?.kind ?? "unknown";
   if (kind === "unknown") return null;
   const written = url.pathname.replace(/\/+$/u, "").replace(/^\/+/u, "");

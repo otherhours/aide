@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 async function diskImage() {
   return runPromise(
@@ -24,9 +24,9 @@ async function diskImage() {
 test(
   "A disk image preview still opens a readable volume after an unreadable catalog",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo", { "installer.dmg": await diskImage() });
-    await aide.open();
+  async ({ platy, app, browser, screen }) => {
+    await platy.project("demo", { "installer.dmg": await diskImage() });
+    await platy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("installer.dmg");

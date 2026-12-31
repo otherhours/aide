@@ -2,9 +2,9 @@ import { deriveProviderInstanceConfigMap } from "../provider/ProviderInstanceReg
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { EventId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SecretProviderId } from "@aide/contracts/secretReference";
+import { EventId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { SecretProviderId } from "@platy/contracts/secretReference";
 import {
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
   DEFAULT_TERMINAL_ID,
@@ -18,10 +18,10 @@ import {
   type TerminalWriteInput,
   type TerminalEvent,
   type TerminalOpenInput,
-} from "@aide/contracts/terminal";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/contracts/terminal";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as FfiRs from "ffi-rs";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -57,7 +57,7 @@ import * as ProjectEnrichmentService from "../project/ProjectEnrichmentService.t
 import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
-import * as AideProjectFileLoader from "../project/AideProjectFileLoader.ts";
+import * as PlatyProjectFileLoader from "../project/PlatyProjectFileLoader.ts";
 import * as TerminalManager from "./Manager.ts";
 import * as GitWorkflowService from "../git/GitWorkflowService.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
@@ -76,7 +76,7 @@ import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
 import { layerRealGit } from "../../testkit/ProviderTurnStartFixtures.ts";
 import { withWorkspaceLease } from "../workspace/workspaceLease.ts";
 import { terminalOutputStream } from "./OutputProtocol.ts";
-import * as PtyAdapter from "@aide/shared/PtyAdapter";
+import * as PtyAdapter from "@platy/shared/PtyAdapter";
 
 const POWERSHELL_ARGS = [
   "-NoLogo",
@@ -288,7 +288,7 @@ const createManager = (
   Effect.flatMap(Effect.service(FileSystem.FileSystem), (fs) =>
     Effect.gen(function* () {
       const { join } = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-terminal-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-terminal-" });
       const logsDir = join(baseDir, "userdata", "logs", "terminals");
       const ptyAdapter = options.ptyAdapter ?? new FakePtyAdapter();
 
@@ -347,7 +347,7 @@ const createManager = (
 
 const layerProjectMetadata = ProjectEnrichmentService.layer.pipe(
   Layer.provide(RepositoryIdentityResolver.layer),
-  Layer.provide(ProjectFaviconResolver.layer.pipe(Layer.provide(AideProjectFileLoader.layer))),
+  Layer.provide(ProjectFaviconResolver.layer.pipe(Layer.provide(PlatyProjectFileLoader.layer))),
   Layer.provideMerge(WorkspacePaths.layer),
 );
 
@@ -1633,7 +1633,7 @@ it.layer(
         };
         shell.emitData(`${firstWrite}${lastWrite}`);
         yield* Deferred.await(written);
-        const sentinel = String(shell.writes[0]).match(/__AIDE_SETUP_DONE___[a-f0-9]+:/)?.[0];
+        const sentinel = String(shell.writes[0]).match(/__PLATY_SETUP_DONE___[a-f0-9]+:/)?.[0];
         let redrawEnded = false;
         const endRedraw = Effect.suspend(() => {
           if (redrawEnded) return Effect.void;
@@ -2168,7 +2168,7 @@ it.layer(
     Effect.gen(function* () {
       const shell = String.raw`C:\Program Files\Git\bin\bash.exe`;
       const { manager, ptyAdapter } = yield* createManager(5, {
-        env: { AIDE_TERMINAL_SHELL: ` ${shell} `, SHELL: "/bin/zsh" },
+        env: { PLATY_TERMINAL_SHELL: ` ${shell} `, SHELL: "/bin/zsh" },
       }).pipe(Effect.provide(layerWithHostPlatform("win32")));
 
       yield* manager.open(openInput());
@@ -2182,7 +2182,7 @@ it.layer(
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const cacheDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-terminal-acp-path-",
+        prefix: "platy-terminal-acp-path-",
       });
       const installBin = path.join(
         cacheDir,
@@ -2247,7 +2247,7 @@ it.layer(
       const { manager } = yield* createManager(5, {
         ptyAdapter,
         env: {
-          AIDE_TERMINAL_SHELL: "C:\\missing\\custom-shell.exe",
+          PLATY_TERMINAL_SHELL: "C:\\missing\\custom-shell.exe",
           ComSpec: "C:\\Windows\\System32\\cmd.exe",
           PATH: "C:\\Windows\\System32",
           SystemRoot: "C:\\Windows",
@@ -2270,9 +2270,9 @@ it.layer(
     }),
   );
 
-  it.effect("opens pages in aide's browser unless BROWSER is already set", () =>
+  it.effect("opens pages in platy's browser unless BROWSER is already set", () =>
     Effect.gen(function* () {
-      const browserCommand = "/home/me/.aide/userdata/bin/aide-browser";
+      const browserCommand = "/home/me/.platy/userdata/bin/platy-browser";
       const parentEnv = { BROWSER: "firefox" };
       for (const [env, terminalEnv, providerUnset, expected] of [
         [{}, undefined, undefined, browserCommand],
@@ -2313,8 +2313,8 @@ it.layer(
       const { manager, ptyAdapter } = yield* createManager(5, {
         env: {
           PORT: "5173",
-          AIDE_PORT: "3773",
-          AIDE_THREAD_ID: "server-thread",
+          PLATY_PORT: "3773",
+          PLATY_THREAD_ID: "server-thread",
           VITE_DEV_SERVER_URL: "http://localhost:5173",
           TEST_TERMINAL_KEEP: "keep-me",
           TMUX: "/tmp/tmux-1000/default,1234,0",
@@ -2327,7 +2327,7 @@ it.layer(
       yield* manager.open(
         openInput({
           terminalId: "explicit",
-          env: { TMUX_PANE: "%9", AIDE_THREAD_ID: "client-thread" },
+          env: { TMUX_PANE: "%9", PLATY_THREAD_ID: "client-thread" },
         }),
       );
       const spawnInput = ptyAdapter.spawnInputs[0];
@@ -2335,9 +2335,9 @@ it.layer(
       if (!spawnInput) return;
 
       expect(spawnInput.env.PORT).toBeUndefined();
-      expect(spawnInput.env.AIDE_PORT).toBeUndefined();
-      expect(spawnInput.env.AIDE_THREAD_ID).toBe("thread-1");
-      expect(ptyAdapter.spawnInputs[1]?.env.AIDE_THREAD_ID).toBe("thread-1");
+      expect(spawnInput.env.PLATY_PORT).toBeUndefined();
+      expect(spawnInput.env.PLATY_THREAD_ID).toBe("thread-1");
+      expect(ptyAdapter.spawnInputs[1]?.env.PLATY_THREAD_ID).toBe("thread-1");
       expect(spawnInput.env.VITE_DEV_SERVER_URL).toBeUndefined();
       expect(spawnInput.env.TEST_TERMINAL_KEEP).toBe("keep-me");
       expect(spawnInput.env.TMUX).toBeUndefined();
@@ -2350,14 +2350,14 @@ it.layer(
 
   it.effect.each([
     {
-      name: "drops the npm prefix of the nvm Node that started aide",
+      name: "drops the npm prefix of the nvm Node that started platy",
       platform: "linux" as const,
       execPath: "/home/user/.nvm/versions/node/v22/bin/node",
       prefix: "/home/user/.nvm/versions/node/v22",
       kept: false,
     },
     {
-      name: "drops the npm prefix of the Homebrew Node that started aide",
+      name: "drops the npm prefix of the Homebrew Node that started platy",
       platform: "darwin" as const,
       execPath: "/opt/homebrew/Cellar/node/26.15.1_2/bin/node",
       prefix: "/opt/homebrew",
@@ -2410,12 +2410,12 @@ it.layer(
 
   it.effect("strips AppImage runtime env from terminal sessions", () =>
     Effect.gen(function* () {
-      const appDir = "/tmp/.mount_AideCodeabc123";
+      const appDir = "/tmp/.mount_PlatyCodeabc123";
       const { manager, ptyAdapter } = yield* createManager(5, {
         env: {
-          APPIMAGE: "/home/user/aide-Code.AppImage",
+          APPIMAGE: "/home/user/platy-Code.AppImage",
           APPDIR: appDir,
-          ARGV0: "/home/user/aide-Code.AppImage",
+          ARGV0: "/home/user/platy-Code.AppImage",
           OWD: "/home/user/project",
           PATH: `${appDir}/usr/bin:${appDir}:/usr/local/bin:/usr/bin:/bin`,
           LD_LIBRARY_PATH: `${appDir}/usr/lib:/home/user/.local/lib`,
@@ -2443,7 +2443,7 @@ it.layer(
     Effect.gen(function* () {
       const providerInstanceId = ProviderInstanceId.make("codex_work");
       const { manager, ptyAdapter } = yield* createManager(5, {
-        env: { AIDE_SECRET: "server-only" },
+        env: { PLATY_SECRET: "server-only" },
         resolveProviderInstanceEnvironment: (requestedId, env) =>
           Effect.succeed({
             env: {
@@ -2462,7 +2462,7 @@ it.layer(
       expect(ptyAdapter.spawnInputs[0]?.env.PROVIDER_SECRET).toBe("secret-value");
       expect(ptyAdapter.spawnInputs[0]?.env.CODEX_HOME).toBe("/accounts/codex-work");
       expect(ptyAdapter.spawnInputs[0]?.env.CLIENT_FLAG).toBe("1");
-      expect(ptyAdapter.spawnInputs[0]?.env.AIDE_SECRET).toBeUndefined();
+      expect(ptyAdapter.spawnInputs[0]?.env.PLATY_SECRET).toBeUndefined();
       expect(snapshot).not.toHaveProperty("env");
       expect(snapshot).not.toHaveProperty("providerInstanceId");
     }),

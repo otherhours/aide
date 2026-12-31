@@ -4,17 +4,17 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Custom thread and history shortcuts keep working from the composer",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("shortcut-work");
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("shortcut-work");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl);
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -33,17 +33,17 @@ test(
         );
       }).pipe(Effect.scoped, Effect.timeout("30 seconds")),
     );
-    await aide.thread({ project, title: "Third work", messages: ["Third task"] });
-    await aide.thread({ project, title: "Second work", messages: ["Second task"] });
-    const first = await aide.thread({ project, title: "First work", messages: ["First task"] });
+    await platy.thread({ project, title: "Third work", messages: ["Third task"] });
+    await platy.thread({ project, title: "Second work", messages: ["Second task"] });
+    const first = await platy.thread({ project, title: "First work", messages: ["First task"] });
     const restore = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const keybindingsPath = (yield* Path.Path).join(AIDE_HOME, "userdata/keybindings.json");
+        const keybindingsPath = (yield* Path.Path).join(PLATY_HOME, "userdata/keybindings.json");
         const original = (yield* fs.exists(keybindingsPath))
           ? yield* fs.readFileString(keybindingsPath)
           : null;
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl);
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl);
         yield* client["server.upsertKeybinding"]({ key: "ctrl+e", command: "thread.next" });
         yield* client["server.upsertKeybinding"]({ key: "ctrl+q", command: "thread.previous" });
         yield* client["server.upsertKeybinding"]({
@@ -64,7 +64,7 @@ test(
 
     try {
       await browser.setViewport({ width: 1440, height: 900 });
-      await aide.open(first);
+      await platy.open(first);
       const composer = screen.getByTestId("composer-editor");
       await composer.tap();
       await composer.press("Control+e");

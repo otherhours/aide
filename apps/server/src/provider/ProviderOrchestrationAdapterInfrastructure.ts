@@ -6,12 +6,12 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as ClaudeAdapterSupport from "../orchestration-v2/Adapters/ClaudeAdapterSupport.ts";
 import * as CodexAdapterSupport from "../orchestration-v2/Adapters/CodexAdapterSupport.ts";
 import * as ProviderProcesses from "../process/providerProcesses.ts";
-import type * as CursorAgentSdk from "@aide/provider-cursor/server/CursorAgentSdk";
-import * as CursorAgentSdkProcessRunner from "@aide/provider-cursor/server/CursorAgentSdkProcessRunner";
-import * as CursorSdk from "@aide/provider-cursor/server/CursorSdk";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as HostProcess from "@aide/shared/HostProcess";
+import type * as CursorAgentSdk from "@platy/provider-cursor/server/CursorAgentSdk";
+import * as CursorAgentSdkProcessRunner from "@platy/provider-cursor/server/CursorAgentSdkProcessRunner";
+import * as CursorSdk from "@platy/provider-cursor/server/CursorSdk";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 export type ProviderOrchestrationAdapterInfrastructure =
   | ClaudeAdapterSupport.ClaudeAgentSdkQueryRunner

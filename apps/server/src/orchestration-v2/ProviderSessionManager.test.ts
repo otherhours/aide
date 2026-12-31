@@ -2,31 +2,31 @@ import * as NetAddress from "effect/net/NetAddress";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { ThreadToolOverrides, McpServerProjectOverrides } from "@aide/contracts/agentTools";
+import type { ThreadToolOverrides, McpServerProjectOverrides } from "@platy/contracts/agentTools";
 import {
   EnvironmentId,
   EventId,
   ProjectId,
   ThreadId,
   ProviderSessionId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2ProviderCapabilities,
   type OrchestrationV2ProviderSession,
   type OrchestrationV2ProviderThread,
   missingWorkspaceMessage,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   ServerSettingsError,
   type ServerSettings as ServerSettingsType,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import type {
   ThreadPullRequestLink,
   ThreadPullRequestWatch,
-} from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/threadPullRequest";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -51,11 +51,11 @@ import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ProjectEnrichmentService from "../project/ProjectEnrichmentService.ts";
 import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
-import * as AideProjectFileLoader from "../project/AideProjectFileLoader.ts";
+import * as PlatyProjectFileLoader from "../project/PlatyProjectFileLoader.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
-import * as McpProviderSession from "@aide/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as McpProviderSession from "@platy/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -67,7 +67,7 @@ import { normalizeCodexThreadLoadModelSelection } from "./Adapters/CodexAdapter.
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
 import * as EventStore from "./EventStore.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as AgentPullRequestEnds from "./AgentPullRequestEnds.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
@@ -83,7 +83,7 @@ import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import * as ThreadViewers from "./ThreadViewers.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import * as CommandOutputHub from "./CommandOutputHub.ts";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 
 const layerTestDatabase = SqlitePersistence.layerMemory;
 const layerTestStores = Layer.merge(EventStore.layer, ProjectionStore.layer).pipe(
@@ -835,7 +835,7 @@ function layerTest(input: {
       : layerPausingMcpRegistry(input.pauseResolve);
   const layerProjectMetadata = ProjectEnrichmentService.layer.pipe(
     Layer.provide(RepositoryIdentityResolver.layer),
-    Layer.provide(ProjectFaviconResolver.layer.pipe(Layer.provide(AideProjectFileLoader.layer))),
+    Layer.provide(ProjectFaviconResolver.layer.pipe(Layer.provide(PlatyProjectFileLoader.layer))),
     Layer.provideMerge(WorkspacePaths.layer),
   );
   const layerTestProjectService = RuntimeLayer.layerProjectService.pipe(
@@ -2574,9 +2574,9 @@ it.effect("a pull request watch started by the current run counts as a pending w
                 pullRequests: [
                   {
                     host: "github.com",
-                    repository: "otherhours/aide",
+                    repository: "otherhours/platy",
                     number: 1,
-                    url: "https://github.com/otherhours/aide/pull/1",
+                    url: "https://github.com/otherhours/platy/pull/1",
                     source: "agent",
                     linkedAt: later,
                     snapshot: null,

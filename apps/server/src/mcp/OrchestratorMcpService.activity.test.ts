@@ -10,7 +10,7 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2Run,
   OrchestrationV2ServerCommand,
@@ -18,15 +18,15 @@ import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadShell,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { OrchestratorMcpThreadReadPage } from "@aide/contracts/orchestratorMcp";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SECRET_FILE_NOTE, SECRET_REQUEST_UNSAVED_NOTE } from "@aide/contracts/secretRequest";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/orchestrationV2";
+import { OrchestratorMcpThreadReadPage } from "@platy/contracts/orchestratorMcp";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { SECRET_FILE_NOTE, SECRET_REQUEST_UNSAVED_NOTE } from "@platy/contracts/secretRequest";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import {
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@aide/shared/assistantCitations";
+} from "@platy/shared/assistantCitations";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -85,7 +85,7 @@ const emptyDispatchResult: Orchestrator.OrchestratorV2DispatchResult = {
 };
 
 const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-  prefix: "aide-mcp-activity-test-",
+  prefix: "platy-mcp-activity-test-",
   name: "mcp-activity-test",
   environmentDescriptor,
 });
@@ -817,7 +817,7 @@ it.layer(layerBase)("OrchestratorMcpService activity", (it) => {
         const read = { threadId: parentThreadId, itemId: replyId, maxCharsPerItem: 1_500 };
         const page = (yield* service.readThread(makeScope(), read)).items[0]!;
         expect(page.text).toContain("冬も追加してください。\n\n<assistant_citations>");
-        expect(page.text).not.toContain("aide-citation://");
+        expect(page.text).not.toContain("platy-citation://");
         expect(page.textTruncated).toBe(true);
         const rest = yield* service.readThread(makeScope(), {
           ...read,
@@ -910,7 +910,7 @@ it.layer(layerBase)("OrchestratorMcpService activity", (it) => {
             thread: undefined,
             client: {
               sessionId: "laptop",
-              label: "aide · laptop",
+              label: "platy · laptop",
               access: "auto",
               linked: true,
             },
@@ -933,7 +933,7 @@ it.layer(layerBase)("OrchestratorMcpService activity", (it) => {
         expect(outside.items.at(-1)?.position).toBe(99);
         expect(outside.earlierPosition).toBe(outside.items[0]?.position);
         expect(outside.hasMore).toBe(false);
-        // The aide thread CLI pages forward from here, following only hasMore.
+        // The platy thread CLI pages forward from here, following only hasMore.
         expect(fromStart.items[0]?.position).toBe(0);
         expect(fromStart.hasMore).toBe(true);
         expect(fromStart.nextPosition).toBe(fromStart.items.at(-1)?.position);

@@ -1,19 +1,19 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@platy/client-runtime/environment";
 import {
   setPendingUserInputCustomAnswer,
   type PendingUserInputDraftAnswer,
   type PendingUserInputQuestion,
-} from "@aide/client-runtime/state/pending-user-input";
+} from "@platy/client-runtime/state/pending-user-input";
 import {
   onThreadRequestsResolved,
   pruneResolvedUserInputDrafts,
   resolvedQuestionDraftKeys,
   userInputDraftKey,
-} from "@aide/client-runtime/state/thread-requests";
-import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import type { ThreadContextRecord } from "@aide/contracts/composerContext";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/state/thread-requests";
+import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@platy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@platy/contracts/chatAttachment";
+import type { ThreadContextRecord } from "@platy/contracts/composerContext";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { create } from "zustand";
 import { movePendingKeys, pendingKeyOwners } from "./components/chat/pendingKeys";
 import {

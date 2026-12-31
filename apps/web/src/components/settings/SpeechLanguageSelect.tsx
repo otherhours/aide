@@ -1,6 +1,6 @@
-import type { EnvironmentSpeechStatus } from "@aide/contracts/speech";
-import { speechLanguageLabel } from "@aide/client-runtime/speech-model-search";
-import { effectiveSpeechLanguage } from "@aide/shared/speech";
+import type { EnvironmentSpeechStatus } from "@platy/contracts/speech";
+import { speechLanguageLabel } from "@platy/client-runtime/speech-model-search";
+import { effectiveSpeechLanguage } from "@platy/shared/speech";
 import { useGT, useLocale } from "gt-react";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";

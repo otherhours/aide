@@ -1,19 +1,19 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Settings closed on a directly opened thread stays closed through Back and Forward",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const first = await aide.thread({ project, title: "First work", messages: ["First start"] });
-    const second = await aide.thread({ project, title: "Second work", messages: ["Second start"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const first = await platy.thread({ project, title: "First work", messages: ["First start"] });
+    const second = await platy.thread({ project, title: "Second work", messages: ["Second start"] });
 
-    await aide.open(first);
+    await platy.open(first);
     await screen.getByText("First start", { exact: true }).waitFor({ timeout: 30_000 });
-    await aide.open(second);
+    await platy.open(second);
     await screen.getByText("Second start", { exact: true }).waitFor({ timeout: 30_000 });
     const secondPath = await browser.evaluate(() => location.pathname);
 

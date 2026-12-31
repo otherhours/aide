@@ -1,10 +1,10 @@
-// oxlint-disable aide/no-global-process-runtime -- The SSH host runs this script without aide dependencies.
+// oxlint-disable platy/no-global-process-runtime -- The SSH host runs this script without platy dependencies.
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const net = require("node:net");
 const { spawn, spawnSync } = require("node:child_process");
-const root = path.join(os.homedir(), ".aide", "device");
+const root = path.join(os.homedir(), ".platy", "device");
 const state = path.join(root, "hosts", owner);
 const run = (command, args, options = {}) =>
   spawnSync(command, args, { encoding: "utf8", timeout: 30000, ...options });

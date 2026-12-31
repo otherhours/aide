@@ -1,5 +1,5 @@
 import * as Effect from "effect/Effect";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import { app } from "electron";
 import { expect, vi } from "vite-plus/test";
 import { it } from "@effect/vitest";

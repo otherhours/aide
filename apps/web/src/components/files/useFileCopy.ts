@@ -1,7 +1,7 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopCopyFileInput } from "@aide/contracts/ipc";
-import { fileBasename, resolveWorkspaceFilePath } from "@aide/shared/path";
+import { errorDisplayMessage } from "@platy/client-runtime/errors";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { DesktopCopyFileInput } from "@platy/contracts/ipc";
+import { fileBasename, resolveWorkspaceFilePath } from "@platy/shared/path";
 import { type M, msg, useMessages } from "gt-react";
 
 import { readHostEnvironmentId } from "~/state/primaryEnvironment";

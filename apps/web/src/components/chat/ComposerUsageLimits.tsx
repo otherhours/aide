@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { UsageLimitsReport } from "@aide/contracts/providerUsageLimits";
-import type { TimestampFormat } from "@aide/contracts/settings";
-import { limitsNotice } from "@aide/shared/usageLimitsCopy";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { UsageLimitsReport } from "@platy/contracts/providerUsageLimits";
+import type { TimestampFormat } from "@platy/contracts/settings";
+import { limitsNotice } from "@platy/shared/usageLimitsCopy";
 import { mSource, msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { GaugeIcon } from "lucide-react";
 

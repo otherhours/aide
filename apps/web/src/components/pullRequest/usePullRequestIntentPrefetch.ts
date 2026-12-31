@@ -1,5 +1,5 @@
 import { useAtomMount } from "@effect/atom-react";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { useIntentTarget } from "~/hooks/useIntentTarget";

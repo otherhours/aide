@@ -1,12 +1,12 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import {
   FILESYSTEM_METADATA_BATCH_LIMIT,
   type FilesystemEntryMetadata,
-} from "@aide/contracts/filesystem";
-import type { ProjectEntry } from "@aide/contracts/project";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import { normalizeFileMetadataPath, resolveWorkspaceFilePath } from "@aide/shared/path";
+} from "@platy/contracts/filesystem";
+import type { ProjectEntry } from "@platy/contracts/project";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import { normalizeFileMetadataPath, resolveWorkspaceFilePath } from "@platy/shared/path";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

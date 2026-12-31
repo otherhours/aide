@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import type {
@@ -18,7 +18,7 @@ function member(id: string, environmentId: EnvironmentId): SidebarProjectGroupMe
   return {
     id: ProjectId.make(id),
     environmentId,
-    title: "aide",
+    title: "platy",
     workspaceRoot: `/repos/${id}`,
     physicalProjectKey: `${environmentId}:/repos/${id}`,
     environmentLabel:
@@ -59,11 +59,11 @@ function group(
   };
 }
 
-const groups = [group("aide", [first, second, third]), group("other", [other])];
+const groups = [group("platy", [first, second, third]), group("other", [other])];
 
 describe("settings scope resolution", () => {
   it("keeps all physical members in a project aggregate, including several on one environment", () => {
-    expect(resolveSettingsScope({ project: "aide" }, groups, environments)).toMatchObject({
+    expect(resolveSettingsScope({ project: "platy" }, groups, environments)).toMatchObject({
       kind: "project",
       environmentId: null,
       members: [first, second, third],
@@ -74,7 +74,7 @@ describe("settings scope resolution", () => {
   it("narrows a checkout target to exactly one member, deriving its environment when omitted", () => {
     expect(
       resolveSettingsScope(
-        { project: "aide", checkout: second.physicalProjectKey },
+        { project: "platy", checkout: second.physicalProjectKey },
         groups,
         environments,
       ),
@@ -82,7 +82,7 @@ describe("settings scope resolution", () => {
       kind: "checkout",
       checkout: second,
       environmentId: laptopId,
-      label: "aide / Laptop · /repos/second",
+      label: "platy / Laptop · /repos/second",
       members: [second],
       environmentIds: [laptopId],
     });
@@ -91,7 +91,7 @@ describe("settings scope resolution", () => {
   it.each([
     { project: "missing" },
     { machine: "removed" },
-    { project: "aide", checkout: "deleted" },
+    { project: "platy", checkout: "deleted" },
     { project: "other", machine: laptopId },
   ])("never widens an invalid or stale target: %j", (search) => {
     expect(resolveSettingsScope(search, groups, environments)).toMatchObject({

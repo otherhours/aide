@@ -1,7 +1,7 @@
 import type {
   ResourceAttributionEntry,
   ResourceAttributionSnapshot,
-} from "@aide/contracts/resourceTelemetry";
+} from "@platy/contracts/resourceTelemetry";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -23,7 +23,7 @@ export class ResourceAttribution extends Context.Service<
     readonly record: (input: ResourceAttributionRecord) => Effect.Effect<void>;
     readonly snapshot: Effect.Effect<ResourceAttributionSnapshot>;
   }
->()("aide/resourceTelemetry/ResourceAttribution") {}
+>()("platy/resourceTelemetry/ResourceAttribution") {}
 
 function key(input: Pick<ResourceAttributionRecord, "component" | "operation">): string {
   return `${input.component}\u0000${input.operation}`;

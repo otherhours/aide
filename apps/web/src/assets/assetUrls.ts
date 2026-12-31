@@ -10,11 +10,11 @@ import {
   resolveAssetUrl,
   retainShownAssetUrl,
   type ShownAssetUrl,
-} from "@aide/client-runtime/state/assets";
-import type { EnvironmentConnectionPhase } from "@aide/client-runtime/connection";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { AssetResource } from "@aide/contracts/assets";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/state/assets";
+import type { EnvironmentConnectionPhase } from "@platy/client-runtime/connection";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import { AssetResource } from "@platy/contracts/assets";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
@@ -25,7 +25,7 @@ import { environmentPresentations } from "~/state/presentation";
 import { usePreparedConnection } from "~/state/session";
 import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
 
-export { resolveAssetUrl } from "@aide/client-runtime/state/assets";
+export { resolveAssetUrl } from "@platy/client-runtime/state/assets";
 
 export type AssetUrlState = RuntimeAssetUrlState & { readonly waiting?: boolean };
 

@@ -1,5 +1,5 @@
-import type { PullRequestContextMetadata } from "@aide/contracts/composerContext";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import type { PullRequestContextMetadata } from "@platy/contracts/composerContext";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { useGT, useMessages, select } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 

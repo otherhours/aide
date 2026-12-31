@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { useComposerMenuState } from "../chat/useComposerMenuState";
 
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SidebarProjectGroupingMode } from "@aide/contracts/settings";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SidebarProjectGroupingMode } from "@platy/contracts/settings";
 import { useEnvironmentsWithScope } from "../../state/session";
 import { useProjectGroupUpdate, type ProjectGroupUpdate } from "../../hooks/useProjectGroupUpdate";
 import { useRemoveProjectMembers } from "../../hooks/useRemoveProjectMembers";
@@ -13,8 +13,8 @@ import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 
 import { persistClientSettingsUpdate, useClientSettings } from "../../hooks/useSettings";
-import { derivePhysicalProjectKey } from "@aide/client-runtime/state/project-grouping";
-import { SCRATCH_PROJECT_TITLE } from "@aide/client-runtime/state/scratch-project-title";
+import { derivePhysicalProjectKey } from "@platy/client-runtime/state/project-grouping";
+import { SCRATCH_PROJECT_TITLE } from "@platy/client-runtime/state/scratch-project-title";
 import {
   PROJECT_GROUPING_MODE_LABELS,
   withProjectGroupingOverride,

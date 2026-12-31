@@ -1,14 +1,14 @@
-import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@aide/contracts/filesystem";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
+import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@platy/contracts/filesystem";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
-import { expandHomePath } from "@aide/shared/fileLinks";
+import { expandHomePath } from "@platy/shared/fileLinks";
 import {
   gitBashPathToWindows,
   isAbsolutePath,
   isNetworkPath,
   isWindowsAbsolutePath,
   resolveWorkspaceFilePath,
-} from "@aide/shared/path";
+} from "@platy/shared/path";
 
 export const WORKSPACE_BASENAME_LOOKUP_LIMIT = 25;
 

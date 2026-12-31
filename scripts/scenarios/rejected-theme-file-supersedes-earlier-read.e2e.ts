@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 declare global {
   interface Window {
@@ -12,9 +12,9 @@ declare global {
 test(
   "An earlier theme file cannot become the draft after its replacement is rejected",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
-    await aide.open("/settings/appearance");
+  async ({ platy, app, browser, screen }) => {
+    await platy.project("demo");
+    await platy.open("/settings/appearance");
     await screen.getByRole("button", "Add theme", { exact: true }).tap();
     const dialog = screen.getByRole("dialog", "Add a theme");
 

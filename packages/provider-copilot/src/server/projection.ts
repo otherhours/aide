@@ -1,4 +1,4 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2ExecutionNode,
@@ -7,16 +7,16 @@ import type {
   OrchestrationV2ProviderTurn,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/contracts/orchestrationV2";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@aide/provider-core/server/subagentProjection";
-import { appendGeneratedImageEmbeds } from "@aide/shared/generatedImageMarkdown";
+} from "@platy/provider-core/server/subagentProjection";
+import { appendGeneratedImageEmbeds } from "@platy/shared/generatedImageMarkdown";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

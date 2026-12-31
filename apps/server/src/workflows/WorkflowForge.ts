@@ -1,14 +1,14 @@
 // Issues and pull requests for workflows: the same trackers and hosts the app's own Issues and
 // Pull requests pages read, through the project's credentials. A step names a project the way
 // an agent step does, by id or by folder.
-import { PositiveInt, ProjectId, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+import { PositiveInt, ProjectId, TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
 import {
   IssueDetail,
   IssueListEntry,
   IssueRef,
   type IssueCreateResult,
   type IssueListState,
-} from "@aide/contracts/issue";
+} from "@platy/contracts/issue";
 import {
   type PullRequestAction,
   type PullRequestDetail,
@@ -17,9 +17,9 @@ import {
   type PullRequestMergeMethod,
   type PullRequestRef,
   PullRequestListEntry,
-} from "@aide/contracts/pullRequest";
-import { WorkflowReferenceKind } from "@aide/contracts/workflow";
-import { matchesPullRequestQuery } from "@aide/shared/pullRequestComposerTrigger";
+} from "@platy/contracts/pullRequest";
+import { WorkflowReferenceKind } from "@platy/contracts/workflow";
+import { matchesPullRequestQuery } from "@platy/shared/pullRequestComposerTrigger";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -350,7 +350,7 @@ export class WorkflowForge extends Context.Service<
       ) => Effect.Effect<void, WorkflowForgeError>;
     };
   }
->()("aide/workflows/WorkflowForge") {}
+>()("platy/workflows/WorkflowForge") {}
 
 const missing = (what: string) => () =>
   Effect.fail(

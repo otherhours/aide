@@ -1,4 +1,4 @@
-import type { SnapShotShortcut } from "@aide/contracts/settings";
+import type { SnapShotShortcut } from "@platy/contracts/settings";
 import { snapShotShortcutKeyLabels } from "../../lib/snapShotShortcut";
 import { Kbd, KbdGroup } from "../ui/kbd";
 

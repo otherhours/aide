@@ -1,26 +1,26 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Pasting a padded website link keeps its thread URL label",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const linked = await aide.thread({
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const linked = await platy.thread({
       project,
       title: "Release checklist",
       messages: ["Draft the checklist"],
     });
-    const target = await aide.thread({ project, title: "Release notes", messages: ["Start"] });
-    await aide.open(target);
+    const target = await platy.thread({ project, title: "Release notes", messages: ["Start"] });
+    await platy.open(target);
     const composer = screen.getByRole("textbox");
     await composer.tap();
 
     await browser.evaluate((threadId) => {
       const environment = window.location.pathname.split("/")[1];
-      const href = `https://aide.invalid/threads/${environment}/${encodeURIComponent(threadId)}`;
+      const href = `https://platy.invalid/threads/${environment}/${encodeURIComponent(threadId)}`;
       const clipboardData = new DataTransfer();
       clipboardData.setData(
         "text/plain",
@@ -37,6 +37,6 @@ test(
     await chip.first().waitFor();
     await app.screenshot("pasted-website-link");
     await expect(chip).toHaveCount(1);
-    await expect(composer.getByText(/\[https:\/\/app\.aide\.codes\/threads\//)).toBeVisible();
+    await expect(composer.getByText(/\[https:\/\/app\.platy\.codes\/threads\//)).toBeVisible();
   },
 );

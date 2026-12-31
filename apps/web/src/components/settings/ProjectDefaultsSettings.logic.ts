@@ -1,8 +1,8 @@
-import { modelProviderNote } from "@aide/client-runtime/settings-models";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { UnifiedSettings } from "@aide/contracts/settings";
+import { modelProviderNote } from "@platy/client-runtime/settings-models";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { UnifiedSettings } from "@platy/contracts/settings";
 import { mSource } from "gt-react";
 
 import { resolveEffectiveDefaultModelSelection } from "../../modelSelection";

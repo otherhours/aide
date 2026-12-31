@@ -1,10 +1,10 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { enrichProviderSnapshotWithVersionAdvisory } from "@aide/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { enrichProviderSnapshotWithVersionAdvisory } from "@platy/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@platy/provider-core/server/ProviderLatestVersions";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";

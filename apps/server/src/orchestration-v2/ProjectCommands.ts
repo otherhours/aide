@@ -1,15 +1,15 @@
-import { graphemeSegmenter } from "@aide/shared/graphemes";
+import { graphemeSegmenter } from "@platy/shared/graphemes";
 
-import { type CommandId, type EventId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ThreadEnvMode } from "@aide/contracts/environment";
-import { MAX_SCRIPT_ID_LENGTH, SCRIPT_RUN_COMMAND_PATTERN } from "@aide/contracts/keybindings";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { type CommandId, type EventId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ThreadEnvMode } from "@platy/contracts/environment";
+import { MAX_SCRIPT_ID_LENGTH, SCRIPT_RUN_COMMAND_PATTERN } from "@platy/contracts/keybindings";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   ProjectIconOverride,
   ProjectScript,
   ProjectTrackedFolder,
-} from "@aide/contracts/project";
-import { countProjectMonogramGraphemes } from "@aide/shared/projectMonogram";
+} from "@platy/contracts/project";
+import { countProjectMonogramGraphemes } from "@platy/shared/projectMonogram";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";

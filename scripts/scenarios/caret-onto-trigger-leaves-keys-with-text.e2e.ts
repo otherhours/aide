@@ -1,13 +1,13 @@
 import { expect } from "e2e";
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Moving the caret onto /mod leaves editing keys with the text",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Caret control", messages: ["Hello"] });
-    await aide.open(thread);
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Caret control", messages: ["Hello"] });
+    await platy.open(thread);
     const composer = screen.getByRole("textbox");
 
     await composer.pressSequentially("/mod ab");

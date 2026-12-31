@@ -1,12 +1,12 @@
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
-import type { ModelCapabilities } from "@aide/contracts/model";
-import type { ServerProviderResetCredits } from "@aide/contracts/providerUsageLimits";
+import { resolveProviderProbeTimeoutMs } from "@platy/provider-core/server/snapshotProbe";
+import type { ModelCapabilities } from "@platy/contracts/model";
+import type { ServerProviderResetCredits } from "@platy/contracts/providerUsageLimits";
 import type {
   ServerProvider,
   ServerProviderModel,
   ServerProviderSlashCommand,
-} from "@aide/contracts/server";
-import type { ClaudeSettings } from "@aide/contracts/settings";
+} from "@platy/contracts/server";
+import type { ClaudeSettings } from "@platy/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -22,13 +22,13 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { createModelCapabilities } from "@aide/shared/model";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { parseCliArgs } from "@aide/shared/cliArgs";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { createModelCapabilities } from "@platy/shared/model";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { parseCliArgs } from "@platy/shared/cliArgs";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
 import * as LaunchedChild from "../process/launchedChild.ts";
 import * as SpawnWorker from "../process/SpawnWorker.ts";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import { resolveSpawnCommand } from "@platy/shared/shell";
 import type {
   ModelInfo as ClaudeModelInfo,
   Options as ClaudeQueryOptions,
@@ -49,7 +49,7 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@aide/provider-core/server/snapshotProbe";
+} from "@platy/provider-core/server/snapshotProbe";
 import { resolveClaudeSdkExecutablePath } from "./Drivers/ClaudeExecutable.ts";
 import {
   claudeSignedOutMessage,
@@ -64,8 +64,8 @@ import {
   readClaudeSettingsEnv,
   SkillOverrides,
 } from "./Drivers/ClaudeSkills.ts";
-import type { ProviderWorkspaceSnapshot } from "@aide/provider-core/server/driver";
-import { makeUnavailableUsageLimits } from "@aide/provider-core/server/usageLimits";
+import type { ProviderWorkspaceSnapshot } from "@platy/provider-core/server/driver";
+import { makeUnavailableUsageLimits } from "@platy/provider-core/server/usageLimits";
 import {
   type ClaudeScopedLimitNames,
   claudeUsageResponseToLimits,
@@ -637,7 +637,7 @@ const probeClaudeCapabilities = (
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       settingsFile = path.join(
-        yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-probe-" }),
+        yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-probe-" }),
         "settings.json",
       );
       yield* fileSystem.writeFileString(
@@ -860,7 +860,7 @@ export const checkClaudeProviderStatus = Effect.fn("checkClaudeProviderStatus")(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Claude is disabled in aide settings.",
+        message: "Claude is disabled in platy settings.",
       },
     });
   }
@@ -1133,7 +1133,7 @@ export const makePendingClaudeProvider = Effect.fn("ClaudeProvider.makePendingCl
           version: null,
           status: "warning",
           auth: { status: "unknown" },
-          message: "Claude is disabled in aide settings.",
+          message: "Claude is disabled in platy settings.",
         },
       });
     }

@@ -1,8 +1,8 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import { describe, expect, it } from "vite-plus/test";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";
-import { threadContextRecord } from "@aide/shared/composerContextReferences";
+import { threadContextRecord } from "@platy/shared/composerContextReferences";
 import {
   composerDraftContentChanged,
   environmentsReadingEveryThread,

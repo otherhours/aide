@@ -3,23 +3,23 @@ import type {
   ReviewCommentContextRecord,
   TerminalContextRecord,
   ThreadContextRecord,
-} from "@aide/contracts/composerContext";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import type { UserInputQuestion } from "@aide/contracts/providerRuntime";
+} from "@platy/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@platy/contracts/ipc";
+import type { UserInputQuestion } from "@platy/contracts/providerRuntime";
 import {
   projectComposerContextForProvider,
   replaceComposerContextReferences,
-} from "@aide/shared/composerContextReferences";
-import { formatThreadLink } from "@aide/shared/threadLinks";
+} from "@platy/shared/composerContextReferences";
+import { formatThreadLink } from "@platy/shared/threadLinks";
 import {
   buildPendingUserInputAnswers,
   normalizeSelectedOptionValues,
   resolvePendingUserInputAnswer,
   type PendingUserInputAnswer,
   type PendingUserInputDraftAnswer,
-} from "@aide/client-runtime/state/pending-user-input";
+} from "@platy/client-runtime/state/pending-user-input";
 
-import { collectInlineContextIds } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@platy/client-runtime/composer-editor/inline-context-references";
 import {
   previewAnnotationContextRecord,
   reviewCommentContextRecord,

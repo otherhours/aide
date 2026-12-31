@@ -1,12 +1,12 @@
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
 import {
   projectHasReadyProvider,
   resolveNewThreadProject,
-} from "@aide/client-runtime/state/new-thread-project";
-import { selectProjectGroupingSettings } from "@aide/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/state/new-thread-project";
+import { selectProjectGroupingSettings } from "@platy/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
 
 import { getClientSettings } from "../hooks/useSettings";
 import { appAtomRegistry } from "../rpc/atomRegistry";

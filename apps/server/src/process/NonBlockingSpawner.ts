@@ -2,8 +2,8 @@
 import * as NodeFS from "node:fs";
 import * as NodeFSP from "node:fs/promises";
 
-import { envTrampoline, supportsEnvChdir } from "@aide/shared/envTrampoline";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { envTrampoline, supportsEnvChdir } from "@platy/shared/envTrampoline";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -18,7 +18,7 @@ import * as CommandLine from "effect/process/CommandLine";
 const DEFAULT_PATH = "/usr/bin:/bin";
 
 export const AccessProbe = Context.Reference<typeof NodeFSP.access>(
-  "aide/process/NonBlockingSpawner/AccessProbe",
+  "platy/process/NonBlockingSpawner/AccessProbe",
   { defaultValue: () => NodeFSP.access },
 );
 
@@ -27,7 +27,7 @@ export const AccessProbe = Context.Reference<typeof NodeFSP.access>(
  * native launch begins, its caller must get the pid to signal the process.
  */
 export const InterruptiblePathChecks = Context.Reference<boolean>(
-  "aide/process/NonBlockingSpawner/InterruptiblePathChecks",
+  "platy/process/NonBlockingSpawner/InterruptiblePathChecks",
   { defaultValue: () => false },
 );
 

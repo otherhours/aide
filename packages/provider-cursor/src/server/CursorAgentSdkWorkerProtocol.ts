@@ -5,8 +5,8 @@ import type {
   SDKUserMessage,
   SteerAckOutcome,
 } from "@cursor/sdk";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ProviderSession } from "@aide/contracts/orchestrationV2";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ProviderSession } from "@platy/contracts/orchestrationV2";
 
 import type {
   CursorAgentSdkOpenInput,

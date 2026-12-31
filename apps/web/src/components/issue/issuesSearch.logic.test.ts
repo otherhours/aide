@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 
 import { issueListTargets } from "./issuesSearch.logic";
 

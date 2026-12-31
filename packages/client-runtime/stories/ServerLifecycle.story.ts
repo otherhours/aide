@@ -1,16 +1,16 @@
-import { AgentToolsList } from "@aide/contracts/agentTools";
+import { AgentToolsList } from "@platy/contracts/agentTools";
 import {
   McpGatewayServers,
   McpServerIcons,
   ProviderMcpSignInCompleteResult,
-} from "@aide/contracts/provider";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/provider";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   HostResourcesSnapshot,
   ResourceTelemetryHistory,
   ResourceTelemetryHistoryInput,
-} from "@aide/contracts/resourceTelemetry";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/resourceTelemetry";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import {
   ServerProcessResourceHistoryInput,
   ServerProcessResourceHistoryResult,
@@ -19,9 +19,9 @@ import {
   type ServerConfig,
   type ServerLifecycleLegacyThreadMigrationPayload,
   type ServerSelfUpdateOutcome,
-} from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@platy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@platy/contracts/settings";
+import { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";

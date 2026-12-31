@@ -1,20 +1,20 @@
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { contextMenuSourceOf } from "~/contextMenuSource";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import {
   resolveProjectDisplayTitle,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+} from "@platy/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { T, useGT, useMessages, Var } from "gt-react";
-import { scratchProjectDefaultLabel } from "@aide/client-runtime/state/scratch-project-title";
+import { scratchProjectDefaultLabel } from "@platy/client-runtime/state/scratch-project-title";
 import { ChevronDownIcon } from "lucide-react";
 import {
   memo,
@@ -153,7 +153,7 @@ export const ChatHeader = memo(function ChatHeader({
       ? renaming.title
       : null;
   const isRenamingTitle = renamingTitle !== null;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- measures the breadcrumb list DOM via ResizeObserver, a frame and font loads to collapse the parent title
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- measures the breadcrumb list DOM via ResizeObserver, a frame and font loads to collapse the parent title
   useEffect(() => {
     const list = breadcrumbContainerRef.current?.querySelector("ol");
     if (!list || originTitle === null) return;

@@ -1,6 +1,6 @@
-import { speechLanguageLabel } from "@aide/client-runtime/speech-model-search";
+import { speechLanguageLabel } from "@platy/client-runtime/speech-model-search";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { foldSearchText } from "@aide/shared/path";
+import { foldSearchText } from "@platy/shared/path";
 import { ArrowDownUpIcon, LanguagesIcon, SearchIcon } from "lucide-react";
 import { T, useGT, useLocale } from "gt-react";
 import { useState } from "react";

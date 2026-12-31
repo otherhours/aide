@@ -1,15 +1,15 @@
-import { formatProviderSkillDisplayName } from "@aide/shared/inlineSkills";
-import type { ServerProviderSkill } from "@aide/contracts/server";
+import { formatProviderSkillDisplayName } from "@platy/shared/inlineSkills";
+import type { ServerProviderSkill } from "@platy/contracts/server";
 import {
   dedupeProviderSkillsByName,
   isProviderSkillUserInvocable,
   providerSkillSearchText,
-} from "@aide/client-runtime/providerSkills";
+} from "@platy/client-runtime/providerSkills";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@aide/shared/searchRanking";
+} from "@platy/shared/searchRanking";
 
 export function scoreProviderSkill(skill: ServerProviderSkill, rawQuery: string): number | null {
   const query = providerSkillSearchText(rawQuery);

@@ -1,6 +1,6 @@
-import type { ThreadToolOverrides } from "@aide/contracts/agentTools";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings } from "@aide/contracts/settings";
+import type { ThreadToolOverrides } from "@platy/contracts/agentTools";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ServerSettings } from "@platy/contracts/settings";
 
 import { mergeProjectDisabledSkills } from "./projectSettings.ts";
 
@@ -11,8 +11,8 @@ export function isSkillDisabled(disabledSkills: ReadonlyArray<string>, name: str
   return disabledSkills.some((entry) => entry.toLowerCase() === lowered);
 }
 
-/** Whether aide itself gives agents a server named `name`, on the environment or in any project. */
-export function isAideMcpServer(
+/** Whether platy itself gives agents a server named `name`, on the environment or in any project. */
+export function isPlatyMcpServer(
   settings: Pick<ServerSettings, "mcpServers" | "projectSettingsOverrides">,
   name: string,
 ): boolean {
@@ -25,7 +25,7 @@ export function isAideMcpServer(
 }
 
 /**
- * Whether aide's agent sessions skip the agent's own server `name`. A server aide gives agents has its
+ * Whether platy's agent sessions skip the agent's own server `name`. A server platy gives agents has its
  * own switch in `mcpServers`, so the list never reaches it.
  */
 export function isAgentMcpServerOff(
@@ -35,7 +35,7 @@ export function isAgentMcpServerOff(
   >,
   name: string,
 ): boolean {
-  return settings.disabledAgentMcpServers.includes(name) && !isAideMcpServer(settings, name);
+  return settings.disabledAgentMcpServers.includes(name) && !isPlatyMcpServer(settings, name);
 }
 
 /** Whether a command server starts with every session. A project's own server has its own choice. */

@@ -1,13 +1,13 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import type {
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@aide/contracts/providerUsageLimits";
-import type { AntigravitySettings } from "@aide/contracts/settings";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { compareSemverVersions } from "@aide/shared/semver";
-import { resolveSpawnCommand } from "@aide/shared/shell";
-import { sortUsageWindows } from "@aide/shared/usageLimits";
+} from "@platy/contracts/providerUsageLimits";
+import type { AntigravitySettings } from "@platy/contracts/settings";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { compareSemverVersions } from "@platy/shared/semver";
+import { resolveSpawnCommand } from "@platy/shared/shell";
+import { sortUsageWindows } from "@platy/shared/usageLimits";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -20,8 +20,8 @@ import type * as Scope from "effect/Scope";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
-import { clampPercent, makeUnavailableUsageLimits } from "@aide/provider-core/server/usageLimits";
+import { collectUint8StreamText } from "@platy/provider-core/server/collectStreamText";
+import { clampPercent, makeUnavailableUsageLimits } from "@platy/provider-core/server/usageLimits";
 
 import {
   antigravityUsageEnvironment,
@@ -236,7 +236,7 @@ export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(
         message: UPDATE_MESSAGE,
       });
     }
-    const usageHome = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-usage-" });
+    const usageHome = yield* fs.makeTempDirectoryScoped({ prefix: "platy-agy-usage-" });
     const logFile = path.join(usageHome, "usage.log");
     const dir = path.join(usageHome, ".gemini", "antigravity-cli");
     yield* fs.makeDirectory(dir, { recursive: true, mode: 0o700 });

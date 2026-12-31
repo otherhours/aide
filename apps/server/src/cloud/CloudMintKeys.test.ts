@@ -1,8 +1,8 @@
 import { describe, expect, it } from "@effect/vitest";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's Crypto has no generateKeyPairSync.
 import * as NodeCrypto from "node:crypto";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { RELAY_CLOUD_MINT_KEYS_PATH } from "@aide/contracts/relay";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { RELAY_CLOUD_MINT_KEYS_PATH } from "@platy/contracts/relay";
 import {
   RELAY_HEALTH_REQUEST_TYP,
   type RelayMintKey,
@@ -10,7 +10,7 @@ import {
   relayMintKeyFromPem,
   signRelayJwt,
   signRelayKeyManifest,
-} from "@aide/shared/relayJwt";
+} from "@platy/shared/relayJwt";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Digest from "effect/crypto/Digest";
@@ -39,7 +39,7 @@ import {
 } from "./config.ts";
 
 const ISSUER = "https://relay.example";
-const AUDIENCE = "aide-env:env-1";
+const AUDIENCE = "platy-env:env-1";
 const Claims = Schema.Struct({ iss: Schema.String, sub: Schema.String });
 
 const keyPair = () => {

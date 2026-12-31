@@ -1,10 +1,10 @@
-import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   DesktopAppActivationFailure,
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-} from "@aide/contracts/desktopAppActivation";
-import type { ExecutionEnvironmentPlatformOs, ScopedProjectRef } from "@aide/contracts/environment";
+} from "@platy/contracts/desktopAppActivation";
+import type { ExecutionEnvironmentPlatformOs, ScopedProjectRef } from "@platy/contracts/environment";
 
 export interface DesktopAppActivationProject {
   readonly id: ProjectId;
@@ -82,7 +82,7 @@ export async function handleDesktopAppActivationRequest(
       return failure(
         request.requestId,
         "project-create-failed",
-        errorMessage(error, "aide could not add the project."),
+        errorMessage(error, "platy could not add the project."),
       );
     }
   }
@@ -96,7 +96,7 @@ export async function handleDesktopAppActivationRequest(
       return failure(
         request.requestId,
         "thread-open-failed",
-        "aide could not open a new thread for the project.",
+        "platy could not open a new thread for the project.",
       );
     }
     return {
@@ -110,7 +110,7 @@ export async function handleDesktopAppActivationRequest(
     return failure(
       request.requestId,
       "thread-open-failed",
-      errorMessage(error, "aide could not open a new thread for the project."),
+      errorMessage(error, "platy could not open a new thread for the project."),
     );
   }
 }

@@ -1,5 +1,5 @@
-import { AuthFilesystemReadScope, type AuthSessionState } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthFilesystemReadScope, type AuthSessionState } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({

@@ -1,17 +1,17 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A long Markdown preview resolves a reference after an unclosed fence in a list item",
   WEB,
-  async ({ aide, app, screen, browser }) => {
+  async ({ platy, app, screen, browser }) => {
     const markdown =
       "[Release notes][release]\n\n" +
       "Background for this release. ".repeat(180) +
       "\n\n## Appendix\n\n1. Example\n   ```text\n   sample\n[release]: https://example.com/releases\n";
-    await aide.project("documentation", { "release.md": markdown });
-    await aide.open();
+    await platy.project("documentation", { "release.md": markdown });
+    await platy.open();
     await screen.getByTestId("composer-editor").waitFor();
     await browser.keyboard.press("Control+p");
     const readme = screen.getByRole("option", /^README\.md/);

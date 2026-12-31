@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings, UsageLimitSourceConfig } from "@aide/contracts/settings";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
-import { isMachineLocalUrlHost } from "@aide/shared/hostClassification";
-import { parseUrl } from "@aide/shared/url";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerSettings, UsageLimitSourceConfig } from "@platy/contracts/settings";
+import { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
+import { isMachineLocalUrlHost } from "@platy/shared/hostClassification";
+import { parseUrl } from "@platy/shared/url";
 import { type M, mSource, msg } from "gt-i18n";
 
 import {

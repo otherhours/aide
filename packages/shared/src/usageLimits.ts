@@ -1,7 +1,7 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { PROVIDER_DISPLAY_NAMES } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import type {
   UsageLimitsReport,
   ProviderConsumeResetCreditInput,
@@ -10,16 +10,16 @@ import type {
   UsageLimitSourceAccount,
   UsageLimitSourceSnapshot,
   UsageLimitSourceSnapshots,
-} from "@aide/contracts/providerUsageLimits";
+} from "@platy/contracts/providerUsageLimits";
 import {
   type ServerProviderSlashCommand,
   type ServerProvider,
   isProviderAvailable,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import {
   type ServerSettings,
   resolveProjectProviderInstanceEnabled,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 
 import * as DateTime from "effect/DateTime";
 
@@ -199,7 +199,7 @@ export const CHATGPT_WORKSPACE_USAGE_LIMIT_CODE =
   "subscription_sharing_workplace_individual_usage_limit_exceeded";
 /** OpenAI's partner guidelines fix this wording; the user sends it to their admin themselves. */
 export const CHATGPT_WORKSPACE_ADMIN_REQUEST =
-  "I've reached the limit for using my ChatGPT plan in aide. Could you increase our workspace's usage limits so I can continue?\n\nGo to admin.openai.com → Workspace → Usage limits. Thank you!";
+  "I've reached the limit for using my ChatGPT plan in platy. Could you increase our workspace's usage limits so I can continue?\n\nGo to admin.openai.com → Workspace → Usage limits. Thank you!";
 
 export function usesChatGptSharing(provider: ServerProvider | null | undefined): boolean {
   return provider?.auth.status === "authenticated" && provider.auth.subscriptionSharing === true;

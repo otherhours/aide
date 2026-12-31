@@ -5,27 +5,27 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2Command as OrchestrationCommand,
   OrchestrationV2InternalCommand,
   OrchestrationV2DomainEvent,
   OrchestrationV2Run,
   OrchestrationV2AppThread,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   PullRequestOperationError,
   type PullRequestRef,
   type PullRequestStack,
   type PullRequestSummary,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import type {
   ThreadPullRequestKey,
   ThreadPullRequestLink,
   ThreadPullRequestSnapshot,
-} from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/threadPullRequest";
 import * as Stream from "effect/Stream";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";

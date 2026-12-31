@@ -1,25 +1,25 @@
-import { foldSearchText } from "@aide/shared/path";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { ContextMenuSource } from "@aide/contracts/ipc";
+import { foldSearchText } from "@platy/shared/path";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { ContextMenuSource } from "@platy/contracts/ipc";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
 import { Spinner } from "~/components/ui/spinner";
 import { ArchiveIcon, ArchiveX, CheckCheckIcon, SearchIcon, Trash2Icon, XIcon } from "lucide-react";
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
-import { presentThreadShell } from "@aide/client-runtime/state/shell";
-import { threadSearchSubject } from "@aide/client-runtime/state/thread-search";
+import { scopeThreadRef, scopedThreadKey } from "@platy/client-runtime/environment";
+import { presentThreadShell } from "@platy/client-runtime/state/shell";
+import { threadSearchSubject } from "@platy/client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   projectSearchPathTerm,
   scoreThreadSearch,
-} from "@aide/shared/paletteSearch";
+} from "@platy/shared/paletteSearch";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { useThreadActions } from "../../hooks/useThreadActions";
 import { readLocalApi } from "../../localApi";

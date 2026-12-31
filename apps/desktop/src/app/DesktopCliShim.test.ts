@@ -16,7 +16,7 @@ afterEach(() => {
 });
 
 const tempRoot = () => {
-  const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-cli-shim-"));
+  const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-cli-shim-"));
   directories.push(root);
   return root;
 };
@@ -27,8 +27,8 @@ const writeExecutable = (path: string, content: string) => {
 };
 
 const writeShim = (root: string, target: CliShimTarget) => {
-  const shim = NodePath.join(root, "bin", "aide");
-  writeExecutable(shim, renderCliShim({ target, shimPath: shim, aideHome: `${root}/home` }));
+  const shim = NodePath.join(root, "bin", "platy");
+  writeExecutable(shim, renderCliShim({ target, shimPath: shim, platyHome: `${root}/home` }));
   return shim;
 };
 
@@ -39,13 +39,13 @@ const run = (shim: string, args: ReadonlyArray<string>, env: NodeJS.ProcessEnv =
   });
 
 const REPORTER =
-  '#!/bin/sh\necho "node=$ELECTRON_RUN_AS_NODE cli=$AIDE_CLI_PATH home=$AIDE_HOME appimage=$APPIMAGE"\nprintf "%s\\n" "$@"\nexit 3\n';
+  '#!/bin/sh\necho "node=$ELECTRON_RUN_AS_NODE cli=$PLATY_CLI_PATH home=$PLATY_HOME appimage=$APPIMAGE"\nprintf "%s\\n" "$@"\nexit 3\n';
 
 const fakeAppImage = (canMount = true, app = REPORTER) => {
   const root = tempRoot();
   const image = NodePath.join(root, "image");
-  writeExecutable(NodePath.join(image, "aide"), app);
-  const appImage = NodePath.join(root, "aide.AppImage");
+  writeExecutable(NodePath.join(image, "platy"), app);
+  const appImage = NodePath.join(root, "platy.AppImage");
   writeExecutable(
     appImage,
     [
@@ -63,7 +63,7 @@ const fakeAppImage = (canMount = true, app = REPORTER) => {
       "",
     ].join("\n"),
   );
-  const shim = writeShim(root, { kind: "appimage", appImage, executableName: "aide" });
+  const shim = writeShim(root, { kind: "appimage", appImage, executableName: "platy" });
   return { root, image, appImage, shim };
 };
 
@@ -95,7 +95,7 @@ describe("renderCliShim", () => {
     const root = tempRoot();
     const image = NodePath.join(root, "image");
     // The CLI empties the mount, as the server's files leave it once the image is unmounted.
-    writeExecutable(NodePath.join(image, "aide"), '#!/bin/sh\nrm -f "$0"\nexit 3\n');
+    writeExecutable(NodePath.join(image, "platy"), '#!/bin/sh\nrm -f "$0"\nexit 3\n');
     const runtime = NodePath.join(root, "runtime");
     writeExecutable(
       runtime,
@@ -108,7 +108,7 @@ describe("renderCliShim", () => {
         "",
       ].join("\n"),
     );
-    const appImage = NodePath.join(root, "aide.AppImage");
+    const appImage = NodePath.join(root, "platy.AppImage");
     writeExecutable(
       appImage,
       [
@@ -121,7 +121,7 @@ describe("renderCliShim", () => {
         "",
       ].join("\n"),
     );
-    const shim = writeShim(root, { kind: "appimage", appImage, executableName: "aide" });
+    const shim = writeShim(root, { kind: "appimage", appImage, executableName: "platy" });
     const pids: Array<number> = [];
     try {
       expect(run(shim, ["--version"]).status).toBe(3);
@@ -139,7 +139,7 @@ describe("renderCliShim", () => {
     }
   });
 
-  it("keeps the install's aide home under sudo, unless one is set", () => {
+  it("keeps the install's platy home under sudo, unless one is set", () => {
     const root = tempRoot();
     writeExecutable(NodePath.join(root, "app"), REPORTER);
     const shim = writeShim(root, {
@@ -148,22 +148,22 @@ describe("renderCliShim", () => {
       entry: "/bin.mjs",
     });
     expect(run(shim, []).stdout).toContain(`home=${root}/home`);
-    expect(run(shim, [], { AIDE_HOME: "/elsewhere" }).stdout).toContain("home=/elsewhere");
-    const relative = NodeChildProcess.spawnSync("./bin/aide", [], { cwd: root, encoding: "utf8" });
+    expect(run(shim, [], { PLATY_HOME: "/elsewhere" }).stdout).toContain("home=/elsewhere");
+    const relative = NodeChildProcess.spawnSync("./bin/platy", [], { cwd: root, encoding: "utf8" });
     expect(relative.stdout).toContain(`cli=${shim}`);
   });
 
   it("runs an installed app's server directly", () => {
     const root = tempRoot();
-    const executable = NodePath.join(root, "opt", "aide", "aide");
+    const executable = NodePath.join(root, "opt", "platy", "platy");
     writeExecutable(executable, REPORTER);
     const shim = writeShim(root, {
       kind: "direct",
       executable,
-      entry: "/opt/aide's/app.asar/bin.mjs",
+      entry: "/opt/platy's/app.asar/bin.mjs",
     });
     expect(run(shim, ["browser", "setup"]).stdout.split("\n").slice(1)).toEqual([
-      "/opt/aide's/app.asar/bin.mjs",
+      "/opt/platy's/app.asar/bin.mjs",
       "browser",
       "setup",
       "",
@@ -171,20 +171,20 @@ describe("renderCliShim", () => {
   });
 
   it("writes a Windows launcher that keeps cmd from reinterpreting paths", () => {
-    const executable = "C:\\Apps\\R&whoami&X 100%\\!CHANNEL!\\aide.exe";
+    const executable = "C:\\Apps\\R&whoami&X 100%\\!CHANNEL!\\platy.exe";
     const script = renderCliShim({
       target: { kind: "windows", executable, entry: "C:\\Apps\\server.asar\\bin.mjs" },
-      shimPath: "C:\\Users\\José\\.aide\\bin\\aide.cmd",
-      aideHome: "C:\\Users\\José\\.aide",
+      shimPath: "C:\\Users\\José\\.platy\\bin\\platy.cmd",
+      platyHome: "C:\\Users\\José\\.platy",
     });
     const lines = script.split("\r\n");
     expect(lines).toContain("setlocal EnableExtensions DisableDelayedExpansion");
     expect(lines).toContain("chcp 65001 >nul");
-    expect(lines).toContain('if exist "C:\\Apps\\R&whoami&X 100%%\\!CHANNEL!\\aide.exe" goto run');
+    expect(lines).toContain('if exist "C:\\Apps\\R&whoami&X 100%%\\!CHANNEL!\\platy.exe" goto run');
     const bare = lines.filter(
       (line) => line.includes("whoami") && !/"[^"]*whoami[^"]*"/.test(line),
     );
     expect(bare).toEqual([]);
-    expect(lines).toContain('set "AIDE_CLI_PATH=C:\\Users\\José\\.aide\\bin\\aide.cmd"');
+    expect(lines).toContain('set "PLATY_CLI_PATH=C:\\Users\\José\\.platy\\bin\\platy.cmd"');
   });
 });

@@ -1,19 +1,19 @@
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { type VcsError, VcsProcessSpawnError } from "@aide/contracts/vcs";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import { type VcsError, VcsProcessSpawnError } from "@platy/contracts/vcs";
 import { assert, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import { providerAuth } from "@aide/source-control-core/server/discovery";
-import type * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import { providerAuth } from "@platy/source-control-core/server/discovery";
+import type * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
 import {
   fakeDiscovery,
   fakeSourceControlProvider,
-} from "@aide/source-control-testing/fakeSourceControlDriver";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+} from "@platy/source-control-testing/fakeSourceControlDriver";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
+import * as TestSourceControlHost from "@platy/source-control-testing/TestSourceControlHost";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -85,7 +85,7 @@ const layerDiscovery = Layer.effect(
   Layer.provideMerge(VcsDriverRegistry.layer),
   Layer.provideMerge(Layer.succeed(VcsProcess.VcsProcess, VcsProcess.VcsProcess.of({ run }))),
   Layer.provideMerge(
-    ServerConfig.layerTest(process.cwd(), { prefix: "aide-source-control-discovery-" }),
+    ServerConfig.layerTest(process.cwd(), { prefix: "platy-source-control-discovery-" }),
   ),
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );

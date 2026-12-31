@@ -4,13 +4,13 @@ import * as NodePath from "node:path";
 
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Workspace import finds a valid workspace file after a broken one",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("Workspace imports", {
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("Workspace imports", {
       "a-old.code-workspace": "{ this file is incomplete",
       "b-team.code-workspace": JSON.stringify({
         folders: [{ path: "../shared", name: "Shared docs" }],
@@ -18,7 +18,7 @@ test(
     });
     await NodeFSP.mkdir(NodePath.join(project, "..", "shared"));
 
-    await aide.open("/settings/projects");
+    await platy.open("/settings/projects");
     await screen.getByRole("button", "Project scope: All projects").tap();
     await screen.getByRole("menuitemradio", /^Workspace imports/).tap();
     await screen.getByRole("button", "Add folder", { exact: true }).waitFor();

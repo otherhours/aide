@@ -1,10 +1,10 @@
-import { isProviderCheckPending } from "@aide/client-runtime/state/provider-instance-display";
-import { toServerClock } from "@aide/client-runtime/clock";
-import { deriveThreadTitleSeed } from "@aide/client-runtime/operations";
-import { replaceComposerContextReferences } from "@aide/shared/composerContextReferences";
+import { isProviderCheckPending } from "@platy/client-runtime/state/provider-instance-display";
+import { toServerClock } from "@platy/client-runtime/clock";
+import { deriveThreadTitleSeed } from "@platy/client-runtime/operations";
+import { replaceComposerContextReferences } from "@platy/shared/composerContextReferences";
 import { mSource, getMessages, msg, plural, part } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
-import type { AssetCreateUrlInput, AssetCreateUrlResult } from "@aide/contracts/assets";
+import type { AssetCreateUrlInput, AssetCreateUrlResult } from "@platy/contracts/assets";
 import {
   type RunAttemptId,
   type CommandId,
@@ -14,66 +14,66 @@ import {
   type ThreadId,
   type RunId,
   ProjectId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type ChatFileAttachment,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import type {
   OrchestrationMessageContext,
   ThreadContextRecord,
   EnvironmentContextRecord,
   ResponseContextRecord,
-} from "@aide/contracts/composerContext";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/composerContext";
+import type { ScopedProjectRef, ScopedThreadRef } from "@platy/contracts/environment";
+import type { PreviewAnnotationPayload } from "@platy/contracts/ipc";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   findProviderHandoffAtRewindBoundary,
   type OrchestrationV2ProviderTurn,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   isProviderDriverKind,
   ProviderDriverKind,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ThreadLinkedPullRequest } from "@aide/contracts/threadPullRequest";
-import type { WorktreeSetupSnapshot } from "@aide/contracts/worktreeSetup";
-import { findRevertCheckpoint } from "@aide/client-runtime/state/thread-checkpoints";
-import { turnChanges } from "@aide/client-runtime/state/thread-repositories";
-import { COMPACT_COMMAND_PATTERN } from "@aide/client-runtime/state/context-window";
+} from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { ThreadLinkedPullRequest } from "@platy/contracts/threadPullRequest";
+import type { WorktreeSetupSnapshot } from "@platy/contracts/worktreeSetup";
+import { findRevertCheckpoint } from "@platy/client-runtime/state/thread-checkpoints";
+import { turnChanges } from "@platy/client-runtime/state/thread-repositories";
+import { COMPACT_COMMAND_PATTERN } from "@platy/client-runtime/state/context-window";
 import * as Option from "effect/Option";
 import type { SetStateAction } from "react";
 import {
   applyClaudePromptEffortPrefix,
   resolvePromptInjectedEffort,
   trimMessageText,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 import { getProviderModelCapabilities } from "../providerModels";
 import {
   translatableError,
   sanitizeThreadErrorMessage,
   thrownErrorMessage,
-} from "@aide/client-runtime/errors";
+} from "@platy/client-runtime/errors";
 import type {
   EnvironmentThread,
   ThreadOutline,
   ThreadRunSummary,
   ThreadStructure,
   ThreadStructureRuntime,
-} from "@aide/client-runtime/state/shell";
-import { worktreeSetupAgentStarted } from "@aide/client-runtime/worktree-setup";
+} from "@platy/client-runtime/state/shell";
+import { worktreeSetupAgentStarted } from "@platy/client-runtime/worktree-setup";
 import * as DateTime from "effect/DateTime";
-import { resolveAssetUrl } from "@aide/client-runtime/state/assets";
+import { resolveAssetUrl } from "@platy/client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { readComposerImageBytes } from "./chat/composerAttachmentFiles";
-import { videoMimeType } from "@aide/shared/video";
-import { presentThreadShell } from "@aide/client-runtime/state/shell";
+import { videoMimeType } from "@platy/shared/video";
+import { presentThreadShell } from "@platy/client-runtime/state/shell";
 import {
   type ChatMessage,
   isFileAttachment,
@@ -103,13 +103,13 @@ import {
   formatInlineContextReference,
   removeInlineContextReference,
   stripInlineContextReferences,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@platy/client-runtime/composer-editor/inline-context-references";
 import {
   previewAnnotationContextLabel,
   reviewCommentContextLabel,
   terminalContextReference,
 } from "../lib/composerContextRecords";
-import type { ComposerDispatchMode } from "@aide/client-runtime/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@platy/client-runtime/state/composer-dispatch";
 import type { DraftThreadEnvMode } from "../composerDraftStore";
 import { type ComposerSubmissionIntent } from "../composer-logic";
 import type { ReviewCommentContext } from "../reviewCommentContext";
@@ -126,7 +126,7 @@ import {
 type ThreadProjection = EnvironmentThread["projection"];
 type ThreadStructureRow = ThreadStructure["visibleTurnItems"][number];
 
-export const LAST_INVOKED_SCRIPT_BY_PROJECT_KEY = "aide:last-invoked-script-by-project";
+export const LAST_INVOKED_SCRIPT_BY_PROJECT_KEY = "platy:last-invoked-script-by-project";
 export const MAX_HIDDEN_MOUNTED_TERMINAL_THREADS = 10;
 
 export const ENVIRONMENT_RECONNECT_WARNING_GRACE_MS = 2_000;
@@ -376,7 +376,7 @@ export {
   holdWorktreeSetupSnapshot,
   resolveVisibleWorktreeSetup,
   type HeldWorktreeSetup,
-} from "@aide/client-runtime/worktree-setup";
+} from "@platy/client-runtime/worktree-setup";
 
 export function resolveWorktreeSetupProgress(input: {
   threadId: ThreadId;
@@ -798,7 +798,7 @@ export function collectUserMessageBlobPreviewUrls(message: ChatMessage): string[
 
 export { readFileAsDataUrl } from "../lib/imageCompression";
 
-export { resolveSendEnvMode } from "@aide/shared/projectSettings";
+export { resolveSendEnvMode } from "@platy/shared/projectSettings";
 
 export function resolveBackgroundDraftWorkspaceOptions(input: {
   envMode: DraftThreadEnvMode;
@@ -1319,7 +1319,7 @@ export function mergeDirectPreviewAnnotation(input: {
   return { images, previewAnnotations };
 }
 
-export { isThreadWokeUnseen } from "@aide/client-runtime/state/thread-settled";
+export { isThreadWokeUnseen } from "@platy/client-runtime/state/thread-settled";
 
 export function formatOutgoingPrompt(params: {
   provider: ProviderDriverKind;

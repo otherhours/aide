@@ -1,6 +1,6 @@
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -15,10 +15,10 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { makePiAdapter, PI_PROVIDER, PiAdapterDriver, type PiAdapterOptions } from "./adapter.ts";
 import {
-  PI_AIDE_COMPACTION_POINT_COMMAND,
-  PI_AIDE_PREPARED_COMPACTION_COMMAND,
-  PI_AIDE_INLINE_CONTEXT_COMMAND,
-  PI_AIDE_SERVICE_TIER_COMMAND,
+  PI_PLATY_COMPACTION_POINT_COMMAND,
+  PI_PLATY_PREPARED_COMPACTION_COMMAND,
+  PI_PLATY_INLINE_CONTEXT_COMMAND,
+  PI_PLATY_SERVICE_TIER_COMMAND,
 } from "./mcpExtensionSource.ts";
 import type { PiRpcRecord } from "./rpc.ts";
 
@@ -212,12 +212,12 @@ export interface FakePiOptions {
   readonly onExtensionUiResponse?: (record: PiRpcRecord, emit: EmitFn) => Effect.Effect<void>;
 }
 
-const SERVICE_TIER_CMD = `/${PI_AIDE_SERVICE_TIER_COMMAND}`;
+const SERVICE_TIER_CMD = `/${PI_PLATY_SERVICE_TIER_COMMAND}`;
 const EXTENSION_CMDS = [
   SERVICE_TIER_CMD,
-  `/${PI_AIDE_INLINE_CONTEXT_COMMAND}`,
-  `/${PI_AIDE_PREPARED_COMPACTION_COMMAND}`,
-  `/${PI_AIDE_COMPACTION_POINT_COMMAND}`,
+  `/${PI_PLATY_INLINE_CONTEXT_COMMAND}`,
+  `/${PI_PLATY_PREPARED_COMPACTION_COMMAND}`,
+  `/${PI_PLATY_COMPACTION_POINT_COMMAND}`,
 ];
 
 export const makeFakePi = Effect.fn("FakePi.make")(function* (options: FakePiOptions = {}) {

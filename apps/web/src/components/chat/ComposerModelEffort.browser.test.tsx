@@ -1,7 +1,7 @@
-import type { ProviderOptionSelection } from "@aide/contracts/model";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
-import { createModelCapabilities } from "@aide/shared/model";
+import type { ProviderOptionSelection } from "@platy/contracts/model";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProviderModel } from "@platy/contracts/server";
+import { createModelCapabilities } from "@platy/shared/model";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { expect, it } from "vite-plus/test";

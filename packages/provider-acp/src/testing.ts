@@ -1,6 +1,6 @@
-import type { ProviderReplayEntry } from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type { ProviderReplayEntry } from "@platy/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";

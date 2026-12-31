@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   type EnvironmentThreadState,
   ThreadSyncError,
-} from "@aide/client-runtime/state/threads";
-import { ThreadId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/state/threads";
+import { ThreadId } from "@platy/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { makeThreadProjectionFixture } from "./test-fixtures";

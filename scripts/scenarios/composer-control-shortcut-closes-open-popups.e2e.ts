@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Composer control shortcut closes open popups before opening",
   WEB,
-  async ({ aide, app, browser }) => {
-    await aide.project("demo");
-    await aide.open("/");
+  async ({ platy, app, browser }) => {
+    await platy.project("demo");
+    await platy.open("/");
 
     const branchTrigger = browser
       .locator('[data-slot="combobox-trigger"][aria-label^="Branch:"]:visible')

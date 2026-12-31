@@ -4,10 +4,10 @@ import * as NodeOS from "node:os";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@aide/shared/Net";
-import { resolveGitWorktreePath, resolveWorktreeAideHome } from "@aide/shared/devHome";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import * as NetService from "@platy/shared/Net";
+import { resolveGitWorktreePath, resolveWorktreePlatyHome } from "@platy/shared/devHome";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveSpawnCommand } from "@platy/shared/shell";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -76,36 +76,36 @@ function backendLoopbackHost(host: string | undefined): string {
   return normalized === "::1" || normalized === "::" ? "[::1]" : "127.0.0.1";
 }
 
-export const DEFAULT_AIDE_HOME = Effect.map(Effect.service(Path.Path), (path) =>
-  path.join(NodeOS.homedir(), ".aide"),
+export const DEFAULT_PLATY_HOME = Effect.map(Effect.service(Path.Path), (path) =>
+  path.join(NodeOS.homedir(), ".platy"),
 );
 
 const MODE_ARGS = {
   dev: [
     "run",
-    "--filter=@aide/contracts",
-    "--filter=@aide/web",
-    "--filter=aide",
+    "--filter=@platy/contracts",
+    "--filter=@platy/web",
+    "--filter=platy",
     "--parallel",
     "dev",
   ],
-  "dev:server": ["run", "--filter=aide", "dev"],
-  "dev:web": ["run", "--filter=@aide/web", "dev"],
-  "dev:desktop": ["run", "--filter=@aide/desktop", "--filter=@aide/web", "dev"],
+  "dev:server": ["run", "--filter=platy", "dev"],
+  "dev:web": ["run", "--filter=@platy/web", "dev"],
+  "dev:desktop": ["run", "--filter=@platy/desktop", "--filter=@platy/web", "dev"],
 } as const satisfies Record<string, ReadonlyArray<string>>;
 
 // `--built`: the web package rebuilds into apps/web/dist and the backend serves
 // it, so no Vite dev server runs.
 const BUILT_DEV_ARGS = [
   "run",
-  "--filter=@aide/web",
-  "--filter=aide",
+  "--filter=@platy/web",
+  "--filter=platy",
   "--parallel",
   "dev:built",
 ] as const;
 
 type DevMode = keyof typeof MODE_ARGS;
-// Only backend ports honor --host/AIDE_HOST; web ports stay loopback.
+// Only backend ports honor --host/PLATY_HOST; web ports stay loopback.
 type PortAvailabilityCheck<R = never> = (
   port: number,
   role?: "server" | "web",
@@ -132,7 +132,7 @@ export class DevRunnerConfigurationError extends Schema.TaggedError<DevRunnerCon
 export class DevRunnerInvalidPortOffsetError extends Schema.TaggedError<DevRunnerInvalidPortOffsetError>()(
   "DevRunnerInvalidPortOffsetError",
   {
-    configKey: Schema.Literal("AIDE_PORT_OFFSET"),
+    configKey: Schema.Literal("PLATY_PORT_OFFSET"),
     portOffset: Schema.Number,
     minimum: Schema.Number,
   },
@@ -228,8 +228,8 @@ const optionalIntegerConfig = (name: string): Config.Config<number | undefined> 
     Config.map((value) => Option.getOrUndefined(value)),
   );
 const OffsetConfig = Config.all({
-  portOffset: optionalIntegerConfig("AIDE_PORT_OFFSET"),
-  devInstance: optionalStringConfig("AIDE_DEV_INSTANCE"),
+  portOffset: optionalIntegerConfig("PLATY_PORT_OFFSET"),
+  devInstance: optionalStringConfig("PLATY_DEV_INSTANCE"),
 });
 
 export function resolveOffset(config: {
@@ -244,7 +244,7 @@ export function resolveOffset(config: {
     if (config.portOffset < 0) {
       return Effect.fail(
         new DevRunnerInvalidPortOffsetError({
-          configKey: "AIDE_PORT_OFFSET",
+          configKey: "PLATY_PORT_OFFSET",
           portOffset: config.portOffset,
           minimum: 0,
         }),
@@ -252,7 +252,7 @@ export function resolveOffset(config: {
     }
     return Effect.succeed({
       offset: config.portOffset,
-      source: `AIDE_PORT_OFFSET=${config.portOffset}`,
+      source: `PLATY_PORT_OFFSET=${config.portOffset}`,
     });
   }
 
@@ -261,12 +261,12 @@ export function resolveOffset(config: {
     if (/^\d+$/.test(seed)) {
       return Effect.succeed({
         offset: Number(seed),
-        source: `numeric AIDE_DEV_INSTANCE=${seed}`,
+        source: `numeric PLATY_DEV_INSTANCE=${seed}`,
       });
     }
 
     const offset = ((Hash.string(seed) >>> 0) % MAX_HASH_OFFSET) + 1;
-    return Effect.succeed({ offset, source: `hashed AIDE_DEV_INSTANCE=${seed}` });
+    return Effect.succeed({ offset, source: `hashed PLATY_DEV_INSTANCE=${seed}` });
   }
 
   const worktreePath = config.worktreePath?.trim();
@@ -294,7 +294,7 @@ const resolveBaseDir = Effect.fn("dev-runner.resolveBaseDir")(function* (
     return path.resolve(configured);
   }
 
-  return yield* DEFAULT_AIDE_HOME;
+  return yield* DEFAULT_PLATY_HOME;
 });
 
 interface CreateDevRunnerEnvInput {
@@ -302,7 +302,7 @@ interface CreateDevRunnerEnvInput {
   readonly baseEnv: NodeJS.ProcessEnv;
   readonly serverOffset: number;
   readonly webOffset: number;
-  readonly aideHome: string | undefined;
+  readonly platyHome: string | undefined;
   readonly browser: boolean | undefined;
   readonly autoBootstrapProjectFromCwd: boolean | undefined;
   readonly logWebSocketEvents: boolean | undefined;
@@ -316,7 +316,7 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
   baseEnv,
   serverOffset,
   webOffset,
-  aideHome,
+  platyHome,
   browser,
   autoBootstrapProjectFromCwd,
   logWebSocketEvents,
@@ -326,7 +326,7 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
 }: CreateDevRunnerEnvInput): Effect.fn.Return<NodeJS.ProcessEnv, never, Path.Path> {
   const serverPort = port ?? BASE_SERVER_PORT + serverOffset;
   const webPort = BASE_WEB_PORT + webOffset;
-  const configuredBaseDir = aideHome?.trim() || undefined;
+  const configuredBaseDir = platyHome?.trim() || undefined;
   const resolvedBaseDir = yield* resolveBaseDir(configuredBaseDir);
   const isDesktopMode = mode === "dev:desktop";
 
@@ -335,34 +335,34 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
     PORT: String(webPort),
     // Vite's loadRepoEnv can restore HOST, or this, from .env; set in every mode, it keeps
     // Vite's bind on the announced URL.
-    AIDE_DEV_WEB_HOST: DEV_WEB_LOOPBACK_HOST,
+    PLATY_DEV_WEB_HOST: DEV_WEB_LOOPBACK_HOST,
     VITE_DEV_SERVER_URL: devUrl?.toString() ?? `http://${DEV_WEB_LOOPBACK_HOST}:${webPort}`,
   };
 
   const path = yield* Path.Path;
-  // The server stores an explicit home's state in userdata, which for ~/.aide is the live
-  // install. Left implicit, dev state goes to ~/.aide/dev.
+  // The server stores an explicit home's state in userdata, which for ~/.platy is the live
+  // install. Left implicit, dev state goes to ~/.platy/dev.
   const isLiveHome =
-    path.resolve(resolvedBaseDir) === path.resolve(yield* HostProcess.HomeDirectory, ".aide");
+    path.resolve(resolvedBaseDir) === path.resolve(yield* HostProcess.HomeDirectory, ".platy");
   if (configuredBaseDir !== undefined && !isLiveHome) {
-    output.AIDE_HOME = resolvedBaseDir;
+    output.PLATY_HOME = resolvedBaseDir;
   } else {
-    delete output.AIDE_HOME;
+    delete output.PLATY_HOME;
   }
 
-  // Managed aide service shells leak launcher variables that make dev servers fail version checks.
+  // Managed platy service shells leak launcher variables that make dev servers fail version checks.
   // Dev-runner servers are never launcher-managed (serviceLauncherClient.ts resolveStartup).
-  delete output.AIDE_SERVICE_LAUNCHER_CONTEXT;
-  delete output.AIDE_BOOT_SERVICE_UNIT;
+  delete output.PLATY_SERVICE_LAUNCHER_CONTEXT;
+  delete output.PLATY_BOOT_SERVICE_UNIT;
 
   // Each worktree has its own state, so a dev server would count as a new
-  // install of the developer's real accounts. Set it or AIDE_TELEMETRY_TIER to opt in.
-  if (!baseEnv.AIDE_TELEMETRY_TIER?.trim()) {
-    output.AIDE_TELEMETRY_ENABLED = baseEnv.AIDE_TELEMETRY_ENABLED ?? "false";
+  // install of the developer's real accounts. Set it or PLATY_TELEMETRY_TIER to opt in.
+  if (!baseEnv.PLATY_TELEMETRY_TIER?.trim()) {
+    output.PLATY_TELEMETRY_ENABLED = baseEnv.PLATY_TELEMETRY_ENABLED ?? "false";
   }
 
   if (!isDesktopMode) {
-    output.AIDE_PORT = String(serverPort);
+    output.PLATY_PORT = String(serverPort);
     // An inherited HOST pins Vite's HMR socket via explicitHost in apps/web/vite.config.ts.
     // Only desktop mode should set it.
     delete output.HOST;
@@ -376,61 +376,61 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
       // which merges `.env`/`.env.local` *under* this env, so a developer
       // with either URL in their `.env` would get it back and silently lose
       // single-origin mode.
-      output.AIDE_SINGLE_ORIGIN_DEV = "1";
+      output.PLATY_SINGLE_ORIGIN_DEV = "1";
     } else {
       output.VITE_HTTP_URL = `http://${backendLoopbackHost(host)}:${serverPort}`;
       output.VITE_WS_URL = `ws://${backendLoopbackHost(host)}:${serverPort}`;
-      delete output.AIDE_SINGLE_ORIGIN_DEV;
+      delete output.PLATY_SINGLE_ORIGIN_DEV;
     }
   } else {
-    output.AIDE_PORT = String(serverPort);
+    output.PLATY_PORT = String(serverPort);
     output.VITE_HTTP_URL = `http://${DESKTOP_DEV_LOOPBACK_HOST}:${serverPort}`;
     output.VITE_WS_URL = `ws://${DESKTOP_DEV_LOOPBACK_HOST}:${serverPort}`;
     // Desktop pins the renderer to loopback on purpose; an ambient marker
     // must not make Vite drop those URLs.
-    delete output.AIDE_SINGLE_ORIGIN_DEV;
-    delete output.AIDE_MODE;
-    delete output.AIDE_NO_BROWSER;
-    delete output.AIDE_DEV_AUTH_TOKEN;
+    delete output.PLATY_SINGLE_ORIGIN_DEV;
+    delete output.PLATY_MODE;
+    delete output.PLATY_NO_BROWSER;
+    delete output.PLATY_DEV_AUTH_TOKEN;
   }
 
-  // Agent shells inherit the parent aide server's bind settings; only --host widens the dev server.
-  delete output.AIDE_LAN;
+  // Agent shells inherit the parent platy server's bind settings; only --host widens the dev server.
+  delete output.PLATY_LAN;
   if (!isDesktopMode && host !== undefined) {
-    output.AIDE_HOST = host;
+    output.PLATY_HOST = host;
   } else {
-    delete output.AIDE_HOST;
+    delete output.PLATY_HOST;
   }
 
   if (!isDesktopMode) {
-    output.AIDE_NO_BROWSER = browser === true ? "0" : "1";
+    output.PLATY_NO_BROWSER = browser === true ? "0" : "1";
   }
 
   if (autoBootstrapProjectFromCwd !== undefined) {
-    output.AIDE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD = autoBootstrapProjectFromCwd ? "1" : "0";
+    output.PLATY_AUTO_BOOTSTRAP_PROJECT_FROM_CWD = autoBootstrapProjectFromCwd ? "1" : "0";
   } else {
-    delete output.AIDE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD;
+    delete output.PLATY_AUTO_BOOTSTRAP_PROJECT_FROM_CWD;
   }
 
   if (logWebSocketEvents !== undefined) {
-    output.AIDE_LOG_WS_EVENTS = logWebSocketEvents ? "1" : "0";
+    output.PLATY_LOG_WS_EVENTS = logWebSocketEvents ? "1" : "0";
   } else {
-    delete output.AIDE_LOG_WS_EVENTS;
+    delete output.PLATY_LOG_WS_EVENTS;
   }
 
   if (mode === "dev") {
-    output.AIDE_MODE = "web";
-    delete output.AIDE_DESKTOP_WS_URL;
+    output.PLATY_MODE = "web";
+    delete output.PLATY_DESKTOP_WS_URL;
   }
 
   if (mode === "dev:server" || mode === "dev:web") {
-    output.AIDE_MODE = "web";
-    delete output.AIDE_DESKTOP_WS_URL;
+    output.PLATY_MODE = "web";
+    delete output.PLATY_DESKTOP_WS_URL;
   }
 
   if (isDesktopMode) {
     output.HOST = DESKTOP_DEV_LOOPBACK_HOST;
-    delete output.AIDE_DESKTOP_WS_URL;
+    delete output.PLATY_DESKTOP_WS_URL;
   }
 
   return output;
@@ -683,7 +683,7 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
     }
     const source = path.join(
       yield* HostProcess.HomeDirectory,
-      ".aide",
+      ".platy",
       "userdata",
       "statev2.sqlite",
     );
@@ -702,7 +702,7 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
           );
         } else {
           yield* Effect.logInfo(
-            `[dev-runner] seeding ${input.worktreeHome} from ${source} (read-only). --no-seed or AIDE_DEV_SEED=0 skips this.`,
+            `[dev-runner] seeding ${input.worktreeHome} from ${source} (read-only). --no-seed or PLATY_DEV_SEED=0 skips this.`,
           );
           yield* runRepoScript(
             "apps/server/scripts/migrate-dev-db.ts",
@@ -721,8 +721,8 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
     const crate = path.join(repoRoot, "native/resource-monitor");
     const binary =
       (yield* HostProcess.Platform) === "win32"
-        ? "aide-resource-monitor.exe"
-        : "aide-resource-monitor";
+        ? "platy-resource-monitor.exe"
+        : "platy-resource-monitor";
     if (
       !(yield* exists(path.join(crate, "target/release", binary))) &&
       !(yield* exists(path.join(crate, "target/debug", binary)))
@@ -762,7 +762,7 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
 
 interface DevRunnerCliInput {
   readonly mode: DevMode;
-  readonly aideHome: string | undefined;
+  readonly platyHome: string | undefined;
   readonly browser: boolean | undefined;
   readonly autoBootstrapProjectFromCwd: boolean | undefined;
   readonly logWebSocketEvents: boolean | undefined;
@@ -784,7 +784,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     Effect.mapError(
       (cause) =>
         new DevRunnerConfigurationError({
-          configKeys: ["AIDE_PORT_OFFSET", "AIDE_DEV_INSTANCE"],
+          configKeys: ["PLATY_PORT_OFFSET", "PLATY_DEV_INSTANCE"],
           cause,
         }),
     ),
@@ -820,22 +820,22 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
 
   const hostEnvironment = yield* HostProcess.Environment;
   // A dev server started inside a worktree defaults to that worktree's own
-  // (gitignored) `.aide` — see @aide/shared/devHome for why this must
-  // outrank an ambient AIDE_HOME. `--home-dir` still wins.
-  const worktreeHome = yield* resolveWorktreeAideHome(yield* HostProcess.WorkingDirectory);
+  // (gitignored) `.platy` — see @platy/shared/devHome for why this must
+  // outrank an ambient PLATY_HOME. `--home-dir` still wins.
+  const worktreeHome = yield* resolveWorktreePlatyHome(yield* HostProcess.WorkingDirectory);
   // Trim before choosing: `--home-dir ""` is not a selection, and treating it
   // as one would skip the worktree default and land on the shared home —
   // exactly the outcome this precedence exists to prevent.
-  const resolvedAideHome =
-    (input.aideHome?.trim() || undefined) ??
+  const resolvedPlatyHome =
+    (input.platyHome?.trim() || undefined) ??
     worktreeHome ??
-    (hostEnvironment.AIDE_HOME?.trim() || undefined);
+    (hostEnvironment.PLATY_HOME?.trim() || undefined);
   const env = yield* createDevRunnerEnv({
     mode: input.mode,
     baseEnv: hostEnvironment,
     serverOffset,
     webOffset,
-    aideHome: resolvedAideHome,
+    platyHome: resolvedPlatyHome,
     browser: input.browser,
     autoBootstrapProjectFromCwd: input.autoBootstrapProjectFromCwd,
     logWebSocketEvents: input.logWebSocketEvents,
@@ -848,10 +848,10 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
     serverOffset !== offset || webOffset !== offset
       ? ` selectedOffset(server=${serverOffset},web=${webOffset})`
       : "";
-  const baseDir = env.AIDE_HOME ?? (yield* DEFAULT_AIDE_HOME);
+  const baseDir = env.PLATY_HOME ?? (yield* DEFAULT_PLATY_HOME);
 
   yield* Effect.logInfo(
-    `[dev-runner] mode=${input.mode} source=${source}${selectionSuffix} serverPort=${String(env.AIDE_PORT)} webPort=${String(env.PORT)} baseDir=${baseDir}`,
+    `[dev-runner] mode=${input.mode} source=${source}${selectionSuffix} serverPort=${String(env.PLATY_PORT)} webPort=${String(env.PORT)} baseDir=${baseDir}`,
   );
 
   // Before the share block: --dry-run only resolves and prints. Sharing would
@@ -865,8 +865,8 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
   if (input.mode !== "dev:web") {
     const path = yield* Path.Path;
     yield* acquireDevRunnerLock(
-      env.AIDE_HOME ? path.join(env.AIDE_HOME, "userdata") : path.join(baseDir, "dev"),
-      `pid ${String(process.pid)}, ${input.mode}, server port ${String(env.AIDE_PORT)}, web port ${String(env.PORT)}`,
+      env.PLATY_HOME ? path.join(env.PLATY_HOME, "userdata") : path.join(baseDir, "dev"),
+      `pid ${String(process.pid)}, ${input.mode}, server port ${String(env.PLATY_PORT)}, web port ${String(env.PORT)}`,
     );
   }
 
@@ -892,7 +892,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
           ...(input.built
             ? {
                 localTarget: {
-                  port: Number(env.AIDE_PORT),
+                  port: Number(env.PLATY_PORT),
                   host: backendLoopbackHost(input.host),
                 },
               }
@@ -926,7 +926,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
         // The app is reached from the tailnet origin. Vite already allows
         // *.ts.net hosts; the backend needs the origin for credentialed
         // requests that bypass the proxy (desktop renderer, direct calls).
-        env.AIDE_DEV_ALLOWED_ORIGINS = [env.AIDE_DEV_ALLOWED_ORIGINS, new URL(shared.url).origin]
+        env.PLATY_DEV_ALLOWED_ORIGINS = [env.PLATY_DEV_ALLOWED_ORIGINS, new URL(shared.url).origin]
           .filter((entry) => entry && entry.length > 0)
           .join(",");
         if (input.devUrl === undefined) {
@@ -934,13 +934,13 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
         }
         if (input.built) {
           built = true;
-          env.AIDE_BUILT_DEV = "1";
-        } else if (env.AIDE_BUNDLED_DEV === undefined) {
+          env.PLATY_BUILT_DEV = "1";
+        } else if (env.PLATY_BUNDLED_DEV === undefined) {
           // A shared origin serves a remote browser, where unbundled dev's
           // per-module requests each pay a tailnet round trip — a cold module
           // graph takes minutes to first paint. Bundled dev collapses that to a
           // few chunk requests.
-          env.AIDE_BUNDLED_DEV = "1";
+          env.PLATY_BUNDLED_DEV = "1";
         }
         yield* Effect.logInfo(`[dev-runner] shared on tailnet: ${shared.url}`);
       } else if (input.built) {
@@ -1020,9 +1020,9 @@ const devRunnerCli = Command.make("dev-runner", {
   mode: Argument.Literals("mode", DEV_RUNNER_MODES).pipe(
     Argument.withDescription("Development mode to run."),
   ),
-  aideHome: Flag.String("home-dir").pipe(
+  platyHome: Flag.String("home-dir").pipe(
     Flag.withDescription(
-      "Explicit aide data directory; runtime state is stored under userdata (equivalent to AIDE_HOME). Inside a git worktree this defaults to that worktree's own .aide so dev state stays off the shared home.",
+      "Explicit platy data directory; runtime state is stored under userdata (equivalent to PLATY_HOME). Inside a git worktree this defaults to that worktree's own .platy so dev state stays off the shared home.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),
@@ -1033,18 +1033,18 @@ const devRunnerCli = Command.make("dev-runner", {
   ),
   autoBootstrapProjectFromCwd: Flag.Boolean("auto-bootstrap-project-from-cwd").pipe(
     Flag.withDescription(
-      "Auto-bootstrap toggle (equivalent to AIDE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD).",
+      "Auto-bootstrap toggle (equivalent to PLATY_AUTO_BOOTSTRAP_PROJECT_FROM_CWD).",
     ),
-    Flag.withFallbackConfig(optionalBooleanConfig("AIDE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD")),
+    Flag.withFallbackConfig(optionalBooleanConfig("PLATY_AUTO_BOOTSTRAP_PROJECT_FROM_CWD")),
   ),
   logWebSocketEvents: Flag.Boolean("log-websocket-events").pipe(
-    Flag.withDescription("WebSocket event logging toggle (equivalent to AIDE_LOG_WS_EVENTS)."),
+    Flag.withDescription("WebSocket event logging toggle (equivalent to PLATY_LOG_WS_EVENTS)."),
     Flag.withAlias("log-ws-events"),
-    Flag.withFallbackConfig(optionalBooleanConfig("AIDE_LOG_WS_EVENTS")),
+    Flag.withFallbackConfig(optionalBooleanConfig("PLATY_LOG_WS_EVENTS")),
   ),
   host: Flag.String("host").pipe(
     Flag.withDescription(
-      "Server host/interface override (forwards to AIDE_HOST). Ambient AIDE_HOST is ignored: agent shells inherit it from the aide server that spawned them.",
+      "Server host/interface override (forwards to PLATY_HOST). Ambient PLATY_HOST is ignored: agent shells inherit it from the platy server that spawned them.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),
@@ -1052,7 +1052,7 @@ const devRunnerCli = Command.make("dev-runner", {
   port: Flag.Int("port").pipe(
     Flag.withSchema(Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 65535 }))),
     Flag.withDescription(
-      "Server port override (forwards to AIDE_PORT). Ambient AIDE_PORT is ignored: agent shells inherit it from the aide server that spawned them.",
+      "Server port override (forwards to PLATY_PORT). Ambient PLATY_PORT is ignored: agent shells inherit it from the platy server that spawned them.",
     ),
     Flag.optional,
     Flag.map(Option.getOrUndefined),
@@ -1077,9 +1077,9 @@ const devRunnerCli = Command.make("dev-runner", {
   ),
   seed: Flag.Boolean("seed").pipe(
     Flag.withDescription(
-      "Seed an empty worktree database from ~/.aide on first start (read-only, via migrate-dev-db) if the source is at most 500 MiB. On by default; --no-seed or AIDE_DEV_SEED=0 skips it.",
+      "Seed an empty worktree database from ~/.platy on first start (read-only, via migrate-dev-db) if the source is at most 500 MiB. On by default; --no-seed or PLATY_DEV_SEED=0 skips it.",
     ),
-    Flag.withFallbackConfig(optionalBooleanConfig("AIDE_DEV_SEED")),
+    Flag.withFallbackConfig(optionalBooleanConfig("PLATY_DEV_SEED")),
   ),
   built: Flag.Boolean("built").pipe(
     Flag.withDescription(
@@ -1090,10 +1090,10 @@ const devRunnerCli = Command.make("dev-runner", {
   memoryLimitGb: Flag.Int("memory-limit-gb").pipe(
     Flag.withSchema(NonNegativeInt),
     Flag.withDescription(
-      "Stop the dev server when it and its child processes use more than this many GiB of RAM plus swap (equivalent to AIDE_DEV_MEMORY_LIMIT_GB). Defaults to half of RAM, at most 16. 0 turns it off. Linux only.",
+      "Stop the dev server when it and its child processes use more than this many GiB of RAM plus swap (equivalent to PLATY_DEV_MEMORY_LIMIT_GB). Defaults to half of RAM, at most 16. 0 turns it off. Linux only.",
     ),
     Flag.withFallbackConfig(
-      Config.schema(NonNegativeInt, "AIDE_DEV_MEMORY_LIMIT_GB").pipe(
+      Config.schema(NonNegativeInt, "PLATY_DEV_MEMORY_LIMIT_GB").pipe(
         Config.option,
         Config.map(Option.getOrUndefined),
       ),

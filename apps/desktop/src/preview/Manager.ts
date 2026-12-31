@@ -1,7 +1,7 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- FileSystem.copyFile cannot request an exclusive copy.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeZlib from "node:zlib";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aide/contracts/chatAttachment";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@platy/contracts/chatAttachment";
 import {
   DesktopPreviewAnnotationVoiceEventSchema,
   DesktopPreviewRecordingInputSchema,
@@ -22,12 +22,12 @@ import {
   type DesktopPreviewRecordingInputEvent,
   type DesktopPreviewScreenshotArtifact,
   type DesktopPreviewTabDefaults,
-} from "@aide/contracts/ipc";
-import type { PreviewForwardedShortcut } from "@aide/contracts/keybindings";
-import type { PreviewAutomationLoadError } from "@aide/contracts/previewAutomation";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { matchesKeybindingShortcut, resolveEventKeys } from "@aide/shared/keybindings";
-import { normalizePreviewUrl } from "@aide/shared/preview";
+} from "@platy/contracts/ipc";
+import type { PreviewForwardedShortcut } from "@platy/contracts/keybindings";
+import type { PreviewAutomationLoadError } from "@platy/contracts/previewAutomation";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { matchesKeybindingShortcut, resolveEventKeys } from "@platy/shared/keybindings";
+import { normalizePreviewUrl } from "@platy/shared/preview";
 import { BrowserWindow, app, type Session, nativeImage, shell, webContents } from "electron";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -2933,7 +2933,7 @@ const makeNativeOperations = Effect.fn("PreviewManager.makeOperations")(function
               });
             const world = (yield* send("Page.createIsolatedWorld", {
               frameId,
-              worldName: "aide-preview-still-image",
+              worldName: "platy-preview-still-image",
             })) as { executionContextId?: number } | undefined;
             if (typeof world?.executionContextId !== "number")
               return yield* new PreviewOperationError({
@@ -4283,7 +4283,7 @@ export class PreviewManager extends Context.Service<
       listener: RecordingInputListener,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@aide/desktop/preview/Manager/PreviewManager") {}
+>()("@platy/desktop/preview/Manager/PreviewManager") {}
 
 /** @public */
 export const make = Effect.gen(function* PreviewManagerMake() {

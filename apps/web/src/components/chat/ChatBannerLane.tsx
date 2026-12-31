@@ -1,7 +1,7 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ProviderFailureClass } from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ProviderFailureClass } from "@platy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import type { Dispatch, SetStateAction } from "react";
 import {
   dismissProviderStatusBannerForSession,

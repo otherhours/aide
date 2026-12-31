@@ -1,5 +1,5 @@
-import { settlePromise } from "@aide/client-runtime/state/runtime";
-import type { ClientSettings } from "@aide/contracts/settings";
+import { settlePromise } from "@platy/client-runtime/state/runtime";
+import type { ClientSettings } from "@platy/contracts/settings";
 import { useGT } from "gt-react";
 import { useState } from "react";
 

@@ -1,4 +1,4 @@
-import { ORCHESTRATION_PROTOCOL_HEADER } from "@aide/contracts/environment";
+import { ORCHESTRATION_PROTOCOL_HEADER } from "@platy/contracts/environment";
 
 export const browserApiCorsAllowedMethods = ["GET", "POST", "OPTIONS"] as const;
 export const browserApiCorsAllowedHeaders = [
@@ -16,7 +16,7 @@ export const browserApiCorsAllowedHeaders = [
 ] as const;
 export const browserApiCorsExposedHeaders = ["etag", "content-range", "content-encoding"] as const;
 
-export const DESKTOP_RENDERER_ORIGINS = ["aide://app", "aide-dev://app"] as const;
+export const DESKTOP_RENDERER_ORIGINS = ["platy://app", "platy-dev://app"] as const;
 
 /** MCP refuses every browser Origin with 403, so the browser CORS layer must not answer for it. */
 export const MCP_HTTP_PATH = "/mcp";

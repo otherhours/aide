@@ -1,13 +1,13 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@aide/contracts/settings";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@platy/contracts/settings";
 import {
   generateSpreadPinOrderKeys,
   LEADING_ORDER_TIER,
   pinOrderKeyBetween,
-} from "@aide/shared/pinOrderKey";
+} from "@platy/shared/pinOrderKey";
 import type { EnvironmentThreadShell } from "./models.ts";
 
-export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@aide/shared/pinOrderKey";
+export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@platy/shared/pinOrderKey";
 
 export interface ThreadSortInput {
   readonly createdAt: string;

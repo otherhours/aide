@@ -1,10 +1,10 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { isManagedSettingPath } from "@platy/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
+} from "@platy/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@platy/contracts/server";
 import { msg } from "gt-i18n";
 
 import type { EnvironmentServerConfig } from "./connection/presentation.ts";

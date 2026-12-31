@@ -9,13 +9,13 @@ import {
   type ProviderSessionId,
   type ScheduledTaskId,
   type TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { canonicalJsonDigest } from "@aide/contracts/canonicalDigest";
+} from "@platy/contracts/baseSchemas";
+import { canonicalJsonDigest } from "@platy/contracts/canonicalDigest";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2ShellThreadStatus,
   type OrchestrationV2SearchThreadInput,
@@ -43,9 +43,9 @@ import {
   isOrchestrationV2WorkActive,
   OrchestrationV2StopWorkflowError,
   OrchestrationV2ForceStopThreadError,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { resolveProjectProviderInstanceEnabled } from "@aide/contracts/settings";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { resolveProjectProviderInstanceEnabled } from "@platy/contracts/settings";
 import type {
   ActiveThreadListEntry,
   ProjectionRecordField,
@@ -56,14 +56,14 @@ import type {
 import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
-} from "@aide/provider-core/server/subagentProjection";
+} from "@platy/provider-core/server/subagentProjection";
 import {
   derivePendingBackgroundWork,
   turnItemUpdateCanEndBackgroundWork,
-} from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { latestUnheldRun, runRanAfter } from "@aide/shared/orchestrationV2ThreadError";
-import { threadTranscriptHeader } from "@aide/shared/threadTranscript";
-import { AgentScope } from "@aide/shared/AgentScope";
+} from "@platy/shared/orchestrationV2PendingBackgroundWork";
+import { latestUnheldRun, runRanAfter } from "@platy/shared/orchestrationV2ThreadError";
+import { threadTranscriptHeader } from "@platy/shared/threadTranscript";
+import { AgentScope } from "@platy/shared/AgentScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -106,7 +106,7 @@ import * as LegacyV1ThreadImporter from "./legacy/LegacyV1ThreadImporter.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 import { checkOutput, outputRequestProblem, wasCutOwingOutput } from "./runOutput.ts";
-import { routineSpan } from "@aide/shared/observability";
+import { routineSpan } from "@platy/shared/observability";
 
 /** The run without lost work of runs the wait is not for, which is only recorded on it. */
 function withOwnLostWork(
@@ -122,7 +122,7 @@ function withOwnLostWork(
       };
 }
 
-/** A wake for the provider's own background work, not one of aide's notices. */
+/** A wake for the provider's own background work, not one of platy's notices. */
 function reportsBackgroundWork(
   message: Pick<OrchestrationV2ConversationMessage, "creationSource" | "notification">,
 ): boolean {
@@ -472,12 +472,12 @@ export class ThreadManagementBackgroundWaitError extends Schema.TaggedError<Thre
         return "This thread has no live provider session.";
       case "failed":
         if (this.awaited === false) {
-          return "aide did not record this change: the session was too busy to answer. Call `aide_background_wait` again with the same input.";
+          return "platy did not record this change: the session was too busy to answer. Call `platy_background_wait` again with the same input.";
         }
-        return "aide did not record this change: the session was too busy to answer. Until a wait is recorded, this thread shows as done while the work still runs. Call `aide_background_wait` again with the same IDs before you end your turn, more than once if needed.";
+        return "platy did not record this change: the session was too busy to answer. Until a wait is recorded, this thread shows as done while the work still runs. Call `platy_background_wait` again with the same IDs before you end your turn, more than once if needed.";
       case "unmatched":
         if (this.unmatchedKind === "foreground_subagent") {
-          return "aide recorded this wait, but it cannot wake you: Claude Code stops these tasks as soon as the subagent that started them ends its turn. If you are that subagent, do not end your turn yet. Wait for them within this turn, read their output, then report.";
+          return "platy recorded this wait, but it cannot wake you: Claude Code stops these tasks as soon as the subagent that started them ends its turn. If you are that subagent, do not end your turn yet. Wait for them within this turn, read their output, then report.";
         }
         return "None of these IDs is running background work on this thread, so this request registers no wait for them. If the task already finished, read its output now. Otherwise pass the task ID of a background command or Monitor you started. Subagent, Agent tool, and Workflow runs already keep the thread working until they finish, and delegate_task IDs don't go here either.";
     }
@@ -703,7 +703,7 @@ export interface ThreadManagementServiceShape {
 export class ThreadManagementService extends Context.Service<
   ThreadManagementService,
   ThreadManagementServiceShape
->()("aide/orchestration-v2/ThreadManagementService") {}
+>()("platy/orchestration-v2/ThreadManagementService") {}
 
 export const ACTIVE_RUN_STATUSES = [
   "preparing",

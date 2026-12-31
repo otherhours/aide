@@ -1,5 +1,5 @@
-import type { VcsRef } from "@aide/contracts/git";
-import { refSearchMatches, sanitizeNewRefName } from "@aide/shared/git";
+import type { VcsRef } from "@platy/contracts/git";
+import { refSearchMatches, sanitizeNewRefName } from "@platy/shared/git";
 
 export interface BaseRefChoice {
   readonly id: string;

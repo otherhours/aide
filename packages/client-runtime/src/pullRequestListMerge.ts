@@ -1,5 +1,5 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
 import {
   PULL_REQUEST_LIST_PROJECT_LIMIT,
   type PullRequestListCursors,
@@ -7,8 +7,8 @@ import {
   type PullRequestListProjectError,
   type PullRequestListResult,
   type PullRequestProviderSummary,
-} from "@aide/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@platy/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 import { toSortableTimestamp } from "./state/threadSort.ts";

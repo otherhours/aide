@@ -1,5 +1,5 @@
-import type { McpStdioTransport } from "@aide/contracts/agentTools";
-import { signalProcessGroup } from "@aide/provider-core/server/processGroup";
+import type { McpStdioTransport } from "@platy/contracts/agentTools";
+import { signalProcessGroup } from "@platy/provider-core/server/processGroup";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

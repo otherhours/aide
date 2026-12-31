@@ -1,5 +1,5 @@
 import { Spinner } from "~/components/ui/spinner";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   PullRequestActor,
   PullRequestCheck,
@@ -9,8 +9,8 @@ import type {
   PullRequestMergeability,
   PullRequestReviewDecision,
   PullRequestState,
-} from "@aide/contracts/pullRequest";
-import { formatDiffCount } from "@aide/client-runtime/diff-count";
+} from "@platy/contracts/pullRequest";
+import { formatDiffCount } from "@platy/client-runtime/diff-count";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

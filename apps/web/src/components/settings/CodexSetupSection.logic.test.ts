@@ -1,4 +1,4 @@
-import type { ProviderAuthState, ProviderInstallState } from "@aide/contracts/providerSetup";
+import type { ProviderAuthState, ProviderInstallState } from "@platy/contracts/providerSetup";
 import { describe, expect, it } from "vite-plus/test";
 
 import { settleAuthorizationPage, settleProviderInstall } from "./CodexSetupSection.logic";

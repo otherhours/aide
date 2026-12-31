@@ -1,8 +1,8 @@
 import { render, fakeTimers } from "../../../test/render";
-import { AuthFilesystemWriteScope, type AuthSessionState } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProjectWriteFileError } from "@aide/contracts/project";
-import { fileContentRevision } from "@aide/shared/fileContentRevision";
+import { AuthFilesystemWriteScope, type AuthSessionState } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProjectWriteFileError } from "@platy/contracts/project";
+import { fileContentRevision } from "@platy/shared/fileContentRevision";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { StrictMode } from "react";
@@ -13,7 +13,7 @@ const { runAtomCommand, sessionState, disk } = vi.hoisted(() => ({
   sessionState: { atom: null as unknown },
   disk: { text: "read" },
 }));
-vi.mock(import("@aide/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@platy/client-runtime/state/runtime"), async (original) => ({
   ...(await original()),
   runAtomCommand: runAtomCommand as never,
 }));

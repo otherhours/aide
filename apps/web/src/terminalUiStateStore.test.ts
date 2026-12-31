@@ -1,5 +1,5 @@
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { scopeThreadRef, scopedThreadKey } from "@platy/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { createMemoryStorage } from "./lib/storage";

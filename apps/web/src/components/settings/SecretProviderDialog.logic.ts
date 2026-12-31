@@ -1,13 +1,13 @@
-import { SecretProviderId } from "@aide/contracts/secretReference";
+import { SecretProviderId } from "@platy/contracts/secretReference";
 import {
   SecretProviderKind,
   SecretProviderLabel,
   type SecretProviderConfig,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import {
   OnePasswordSecretProviderConfig,
   type OnePasswordAccount,
-} from "@aide/secret-provider-onepassword/shared/definition";
+} from "@platy/secret-provider-onepassword/shared/definition";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";

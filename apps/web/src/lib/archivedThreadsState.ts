@@ -4,14 +4,14 @@ import {
   scopeProject,
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@aide/client-runtime/state/shell";
+} from "@platy/client-runtime/state/shell";
 import {
   type ArchivedSnapshotEntry,
   createArchivedThreadSnapshotsAtomFamily,
   makeArchivedThreadsEnvironmentKey,
-} from "@aide/client-runtime/state/threads";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/state/threads";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@platy/contracts/environment";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { orchestrationEnvironment } from "../state/orchestration";

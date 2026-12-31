@@ -1,7 +1,7 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { MuseSettings } from "../settings.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Ref from "effect/Ref";
@@ -11,24 +11,24 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+import * as ProviderLatestVersions from "@platy/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@aide/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
+} from "@platy/provider-core/server/lazyAdapter";
+import { turnScopedSelectionTransition } from "@platy/provider-core/server/selectionTransition";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import { ProviderDriverError } from "@platy/provider-core/server/errors";
 import { makeMuseEnvironment, MuseProviderCapabilities } from "./capabilities.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
 import { checkMuseProviderStatus, makePendingMuseProvider } from "./status.ts";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
-import type { ProviderUsageLimitsReport } from "@aide/provider-core/server/snapshot";
-import { makeUsageLimits } from "@aide/provider-core/server/usageLimits";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import { makeManagedServerProvider } from "@platy/provider-core/server/managedProvider";
+import type { ProviderUsageLimitsReport } from "@platy/provider-core/server/snapshot";
+import { makeUsageLimits } from "@platy/provider-core/server/usageLimits";
 import { enrichMuseSnapshot, latestMuseVersion, museMaintenance } from "./maintenance.ts";
 import { museUsageReader } from "./usage.ts";
 import type * as MuseUsageHome from "./MuseUsageHome.ts";
@@ -36,18 +36,18 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
+} from "@platy/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@platy/provider-core/server/instanceEnvironment";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@aide/provider-core/server/maintenanceResolver";
+} from "@platy/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
+} from "@platy/provider-core/server/snapshotSettings";
+import { withInstanceIdentity } from "@platy/provider-core/server/instanceIdentity";
 
 const DRIVER_KIND = ProviderDriverKind.make("muse");
 const decodeMuseSettings = Schema.decodeSync(MuseSettings);

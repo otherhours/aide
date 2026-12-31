@@ -3,9 +3,9 @@ import {
   type AuthMcpApprovalDetails,
   type AuthMcpClientAccess,
   parseMcpApprovalCode,
-} from "@aide/contracts/auth";
-import { isRuntimeModeAbove } from "@aide/contracts/providerPolicy";
-import { isLoopbackHost } from "@aide/shared/preview";
+} from "@platy/contracts/auth";
+import { isRuntimeModeAbove } from "@platy/contracts/providerPolicy";
+import { isLoopbackHost } from "@platy/shared/preview";
 
 /**
  * The picker's access, lowered to a managed ceiling: the user's choice, else Auto for a typed

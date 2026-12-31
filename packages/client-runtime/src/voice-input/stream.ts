@@ -7,9 +7,9 @@ import {
   type SpeechAudioEncoding,
   type SpeechStreamText,
   type SpeechTranscriptionOptions,
-} from "@aide/contracts/speech";
+} from "@platy/contracts/speech";
 import * as Schema from "effect/Schema";
-import { encodeSpeechPcm16 } from "@aide/shared/speech";
+import { encodeSpeechPcm16 } from "@platy/shared/speech";
 
 const decodeEvent = Schema.decodeUnknownSync(Schema.fromJsonString(SpeechStreamEvent));
 

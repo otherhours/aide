@@ -8,13 +8,13 @@ import {
   RunId,
   ScheduledTaskId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   type ScheduledTask,
   type ScheduledTaskError,
   ScheduledTaskUpsertInput,
-} from "@aide/contracts/scheduledTask";
+} from "@platy/contracts/scheduledTask";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

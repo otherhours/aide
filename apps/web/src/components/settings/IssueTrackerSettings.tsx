@@ -8,13 +8,13 @@ import {
   issueTrackerConnectFailure,
   issueTrackerScopeOptions,
   issueTrackerSummary,
-} from "@aide/client-runtime/state/issue-trackers";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/issue-trackers";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
 import { T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, ExternalLinkIcon, PlusIcon, XIcon } from "lucide-react";
 import { useState, type ElementType } from "react";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { IssueTrackerConnection, IssueTrackerConnectionList } from "@aide/contracts/issue";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { IssueTrackerConnection, IssueTrackerConnectionList } from "@platy/contracts/issue";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { issueTrackerEnvironment } from "../../state/issueTrackers";

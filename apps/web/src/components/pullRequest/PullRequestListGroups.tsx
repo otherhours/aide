@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestAction } from "@aide/contracts/pullRequest";
-import { type EnvironmentPullRequestEntry } from "@aide/client-runtime/pull-request-list-merge";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestAction } from "@platy/contracts/pullRequest";
+import { type EnvironmentPullRequestEntry } from "@platy/client-runtime/pull-request-list-merge";
 import { EyeIcon, LayersIcon, PenLineIcon, UsersIcon, type LucideIcon } from "lucide-react";
 import { useMessages } from "gt-react";
 import { Fragment, useDeferredValue, type RefCallback } from "react";

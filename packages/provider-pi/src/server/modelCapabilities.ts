@@ -2,8 +2,8 @@ import type {
   ModelCapabilities,
   ProviderOptionChoice,
   ProviderOptionDescriptor,
-} from "@aide/contracts/model";
-import { createModelCapabilities } from "@aide/shared/model";
+} from "@platy/contracts/model";
+import { createModelCapabilities } from "@platy/shared/model";
 import * as Predicate from "effect/Predicate";
 import { PI_ANTHROPIC_FAST_MODE_MODELS } from "./mcpExtensionSource.ts";
 
@@ -66,7 +66,7 @@ function thinkingDescriptor(
 }
 
 // Pi has no service tier concept; provider extensions advertise `serviceTiers` on a model.
-// aide's injected extension sends the chosen id as `service_tier`, or Anthropic's Fast as `speed`.
+// platy's injected extension sends the chosen id as `service_tier`, or Anthropic's Fast as `speed`.
 function serviceTierDescriptor(model: unknown): ProviderOptionDescriptor | undefined {
   const tiers =
     recordField(model, "serviceTiers") ??

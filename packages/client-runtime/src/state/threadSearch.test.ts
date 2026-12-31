@@ -1,9 +1,9 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2SearchThreadsInput,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { OrchestrationSearchThreadsResult } from "@aide/contracts/threadSearch";
+} from "@platy/contracts/orchestrationV2";
+import type { OrchestrationSearchThreadsResult } from "@platy/contracts/threadSearch";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -215,7 +215,7 @@ describe("searchThreadList", () => {
       },
     ];
     const result = searchThreadList(multiEnvThreads, "beebox auth", new Map(), now, {
-      projectTitleOf: () => "aide",
+      projectTitleOf: () => "platy",
       environmentLabelOf: (thread) => (thread.environmentId === envB ? "BeeBox" : "MacBook"),
     });
     expect(result.results.map((thread) => thread.id)).toEqual(["thread-remote"]);

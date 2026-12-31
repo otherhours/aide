@@ -1,4 +1,4 @@
-import { worstHostPressureLevel } from "@aide/contracts/resourceTelemetry";
+import { worstHostPressureLevel } from "@platy/contracts/resourceTelemetry";
 import {
   applyServerProviderCheckStamps,
   applyServerProviderDeltas,
@@ -7,9 +7,9 @@ import {
   expandProviderModelCapabilities,
   type ServerConfig,
   type ServerConfigStreamEvent,
-} from "@aide/contracts/server";
-import { applyServerSettingsWirePatch } from "@aide/contracts/settings";
-import { mergeWithDefaultKeybindings } from "@aide/shared/keybindings";
+} from "@platy/contracts/server";
+import { applyServerSettingsWirePatch } from "@platy/contracts/settings";
+import { mergeWithDefaultKeybindings } from "@platy/shared/keybindings";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 

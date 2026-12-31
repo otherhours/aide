@@ -22,22 +22,22 @@ import {
   otherClientsTargets,
   sessionRevocationCopy,
   withUnansweredPlaces,
-} from "@aide/client-runtime/access-matrix";
-import { toServerClock } from "@aide/client-runtime/clock";
+} from "@platy/client-runtime/access-matrix";
+import { toServerClock } from "@platy/client-runtime/clock";
 import {
   isConnectClientSession,
   revokesConnectDevices,
-} from "@aide/client-runtime/environment-access";
+} from "@platy/client-runtime/environment-access";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type AuthEnvironmentScope } from "@aide/contracts/auth";
-import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
-import { matrixState, matrixStateLabel } from "@aide/client-runtime/environment-matrix";
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/state/runtime";
+import { AuthAccessWriteScope, type AuthEnvironmentScope } from "@platy/contracts/auth";
+import type { AdvertisedEndpoint } from "@platy/contracts/remoteAccess";
+import { matrixState, matrixStateLabel } from "@platy/client-runtime/environment-matrix";
+import { errorDisplayMessage } from "@platy/client-runtime/errors";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import {
   BotIcon,

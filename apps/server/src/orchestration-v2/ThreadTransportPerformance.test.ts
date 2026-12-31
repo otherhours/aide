@@ -1,10 +1,10 @@
-import { EventId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { EventId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import {
   OrchestrationV2RpcSchemas,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import type * as RpcMessage from "effect/rpc/RpcMessage";

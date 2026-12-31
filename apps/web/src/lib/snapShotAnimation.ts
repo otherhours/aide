@@ -1,6 +1,6 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { SnapShotSource } from "@aide/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import type { SnapShotSource } from "@platy/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 
 import type { DraftId } from "../composerDraftStore";
 import { getDesktopSnapShotBridge } from "./desktopSnapShot";

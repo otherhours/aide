@@ -6,19 +6,19 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router";
-import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
-import * as ThreadUndo from "@aide/client-runtime/state/thread-undo";
-import { sortSettledThreads } from "@aide/client-runtime/state/thread-sort";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@platy/client-runtime/environment";
+import * as ThreadUndo from "@platy/client-runtime/state/thread-undo";
+import { sortSettledThreads } from "@platy/client-runtime/state/thread-sort";
 import * as shelfHooks from "../state/olderSettledShelf";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { IssueTrackerKind } from "@aide/contracts/issue";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { IssueTrackerKind } from "@platy/contracts/issue";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { DEFAULT_CLIENT_SETTINGS } from "@platy/contracts/settings";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import { resolveSidebarRowLayout } from "./sidebar/sidebarRowLayout";
-import { isMacPlatform } from "@aide/shared/keybindings";
+import { isMacPlatform } from "@platy/shared/keybindings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
@@ -60,7 +60,7 @@ vi.mock(import("../state/olderSettledShelf"), async (original) => {
   return { ...actual, useOlderSettledShelf: vi.fn(actual.useOlderSettledShelf) };
 });
 vi.mock("../state/assets", { spy: true });
-vi.mock("@aide/client-runtime/state/thread-sort", { spy: true });
+vi.mock("@platy/client-runtime/state/thread-sort", { spy: true });
 vi.mock("../state/entities", { spy: true });
 vi.mock("../state/environments", { spy: true });
 vi.mock("../hooks/useHandleNewThread", { spy: true });
@@ -73,7 +73,7 @@ vi.mock("../localApi", { spy: true });
 vi.mock("../state/terminalSessions", { spy: true });
 vi.mock(import("../state/server"), async (original) => {
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@aide/shared/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@platy/shared/keybindings");
   // The desktop defaults: holding Mod alone already matches a thread jump.
   const keybindings = compileResolvedKeybindingsConfig([
     { key: "mod+1", command: "thread.jump.1" },
@@ -927,7 +927,7 @@ describe("sidebar rename", () => {
     const previousSettings = getClientSettings();
     stack.defer(() => __setClientSettingsForTests(previousSettings));
     __setClientSettingsForTests(DEFAULT_CLIENT_SETTINGS);
-    const proj = project("aide");
+    const proj = project("platy");
     const idle = threadShell(proj.id, 0);
     const other = threadShell(proj.id, 1);
     const running: EnvironmentThreadShell = {
@@ -1457,9 +1457,9 @@ describe("sidebar thread card layout", () => {
           pullRequests: [
             {
               host: "github.com",
-              repository: "otherhours/aide",
+              repository: "otherhours/platy",
               number: 4242,
-              url: "https://github.com/otherhours/aide/pull/4242",
+              url: "https://github.com/otherhours/platy/pull/4242",
               source: "manual" as const,
               linkedAt: "2026-01-01T00:00:00.000Z",
               snapshot: null,
@@ -1602,7 +1602,7 @@ describe("sidebar thread card layout", () => {
     const previousSettings = getClientSettings();
     stack.defer(() => __setClientSettingsForTests(previousSettings));
     __setClientSettingsForTests(DEFAULT_CLIENT_SETTINGS);
-    const proj = project("aide");
+    const proj = project("platy");
     const workingWithSubagents = makeThreadFixture({
       environmentId: proj.environmentId,
       id: ThreadId.make("thread-working-subagents"),
@@ -1701,7 +1701,7 @@ describe("sidebar thread group collapse", () => {
   // regression: #51884 toggling a group in Snoozed collapsed the same group in Active above it
   it("expands a group in Snoozed without collapsing it in Active", async () => {
     using stack = new DisposableStack();
-    for (const key of ["aide:sidebar:collapsed-groups", "aide:sidebar:snoozed-expanded"]) {
+    for (const key of ["platy:sidebar:collapsed-groups", "platy:sidebar:snoozed-expanded"]) {
       const previous = window.localStorage.getItem(key);
       stack.defer(() =>
         previous === null
@@ -1709,10 +1709,10 @@ describe("sidebar thread group collapse", () => {
           : window.localStorage.setItem(key, previous),
       );
     }
-    window.localStorage.removeItem("aide:sidebar:collapsed-groups");
-    window.localStorage.setItem("aide:sidebar:snoozed-expanded", "true");
+    window.localStorage.removeItem("platy:sidebar:collapsed-groups");
+    window.localStorage.setItem("platy:sidebar:snoozed-expanded", "true");
 
-    const proj = project("aide");
+    const proj = project("platy");
     const group = { id: "shared-group", name: "Shared Group" };
     const thread = (id: string, snoozed: boolean) =>
       makeThreadFixture({

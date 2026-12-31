@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadTranscript } from "@aide/contracts/orchestrationV2";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadTranscript } from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 export function threadTranscriptHeader(

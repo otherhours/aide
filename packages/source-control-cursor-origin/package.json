@@ -1,5 +1,5 @@
 {
-  "name": "@aide/source-control-cursor-origin",
+  "name": "@platy/source-control-cursor-origin",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,10 +7,10 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
+    "@platy/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
     "effect": "catalog:"
   },

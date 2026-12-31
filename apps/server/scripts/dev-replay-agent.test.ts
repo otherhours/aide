@@ -1,12 +1,12 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as AcpRegistryRuntimeCoordinator from "@aide/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as AcpRegistrySupport from "@aide/provider-acp-registry/server/AcpRegistrySupport";
-import { AcpRegistryDriver } from "@aide/provider-acp-registry/server/driver";
-import { makeAcpRegistryAdapter } from "@aide/provider-acp-registry/testing";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+import { ProviderSessionId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as AcpRegistryRuntimeCoordinator from "@platy/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistrySupport from "@platy/provider-acp-registry/server/AcpRegistrySupport";
+import { AcpRegistryDriver } from "@platy/provider-acp-registry/server/driver";
+import { makeAcpRegistryAdapter } from "@platy/provider-acp-registry/testing";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@platy/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -29,7 +29,7 @@ const decodeSettings = Schema.decodeEffect(AcpRegistryDriver.configSchema);
 const openReplayV2 = Effect.fn("openReplayV2")(function* (scenario: string) {
   const path = yield* Path.Path;
   const cwd = yield* (yield* FileSystem.FileSystem).makeTempDirectoryScoped({
-    prefix: "aide-dev-replay-",
+    prefix: "platy-dev-replay-",
   });
   const instanceId = ProviderInstanceId.make("devReplayV2");
   const settings = yield* decodeSettings({
@@ -44,7 +44,7 @@ const openReplayV2 = Effect.fn("openReplayV2")(function* (scenario: string) {
     selfInvocation: yield* resolveSelfInvocation(),
     instanceId,
     settings,
-    environment: { AIDE_DEV_REPLAY_MAX_DELAY_MS: "20" },
+    environment: { PLATY_DEV_REPLAY_MAX_DELAY_MS: "20" },
     continuationRequests: { offer: () => Effect.void },
   });
   const harness = yield* AdapterHarness.open(adapter, {

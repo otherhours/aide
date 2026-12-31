@@ -1,7 +1,7 @@
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerSettings } from "@platy/contracts/settings";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
 
 import { DraftId, type DraftThreadState, useComposerDraftStore } from "../composerDraftStore";
 import { appAtomRegistry } from "../rpc/atomRegistry";

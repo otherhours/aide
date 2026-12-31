@@ -8,13 +8,13 @@ import {
   RelayConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
-} from "@aide/client-runtime/connection";
+} from "@platy/client-runtime/connection";
 import {
   ConnectionCatalogDocument as RuntimeConnectionCatalogDocument,
   type ConnectionCatalogDocument as RuntimeConnectionCatalogDocumentType,
-} from "@aide/client-runtime/platform";
-import type { PersistedSavedEnvironmentRecord } from "@aide/contracts/ipc";
-import { fromLenientJson } from "@aide/shared/schemaJson";
+} from "@platy/client-runtime/platform";
+import type { PersistedSavedEnvironmentRecord } from "@platy/contracts/ipc";
+import { fromLenientJson } from "@platy/shared/schemaJson";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -173,7 +173,7 @@ export class DesktopConnectionCatalogStore extends Context.Service<
       DesktopConnectionCatalogStoreWriteError | DesktopConnectionCatalogStoreProtectionError
     >;
   }
->()("@aide/desktop/app/DesktopConnectionCatalogStore") {}
+>()("@platy/desktop/app/DesktopConnectionCatalogStore") {}
 
 function decodeSecretBytes(
   catalogPath: string,

@@ -67,7 +67,7 @@ export class GitHubAppAccess extends Context.Service<
       GitHubRequestPolicy.GitHubApiError
     >;
   }
->()("@aide/source-control-github/server/GitHubAppAccess") {}
+>()("@platy/source-control-github/server/GitHubAppAccess") {}
 
 /** Callers may name a repository as a URL, `host/owner/name` or `owner/name.git`. */
 function ownerAndName(repository: string): string {

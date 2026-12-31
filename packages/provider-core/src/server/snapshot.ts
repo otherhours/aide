@@ -1,6 +1,6 @@
-import type { ProviderUsageLimitsUpdate } from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ServerSettingsError } from "@aide/contracts/settings";
+import type { ProviderUsageLimitsUpdate } from "@platy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { ServerSettingsError } from "@platy/contracts/settings";
 import type * as Effect from "effect/Effect";
 import type * as Stream from "effect/Stream";
 import type { ProviderMaintenanceCapabilities } from "./maintenance.ts";

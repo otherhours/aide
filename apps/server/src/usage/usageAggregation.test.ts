@@ -7,7 +7,7 @@ import {
   UsageAggregator,
 } from "./usageAggregation.ts";
 import type { RateTable } from "./usagePricing.ts";
-import type { UsageRecord } from "@aide/provider-core/server/usage";
+import type { UsageRecord } from "@platy/provider-core/server/usage";
 
 const rates: RateTable = new Map([
   [
@@ -250,18 +250,18 @@ describe("makeUsageDayFormatter", () => {
   });
 });
 
-it("counts a forked session's shared usage once, as aide's when it ran either fork", () => {
+it("counts a forked session's shared usage once, as platy's when it ran either fork", () => {
   const aggregator = new UsageAggregator({
     timeZone: "UTC",
     sinceDay: "2026-08-01",
     untilDay: "2026-08-31",
     rates,
-    aideSessions: new Set(["aide-fork"]),
+    platySessions: new Set(["platy-fork"]),
   });
   aggregator.add(record({ sessionId: "original", dedupeKey: "shared" }));
-  aggregator.add(record({ sessionId: "aide-fork", dedupeKey: "shared" }));
+  aggregator.add(record({ sessionId: "platy-fork", dedupeKey: "shared" }));
   aggregator.add(record({ sessionId: "elsewhere", dedupeKey: "own" }));
   const [bucket] = aggregator.finish().buckets;
   expect(bucket?.records).toBe(2);
-  expect(bucket?.aideCostUsd).toBeCloseTo(bucket!.costUsd / 2);
+  expect(bucket?.platyCostUsd).toBeCloseTo(bucket!.costUsd / 2);
 });

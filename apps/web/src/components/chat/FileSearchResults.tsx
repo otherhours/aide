@@ -1,6 +1,6 @@
-import type { OrchestrationV2FileSearchResult } from "@aide/contracts/orchestrationV2";
-import { groupFileSearchResults } from "@aide/client-runtime/work-log/item-detail";
-import { splitSearchText, type SearchRange } from "@aide/shared/paletteSearch";
+import type { OrchestrationV2FileSearchResult } from "@platy/contracts/orchestrationV2";
+import { groupFileSearchResults } from "@platy/client-runtime/work-log/item-detail";
+import { splitSearchText, type SearchRange } from "@platy/shared/paletteSearch";
 import { useGT, plural, part as gtPart } from "gt-react";
 
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";

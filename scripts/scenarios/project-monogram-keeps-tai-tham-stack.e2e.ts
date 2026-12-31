@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "An automatic project monogram keeps a Tai Tham stacked initial intact",
   WEB,
-  async ({ aide, app, browser }) => {
-    await aide.project("ᨠ᩠ᨠ Alpha");
-    await aide.open();
+  async ({ platy, app, browser }) => {
+    await platy.project("ᨠ᩠ᨠ Alpha");
+    await platy.open();
 
     // The monogram tile is aria-hidden, so it has no accessible role or name.
     const monogram = browser.locator("[data-slot=project-monogram] text").first();

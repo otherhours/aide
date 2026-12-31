@@ -1,4 +1,4 @@
-import type { PullRequestRef, PullRequestStack } from "@aide/contracts/pullRequest";
+import type { PullRequestRef, PullRequestStack } from "@platy/contracts/pullRequest";
 import { CheckIcon } from "lucide-react";
 import { MenuItem, MenuGroupLabel } from "../ui/menu";
 import { PullRequestStackLayerContent } from "./PullRequestStackLayerContent";

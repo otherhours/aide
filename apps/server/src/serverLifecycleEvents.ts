@@ -1,4 +1,4 @@
-import type { ServerLifecycleStreamEvent } from "@aide/contracts/server";
+import type { ServerLifecycleStreamEvent } from "@platy/contracts/server";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -26,7 +26,7 @@ export class ServerLifecycleEvents extends Context.Service<
     /** Completes once the first ready event is published. */
     readonly awaitReady: Effect.Effect<void>;
   }
->()("aide/serverLifecycleEvents") {}
+>()("platy/serverLifecycleEvents") {}
 
 const make = Effect.gen(function* () {
   const pubsub = yield* PubSub.unbounded<ServerLifecycleStreamEvent>();

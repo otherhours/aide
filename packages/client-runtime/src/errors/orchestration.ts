@@ -1,5 +1,5 @@
-import { OrchestrationDispatchCommandError } from "@aide/contracts/orchestrationDispatch";
-import { OrchestrationV2ThreadLaunchError } from "@aide/contracts/orchestrationV2";
+import { OrchestrationDispatchCommandError } from "@platy/contracts/orchestrationDispatch";
+import { OrchestrationV2ThreadLaunchError } from "@platy/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 
 const isOrchestrationDispatchCommandError = Schema.is(OrchestrationDispatchCommandError);

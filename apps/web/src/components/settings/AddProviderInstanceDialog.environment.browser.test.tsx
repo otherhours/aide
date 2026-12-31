@@ -1,6 +1,6 @@
-import type { AcpRegistrySearchAgent } from "@aide/contracts/acpRegistry";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { AcpRegistrySearchAgent } from "@platy/contracts/acpRegistry";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import { userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -31,7 +31,7 @@ const preparedAgent = vi.hoisted((): AcpRegistrySearchAgent => ({
   integrity: "sha256",
 }));
 
-vi.mock(import("@aide/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@platy/client-runtime/state/runtime"), async (original) => ({
   ...(await original()),
   squashAtomCommandFailure: () => new Error("The settings update failed."),
 }));

@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Composer arrow keys recall prompts across timeline pages",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("prompt-history");
-    const thread = await aide.thread({ project, title: "Prompt history", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("prompt-history");
+    const thread = await platy.thread({ project, title: "Prompt history", messages: ["Start"] });
+    await platy.open(thread);
 
     const composer = screen.getByTestId("composer-editor");
     const submit = screen.getByRole("button", { name: "Submit message", exact: true });
@@ -20,7 +20,7 @@ test(
       await expect(submit).toBeDisabled();
     }
 
-    await aide.open(thread);
+    await platy.open(thread);
     try {
       for (const prompt of prompts.toReversed()) {
         await composer.press("ArrowUp");

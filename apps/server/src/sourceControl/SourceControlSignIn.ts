@@ -6,7 +6,7 @@ import {
   type SourceControlSignInResult,
   type SourceControlStarredInput,
   SourceControlSignInError,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -30,7 +30,7 @@ export class SourceControlSignIn extends Context.Service<
     readonly starred: (input: SourceControlStarredInput) => Effect.Effect<boolean>;
     readonly star: (input: SourceControlStarredInput) => Effect.Effect<boolean>;
   }
->()("aide/sourceControl/SourceControlSignIn") {}
+>()("platy/sourceControl/SourceControlSignIn") {}
 
 const make = Effect.gen(function* () {
   const drivers = yield* SourceControlBuiltInDrivers.SourceControlDrivers;

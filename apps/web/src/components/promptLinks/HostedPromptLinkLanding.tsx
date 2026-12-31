@@ -1,11 +1,11 @@
-import { parseNewThreadLink } from "@aide/client-runtime/prompt-links";
+import { parseNewThreadLink } from "@platy/client-runtime/prompt-links";
 import {
   type LinkedPrompt,
   promptLinkAppPath,
   promptLinkDeepLink,
   promptLinkRepositoryName,
-} from "@aide/shared/promptLinks";
-import { parseThreadLinkPrompt } from "@aide/shared/promptLinksCopy";
+} from "@platy/shared/promptLinks";
+import { parseThreadLinkPrompt } from "@platy/shared/promptLinksCopy";
 import { useRouter } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
@@ -25,14 +25,14 @@ import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { StandalonePage, StandalonePageHeader } from "../ui/standalone-page";
 
-const OPENER_STORAGE_KEY = "aide:prompt-link-opener";
+const OPENER_STORAGE_KEY = "platy:prompt-link-opener";
 const Opener = Schema.NullOr(Schema.Literals(["app", "browser"]));
 type Opener = typeof Opener.Type;
 
 // A reload, a tab the browser discarded, and Back all return to the same history entry, while
 // following the link again creates a new one. Only the new visit should launch the app.
 const launchedStorageKey = (historyEntryKey: string) =>
-  `aide:prompt-link-launched:${historyEntryKey}`;
+  `platy:prompt-link-launched:${historyEntryKey}`;
 
 function wasLaunched(historyEntryKey: string | undefined): boolean {
   if (!historyEntryKey) return false;
@@ -77,7 +77,7 @@ function summarize(
           ? {
               title: resolve(msg("Open this thread")),
               description: resolve(
-                msg("It opens in aide if you're connected to the machine it runs on."),
+                msg("It opens in platy if you're connected to the machine it runs on."),
               ),
               prompt: null,
               details: [],
@@ -179,7 +179,7 @@ function HostedPromptLinkLanding({
   const onPhone = /android|iphone|ipad/i.test(navigator.userAgent);
   const autoOpenedRef = useRef(false);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- redirects window.location to the app deep link once when the user chose to always open in the app
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- redirects window.location to the app deep link once when the user chose to always open in the app
   useEffect(() => {
     if (!openOnLoad || !summary.ok || autoOpenedRef.current) return;
     autoOpenedRef.current = true;
@@ -214,8 +214,8 @@ function HostedPromptLinkLanding({
             {gt`${plural(
               { count: prompt.hiddenCharacters },
               {
-                one: part`aide removed ${{ count: prompt.hiddenCharacters }} hidden character. Read the prompt before you send it.`,
-                other: part`aide removed ${{ count: prompt.hiddenCharacters }} hidden characters. Read the prompt before you send it.`,
+                one: part`platy removed ${{ count: prompt.hiddenCharacters }} hidden character. Read the prompt before you send it.`,
+                other: part`platy removed ${{ count: prompt.hiddenCharacters }} hidden characters. Read the prompt before you send it.`,
               },
             )}`}
           </AlertDescription>
@@ -245,7 +245,7 @@ function HostedPromptLinkLanding({
           </Button>
         ) : null}
         <Button variant="ghost" render={<a href={DESKTOP_DOWNLOAD_URL} />}>
-          <T>Get aide</T>
+          <T>Get platy</T>
         </Button>
       </div>
       <label className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">

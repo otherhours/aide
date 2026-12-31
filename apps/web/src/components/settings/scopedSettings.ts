@@ -1,5 +1,5 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { errorDisplayMessage } from "@platy/client-runtime/errors";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import {
   ClientSettingsSchema,
   globalIdleCompaction,
@@ -10,22 +10,22 @@ import {
   type ProjectScopedServerSettingKey,
   type ProjectSettingsOverrides,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
-import type { AideProjectFile } from "@aide/contracts/aideProjectFile";
-import type { EnvironmentConnectionPhase } from "@aide/client-runtime/connection";
-import { patchProjectOverrides } from "@aide/client-runtime/scoped-settings";
+} from "@platy/contracts/settings";
+import type { PlatyProjectFile } from "@platy/contracts/platyProjectFile";
+import type { EnvironmentConnectionPhase } from "@platy/client-runtime/connection";
+import { patchProjectOverrides } from "@platy/client-runtime/scoped-settings";
 import {
   createSettingsSaveQueue,
   droppedSettingKeys,
-} from "@aide/client-runtime/settings-save-queue";
-import { isSettingsConfigPending } from "@aide/client-runtime/state/shared-settings";
-import { environmentWorktreeCleanupPatch } from "@aide/client-runtime/worktree-cleanup-settings";
+} from "@platy/client-runtime/settings-save-queue";
+import { isSettingsConfigPending } from "@platy/client-runtime/state/shared-settings";
+import { environmentWorktreeCleanupPatch } from "@platy/client-runtime/worktree-cleanup-settings";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
   type ProjectSettingSource,
-} from "@aide/shared/projectSettings";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+} from "@platy/shared/projectSettings";
+import { applyServerSettingsPatch } from "@platy/shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Cause from "effect/Cause";
 import * as Atom from "effect/reactivity/Atom";
@@ -164,7 +164,7 @@ export function resolveScopedSettingsTargets(
   scope: ResolvedSettingsScope,
   connectedEnvironments: readonly ScopedSettingsEnvironment[],
   // A member absent here has no file tier yet; null is a missing or invalid file.
-  projectFiles?: ReadonlyMap<string, AideProjectFile | null>,
+  projectFiles?: ReadonlyMap<string, PlatyProjectFile | null>,
 ): readonly ScopedSettingsTarget[] {
   const byId = new Map(
     connectedEnvironments.map((environment) => [environment.environmentId, environment]),
@@ -243,8 +243,8 @@ export function scopedSettingsSource(
     ? "mixed"
     : sources.has("project")
       ? "project"
-      : sources.has("aide.json")
-        ? "aide.json"
+      : sources.has("platy.json")
+        ? "platy.json"
         : "environment";
 }
 
@@ -625,8 +625,8 @@ async function persistScopedSettingsPlan(
           message:
             environment.serverVersion !== undefined &&
             resolveVersionMismatch(environment.serverVersion) === null
-              ? m(msg("This setting no longer exists in the aide version this environment runs."))
-              : m(msg("This environment does not support this setting. Update aide on it.")),
+              ? m(msg("This setting no longer exists in the platy version this environment runs."))
+              : m(msg("This environment does not support this setting. Update platy on it.")),
         },
       ];
     }

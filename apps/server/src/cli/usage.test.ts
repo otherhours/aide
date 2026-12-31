@@ -1,20 +1,20 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeWS from "@effect/platform-node/NodeWS";
-import { AuthDiagnosticsReadScope, AuthOrchestrationReadScope } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthDiagnosticsReadScope, AuthOrchestrationReadScope } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   CLIENT_CAPABILITIES_QUERY_PARAM,
   HTTP_USAGE_LIMIT_SOURCES_CAPABILITY,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@aide/contracts/environment";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ServerConfig } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import { UsageDay, UsageTokenTotals, type UsageSummary } from "@aide/contracts/usage";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
-import * as NetService from "@aide/shared/Net";
+} from "@platy/contracts/environment";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { ServerConfig } from "@platy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
+import { UsageDay, UsageTokenTotals, type UsageSummary } from "@platy/contracts/usage";
+import { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
+import * as NetService from "@platy/shared/Net";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -344,7 +344,7 @@ const decodeCost = Schema.decodeUnknownEffect(
 
 const testLayer = Layer.mergeAll(NodeServices.layer, TestConsole.layer);
 
-describe("aide usage", () => {
+describe("platy usage", () => {
   it.effect("preserves domain errors and immediate RPC failure causes", () =>
     Effect.gen(function* () {
       for (const mode of ["empty", "failure"] as const) {
@@ -464,7 +464,7 @@ describe("aide usage", () => {
       const baseDir = yield* fs.makeTempDirectoryScoped();
       const result = yield* Effect.result(runCli(["usage", "limits", "--base-dir", baseDir]));
       assert.equal(result._tag, "Failure");
-      if (result._tag === "Failure") assert.include(String(result.failure), "running aide server");
+      if (result._tag === "Failure") assert.include(String(result.failure), "running platy server");
       assert.isFalse(yield* fs.exists(path.join(baseDir, "userdata", "statev2.sqlite")));
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );

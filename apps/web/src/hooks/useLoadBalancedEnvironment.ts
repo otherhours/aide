@@ -1,7 +1,7 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { chooseLoadBalancedEnvironment } from "@aide/client-runtime/load-balancing";
-import { executeAtomQuery } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { chooseLoadBalancedEnvironment } from "@platy/client-runtime/load-balancing";
+import { executeAtomQuery } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 import { useContext } from "react";
 

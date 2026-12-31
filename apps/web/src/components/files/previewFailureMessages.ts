@@ -1,6 +1,6 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import { isZipError } from "@aide/client-runtime/zip/error";
-import { ZIP_ERROR_MESSAGES } from "@aide/client-runtime/zip/error-messages";
+import { errorDisplayMessage } from "@platy/client-runtime/errors";
+import { isZipError } from "@platy/client-runtime/zip/error";
+import { ZIP_ERROR_MESSAGES } from "@platy/client-runtime/zip/error-messages";
 import { type M, mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";

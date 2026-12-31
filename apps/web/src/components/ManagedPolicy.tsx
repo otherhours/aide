@@ -1,4 +1,4 @@
-import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
+import type { ManagedPolicySummary } from "@platy/contracts/managedPolicy";
 import { T, Var } from "gt-react";
 import { BuildingIcon } from "lucide-react";
 import type { ReactNode } from "react";

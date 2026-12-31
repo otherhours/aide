@@ -1,4 +1,4 @@
-import { getCustomMobileThemeVariables, readSavedMobileThemes } from "@aide/shared/mobileTheme";
+import { getCustomMobileThemeVariables, readSavedMobileThemes } from "@platy/shared/mobileTheme";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

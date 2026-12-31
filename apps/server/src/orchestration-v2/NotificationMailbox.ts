@@ -1,13 +1,13 @@
-import type { MessageId } from "@aide/contracts/baseSchemas";
+import type { MessageId } from "@platy/contracts/baseSchemas";
 import {
   latestProviderTurnForAttempt,
   withMessageSenderNote,
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import type { ProviderAdapterSessionRuntime } from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/contracts/orchestrationV2";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import type { ProviderAdapterSessionRuntime } from "@platy/provider-core/server/ProviderAdapter";
 
 import { openQuestionsOpening } from "../peer/remoteQuestion.ts";
 
@@ -30,7 +30,7 @@ function threadMessageReference(message: PromptMessage): string {
         : IdAllocator.derive.userTurnItem({ messageId: message.id }),
     maxCharsPerItem: 20_000,
   };
-  return `Read the message with aide_thread_read ${JSON.stringify(read)}`;
+  return `Read the message with platy_thread_read ${JSON.stringify(read)}`;
 }
 
 /**
@@ -40,7 +40,7 @@ function threadMessageReference(message: PromptMessage): string {
 function isThreadMessage(message: PromptMessage, opensThread: boolean) {
   return (
     !opensThread &&
-    // aide_thread_read returns the stored text without attached composer records.
+    // platy_thread_read returns the stored text without attached composer records.
     !message.context?.records.length &&
     message.createdBy === "agent" &&
     (message.senderThreadId !== undefined || message.linkedSender !== undefined) &&

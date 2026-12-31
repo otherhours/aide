@@ -1,10 +1,10 @@
-import { resolveQueuedEditExit } from "@aide/client-runtime/queued-run-edit";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { resolveQueuedEditExit } from "@platy/client-runtime/queued-run-edit";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   ChatAttachment,
   ChatFileAttachment,
   ChatImageAttachment,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import type {
   ComposerContextId,
   ComposerContextRecord,
@@ -13,22 +13,22 @@ import type {
   PreviewAnnotationContextRecord,
   ResponseContextRecord,
   ThreadContextRecord,
-} from "@aide/contracts/composerContext";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { collectComposerPromptInlineTokens } from "@aide/client-runtime/composer-editor/mentions";
+} from "@platy/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@platy/contracts/ipc";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { collectComposerPromptInlineTokens } from "@platy/client-runtime/composer-editor/mentions";
 import {
   collectInlineContextIds,
   formatInlineContextReference,
   producerIdFromComposerContextId,
   removeInlineContextReference,
   type ComposerContextReference,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@platy/client-runtime/composer-editor/inline-context-references";
 import {
   replaceComposerContextReferences,
   toComposerContextId,
-} from "@aide/shared/composerContextReferences";
-import { restoreTrailingTokenSpace } from "@aide/shared/composerInlineTokens";
+} from "@platy/shared/composerContextReferences";
+import { restoreTrailingTokenSpace } from "@platy/shared/composerInlineTokens";
 import * as Equal from "effect/Equal";
 import {
   composerDraftHasUserContent,

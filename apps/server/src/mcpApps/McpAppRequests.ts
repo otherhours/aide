@@ -1,4 +1,4 @@
-import type { ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import type { ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import {
   McpAppRequestError,
   type McpAppCallToolInput,
@@ -8,10 +8,10 @@ import {
   type McpAppToolInfo,
   type McpAppToolInfoInput,
   type McpAppUpdateModelContextInput,
-} from "@aide/contracts/mcpApps";
-import type { OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
-import { mcpAppToolCallableByApp, type McpAppReference } from "@aide/shared/mcpApp";
-import { mcpAppFromToolItem } from "@aide/shared/toolOutput";
+} from "@platy/contracts/mcpApps";
+import type { OrchestrationV2AppThread } from "@platy/contracts/orchestrationV2";
+import { mcpAppToolCallableByApp, type McpAppReference } from "@platy/shared/mcpApp";
+import { mcpAppFromToolItem } from "@platy/shared/toolOutput";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -20,7 +20,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as ProviderSessionManager from "../orchestration-v2/ProviderSessionManager.ts";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as McpAppModelContext from "./McpAppModelContext.ts";
@@ -42,7 +42,7 @@ export class McpAppRequests extends Context.Service<
       input: McpAppUpdateModelContextInput,
     ) => Effect.Effect<void, McpAppRequestError>;
   }
->()("aide/mcpApps/McpAppRequests") {}
+>()("platy/mcpApps/McpAppRequests") {}
 
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const utf8 = new TextEncoder();

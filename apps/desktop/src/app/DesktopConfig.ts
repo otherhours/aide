@@ -1,4 +1,4 @@
-import { OtlpHeadersFromString, OtlpProtocol } from "@aide/shared/observability";
+import { OtlpHeadersFromString, OtlpProtocol } from "@platy/shared/observability";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Option from "effect/Option";
@@ -41,29 +41,29 @@ export const DesktopConfig = Config.all({
   appDataDirectory: trimmedString("APPDATA"),
   xdgConfigHome: xdgBaseDirectory("XDG_CONFIG_HOME"),
   xdgDataHome: xdgBaseDirectory("XDG_DATA_HOME"),
-  aideHome: trimmedString("AIDE_HOME"),
+  platyHome: trimmedString("PLATY_HOME"),
   devServerUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option),
   /** Development only: its own profile, so side-by-side dev windows don't share one or its lock. */
-  userDataDirectoryOverride: trimmedString("AIDE_DESKTOP_USER_DATA_DIR"),
-  appUserModelIdOverride: trimmedString("AIDE_DESKTOP_APP_USER_MODEL_ID"),
-  devRemoteAideServerEntryPath: trimmedString("AIDE_DEV_REMOTE_AIDE_SERVER_ENTRY_PATH"),
-  configuredBackendPort: Config.Port("AIDE_PORT").pipe(Config.option),
-  commitHashOverride: trimmedString("AIDE_COMMIT_HASH"),
-  desktopLanHostOverride: trimmedString("AIDE_DESKTOP_LAN_HOST"),
-  desktopHttpsEndpointUrls: commaSeparatedStrings("AIDE_DESKTOP_HTTPS_ENDPOINTS"),
-  otlpTracesUrl: trimmedString("AIDE_OTLP_TRACES_URL"),
-  otlpMetricsUrl: trimmedString("AIDE_OTLP_METRICS_URL"),
-  otlpLogsUrl: trimmedString("AIDE_OTLP_LOGS_URL"),
-  otlpExportIntervalMs: Config.Int("AIDE_OTLP_EXPORT_INTERVAL_MS").pipe(Config.withDefault(10_000)),
-  otlpHeaders: Config.schema(OtlpHeadersFromString, "AIDE_OTLP_HEADERS").pipe(Config.option),
-  otlpProtocol: Config.schema(OtlpProtocol, "AIDE_OTLP_PROTOCOL").pipe(
+  userDataDirectoryOverride: trimmedString("PLATY_DESKTOP_USER_DATA_DIR"),
+  appUserModelIdOverride: trimmedString("PLATY_DESKTOP_APP_USER_MODEL_ID"),
+  devRemotePlatyServerEntryPath: trimmedString("PLATY_DEV_REMOTE_PLATY_SERVER_ENTRY_PATH"),
+  configuredBackendPort: Config.Port("PLATY_PORT").pipe(Config.option),
+  commitHashOverride: trimmedString("PLATY_COMMIT_HASH"),
+  desktopLanHostOverride: trimmedString("PLATY_DESKTOP_LAN_HOST"),
+  desktopHttpsEndpointUrls: commaSeparatedStrings("PLATY_DESKTOP_HTTPS_ENDPOINTS"),
+  otlpTracesUrl: trimmedString("PLATY_OTLP_TRACES_URL"),
+  otlpMetricsUrl: trimmedString("PLATY_OTLP_METRICS_URL"),
+  otlpLogsUrl: trimmedString("PLATY_OTLP_LOGS_URL"),
+  otlpExportIntervalMs: Config.Int("PLATY_OTLP_EXPORT_INTERVAL_MS").pipe(Config.withDefault(10_000)),
+  otlpHeaders: Config.schema(OtlpHeadersFromString, "PLATY_OTLP_HEADERS").pipe(Config.option),
+  otlpProtocol: Config.schema(OtlpProtocol, "PLATY_OTLP_PROTOCOL").pipe(
     Config.withDefault("http/json"),
   ),
-  desktopLauncherPath: trimmedString("AIDE_DESKTOP_LAUNCHER_PATH"),
+  desktopLauncherPath: trimmedString("PLATY_DESKTOP_LAUNCHER_PATH"),
   appImagePath: trimmedString("APPIMAGE"),
-  disableAutoUpdate: optionalBoolean("AIDE_DISABLE_AUTO_UPDATE"),
-  mockUpdates: optionalBoolean("AIDE_DESKTOP_MOCK_UPDATES"),
-  mockUpdateServerPort: Config.Port("AIDE_DESKTOP_MOCK_UPDATE_SERVER_PORT").pipe(
+  disableAutoUpdate: optionalBoolean("PLATY_DISABLE_AUTO_UPDATE"),
+  mockUpdates: optionalBoolean("PLATY_DESKTOP_MOCK_UPDATES"),
+  mockUpdateServerPort: Config.Port("PLATY_DESKTOP_MOCK_UPDATE_SERVER_PORT").pipe(
     Config.withDefault(3000),
   ),
 });

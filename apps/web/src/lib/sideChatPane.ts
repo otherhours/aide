@@ -1,14 +1,14 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import {
   resolveSideThreadOpenTarget,
   type SideThreadOpenIntent,
-} from "@aide/client-runtime/side-thread";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { SideThreadOpenTarget } from "@aide/contracts/settings";
+} from "@platy/client-runtime/side-thread";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
+import type { SideThreadOpenTarget } from "@platy/contracts/settings";
 
 import type { ToolCallDiffTarget } from "../diffPanelStore";
-import type { LinkedThreadTarget } from "@aide/client-runtime/linked-thread";
+import type { LinkedThreadTarget } from "@platy/client-runtime/linked-thread";
 import type { useNavigate } from "@tanstack/react-router";
 
 import { getClientSettings } from "../hooks/useSettings";

@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { buildRemoteOpenUrl, type EditorId } from "@aide/contracts/editor";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { buildRemoteOpenUrl, type EditorId } from "@platy/contracts/editor";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
 import { useMessages, msg } from "gt-react";
 import { useEffect } from "react";
 
@@ -66,7 +66,7 @@ export function useOpenFavoriteEditorShortcut({
   // Each chat opens its own checkout, so it hears the chord in the window that shows it only.
   const view = useOwnerWindow();
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes a window keydown listener for the open-in-editor shortcut while enabled
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- subscribes a window keydown listener for the open-in-editor shortcut while enabled
   useEffect(() => {
     if (!enabled || remote.mode === "remote-unavailable") return;
     const handler = (event: globalThis.KeyboardEvent) => {

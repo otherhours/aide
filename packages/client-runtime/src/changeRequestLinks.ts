@@ -1,9 +1,9 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { canonicalRepositoryPath } from "@aide/shared/git";
-import type { ChangeRequestLink } from "@aide/source-control-core/shared/definition";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import { canonicalRepositoryPath } from "@platy/shared/git";
+import type { ChangeRequestLink } from "@platy/source-control-core/shared/definition";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 

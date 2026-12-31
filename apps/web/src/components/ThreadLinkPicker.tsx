@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopedProjectKey, scopeProjectRef } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import { filterSearchableThreads } from "@aide/client-runtime/state/thread-search";
+import { scopedProjectKey, scopeProjectRef } from "@platy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
+import { filterSearchableThreads } from "@platy/client-runtime/state/thread-search";
 import {
   threadLinkCandidates,
   threadLinkMatcher,
   threadLinkPickerNotice,
-} from "@aide/client-runtime/thread-link-picker";
+} from "@platy/client-runtime/thread-link-picker";
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@aide/client-runtime/thread-pull-requests";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { type ThreadIssueLink, threadIssueKeysEqual } from "@aide/contracts/issue";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/client-runtime/thread-pull-requests";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { type ThreadIssueLink, threadIssueKeysEqual } from "@platy/contracts/issue";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import * as Atom from "effect/reactivity/Atom";
 import { CheckIcon, MessageSquareIcon } from "lucide-react";
 import { T, useGT, Var } from "gt-react";

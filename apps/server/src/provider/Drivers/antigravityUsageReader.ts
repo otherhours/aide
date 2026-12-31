@@ -5,8 +5,8 @@ import * as NodeSqlite from "node:sqlite";
 import * as NodeUtil from "node:util";
 import * as Function from "effect/Function";
 
-import type { UsageTokenTotals } from "@aide/contracts/usage";
-import type { UsageRecord } from "@aide/provider-core/server/usage";
+import type { UsageTokenTotals } from "@platy/contracts/usage";
+import type { UsageRecord } from "@platy/provider-core/server/usage";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

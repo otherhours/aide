@@ -1,6 +1,6 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentCapabilities } from "@aide/contracts/environment";
-import type { ThreadPullRequestKey } from "@aide/contracts/threadPullRequest";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@platy/contracts/environment";
+import type { ThreadPullRequestKey } from "@platy/contracts/threadPullRequest";
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { normalizeThreadPullRequestKey } from "./threadPullRequests.ts";
 

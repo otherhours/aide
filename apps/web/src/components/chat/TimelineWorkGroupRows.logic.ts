@@ -1,6 +1,6 @@
-import { toServerClock } from "@aide/client-runtime/clock";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { formatWholeSecondsDuration } from "@aide/shared/orchestrationTimingCopy";
+import { toServerClock } from "@platy/client-runtime/clock";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { formatWholeSecondsDuration } from "@platy/shared/orchestrationTimingCopy";
 import type { M } from "gt-react";
 
 export function formatWorkingTimerNow(

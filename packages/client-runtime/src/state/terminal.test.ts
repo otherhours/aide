@@ -1,7 +1,7 @@
 import { it as effectIt } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import {
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
   TerminalWriteInput,
@@ -12,7 +12,7 @@ import {
   type TerminalOpenInput,
   type TerminalResizeInput,
   type TerminalSessionSnapshot,
-} from "@aide/contracts/terminal";
+} from "@platy/contracts/terminal";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

@@ -1,23 +1,23 @@
 import { useMessages, msg } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
-import type { EnvironmentProject, EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
 import type { Dispatch } from "react";
 import type { ComposerHandleRef } from "../../composerHandleContext";
 import type { selectThreadTerminalUiState } from "../../terminalUiStateStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useThreadTerminalActions } from "../terminal/useThreadTerminalActions";
-import { getTerminalLabel } from "@aide/shared/terminalLabelsCopy";
-import { AuthTerminalReadScope, AuthTerminalOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ProjectScript } from "@aide/contracts/project";
-import { projectScriptTerminalInput } from "@aide/shared/projectScripts";
+import { getTerminalLabel } from "@platy/shared/terminalLabelsCopy";
+import { AuthTerminalReadScope, AuthTerminalOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ProjectScript } from "@platy/contracts/project";
+import { projectScriptTerminalInput } from "@platy/shared/projectScripts";
 import { type SetStateAction } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { MAX_TERMINALS_PER_GROUP } from "../../types";
 import {
   selectThreadRightPanelState,

@@ -1,9 +1,9 @@
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ServerProviderModel } from "@aide/contracts/server";
-import type { SelfInvocation } from "@aide/shared/nodeRuntime";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderSetupError } from "@platy/contracts/providerSetup";
+import type { ServerProviderModel } from "@platy/contracts/server";
+import type { SelfInvocation } from "@platy/shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -15,10 +15,10 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@aide/provider-core/server/runtimeInstructions";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@platy/provider-core/server/runtimeInstructions";
 import type { AntigravityAuth } from "../../provider/AntigravityAuth.ts";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
 import {
   antigravityAppendsSystemPrompt,
   antigravityPermissionDisposition,
@@ -81,7 +81,7 @@ import {
   makeAcpAdapter,
   type AcpAdapterFlavor,
   type AcpAdapterRuntimeInput,
-} from "@aide/provider-acp/server/adapter";
+} from "@platy/provider-acp/server/adapter";
 
 import { AntigravityProviderCapabilities } from "../../provider/acp/AntigravityConfig.ts";
 
@@ -213,7 +213,7 @@ export function makeAntigravityAcpAdapterFlavor(
               profileDirectory,
               "antigravity-acp",
               "log",
-              `acp-server-aide-${yield* options.random.uuidV4()}.log`,
+              `acp-server-platy-${yield* options.random.uuidV4()}.log`,
             );
       let profileMcpChecked = false;
       let stopProfileMcpWait: Deferred.Deferred<void> | undefined;
@@ -225,7 +225,7 @@ export function makeAntigravityAcpAdapterFlavor(
             ...(newLogFile === undefined ? {} : { profileMcpLogFile: newLogFile }),
             clientFileReads: true,
             sessionSystemPromptAppend: PULL_REQUEST_LINKING_INSTRUCTIONS,
-            eagerMcpServers: ["aide"],
+            eagerMcpServers: ["platy"],
           }),
         )
         .pipe(Effect.provideService(Scope.Scope, scope));
@@ -433,7 +433,7 @@ export function makeAntigravityAcpAdapterFlavor(
     supportsNativeGoals: options.supportsNativeGoals ?? Effect.succeed(false),
     // Agents that advertise HTTP MCP skip the stdio bridge process; others keep stdio.
     mcpOverHttp: true,
-    // Antigravity freezes its toolbox per turn, so optional aide tools run through `tool_call`.
+    // Antigravity freezes its toolbox per turn, so optional platy tools run through `tool_call`.
     deferMcpTools: "proxy",
     sessionCarriesPullRequestLinking: antigravityAppendsSystemPrompt,
     makeRuntime,
@@ -451,7 +451,7 @@ export function makeAntigravityAcpAdapterFlavor(
     // Loading history replays tool calls; resume avoids replay.
     preferResumeSession: true,
     idleTimeoutMs: ANTIGRAVITY_IDLE_TIMEOUT_MS,
-    // agy auto-resumes interrupted sessions during startup before session/resume attaches aide MCP;
+    // agy auto-resumes interrupted sessions during startup before session/resume attaches platy MCP;
     // cancelling before the restart continuation keeps MCP tools bound to the resumed turn.
     cancelResumedSessionBeforeRestartContinuation: true,
     subagentsIdleOnTurnCompletion: true,

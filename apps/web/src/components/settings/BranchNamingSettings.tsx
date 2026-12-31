@@ -1,6 +1,6 @@
 import { msg, useGT, useMessages } from "gt-react";
 import { useRef } from "react";
-import { BranchNamingMode, DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { BranchNamingMode, DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
 
 import { Input } from "../ui/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
@@ -89,7 +89,7 @@ export function BranchNamingSettings() {
           serverScoped
           settingKeys={["branchNamePrefix"]}
           title={gt`Branch prefix`}
-          description={gt`For example, aide or aide/ produces aide/add-search. Leave empty for no prefix.`}
+          description={gt`For example, platy or platy/ produces platy/add-search. Leave empty for no prefix.`}
           resetAction={
             prefixMixed ||
             settings.branchNamePrefix !== DEFAULT_SERVER_SETTINGS.branchNamePrefix ? (

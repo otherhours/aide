@@ -1,18 +1,18 @@
-import type { ReadAloudHighlight } from "@aide/client-runtime/read-aloud";
-import { fileLinkLabelParts } from "@aide/shared/fileLinks";
+import type { ReadAloudHighlight } from "@platy/client-runtime/read-aloud";
+import { fileLinkLabelParts } from "@platy/shared/fileLinks";
 import {
   readAloudFileParts,
   readAloudShownText,
   readAloudSourceAtShown,
   spokenWordAt,
   type ReadAloudCue,
-} from "@aide/shared/read-aloud";
+} from "@platy/shared/read-aloud";
 import { isElementOfAnyWindow } from "../lib/ownerWindow";
 import { readAloudController } from "./readAloud";
 
-const BLOCK_HIGHLIGHT = "aide-read-aloud-block";
-const WORD_HIGHLIGHT = "aide-read-aloud-word";
-const HOVER_HIGHLIGHT = "aide-read-aloud-hover";
+const BLOCK_HIGHLIGHT = "platy-read-aloud-block";
+const WORD_HIGHLIGHT = "platy-read-aloud-word";
+const HOVER_HIGHLIGHT = "platy-read-aloud-hover";
 /** On the root while a reply is read aloud; the `::highlight` rules match only under it. */
 const HIGHLIGHT_MARKER = "data-read-aloud-highlights";
 /** Text a listener never hears: controls, icons, labels the UI adds, footnote links, and math markup. */

@@ -1,5 +1,5 @@
-import * as SecretResolverCore from "@aide/secret-provider-core/server/SecretResolver";
-import type { ServerSettings } from "@aide/contracts/settings";
+import * as SecretResolverCore from "@platy/secret-provider-core/server/SecretResolver";
+import type { ServerSettings } from "@platy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

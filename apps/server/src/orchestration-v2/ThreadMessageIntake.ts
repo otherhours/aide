@@ -1,10 +1,10 @@
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { remapComposerContextAttachments } from "@aide/shared/composerContextReferences";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { remapComposerContextAttachments } from "@platy/shared/composerContextReferences";
 import { appendUserInputAttachmentPaths } from "../provider/userInputAttachments.ts";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { CommandId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { OrchestrationV2Command } from "@aide/contracts/orchestrationV2";
+import { AuthProvidersManageScope } from "@platy/contracts/auth";
+import type { CommandId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import type { OrchestrationV2Command } from "@platy/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
@@ -156,7 +156,7 @@ export const dispatchCommand = Effect.fn("ThreadMessageIntake.dispatchCommand")(
     yield* AttachmentClaims.validateAttachmentLimits(Object.values(incomingByQuestionId).flat());
     const claimedPaths: string[] = [];
     const prepared = yield* Effect.gen(function* () {
-      const attachmentsByQuestionId: import("@aide/contracts/providerPolicy").UserInputAttachments =
+      const attachmentsByQuestionId: import("@platy/contracts/providerPolicy").UserInputAttachments =
         {};
       for (const [questionId, attachments] of Object.entries(incomingByQuestionId)) {
         const claimed = yield* AttachmentClaims.claimPendingAttachments({

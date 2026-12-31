@@ -1,11 +1,11 @@
-import type { UsageTokenTotals } from "@aide/contracts/usage";
+import type { UsageTokenTotals } from "@platy/contracts/usage";
 
 import {
   tokenCount,
   totalTokens,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@aide/provider-core/server/usage";
+} from "@platy/provider-core/server/usage";
 
 export const GROK_COST_USD_TICKS_PER_DOLLAR = 10_000_000_000;
 
@@ -88,7 +88,7 @@ function parseGrokRecord(parsed: unknown): readonly UsageRecord[] {
   const usageRecord = usage as Record<string, unknown>;
 
   const sessionId = typeof paramsRecord["sessionId"] === "string" ? paramsRecord["sessionId"] : "";
-  // aide's prompt ids restart with each Grok process, so a resumed session reuses them.
+  // platy's prompt ids restart with each Grok process, so a resumed session reuses them.
   const promptId = typeof updateRecord["prompt_id"] === "string" ? updateRecord["prompt_id"] : null;
 
   const meta = paramsRecord["_meta"];

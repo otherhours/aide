@@ -1,5 +1,5 @@
-import { EnvironmentMachineKind } from "@aide/contracts/environment";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { EnvironmentMachineKind } from "@platy/contracts/environment";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -172,7 +172,7 @@ export const isLinuxVirtualMachine = Effect.fn("isLinuxVirtualMachine")(function
 // Overrides detection, e.g. for staged demos on a VM that should read as a laptop.
 const machineKindOverride = Config.schema(
   EnvironmentMachineKind,
-  "AIDE_ENVIRONMENT_MACHINE_KIND",
+  "PLATY_ENVIRONMENT_MACHINE_KIND",
 ).pipe(Config.option);
 
 export const detectServerEnvironmentMachineKind = Effect.fn("detectServerEnvironmentMachineKind")(

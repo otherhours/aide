@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A clone suggests the repository folder when an SSH parent contains a question mark",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
-    await aide.open();
+  async ({ platy, app, screen, browser }) => {
+    await platy.project("demo");
+    await platy.open();
     await screen.getByTestId("composer-editor").waitFor();
     const palette = screen.getByRole("dialog", "Command palette");
     await browser.keyboard.press("Control+k");

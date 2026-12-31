@@ -1,7 +1,7 @@
-import { AuthOrchestrationOperateScope, type AuthEnvironmentScope } from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import { AuthOrchestrationOperateScope, type AuthEnvironmentScope } from "@platy/contracts/auth";
+import { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { EditorId } from "@platy/contracts/editor";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
@@ -131,7 +131,7 @@ vi.mock(import("../state/presentation"), async (original) => {
     },
   };
 });
-vi.mock(import("@aide/client-runtime/change-request-links"), async (original) => ({
+vi.mock(import("@platy/client-runtime/change-request-links"), async (original) => ({
   ...(await original()),
   resolvePullRequestPreviewTarget: () => null,
   findProjectForChangeRequest: ((projects: readonly { id: ProjectId }[]) => projects[0]) as never,

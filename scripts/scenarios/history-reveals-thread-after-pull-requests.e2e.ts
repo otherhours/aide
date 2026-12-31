@@ -1,19 +1,19 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Going back from Pull Requests reveals the reopened thread in the sidebar",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("first-project");
-    await aide.project("other-project");
-    const thread = await aide.thread({
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("first-project");
+    await platy.project("other-project");
+    const thread = await platy.thread({
       project,
       title: "First project conversation",
       messages: ["Resume earlier work"],
     });
-    await aide.open(thread);
+    await platy.open(thread);
 
     const threadRow = browser.locator(`[data-sidebar-row$=":${thread.threadId}"]`);
     await threadRow.waitFor({ timeout: 120_000 });

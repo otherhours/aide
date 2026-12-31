@@ -1,4 +1,4 @@
-query AideExpoViewer {
+query PlatyExpoViewer {
   meActor {
     __typename
     ... on UserActor {
@@ -21,7 +21,7 @@ query AideExpoViewer {
   }
 }
 
-mutation AideCreateEasSimulatorSession($input: CreateDeviceRunSessionInput!) {
+mutation PlatyCreateEasSimulatorSession($input: CreateDeviceRunSessionInput!) {
   deviceRunSession {
     createDeviceRunSession(deviceRunSessionInput: $input) {
       id
@@ -29,7 +29,7 @@ mutation AideCreateEasSimulatorSession($input: CreateDeviceRunSessionInput!) {
   }
 }
 
-query AideEasSimulatorSession($id: ID!) {
+query PlatyEasSimulatorSession($id: ID!) {
   deviceRunSessions {
     byId(deviceRunSessionId: $id) {
       id
@@ -46,7 +46,7 @@ query AideEasSimulatorSession($id: ID!) {
   }
 }
 
-query AideActiveEasSimulatorSessions($appId: String!, $filter: DeviceRunSessionFilterInput) {
+query PlatyActiveEasSimulatorSessions($appId: String!, $filter: DeviceRunSessionFilterInput) {
   app {
     byId(appId: $appId) {
       deviceRunSessionsPaginated(first: 50, filter: $filter) {
@@ -62,7 +62,7 @@ query AideActiveEasSimulatorSessions($appId: String!, $filter: DeviceRunSessionF
   }
 }
 
-mutation AideStopEasSimulatorSession($id: ID!) {
+mutation PlatyStopEasSimulatorSession($id: ID!) {
   deviceRunSession {
     ensureDeviceRunSessionStopped(deviceRunSessionId: $id) {
       id

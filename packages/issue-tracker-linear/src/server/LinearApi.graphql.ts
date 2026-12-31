@@ -190,7 +190,7 @@ export const Organization = Schema.Struct({
 export interface Organization extends Schema.Struct.Type<typeof Organization.fields> {}
 
 /** A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent. */
-export const AideViewerTeamsNodesTeam = Schema.Struct({
+export const PlatyViewerTeamsNodesTeam = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs. */
@@ -198,15 +198,15 @@ export const AideViewerTeamsNodesTeam = Schema.Struct({
   /** The team's name. */
   name: Schema.String
 })
-export interface AideViewerTeamsNodesTeam extends Schema.Struct.Type<typeof AideViewerTeamsNodesTeam.fields> {}
+export interface PlatyViewerTeamsNodesTeam extends Schema.Struct.Type<typeof PlatyViewerTeamsNodesTeam.fields> {}
 
-export const AideViewerTeamsTeamConnection = Schema.Struct({
-  nodes: Schema.Array(AideViewerTeamsNodesTeam)
+export const PlatyViewerTeamsTeamConnection = Schema.Struct({
+  nodes: Schema.Array(PlatyViewerTeamsNodesTeam)
 })
-export interface AideViewerTeamsTeamConnection extends Schema.Struct.Type<typeof AideViewerTeamsTeamConnection.fields> {}
+export interface PlatyViewerTeamsTeamConnection extends Schema.Struct.Type<typeof PlatyViewerTeamsTeamConnection.fields> {}
 
-/** `query AideViewer` */
-export const AideViewer = GraphQL.query("AideViewer", {
+/** `query PlatyViewer` */
+export const PlatyViewer = GraphQL.query("PlatyViewer", {
   document: {
     variables: [],
     selections: [
@@ -224,12 +224,12 @@ export const AideViewer = GraphQL.query("AideViewer", {
     /** The authenticated user's workspace. */
     organization: Organization,
     /** All teams whose issues the user can access. This includes public teams and private teams the user is a member of. This may differ from `administrableTeams`, which returns teams whose settings the user can change but whose issues they don't necessarily have access to. */
-    teams: AideViewerTeamsTeamConnection
+    teams: PlatyViewerTeamsTeamConnection
   })
 })
-export declare namespace AideViewer {
-  export type Variables = typeof AideViewer.variables.Type
-  export type Result = typeof AideViewer.result.Type
+export declare namespace PlatyViewer {
+  export type Variables = typeof PlatyViewer.variables.Type
+  export type Result = typeof PlatyViewer.result.Type
 }
 
 export const IssueConnection = Schema.Struct({
@@ -238,8 +238,8 @@ export const IssueConnection = Schema.Struct({
 })
 export interface IssueConnection extends Schema.Struct.Type<typeof IssueConnection.fields> {}
 
-/** `query AideIssues` */
-export const AideIssues = GraphQL.query("AideIssues", {
+/** `query PlatyIssues` */
+export const PlatyIssues = GraphQL.query("PlatyIssues", {
   document: {
     variables: [
       { name: "first", body: "Int!" },
@@ -270,9 +270,9 @@ export const AideIssues = GraphQL.query("AideIssues", {
     issues: IssueConnection
   })
 })
-export declare namespace AideIssues {
-  export type Variables = typeof AideIssues.variables.Type
-  export type Result = typeof AideIssues.result.Type
+export declare namespace PlatyIssues {
+  export type Variables = typeof PlatyIssues.variables.Type
+  export type Result = typeof PlatyIssues.result.Type
 }
 
 export const TeamStatesWorkflowStateConnection = Schema.Struct({
@@ -348,7 +348,7 @@ export const IssueHistoryConnection = Schema.Struct({
 export interface IssueHistoryConnection extends Schema.Struct.Type<typeof IssueHistoryConnection.fields> {}
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const AideIssueIssueIssue = Schema.Struct({
+export const PlatyIssueIssueIssue = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** Issue's human readable identifier (e.g. ENG-123). */
@@ -395,10 +395,10 @@ export const AideIssueIssueIssue = Schema.Struct({
   /** History entries associated with the issue. */
   history: IssueHistoryConnection
 })
-export interface AideIssueIssueIssue extends Schema.Struct.Type<typeof AideIssueIssueIssue.fields> {}
+export interface PlatyIssueIssueIssue extends Schema.Struct.Type<typeof PlatyIssueIssueIssue.fields> {}
 
-/** `query AideIssue` */
-export const AideIssue = GraphQL.query("AideIssue", {
+/** `query PlatyIssue` */
+export const PlatyIssue = GraphQL.query("PlatyIssue", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -424,23 +424,23 @@ export const AideIssue = GraphQL.query("AideIssue", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: AideIssueIssueIssue
+    issue: PlatyIssueIssueIssue
   })
 })
-export declare namespace AideIssue {
-  export type Variables = typeof AideIssue.variables.Type
-  export type Result = typeof AideIssue.result.Type
+export declare namespace PlatyIssue {
+  export type Variables = typeof PlatyIssue.variables.Type
+  export type Result = typeof PlatyIssue.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const AideCommentsIssueIssue = Schema.Struct({
+export const PlatyCommentsIssueIssue = Schema.Struct({
   /** Comments associated with the issue, including inline comments on the issue's description. */
   comments: CommentConnection
 })
-export interface AideCommentsIssueIssue extends Schema.Struct.Type<typeof AideCommentsIssueIssue.fields> {}
+export interface PlatyCommentsIssueIssue extends Schema.Struct.Type<typeof PlatyCommentsIssueIssue.fields> {}
 
-/** `query AideComments` */
-export const AideComments = GraphQL.query("AideComments", {
+/** `query PlatyComments` */
+export const PlatyComments = GraphQL.query("PlatyComments", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -465,12 +465,12 @@ export const AideComments = GraphQL.query("AideComments", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: AideCommentsIssueIssue
+    issue: PlatyCommentsIssueIssue
   })
 })
-export declare namespace AideComments {
-  export type Variables = typeof AideComments.variables.Type
-  export type Result = typeof AideComments.result.Type
+export declare namespace PlatyComments {
+  export type Variables = typeof PlatyComments.variables.Type
+  export type Result = typeof PlatyComments.result.Type
 }
 
 export const NodesStatesWorkflowStateConnection = Schema.Struct({
@@ -516,7 +516,7 @@ export const TemplateConnection = Schema.Struct({
 export interface TemplateConnection extends Schema.Struct.Type<typeof TemplateConnection.fields> {}
 
 /** A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent. */
-export const AideTeamTeamsNodesTeam = Schema.Struct({
+export const PlatyTeamTeamsNodesTeam = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs. */
@@ -532,15 +532,15 @@ export const AideTeamTeamsNodesTeam = Schema.Struct({
   /** Templates associated with the team. */
   templates: TemplateConnection
 })
-export interface AideTeamTeamsNodesTeam extends Schema.Struct.Type<typeof AideTeamTeamsNodesTeam.fields> {}
+export interface PlatyTeamTeamsNodesTeam extends Schema.Struct.Type<typeof PlatyTeamTeamsNodesTeam.fields> {}
 
-export const AideTeamTeamsTeamConnection = Schema.Struct({
-  nodes: Schema.Array(AideTeamTeamsNodesTeam)
+export const PlatyTeamTeamsTeamConnection = Schema.Struct({
+  nodes: Schema.Array(PlatyTeamTeamsNodesTeam)
 })
-export interface AideTeamTeamsTeamConnection extends Schema.Struct.Type<typeof AideTeamTeamsTeamConnection.fields> {}
+export interface PlatyTeamTeamsTeamConnection extends Schema.Struct.Type<typeof PlatyTeamTeamsTeamConnection.fields> {}
 
-/** `query AideTeam` */
-export const AideTeam = GraphQL.query("AideTeam", {
+/** `query PlatyTeam` */
+export const PlatyTeam = GraphQL.query("PlatyTeam", {
   document: {
     variables: [
       { name: "key", body: "String!" }
@@ -562,14 +562,14 @@ export const AideTeam = GraphQL.query("AideTeam", {
   },
   result: Schema.Struct({
     /** All teams whose issues the user can access. This includes public teams and private teams the user is a member of. This may differ from `administrableTeams`, which returns teams whose settings the user can change but whose issues they don't necessarily have access to. */
-    teams: AideTeamTeamsTeamConnection,
+    teams: PlatyTeamTeamsTeamConnection,
     /** All issue labels. Returns a paginated list of labels visible to the authenticated user, including both workspace-level and team-scoped labels. */
     issueLabels: NodesLabelsIssueLabelConnection
   })
 })
-export declare namespace AideTeam {
-  export type Variables = typeof AideTeam.variables.Type
-  export type Result = typeof AideTeam.result.Type
+export declare namespace PlatyTeam {
+  export type Variables = typeof PlatyTeam.variables.Type
+  export type Result = typeof PlatyTeam.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
@@ -590,8 +590,8 @@ export const IssueCreateIssuePayload = Schema.Struct({
 })
 export interface IssueCreateIssuePayload extends Schema.Struct.Type<typeof IssueCreateIssuePayload.fields> {}
 
-/** `mutation AideIssueCreate` */
-export const AideIssueCreate = GraphQL.mutation("AideIssueCreate", {
+/** `mutation PlatyIssueCreate` */
+export const PlatyIssueCreate = GraphQL.mutation("PlatyIssueCreate", {
   document: {
     variables: [
       { name: "input", body: "IssueCreateInput!" }
@@ -609,9 +609,9 @@ export const AideIssueCreate = GraphQL.mutation("AideIssueCreate", {
     issueCreate: IssueCreateIssuePayload
   })
 })
-export declare namespace AideIssueCreate {
-  export type Variables = typeof AideIssueCreate.variables.Type
-  export type Result = typeof AideIssueCreate.result.Type
+export declare namespace PlatyIssueCreate {
+  export type Variables = typeof PlatyIssueCreate.variables.Type
+  export type Result = typeof PlatyIssueCreate.result.Type
 }
 
 /** The result of an issue mutation, containing the created or updated issue and a success indicator. */
@@ -621,8 +621,8 @@ export const IssueUpdateIssuePayload = Schema.Struct({
 })
 export interface IssueUpdateIssuePayload extends Schema.Struct.Type<typeof IssueUpdateIssuePayload.fields> {}
 
-/** `mutation AideIssueUpdate` */
-export const AideIssueUpdate = GraphQL.mutation("AideIssueUpdate", {
+/** `mutation PlatyIssueUpdate` */
+export const PlatyIssueUpdate = GraphQL.mutation("PlatyIssueUpdate", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -642,9 +642,9 @@ export const AideIssueUpdate = GraphQL.mutation("AideIssueUpdate", {
     issueUpdate: IssueUpdateIssuePayload
   })
 })
-export declare namespace AideIssueUpdate {
-  export type Variables = typeof AideIssueUpdate.variables.Type
-  export type Result = typeof AideIssueUpdate.result.Type
+export declare namespace PlatyIssueUpdate {
+  export type Variables = typeof PlatyIssueUpdate.variables.Type
+  export type Result = typeof PlatyIssueUpdate.result.Type
 }
 
 /** The result of a comment mutation. */
@@ -654,8 +654,8 @@ export const CommentPayload = Schema.Struct({
 })
 export interface CommentPayload extends Schema.Struct.Type<typeof CommentPayload.fields> {}
 
-/** `mutation AideCommentCreate` */
-export const AideCommentCreate = GraphQL.mutation("AideCommentCreate", {
+/** `mutation PlatyCommentCreate` */
+export const PlatyCommentCreate = GraphQL.mutation("PlatyCommentCreate", {
   document: {
     variables: [
       { name: "input", body: "CommentCreateInput!" }
@@ -673,9 +673,9 @@ export const AideCommentCreate = GraphQL.mutation("AideCommentCreate", {
     commentCreate: CommentPayload
   })
 })
-export declare namespace AideCommentCreate {
-  export type Variables = typeof AideCommentCreate.variables.Type
-  export type Result = typeof AideCommentCreate.result.Type
+export declare namespace PlatyCommentCreate {
+  export type Variables = typeof PlatyCommentCreate.variables.Type
+  export type Result = typeof PlatyCommentCreate.result.Type
 }
 
 /** The result of a reaction mutation. */
@@ -685,8 +685,8 @@ export const ReactionPayload = Schema.Struct({
 })
 export interface ReactionPayload extends Schema.Struct.Type<typeof ReactionPayload.fields> {}
 
-/** `mutation AideReactionCreate` */
-export const AideReactionCreate = GraphQL.mutation("AideReactionCreate", {
+/** `mutation PlatyReactionCreate` */
+export const PlatyReactionCreate = GraphQL.mutation("PlatyReactionCreate", {
   document: {
     variables: [
       { name: "input", body: "ReactionCreateInput!" }
@@ -704,9 +704,9 @@ export const AideReactionCreate = GraphQL.mutation("AideReactionCreate", {
     reactionCreate: ReactionPayload
   })
 })
-export declare namespace AideReactionCreate {
-  export type Variables = typeof AideReactionCreate.variables.Type
-  export type Result = typeof AideReactionCreate.result.Type
+export declare namespace PlatyReactionCreate {
+  export type Variables = typeof PlatyReactionCreate.variables.Type
+  export type Result = typeof PlatyReactionCreate.result.Type
 }
 
 /** A generic payload return from entity deletion mutations. */
@@ -716,8 +716,8 @@ export const DeletePayload = Schema.Struct({
 })
 export interface DeletePayload extends Schema.Struct.Type<typeof DeletePayload.fields> {}
 
-/** `mutation AideReactionDelete` */
-export const AideReactionDelete = GraphQL.mutation("AideReactionDelete", {
+/** `mutation PlatyReactionDelete` */
+export const PlatyReactionDelete = GraphQL.mutation("PlatyReactionDelete", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -735,20 +735,20 @@ export const AideReactionDelete = GraphQL.mutation("AideReactionDelete", {
     reactionDelete: DeletePayload
   })
 })
-export declare namespace AideReactionDelete {
-  export type Variables = typeof AideReactionDelete.variables.Type
-  export type Result = typeof AideReactionDelete.result.Type
+export declare namespace PlatyReactionDelete {
+  export type Variables = typeof PlatyReactionDelete.variables.Type
+  export type Result = typeof PlatyReactionDelete.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const AideIssueReactionsIssueIssue = Schema.Struct({
+export const PlatyIssueReactionsIssueIssue = Schema.Struct({
   /** Reactions associated with the issue. */
   reactions: Schema.Array(LinearReaction)
 })
-export interface AideIssueReactionsIssueIssue extends Schema.Struct.Type<typeof AideIssueReactionsIssueIssue.fields> {}
+export interface PlatyIssueReactionsIssueIssue extends Schema.Struct.Type<typeof PlatyIssueReactionsIssueIssue.fields> {}
 
-/** `query AideIssueReactions` */
-export const AideIssueReactions = GraphQL.query("AideIssueReactions", {
+/** `query PlatyIssueReactions` */
+export const PlatyIssueReactions = GraphQL.query("PlatyIssueReactions", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -766,12 +766,12 @@ export const AideIssueReactions = GraphQL.query("AideIssueReactions", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: AideIssueReactionsIssueIssue
+    issue: PlatyIssueReactionsIssueIssue
   })
 })
-export declare namespace AideIssueReactions {
-  export type Variables = typeof AideIssueReactions.variables.Type
-  export type Result = typeof AideIssueReactions.result.Type
+export declare namespace PlatyIssueReactions {
+  export type Variables = typeof PlatyIssueReactions.variables.Type
+  export type Result = typeof PlatyIssueReactions.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
@@ -790,8 +790,8 @@ export const Comment = Schema.Struct({
 })
 export interface Comment extends Schema.Struct.Type<typeof Comment.fields> {}
 
-/** `query AideCommentReactions` */
-export const AideCommentReactions = GraphQL.query("AideCommentReactions", {
+/** `query PlatyCommentReactions` */
+export const PlatyCommentReactions = GraphQL.query("PlatyCommentReactions", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -812,10 +812,10 @@ export const AideCommentReactions = GraphQL.query("AideCommentReactions", {
     comment: Comment
   })
 })
-export declare namespace AideCommentReactions {
-  export type Variables = typeof AideCommentReactions.variables.Type
-  export type Result = typeof AideCommentReactions.result.Type
+export declare namespace PlatyCommentReactions {
+  export type Variables = typeof PlatyCommentReactions.variables.Type
+  export type Result = typeof PlatyCommentReactions.result.Type
 }
 
 /** Every operation in LinearApi.graphql. */
-export const LinearApiGraphQLGroup = GraphQLGroup.make(AideViewer, AideIssues, AideIssue, AideComments, AideTeam, AideIssueCreate, AideIssueUpdate, AideCommentCreate, AideReactionCreate, AideReactionDelete, AideIssueReactions, AideCommentReactions)
+export const LinearApiGraphQLGroup = GraphQLGroup.make(PlatyViewer, PlatyIssues, PlatyIssue, PlatyComments, PlatyTeam, PlatyIssueCreate, PlatyIssueUpdate, PlatyCommentCreate, PlatyReactionCreate, PlatyReactionDelete, PlatyIssueReactions, PlatyCommentReactions)

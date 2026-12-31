@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ServerConfigIssue } from "@aide/contracts/server";
-import { keybindingIssueReason } from "@aide/client-runtime/keybinding-issues";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EditorId } from "@platy/contracts/editor";
+import type { ServerConfigIssue } from "@platy/contracts/server";
+import { keybindingIssueReason } from "@platy/client-runtime/keybinding-issues";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
 import { useMessages, T, useGT, Var } from "gt-react";
 
 import { useOpenInPreferredEditor } from "../editorPreferences";

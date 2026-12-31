@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { msg } from "gt-i18n";
 import type { ProjectGroup } from "./projectGrouping.ts";
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
@@ -58,5 +58,5 @@ export function isSettingsScopeConfigPending(
   return isSettingsConfigPending(inScope);
 }
 
-export const AIDE_TOOLS_TITLE = msg("aide tools");
+export const PLATY_TOOLS_TITLE = msg("platy tools");
 export const alwaysAllowedCount = (count: number) => msg`${{ count }} always allowed`;

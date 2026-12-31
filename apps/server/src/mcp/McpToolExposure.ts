@@ -1,4 +1,4 @@
-import type { McpToolExposureMode } from "@aide/provider-core/server/mcpSession";
+import type { McpToolExposureMode } from "@platy/provider-core/server/mcpSession";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 
@@ -17,7 +17,7 @@ const DIRECT_TOOLS: ReadonlySet<string> = new Set([
 const PROXY_DIRECT_TOOLS: ReadonlySet<string> = new Set([
   ...DIRECT_TOOLS,
   TOOL_CALL,
-  "aide_submit_output",
+  "platy_submit_output",
 ]);
 
 const MAX_RESULTS = 10;
@@ -60,7 +60,7 @@ export class McpToolExposure extends Context.Service<
       mode?: McpToolExposureMode,
     ) => boolean;
   }
->()("aide/mcp/McpToolExposure") {}
+>()("platy/mcp/McpToolExposure") {}
 
 const score = (
   tool: Pick<SearchableTool, "name" | "description">,

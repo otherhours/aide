@@ -1,4 +1,4 @@
-import type { TerminalSummary } from "@aide/contracts/terminal";
+import type { TerminalSummary } from "@platy/contracts/terminal";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

@@ -6,8 +6,8 @@ import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { unsetInheritedGitRepositoryEnv } from "@aide/shared/testing/gitRepositoryEnv";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { unsetInheritedGitRepositoryEnv } from "@platy/shared/testing/gitRepositoryEnv";
 
 class ReplayFixtureGitCommandError extends Schema.TaggedError<ReplayFixtureGitCommandError>()(
   "ReplayFixtureGitCommandError",
@@ -61,11 +61,11 @@ const makeCheckpointWorkspaceEffect = Effect.fn("makeCheckpointWorkspace")(funct
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const cwd = yield* fs.makeTempDirectory({
-    prefix: `aide-orchestrator-v2-${fixtureName}-`,
+    prefix: `platy-orchestrator-v2-${fixtureName}-`,
   });
   yield* runGit(cwd, ["init"]);
-  yield* runGit(cwd, ["config", "user.name", "aide Test"]);
-  yield* runGit(cwd, ["config", "user.email", "aide-test@example.com"]);
+  yield* runGit(cwd, ["config", "user.name", "platy Test"]);
+  yield* runGit(cwd, ["config", "user.email", "platy-test@example.com"]);
   yield* fs.writeFileString(path.join(cwd, "README.md"), `# ${fixtureName}\n`);
   for (const [relativePath, contents] of Object.entries(files)) {
     const filePath = path.join(cwd, relativePath);

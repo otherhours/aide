@@ -2,8 +2,8 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as Quiescence from "@aide/shared/Quiescence";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as Quiescence from "@platy/shared/Quiescence";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";

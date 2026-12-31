@@ -1,39 +1,39 @@
 import { useAtomValue } from "@effect/atom-react";
 import { textDirection } from "~/textDirection";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import {
   sideThreadComposer,
   sideThreadKindOf,
   type SideThreadOpenIntent,
-} from "@aide/client-runtime/side-thread";
-import { threadKey } from "@aide/client-runtime/state/entities";
+} from "@platy/client-runtime/side-thread";
+import { threadKey } from "@platy/client-runtime/state/entities";
 import {
   formatSubagentDisplayTitle,
   resolveSubagentMetadata,
   subagentCardDetail,
   subagentDetailPreview,
   summarizeSubagentStatuses,
-} from "@aide/client-runtime/state/subagent-display";
+} from "@platy/client-runtime/state/subagent-display";
 import {
   isTerminalSubagentStatus,
   promptTitle,
   workflowMemberModelSelection,
   type RuntimeSubagent,
-} from "@aide/client-runtime/state/subagentRuntime";
+} from "@platy/client-runtime/state/subagentRuntime";
 import {
   deriveThreadSubagentsOverview,
   type ThreadSubagentOverviewRow,
-} from "@aide/client-runtime/state/thread-subagents";
-import { subagentRequest, threadFamilyRead } from "@aide/client-runtime/state/threads";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/state/thread-subagents";
+import { subagentRequest, threadFamilyRead } from "@platy/client-runtime/state/threads";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   OrchestrationV2Subagent,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { ServerProvider } from "@aide/contracts/server";
-import { deriveSubagentElapsedMs } from "@aide/shared/orchestrationTiming";
+} from "@platy/contracts/orchestrationV2";
+import type { ServerProvider } from "@platy/contracts/server";
+import { deriveSubagentElapsedMs } from "@platy/shared/orchestrationTiming";
 import { LegendList } from "@legendapp/list/react";
 import { useNavigate } from "@tanstack/react-router";
 import * as DateTime from "effect/DateTime";

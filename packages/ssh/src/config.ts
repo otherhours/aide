@@ -1,5 +1,5 @@
-import type { DesktopDiscoveredSshHost } from "@aide/contracts/ipc";
-import { resolveEntryType } from "@aide/shared/directoryEntries";
+import type { DesktopDiscoveredSshHost } from "@platy/contracts/ipc";
+import { resolveEntryType } from "@platy/shared/directoryEntries";
 
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";

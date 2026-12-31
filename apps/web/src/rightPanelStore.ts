@@ -2,16 +2,16 @@ import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import { EnvironmentId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/environment";
+import { EnvironmentId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 import { useClosedViewStore } from "./closedViewStore";
 import { createTabMergedStorage } from "./lib/storage";
-import type { LinkedThreadTarget } from "@aide/client-runtime/linked-thread";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import type { LinkedThreadTarget } from "@platy/client-runtime/linked-thread";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import {
   decodeLinkedThreadSurface,
   linkedThreadSurface,
@@ -143,7 +143,7 @@ export function decodeThreadSurface(surface: object): ThreadSurface | null {
   return threadId === "" ? null : threadSurface(ThreadId.make(threadId));
 }
 
-const RIGHT_PANEL_STORAGE_KEY = "aide:right-panel-state:v2";
+const RIGHT_PANEL_STORAGE_KEY = "platy:right-panel-state:v2";
 const RIGHT_PANEL_STORAGE_VERSION = 17;
 
 export const PULL_REQUESTS_PANEL_REF = scopeThreadRef(

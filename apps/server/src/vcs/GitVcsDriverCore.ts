@@ -1,5 +1,5 @@
 // oxlint-disable effecttsgo/node-builtin-import -- index swaps hold Git's lock, review copies need ctime, and checkout defaults read host CPU parallelism
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@platy/shared/graphemes";
 import * as NodeBuffer from "node:buffer";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
@@ -34,13 +34,13 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
+import { trimAsciiWhitespace } from "@platy/contracts/baseSchemas";
 import {
   GitCommandError,
   type GitCommandFailureReason,
   type VcsCreateWorktreeInput,
   type VcsRef,
-} from "@aide/contracts/git";
+} from "@platy/contracts/git";
 import type {
   ReviewBranchCommitsInput,
   ReviewDiffChangeType,
@@ -49,19 +49,19 @@ import type {
   ReviewDiffPreviewInput,
   ReviewDiffFileStat,
   ReviewDiffPreviewSource,
-} from "@aide/contracts/review";
-import { AIDE_PROJECT_FILE_NAME } from "@aide/contracts/aideProjectFile";
-import { createLegacyTextEncodingDetector } from "@aide/shared/filePreview";
-import { isOriginRefShadowedByLocal, refSearchMatcher } from "@aide/shared/git";
-import { unquoteGitPatchPath } from "@aide/shared/gitPatchPath";
-import { RAISE_OOM_SCORE_LINE } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { compactTraceAttributes } from "@aide/shared/observability";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
-import { resolveSpawnCommand, runsGitWithoutConsole } from "@aide/shared/shell";
-import { parseAideProjectFile } from "@aide/shared/aideProjectFile";
-import { resolveProjectFileBackedSetting } from "@aide/shared/projectSettings";
+} from "@platy/contracts/review";
+import { PLATY_PROJECT_FILE_NAME } from "@platy/contracts/platyProjectFile";
+import { createLegacyTextEncodingDetector } from "@platy/shared/filePreview";
+import { isOriginRefShadowedByLocal, refSearchMatcher } from "@platy/shared/git";
+import { unquoteGitPatchPath } from "@platy/shared/gitPatchPath";
+import { RAISE_OOM_SCORE_LINE } from "@platy/shared/AgentScope";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { compactTraceAttributes } from "@platy/shared/observability";
+import { decodeJsonResult } from "@platy/shared/schemaJson";
+import { resolveSpawnCommand, runsGitWithoutConsole } from "@platy/shared/shell";
+import { parsePlatyProjectFile } from "@platy/shared/platyProjectFile";
+import { resolveProjectFileBackedSetting } from "@platy/shared/projectSettings";
 import { gitCommandDuration, gitCommandsTotal, withMetrics } from "../observability/Metrics.ts";
 import { collapseBinaryFormatPatches, isBinaryFormat } from "./binaryFormatDiff.ts";
 import { gitBool } from "./checkpointCaptureIndex.ts";
@@ -122,10 +122,10 @@ function filterPrivateCheckpointRefs(stdout: string): string {
 }
 
 const DEFAULT_TIMEOUT_MS = 30_000;
-/** aide's record of the branch, named as on the host, that a branch was cut from. */
-const branchBaseConfigKey = (branch: string) => `branch.${branch}.aide-merge-base`;
+/** platy's record of the branch, named as on the host, that a branch was cut from. */
+const branchBaseConfigKey = (branch: string) => `branch.${branch}.platy-merge-base`;
 /**
- * Where aide kept that record before it had a key of its own, for every host alike: the GitHub
+ * Where platy kept that record before it had a key of its own, for every host alike: the GitHub
  * CLI's key, which branches cut before then still carry instead.
  */
 const legacyBranchBaseConfigKey = (branch: string) => `branch.${branch}.gh-merge-base`;
@@ -139,7 +139,7 @@ export const isAliasOfUpstreamHead = (
   (branch.endsWith(`/${upstreamBranch}`) && upstreamRef.endsWith(`/${branch}`));
 const gitProcesses = Semaphore.makeUnsafe(8);
 const reviewDiffGitProcesses = Semaphore.makeUnsafe(4);
-const ReviewDiffGitWork = Context.Reference<boolean>("aide/vcs/ReviewDiffGitWork", {
+const ReviewDiffGitWork = Context.Reference<boolean>("platy/vcs/ReviewDiffGitWork", {
   defaultValue: () => false,
 });
 const backgroundGitProcesses = Semaphore.makeUnsafe(2);
@@ -255,7 +255,7 @@ const STATUS_UPSTREAM_REFRESH_ENV = Object.freeze({
   SSH_ASKPASS_REQUIRE: "never",
 } satisfies NodeJS.ProcessEnv);
 const upstreamRefreshEnvironment = Effect.map(HostProcess.Environment, (environment) =>
-  environment.AIDE_GIT_PRESERVE_ASKPASS === "1"
+  environment.PLATY_GIT_PRESERVE_ASKPASS === "1"
     ? { ...STATUS_UPSTREAM_REFRESH_ENV, GIT_ASKPASS: environment.GIT_ASKPASS ?? "" }
     : STATUS_UPSTREAM_REFRESH_ENV,
 );
@@ -1288,7 +1288,7 @@ const createTrace2Monitor = Effect.fnUntraced(function* (
   // Git's detached auto-maintenance inherits GIT_TRACE2_EVENT and can append after the command
   // exits, so removing the directory can fail with ENOTEMPTY. A leftover temp file is harmless.
   const traceFilePath = yield* Effect.acquireRelease(
-    fs.makeTempFile({ prefix: `aide-git-trace2-${process.pid}-`, suffix: ".json" }),
+    fs.makeTempFile({ prefix: `platy-git-trace2-${process.pid}-`, suffix: ".json" }),
     (file) => Effect.ignore(fs.remove(path.dirname(file), { recursive: true })),
   );
   const hookStartByChildKey = new Map<
@@ -2109,7 +2109,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           });
         // cmd wrappers truncate multiline commits; leave git.cmd handling to Node lookup.
         const executable = resolved.shell ? "git" : resolved.command;
-        // Git would otherwise inherit the server's own score, which `aide service protect` lowers.
+        // Git would otherwise inherit the server's own score, which `platy service protect` lowers.
         const [spawnCommand, spawnCommandArgs] =
           input.raisesOomScore && hostPlatform === "linux"
             ? [
@@ -2557,7 +2557,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         .filter(Boolean)
         .map((name) => name.toLowerCase()),
     );
-    // A branch nested under a name (`aide-fix/child`) blocks it as surely as one with the name.
+    // A branch nested under a name (`platy-fix/child`) blocks it as surely as one with the name.
     const blockedNames = new Set(branches);
     for (const branch of branches) {
       const segments = branch.split("/");
@@ -2754,7 +2754,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     );
   });
 
-  // aide's Git never starts auto maintenance (`SERVER_GIT_CONFIG`), so nothing else packs what
+  // platy's Git never starts auto maintenance (`SERVER_GIT_CONFIG`), so nothing else packs what
   // background fetches add. A geometric repack merges loose objects and small packs and leaves
   // a large pack alone, unlike that maintenance's full rewrite. It corrupted repositories before
   // Git 2.37 and broke on alternates before 2.41; before 2.53 it fails in a partial clone.
@@ -3036,7 +3036,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     // named like Git's own quarantine so `git gc` prunes one a crash left. Refs must not point at
     // objects the repository does not hold yet.
     const isolatedFetch = Effect.acquireUseRelease(
-      fileSystem.makeTempDirectory({ directory: objectsPath, prefix: "tmp_objdir-aide-" }),
+      fileSystem.makeTempDirectory({ directory: objectsPath, prefix: "tmp_objdir-platy-" }),
       Effect.fnUntraced(function* (privateObjects) {
         const sshEnv = yield* statusFetchSshEnv(fetchCwd, gitCommonDir);
         const refreshEnv = yield* upstreamRefreshEnvironment;
@@ -3097,7 +3097,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
               "for f in pack/pack-*.pack pack/pack-*.rev pack/pack-*.promisor [0-9a-f][0-9a-f]/* pack/pack-*.idx; do",
               '  test -f "$f" || continue',
               `  test -e ${target}/"$f" && continue`,
-              `  t=${target}/"\${f%/*}/tmp_aide_\${f##*/}"`,
+              `  t=${target}/"\${f%/*}/tmp_platy_\${f##*/}"`,
               `  mkdir -p ${target}/"\${f%/*}" || exit 1`,
               `  ln "$f" ${target}/"$f" 2>/dev/null || { cp "$f" "$t" && mv "$t" ${target}/"$f"; } || exit 1`,
               "done",
@@ -3527,7 +3527,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     }
     const repository = yield* resolveCheckoutRepositoryPaths(cwd);
     if (repository?.worktreeRoot == null) return null;
-    // The cached branch outlives a checkout made outside aide, so it is read fresh.
+    // The cached branch outlives a checkout made outside platy, so it is read fresh.
     const currentBranch = needsCurrentBranch
       ? yield* readLiveCurrentBranch("GitVcsDriver.review.currentBranch", cwd, repository)
       : null;
@@ -3565,7 +3565,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       }),
     {
       capacity: 2_048,
-      // A remote added outside aide must show on the next status read, so only a hit is kept.
+      // A remote added outside platy must show on the next status read, so only a hit is kept.
       timeToLive: Exit.match({
         onSuccess: (exists) => (exists ? STATUS_ORIGIN_EXISTS_CACHE_TTL : Duration.zero),
         onFailure: () => Duration.zero,
@@ -3698,7 +3698,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         "refs/worktree",
         "refs/rewritten",
       ]);
-      const parents = ["refs", "refs/aide", "refs/aide/orchestration-v2"];
+      const parents = ["refs", "refs/platy", "refs/platy/orchestration-v2"];
       for (const parent of parents) {
         const entries = yield* fileSystem
           .readDirectory(path.join(common, parent))
@@ -3720,7 +3720,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         if (!line || line.startsWith("#") || line.startsWith("^")) continue;
         const ref = line.slice(line.indexOf(" ") + 1);
         if (ref.startsWith(CHECKPOINT_REFS_PREFIX_SLASH)) continue;
-        // Match the same sibling as a loose ref. Asking Git for all of refs/aide walks checkpoints.
+        // Match the same sibling as a loose ref. Asking Git for all of refs/platy walks checkpoints.
         const parent = parents.findLast((dir) => ref.startsWith(dir + "/"));
         if (!parent) return null;
         const name = ref.slice(parent.length + 1).split("/", 1)[0];
@@ -4260,7 +4260,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     options?: { readonly allowRemoteOfCurrent?: boolean },
     trace?: { dependsOnRemoteOfCurrent: boolean; degraded: boolean },
   ) {
-    const configuredBaseRef = yield* readConfigValue(cwd, `branch.${refName}.aide-merge-base-ref`);
+    const configuredBaseRef = yield* readConfigValue(cwd, `branch.${refName}.platy-merge-base-ref`);
     if (
       configuredBaseRef?.startsWith("refs/heads/") ||
       configuredBaseRef?.startsWith("refs/remotes/")
@@ -4790,7 +4790,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       );
       const branchConfig = new Map(configRows.filter(([key]) => isCurrentBranchKey(key)));
       const configValue = (key: string) => trimAsciiWhitespace(branchConfig.get(key) ?? "");
-      const configuredBaseRef = configValue(`${branchPrefix}aide-merge-base-ref`);
+      const configuredBaseRef = configValue(`${branchPrefix}platy-merge-base-ref`);
       const configuredBase =
         configValue(branchBaseConfigKey(branch ?? "")) ||
         configValue(legacyBranchBaseConfigKey(branch ?? ""));
@@ -5630,7 +5630,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       ? fileSystem
           .makeTempDirectory({
             directory: path.join(repositoryPaths.gitCommonDir, "objects"),
-            prefix: "tmp_objdir-aide-status-",
+            prefix: "tmp_objdir-platy-status-",
           })
           .pipe(Effect.orElseSucceed(() => undefined))
       : Effect.undefined;
@@ -6691,7 +6691,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           const physicalCwd = yield* fileSystem.realPath(cwd);
           const indexPath = path.resolve(physicalCwd, indexValue);
           const directory = yield* fileSystem.makeTempDirectoryScoped({
-            prefix: "aide-commit-index-",
+            prefix: "platy-commit-index-",
           });
           const tempIndexPath = path.join(directory, "index");
           // Staging writes blobs; put them in the temp directory so a draft leaves nothing behind.
@@ -6820,7 +6820,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       const directory = yield* Effect.acquireRelease(
         fileSystem.makeTempDirectory({
           directory: path.dirname(indexPath),
-          prefix: "aide-commit-index-",
+          prefix: "platy-commit-index-",
         }),
         (dir) =>
           recoveryIndex
@@ -7011,7 +7011,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         const lockPath = `${indexPath}.lock`;
         const directory = yield* fileSystem.makeTempDirectoryScoped({
           directory: path.dirname(indexPath),
-          prefix: "aide-commit-index-",
+          prefix: "platy-commit-index-",
         });
         const copy = path.join(directory, "index");
         // Git owns writes to the scratch index. Hold the real lock across the snapshot and install.
@@ -7650,10 +7650,10 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           key: branchBaseConfigKey(branch),
           value: upstream.branchName,
         });
-        if (!(yield* readConfigValue(cwd, `branch.${branch}.aide-merge-base-ref`))) {
+        if (!(yield* readConfigValue(cwd, `branch.${branch}.platy-merge-base-ref`))) {
           yield* writeConfigValue({
             cwd,
-            key: `branch.${branch}.aide-merge-base-ref`,
+            key: `branch.${branch}.platy-merge-base-ref`,
             value:
               upstream.remoteName === "."
                 ? `refs/heads/${upstream.branchName}`
@@ -8177,7 +8177,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       // prevents a late copy from recreating the file after this scope has closed.
       let published = false;
       const directory = yield* Effect.acquireRelease(
-        fileSystem.makeTempDirectory({ prefix: "aide-review-indexes-" }),
+        fileSystem.makeTempDirectory({ prefix: "platy-review-indexes-" }),
         (dir) => (published ? Effect.void : removeReviewCopy(dir)),
       );
       yield* executeGit(
@@ -8380,7 +8380,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     const omitted = pathsToAdd.length < sizes.length;
     if (pathsToAdd.length === 0 || (omitted && !allowPartial)) return { env: undefined, omitted };
 
-    const prefix = `aide-review-index-${process.pid}-`;
+    const prefix = `platy-review-index-${process.pid}-`;
     // The pathspec excludes every other entry, so an index holding only the added paths diffs
     // the same as a copy of the real one. Git reads the missing file as an empty index.
     const tempIndexPath = isolated
@@ -11031,7 +11031,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       Effect.map((trimmed) => (trimmed.length > 0 ? trimmed : null)),
     );
 
-  // Git never waits for .git/config.lock, and git run outside aide, such as an agent's, can hold it.
+  // Git never waits for .git/config.lock, and git run outside platy, such as an agent's, can hold it.
   // Only writes that are safe to repeat retry.
   const retryWhileConfigLocked = <A>(effect: Effect.Effect<A, GitCommandError>) =>
     effect.pipe(
@@ -11457,7 +11457,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         };
       }
 
-      // Both caches outlive a checkout made outside aide, so this checkout's branch is read
+      // Both caches outlive a checkout made outside platy, so this checkout's branch is read
       // on every call and replaces whatever the cached snapshot claims for it.
       const [snapshot, currentBranch] = yield* Effect.all(
         [
@@ -11477,7 +11477,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       );
       const { worktreeRoot } = repositoryPaths;
       const views = snapshotRefViews(snapshot);
-      // The snapshot misses a branch created outside aide until it refreshes. An unborn HEAD
+      // The snapshot misses a branch created outside platy until it refreshes. An unborn HEAD
       // names a branch with no ref yet, so the ref must exist before it is listed.
       const currentBranchUnlisted = currentBranch !== null && !views.localNames.has(currentBranch);
       const unlistedCurrentBranch: ReadonlyArray<VcsRef> =
@@ -11493,7 +11493,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
               },
             ]
           : [];
-      // A refresh coalesces into a snapshot that still misses a branch created outside aide
+      // A refresh coalesces into a snapshot that still misses a branch created outside platy
       // without a checkout, so a refreshed query reads its exact name from Git.
       const queriedName = input.refresh === true ? input.query : undefined;
       const unlistedQueriedBranch: ReadonlyArray<VcsRef> =
@@ -11586,7 +11586,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     },
   );
 
-  // A new worktree has no files yet, so aide.json and its pattern file come from the ref itself.
+  // A new worktree has no files yet, so platy.json and its pattern file come from the ref itself.
   const readWorktreeSparsePatterns = Effect.fn("readWorktreeSparsePatterns")(function* (
     cwd: string,
     refName: string,
@@ -11596,13 +11596,13 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     const projectFile = yield* executeGit(
       "GitVcsDriver.createWorktree.readProjectFile",
       cwd,
-      ["show", `${ref}:${AIDE_PROJECT_FILE_NAME}`],
+      ["show", `${ref}:${PLATY_PROJECT_FILE_NAME}`],
       { allowNonZeroExit: true },
     );
     if (projectFile.exitCode !== 0) return null;
-    const file = parseAideProjectFile(projectFile.stdout);
+    const file = parsePlatyProjectFile(projectFile.stdout);
     if (file === null) {
-      yield* Effect.logWarning("aide.json is invalid; checking out the full worktree", {
+      yield* Effect.logWarning("platy.json is invalid; checking out the full worktree", {
         cwd,
         ref,
       });
@@ -11624,7 +11624,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         operation: "GitVcsDriver.createWorktree",
         command: "git worktree add",
         cwd,
-        detail: `aide.json names the sparse-checkout pattern file "${file.worktreeSparsePatternsPath}", which is not a file in ${refName}.`,
+        detail: `platy.json names the sparse-checkout pattern file "${file.worktreeSparsePatternsPath}", which is not a file in ${refName}.`,
       });
     }
     return patterns.stdout;
@@ -11632,7 +11632,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
 
   // A checkout stamps most files in the second it writes the index, and Git re-reads every file
   // stamped in the index's own second or later ("racily clean") on each status, diff and add.
-  // aide's own git calls never rewrite a worktree's index, so refresh it once.
+  // platy's own git calls never rewrite a worktree's index, so refresh it once.
   const refreshNewWorktreeIndex = Effect.fn("refreshNewWorktreeIndex")(function* (
     worktreePath: string,
     // `started` refreshes now, but a second pass, when the first came too early, waits like `later`.
@@ -11809,19 +11809,19 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           options?.submodules ?? null,
           options?.submodules != null
             ? null
-            : // Read HEAD for the same reason: sparse patterns can leave aide.json out too.
+            : // Read HEAD for the same reason: sparse patterns can leave platy.json out too.
               yield* executeGit(
                 "GitVcsDriver.createWorktree.readProjectFile",
                 worktreePath,
-                ["show", `HEAD:${AIDE_PROJECT_FILE_NAME}`],
+                ["show", `HEAD:${PLATY_PROJECT_FILE_NAME}`],
                 { allowNonZeroExit: true },
               ).pipe(
                 Effect.flatMap((result) => {
                   if (result.exitCode !== 0) return Effect.succeed(null);
-                  const file = parseAideProjectFile(result.stdout);
+                  const file = parsePlatyProjectFile(result.stdout);
                   return file === null
                     ? Effect.logWarning(
-                        "aide.json is invalid; initializing submodules recursively",
+                        "platy.json is invalid; initializing submodules recursively",
                         {
                           worktreePath,
                         },
@@ -11833,7 +11833,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         );
     if (hasSubmodules && submoduleMode.value === "none" && progress?.onSubmodulesDisabled) {
       yield* progress.onSubmodulesDisabled({
-        source: submoduleMode.source === "aide.json" ? "aide.json" : "settings",
+        source: submoduleMode.source === "platy.json" ? "platy.json" : "settings",
       });
     }
     if (submoduleMode.value !== "none") {
@@ -12050,7 +12050,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     linkedAdminDir(folder).pipe(
       Effect.provideService(FileSystem.FileSystem, fileSystem),
       Effect.provideService(Path.Path, path),
-      Effect.map(Option.map((admin) => path.join(admin, "aide-early"))),
+      Effect.map(Option.map((admin) => path.join(admin, "platy-early"))),
       Effect.map(Option.getOrUndefined),
     );
 
@@ -12143,7 +12143,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     );
     const lockReason =
       addHelp && `${addHelp.stdout}\n${addHelp.stderr}`.includes("--reason")
-        ? `aide-create-${yield* random.uuidV4()}`
+        ? `platy-create-${yield* random.uuidV4()}`
         : undefined;
 
     const checkoutRef = newRefName ?? input.refName;
@@ -12415,7 +12415,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           // The base key names a branch on the host; this one keeps the remote it came from.
           yield* writeConfigValue({
             cwd: input.cwd,
-            key: `branch.${newRefName}.aide-merge-base-ref`,
+            key: `branch.${newRefName}.platy-merge-base-ref`,
             value: base.baseRef,
           });
         }
@@ -12604,7 +12604,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     const remoteName = input.remoteName ?? (yield* resolvePrimaryRemoteName(input.cwd));
     // A private ref, not a branch (it may be checked out elsewhere) and not FETCH_HEAD (any
     // other fetch in this worktree can replace it before it is read).
-    const fetchedRef = `refs/aide/fetch-ref/${yield* random.uuidV4()}`;
+    const fetchedRef = `refs/platy/fetch-ref/${yield* random.uuidV4()}`;
     const dropFetchedRef = executeGit(
       "GitVcsDriver.fetchRefCommit.dropRef",
       input.cwd,
@@ -12749,7 +12749,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           yield* executeGit(
             "GitVcsDriver.refreshCheckedOutBranch.keepPrevious",
             input.cwd,
-            ["update-ref", "refs/aide/pre-refresh", headCommit],
+            ["update-ref", "refs/platy/pre-refresh", headCommit],
             { fallbackErrorDetail: "git failed to record the previous checkout commit" },
           );
         }
@@ -12915,11 +12915,11 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
   });
 
   // The ref's name holds the branch: a symbolic ref would dangle, and lose the commit, once that
-  // branch is deleted. Keyed by path because aide homes can share a repository.
+  // branch is deleted. Keyed by path because platy homes can share a repository.
   const savedHeadPrefix = (worktreePath: string) =>
     workspaceKey(worktreePath).pipe(
       Effect.flatMap(sha256Hex),
-      Effect.map((key) => `refs/aide/removed-worktrees/${key}/`),
+      Effect.map((key) => `refs/platy/removed-worktrees/${key}/`),
     );
 
   const findSavedWorktreeHead: GitVcsDriver.GitVcsDriver["Service"]["findSavedWorktreeHead"] =
@@ -13327,7 +13327,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         { timeoutMs: 15_000, allowNonZeroExit: true },
       );
     const target = path.resolve(input.cwd, input.path);
-    const reason = `aide-forget ${target}`;
+    const reason = `platy-forget ${target}`;
     const { stderr } = yield* forget(target);
     if (stderr.includes("/.git' does not exist") || stderr.includes(reason)) {
       yield* withWorktreeCreationLock(reason, forgetEmptied(input.cwd, target, reason));

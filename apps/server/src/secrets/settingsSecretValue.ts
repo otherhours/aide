@@ -4,8 +4,8 @@ import {
   SettingsSecretUnresolvedError,
   withSettingsSecrets,
   type SettingsSecretValue,
-} from "@aide/contracts/settingsSecretValue";
-import type * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+} from "@platy/contracts/settingsSecretValue";
+import type * as SecretResolver from "@platy/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";
 

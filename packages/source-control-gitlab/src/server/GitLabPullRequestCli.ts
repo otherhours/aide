@@ -1,9 +1,9 @@
-import { removeAgentCredits } from "@aide/source-control-core/server/mergeMessage";
-import { isCommitSha } from "@aide/source-control-core/server/pullRequestUtils";
+import { removeAgentCredits } from "@platy/source-control-core/server/mergeMessage";
+import { isCommitSha } from "@platy/source-control-core/server/pullRequestUtils";
 import {
   diffFileSection,
   truncateLongDiffLines,
-} from "@aide/source-control-core/server/diffFileRevisions";
+} from "@platy/source-control-core/server/diffFileRevisions";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -36,9 +36,9 @@ import {
   type PullRequestConversationThread,
   type PullRequestReviewVerdict,
   type PullRequestReviewerCandidateList,
-} from "@aide/contracts/pullRequest";
-import { VcsProcessExitError } from "@aide/contracts/vcs";
-import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
+} from "@platy/contracts/pullRequest";
+import { VcsProcessExitError } from "@platy/contracts/vcs";
+import { quoteGitPatchPath } from "@platy/shared/gitPatchPath";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import {
@@ -110,7 +110,7 @@ import {
   type ProviderListCursor,
   type ProviderRepositoryRef,
   tailLogLines,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@platy/source-control-core/server/PullRequestProvider";
 
 export class GitLabMergeRequestReadError extends Schema.TaggedError<GitLabMergeRequestReadError>()(
   "GitLabMergeRequestReadError",
@@ -728,7 +728,7 @@ export class GitLabPullRequestCli extends Context.Service<
       readonly reacted: boolean;
     }) => Effect.Effect<void, GitLabPullRequestCliError>;
   }
->()("@aide/source-control-gitlab/server/GitLabPullRequestCli") {}
+>()("@platy/source-control-gitlab/server/GitLabPullRequestCli") {}
 
 function projectPath(repository: string): string {
   return encodeURIComponent(repository.trim());

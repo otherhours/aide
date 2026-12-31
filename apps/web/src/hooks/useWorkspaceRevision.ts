@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { revisionedQuery } from "@aide/client-runtime/state/revisionedQuery";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { revisionedQuery } from "@platy/client-runtime/state/revisionedQuery";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import * as Equal from "effect/Equal";
 import * as Atom from "effect/reactivity/Atom";
 import { useId, useState } from "react";

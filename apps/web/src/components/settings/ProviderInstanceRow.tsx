@@ -1,5 +1,5 @@
-import type { ProviderInstanceConfig } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ProviderInstanceConfig } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { useMessages } from "gt-react";
 import { ArrowUpCircleIcon, InfoIcon } from "lucide-react";
 

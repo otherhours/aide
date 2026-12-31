@@ -1,8 +1,8 @@
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { PullRequestRef, PullRequestSummary } from "@aide/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { canonicalizeGitCafePullRequestUrl } from "@aide/source-control-definitions/registry";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
+import type { PullRequestRef, PullRequestSummary } from "@platy/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import { canonicalizeGitCafePullRequestUrl } from "@platy/source-control-definitions/registry";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

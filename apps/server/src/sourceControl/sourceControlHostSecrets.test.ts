@@ -1,8 +1,8 @@
 import { assert, it } from "@effect/vitest";
-import { DeviceHostId } from "@aide/contracts/device";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import { DeviceHostId } from "@platy/contracts/device";
+import { SecretProviderId } from "@platy/contracts/secretReference";
+import { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
+import * as SecretResolver from "@platy/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 
 import {

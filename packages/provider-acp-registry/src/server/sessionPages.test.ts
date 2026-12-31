@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, it } from "@effect/vitest";
-import type { AcpRegistryListSessionsResult } from "@aide/contracts/acpRegistry";
+import type { AcpRegistryListSessionsResult } from "@platy/contracts/acpRegistry";
 import * as Effect from "effect/Effect";
 
 import { makeAcpRegistrySessionPages } from "./sessionPages.ts";
@@ -58,14 +58,14 @@ it.effect("passes agent pages and their cursors through exactly, even ones shape
   Effect.gen(function* () {
     const pages = yield* makeAcpRegistrySessionPages;
     const agent = makeAgent({
-      "": agentPage(range(1, 257), "aide-sessions-native-page-2"),
-      "aide-sessions-native-page-2": agentPage(["native-258"], null),
+      "": agentPage(range(1, 257), "platy-sessions-native-page-2"),
+      "platy-sessions-native-page-2": agentPage(["native-258"], null),
     });
     assert.deepStrictEqual(yield* listAll(pages, agent.fetch), [
       range(1, 256),
       ["native-257"],
       ["native-258"],
     ]);
-    assert.deepStrictEqual(agent.requested, [undefined, "aide-sessions-native-page-2"]);
+    assert.deepStrictEqual(agent.requested, [undefined, "platy-sessions-native-page-2"]);
   }).pipe(Effect.provide(NodeCrypto.layer)),
 );

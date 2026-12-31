@@ -1,8 +1,8 @@
-import { AuthOrchestrationReadScope } from "@aide/contracts/auth";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import { OrchestrationV2ThreadBoundedSnapshot } from "@aide/contracts/orchestrationV2";
-import { dedupeHistoryPageBodies } from "@aide/shared/orchestrationV2DedupedBodies";
+import { AuthOrchestrationReadScope } from "@platy/contracts/auth";
+import { EnvironmentHttpApi } from "@platy/contracts/environmentHttp";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
+import { OrchestrationV2ThreadBoundedSnapshot } from "@platy/contracts/orchestrationV2";
+import { dedupeHistoryPageBodies } from "@platy/shared/orchestrationV2DedupedBodies";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";

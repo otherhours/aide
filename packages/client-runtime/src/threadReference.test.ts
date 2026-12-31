@@ -1,10 +1,10 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import {
   decodeComposerContextFragment,
   encodeComposerContextFragment,
-} from "@aide/shared/composerContextClipboard";
-import { threadLinkContextReferences } from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextClipboard";
+import { threadLinkContextReferences } from "@platy/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveThreadReferenceCopyTarget } from "./threadReference.ts";
@@ -30,13 +30,13 @@ describe("resolveThreadReferenceCopyTarget", () => {
     expect(
       resolveThreadReferenceCopyTarget({
         ...thread,
-        openPanelPullRequestUrl: "https://github.com/aide/pr/14",
+        openPanelPullRequestUrl: "https://github.com/platy/pr/14",
         pullRequests: [crossRepositoryPullRequest],
-        linkedPullRequestUrl: "https://github.com/aide/pr/12",
+        linkedPullRequestUrl: "https://github.com/platy/pr/12",
       }),
     ).toMatchObject({
       kind: "pull-request",
-      value: "https://github.com/aide/pr/14",
+      value: "https://github.com/platy/pr/14",
       successTitle: "PR link copied",
     });
   });
@@ -63,9 +63,9 @@ describe("resolveThreadReferenceCopyTarget", () => {
       ],
     });
     // The plain text opens the thread anywhere and pastes back as the copied record's chip.
-    expect(target!.value).toBe("https://aide.invalid/threads/env-1/thread-1");
+    expect(target!.value).toBe("https://platy.invalid/threads/env-1/thread-1");
     expect(threadLinkContextReferences(target!.value, pasted!.records, () => undefined)).toEqual({
-      text: `[Fix the login flow](aide-context://v1/thread/${pasted!.records[0]!.contextId})`,
+      text: `[Fix the login flow](platy-context://v1/thread/${pasted!.records[0]!.contextId})`,
       records: pasted!.records,
     });
   });

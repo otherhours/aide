@@ -1,6 +1,6 @@
-import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@aide/contracts/project";
-import type { WorkspaceScannedFolder } from "@aide/contracts/workspaceFolders";
-import { normalizeFileMetadataPath } from "@aide/shared/path";
+import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@platy/contracts/project";
+import type { WorkspaceScannedFolder } from "@platy/contracts/workspaceFolders";
+import { normalizeFileMetadataPath } from "@platy/shared/path";
 
 /**
  * Folders a project's `.code-workspace` file lists that the project does not cover yet. The

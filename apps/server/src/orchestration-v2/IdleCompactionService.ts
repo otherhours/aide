@@ -1,10 +1,10 @@
-import { CommandId, MessageId, type RunId, type ThreadId } from "@aide/contracts/baseSchemas";
-import { IDLE_COMPACTION_TEXT } from "@aide/contracts/orchestrationV2";
-import { type ScheduledTask, scheduledTaskThreadMode } from "@aide/contracts/scheduledTask";
+import { CommandId, MessageId, type RunId, type ThreadId } from "@platy/contracts/baseSchemas";
+import { IDLE_COMPACTION_TEXT } from "@platy/contracts/orchestrationV2";
+import { type ScheduledTask, scheduledTaskThreadMode } from "@platy/contracts/scheduledTask";
 import {
   resolveIdleCompaction,
   resolveProjectProviderInstanceEnabled,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

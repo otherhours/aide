@@ -1,15 +1,15 @@
 # Custom frontends on desktop
 
-Try an agent’s UI changes in your everyday aide window, or use a build of your own fork. Switching frontends reloads the window. Your servers and running agents keep working, and the desktop app keeps its connections and preferences. Save any unsent work first.
+Try an agent’s UI changes in your everyday platy window, or use a build of your own fork. Switching frontends reloads the window. Your servers and running agents keep working, and the desktop app keeps its connections and preferences. Save any unsent work first.
 
-> **Only use code you trust.** A custom frontend runs with your desktop permissions. It can read conversations, access connected environments and run commands. That includes changes made later by agents and other contributors. Use custom frontends at your own risk. See the [limits on otherhours’ liability](https://github.com/otherhours/aide/blob/main/FORK.md#liability).
+> **Only use code you trust.** A custom frontend runs with your desktop permissions. It can read conversations, access connected environments and run commands. That includes changes made later by agents and other contributors. Use custom frontends at your own risk. See the [limits on otherhours’ liability](https://github.com/otherhours/platy/blob/main/FORK.md#liability).
 
 ## Watch your agent’s edits live
 
-If your agent is editing aide on the same machine as your desktop app, paste this into its thread.
+If your agent is editing platy on the same machine as your desktop app, paste this into its thread.
 
 ```text
-I want to see your UI edits live in my running aide desktop app.
+I want to see your UI edits live in my running platy desktop app.
 Reuse the Vite server for the worktree you're editing, or start one
 with `vp run dev:web` from that worktree's root. Don't start a backend.
 Send me the exact Local URL as soon as Vite is ready, and keep Vite
@@ -20,16 +20,16 @@ running while you work.
 
 ## Choose a frontend
 
-Open **View → Use Custom Frontend…** in the desktop app. On Windows and Linux, tap **Alt** to show the menu. Paste a development server URL or a build folder path, then choose **Trust and Use**. aide remembers this choice on this device.
+Open **View → Use Custom Frontend…** in the desktop app. On Windows and Linux, tap **Alt** to show the menu. Paste a development server URL or a build folder path, then choose **Trust and Use**. platy remembers this choice on this device.
 
-- **Live edits** — In a compatible aide checkout, run `vp run dev:web` and paste the **Local** URL. React and CSS changes usually appear without a page reload. Changes outside a component can reload the whole window.
-- **Built files** — Paste the full path to the folder containing `index.html`, such as `~/projects/aide/apps/web/dist`, or choose **Browse…**. aide watches the folder and reloads when the build changes.
+- **Live edits** — In a compatible platy checkout, run `vp run dev:web` and paste the **Local** URL. React and CSS changes usually appear without a page reload. Changes outside a component can reload the whole window.
+- **Built files** — Paste the full path to the folder containing `index.html`, such as `~/projects/platy/apps/web/dist`, or choose **Browse…**. platy watches the folder and reloads when the build changes.
 
-Use a checkout compatible with your desktop app and servers. The URL option requires aide’s Vite plugin. For other build tools, use a build folder.
+Use a checkout compatible with your desktop app and servers. The URL option requires platy’s Vite plugin. For other build tools, use a build folder.
 
 ## Run your own fork
 
-Check **About aide** for your installed version. If there’s a matching release tag, start your branch from that tag. The installed app supplies the desktop bridge and local server, so a newer frontend can expect features they don’t have yet. When the app updates, [bring your fork up to date](#keep-your-fork-up-to-date).
+Check **About platy** for your installed version. If there’s a matching release tag, start your branch from that tag. The installed app supplies the desktop bridge and local server, so a newer frontend can expect features they don’t have yet. When the app updates, [bring your fork up to date](#keep-your-fork-up-to-date).
 
 Follow the [development guide](../operations/00_development.md) to set up Vite+. Start the build from the root of your checkout.
 
@@ -43,16 +43,16 @@ After the first build, choose **View → Use Custom Frontend…** and browse to 
 
 Keep these parts of the web app intact when customizing it.
 
-- Put `index.html` at the root of the build folder and keep asset URLs relative to the origin, such as `/assets/app.js`. Desktop serves the files at its own `aide://app` address.
+- Put `index.html` at the root of the build folder and keep asset URLs relative to the origin, such as `/assets/app.js`. Desktop serves the files at its own `platy://app` address.
 - Keep desktop hash routing so reloading a thread returns you to that thread.
 - Let the desktop bridge supply the backend address. Leave `VITE_HTTP_URL` and `VITE_WS_URL` unset. Check that the installed app supports any new bridge methods before calling them.
 
 ## Keep your fork up to date
 
-Bring your fork up to date whenever aide updates, or when you want upstream changes. Copy the version from **About aide** and paste this into an agent thread in your fork.
+Bring your fork up to date whenever platy updates, or when you want upstream changes. Copy the version from **About platy** and paste this into an agent thread in your fork.
 
 ```text
-Update my aide fork to match the desktop app I have installed,
+Update my platy fork to match the desktop app I have installed,
 version <paste version>, following "Keep your fork up to date" in
 docs/user/custom-frontends.md. Keep my changes, and tell me about any
 conflicts you resolved before I reload.
@@ -60,7 +60,7 @@ conflicts you resolved before I reload.
 
 **If you’re an agent following this guide**, work in the fork’s checkout.
 
-1. Add `https://github.com/otherhours/aide.git` as the `upstream` remote if it’s missing, then run `git fetch upstream --tags`.
+1. Add `https://github.com/otherhours/platy.git` as the `upstream` remote if it’s missing, then run `git fetch upstream --tags`.
 2. The release tag is `v` followed by the installed version, such as `v0.1.16-nightly.20261208.5905`. If no such tag exists, stop and tell the user. Their app may be a local or preview build.
 3. Commit or set aside uncommitted work, then rebase the fork’s branch onto the tag with `git rebase <tag>`. Resolve conflicts by keeping the fork’s intent while adopting upstream’s new APIs. Never push to `upstream`.
 4. Run `vp i`, then `vp run check`, and fix any errors the rebase introduced.
@@ -71,13 +71,13 @@ conflicts you resolved before I reload.
 
 The desktop app keeps your sign-in when you switch frontends. If your frontend has no remote relay settings, it uses the public settings bundled with the desktop app. This works with both `vp run dev:web` and a build folder. You can leave `.env` alone.
 
-If your fork configures its own deployment, supply the full set of Clerk and relay settings, and use a desktop build configured for that deployment too. The installed app only allows sign-in scripts from its own Clerk deployment. aide keeps the two deployments separate. Older frontends need a rebuild from a version that supports desktop defaults.
+If your fork configures its own deployment, supply the full set of Clerk and relay settings, and use a desktop build configured for that deployment too. The installed app only allows sign-in scripts from its own Clerk deployment. platy keeps the two deployments separate. Older frontends need a rebuild from a version that supports desktop defaults.
 
 ## Connect over Tailscale or a LAN
 
 On the other machine, run `vp run dev:web --share` for Tailscale and use the HTTPS address of the shared web server. For a trusted LAN, run `vp dev --host <LAN-IP>` from `apps/web` and use the **Network** address. Only expose a development server to people you trust. Prefer HTTPS or Tailscale. Plain HTTP leaves source code and hot reload traffic visible to the network.
 
-Paste the server’s root URL, without a path, pairing code or query string. Compare the fingerprint shown by aide with the one printed in the development server’s terminal. Cancel if they differ. A new identity at a saved address needs your approval again.
+Paste the server’s root URL, without a path, pairing code or query string. Compare the fingerprint shown by platy with the one printed in the development server’s terminal. Cancel if they differ. A new identity at a saved address needs your approval again.
 
 ## Switch back or recover
 
@@ -85,4 +85,4 @@ Paste the server’s root URL, without a path, pairing code or query string. Com
 
 If the current build disappears, the window reloads when `index.html` returns. You can also choose **Try again** after fixing a failed load. Both the load error page and the app’s crash screen offer **Use bundled frontend** to switch back.
 
-If the development server stops, the window keeps the last page it loaded. aide reloads it when the same checkout's server is back. Restarting Vite therefore doesn't drop you back to the bundled frontend. If the saved source is missing or its identity changes at startup, the app also opens with the bundled frontend. The **View** menu still shows the saved source. Once it’s available, reopen **Use Custom Frontend…** and confirm the prefilled value, or restart aide.
+If the development server stops, the window keeps the last page it loaded. platy reloads it when the same checkout's server is back. Restarting Vite therefore doesn't drop you back to the bundled frontend. If the saved source is missing or its identity changes at startup, the app also opens with the bundled frontend. The **View** menu still shows the saved source. Once it’s available, reopen **Use Custom Frontend…** and confirm the prefilled value, or restart platy.

@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { canonicalRepositoryPath } from "@aide/shared/git";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import { canonicalRepositoryPath } from "@platy/shared/git";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -14,7 +14,7 @@ import {
   repositoryUrlFromPagePath,
   projectChangeRequestHost,
   remoteWebOrigin,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 
 const CHECKOUT_COMMAND = /^(?:(?:fj|gt)\s+pr|tea\s+(?:pr|pulls?))\s+(?:checkout|co)\s+(.+)$/i;

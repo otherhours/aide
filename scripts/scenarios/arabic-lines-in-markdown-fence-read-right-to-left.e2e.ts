@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 const ARABIC = "مرحبا بالعالم.";
 const ENGLISH = "Hello world.";
@@ -12,10 +12,10 @@ const MESSAGE = ["Draft:", "", "```md", ARABIC, "**ملاحظة**: هذا سطر
 test(
   "Arabic lines in a markdown fence read right to left beside English ones",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Arabic fence", messages: [MESSAGE] });
-    await aide.open(thread);
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Arabic fence", messages: [MESSAGE] });
+    await platy.open(thread);
     // A message sent through the CLI shows collapsed under its sender.
     await screen.getByRole("button", /^Agent Draft/).tap();
     await screen.getByText(ENGLISH, { exact: false }).waitFor({ timeout: 120_000 });

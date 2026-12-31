@@ -2,27 +2,27 @@ import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "The first switch to another machine uses that checkout's project file workspace default",
   WEB,
-  async ({ aide, app, screen, browser }) => {
+  async ({ platy, app, screen, browser }) => {
     const repository = {
       ".git/config": '[remote "origin"]\n\turl = https://github.com/scenario/demo.git\n',
     };
-    await aide.project("demo", repository);
+    await platy.project("demo", repository);
     const second = makeState(SECOND_HOME);
     const server = startSecondServer(app.baseUrl ?? "");
     try {
       const { host, token } = await server.ready;
       const remoteProject = await second.state.project("demo", {
         ...repository,
-        "aide.json": JSON.stringify({ defaultThreadEnvMode: "worktree" }),
+        "platy.json": JSON.stringify({ defaultThreadEnvMode: "worktree" }),
       });
       await runPromise(run("git", ["branch", "-m", "remote-base"], { cwd: remoteProject }));
 
-      await aide.open();
+      await platy.open();
       const workspace = screen.getByRole("combobox", "Workspace", { exact: true });
       await workspace.getByText("Current checkout").waitFor();
       await screen.getByRole("combobox", "Branch: main", { exact: true }).first().waitFor();

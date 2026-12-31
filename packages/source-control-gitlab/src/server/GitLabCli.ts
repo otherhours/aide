@@ -8,24 +8,24 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import type * as DateTime from "effect/DateTime";
 
-import { GitRefName, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import type { SourceControlRepositoryVisibility } from "@aide/contracts/sourceControl";
+import { GitRefName, TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
+import type { SourceControlRepositoryVisibility } from "@platy/contracts/sourceControl";
 import {
   VcsProcessExitError,
   type VcsError,
   type VcsProcessExitFailureKind,
-} from "@aide/contracts/vcs";
+} from "@platy/contracts/vcs";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import { parseGitRemoteHost } from "@aide/source-control-core/shared/definition";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { parseGitRemoteHost } from "@platy/source-control-core/shared/definition";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
 import {
   decodeGitLabMergeRequestJson,
   decodeGitLabMergeRequestListJson,
   type NormalizedGitLabMergeRequestRecord,
   withSourceProjectPath,
 } from "./gitLabMergeRequests.ts";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@platy/source-control-core/server/SourceControlProvider";
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 const RESOURCE_NOT_FOUND = "GitLab project or resource not found.";
@@ -384,7 +384,7 @@ export class GitLabCli extends Context.Service<
       readonly force?: boolean;
     }) => Effect.Effect<void, GitLabCliError>;
   }
->()("@aide/source-control-gitlab/server/GitLabCli") {}
+>()("@platy/source-control-gitlab/server/GitLabCli") {}
 
 // The create-MR endpoint has no draft attribute; GitLab reads the draft marker from the title.
 // Same markers and case rule as glab's `EnsureTitlePrefix`.

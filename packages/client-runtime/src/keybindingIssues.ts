@@ -1,4 +1,4 @@
-import type { ServerConfigIssue, ServerRemoveKeybindingInput } from "@aide/contracts/server";
+import type { ServerConfigIssue, ServerRemoveKeybindingInput } from "@platy/contracts/server";
 import { msg } from "gt-i18n";
 
 /** What is wrong with a keybinding issue, as a message to resolve where it renders. */
@@ -8,7 +8,7 @@ export function keybindingIssueReason(issue: ServerConfigIssue): string {
   }
   switch (issue.invalidField) {
     case "command":
-      return msg("This version of aide has no command with this name.");
+      return msg("This version of platy has no command with this name.");
     case "key":
       return msg("This is not a valid key combination.");
     case "when":

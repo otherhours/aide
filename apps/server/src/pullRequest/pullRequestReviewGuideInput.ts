@@ -2,9 +2,9 @@ import {
   pullRequestConversationThreads,
   type PullRequestActivity,
   type PullRequestDetail,
-} from "@aide/contracts/pullRequest";
-import type { ReviewGuideGenerationInput } from "@aide/provider-core/server/textGeneration";
-import { graphemePrefix } from "@aide/shared/graphemes";
+} from "@platy/contracts/pullRequest";
+import type { ReviewGuideGenerationInput } from "@platy/provider-core/server/textGeneration";
+import { graphemePrefix } from "@platy/shared/graphemes";
 
 const SETTLED_REMARK_CHARS = 200;
 

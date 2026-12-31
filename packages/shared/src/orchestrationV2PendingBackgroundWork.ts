@@ -1,4 +1,4 @@
-import { type ThreadId, RunId } from "@aide/contracts/baseSchemas";
+import { type ThreadId, RunId } from "@platy/contracts/baseSchemas";
 import {
   type OrchestrationV2PendingBackgroundTask,
   type OrchestrationV2ProviderThread,
@@ -6,11 +6,11 @@ import {
   type OrchestrationV2ThreadShell,
   type OrchestrationV2TurnItem,
   isOrchestrationV2WorkActive,
-} from "@aide/contracts/orchestrationV2";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/orchestrationV2";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import * as Predicate from "effect/Predicate";
 
-import { resolveAideMcpToolId } from "./aideMcpToolPresentation.ts";
+import { resolvePlatyMcpToolId } from "./platyMcpToolPresentation.ts";
 
 const BACKGROUND_TURN_ITEM_TYPES = new Set<OrchestrationV2TurnItem["type"]>([
   "command_execution",
@@ -62,9 +62,9 @@ export function deriveBlockedOnThreadWait(input: {
       continue;
     }
     if (item.type !== "dynamic_tool") return false;
-    const tool = resolveAideMcpToolId(item.toolName);
+    const tool = resolvePlatyMcpToolId(item.toolName);
     if (
-      tool !== "aide_thread_wait" &&
+      tool !== "platy_thread_wait" &&
       !(
         tool === "delegate_task" &&
         Predicate.isObject(item.input) &&

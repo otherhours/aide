@@ -1,7 +1,7 @@
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import * as Predicate from "effect/Predicate";
 
 import {
@@ -15,10 +15,10 @@ import {
   readMcpAppReference,
   type McpAppReference,
 } from "./mcpApp.ts";
-import { resolveAideMcpToolId } from "./aideMcpToolPresentation.ts";
+import { resolvePlatyMcpToolId } from "./platyMcpToolPresentation.ts";
 
 export const SEND_TO_USER_TOOL_NAME = "send_to_user";
-const HOME_WIDGET_SET_TOOL_NAME = "aide_widget_set";
+const HOME_WIDGET_SET_TOOL_NAME = "platy_widget_set";
 // 4,000 UTF-16 units stay inside MAX_PARSED_BYTES even as 3-byte characters.
 export const SEND_TO_USER_MAX_LENGTH = 4_000;
 
@@ -155,19 +155,19 @@ function readEntries<T>(
   return entries;
 }
 
-/** aide tools whose call writes to, launches or stops one other thread. */
+/** platy tools whose call writes to, launches or stops one other thread. */
 export const THREAD_ACTION_TOOLS: ReadonlySet<string> = new Set([
-  "aide_thread_send",
-  "aide_thread_send_attachments",
-  "aide_thread_launch",
-  "aide_thread_interrupt",
+  "platy_thread_send",
+  "platy_thread_send_attachments",
+  "platy_thread_launch",
+  "platy_thread_interrupt",
 ]);
 
 export function compactDynamicToolOutput(
   value: unknown,
   toolName?: string | null,
 ): CompactToolOutput | undefined {
-  const readsThread = resolveAideMcpToolId(toolName) === "aide_thread_read";
+  const readsThread = resolvePlatyMcpToolId(toolName) === "platy_thread_read";
   const budget: ResultReadBudget = {
     // Thread-read pages can exceed the generic envelope budget before JSON escaping.
     remainingBytes: readsThread ? 128 * 1024 : MAX_PARSED_BYTES,
@@ -183,7 +183,7 @@ export function compactDynamicToolOutput(
       if (id !== undefined) output[key] = id;
     }
     if (
-      THREAD_ACTION_TOOLS.has(resolveAideMcpToolId(toolName) ?? "") &&
+      THREAD_ACTION_TOOLS.has(resolvePlatyMcpToolId(toolName) ?? "") &&
       typeof data.link === "string" &&
       data.link.length <= 2048
     ) {
@@ -290,7 +290,7 @@ export function compactDynamicToolOutput(
   return Object.keys(output).length === 0 ? undefined : output;
 }
 
-// OpenCode 2 Code Mode reports a script's nested aide tool calls as one item with the script's result.
+// OpenCode 2 Code Mode reports a script's nested platy tool calls as one item with the script's result.
 const OPENCODE_CODE_MODE_TOOL_NAME = "execute";
 
 export function htmlRenderFromToolItem(item: {
@@ -299,7 +299,7 @@ export function htmlRenderFromToolItem(item: {
 }): HtmlRenderReference | undefined {
   if (
     item.toolName !== OPENCODE_CODE_MODE_TOOL_NAME &&
-    resolveAideMcpToolId(item.toolName) !== HTML_RENDER_TOOL_NAME
+    resolvePlatyMcpToolId(item.toolName) !== HTML_RENDER_TOOL_NAME
   ) {
     return undefined;
   }
@@ -314,7 +314,7 @@ export function sentMessageFromToolItem(item: {
 }): string | undefined {
   if (
     item.toolName !== OPENCODE_CODE_MODE_TOOL_NAME &&
-    resolveAideMcpToolId(item.toolName) !== SEND_TO_USER_TOOL_NAME
+    resolvePlatyMcpToolId(item.toolName) !== SEND_TO_USER_TOOL_NAME
   ) {
     return undefined;
   }
@@ -327,7 +327,7 @@ export function previewRecordingIdFromToolItem(item: {
   readonly toolName: string | null | undefined;
   readonly output?: unknown;
 }): string | undefined {
-  if (resolveAideMcpToolId(item.toolName) !== "preview_recording_stop") return undefined;
+  if (resolvePlatyMcpToolId(item.toolName) !== "preview_recording_stop") return undefined;
   const budget: ResultReadBudget = {
     remainingBytes: MAX_PARSED_BYTES,
     remainingNodes: MAX_ENVELOPE_NODES,
@@ -338,14 +338,14 @@ export function previewRecordingIdFromToolItem(item: {
 }
 
 /**
- * Compact structured result a aide MCP tool carries on its turn item.
+ * Compact structured result a platy MCP tool carries on its turn item.
  * Preserves every metadata field clients, summaries, and attachment retention read.
  */
-export function compactAideMcpToolOutput(
+export function compactPlatyMcpToolOutput(
   toolName: string | null | undefined,
   value: unknown,
 ): Record<string, unknown> | undefined {
-  const resolved = resolveAideMcpToolId(toolName);
+  const resolved = resolvePlatyMcpToolId(toolName);
   if (resolved === null) return undefined;
   const compact = compactDynamicToolOutput(value, resolved);
   if (resolved === "preview_recording_stop" && !compact?.isError) {
@@ -488,14 +488,14 @@ export function omitToolOutputImageData(value: unknown): unknown {
   return omit(value);
 }
 
-/** The widget `aide_widget_set` saved, which clients show as a card the user can place. */
+/** The widget `platy_widget_set` saved, which clients show as a card the user can place. */
 export function homeWidgetIdFromToolItem(item: {
   readonly toolName: string | null | undefined;
   readonly output?: unknown;
 }): string | undefined {
   if (
     item.toolName !== OPENCODE_CODE_MODE_TOOL_NAME &&
-    resolveAideMcpToolId(item.toolName) !== HOME_WIDGET_SET_TOOL_NAME
+    resolvePlatyMcpToolId(item.toolName) !== HOME_WIDGET_SET_TOOL_NAME
   ) {
     return undefined;
   }

@@ -1,12 +1,12 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import type { AuthEnvironmentScope } from "@aide/contracts/auth";
-import { AuthSessionId } from "@aide/contracts/baseSchemas";
+import type { AuthEnvironmentScope } from "@platy/contracts/auth";
+import { AuthSessionId } from "@platy/contracts/baseSchemas";
 import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-} from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Etag from "effect/http/Etag";

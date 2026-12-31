@@ -1,12 +1,12 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Effect has no incremental digest.
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderInstallState } from "@aide/contracts/providerSetup";
-import type { ServerProviderCompatibilityAdvisory } from "@aide/contracts/server";
-import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
-import { cliArchiveTarCommand, parseChecksums } from "@aide/shared/cliRelease";
-import { compareSemverVersions } from "@aide/shared/semver";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@aide/shared/shell";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ProviderInstallState } from "@platy/contracts/providerSetup";
+import type { ServerProviderCompatibilityAdvisory } from "@platy/contracts/server";
+import { stripAppImageRuntimeEnv } from "@platy/shared/appImageRuntimeEnv";
+import { cliArchiveTarCommand, parseChecksums } from "@platy/shared/cliRelease";
+import { compareSemverVersions } from "@platy/shared/semver";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@platy/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -170,7 +170,7 @@ interface CodexInstallationService {
 export class CodexInstallation extends Context.Service<
   CodexInstallation,
   CodexInstallationService
->()("aide/provider/CodexInstallation") {
+>()("platy/provider/CodexInstallation") {
   static readonly layer = Layer.effect(
     CodexInstallation,
     Effect.gen(function* () {
@@ -392,7 +392,7 @@ export const makeCodexInstallation = Effect.fn("makeCodexInstallation")(function
       return executable;
     },
     Effect.mapError(
-      wrapFailure("resolve", "Codex is not installed in aide. Install it to continue."),
+      wrapFailure("resolve", "Codex is not installed in platy. Install it to continue."),
     ),
   );
   const acquire = Effect.fn("CodexInstallation.acquire")(function* () {

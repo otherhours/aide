@@ -1,4 +1,4 @@
-import { parseDelimitedPreview } from "@aide/shared/delimitedPreview";
+import { parseDelimitedPreview } from "@platy/shared/delimitedPreview";
 import { expect, it, vi } from "vite-plus/test";
 
 import {

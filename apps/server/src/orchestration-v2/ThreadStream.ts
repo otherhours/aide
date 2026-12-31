@@ -1,4 +1,4 @@
-import type { MessageId, PlanId, TurnItemId } from "@aide/contracts/baseSchemas";
+import type { MessageId, PlanId, TurnItemId } from "@platy/contracts/baseSchemas";
 import {
   OrchestrationV2ConversationMessage,
   OrchestrationV2PlanArtifact,
@@ -6,14 +6,14 @@ import {
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2ThreadTextDelta,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import type * as Arr from "effect/Array";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { omitLocalVisibleTurnItems } from "@aide/shared/orchestrationV2BoundedSnapshot";
-import { dedupeSnapshotBodies } from "@aide/shared/orchestrationV2DedupedBodies";
+import { omitLocalVisibleTurnItems } from "@platy/shared/orchestrationV2BoundedSnapshot";
+import { dedupeSnapshotBodies } from "@platy/shared/orchestrationV2DedupedBodies";
 
 import { extendsPrefix } from "./assistantStreaming.ts";
 import { streamingTextSource } from "./streamingText.ts";

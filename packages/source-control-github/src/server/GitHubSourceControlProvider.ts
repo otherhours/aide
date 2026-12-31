@@ -1,5 +1,5 @@
-import { TrimmedNonEmptyString, trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
-import { requireSettingsSecretLiteral } from "@aide/contracts/settingsSecretValue";
+import { TrimmedNonEmptyString, trimAsciiWhitespace } from "@platy/contracts/baseSchemas";
+import { requireSettingsSecretLiteral } from "@platy/contracts/settingsSecretValue";
 import {
   SourceControlFailureReason,
   SourceControlProviderKind,
@@ -7,7 +7,7 @@ import {
   type ChangeRequest,
   type SourceControlProviderDiscoveryItem,
   type SourceControlRepositoryCloneUrls,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import * as Cache from "effect/Cache";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -23,10 +23,10 @@ import * as Option from "effect/Option";
 import * as RequestResolver from "effect/RequestResolver";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { normalizeGitRemoteUrl } from "@aide/shared/git";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
-import { isSshRemoteUrl } from "@aide/shared/sourceControl";
+import { normalizeGitRemoteUrl } from "@platy/shared/git";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { decodeJsonResult } from "@platy/shared/schemaJson";
+import { isSshRemoteUrl } from "@platy/shared/sourceControl";
 
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";
@@ -46,14 +46,14 @@ import {
   resolveGitHubRepository,
   type GitHubRepositoryLocator,
 } from "./gitHubRepositoryResolution.ts";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import {
   effectiveGitHubAccount,
   findAuthenticatedGitHubAccount,
   parseGitHubAuthStatus,
   type GitHubAuthStatusAccount,
 } from "./gitHubAuthStatus.ts";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@platy/source-control-core/server/SourceControlProvider";
 import {
   combinedAuthOutput,
   firstSafeAuthLine,
@@ -62,13 +62,13 @@ import {
   type SourceControlAuthProbeInput,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@aide/source-control-core/server/discovery";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+} from "@platy/source-control-core/server/discovery";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
 import {
   parseGitRemoteHost,
   readSourceControlHostSettings,
   unknownRemoteProvider,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 
 import * as GitHubClient from "../shared/definition.ts";
 import { makeGhProcess } from "./gitHubCliProcess.ts";
@@ -1222,7 +1222,7 @@ export const make = Effect.gen(function* () {
         return locator === null || `${locator.owner}/${locator.name}`.toLowerCase() === target;
       },
     ),
-    // `gh pr create` run in the checkout, as an agent in a aide worktree often does, takes its base
+    // `gh pr create` run in the checkout, as an agent in a platy worktree often does, takes its base
     // from this key.
     recordBranchBase: Effect.fn("GitHubSourceControlProvider.recordBranchBase")(function ({
       cwd,

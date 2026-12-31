@@ -4,13 +4,13 @@ import {
   ProviderTurnId,
   TurnItemId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2ProviderSession,
   OrchestrationV2ProviderThread,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -19,7 +19,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
 import * as CodexAdapterSupport from "../src/orchestration-v2/Adapters/CodexAdapterSupport.ts";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 
 /** A turn the adapter was asked to run: its thread and the text the provider got. */
 export interface CapturedTurn {

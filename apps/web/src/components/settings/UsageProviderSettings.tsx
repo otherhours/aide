@@ -2,10 +2,10 @@ import {
   type UsageSourceKind,
   usageSourceKindLabel,
   usageSourceName,
-} from "@aide/client-runtime/usage-sources";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { UnifiedSettings } from "@aide/contracts/settings";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@platy/client-runtime/usage-sources";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { UnifiedSettings } from "@platy/contracts/settings";
+import { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { LinkIcon, NetworkIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";

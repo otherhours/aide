@@ -43,19 +43,19 @@ const buildVersion =
 const cliBuildChannel = /^[^-+]+-(?:nightly|preview)\./.test(buildVersion) ? "nightly" : "latest";
 // Official release workflows set the telemetry channel; local builds and forks use "dev".
 const TELEMETRY_CHANNELS = ["stable", "nightly", "preview", "dev"];
-const telemetryChannel = process.env.AIDE_TELEMETRY_CHANNEL?.trim() || "dev";
+const telemetryChannel = process.env.PLATY_TELEMETRY_CHANNEL?.trim() || "dev";
 if (!TELEMETRY_CHANNELS.includes(telemetryChannel)) {
   throw new Error(
-    `AIDE_TELEMETRY_CHANNEL must be one of ${TELEMETRY_CHANNELS.join(", ")}, got "${telemetryChannel}".`,
+    `PLATY_TELEMETRY_CHANNEL must be one of ${TELEMETRY_CHANNELS.join(", ")}, got "${telemetryChannel}".`,
   );
 }
 
 // tsdown SEA needs one chunk (sourcemaps count) and Node >=25.7, so package separately.
-// "bundle" emits the embedded CLI. "1" builds dist-exe/aide from the bootstrap.
-const packMode = process.env.AIDE_PACK_EXE;
+// "bundle" emits the embedded CLI. "1" builds dist-exe/platy from the bootstrap.
+const packMode = process.env.PLATY_PACK_EXE;
 const packBootstrap = packMode === "1";
 const packExecutable = packBootstrap || packMode === "bundle";
-const cliAssetDir = process.env.AIDE_CLI_ASSET_DIR ?? "";
+const cliAssetDir = process.env.PLATY_CLI_ASSET_DIR ?? "";
 if (packExecutable && !cliAssetDir) throw new Error("Build the executable with build:exe.");
 const bundledOfficeEngines = new Set<string>();
 const SEA_TARGETS = {
@@ -65,7 +65,7 @@ const SEA_TARGETS = {
   "win-arm64": { platform: "win", arch: "arm64" },
   "win-x64": { platform: "win", arch: "x64" },
 } as const;
-const packExecutableTarget = process.env.AIDE_PACK_EXE_TARGET?.trim();
+const packExecutableTarget = process.env.PLATY_PACK_EXE_TARGET?.trim();
 const cliNodeVersion = rootPackageJson.engines.node;
 if (packExecutable && !packExecutableTarget && process.versions.node !== cliNodeVersion) {
   throw new Error(
@@ -74,7 +74,7 @@ if (packExecutable && !packExecutableTarget && process.versions.node !== cliNode
 }
 if (packExecutableTarget && !Object.hasOwn(SEA_TARGETS, packExecutableTarget)) {
   throw new Error(
-    `AIDE_PACK_EXE_TARGET must be one of ${Object.keys(SEA_TARGETS).join(", ")}, got "${packExecutableTarget}".`,
+    `PLATY_PACK_EXE_TARGET must be one of ${Object.keys(SEA_TARGETS).join(", ")}, got "${packExecutableTarget}".`,
   );
 }
 const packExecutableTargets = packExecutableTarget
@@ -99,7 +99,7 @@ export default mergeConfig(
       tasks: {
         build: {
           command: "node scripts/cli.ts build",
-          dependsOn: ["@aide/web#build"],
+          dependsOn: ["@platy/web#build"],
           cache: false,
         },
       },
@@ -108,7 +108,7 @@ export default mergeConfig(
       plugins: [
         {
           // Every server module reads its version from this manifest import.
-          name: "aide:build-version",
+          name: "platy:build-version",
           load(id) {
             if (NodePath.resolve(id) !== serverManifestPath) return;
             return {
@@ -118,9 +118,9 @@ export default mergeConfig(
           },
         },
         {
-          // aide always launches the user's Copilot CLI. The SDK's in-process runtime is unused, and
+          // platy always launches the user's Copilot CLI. The SDK's in-process runtime is unused, and
           // it imports koffi, which a single executable cannot load.
-          name: "aide:copilot-in-process-runtime",
+          name: "platy:copilot-in-process-runtime",
           load: {
             filter: { id: /copilot-sdk[\\/]dist[\\/]ffiRuntimeHost\.js$/ },
             handler: () => ({ code: "export const FfiRuntimeHost = undefined;", moduleType: "js" }),
@@ -128,7 +128,7 @@ export default mergeConfig(
         },
         {
           // The web client beside the bundle already ships these engines.
-          name: "aide:office-engines",
+          name: "platy:office-engines",
           transform: {
             filter: { id: /@betteroffice/, code: /_bg\.wasm/ },
             handler: (source) => ({
@@ -171,7 +171,7 @@ export default mergeConfig(
       ...(packBootstrap
         ? {
             exe: {
-              fileName: "aide",
+              fileName: "platy",
               outDir: "dist-exe",
               ...(packExecutableTargets ? { targets: packExecutableTargets } : {}),
               // Node SEA useCodeCache breaks import(), which the server needs.
@@ -197,10 +197,10 @@ export default mergeConfig(
         js: "#!/usr/bin/env node\n",
       },
       define: {
-        get __AIDE_SERVER_ASSETS__() {
+        get __PLATY_SERVER_ASSETS__() {
           return JSON.stringify(readServerAssets());
         },
-        get __AIDE_PI_MCP_EXTENSION__() {
+        get __PLATY_PI_MCP_EXTENSION__() {
           return JSON.stringify(
             NodeFS.readFileSync(
               new URL("../../packages/provider-pi/src/server/mcpExtension.ts", import.meta.url),
@@ -208,23 +208,23 @@ export default mergeConfig(
             ),
           );
         },
-        __AIDE_BUILD_CHANNEL__: JSON.stringify(cliBuildChannel),
-        __AIDE_TELEMETRY_CHANNEL__: JSON.stringify(telemetryChannel),
-        __AIDE_BUILD_RELAY_URL__: JSON.stringify(repoEnv.AIDE_RELAY_URL?.trim() ?? ""),
-        __AIDE_BUILD_CLERK_PUBLISHABLE_KEY__: JSON.stringify(
-          repoEnv.AIDE_CLERK_PUBLISHABLE_KEY?.trim() ?? "",
+        __PLATY_BUILD_CHANNEL__: JSON.stringify(cliBuildChannel),
+        __PLATY_TELEMETRY_CHANNEL__: JSON.stringify(telemetryChannel),
+        __PLATY_BUILD_RELAY_URL__: JSON.stringify(repoEnv.PLATY_RELAY_URL?.trim() ?? ""),
+        __PLATY_BUILD_CLERK_PUBLISHABLE_KEY__: JSON.stringify(
+          repoEnv.PLATY_CLERK_PUBLISHABLE_KEY?.trim() ?? "",
         ),
-        __AIDE_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__: JSON.stringify(
-          repoEnv.AIDE_CLERK_CLI_OAUTH_CLIENT_ID?.trim() ?? "",
+        __PLATY_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__: JSON.stringify(
+          repoEnv.PLATY_CLERK_CLI_OAUTH_CLIENT_ID?.trim() ?? "",
         ),
-        __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: JSON.stringify(
-          repoEnv.AIDE_RELAY_CLIENT_OTLP_TRACES_URL?.trim() ?? "",
+        __PLATY_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: JSON.stringify(
+          repoEnv.PLATY_RELAY_CLIENT_OTLP_TRACES_URL?.trim() ?? "",
         ),
-        __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: JSON.stringify(
-          repoEnv.AIDE_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() ?? "",
+        __PLATY_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: JSON.stringify(
+          repoEnv.PLATY_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() ?? "",
         ),
-        __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: JSON.stringify(
-          repoEnv.AIDE_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() ?? "",
+        __PLATY_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: JSON.stringify(
+          repoEnv.PLATY_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() ?? "",
         ),
       },
     },

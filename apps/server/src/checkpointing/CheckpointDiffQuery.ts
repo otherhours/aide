@@ -1,4 +1,4 @@
-import type { CheckpointRef, ThreadId } from "@aide/contracts/baseSchemas";
+import type { CheckpointRef, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   CHECKPOINT_DIFF_TRUNCATED_MARKER,
   OrchestrationGetTurnDiffResult,
@@ -7,7 +7,7 @@ import {
   type OrchestrationGetTurnDiffInput,
   type OrchestrationGetTurnDiffResult as OrchestrationGetTurnDiffResultType,
   type ThreadTurnRepositoryDiff,
-} from "@aide/contracts/checkpointDiff";
+} from "@platy/contracts/checkpointDiff";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
@@ -70,7 +70,7 @@ export class CheckpointDiffQuery extends Context.Service<
       input: OrchestrationGetFullThreadDiffInput,
     ) => Effect.Effect<OrchestrationGetFullThreadDiffResult, CheckpointServiceError>;
   }
->()("aide/checkpointing/CheckpointDiffQuery") {}
+>()("platy/checkpointing/CheckpointDiffQuery") {}
 
 const isTurnDiffResult = Schema.is(OrchestrationGetTurnDiffResult);
 

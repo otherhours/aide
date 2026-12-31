@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { VcsDiscoveryItem } from "@aide/contracts/sourceControl";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { VcsDiscoveryItem } from "@platy/contracts/sourceControl";
 
 import { type MatrixRow } from "./environmentMatrix.ts";
 

@@ -1,6 +1,6 @@
-import { formatFilePathPosition, resolvePathLinkTarget } from "@aide/shared/fileLinks";
+import { formatFilePathPosition, resolvePathLinkTarget } from "@platy/shared/fileLinks";
 
-import { workspaceRelativeFilePath } from "@aide/shared/path";
+import { workspaceRelativeFilePath } from "@platy/shared/path";
 import type { MarkdownFileLinkMeta } from "./markdown-links";
 
 interface MarkdownFileHostPath {

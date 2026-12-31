@@ -1,6 +1,6 @@
-import type { ModelCapabilities } from "@aide/contracts/model";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ModelCapabilities } from "@platy/contracts/model";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -33,7 +33,7 @@ export class ModelCatalog extends Context.Service<
     readonly bundled: (driverKind: ProviderDriverKind) => ProviderCatalog | undefined;
     readonly refreshInBackground: Effect.Effect<void>;
   }
->()("@aide/provider-core/server/ModelCatalog") {}
+>()("@platy/provider-core/server/ModelCatalog") {}
 
 export const catalogServerModel = (
   catalog: ProviderCatalog,

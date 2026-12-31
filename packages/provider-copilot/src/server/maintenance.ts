@@ -1,4 +1,4 @@
-import { makePackageManagedProviderMaintenanceResolver } from "@aide/provider-core/server/maintenanceResolver";
+import { makePackageManagedProviderMaintenanceResolver } from "@platy/provider-core/server/maintenanceResolver";
 
 import { COPILOT_PROVIDER, COPILOT_UPDATE_ARGS } from "./sdk.ts";
 

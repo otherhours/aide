@@ -4,10 +4,10 @@ import {
   connectReachabilityHelpUrl,
   formatConnectReachable,
   type EnvironmentConnectReachability,
-} from "@aide/contracts/environmentHttp";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
-import { readTailscaleExitNode, type TailscaleExitNode } from "@aide/tailscale";
+} from "@platy/contracts/environmentHttp";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
+import { readTailscaleExitNode, type TailscaleExitNode } from "@platy/tailscale";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -110,21 +110,21 @@ export function classifyReachability(
     fix: string,
     hint: string | null = null,
   ): Unreachable => ({ status: "unreachable", checkedAt, cause, reason, hint, fix });
-  const restart = "Restart aide. If it stays, run `aide connect` again.";
+  const restart = "Restart platy. If it stays, run `platy connect` again.";
 
   if (!facts.managedTunnelConfigured) {
-    // A running server reads the link `aide connect` stores only at startup.
+    // A running server reads the link `platy connect` stores only at startup.
     return fail(
       "not_linked",
       "The server has not set up a remote relay tunnel.",
-      "Run `aide connect`, then restart aide so it applies the link.",
+      "Run `platy connect`, then restart platy so it applies the link.",
     );
   }
   if (connector === null) {
     return fail(
       "connector_not_running",
       "The tunnel client (cloudflared) is not running.",
-      "Restart aide. If it stays down, check the server log for relay client errors.",
+      "Restart platy. If it stays down, check the server log for relay client errors.",
     );
   }
   const status = endpoint?.kind === "status" ? endpoint.status : null;
@@ -163,15 +163,15 @@ export function classifyReachability(
   if (status === 502) {
     return fail(
       "origin_unreachable",
-      "The tunnel is up, but it cannot reach the aide server on this machine.",
-      "Restart aide so the tunnel uses the port the server listens on.",
+      "The tunnel is up, but it cannot reach the platy server on this machine.",
+      "Restart platy so the tunnel uses the port the server listens on.",
     );
   }
   if (facts.connectorStalled) {
     return fail(
       "connector_not_ready",
       `cloudflared can reach Cloudflare's tunnel port (${TUNNEL_EDGE_PORT}), but has not connected for over 3 minutes.`,
-      "Check relay-client.ndjson in aide's logs folder. If it shows no error, check any antivirus or proxy that inspects TLS.",
+      "Check relay-client.ndjson in platy's logs folder. If it shows no error, check any antivirus or proxy that inspects TLS.",
       "Cloudflare may be rejecting the tunnel, or this machine may be stuck verifying Cloudflare's certificate.",
     );
   }
@@ -196,7 +196,7 @@ export function classifyReachability(
     return fail(
       "dns_failed",
       "The remote relay address no longer points to this machine's tunnel (Cloudflare error 1016). remote relay may have removed this environment.",
-      "Link this environment again. Turn remote relay off and on in Settings > Sharing & access, or run `aide connect link` and then restart aide.",
+      "Link this environment again. Turn remote relay off and on in Settings > Sharing & access, or run `platy connect link` and then restart platy.",
     );
   }
   if (status !== null) {
@@ -222,7 +222,7 @@ export function classifyReachability(
       return fail(
         "dns_failed",
         "The remote relay address is missing from public DNS.",
-        "Wait. aide asks remote relay to publish it again after 5 minutes, and it can take 30 more to appear. If it stays, turn remote relay off and on in Settings.",
+        "Wait. platy asks remote relay to publish it again after 5 minutes, and it can take 30 more to appear. If it stays, turn remote relay off and on in Settings.",
       );
     }
     return fail(
@@ -315,7 +315,7 @@ const canOpenTcp = (host: string, port: number) =>
 
 export const TcpConnector = Context.Reference<
   (host: string, port: number) => Effect.Effect<boolean>
->("aide/cloud/ConnectReachability/TcpConnector", {
+>("platy/cloud/ConnectReachability/TcpConnector", {
   defaultValue: () => canOpenTcp,
 });
 
@@ -338,7 +338,7 @@ export class ConnectReachability extends Context.Service<
       tunnel: CheckedTunnel,
     ) => Effect.Effect<Option.Option<EnvironmentConnectReachability>>;
   }
->()("aide/cloud/ConnectReachability") {}
+>()("platy/cloud/ConnectReachability") {}
 
 const make = Effect.gen(function* () {
   const runtime = yield* ManagedEndpointRuntime.CloudManagedEndpointRuntime;
@@ -446,7 +446,7 @@ const make = Effect.gen(function* () {
       yield* awaitPublication(pid, hostname);
       // Like the relay's health check, a redirect is the endpoint's answer, never followed.
       const response = yield* httpClient
-        .get(`https://${hostname}/.well-known/aide/environment`, { acceptJson: true })
+        .get(`https://${hostname}/.well-known/platy/environment`, { acceptJson: true })
         .pipe(
           Effect.provideService(FetchHttpClient.RequestInit, { redirect: "manual" }),
           Effect.timeoutOption(ENDPOINT_REQUEST_TIMEOUT),

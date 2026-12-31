@@ -1,14 +1,14 @@
-import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { linkOriginIsFenced } from "@aide/contracts/orchestrationV2";
-import type { ProjectScript } from "@aide/contracts/project";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
+import { ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import { linkOriginIsFenced } from "@platy/contracts/orchestrationV2";
+import type { ProjectScript } from "@platy/contracts/project";
+import { splitsSurrogatePair } from "@platy/shared/assistantCitations";
 import {
   projectScriptRuntimeEnv,
   projectScriptTerminalInput,
   resolveProjectScripts,
   settleProjectScript,
   setupProjectScript,
-} from "@aide/shared/projectScripts";
+} from "@platy/shared/projectScripts";
 
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -25,7 +25,7 @@ import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
 import * as ProjectService from "./ProjectService.ts";
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@platy/shared/graphemes";
 
 export interface ProjectSetupScriptRunnerResultNoScript {
   readonly status: "no-script";
@@ -57,7 +57,7 @@ export interface ProjectSetupScriptOutputLine {
 
 /**
  * A thread a link below full access started does not run this project's setup
- * script: the script is the user's own code, and such a link only grants aide's
+ * script: the script is the user's own code, and such a link only grants platy's
  * tools (see `mcp/linkOrigin.ts`).
  */
 export interface ProjectSetupScriptRunnerResultSkippedForLink {
@@ -139,11 +139,11 @@ export class ProjectSetupScriptRunner extends Context.Service<
       input: ProjectSetupScriptRunnerInput,
     ) => Effect.Effect<ProjectSetupScriptRunnerResult, ProjectSetupScriptRunnerError>;
   }
->()("aide/project/ProjectSetupScriptRunner") {}
+>()("platy/project/ProjectSetupScriptRunner") {}
 
 /** @public */
 // Random per-run tokens prevent script output from spoofing completion.
-const COMPLETION_SENTINEL_PREFIX = "__AIDE_SETUP_DONE__";
+const COMPLETION_SENTINEL_PREFIX = "__PLATY_SETUP_DONE__";
 const OUTPUT_LINE_MAX_LENGTH = 400;
 const PARTIAL_LINE_MAX_LENGTH = 4_096;
 
@@ -192,7 +192,7 @@ function resolveCompletionShell(shell: string): CompletionShell | null {
 const utf8 = new TextEncoder();
 // Canonical TTY input (before a line editor starts reading) caps a line below 1 KiB on Linux.
 const POSIX_MAX_LINE_BYTES = 1_023;
-const POSIX_APPEND = '__aide_command="$__aide_command"';
+const POSIX_APPEND = '__platy_command="$__platy_command"';
 
 function encodePosixScript(text: string): string {
   let encoded = "";
@@ -214,13 +214,13 @@ function wrapPosixCommand(command: string, sentinel: string): string {
   const normalized = command.replace(/\r\n/g, "\n");
   // The `_` suffix keeps trailing newlines; the subshell contains exits and syntax errors.
   const evaluate = (payload: string) =>
-    `( __aide_command=$(printf '%b_' ${payload}); eval "\${__aide_command%_}" ); printf '\\n${sentinel}%s\\n' "$?"`;
+    `( __platy_command=$(printf '%b_' ${payload}); eval "\${__platy_command%_}" ); printf '\\n${sentinel}%s\\n' "$?"`;
   const inline = evaluate(`'${encodePosixScript(normalized)}'`);
   if (utf8.encode(` ${inline}\r`).byteLength <= POSIX_MAX_LINE_BYTES) return inline;
 
   const maxChunkBytes = POSIX_MAX_LINE_BYTES - utf8.encode(` ${POSIX_APPEND}''\r`).byteLength;
   const lines: string[] = [];
-  let prefix = "__aide_command=";
+  let prefix = "__platy_command=";
   let chunk = "";
   let chunkBytes = 0;
   for (const character of normalized) {
@@ -235,7 +235,7 @@ function wrapPosixCommand(command: string, sentinel: string): string {
     chunk += encoded;
     chunkBytes += bytes;
   }
-  lines.push(`${prefix}'${chunk}'`, `${evaluate('"$__aide_command"')}; unset __aide_command`);
+  lines.push(`${prefix}'${chunk}'`, `${evaluate('"$__platy_command"')}; unset __platy_command`);
   // The leading space gives every line the history suppression a short command gets.
   return lines.join("\r ");
 }
@@ -251,16 +251,16 @@ function wrapCommandForCompletion(
       // PowerShell also reads typographic apostrophes as single quotes.
       const script = `\r${body}\r`.replace(/['\u2018-\u201b]/g, "$&$&");
       return [
-        `$global:LASTEXITCODE = $null; $global:__aideok = $null; $__aides = '${script}'`,
+        `$global:LASTEXITCODE = $null; $global:__platyok = $null; $__platys = '${script}'`,
         // Parse the script at run time: a syntax error or a throw would otherwise drop the sentinel.
         // Only the script itself sees its `$?`: record it at the end of its last block, inside a named block's braces.
         // A native success leaves `$LASTEXITCODE` at 0 through a later cmdlet failure, so a zero code defers to `$?`.
         // `exit` ends this shell, so a script with one that fits a Windows command line runs in a child.
-        "try { $__aidea = [scriptblock]::Create($__aides).Ast; $__aidee = @($__aidea.EndBlock, $__aidea.ProcessBlock, $__aidea.BeginBlock) | Where-Object { $_ } | Select-Object -First 1; if ($__aidee) { $__aides = $__aides.Insert($__aidee.Extent.EndOffset - [int](-not $__aidee.Unnamed), [char]13 + '$global:__aideok = $?' + [char]13) };\r" +
+        "try { $__platya = [scriptblock]::Create($__platys).Ast; $__platye = @($__platya.EndBlock, $__platya.ProcessBlock, $__platya.BeginBlock) | Where-Object { $_ } | Select-Object -First 1; if ($__platye) { $__platys = $__platys.Insert($__platye.Extent.EndOffset - [int](-not $__platye.Unnamed), [char]13 + '$global:__platyok = $?' + [char]13) };\r" +
           // On macOS the terminal holds a line over 1,023 bytes until the shell reads raw. PowerShell then
           // waits for a cursor reply and garbles the line when no viewer sends one, so keep each line shorter.
-          "$__aideq = $__aides -replace '[''\\u2018-\\u201b]', '$0$0'; if ($__aideq.Length -lt 10000 -and $__aidea.Find({ $args[0] -is [System.Management.Automation.Language.ExitStatementAst] }, $true)) { & (Get-Process -Id $PID).Path -EncodedCommand ([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes('$global:LASTEXITCODE = $null; try { & ([scriptblock]::Create(''' + $__aideq + ''')) } catch { $_ | Out-Host; exit 1 }; exit $(if ($LASTEXITCODE) { $LASTEXITCODE } elseif ($false -eq $global:__aideok) { 1 } else { 0 })'))) } else { & ([scriptblock]::Create($__aides)) }; $__aidec = if ($LASTEXITCODE) { $LASTEXITCODE } elseif ($false -eq $__aideok) { 1 } else { 0 } } catch { $_ | Out-Host; $__aidec = 1 }",
-        `Write-Host "${sentinel}$__aidec"`,
+          "$__platyq = $__platys -replace '[''\\u2018-\\u201b]', '$0$0'; if ($__platyq.Length -lt 10000 -and $__platya.Find({ $args[0] -is [System.Management.Automation.Language.ExitStatementAst] }, $true)) { & (Get-Process -Id $PID).Path -EncodedCommand ([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes('$global:LASTEXITCODE = $null; try { & ([scriptblock]::Create(''' + $__platyq + ''')) } catch { $_ | Out-Host; exit 1 }; exit $(if ($LASTEXITCODE) { $LASTEXITCODE } elseif ($false -eq $global:__platyok) { 1 } else { 0 })'))) } else { & ([scriptblock]::Create($__platys)) }; $__platyc = if ($LASTEXITCODE) { $LASTEXITCODE } elseif ($false -eq $__platyok) { 1 } else { 0 } } catch { $_ | Out-Host; $__platyc = 1 }",
+        `Write-Host "${sentinel}$__platyc"`,
       ].join("; ");
     }
     case "fish":
@@ -272,11 +272,11 @@ function wrapCommandForCompletion(
       // Nu resolves imports before running cd; source a file rooted in the worktree.
       return [
         "$env.LAST_EXIT_CODE = 0",
-        "let __aidef = try { mktemp --tmpdir-path $env.AIDE_WORKTREE_PATH --suffix .nu .aide-setup-XXXXXXXX } catch {|e| print -e $e.msg; null }",
-        `if $__aidef == null { $env.LAST_EXIT_CODE = 1 } else { try { [$"rm --permanent ($__aidef | to nuon)" "${escaped}"] | str join (char newline) | save --force --raw $__aidef; ^$nu.current-exe --login --commands $"cd $env.AIDE_WORKTREE_PATH; source ($__aidef | to nuon)" } catch {|e| if $e != null and $e.exit_code? == null { print -e $e.msg }; if $env.LAST_EXIT_CODE == 0 { $env.LAST_EXIT_CODE = 1 } } }`,
-        "let __aidec = $env.LAST_EXIT_CODE",
-        "try { if $__aidef != null and ($__aidef | path exists) { rm --permanent $__aidef } } catch {|e| print -e $e.msg }",
-        `print $"\\n${sentinel}($__aidec)"`,
+        "let __platyf = try { mktemp --tmpdir-path $env.PLATY_WORKTREE_PATH --suffix .nu .platy-setup-XXXXXXXX } catch {|e| print -e $e.msg; null }",
+        `if $__platyf == null { $env.LAST_EXIT_CODE = 1 } else { try { [$"rm --permanent ($__platyf | to nuon)" "${escaped}"] | str join (char newline) | save --force --raw $__platyf; ^$nu.current-exe --login --commands $"cd $env.PLATY_WORKTREE_PATH; source ($__platyf | to nuon)" } catch {|e| if $e != null and $e.exit_code? == null { print -e $e.msg }; if $env.LAST_EXIT_CODE == 0 { $env.LAST_EXIT_CODE = 1 } } }`,
+        "let __platyc = $env.LAST_EXIT_CODE",
+        "try { if $__platyf != null and ($__platyf | path exists) { rm --permanent $__platyf } } catch {|e| print -e $e.msg }",
+        `print $"\\n${sentinel}($__platyc)"`,
       ].join("; ");
     }
     case "posix":
@@ -569,7 +569,7 @@ export const make = Effect.gen(function* () {
       // Before client attachment, truecolor probes wait for terminal replies nobody can send.
       COLORTERM: "",
       // Project scripts keep the default shell; the preference is for interactive terminals only.
-      AIDE_TERMINAL_SHELL: "",
+      PLATY_TERMINAL_SHELL: "",
     };
     const observe = input.observeCompletion;
     const completionToken = observe ? (yield* random.uuidV4()).replaceAll("-", "") : null;

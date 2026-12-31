@@ -1,12 +1,12 @@
 /// <reference lib="dom" />
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_TERMINAL_ID } from "@aide/contracts/terminal";
+import { ThreadId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_TERMINAL_ID } from "@platy/contracts/terminal";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 const LINE = `echo ${"x".repeat(5_000)}`;
 
@@ -61,9 +61,9 @@ watchFile(file("start-line-editor"), { interval: 50 }, (current) => {
 test(
   "Enter submits a command pasted while the terminal is starting its line editor",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const cwd = await aide.project("demo", { "startup.mjs": PROBE });
-    const thread = await aide.thread({ project: cwd, title: "Startup paste", messages: ["hello"] });
+  async ({ platy, app, browser, screen }) => {
+    const cwd = await platy.project("demo", { "startup.mjs": PROBE });
+    const thread = await platy.thread({ project: cwd, title: "Startup paste", messages: ["hello"] });
     const withFs = <A, E>(use: (fs: FileSystem.FileSystem) => Effect.Effect<A, E>) =>
       runPromise(Effect.flatMap(FileSystem.FileSystem, use));
     const read = (name: string) =>
@@ -78,19 +78,19 @@ test(
         .pipe(Effect.andThen(fs.chmod(shell, 0o755))),
     );
     await runPromise(
-      rpcClient(AIDE_HOME, app.baseUrl ?? "").pipe(
+      rpcClient(PLATY_HOME, app.baseUrl ?? "").pipe(
         Effect.flatMap((client) =>
           client["terminal.open"]({
             threadId: ThreadId.make(thread.threadId),
             terminalId: DEFAULT_TERMINAL_ID,
             cwd,
-            env: { AIDE_TERMINAL_SHELL: shell },
+            env: { PLATY_TERMINAL_SHELL: shell },
           }),
         ),
         Effect.scoped,
       ),
     );
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const terminal = screen.getByLabel("Terminal input");
     await expect

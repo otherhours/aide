@@ -1,6 +1,6 @@
 /** Instances sharing a login directory share credits; serialize redemptions on that directory. */
-import type { ProviderConsumeResetCreditOutcome } from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ProviderConsumeResetCreditOutcome } from "@platy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@platy/contracts/server";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -25,7 +25,7 @@ export class ResetCreditCoordinator extends Context.Service<
       isSettled?: (error: E) => boolean,
     ) => Effect.Effect<ProviderConsumeResetCreditOutcome, E | PlatformError.PlatformError, R>;
   }
->()("aide/provider/resetCreditCoordinator") {}
+>()("platy/provider/resetCreditCoordinator") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

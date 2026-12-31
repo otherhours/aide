@@ -4,7 +4,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 // A raw-mode program turns on application cursor and keypad modes as ncurses keypad(TRUE) does,
 // asks for DECCKM so its reply marks when the terminal has applied them, and logs what it reads.
@@ -35,9 +35,9 @@ const KEYPAD = [
 test(
   "NumLock-off keypad navigation keys reach a terminal program",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { "keypad-probe.mjs": PROBE });
-    const thread = await aide.thread({ project, title: "Keypad", messages: ["hello"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo", { "keypad-probe.mjs": PROBE });
+    const thread = await platy.thread({ project, title: "Keypad", messages: ["hello"] });
     const read = (file: string) =>
       runPromise(
         Effect.gen(function* () {
@@ -45,7 +45,7 @@ test(
           return yield* fs.readFileString(`${project}/${file}`);
         }).pipe(Effect.orElseSucceed(() => "")),
       );
-    await aide.open(thread);
+    await platy.open(thread);
 
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const terminal = screen.getByLabel("Terminal input");

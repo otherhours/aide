@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { splitFilePathPosition } from "@aide/shared/fileLinks";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { splitFilePathPosition } from "@platy/shared/fileLinks";
 import { type M, msg } from "gt-react";
 
 import type { MarkdownFileLinkMeta } from "../../markdown-links";

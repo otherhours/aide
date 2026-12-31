@@ -1,7 +1,7 @@
 import * as Schema from "effect/Schema";
 import { readLocalStorageValue, useLocalStorage } from "./useLocalStorage";
 
-const RESIZE_IMAGE_ATTACHMENTS_KEY = "aide.resizeImageAttachments";
+const RESIZE_IMAGE_ATTACHMENTS_KEY = "platy.resizeImageAttachments";
 export const DEFAULT_RESIZE_IMAGE_ATTACHMENTS = true;
 
 export function readResizeImageAttachments(): boolean {

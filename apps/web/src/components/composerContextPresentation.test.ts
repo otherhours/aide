@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
-import { ComposerContextId } from "@aide/contracts/composerContext";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ChatAttachmentId } from "@platy/contracts/chatAttachment";
+import { ComposerContextId } from "@platy/contracts/composerContext";
 import { describe, expect, it } from "vite-plus/test";
 
 import { composerFileNeedsReattach } from "~/composerDraftStore";

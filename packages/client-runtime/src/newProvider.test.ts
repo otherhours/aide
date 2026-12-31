@@ -1,13 +1,13 @@
-import type { AcpRegistrySearchAgent } from "@aide/contracts/acpRegistry";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AcpRegistrySearchAgent } from "@platy/contracts/acpRegistry";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   ProviderDriverKind,
   type ProviderInstanceConfig,
   ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import type { ServerProvider } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+} from "@platy/contracts/providerInstance";
+import { SecretProviderId } from "@platy/contracts/secretReference";
+import type { ServerProvider } from "@platy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { mSource } from "gt-i18n";

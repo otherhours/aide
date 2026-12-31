@@ -1,18 +1,18 @@
-import { CommandId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, type ThreadId } from "@platy/contracts/baseSchemas";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import type { PullRequestSummary } from "@aide/contracts/pullRequest";
+} from "@platy/contracts/orchestrationV2";
+import type { PullRequestSummary } from "@platy/contracts/pullRequest";
 import type {
   ThreadPullRequestKey,
   ThreadPullRequestLink,
   ThreadPullRequestSnapshot,
   ThreadPullRequestStack,
-} from "@aide/contracts/threadPullRequest";
-import { canonicalizeGitCafePullRequestUrl } from "@aide/source-control-definitions/registry";
-import { makeDrainableWorker } from "@aide/shared/DrainableWorker";
-import * as KeyedLock from "@aide/shared/KeyedLock";
+} from "@platy/contracts/threadPullRequest";
+import { canonicalizeGitCafePullRequestUrl } from "@platy/source-control-definitions/registry";
+import { makeDrainableWorker } from "@platy/shared/DrainableWorker";
+import * as KeyedLock from "@platy/shared/KeyedLock";
 import {
   threadPullRequestKeyOf,
   normalizeThreadPullRequestKey,
@@ -37,7 +37,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import * as GitManager from "../git/GitManager.ts";
-import { PullRequestProviderError } from "@aide/source-control-core/server/PullRequestProvider";
+import { PullRequestProviderError } from "@platy/source-control-core/server/PullRequestProvider";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import { forkParked } from "../serverActivation.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
@@ -517,7 +517,7 @@ export class PullRequestSyncReactor extends Context.Service<
     /** Forces reread on the next sweep, including terminal snapshots; rate-limited hosts wait until the pause ends. */
     readonly requestSync: (key: ThreadPullRequestKey) => Effect.Effect<void>;
   }
->()("aide/orchestration-v2/PullRequestSyncReactor") {}
+>()("platy/orchestration-v2/PullRequestSyncReactor") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

@@ -1,4 +1,4 @@
-import { type TimestampFormat } from "@aide/contracts/settings";
+import { type TimestampFormat } from "@platy/contracts/settings";
 import { mSource, getLocale, msg } from "gt-react";
 
 import { DEFAULT_LOCALE } from "./i18n/locales";

@@ -5,16 +5,16 @@ import {
   RunAttemptId,
   RunId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2ProviderThread,
   type ProviderReplayTranscript,
   ProviderReplayEntry,
-} from "@aide/contracts/orchestrationV2";
-import { type ProviderInstanceId, ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { type ProviderInstanceId, ProviderDriverKind } from "@platy/contracts/providerInstance";
 import type * as DateTime from "effect/DateTime";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -24,9 +24,9 @@ import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import type { ProviderReplayGate } from "@aide/provider-testing/replayGate";
-import { ACP_PROTOCOL, type AcpAdapterRuntimeInput } from "@aide/provider-acp/server/adapter";
+import * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+import type { ProviderReplayGate } from "@platy/provider-testing/replayGate";
+import { ACP_PROTOCOL, type AcpAdapterRuntimeInput } from "@platy/provider-acp/server/adapter";
 
 export const AcpReplayTranscript = Schema.Struct({
   provider: ProviderDriverKind,
@@ -226,9 +226,9 @@ export function makeAcpReplayRuntime(input: {
             cwd: runtimeInput.cwd,
             env: {
               ...process.env,
-              AIDE_ACP_REPLAY_TRANSCRIPT_PATH: transcriptPath,
-              AIDE_ACP_REPLAY_STATUS_PATH: input.statusPath,
-              AIDE_ACP_REPLAY_WORKSPACE: runtimeInput.cwd,
+              PLATY_ACP_REPLAY_TRANSCRIPT_PATH: transcriptPath,
+              PLATY_ACP_REPLAY_STATUS_PATH: input.statusPath,
+              PLATY_ACP_REPLAY_WORKSPACE: runtimeInput.cwd,
             },
           },
           authMethodId: "replay",

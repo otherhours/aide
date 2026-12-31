@@ -1,9 +1,9 @@
-import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
 import {
   SourceControlProviderKind,
   SourceControlProviderError,
   type ChangeRequest,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -15,11 +15,11 @@ import {
   providerAuth,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@aide/source-control-core/server/discovery";
-import { randomUuidV4 } from "@aide/provider-core/server/randomUuid";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
-import { isSshRemoteUrl } from "@aide/shared/sourceControl";
+} from "@platy/source-control-core/server/discovery";
+import { randomUuidV4 } from "@platy/provider-core/server/randomUuid";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@platy/source-control-core/server/SourceControlProvider";
+import { isSshRemoteUrl } from "@platy/shared/sourceControl";
 import { parsePullRequestUrl } from "../shared/definition.ts";
 
 import * as GitCafeApi from "./GitCafeApi.ts";

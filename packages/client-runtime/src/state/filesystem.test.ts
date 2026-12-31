@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@aide/contracts/auth";
+import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@platy/contracts/auth";
 
 import {
   createBrowseNavigationCoordinator,
@@ -60,10 +60,10 @@ describe("filesystem read access", () => {
 
 describe("filesystem browse model", () => {
   it("derives the browse target and navigation state", () => {
-    expect(getFilesystemBrowsePath("~/projects/aide")).toEqual({
+    expect(getFilesystemBrowsePath("~/projects/platy")).toEqual({
       isBrowsing: true,
       directoryPath: "~/projects/",
-      filterQuery: "aide",
+      filterQuery: "platy",
       parentPath: "~/",
       canBrowseUp: true,
     });
@@ -104,8 +104,8 @@ describe("filesystem browse model", () => {
     });
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
-    expect(getFilesystemBrowseTabCompletion([entry("aide"), entry("my-aide")], "aide")).toEqual({
-      name: "aide",
+    expect(getFilesystemBrowseTabCompletion([entry("platy"), entry("my-platy")], "platy")).toEqual({
+      name: "platy",
       isComplete: true,
     });
     expect(
@@ -114,7 +114,7 @@ describe("filesystem browse model", () => {
         "op",
       ),
     ).toEqual({ name: "Open", isComplete: false });
-    expect(getFilesystemBrowseTabCompletion([entry("aide")], "tcd")).toBeNull();
+    expect(getFilesystemBrowseTabCompletion([entry("platy")], "tcd")).toBeNull();
     // A decomposed and a composed name share their composed prefix.
     expect(
       getFilesystemBrowseTabCompletion([entry("e\u0301clair"), entry("\u00e9cole")], "\u00e9"),
@@ -201,7 +201,7 @@ describe("browse navigation", () => {
 });
 
 describe("browse entry filtering", () => {
-  const entries = ["my-aide", "aide", "cotton", "AideCode-old", ".aide", "docs"].map((name) => ({
+  const entries = ["my-platy", "platy", "cotton", "PlatyCode-old", ".platy", "docs"].map((name) => ({
     name,
     fullPath: `~/code/${name}`,
   }));
@@ -209,9 +209,9 @@ describe("browse entry filtering", () => {
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 
   it("matches substrings and subsequences, best match first", () => {
-    expect(names("ide")).toEqual(["aide", "AideCode-old", "my-aide"]);
-    expect(names("aid")).toEqual(["aide", "AideCode-old", "my-aide"]);
-    expect(names("ade")).toEqual(["aide", "AideCode-old", "my-aide"]);
+    expect(names("ide")).toEqual(["platy", "PlatyCode-old", "my-platy"]);
+    expect(names("aid")).toEqual(["platy", "PlatyCode-old", "my-platy"]);
+    expect(names("ade")).toEqual(["platy", "PlatyCode-old", "my-platy"]);
     expect(names("xyz")).toEqual([]);
   });
 

@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderSessionId } from "@aide/contracts/baseSchemas";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import { ProviderSessionId } from "@platy/contracts/baseSchemas";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
 

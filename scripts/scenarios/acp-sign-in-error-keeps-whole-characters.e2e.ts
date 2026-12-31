@@ -1,10 +1,10 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 const DETAIL = "Could not reach the demo sign-in server.";
 // The key emoji straddles the 500-unit limit on the agent's diagnostic.
@@ -32,13 +32,13 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "ACP sign-in errors keep whole characters when shortened",
   WEB,
-  async ({ aide, app, screen }) => {
+  async ({ platy, app, screen }) => {
     const instanceId = ProviderInstanceId.make("demo-sign-in-agent");
-    const project = await aide.project("demo", { "sign-in-agent.mjs": ACP });
+    const project = await platy.project("demo", { "sign-in-agent.mjs": ACP });
     await runPromise(
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {},
           providerInstanceMutation: {
@@ -60,7 +60,7 @@ test(
     );
 
     try {
-      await aide.open(`/settings/providers?instanceId=${instanceId}`);
+      await platy.open(`/settings/providers?instanceId=${instanceId}`);
       await screen.getByRole("button", "Sign in", { exact: true }).tap();
       const failure = screen.getByText(
         /^The ACP agent could not complete sign-in\. Could not reach the demo sign-in server\./,
@@ -76,7 +76,7 @@ test(
     } finally {
       await runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(PLATY_HOME, app.baseUrl ?? "");
           yield* client["server.updateSettings"]({
             patch: {},
             providerInstanceMutation: { operation: "remove", instanceId },

@@ -1,4 +1,4 @@
-import type { EnvironmentTheme } from "@aide/contracts/server";
+import type { EnvironmentTheme } from "@platy/contracts/server";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 const publishedThemes = vi.hoisted(() => ({

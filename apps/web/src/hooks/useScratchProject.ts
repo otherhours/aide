@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { RegistryContext } from "@effect/atom-react";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { availableScratchWorkspaceRoot } from "@aide/client-runtime/operations/projects";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import { availableScratchWorkspaceRoot } from "@platy/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { getMessages, msg } from "gt-react";
 import { useContext } from "react";

@@ -1,9 +1,9 @@
-import { isProviderInstallActive } from "@aide/client-runtime/provider-install";
+import { isProviderInstallActive } from "@platy/client-runtime/provider-install";
 import type {
   ChatGptHandoffState,
   ProviderAuthState,
   ProviderInstallState,
-} from "@aide/contracts/providerSetup";
+} from "@platy/contracts/providerSetup";
 
 /**
  * Whether the `started` install left a usable runtime; `undefined` until settled.

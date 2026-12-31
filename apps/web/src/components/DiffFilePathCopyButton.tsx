@@ -1,4 +1,4 @@
-import { formatFilePathForClipboard } from "@aide/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@platy/client-runtime/media-actions";
 import { useMessages, useGT } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useRef } from "react";

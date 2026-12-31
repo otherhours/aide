@@ -1,8 +1,8 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { safeDecodeURIComponent } from "@aide/shared/markdownLinks";
-import { isNetworkPath } from "@aide/shared/path";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { safeDecodeURIComponent } from "@platy/shared/markdownLinks";
+import { isNetworkPath } from "@platy/shared/path";
 import {
   clampHtmlRenderHeight,
   HTML_RENDER_COLUMN_WIDTH,
@@ -13,12 +13,12 @@ import {
   htmlRenderThemeFragment,
   injectHtmlRenderBootstrap,
   type HtmlRenderReference,
-} from "@aide/shared/htmlRender";
+} from "@platy/shared/htmlRender";
 import {
-  AIDE_CODE_DARK_THEME_COLORS,
-  AIDE_CODE_LIGHT_THEME_COLORS,
+  PLATY_CODE_DARK_THEME_COLORS,
+  PLATY_CODE_LIGHT_THEME_COLORS,
   type ThemeAppearance,
-} from "@aide/shared/themePalettes";
+} from "@platy/shared/themePalettes";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -264,7 +264,7 @@ export class HtmlRender extends Context.Service<
       | HeadlessChrome.HtmlRenderBrowserError
     >;
   }
->()("aide/htmlRender/HtmlRender") {}
+>()("platy/htmlRender/HtmlRender") {}
 
 const IMAGE_MIME_TYPES: Record<string, string> = {
   png: "image/png",
@@ -555,7 +555,7 @@ const MEASURE_WIDTHS = [
 ];
 
 const MEASURE_FRAGMENT = htmlRenderThemeFragment(
-  htmlRenderTheme(AIDE_CODE_DARK_THEME_COLORS, "dark", HTML_RENDER_MEASURE_FONTS),
+  htmlRenderTheme(PLATY_CODE_DARK_THEME_COLORS, "dark", HTML_RENDER_MEASURE_FONTS),
 );
 
 const make = Effect.gen(function* () {
@@ -810,7 +810,7 @@ const make = Effect.gen(function* () {
     const inlined = yield* inline(source, input.localImages);
     const executable = yield* previewBrowser.executable;
     const baseTheme = htmlRenderTheme(
-      appearance === "light" ? AIDE_CODE_LIGHT_THEME_COLORS : AIDE_CODE_DARK_THEME_COLORS,
+      appearance === "light" ? PLATY_CODE_LIGHT_THEME_COLORS : PLATY_CODE_DARK_THEME_COLORS,
       appearance,
       HTML_RENDER_MEASURE_FONTS,
     );

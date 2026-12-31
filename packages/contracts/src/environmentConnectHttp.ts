@@ -113,7 +113,7 @@ export const EnvironmentConnectHealthEndpoint = HttpApiEndpoint.post(
 );
 
 export const EnvironmentConnectMintCredentialEndpoint = HttpApiEndpoint.post(
-  "aideMintCredential",
+  "platyMintCredential",
   "/api/remote-relay/mint-credential",
   {
     payload: RelayCloudMintCredentialRequest,

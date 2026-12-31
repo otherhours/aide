@@ -1,7 +1,7 @@
-import { serviceTierSpeed } from "@aide/client-runtime/model-traits";
-import type { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { getProviderOptionCurrentValue } from "@aide/shared/model";
+import { serviceTierSpeed } from "@platy/client-runtime/model-traits";
+import type { ProviderOptionDescriptor } from "@platy/contracts/model";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import { getProviderOptionCurrentValue } from "@platy/shared/model";
 import { mSource, msg, T } from "gt-react";
 import { ZapIcon } from "lucide-react";
 import type { MessageResolver } from "~/i18n/messages";

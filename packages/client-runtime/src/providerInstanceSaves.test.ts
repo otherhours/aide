@@ -1,4 +1,4 @@
-import { ProviderDriverKind, type ProviderInstanceConfig } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, type ProviderInstanceConfig } from "@platy/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

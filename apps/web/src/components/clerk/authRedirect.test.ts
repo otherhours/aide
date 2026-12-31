@@ -6,12 +6,12 @@ describe("resolveClerkSignInProps", () => {
   it("removes a Clerk virtual pathname and callback params while preserving the desktop route", () => {
     expect(
       resolveClerkSignInProps(
-        "aide://app/CLERK-ROUTER/VIRTUAL/sign-up?__clerk_status=complete#/settings/connections",
+        "platy://app/CLERK-ROUTER/VIRTUAL/sign-up?__clerk_status=complete#/settings/connections",
         true,
       ),
     ).toEqual({
-      forceRedirectUrl: "aide://app/#/settings/connections",
-      signUpForceRedirectUrl: "aide://app/#/settings/connections",
+      forceRedirectUrl: "platy://app/#/settings/connections",
+      signUpForceRedirectUrl: "platy://app/#/settings/connections",
     });
   });
 });

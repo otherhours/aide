@@ -1,4 +1,4 @@
-import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@aide/contracts/model";
+import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@platy/contracts/model";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 export interface AcpSessionMode {
@@ -66,10 +66,10 @@ export function parseSessionModeState(
   };
 }
 
-export const ACP_SESSION_MODE_OPTION_ID = "_aide/session-mode";
+export const ACP_SESSION_MODE_OPTION_ID = "_platy/session-mode";
 
-/** Encodes a valid empty ACP choice as a non-empty aide ID; map back before applying. */
-export const ACP_EMPTY_OPTION_VALUE = "_aide/empty";
+/** Encodes a valid empty ACP choice as a non-empty platy ID; map back before applying. */
+export const ACP_EMPTY_OPTION_VALUE = "_platy/empty";
 
 const MAX_OPTION_DESCRIPTORS = 16;
 const MAX_OPTION_CHOICES = 64;
@@ -84,7 +84,7 @@ const boundedOpaqueValue = (value: string, maximumLength: number): string | unde
 
 // Longer than MAX_TEXT_LENGTH, so no advertised value is ever offered under this ID.
 export const ACP_LITERAL_EMPTY_OPTION_VALUE = `${ACP_EMPTY_OPTION_VALUE}/`.padEnd(257, "_");
-/** The aide choice ID for an ACP select value, or undefined when aide cannot offer it. */
+/** The platy choice ID for an ACP select value, or undefined when platy cannot offer it. */
 export const acpChoiceId = (value: string): string | undefined =>
   value === ""
     ? ACP_EMPTY_OPTION_VALUE
@@ -162,7 +162,7 @@ export function acpProviderOptionDescriptors(input: {
   let hasModeCategory = false;
 
   for (const option of input.configOptions ?? []) {
-    // Model and collaboration_mode choices use aide model and interaction controls.
+    // Model and collaboration_mode choices use platy model and interaction controls.
     if (option.category === "model" || option.category === "collaboration_mode") {
       continue;
     }

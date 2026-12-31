@@ -4,16 +4,16 @@ import {
   HTML_RENDER_SELECTION_SCRIPT,
   injectHtmlRenderBootstrap,
   readFilePreviewScroll,
-} from "@aide/shared/htmlRender";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+} from "@platy/shared/htmlRender";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { cdp, page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 import { OwnerWindowContext } from "~/lib/ownerWindow";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+import { DEFAULT_CLIENT_SETTINGS } from "@platy/contracts/settings";
 import { __setClientSettingsForTests } from "~/hooks/useSettings";
 import { render } from "../../../test/render";
 
@@ -34,7 +34,7 @@ vi.mock("~/lib/openIssueLink", () => ({ useOpenIssueLink: () => links.openIssueL
 vi.mock(import("~/state/server"), async (original) => {
   const actual = await original();
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@aide/shared/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@platy/shared/keybindings");
   const keybindings = compileResolvedKeybindingsConfig([
     { key: "ctrl+shift+u", command: "chat.citeSelection" },
     { key: "mod+shift+]", command: "thread.next" },
@@ -295,7 +295,7 @@ describe("HtmlRenderDocument", () => {
   });
 
   it("opens a clicked issue link beside the thread, as chat Markdown does", async () => {
-    const issueUrl = "https://github.com/otherhours/aide/issues/41939";
+    const issueUrl = "https://github.com/otherhours/platy/issues/41939";
     const html = injectHtmlRenderBootstrap(
       `<!doctype html><html><body><a href="${issueUrl}">Issue #41939</a></body></html>`,
     );
@@ -320,7 +320,7 @@ describe("HtmlRenderDocument", () => {
 
   it("cancels a clicked thread link so the frame does not navigate away from the report", async () => {
     const html = injectHtmlRenderBootstrap(`<!doctype html><html><body>
-      <a href="aide-thread://v2/environment/thread">Open owner</a>
+      <a href="platy-thread://v2/environment/thread">Open owner</a>
       <script>
         document.addEventListener("click", (event) => {
           parent.postMessage({ linkClick: true, cancelled: event.defaultPrevented }, "*");

@@ -1,15 +1,15 @@
-import { type AuthEnvironmentScope, AuthStandardClientScopes } from "@aide/contracts/auth";
-import { PortSchema } from "@aide/contracts/baseSchemas";
+import { type AuthEnvironmentScope, AuthStandardClientScopes } from "@platy/contracts/auth";
+import { PortSchema } from "@platy/contracts/baseSchemas";
 import {
   ExecutionEnvironmentDescriptor,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@aide/contracts/environment";
-import { resolveWorktreeAideHome } from "@aide/shared/devHome";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { formatHostForUrl, isWildcardHost } from "@aide/shared/hostClassification";
-import { DEFAULT_SIGNAL_EXPORT } from "@aide/shared/observability";
-import { buildPairingAppLink } from "@aide/shared/remote";
-import * as OtelEnvironment from "@aide/shared/otelEnvironment";
+} from "@platy/contracts/environment";
+import { resolveWorktreePlatyHome } from "@platy/shared/devHome";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { formatHostForUrl, isWildcardHost } from "@platy/shared/hostClassification";
+import { DEFAULT_SIGNAL_EXPORT } from "@platy/shared/observability";
+import { buildPairingAppLink } from "@platy/shared/remote";
+import * as OtelEnvironment from "@platy/shared/otelEnvironment";
 import {
   buildTailscaleHttpsBaseUrl,
   DEFAULT_TAILSCALE_SERVE_PORT,
@@ -17,7 +17,7 @@ import {
   readTailscaleServeRootHolder,
   readTailscaleServePortIsShareable,
   readTailscaleStatus,
-} from "@aide/tailscale";
+} from "@platy/tailscale";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -55,7 +55,7 @@ import { authScopesFlag } from "./authScopes.ts";
 import { baseDirFlag, TtlFromString } from "./config.ts";
 import { hostShellWord, resolveHostCliCommand, resolveHostCliHint } from "./invocation.ts";
 
-const WELL_KNOWN_ENVIRONMENT_PATH = "/.well-known/aide/environment";
+const WELL_KNOWN_ENVIRONMENT_PATH = "/.well-known/platy/environment";
 const PAIR_PROBE_TIMEOUT = Duration.millis(2_500);
 // Tailscale's first HTTPS request may take seconds to provision a certificate.
 const TAILSCALE_PROBE_ATTEMPTS = 5;
@@ -77,7 +77,7 @@ export class NoRunningServerError extends Schema.TaggedError<NoRunningServerErro
 ) {
   override get message(): string {
     return [
-      "No running aide server found.",
+      "No running platy server found.",
       ...this.checkedStatePaths.map((statePath) => `  checked ${statePath}`),
       ...(this.inLinkedWorktree
         ? ["In a linked worktree, pass --base-dir to pair with a server outside it."]
@@ -101,7 +101,7 @@ export class IncompatibleServerProtocolError extends Schema.TaggedError<Incompat
 ) {
   override get message(): string {
     return [
-      `The running aide server (${this.serverVersion}) speaks orchestration protocol ${String(this.serverProtocolVersion)}, but this CLI speaks protocol ${String(ORCHESTRATION_PROTOCOL_VERSION)}.`,
+      `The running platy server (${this.serverVersion}) speaks orchestration protocol ${String(this.serverProtocolVersion)}, but this CLI speaks protocol ${String(ORCHESTRATION_PROTOCOL_VERSION)}.`,
       `Pair with the matching CLI instead: \`${this.pairCommand}\`.`,
     ].join("\n");
   }
@@ -164,7 +164,7 @@ export class ServesOtherEnvironmentError extends Schema.TaggedError<ServesOtherE
   { servePort: Schema.Number },
 ) {
   override get message(): string {
-    return `Tailscale Serve on HTTPS port ${String(this.servePort)} already fronts a different aide server. Pass --tailscale-serve-port to publish this one on another port.`;
+    return `Tailscale Serve on HTTPS port ${String(this.servePort)} already fronts a different platy server. Pass --tailscale-serve-port to publish this one on another port.`;
   }
 
   override get [CliError.userMessage]() {
@@ -212,7 +212,7 @@ export class ServePortOccupiedError extends Schema.TaggedError<ServePortOccupied
   { servePort: Schema.Number },
 ) {
   override get message(): string {
-    return `HTTPS port ${String(this.servePort)} on the tailnet already serves something that is not a aide server. Pass --tailscale-serve-port to publish this one on another port.`;
+    return `HTTPS port ${String(this.servePort)} on the tailnet already serves something that is not a platy server. Pass --tailscale-serve-port to publish this one on another port.`;
   }
 
   override get [CliError.userMessage]() {
@@ -290,7 +290,7 @@ type EnvironmentProbeResult =
   | { readonly _tag: "descriptor"; readonly descriptor: ExecutionEnvironmentDescriptor }
   | { readonly _tag: "unreachable" }
   | { readonly _tag: "path-not-mounted" }
-  | { readonly _tag: "not-a-aide-server" };
+  | { readonly _tag: "not-a-platy-server" };
 
 // Tailscale Serve's reply for a path without a handler. It is Go's stock one, so other servers send it too.
 const GO_NOT_FOUND_BODY = "404 page not found\n";
@@ -317,12 +317,12 @@ const probeEnvironmentDescriptor: (
         Effect.orElseSucceed(() => ""),
       );
       return {
-        _tag: body === GO_NOT_FOUND_BODY ? "path-not-mounted" : "not-a-aide-server",
+        _tag: body === GO_NOT_FOUND_BODY ? "path-not-mounted" : "not-a-platy-server",
       } as const;
     }
     const descriptor = yield* HttpClientResponse.filterStatusOk(response).pipe(
       Effect.flatMap(HttpClientResponse.schemaBodyJson(ExecutionEnvironmentDescriptor)),
-      Effect.mapError(() => ({ _tag: "not-a-aide-server" }) as const),
+      Effect.mapError(() => ({ _tag: "not-a-platy-server" }) as const),
     );
     return { _tag: "descriptor", descriptor } as const;
   },
@@ -346,15 +346,15 @@ const discoverPairTarget = Effect.fn("pair.discoverPairTarget")(function* (
     bases.push(yield* resolveBaseDir(explicitBaseDir));
   } else {
     // Same precedence as dev-runner: inside a linked worktree only its own
-    // `.aide` counts. Minting opens the target database with this checkout's
+    // `.platy` counts. Minting opens the target database with this checkout's
     // migrations, so falling back to the shared home could migrate the live
     // install with unreleased schema.
-    const worktreeHome = yield* resolveWorktreeAideHome(yield* HostProcess.WorkingDirectory);
+    const worktreeHome = yield* resolveWorktreePlatyHome(yield* HostProcess.WorkingDirectory);
     if (worktreeHome !== undefined) {
       bases.push(worktreeHome);
       inLinkedWorktree = true;
     } else {
-      const envHome = yield* Config.String("AIDE_HOME").pipe(Config.option);
+      const envHome = yield* Config.String("PLATY_HOME").pipe(Config.option);
       bases.push(yield* resolveBaseDir(Option.getOrUndefined(envHome)));
     }
   }
@@ -494,7 +494,7 @@ const resolveTailscalePairingBase = Effect.fn("pair.resolveTailscalePairingBase"
         return { baseUrl, notes };
       }
     }
-    if (existing._tag === "not-a-aide-server") {
+    if (existing._tag === "not-a-platy-server") {
       return yield* new ServePortOccupiedError({ servePort: input.servePort });
     }
     // A listener the Serve config does not show may have sent the 404, and publishing would hide it.
@@ -569,7 +569,7 @@ const mintPairingLink = Effect.fn("pair.mintPairingLink")(function* (input: {
     return yield* environmentAuth.createPairingLink({
       scopes: input.scopes,
       subject: "one-time-token",
-      label: Option.getOrElse(input.label, () => "aide pair"),
+      label: Option.getOrElse(input.label, () => "platy pair"),
       ...(Option.isSome(input.ttl) ? { ttl: input.ttl.value } : {}),
     });
   }).pipe(
@@ -617,7 +617,7 @@ export const pairCommand = Command.make("pair", {
   tailscaleServePort: tailscaleServePortFlag,
 }).pipe(
   Command.withDescription(
-    "Mint a pairing token for a running aide server and print it as a QR code.",
+    "Mint a pairing token for a running platy server and print it as a QR code.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -639,7 +639,7 @@ export const pairCommand = Command.make("pair", {
         return yield* new IncompatibleServerProtocolError({
           serverVersion: target.descriptor.serverVersion,
           serverProtocolVersion,
-          pairCommand: `npx aide@${target.descriptor.serverVersion} pair${baseDirArgs}`,
+          pairCommand: `npx platy@${target.descriptor.serverVersion} pair${baseDirArgs}`,
         });
       }
 

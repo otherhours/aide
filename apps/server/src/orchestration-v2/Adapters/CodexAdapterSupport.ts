@@ -1,19 +1,19 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ProviderCapabilities,
   OrchestrationV2ProviderSession,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { CodexSettings } from "@aide/contracts/settings";
-import type * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import type * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { AgentScope } from "@aide/shared/AgentScope";
+} from "@platy/contracts/providerInstance";
+import type { CodexSettings } from "@platy/contracts/settings";
+import type * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import type * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import { AgentScope } from "@platy/shared/AgentScope";
 import type * as CodexClient from "effect-codex-app-server/client";
 import * as Context from "effect/Context";
 import type * as Digest from "effect/crypto/Digest";
@@ -157,7 +157,7 @@ export interface CodexAppServerClientFactoryShape {
 export class CodexAppServerClientFactory extends Context.Service<
   CodexAppServerClientFactory,
   CodexAppServerClientFactoryShape
->()("aide/orchestration-v2/Adapters/CodexAdapterSupport/CodexAppServerClientFactory") {}
+>()("platy/orchestration-v2/Adapters/CodexAdapterSupport/CodexAppServerClientFactory") {}
 
 export type CodexAdapterDriverEnv =
   | CodexAppServerClientFactory

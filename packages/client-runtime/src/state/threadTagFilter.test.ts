@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { threadKey } from "./entities.ts";

@@ -3,8 +3,8 @@ import {
   isLocalEditorFileUrl,
   REMOTE_CAPABLE_EDITOR_IDS,
   remoteSchemeForEditor,
-} from "@aide/contracts/editor";
-import type { SystemSettingsPane } from "@aide/contracts/ipc";
+} from "@platy/contracts/editor";
+import type { SystemSettingsPane } from "@platy/contracts/ipc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -21,7 +21,7 @@ const REMOTE_EDITOR_PROTOCOLS = new Set(
   }),
 );
 
-// "Use aide in another app" opens these apps (apps/web/src/components/mcp/mcpApps.ts). Match
+// "Use platy in another app" opens these apps (apps/web/src/components/mcp/mcpApps.ts). Match
 // each exact link shape the wizard sends, never a whole scheme.
 const isAppLaunchUrl = (url: URL) =>
   url.protocol === "grokbot:" &&
@@ -81,7 +81,7 @@ export class ElectronShell extends Context.Service<
     readonly copyText: (text: string) => Effect.Effect<void>;
     readonly showItemInFolder: (path: string) => Effect.Effect<void>;
   }
->()("@aide/desktop/electron/ElectronShell") {}
+>()("@platy/desktop/electron/ElectronShell") {}
 
 /** @public */
 export const make = ElectronShell.of({

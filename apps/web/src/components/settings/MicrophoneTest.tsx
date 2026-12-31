@@ -1,6 +1,6 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { errorDisplayMessage } from "@platy/client-runtime/errors";
 
-import { MICROPHONE_PERMISSION_ERROR } from "@aide/client-runtime/voice-input";
+import { MICROPHONE_PERMISSION_ERROR } from "@platy/client-runtime/voice-input";
 import { MicIcon, PauseIcon, PlayIcon, RotateCcwIcon, SquareIcon, XIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useEffect, useRef, useState } from "react";
@@ -71,7 +71,7 @@ export function MicrophoneTest({
     setRecording(null);
     setPhase("idle");
   };
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- releases the microphone and the recording's object URL on unmount
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- releases the microphone and the recording's object URL on unmount
   useEffect(
     () => () => {
       releaseCapture();
@@ -156,7 +156,7 @@ export function MicrophoneTest({
       current.context = context;
       await context.audioWorklet.addModule(workletUrl);
       if (capture.current !== current) return;
-      const worklet = new AudioWorkletNode(context, "aide-pcm-capture", {
+      const worklet = new AudioWorkletNode(context, "platy-pcm-capture", {
         channelCount: 1,
         processorOptions: { meterOnly: true },
       });

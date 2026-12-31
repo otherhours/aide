@@ -5,13 +5,13 @@ import {
   ProviderThreadId,
   ProviderTurnId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { TextGenerationError } from "@aide/contracts/git";
+} from "@platy/contracts/baseSchemas";
+import { TextGenerationError } from "@platy/contracts/git";
 import type {
   OrchestrationV2ProviderCapabilities,
   OrchestrationV2ProviderThread,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -29,7 +29,7 @@ import { turnScopedSelectionTransition } from "./selectionTransition.ts";
 import type { ProviderTextGeneration } from "./textGeneration.ts";
 
 class TestDependency extends Context.Service<TestDependency, { readonly label: string }>()(
-  "@aide/provider-core/server/lazyAdapter.test/TestDependency",
+  "@platy/provider-core/server/lazyAdapter.test/TestDependency",
 ) {}
 
 const DRIVER = ProviderDriverKind.make("codex");

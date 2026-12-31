@@ -1,19 +1,19 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Quoted thread search finds an acronym before an accented title word",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("demo");
     const composed = "Open APIÉditeur";
     const decomposed = "Open APIE\u0301diteur";
     const shouted = "Open APIE\u0301DITEUR";
-    await aide.thread({ project, title: shouted, messages: ["Start"] });
-    await aide.thread({ project, title: decomposed, messages: ["Start"] });
-    const thread = await aide.thread({ project, title: composed, messages: ["Start"] });
-    await aide.open(thread);
+    await platy.thread({ project, title: shouted, messages: ["Start"] });
+    await platy.thread({ project, title: decomposed, messages: ["Start"] });
+    const thread = await platy.thread({ project, title: composed, messages: ["Start"] });
+    await platy.open(thread);
 
     await screen.getByRole("combobox", "Search threads").fill('"open api"');
     const results = screen.getByRole("listbox", "Thread search results");

@@ -1,4 +1,4 @@
-import { isZipError } from "@aide/client-runtime/zip/error";
+import { isZipError } from "@platy/client-runtime/zip/error";
 import * as Schema from "effect/Schema";
 import type { PreviewFailureCode } from "./previewFailureMessages";
 

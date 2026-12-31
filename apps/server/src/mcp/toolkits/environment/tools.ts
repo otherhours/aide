@@ -1,17 +1,17 @@
-import { McpServerName } from "@aide/contracts/agentTools";
-import { ProjectId, SecretRef, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
+import { McpServerName } from "@platy/contracts/agentTools";
+import { ProjectId, SecretRef, TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
+import { ExecutionEnvironmentDescriptor } from "@platy/contracts/environment";
 import {
   OrchestratorMcpEnvironmentTarget,
   OrchestratorMcpFailure,
-} from "@aide/contracts/orchestratorMcp";
-import { HostPressureLevel } from "@aide/contracts/resourceTelemetry";
+} from "@platy/contracts/orchestratorMcp";
+import { HostPressureLevel } from "@platy/contracts/resourceTelemetry";
 import {
   BackgroundActivityProfile,
   BackgroundActivityProfileSelection,
   ServerSettings,
   ServerSettingsPatch,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import * as Schema from "effect/Schema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
@@ -67,7 +67,7 @@ const Machine = Schema.Struct({
   memoryTotalGb: Schema.Number,
   diskFreeGb: Schema.NullOr(Schema.Number),
 });
-const EnvironmentReadTool = Tool.make("aide_environment_read", {
+const EnvironmentReadTool = Tool.make("platy_environment_read", {
   ...shared,
   description:
     "Read this server's identity, preferences and current machine load. To pick the least loaded machine, read each linked environment and compare `machine`. Providers and models: `orchestrator_capabilities`.",
@@ -84,7 +84,7 @@ const EnvironmentReadTool = Tool.make("aide_environment_read", {
 })
   .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false);
-const EnvironmentPreferencesTool = Tool.make("aide_environment_preferences_update", {
+const EnvironmentPreferencesTool = Tool.make("platy_environment_preferences_update", {
   ...shared,
   description:
     "Update environment preferences. Live full-access or default caller only. Omitted fields stay; `''` clears.",
@@ -126,7 +126,7 @@ const mcpShared = {
   ...shared,
   dependencies: [...shared.dependencies, SecretRequests.SecretRequests, Project.ProjectService],
 };
-const McpServersReadTool = Tool.make("aide_mcp_servers_read", {
+const McpServersReadTool = Tool.make("platy_mcp_servers_read", {
   ...mcpShared,
   description:
     "List the environment's MCP servers, or with `projectId` that project's own. A secret shows as `{ stored }`.",
@@ -140,7 +140,7 @@ const McpServersReadTool = Tool.make("aide_mcp_servers_read", {
 })
   .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false);
-const McpServerUpdateTool = Tool.make("aide_mcp_server_update", {
+const McpServerUpdateTool = Tool.make("platy_mcp_server_update", {
   ...mcpShared,
   description:
     "Add, replace or remove (`server: null`) an environment MCP server. Live full-access or default caller only. `command` (+ `args`, `env`) or `url` (+ `headers`, `oauth` for a client the user registered, as Google's need). `eager`: start `command` with every session, not on first use (watchers, ports). A secret is `${ENV_VAR}`, `{ secretRef, prefix? }` from `request_secret`, or `{ stored: true }` to keep one. With `projectId`, that project's; `{ enabled }` alone switches the environment's there.",

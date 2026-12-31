@@ -5,7 +5,7 @@ import {
   type TerminalContextRecord,
   ComposerContextRecord,
   ReviewCommentContextRecord,
-} from "@aide/contracts/composerContext";
+} from "@platy/contracts/composerContext";
 import * as Schema from "effect/Schema";
 
 import {

@@ -1,6 +1,6 @@
-import type { DesktopBridge } from "@aide/contracts/ipc";
+import type { DesktopBridge } from "@platy/contracts/ipc";
 
-const SNAP_SHOT_FOCUS_EVENT = "aide:focus-composer";
+const SNAP_SHOT_FOCUS_EVENT = "platy:focus-composer";
 
 export function dispatchSnapShotComposerFocus(): void {
   if (typeof window === "undefined") return;

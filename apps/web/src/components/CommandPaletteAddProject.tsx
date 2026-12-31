@@ -1,12 +1,12 @@
 import {
   type AddProjectRemoteSource,
   type NewProjectPublishTarget,
-} from "@aide/client-runtime/operations/projects";
+} from "@platy/client-runtime/operations/projects";
 import {
   sourceControlClients,
   sourceControlProviderName,
-} from "@aide/client-runtime/source-control-clients";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@platy/client-runtime/source-control-clients";
+import type { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import { FolderGit2Icon, LinkIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { T, useGT } from "gt-react";

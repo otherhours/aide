@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
-test("Find highlights a row with 200,000 matches", WEB, async ({ aide, app, screen, browser }) => {
-  const project = await aide.project("find-proof");
-  await aide.thread({ project, title: "Large row proof", messages: ["go"] });
-  await aide.open();
+test("Find highlights a row with 200,000 matches", WEB, async ({ platy, app, screen, browser }) => {
+  const project = await platy.project("find-proof");
+  await platy.thread({ project, title: "Large row proof", messages: ["go"] });
+  await platy.open();
   const thread = screen.getByRole("button", /^Large row proof,/);
   await expect(thread).toBeVisible({ timeout: 120_000 });
   await thread.tap();
@@ -28,8 +28,8 @@ test("Find highlights a row with 200,000 matches", WEB, async ({ aide, app, scre
     await expect
       .poll(() =>
         browser.evaluate<number>(
-          `(CSS.highlights.get("aide-thread-find")?.size ?? 0) +
-         (CSS.highlights.get("aide-thread-find-active")?.size ?? 0)`,
+          `(CSS.highlights.get("platy-thread-find")?.size ?? 0) +
+         (CSS.highlights.get("platy-thread-find-active")?.size ?? 0)`,
         ),
       )
       .toBe(200_000);

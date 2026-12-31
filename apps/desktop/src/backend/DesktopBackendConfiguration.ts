@@ -1,13 +1,13 @@
 import * as NodeOS from "node:os";
 
-import { parsePersistedServerObservabilitySettings } from "@aide/shared/serverSettings";
-import { currentDesktopBootstrapToken } from "@aide/shared/desktopBootstrapToken";
+import { parsePersistedServerObservabilitySettings } from "@platy/shared/serverSettings";
+import { currentDesktopBootstrapToken } from "@platy/shared/desktopBootstrapToken";
 import {
   DESKTOP_READINESS_CHALLENGE_PARAM,
   DESKTOP_READINESS_PROOF_PATH,
   isValidDesktopReadinessProof,
-} from "@aide/shared/desktopReadinessProof";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/shared/desktopReadinessProof";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -66,7 +66,7 @@ export class DesktopBackendConfiguration extends Context.Service<
     readonly resolvePrimaryLabel: Effect.Effect<string>;
     readonly currentBootstrapToken: Effect.Effect<string, PlatformError.PlatformError>;
   }
->()("@aide/desktop/backend/DesktopBackendConfiguration") {}
+>()("@platy/desktop/backend/DesktopBackendConfiguration") {}
 
 interface BackendObservabilitySettings {
   readonly otlpTracesUrl: Option.Option<string>;
@@ -81,34 +81,34 @@ const emptyBackendObservabilitySettings: BackendObservabilitySettings = {
 };
 
 const DESKTOP_BACKEND_ENV_NAMES = [
-  "AIDE_PORT",
-  "AIDE_MODE",
-  "AIDE_NO_BROWSER",
-  "AIDE_HOST",
-  "AIDE_DESKTOP_WS_URL",
-  "AIDE_DESKTOP_LAN_HOST",
-  "AIDE_DESKTOP_HTTPS_ENDPOINTS",
-  "AIDE_TAILSCALE_SERVE",
-  "AIDE_TAILSCALE_SERVE_PORT",
+  "PLATY_PORT",
+  "PLATY_MODE",
+  "PLATY_NO_BROWSER",
+  "PLATY_HOST",
+  "PLATY_DESKTOP_WS_URL",
+  "PLATY_DESKTOP_LAN_HOST",
+  "PLATY_DESKTOP_HTTPS_ENDPOINTS",
+  "PLATY_TAILSCALE_SERVE",
+  "PLATY_TAILSCALE_SERVE_PORT",
 ] as const;
 
 // Windows forwards these variables into WSL only through WSLENV.
 const WSL_FORWARDED_ENV_NAMES = [
   "OPENAI_API_KEY",
   "ANTHROPIC_API_KEY",
-  "AIDE_TELEMETRY_ENABLED",
-  "AIDE_TELEMETRY_TIER",
+  "PLATY_TELEMETRY_ENABLED",
+  "PLATY_TELEMETRY_TIER",
   "DO_NOT_TRACK",
-  "AIDE_FEATURE_FLAGS",
+  "PLATY_FEATURE_FLAGS",
   // Otherwise the WSL server keeps exporting to endpoints from the bootstrap.
-  "AIDE_OTEL_SDK_DISABLED",
+  "PLATY_OTEL_SDK_DISABLED",
   "OTEL_SDK_DISABLED",
-  "AIDE_OTLP_HEADERS",
-  "AIDE_OTLP_PROTOCOL",
-  // Untranslated aide URLs must override bootstrap endpoints inside WSL, as they do on Windows.
-  "AIDE_OTLP_TRACES_URL",
-  "AIDE_OTLP_METRICS_URL",
-  "AIDE_OTLP_LOGS_URL",
+  "PLATY_OTLP_HEADERS",
+  "PLATY_OTLP_PROTOCOL",
+  // Untranslated platy URLs must override bootstrap endpoints inside WSL, as they do on Windows.
+  "PLATY_OTLP_TRACES_URL",
+  "PLATY_OTLP_METRICS_URL",
+  "PLATY_OTLP_LOGS_URL",
   "OTEL_EXPORTER_OTLP_ENDPOINT",
   "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
   "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT",
@@ -184,7 +184,7 @@ const logBackendObservabilitySettingsReadFailure = (
 };
 
 function resourceMonitorBinaryName(platform: NodeJS.Platform): string {
-  return platform === "win32" ? "aide-resource-monitor.exe" : "aide-resource-monitor";
+  return platform === "win32" ? "platy-resource-monitor.exe" : "platy-resource-monitor";
 }
 
 const resolveResourceMonitorPath = Effect.fn(
@@ -265,7 +265,7 @@ interface SharedBootstrapInput {
 }
 
 // Matches the server's DESKTOP_HOST_SCOPE_ENV.
-const DESKTOP_HOST_SCOPE_ENV = "AIDE_DESKTOP_HOST_SCOPE";
+const DESKTOP_HOST_SCOPE_ENV = "PLATY_DESKTOP_HOST_SCOPE";
 const HOST_SCOPE_FILE_NAME = "desktop-host-scope";
 const HOST_SCOPE_PATTERN = /^[0-9a-f]{32}$/;
 
@@ -311,7 +311,7 @@ interface WslPreflightSuccess {
   readonly windowsEntryPath: string;
   readonly runtime: WslPreflightRuntime;
   readonly resolvedPath: string;
-  readonly aideHome: string | null;
+  readonly platyHome: string | null;
   readonly runtimeId?: string;
 }
 
@@ -434,13 +434,13 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
 
   if (input.runtimeArchive !== null) {
     // Staged runtimes bundle Node and node-pty; provider PATH discovery must not require them.
-    // Probe first: the runtime cache lives under the login shell's AIDE_HOME.
+    // Probe first: the runtime cache lives under the login shell's PLATY_HOME.
     const stagedProbe = yield* wslEnv.probeRuntime(runningDistro);
     if (stagedProbe.ok) {
       const runtime = yield* wslEnv.prepareRuntime(
         runningDistro,
         input.runtimeArchive,
-        stagedProbe.aideHome,
+        stagedProbe.platyHome,
       );
       if (runtime.ok) {
         yield* wslServerTree.cleanupLegacy;
@@ -448,9 +448,9 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
           _tag: "Ready",
           runningDistro,
           windowsEntryPath: environment.backendEntryPath,
-          runtime: { kind: "executable", entryPath: `${runtime.linuxAppRoot}/aide` },
+          runtime: { kind: "executable", entryPath: `${runtime.linuxAppRoot}/platy` },
           resolvedPath: stagedProbe.resolvedPath,
-          aideHome: stagedProbe.aideHome,
+          platyHome: stagedProbe.platyHome,
           runtimeId: input.runtimeArchive.runtimeId,
         } as const;
       }
@@ -498,7 +498,7 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
       linuxEntryPath: `${mounted.linuxAppRoot}/apps/server/dist/bin.mjs`,
     },
     resolvedPath: nodePtyResult.resolvedPath,
-    aideHome: nodePtyResult.aideHome,
+    platyHome: nodePtyResult.platyHome,
   } as const;
 });
 
@@ -552,7 +552,7 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
       mode: "desktop" as const,
       noBrowser: true,
       port: backendExposure.port,
-      aideHome: environment.baseDir,
+      platyHome: environment.baseDir,
       host: backendExposure.bindHost,
       desktopBootstrapToken: input.bootstrapToken,
       desktopBootstrapSecret: input.bootstrapSecret,
@@ -588,8 +588,8 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
         ...backendChildEnvPatch(),
         __COMPAT_LAYER: withoutWindowsDetectorLayers(hostEnv.__COMPAT_LAYER),
         ELECTRON_RUN_AS_NODE: "1",
-        AIDE_DESKTOP_SHELL_DISCOVERY_PENDING: "1",
-        AIDE_CLI_PATH: Option.getOrUndefined(input.cliPath),
+        PLATY_DESKTOP_SHELL_DISCOVERY_PENDING: "1",
+        PLATY_CLI_PATH: Option.getOrUndefined(input.cliPath),
         [DESKTOP_HOST_SCOPE_ENV]: input.hostScope,
       },
       extendEnv: true,
@@ -634,7 +634,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
     mode: "desktop" as const,
     noBrowser: true,
     port: input.port,
-    // Omit aideHome to keep the Linux backend from sharing the primary's Windows SQLite file.
+    // Omit platyHome to keep the Linux backend from sharing the primary's Windows SQLite file.
     host: wslBindHost,
     desktopBootstrapToken: input.bootstrapToken,
     desktopBootstrapSecret: input.bootstrapSecret,
@@ -715,12 +715,12 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
     }
   }
 
-  const parentEnvWithoutAideHome: Record<string, string | undefined> = {};
+  const parentEnvWithoutPlatyHome: Record<string, string | undefined> = {};
   for (const [key, value] of Object.entries(env)) {
-    if (key === "AIDE_HOME") continue;
-    parentEnvWithoutAideHome[key] = value;
+    if (key === "PLATY_HOME") continue;
+    parentEnvWithoutPlatyHome[key] = value;
   }
-  const wslEnv = mergeWslEnv(parentEnvWithoutAideHome.WSLENV, forwardedEnvNames);
+  const wslEnv = mergeWslEnv(parentEnvWithoutPlatyHome.WSLENV, forwardedEnvNames);
 
   const baseConfig = {
     executablePath: "wsl.exe",
@@ -728,12 +728,12 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
       preflight._tag === "Ready" ? preflight.windowsEntryPath : environment.backendEntryPath,
     cwd: environment.backendCwd,
     env: {
-      ...parentEnvWithoutAideHome,
+      ...parentEnvWithoutPlatyHome,
       ...backendChildEnvPatch(),
       ...forwardedEnv,
       ...(wslEnv !== undefined ? { WSLENV: wslEnv } : {}),
     },
-    // env already excludes AIDE_HOME; merging the host env would restore it.
+    // env already excludes PLATY_HOME; merging the host env would restore it.
     extendEnv: false,
     bootstrap,
     bootstrapDelivery: "stdin" as const,
@@ -791,7 +791,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
       "-u",
       "SHELL",
       `PATH=${launchPath}`,
-      ...(preflight.aideHome === null ? [] : [`AIDE_HOME=${preflight.aideHome}`]),
+      ...(preflight.platyHome === null ? [] : [`PLATY_HOME=${preflight.platyHome}`]),
       ...command,
       "--bootstrap-fd",
       "0",
@@ -800,7 +800,7 @@ const resolveWslStartConfig = Effect.fn("desktop.backendConfiguration.resolveWsl
     preflightFailure: Option.none(),
     ...(preflight.runtimeId === undefined
       ? {}
-      : { wslRuntimeId: preflight.runtimeId, wslAideHome: preflight.aideHome }),
+      : { wslRuntimeId: preflight.runtimeId, wslPlatyHome: preflight.platyHome }),
   } satisfies DesktopBackendManager.DesktopBackendStartConfig;
 });
 

@@ -1,4 +1,4 @@
-import { stripDisplayedPlanMarkdown } from "@aide/shared/proposedPlanText";
+import { stripDisplayedPlanMarkdown } from "@platy/shared/proposedPlanText";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

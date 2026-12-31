@@ -1,10 +1,10 @@
-import { backgroundActivityOverrideSettings } from "@aide/client-runtime/provider-advanced";
+import { backgroundActivityOverrideSettings } from "@platy/client-runtime/provider-advanced";
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { SettingsIcon } from "lucide-react";
 import { msg, plural, T, useGT, useMessages, type Msg } from "gt-react";
 import { useRef, useState } from "react";
-import { type BackgroundActivityProfile, DEFAULT_UNIFIED_SETTINGS } from "@aide/contracts/settings";
-import { resolveServerBackgroundActivitySettings } from "@aide/shared/backgroundActivitySettings";
+import { type BackgroundActivityProfile, DEFAULT_UNIFIED_SETTINGS } from "@platy/contracts/settings";
+import { resolveServerBackgroundActivitySettings } from "@platy/shared/backgroundActivitySettings";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
 import {

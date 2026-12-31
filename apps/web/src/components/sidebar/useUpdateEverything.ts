@@ -1,7 +1,7 @@
 import { getMessages, useMessages } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionErrorText } from "@aide/client-runtime/connection";
-import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@aide/shared/cliRelease";
+import { connectionErrorText } from "@platy/client-runtime/connection";
+import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@platy/shared/cliRelease";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
@@ -17,7 +17,7 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import {
   getProviderUpdateRunOutcome,
   type ProviderUpdateRunOutcome,
-} from "@aide/client-runtime/provider-update-all";
+} from "@platy/client-runtime/provider-update-all";
 import { useProviderUpdates, useUncheckedProvidersNote } from "../ProviderUpdatesAction";
 import { canUpdateServer, type ServerUpdateOutcome, useServerUpdate } from "../ServerUpdateAction";
 import {

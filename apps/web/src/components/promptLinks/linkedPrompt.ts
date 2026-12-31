@@ -1,4 +1,4 @@
-import type { LinkedPrompt } from "@aide/shared/promptLinks";
+import type { LinkedPrompt } from "@platy/shared/promptLinks";
 import { type M, mSource, msg, plural, part } from "gt-react";
 
 import {
@@ -23,8 +23,8 @@ export function warnAboutHiddenCharacters(prompt: LinkedPrompt, m: M): void {
       msg`${plural(
         { count: prompt.hiddenCharacters },
         {
-          one: part`aide removed ${{ count: prompt.hiddenCharacters }} hidden character. Read the prompt before you send it.`,
-          other: part`aide removed ${{ count: prompt.hiddenCharacters }} hidden characters. Read the prompt before you send it.`,
+          one: part`platy removed ${{ count: prompt.hiddenCharacters }} hidden character. Read the prompt before you send it.`,
+          other: part`platy removed ${{ count: prompt.hiddenCharacters }} hidden characters. Read the prompt before you send it.`,
         },
       )}`,
     ),

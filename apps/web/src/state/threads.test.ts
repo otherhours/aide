@@ -5,15 +5,15 @@ import {
   RelayConnectionTarget,
   SshConnectionTarget,
   type ConnectionCatalogEntry,
-} from "@aide/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@aide/client-runtime/state/connections";
-import { presentThreadShell } from "@aide/client-runtime/state/models";
-import { resolveThreadListStatus } from "@aide/client-runtime/state/thread-status";
+} from "@platy/client-runtime/connection";
+import type { EnvironmentCatalogState } from "@platy/client-runtime/state/connections";
+import { presentThreadShell } from "@platy/client-runtime/state/models";
+import { resolveThreadListStatus } from "@platy/client-runtime/state/thread-status";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   type EnvironmentThreadState,
   ThreadSyncError,
-} from "@aide/client-runtime/state/threads";
+} from "@platy/client-runtime/state/threads";
 import {
   EnvironmentId,
   MessageId,
@@ -21,12 +21,12 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2PendingRuntimeRequestSummary,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

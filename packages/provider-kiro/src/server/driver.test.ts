@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { parsePermissionRequest } from "@aide/provider-acp/server/runtimeModel";
+import { parsePermissionRequest } from "@platy/provider-acp/server/runtimeModel";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { KiroSettings } from "../settings.ts";

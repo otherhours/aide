@@ -1,9 +1,9 @@
-import type { DeviceHubAccess } from "@aide/client-runtime/state/deviceHubAccess";
-import { withDeviceHubQuery } from "@aide/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@platy/client-runtime/state/deviceHubAccess";
+import { withDeviceHubQuery } from "@platy/client-runtime/state/deviceHubAccess";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 
-import { translatableError } from "@aide/client-runtime/errors";
+import { translatableError } from "@platy/client-runtime/errors";
 
 export type AndroidFoldPosture = "closed" | "opened";
 

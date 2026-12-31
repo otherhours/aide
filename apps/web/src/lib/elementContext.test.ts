@@ -1,4 +1,4 @@
-import type { PickedElementPayload } from "@aide/contracts/ipc";
+import type { PickedElementPayload } from "@platy/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import { normalizeElementContextSelection } from "./elementContext";

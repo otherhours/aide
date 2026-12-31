@@ -1,7 +1,7 @@
-import { ClientSettingsSchema, type ClientSettings } from "@aide/contracts/settings";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import { decodeClientSettingsJson } from "@aide/shared/clientSettingsFile";
-import { fromLenientJson } from "@aide/shared/schemaJson";
+import { ClientSettingsSchema, type ClientSettings } from "@platy/contracts/settings";
+import { writeFileStringAtomically } from "@platy/shared/atomicWrite";
+import { decodeClientSettingsJson } from "@platy/shared/clientSettingsFile";
+import { fromLenientJson } from "@platy/shared/schemaJson";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -50,7 +50,7 @@ export class DesktopClientSettings extends Context.Service<
       settings: ClientSettings,
     ) => Effect.Effect<void, DesktopClientSettingsWriteError>;
   }
->()("@aide/desktop/settings/DesktopClientSettings") {}
+>()("@platy/desktop/settings/DesktopClientSettings") {}
 
 const readClientSettings = (
   fileSystem: FileSystem.FileSystem,

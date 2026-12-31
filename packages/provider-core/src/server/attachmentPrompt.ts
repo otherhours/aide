@@ -5,7 +5,7 @@ import {
   type SnapShotAccessibilityNode,
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 

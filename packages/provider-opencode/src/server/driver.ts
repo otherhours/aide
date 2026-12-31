@@ -1,7 +1,7 @@
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
-import { settingsSecretLiteral } from "@aide/contracts/settingsSecretValue";
+import { resolveProviderProbeTimeoutMs } from "@platy/provider-core/server/snapshotProbe";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProviderModel } from "@platy/contracts/server";
+import { settingsSecretLiteral } from "@platy/contracts/settingsSecretValue";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";
@@ -26,21 +26,21 @@ import {
   loadProviderModule,
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@aide/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { AgentScope } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { compareSemverVersions } from "@aide/shared/semver";
+} from "@platy/provider-core/server/lazyAdapter";
+import { turnScopedSelectionTransition } from "@platy/provider-core/server/selectionTransition";
+import * as ProviderLatestVersions from "@platy/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import { AgentScope } from "@platy/shared/AgentScope";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { compareSemverVersions } from "@platy/shared/semver";
 import type * as OpenCodeAdapter from "./adapter.ts";
 import { OpenCode2ProviderCapabilities, OpenCodeProviderCapabilities } from "./capabilities.ts";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type { ProviderTextGeneration } from "@aide/provider-core/server/textGeneration";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import type { ProviderTextGeneration } from "@platy/provider-core/server/textGeneration";
+import { ProviderDriverError } from "@platy/provider-core/server/errors";
 import { openCodeUsageReader, type OpenCodeUsageReaderEnv } from "./usage.ts";
-import { withUsageAccess, workspaceUsage } from "@aide/provider-core/server/usageLimits";
+import { withUsageAccess, workspaceUsage } from "@platy/provider-core/server/usageLimits";
 import { readOpenCodeGoUsageLimits } from "./usageLimits.ts";
 import { loadOpenCode2Catalog, loadOpenCode2DirectoryCatalog } from "./openCode2Catalog.ts";
 import {
@@ -60,7 +60,7 @@ import {
   withOpenCode2Catalog,
   type OpenCode2Model,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@platy/provider-core/server/managedProvider";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import {
   makeOpenCodeRuntimeProbe,
@@ -75,10 +75,10 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { providerProbeEnvironment } from "@aide/provider-core/server/snapshotProbe";
+} from "@platy/provider-core/server/driver";
+import { withInstanceIdentity } from "@platy/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@platy/provider-core/server/instanceEnvironment";
+import { providerProbeEnvironment } from "@platy/provider-core/server/snapshotProbe";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
@@ -86,12 +86,12 @@ import {
   makePackageManagedProviderMaintenanceResolver,
   normalizeCommandPath,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@aide/provider-core/server/maintenanceResolver";
+} from "@platy/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
+} from "@platy/provider-core/server/snapshotSettings";
 const decodeOpenCodeSettings = Schema.decodeSync(OpenCodeSettings);
 
 const DRIVER_KIND = ProviderDriverKind.make("opencode");
@@ -443,14 +443,14 @@ export const OpenCodeDriver: ProviderDriver<
         connection.events,
         loadOpenCode2DirectoryCatalog(connection.client, machineDirectory(connection)),
       );
-    // Locations whose scan aide saw end on the current server; a scan is announced only once.
+    // Locations whose scan platy saw end on the current server; a scan is announced only once.
     let scans = { url: "", scanned: new Set<string>() };
     // Skills that appear after a location's scan, such as a new SKILL.md or an MCP server's skills,
     // are announced by another skill.updated.
     const skillRescans = yield* Queue.unbounded<string, Cause.Done>();
     yield* Effect.addFinalizer(() => Queue.end(skillRescans));
     const skillUpdates = new Map<string, number>();
-    // Locations aide has listed, by the cwd the registry asked for.
+    // Locations platy has listed, by the cwd the registry asked for.
     const listed = new Map<string, string>();
     const driverScope = yield* Effect.scope;
     // A configured server keeps one connection, so a dropped event stream is resubscribed on read.
@@ -561,7 +561,7 @@ export const OpenCodeDriver: ProviderDriver<
             stream._tag === "None" || seen.has(directory),
             processEnv,
           );
-          // A location loaded before aide watched never announces its scan; wait for it only once.
+          // A location loaded before platy watched never announces its scan; wait for it only once.
           seen.add(directory);
           listed.set(directory, cwd);
           // The listener rescans a listed location itself; a first read may miss what it announced.
@@ -633,7 +633,7 @@ export const OpenCodeDriver: ProviderDriver<
       return limits !== undefined && legacy.unavailable?.reason === "unsupported" ? limits : legacy;
     }).pipe(
       // Each inner stage (version probe, server startup/verify, usage HTTP reads) bounds itself,
-      // so cold starts and AIDE_OPENCODE_PROBE_TIMEOUT_MS overrides are not cut off at 10s.
+      // so cold starts and PLATY_OPENCODE_PROBE_TIMEOUT_MS overrides are not cut off at 10s.
       Effect.catch(() =>
         Effect.map(DateTime.now, (now) => ({
           checkedAt: DateTime.formatIso(now),

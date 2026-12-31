@@ -43,7 +43,7 @@ export function hostRequestCode(input: {
   readonly requestId: string;
   readonly hostKeyThumbprint: string;
 }): string {
-  const digest = hash(`aide-host-request-code-v1:${input.requestId}:${input.hostKeyThumbprint}`);
+  const digest = hash(`platy-host-request-code-v1:${input.requestId}:${input.hostKeyThumbprint}`);
   // 5 bytes = 40 bits = 8 base32 characters.
   let bits = 0n;
   for (const byte of digest.subarray(0, 5)) bits = (bits << 8n) | BigInt(byte);

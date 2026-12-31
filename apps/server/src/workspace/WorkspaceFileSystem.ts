@@ -6,18 +6,18 @@ import type {
   FilesystemEntryMetadata,
   FilesystemGetMetadataInput,
   FilesystemGetMetadataResult,
-} from "@aide/contracts/filesystem";
+} from "@platy/contracts/filesystem";
 import type {
   ProjectReadFileInput,
   ProjectReadFileResult,
   ProjectWriteFileInput,
   ProjectWriteFileResult,
-} from "@aide/contracts/project";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { fileContentRevision } from "@aide/shared/fileContentRevision";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { isNetworkPath } from "@aide/shared/path";
+} from "@platy/contracts/project";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import { fileContentRevision } from "@platy/shared/fileContentRevision";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { isNetworkPath } from "@platy/shared/path";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -63,7 +63,7 @@ const realpathWithFallback = (target: string) =>
   });
 
 export const Realpath = Context.Reference<(target: string) => Promise<string>>(
-  "aide/workspace/WorkspaceFileSystem/Realpath",
+  "platy/workspace/WorkspaceFileSystem/Realpath",
   {
     defaultValue: () => realpathWithFallback,
   },
@@ -179,7 +179,7 @@ export class WorkspaceFileSystem extends Context.Service<
       | KnownWorkspaces.UnknownWorkspaceError
     >;
   }
->()("aide/workspace/WorkspaceFileSystem") {}
+>()("platy/workspace/WorkspaceFileSystem") {}
 
 const UTF8_BOM = "\uFEFF";
 

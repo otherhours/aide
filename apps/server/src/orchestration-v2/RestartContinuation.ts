@@ -1,12 +1,12 @@
-import { runRanAfter } from "@aide/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { CommandId, MessageId, type RunId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { runRanAfter } from "@platy/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
+import { CommandId, MessageId, type RunId, type ThreadId } from "@platy/contracts/baseSchemas";
 import {
   idleCompactionOf,
   isCompactionCommandMessage,
   isOrchestrationV2WorkActive,
   type OrchestrationV2Run,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import type {
@@ -327,8 +327,8 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
                 input.cause === "provider_exit"
                   ? "The agent runtime exited and stopped background work"
                   : note.settled
-                    ? "aide restarted and stopped background work"
-                    : "aide restarted and resumed this turn",
+                    ? "platy restarted and stopped background work"
+                    : "platy restarted and resumed this turn",
               detail: text,
             },
         attachments: [],

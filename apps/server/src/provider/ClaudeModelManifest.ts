@@ -1,5 +1,5 @@
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import { compareSemverVersions, parseSemver } from "@aide/shared/semver";
+import { TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
+import { compareSemverVersions, parseSemver } from "@platy/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

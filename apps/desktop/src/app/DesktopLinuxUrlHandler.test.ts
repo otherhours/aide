@@ -25,12 +25,12 @@ interface RecordedRegistration {
 }
 
 const ICON_BYTES = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
-const HANDLER_PATH = "/home/alice/.local/share/io.github.otherhours.aide/open-url";
+const HANDLER_PATH = "/home/alice/.local/share/io.github.otherhours.platy/open-url";
 const CURRENT_HANDLER = DesktopLinuxUrlHandler.renderAppImageUrlHandler({
-  appImagePath: "/home/alice/Applications/aide-Code.AppImage",
+  appImagePath: "/home/alice/Applications/platy-Code.AppImage",
   executablePath: process.execPath,
   pid: process.pid,
-  aideHome: Option.none(),
+  platyHome: Option.none(),
 });
 
 const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {}) =>
@@ -38,12 +38,12 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     platform: "linux",
     isPackaged: true,
     isDevelopment: false,
-    displayName: "aide (Alpha)",
-    linuxDesktopEntryName: "io.github.otherhours.aide.desktop",
+    displayName: "platy (Alpha)",
+    linuxDesktopEntryName: "io.github.otherhours.platy.desktop",
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
-    appImagePath: Option.some("/home/alice/Applications/aide-Code.AppImage"),
-    configuredAideHome: Option.none(),
+    appImagePath: Option.some("/home/alice/Applications/platy-Code.AppImage"),
+    configuredPlatyHome: Option.none(),
     path,
     ...overrides,
   } as unknown as DesktopEnvironment.DesktopEnvironment["Service"]);
@@ -207,15 +207,15 @@ const emptyRecording = (): RecordedRegistration => ({
 
 describe("DesktopLinuxUrlHandler", () => {
   it.each([
-    { from: "aide-0.1.8-x86_64.AppImage", to: "aide-x86_64.AppImage", restored: true },
-    { from: "aide-x86_64.AppImage", to: "aide-x86_64.AppImage", restored: false },
+    { from: "platy-0.1.8-x86_64.AppImage", to: "platy-x86_64.AppImage", restored: true },
+    { from: "platy-x86_64.AppImage", to: "platy-x86_64.AppImage", restored: false },
   ])("finds the launch path an update from $from to $to removed", ({ from, to, restored }) => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-        displayName: "aide",
+        displayName: "platy",
         execTarget: previous,
-        scheme: "aide",
+        scheme: "platy",
       });
       assert.equal(
         DesktopLinuxUrlHandler.replacedVersionedAppImagePath({
@@ -239,10 +239,10 @@ describe("DesktopLinuxUrlHandler", () => {
         assert.equal(recorded.files.length, 1);
         assert.equal(
           recorded.files[0]?.path,
-          "/home/alice/.local/share/applications/io.github.otherhours.aide.desktop",
+          "/home/alice/.local/share/applications/io.github.otherhours.platy.desktop",
         );
         assert.include(recorded.files[0]?.content, `Exec=${HANDLER_PATH} %U`);
-        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/aide;");
+        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/platy;");
         assert.deepEqual(recorded.commands, [
           {
             command: "update-desktop-database",
@@ -250,7 +250,7 @@ describe("DesktopLinuxUrlHandler", () => {
           },
           {
             command: "xdg-mime",
-            args: ["default", "io.github.otherhours.aide.desktop", "x-scheme-handler/aide"],
+            args: ["default", "io.github.otherhours.platy.desktop", "x-scheme-handler/platy"],
           },
         ]);
       });
@@ -264,18 +264,18 @@ describe("DesktopLinuxUrlHandler", () => {
       yield* runRegister(recorded, { existingHandler: "" });
 
       assert.equal(recorded.files[0]?.content, CURRENT_HANDLER);
-      assert.notInclude(CURRENT_HANDLER, "AIDE_HOME");
+      assert.notInclude(CURRENT_HANDLER, "PLATY_HOME");
       assert.deepEqual(recorded.renames, [{ from: recorded.files[0]?.path, to: HANDLER_PATH }]);
       assert.include(recorded.files[1]?.content, `Exec=${HANDLER_PATH} %U`);
 
       const refreshed = emptyRecording();
       yield* runRegister(refreshed, {
         existingHandler: CURRENT_HANDLER,
-        environment: { configuredAideHome: Option.some("/home/alice/aide's $HOME") },
+        environment: { configuredPlatyHome: Option.some("/home/alice/platy's $HOME") },
       });
       assert.include(
         refreshed.files[0]?.content,
-        `[ -n "$AIDE_HOME" ] || export AIDE_HOME='/home/alice/aide'"'"'s $HOME'`,
+        `[ -n "$PLATY_HOME" ] || export PLATY_HOME='/home/alice/platy'"'"'s $HOME'`,
       );
       assert.deepEqual(refreshed.renames, [{ from: refreshed.files[0]?.path, to: HANDLER_PATH }]);
     });
@@ -290,10 +290,10 @@ describe("DesktopLinuxUrlHandler", () => {
       assert.include(
         recorded.files[0]?.content,
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "aide (Alpha)",
+          displayName: "platy (Alpha)",
           execTarget: process.execPath,
-          scheme: "aide",
-          iconPath: "/home/alice/.local/share/icons/io.github.otherhours.aide.desktop.png",
+          scheme: "platy",
+          iconPath: "/home/alice/.local/share/icons/io.github.otherhours.platy.desktop.png",
         }),
       );
     });
@@ -304,14 +304,14 @@ describe("DesktopLinuxUrlHandler", () => {
     const execPath = process.execPath;
 
     return Effect.gen(function* () {
-      process.execPath = "/opt/aide (Nightly)/aide";
+      process.execPath = "/opt/platy (Nightly)/platy";
       yield* runRegister(recorded, { environment: { appImagePath: Option.none() } });
 
       // xdg-open's generic path takes the first Exec word without unquoting it.
       const entry = recorded.files.find(({ path }) => path.endsWith(".desktop"))?.content ?? "";
       const command = /^Exec=(\S+)/mu.exec(entry)?.[1];
       assert.match(command ?? "", /^\/[^"]*\/[^/"]+$/u);
-      assert.notEqual(command, "/opt/aide");
+      assert.notEqual(command, "/opt/platy");
       assert.equal(recorded.links[0]?.target, process.execPath);
       assert.deepEqual(recorded.renames, [{ from: recorded.links[0]?.path, to: command }]);
     }).pipe(
@@ -338,7 +338,7 @@ describe("DesktopLinuxUrlHandler", () => {
           method: "writeFileString",
           description: "read-only filesystem",
           pathOrDescriptor:
-            "/home/alice/.local/share/applications/io.github.otherhours.aide.desktop",
+            "/home/alice/.local/share/applications/io.github.otherhours.platy.desktop",
         }),
       });
 

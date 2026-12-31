@@ -1,11 +1,11 @@
-import type { McpServerConfig } from "@aide/contracts/agentTools";
-import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
-import { ProjectId } from "@aide/contracts/baseSchemas";
+import type { McpServerConfig } from "@platy/contracts/agentTools";
+import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@platy/contracts/auth";
+import { ProjectId } from "@platy/contracts/baseSchemas";
 import {
   DEFAULT_SERVER_SETTINGS,
   requiredScopesForServerSettingsPatch,
   ServerSettings,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { applyThreadToolOverrides } from "./agentTools.ts";

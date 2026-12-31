@@ -6,8 +6,8 @@ import { converter, parse } from "culori/fn";
 
 import {
   PLUM_THEME,
-  AIDE_CODE_DARK_THEME_COLORS,
-  AIDE_CODE_LIGHT_THEME_COLORS,
+  PLATY_CODE_DARK_THEME_COLORS,
+  PLATY_CODE_LIGHT_THEME_COLORS,
   THEME_COLOR_ROLES,
   type ThemeAppearance,
   type ThemeColorRole,
@@ -23,11 +23,11 @@ export function isThemeColor(value: unknown): value is string {
 export function getStandardThemeColors(appearance: ThemeAppearance): ThemeColors {
   if (appearance === "dark") {
     return (standardDarkThemeColors ??= decodeThemeColors({
-      ...AIDE_CODE_DARK_THEME_COLORS,
+      ...PLATY_CODE_DARK_THEME_COLORS,
       canvas: "#000000",
     }));
   }
-  return (standardLightThemeColors ??= decodeThemeColors(AIDE_CODE_LIGHT_THEME_COLORS));
+  return (standardLightThemeColors ??= decodeThemeColors(PLATY_CODE_LIGHT_THEME_COLORS));
 }
 
 export type ThemeRgbColor = {

@@ -1,8 +1,8 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import { INCOGNITO_BROWSER_PROFILE_ID } from "@aide/contracts/browserProfile";
-import { ChatFileAttachment } from "@aide/contracts/chatAttachment";
-import { ScopedThreadRef } from "@aide/contracts/environment";
-import { PreviewSessionSnapshot } from "@aide/contracts/preview";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@platy/contracts/browserProfile";
+import { ChatFileAttachment } from "@platy/contracts/chatAttachment";
+import { ScopedThreadRef } from "@platy/contracts/environment";
+import { PreviewSessionSnapshot } from "@platy/contracts/preview";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -159,7 +159,7 @@ export const useClosedViewStore = create<ClosedViewStoreState>()(
         }),
     }),
     {
-      name: "aide:closed-views:v2",
+      name: "platy:closed-views:v2",
       storage: createJSONStorage(() => {
         try {
           return resolveStorage(typeof window !== "undefined" ? window.localStorage : undefined);

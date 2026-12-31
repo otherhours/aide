@@ -3,7 +3,7 @@ import * as NodeChildProcess from "node:child_process";
 import * as NodeSqlite from "node:sqlite";
 import * as NodeUtil from "node:util";
 
-import { compareSemverVersions } from "@aide/shared/semver";
+import { compareSemverVersions } from "@platy/shared/semver";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -19,7 +19,7 @@ import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import { m } from "../i18n/messages.ts";
 import { BACKEND_QUIT_STOP_TIMEOUT } from "./DesktopBackendManager.ts";
 
-// The fields of the server's `server-runtime.json` that identify the owner of a aide home.
+// The fields of the server's `server-runtime.json` that identify the owner of a platy home.
 const HomeOwnerRuntimeState = Schema.Struct({
   pid: Schema.Int,
   port: Schema.Int,
@@ -44,7 +44,7 @@ const isProcessAlive = (pid: number): boolean => {
 };
 
 /**
- * Whether a server holds the aide home's ownership lock (an exclusive transaction on
+ * Whether a server holds the platy home's ownership lock (an exclusive transaction on
  * `server-owner.sqlite`). A read-only read is refused with SQLITE_BUSY only while it is held.
  */
 export const isHomeOwnershipLocked = Effect.fn("DesktopHomeOwner.isHomeOwnershipLocked")(
@@ -88,7 +88,7 @@ export const awaitHomeOwnershipRelease = Effect.fn("DesktopHomeOwner.awaitHomeOw
   }),
 );
 
-/** The live server recorded as owning the desktop's aide home. Only call once the ownership lock is known held: a live PID alone may be reused. */
+/** The live server recorded as owning the desktop's platy home. Only call once the ownership lock is known held: a live PID alone may be reused. */
 export const readLiveHomeOwner = Effect.fn("DesktopHomeOwner.readLiveHomeOwner")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -137,7 +137,7 @@ const isSshLaunchedServe = (pid: number) =>
   );
 
 /**
- * A server that a aide app on another machine launched over SSH, recorded as `managed`
+ * A server that a platy app on another machine launched over SSH, recorded as `managed`
  * under `<home>/ssh-launch/<key>/`. A newer one may have migrated the database past this app.
  */
 const isYieldingSshServer = Effect.fn("DesktopHomeOwner.isYieldingSshServer")(function* (
@@ -171,7 +171,7 @@ const isYieldingSshServer = Effect.fn("DesktopHomeOwner.isYieldingSshServer")(fu
 });
 
 /**
- * Stops a server that another machine's aide app launched over SSH on this home, so this app
+ * Stops a server that another machine's platy app launched over SSH on this home, so this app
  * can own it. That app restarts its server through the launch script, which waits on the launch
  * lock held here until this app's backend owns the home, and then adopts that backend instead.
  */
@@ -187,7 +187,7 @@ export const reclaimHomeFromSshServer = Effect.fn("DesktopHomeOwner.reclaimHomeF
     const lockPath = path.join(baseDir, "ssh-launch", ".launch.lock");
     const lockContents = `${process.pid}\n`;
     const takeLock = fs.writeFileString(lockPath, lockContents, { flag: "wx" }).pipe(
-      // oxlint-disable-next-line aide/no-unbounded-retry -- lock wait while another launch holds the lock; the SSH_LAUNCH_LOCK_WAIT timeout where takeLock runs ends it
+      // oxlint-disable-next-line platy/no-unbounded-retry -- lock wait while another launch holds the lock; the SSH_LAUNCH_LOCK_WAIT timeout where takeLock runs ends it
       Effect.retry(Schedule.spaced("250 millis")),
     );
     const releaseLock = fs.readFileString(lockPath).pipe(
@@ -206,7 +206,7 @@ export const reclaimHomeFromSshServer = Effect.fn("DesktopHomeOwner.reclaimHomeF
       return false;
     }
 
-    yield* Effect.logInfo("stopping a server launched over SSH to use this aide home", owner.value);
+    yield* Effect.logInfo("stopping a server launched over SSH to use this platy home", owner.value);
     yield* Effect.try({
       try: () => process.kill(owner.value.pid, "SIGTERM"),
       catch: () => undefined,
@@ -229,7 +229,7 @@ export const reclaimHomeFromSshServer = Effect.fn("DesktopHomeOwner.reclaimHomeF
 );
 
 /**
- * Whether this app can own its aide home: the lock frees within the release grace, or its owner is
+ * Whether this app can own its platy home: the lock frees within the release grace, or its owner is
  * reclaimable from SSH. Reclaim is retried because an SSH server may record itself while we wait.
  */
 export const awaitHomeAvailable = Effect.fn("DesktopHomeOwner.awaitHomeAvailable")(function* () {
@@ -244,23 +244,23 @@ export const awaitHomeAvailable = Effect.fn("DesktopHomeOwner.awaitHomeAvailable
 });
 
 /**
- * For a home whose owner is unknown. `baseDir` is the aide home itself (not its `userdata`), or null
- * when the backend's home is not known here, as for a WSL distro without an absolute AIDE_HOME.
+ * For a home whose owner is unknown. `baseDir` is the platy home itself (not its `userdata`), or null
+ * when the backend's home is not known here, as for a WSL distro without an absolute PLATY_HOME.
  */
 export const unknownHomeOwnerMessage = (baseDir: string | null): string =>
   baseDir === null
     ? m(
         msg(
-          "Another aide server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `aide update`. If the older launcher cannot update, run `aide service uninstall` and optionally reinstall with `aide service install` from a current CLI. Use `npx aide@latest` if `aide` is missing or outdated, and pass `--base-dir` with the service's aide home to each command. Then reopen aide. You can also set a separate AIDE_HOME and pair with the running server.",
+          "Another platy server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `platy update`. If the older launcher cannot update, run `platy service uninstall` and optionally reinstall with `platy service install` from a current CLI. Use `npx platy@latest` if `platy` is missing or outdated, and pass `--base-dir` with the service's platy home to each command. Then reopen platy. You can also set a separate PLATY_HOME and pair with the running server.",
         ),
       )
     : m(
-        msg`Another aide server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`aide update\`. If the older launcher cannot update, run \`aide service uninstall\` and optionally reinstall with \`aide service install\` from a current CLI. Use \`npx aide@latest\` if \`aide\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen aide. You can also set a separate AIDE_HOME and pair with the running server.`,
+        msg`Another platy server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`platy update\`. If the older launcher cannot update, run \`platy service uninstall\` and optionally reinstall with \`platy service install\` from a current CLI. Use \`npx platy@latest\` if \`platy\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen platy. You can also set a separate PLATY_HOME and pair with the running server.`,
       );
 
-/** `baseDir` is the aide home itself, not its `userdata` state directory. */
+/** `baseDir` is the platy home itself, not its `userdata` state directory. */
 export const homeOwnedMessage = (owner: Option.Option<HomeOwner>, baseDir: string): string => {
-  const uninstallCommand = `aide service uninstall --base-dir "${baseDir}"`;
+  const uninstallCommand = `platy service uninstall --base-dir "${baseDir}"`;
   return Option.match(owner, {
     onNone: () => unknownHomeOwnerMessage(baseDir),
     onSome: (owner) => {
@@ -272,18 +272,18 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>, baseDir: strin
       if (owner.serviceManaged) {
         return owner.serverVersion
           ? m(
-              msg`The aide background service is using this aide home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen aide. You can also set a separate AIDE_HOME and pair with the running server.`,
+              msg`The platy background service is using this platy home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen platy. You can also set a separate PLATY_HOME and pair with the running server.`,
             )
           : m(
-              msg`The aide background service is using this aide home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen aide. You can also set a separate AIDE_HOME and pair with the running server.`,
+              msg`The platy background service is using this platy home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen platy. You can also set a separate PLATY_HOME and pair with the running server.`,
             );
       }
       return owner.serverVersion
         ? m(
-            msg`Another aide server (for example \`aide serve\`, or one started over SSH) is using this aide home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). If a aide app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen aide. You can also set a separate AIDE_HOME and pair with the running server.`,
+            msg`Another platy server (for example \`platy serve\`, or one started over SSH) is using this platy home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). If a platy app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen platy. You can also set a separate PLATY_HOME and pair with the running server.`,
           )
         : m(
-            msg`Another aide server (for example \`aide serve\`, or one started over SSH) is using this aide home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). If a aide app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen aide. You can also set a separate AIDE_HOME and pair with the running server.`,
+            msg`Another platy server (for example \`platy serve\`, or one started over SSH) is using this platy home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). If a platy app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen platy. You can also set a separate PLATY_HOME and pair with the running server.`,
           );
     },
   });
@@ -291,13 +291,13 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>, baseDir: strin
 
 export const TURN_OFF_LOCAL_ENVIRONMENT_RESPONSE = 0;
 
-/** Offers to open without a local server while the background service owns this aide home. */
+/** Offers to open without a local server while the background service owns this platy home. */
 export const serviceOwnedHomePrompt = (): Electron.MessageBoxOptions => ({
   type: "warning",
   message: m(msg("Turn off local environment?")),
   detail: m(
     msg(
-      "The background service is already running, so aide can't start its own server. The service keeps running, and you can connect to it in Settings → Environments.",
+      "The background service is already running, so platy can't start its own server. The service keeps running, and you can connect to it in Settings → Environments.",
     ),
   ),
   buttons: [m(msg("Turn off and open")), m(msg({ context: "button, quits the app" })`Quit`)],

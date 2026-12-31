@@ -1,25 +1,25 @@
 import { expect } from "e2e";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Enter on a queued edit left with only its reply keeps the edit open",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("demo");
     // The replay agent lists its recordings a moment after the server starts.
-    await aide.open();
+    await platy.open();
     const modelPicker = browser.locator("[data-chat-provider-model-picker-label]").first();
     await modelPicker.tap();
     await expect(screen.getByRole("option", "Multi turn", { exact: false })).toBeVisible();
     await browser.keyboard.press("Escape");
-    const thread = await aide.thread({
+    const thread = await platy.thread({
       project,
       title: "Reply in the queue",
       messages: ["Explain the plan"],
     });
-    await aide.open(thread);
+    await platy.open(thread);
     // The long stream recording keeps its turn running, so the next message can queue.
     await modelPicker.tap();
     await browser.keyboard.type("Long stream");
@@ -42,7 +42,7 @@ test(
     await composer.press("ControlOrMeta+Enter");
 
     // A CLI round trip outlasts the save Enter would send, so the app has settled when it returns.
-    await runPromise(makeState(AIDE_HOME).cli(["thread", "show", thread.threadId]));
+    await runPromise(makeState(PLATY_HOME).cli(["thread", "show", thread.threadId]));
     await app.screenshot("after-enter");
     await expect(screen.getByText("Replying to", { exact: false })).toBeVisible();
     await expect(update).toBeVisible();

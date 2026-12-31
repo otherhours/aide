@@ -1,7 +1,7 @@
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { scopeThreadRef, scopedThreadKey } from "@platy/client-runtime/environment";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -15,7 +15,7 @@ const state = vi.hoisted(() => ({
   localVisits: {} as Record<string, string>,
 }));
 
-vi.mock("@aide/client-runtime/state/runtime", () => ({ runAtomCommand: vi.fn() }));
+vi.mock("@platy/client-runtime/state/runtime", () => ({ runAtomCommand: vi.fn() }));
 vi.mock("../uiStateStore", () => ({
   useUiStateStore: { getState: () => ({ threadLastVisitedAtById: state.localVisits }) },
 }));

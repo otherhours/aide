@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 import type * as Electron from "electron";
 
@@ -268,16 +268,16 @@ describe("DesktopLifecycle", () => {
         return yield* Deferred.await(relaunched);
       }).pipe(
         Effect.provide(layer),
-        Effect.provideService(HostProcess.ExecutablePath, "/opt/aide/aide"),
+        Effect.provideService(HostProcess.ExecutablePath, "/opt/platy/platy"),
         Effect.provideService(HostProcess.Arguments, [
-          "/opt/aide/aide",
+          "/opt/platy/platy",
           "--no-sandbox",
-          "AIDE://pair?token=spent",
-          "aide://new?prompt=hello",
+          "PLATY://pair?token=spent",
+          "platy://new?prompt=hello",
         ]),
       );
 
-      assert.deepEqual(options, { execPath: "/opt/aide/aide", args: ["--no-sandbox"] });
+      assert.deepEqual(options, { execPath: "/opt/platy/platy", args: ["--no-sandbox"] });
     }),
   );
 

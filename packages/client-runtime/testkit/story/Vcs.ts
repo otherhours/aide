@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   GitActionProgressEvent,
   GitCommandError,
@@ -20,8 +20,8 @@ import {
   type VcsStatusResult,
   type VcsStatusStreamEvent as VcsStatusStreamEventType,
   type VcsStatusSubscriptionInput as VcsStatusSubscriptionInputType,
-} from "@aide/contracts/git";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/git";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import { expect } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";

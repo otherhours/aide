@@ -1,11 +1,11 @@
-import { AuthPreviewOperateScope } from "@aide/contracts/auth";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { BrowserLinkTarget } from "@aide/contracts/settings";
+import { AuthPreviewOperateScope } from "@platy/contracts/auth";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { BrowserLinkTarget } from "@platy/contracts/settings";
 
 import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/useSettings";
 import { readEnvironmentScope } from "~/state/session";
 import { isPreviewAvailableFor } from "./previewRuntime";
-import { isWebUrl } from "@aide/shared/url";
+import { isWebUrl } from "@platy/shared/url";
 
 export { isWebUrl };
 

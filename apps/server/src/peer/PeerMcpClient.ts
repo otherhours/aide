@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2LinkedSender } from "@aide/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
-import type { PeerLinkError } from "@aide/contracts/peerLink";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2LinkedSender } from "@platy/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@platy/contracts/orchestratorMcp";
+import type { PeerLinkError } from "@platy/contracts/peerLink";
+import type { ProviderInteractionMode, RuntimeMode } from "@platy/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -20,7 +20,7 @@ import * as ToolFailures from "../mcp/ToolFailures.ts";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import * as PeerLinks from "./PeerLinks.ts";
 
-/** The only MCP protocol version a aide `/mcp` registers. */
+/** The only MCP protocol version a platy `/mcp` registers. */
 const PROTOCOL_VERSION = "2025-06-18";
 
 /** A title can be any length; the header carrying it stays well under HTTP header limits. */
@@ -33,8 +33,8 @@ export interface PeerCallLimits {
 }
 
 /**
- * Calls a linked environment's aide MCP tools as this environment's outside
- * agent. Each call carries the calling agent's limits in `aide-Mode-Limit`, so
+ * Calls a linked environment's platy MCP tools as this environment's outside
+ * agent. Each call carries the calling agent's limits in `platy-Mode-Limit`, so
  * the peer enforces the narrower of those and the link's own access.
  */
 export class PeerMcpClient extends Context.Service<
@@ -47,12 +47,12 @@ export class PeerMcpClient extends Context.Service<
       readonly arguments: Record<string, unknown>;
       readonly limits: PeerCallLimits;
       readonly questionCursor?: string | undefined;
-      /** The thread here the call is made for, sent as `aide-Sender-Thread`. */
+      /** The thread here the call is made for, sent as `platy-Sender-Thread`. */
       readonly sender?: OrchestrationV2LinkedSender;
       readonly success: S;
     }) => Effect.Effect<S["Type"], OrchestratorMcpFailure>;
   }
->()("aide/peer/PeerMcpClient") {}
+>()("platy/peer/PeerMcpClient") {}
 
 const ToolCallResponse = Schema.Struct({
   result: Schema.optional(
@@ -103,7 +103,7 @@ const diagnose = (loss: TransportLoss) => {
     case "replyLost":
       return `The connection to the linked environment dropped before its reply arrived. ${MAY_HAVE_RUN}`;
     case "gateway":
-      return `The linked environment's address answered HTTP ${loss.status} instead of aide. That is usually a tunnel or proxy in front of it reporting that aide there is down, restarting, or took too long. ${loss.toolRequestSent ? MAY_HAVE_RUN : NOT_RUN}`;
+      return `The linked environment's address answered HTTP ${loss.status} instead of platy. That is usually a tunnel or proxy in front of it reporting that platy there is down, restarting, or took too long. ${loss.toolRequestSent ? MAY_HAVE_RUN : NOT_RUN}`;
   }
 };
 
@@ -255,7 +255,7 @@ const make = Effect.gen(function* () {
           params: {
             protocolVersion: PROTOCOL_VERSION,
             capabilities: {},
-            clientInfo: { name: "aide-peer", version: "1" },
+            clientInfo: { name: "platy-peer", version: "1" },
           },
         },
         limitHeader,

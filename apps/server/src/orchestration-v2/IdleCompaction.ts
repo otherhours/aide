@@ -1,15 +1,15 @@
-import type { ProviderThreadId } from "@aide/contracts/baseSchemas";
+import type { ProviderThreadId } from "@platy/contracts/baseSchemas";
 import {
   isListedThreadLineage,
   type OrchestrationV2PendingBackgroundTask,
   type OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   COMPACTION_SUGGESTION_MIN_TOKENS,
   resumeCompactionAvailableAtMs,
-} from "@aide/shared/claudeCompaction";
-import { derivePendingBackgroundWork } from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@aide/shared/orchestrationV2ThreadError";
+} from "@platy/shared/claudeCompaction";
+import { derivePendingBackgroundWork } from "@platy/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@platy/shared/orchestrationV2ThreadError";
 import * as DateTime from "effect/DateTime";
 
 import { isActiveRun } from "./CommandPolicy.ts";

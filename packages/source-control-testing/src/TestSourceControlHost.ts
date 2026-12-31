@@ -1,13 +1,13 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { GitCommandError } from "@aide/contracts/git";
+import { GitCommandError } from "@platy/contracts/git";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
-import { VcsProcessExitError, VcsProcessSpawnError } from "@aide/contracts/vcs";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+} from "@platy/contracts/settings";
+import { VcsProcessExitError, VcsProcessSpawnError } from "@platy/contracts/vcs";
+import { applyServerSettingsPatch } from "@platy/shared/serverSettings";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -25,7 +25,7 @@ export interface TestSourceControlHostOptions {
 export class TestSourceControlHostSettings extends Context.Service<
   TestSourceControlHostSettings,
   { readonly update: (patch: ServerSettingsPatch) => Effect.Effect<void> }
->()("@aide/source-control-testing/TestSourceControlHost/TestSourceControlHostSettings") {}
+>()("@platy/source-control-testing/TestSourceControlHost/TestSourceControlHostSettings") {}
 
 type Git = SourceControlHost.SourceControlHost["Service"]["git"];
 

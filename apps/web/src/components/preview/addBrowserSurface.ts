@@ -1,6 +1,6 @@
-import { mapAtomCommandResult, type AtomCommandResult } from "@aide/client-runtime/state/runtime";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
+import { mapAtomCommandResult, type AtomCommandResult } from "@platy/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PreviewSessionSnapshot } from "@platy/contracts/preview";
 
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { selectThreadRightPanelState, startPanelOpen, useRightPanelStore } from "~/rightPanelStore";

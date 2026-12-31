@@ -1,5 +1,5 @@
-import type { ExecutionEnvironmentPlatformOs } from "@aide/contracts/environment";
-import type { ScheduledTask } from "@aide/contracts/scheduledTask";
+import type { ExecutionEnvironmentPlatformOs } from "@platy/contracts/environment";
+import type { ScheduledTask } from "@platy/contracts/scheduledTask";
 import { msg } from "gt-i18n";
 
 export interface ScheduledTaskTemplate {

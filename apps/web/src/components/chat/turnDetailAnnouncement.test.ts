@@ -1,5 +1,5 @@
-import { MessageId, RunId } from "@aide/contracts/baseSchemas";
-import type { ScreenReaderAnnouncements } from "@aide/contracts/settings";
+import { MessageId, RunId } from "@platy/contracts/baseSchemas";
+import type { ScreenReaderAnnouncements } from "@platy/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { TimelineEntry, WorkLogEntry } from "../../session-logic";
@@ -163,10 +163,10 @@ describe("nextTurnDetailAnnouncement", () => {
 
   it.each<{ level: ScreenReaderAnnouncements; spoken: ReadonlyArray<string> }>([
     { level: "status", spoken: [] },
-    { level: "messages", spoken: ["aide: first", "aide: second"] },
+    { level: "messages", spoken: ["platy: first", "platy: second"] },
     {
       level: "everything",
-      spoken: ["Running git", "aide: first", "Reading a.ts", "aide: second"],
+      spoken: ["Running git", "platy: first", "Reading a.ts", "platy: second"],
     },
   ])("says each message and step once at the $level level", ({ level, spoken }) => {
     expect(speak(level, turn)).toEqual(spoken);
@@ -179,6 +179,6 @@ describe("nextTurnDetailAnnouncement", () => {
         frame("Running git", [said("first")]),
         frame("Reading a.ts", [said("first"), said("second", true, true)]),
       ]),
-    ).toEqual(["aide: second", "Reading a.ts"]);
+    ).toEqual(["platy: second", "Reading a.ts"]);
   });
 });

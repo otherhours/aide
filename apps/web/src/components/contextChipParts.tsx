@@ -1,5 +1,5 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestContextMetadata } from "@aide/contracts/composerContext";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { PullRequestContextMetadata } from "@platy/contracts/composerContext";
 import { useGT } from "gt-react";
 import { CircleDashedIcon, FilmIcon, ImageIcon, PaperclipIcon, RefreshCwIcon } from "lucide-react";
 import { type ComponentProps, type CSSProperties, type MouseEvent, type ReactNode } from "react";

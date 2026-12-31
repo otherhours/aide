@@ -1,8 +1,8 @@
 import { useGT } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
-import { modelMentionSlugCandidates } from "@aide/client-runtime/composer-model-mentions";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { modelMentionSlugCandidates } from "@platy/client-runtime/composer-model-mentions";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 

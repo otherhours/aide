@@ -2,21 +2,21 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "An escaped paragraph break does not qualify a live file link",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("file links", {
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("file links", {
       "old/a.ts": "export const old = 1;\n",
       "new/a.ts": "export const current = 2;\n",
     });
-    // aide.thread starts a replay turn, so wait for its model to be available.
+    // platy.thread starts a replay turn, so wait for its model to be available.
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl!);
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl!);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -35,12 +35,12 @@ test(
         );
       }).pipe(Effect.scoped, Effect.timeout("30 seconds")),
     );
-    const thread = await aide.thread({
+    const thread = await platy.thread({
       project,
       title: "Module entry points",
       messages: ["Example [unfinished label\\\n\n](./old/a.ts)\n\nOpen [a.ts](./new/a.ts)."],
     });
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", /^Agent Example/).tap();
     const link = screen.getByRole("link", /^a\.ts/);
     await link.waitFor();

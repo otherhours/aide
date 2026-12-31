@@ -1,19 +1,19 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { promptLinkRepositoryOf } from "@aide/client-runtime/prompt-links";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { promptLinkRepositoryOf } from "@platy/client-runtime/prompt-links";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@aide/shared/composerContextReferences";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerProvider } from "@aide/contracts/server";
-import { trimMessageText } from "@aide/shared/model";
+} from "@platy/shared/composerContextReferences";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ServerProvider } from "@platy/contracts/server";
+import { trimMessageText } from "@platy/shared/model";
 import {
   buildNewThreadLink,
   PROMPT_LINK_MAX_PROMPT_LENGTH,
   type PromptLinkRepository,
   sanitizeLinkedPrompt,
-} from "@aide/shared/promptLinks";
+} from "@platy/shared/promptLinks";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";

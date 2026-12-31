@@ -1,17 +1,17 @@
-import { AuthStandardClientScopes } from "@aide/contracts/auth";
-import { CommandId, ProjectId } from "@aide/contracts/baseSchemas";
+import { AuthStandardClientScopes } from "@platy/contracts/auth";
+import { CommandId, ProjectId } from "@platy/contracts/baseSchemas";
 import {
   EnvironmentHttpCommonError,
   EnvironmentRequestInvalidError,
-} from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/environmentHttp";
 import {
   PROJECT_TRACKED_FOLDERS_MAX,
   type ProjectMutation,
   type ProjectSnapshot,
-} from "@aide/contracts/project";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { normalizeFileMetadataPath } from "@aide/shared/path";
+} from "@platy/contracts/project";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { normalizeFileMetadataPath } from "@platy/shared/path";
 import * as Console from "effect/Console";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -33,7 +33,7 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
 
 import * as ServerConfig from "../config.ts";
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@platy/shared/graphemes";
 import { projectMutationOperation } from "../project/ProjectMutation.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
 import { type CliAuthLocationFlags, projectLocationFlags, resolveCliAuthConfig } from "./config.ts";

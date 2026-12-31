@@ -1,7 +1,7 @@
-import { bootstrapRemoteBearerSession } from "@aide/client-runtime/authorization";
-import type { RemoteEnvironmentRequestError } from "@aide/client-runtime/rpc";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aide/contracts/ipc";
-import { currentDesktopBootstrapToken } from "@aide/shared/desktopBootstrapToken";
+import { bootstrapRemoteBearerSession } from "@platy/client-runtime/authorization";
+import type { RemoteEnvironmentRequestError } from "@platy/client-runtime/rpc";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@platy/contracts/ipc";
+import { currentDesktopBootstrapToken } from "@platy/shared/desktopBootstrapToken";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -66,7 +66,7 @@ export class DesktopLocalEnvironmentAuth extends Context.Service<
     /** Drops a token the server refused, so the next `getBearerToken` signs in again. */
     readonly forgetBearerToken: (token: string) => Effect.Effect<void>;
   }
->()("@aide/desktop/backend/DesktopLocalEnvironmentAuth") {}
+>()("@platy/desktop/backend/DesktopLocalEnvironmentAuth") {}
 
 /** @public */
 export const make = Effect.gen(function* () {
@@ -116,7 +116,7 @@ export const make = Effect.gen(function* () {
             httpBaseUrl: config.httpBaseUrl.href,
             credential,
             clientMetadata: {
-              label: "aide Desktop",
+              label: "platy Desktop",
               deviceType: "desktop",
             },
           }).pipe(Effect.provideService(HttpClient.HttpClient, httpClient));

@@ -1,13 +1,13 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import type { ServerProvider } from "@aide/contracts/server";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { SecretProviderId } from "@platy/contracts/secretReference";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   SecretProviderKind,
   ServerSettings,
   ServerSettingsPatch,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import * as Duration from "effect/Duration";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";

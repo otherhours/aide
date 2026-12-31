@@ -1,7 +1,7 @@
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderSetupError, type ProviderAuthMethod } from "@aide/contracts/providerSetup";
-import * as ProviderAuthFlow from "@aide/provider-core/server/providerAuthFlow";
-import { AgentScope } from "@aide/shared/AgentScope";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthMethod } from "@platy/contracts/providerSetup";
+import * as ProviderAuthFlow from "@platy/provider-core/server/providerAuthFlow";
+import { AgentScope } from "@platy/shared/AgentScope";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -64,7 +64,7 @@ function failedStepDetail({ reason, message }: FailedStep): string {
 
 /**
  * Sign-in for the login Copilot keeps itself. Each flow runs its own short-lived CLI, which saves
- * the login, so aide never sees a GitHub token.
+ * the login, so platy never sees a GitHub token.
  */
 export const makeCopilotAuth = Effect.fn("makeCopilotAuth")(function* (options: {
   readonly instanceId: ProviderInstanceId;

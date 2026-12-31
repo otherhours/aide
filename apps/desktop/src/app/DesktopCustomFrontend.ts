@@ -32,7 +32,7 @@ export class DesktopCustomFrontend extends Context.Service<
     readonly restore: Effect.Effect<void>;
     readonly onChange: (listener: () => void) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@aide/desktop/app/DesktopCustomFrontend") {}
+>()("@platy/desktop/app/DesktopCustomFrontend") {}
 
 const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
@@ -170,7 +170,7 @@ const make = Effect.gen(function* () {
         return "server" in input
           ? m(
               msg(
-                "Enter the root URL of a running aide development server on this device, your LAN or your tailnet.",
+                "Enter the root URL of a running platy development server on this device, your LAN or your tailnet.",
               ),
             )
           : m(msg("Enter the full path to a build folder containing index.html."));

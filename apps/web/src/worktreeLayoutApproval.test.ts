@@ -2,10 +2,10 @@ import {
   AuthFilesystemReadScope,
   AuthTerminalOperateScope,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type { WorktreeLayoutCommand } from "@aide/contracts/workspaceFolders";
+} from "@platy/contracts/auth";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@platy/contracts/managedPolicy";
+import type { WorktreeLayoutCommand } from "@platy/contracts/workspaceFolders";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const environmentId = EnvironmentId.make("environment:layout");
@@ -19,7 +19,7 @@ const state = vi.hoisted(() => ({
   approved: [] as unknown[],
 }));
 
-vi.mock(import("@aide/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@platy/client-runtime/state/runtime"), async (original) => ({
   ...(await original()),
   runAtomCommand: (async (_registry: unknown, command: string, value: { input: unknown }) => {
     if (command === "read") {

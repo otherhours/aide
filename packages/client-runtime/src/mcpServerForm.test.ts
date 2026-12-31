@@ -1,6 +1,6 @@
-import type { McpServerConfig } from "@aide/contracts/agentTools";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import type { McpServerConfig } from "@platy/contracts/agentTools";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -20,7 +20,7 @@ const saved: McpServerConfig = {
     type: "http",
     url: "https://tracker.example/mcp",
     headers: [{ name: "Authorization", value: "", sensitive: true, valueRedacted: true }],
-    oauth: { clientId: "aide" },
+    oauth: { clientId: "platy" },
   },
 };
 

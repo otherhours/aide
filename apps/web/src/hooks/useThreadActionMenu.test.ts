@@ -1,6 +1,6 @@
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ContextMenuItem } from "@aide/contracts/ipc";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ContextMenuItem } from "@platy/contracts/ipc";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -102,7 +102,7 @@ vi.mock("../localApi", () => ({
     },
   }),
 }));
-vi.mock("@aide/client-runtime/state/project-grouping", () => ({
+vi.mock("@platy/client-runtime/state/project-grouping", () => ({
   deriveLogicalProjectKeyFromSettings: () => "project",
   derivePhysicalProjectKey: () => "project",
   selectProjectGroupingSettings: () => ({}),

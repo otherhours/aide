@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewCloseInput, PreviewSessionSnapshot } from "@aide/contracts/preview";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PreviewCloseInput, PreviewSessionSnapshot } from "@platy/contracts/preview";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";

@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { newChatGptAccount, newChatGptAccountId } from "@aide/client-runtime/new-provider";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { newChatGptAccount, newChatGptAccountId } from "@platy/client-runtime/new-provider";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import { AuthProvidersManageScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useRef, useState, type ReactNode } from "react";
-import { usesChatGptSharing } from "@aide/shared/usageLimits";
+import { usesChatGptSharing } from "@platy/shared/usageLimits";
 
 import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
 import { randomUUID } from "../../lib/utils";
@@ -108,7 +108,7 @@ export function AddCodexAccountDialog({
       <WizardPopup size="wide">
         <WizardHeader
           title={instanceId ? displayName : gt`Add ChatGPT account`}
-          description={gt`aide installs its own copy of Codex, then signs in with your browser.`}
+          description={gt`platy installs its own copy of Codex, then signs in with your browser.`}
         />
         <WizardPanel>
           {instanceId ? (

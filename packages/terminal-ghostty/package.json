@@ -1,5 +1,5 @@
 {
-  "name": "@aide/terminal-ghostty",
+  "name": "@platy/terminal-ghostty",
   "private": true,
   "type": "module",
   "exports": {
@@ -16,6 +16,6 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@aide/shared": "workspace:*"
+    "@platy/shared": "workspace:*"
   }
 }

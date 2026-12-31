@@ -6,13 +6,13 @@ import type {
   PullRequestReviewCommentDraft,
   PullRequestReviewThread,
   PullRequestState,
-} from "@aide/contracts/pullRequest";
-import { sortChecks } from "@aide/source-control-core/server/pullRequestChecks";
+} from "@platy/contracts/pullRequest";
+import { sortChecks } from "@platy/source-control-core/server/pullRequestChecks";
 import type {
   ProviderChangeRequest,
   ProviderChangeRequestActivity,
   ProviderChangeRequestStack,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@platy/source-control-core/server/PullRequestProvider";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 

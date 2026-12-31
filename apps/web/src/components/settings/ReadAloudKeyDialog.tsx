@@ -1,14 +1,14 @@
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@aide/client-runtime/secret-request";
-import { hasFeatureFlag } from "@aide/client-runtime/state/server";
-import { getCloudSpeechKeys, setCloudSpeechKey } from "@aide/client-runtime/voice-input";
-import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
-import { READ_ALOUD_LABELS, type CloudSpeechSynthesisProvider } from "@aide/contracts/readAloud";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import { isSecretReference, type SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
-import { CloudSpeechApiKey, CLOUD_SPEECH_PROVIDER_NAMES } from "@aide/contracts/speech";
+} from "@platy/client-runtime/secret-request";
+import { hasFeatureFlag } from "@platy/client-runtime/state/server";
+import { getCloudSpeechKeys, setCloudSpeechKey } from "@platy/client-runtime/voice-input";
+import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@platy/contracts/auth";
+import { READ_ALOUD_LABELS, type CloudSpeechSynthesisProvider } from "@platy/contracts/readAloud";
+import type { SecretProviderId } from "@platy/contracts/secretReference";
+import { isSecretReference, type SettingsSecretValue } from "@platy/contracts/settingsSecretValue";
+import { CloudSpeechApiKey, CLOUD_SPEECH_PROVIDER_NAMES } from "@platy/contracts/speech";
 import { T, useGT, useMessages, Var } from "gt-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

@@ -1,6 +1,6 @@
-import type { ThreadToolOverrides } from "@aide/contracts/agentTools";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings } from "@aide/contracts/settings";
+import type { ThreadToolOverrides } from "@platy/contracts/agentTools";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ServerSettings } from "@platy/contracts/settings";
 
 import type { StdioServer } from "./StdioMcp.ts";
 import type { McpGatewayUpstream } from "./McpGateway.ts";

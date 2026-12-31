@@ -5,7 +5,7 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vite-plus/test";
 
-// oxlint-disable-next-line aide/no-global-process-runtime -- Native compilation only runs on the actual macOS host.
+// oxlint-disable-next-line platy/no-global-process-runtime -- Native compilation only runs on the actual macOS host.
 const hostPlatform = process.platform;
 
 describe.skipIf(hostPlatform !== "darwin")("macOS modifier-pair helper", () => {
@@ -13,7 +13,7 @@ describe.skipIf(hostPlatform !== "darwin")("macOS modifier-pair helper", () => {
   let executable;
 
   beforeAll(() => {
-    directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-mac-modifier-pair-test-"));
+    directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-mac-modifier-pair-test-"));
     executable = NodePath.join(directory, "state-test");
     const root = NodeURL.fileURLToPath(
       new URL("../../../native/mac-modifier-pair/", import.meta.url),

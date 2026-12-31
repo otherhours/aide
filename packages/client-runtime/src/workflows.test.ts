@@ -1,11 +1,11 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind } from "@aide/contracts/issue";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import { IssueTrackerKind } from "@platy/contracts/issue";
 import {
   applyWorkflowRunsUpdate,
   type WorkflowQuestion,
   type WorkflowRun,
   type WorkflowStep,
-} from "@aide/contracts/workflow";
+} from "@platy/contracts/workflow";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

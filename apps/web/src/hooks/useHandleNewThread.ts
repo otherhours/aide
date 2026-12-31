@@ -2,12 +2,12 @@ import {
   scopedProjectKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import type { AideProjectFile } from "@aide/contracts/aideProjectFile";
+} from "@platy/client-runtime/environment";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
+import type { ThreadGroup } from "@platy/contracts/orchestrationV2";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
+import type { PlatyProjectFile } from "@platy/contracts/platyProjectFile";
 import { type AnyRouter, useRouter } from "@tanstack/react-router";
 import {
   composerDraftHasUserContent,
@@ -27,8 +27,8 @@ import {
   resolveGroupDefaultProject,
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@platy/client-runtime/state/project-grouping";
+import { resolveNewThreadEnvMode, resolveProjectSettings } from "@platy/shared/projectSettings";
 import {
   readProjects,
   readThreadShell,
@@ -43,9 +43,9 @@ import {
   resolveNewThreadModelSelectionOverride,
   threadHasStarted,
 } from "../lib/chatThreadActions";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
 import { trackPendingWorkspaceDefault } from "../lib/draftWorkspaceDefaults";
-import { peekAideProjectFile, readAideProjectFile } from "../lib/aideProjectFileDefaults";
+import { peekPlatyProjectFile, readPlatyProjectFile } from "../lib/platyProjectFileDefaults";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentSummaries } from "../state/presentation";
 import { environmentServerConfigsAtom } from "../state/server";
@@ -59,9 +59,9 @@ import { defaultProjectFallbackReadyAtom } from "../state/projects";
 import { useThreadRouteTarget } from "./useThreadRouteTarget";
 import { readUnloadedThreadCount } from "../state/olderSettledShelf";
 import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";
-import { resolveNewThreadModelSelection } from "@aide/shared/usageLimits";
+import { resolveNewThreadModelSelection } from "@platy/shared/usageLimits";
 
-export const LAST_USED_PROJECT_STORAGE_KEY = "aide:last-used-project:v1";
+export const LAST_USED_PROJECT_STORAGE_KEY = "platy:last-used-project:v1";
 export const lastUsedProjectKeySchema = Schema.NullOr(Schema.String);
 
 export function readLastUsedProjectKey(): string | null {
@@ -216,7 +216,7 @@ export function createNewThreadHandler(router: AnyRouter) {
           currentRouteTarget?.kind === "draft" ? currentRouteTarget.draftId : null,
         destinationDraftId,
       });
-    const envModeFor = (projectFile: AideProjectFile | null): DraftThreadEnvMode =>
+    const envModeFor = (projectFile: PlatyProjectFile | null): DraftThreadEnvMode =>
       resolveNewThreadEnvMode({
         projectSettings: resolveProjectSettings(
           targetServerSettings,
@@ -242,7 +242,7 @@ export function createNewThreadHandler(router: AnyRouter) {
         envMode,
         newWorktreesStartFromOrigin: projectSettings.settings.newWorktreesStartFromOrigin,
       });
-    // The draft opens without waiting on aide.json: a cold read takes seconds on a loaded host.
+    // The draft opens without waiting on platy.json: a cold read takes seconds on a loaded host.
     // Its workspace default lands afterwards unless the user picked a workspace or sent first.
     const resolveDefaultEnvMode = () => {
       // Environment queries wait for a connection, so an offline machine's file is never read.
@@ -253,8 +253,8 @@ export function createNewThreadHandler(router: AnyRouter) {
           .get(environmentSummaries.connectedEnvironmentIdsAtom)
           .includes(project.environmentId);
       if (!consultProjectFile) return { envMode: envModeFor(null), applyProjectFile: () => {} };
-      const projectFileRead = readAideProjectFile(project.environmentId, project.workspaceRoot);
-      const cachedProjectFile = peekAideProjectFile(project.environmentId, project.workspaceRoot);
+      const projectFileRead = readPlatyProjectFile(project.environmentId, project.workspaceRoot);
+      const cachedProjectFile = peekPlatyProjectFile(project.environmentId, project.workspaceRoot);
       if (cachedProjectFile !== undefined) {
         return { envMode: envModeFor(cachedProjectFile), applyProjectFile: () => {} };
       }

@@ -7,9 +7,9 @@ import {
   IsoDateTime,
   RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2Command,
   OrchestrationV2LinkedSender,
@@ -19,14 +19,14 @@ import type {
   OrchestrationV2ServerCommand,
   OrchestrationV2StoredEvent,
   OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import type {
   ProviderApprovalDecision,
   ProviderInteractionMode,
   ProviderUserInputAnswers,
   RuntimeMode,
-} from "@aide/contracts/providerPolicy";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/providerPolicy";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
@@ -697,10 +697,10 @@ export const Thread = {
         commandId: ctx.nextCommandId("watch-pr"),
         threadId: tid,
         host: "github.com",
-        repository: "otherhours/aide",
+        repository: "otherhours/platy",
         number,
         watching: true,
-        link: { url: `https://github.com/otherhours/aide/pull/${number}`, source: "agent" },
+        link: { url: `https://github.com/otherhours/platy/pull/${number}`, source: "agent" },
       }),
   }),
 
@@ -714,10 +714,10 @@ export const Thread = {
         commandId: ctx.nextCommandId("unwatch-pr"),
         threadId: tid,
         host: "github.com",
-        repository: "otherhours/aide",
+        repository: "otherhours/platy",
         number,
         watching: false,
-        link: { url: `https://github.com/otherhours/aide/pull/${number}`, source: "agent" },
+        link: { url: `https://github.com/otherhours/platy/pull/${number}`, source: "agent" },
       }),
   }),
 

@@ -7,36 +7,36 @@ import {
 import wordsWasm from "@pierre/words/wasm";
 import { decodeHTML, decodeHTMLAttribute } from "entities";
 import { find, html as htmlSchema, svg as svgSchema } from "property-information";
-import { resolveCodexArtifactTemplate } from "@aide/shared/codexArtifactTemplates";
-import { resolveCodexFileCitationLink } from "@aide/shared/codexFileCitations";
-import { blankCodexQuestionFences } from "@aide/shared/codexQuestionBlocks";
-import type { ReferenceAutolink } from "@aide/client-runtime/source-control-clients";
-import { expandGithubEmojiAliases } from "@aide/client-runtime/pull-request-markdown";
-import { resolveChangeRequestMediaUrl } from "@aide/client-runtime/pull-request-references";
-import { markdownWithWholeDisplayMath, mayContainMath } from "@aide/shared/markdownDisplayMath";
-import { expandIndentedCodeTabs } from "@aide/shared/markdownListIndentation";
-import { ascendingRangeLookup, type MarkdownRange } from "@aide/shared/markdownRanges";
-import { taskListMarkerOffset } from "@aide/shared/markdownTaskEdits";
-import { GITHUB_ALERT_MARKER, GITHUB_ALERT_MARKER_PREFIX } from "@aide/shared/markdownGithubAlerts";
-import { parseUrl } from "@aide/shared/url";
-import { isWindowsDrivePath } from "@aide/shared/path";
-import { absoluteFilePathMatches, literalFileLinkLabel } from "@aide/shared/markdownLinks";
+import { resolveCodexArtifactTemplate } from "@platy/shared/codexArtifactTemplates";
+import { resolveCodexFileCitationLink } from "@platy/shared/codexFileCitations";
+import { blankCodexQuestionFences } from "@platy/shared/codexQuestionBlocks";
+import type { ReferenceAutolink } from "@platy/client-runtime/source-control-clients";
+import { expandGithubEmojiAliases } from "@platy/client-runtime/pull-request-markdown";
+import { resolveChangeRequestMediaUrl } from "@platy/client-runtime/pull-request-references";
+import { markdownWithWholeDisplayMath, mayContainMath } from "@platy/shared/markdownDisplayMath";
+import { expandIndentedCodeTabs } from "@platy/shared/markdownListIndentation";
+import { ascendingRangeLookup, type MarkdownRange } from "@platy/shared/markdownRanges";
+import { taskListMarkerOffset } from "@platy/shared/markdownTaskEdits";
+import { GITHUB_ALERT_MARKER, GITHUB_ALERT_MARKER_PREFIX } from "@platy/shared/markdownGithubAlerts";
+import { parseUrl } from "@platy/shared/url";
+import { isWindowsDrivePath } from "@platy/shared/path";
+import { absoluteFilePathMatches, literalFileLinkLabel } from "@platy/shared/markdownLinks";
 import {
   rehypeNormalizeLocalFileLinks,
   rehypePreserveImageSourceMeta,
   sanitizeChatHast,
-} from "@aide/shared/markdownHast";
+} from "@platy/shared/markdownHast";
 
 import { rehypeChipPunctuation } from "../components/chat/markdownChipPunctuation";
 import { createHeadingIds, rehypeHeadingIds } from "../components/chat/markdownFragments";
 import { rehypeTextDirection } from "../components/chat/markdownTextDirection";
-import { setBareLinkMeasure } from "@aide/shared/markdownClipboard";
+import { setBareLinkMeasure } from "@platy/shared/markdownClipboard";
 import {
   bareThreadLinkMatches,
   bareThreadLinkUnderscores,
   THREAD_LINK_PROTOCOL,
-} from "@aide/shared/threadLinks";
-import { THREAD_FIND_BLOCK_TAGS } from "@aide/shared/threadFindBlockTags";
+} from "@platy/shared/threadLinks";
+import { THREAD_FIND_BLOCK_TAGS } from "@platy/shared/threadFindBlockTags";
 import { CLOSES_PARAGRAPH, hastSize, type HtmlBlock, htmlBlocks, TAG, VOID } from "./htmlBlocks";
 
 /** What a kind of message adds to chat Markdown. Pass a stable object: renderers cache by it. */
@@ -538,7 +538,7 @@ function markdownHtml(markdown: string, options: RenderOptions): MarkdownHtml {
   };
 }
 
-const RAW_BREAK_TAG = `<br data-aide-raw-br-${Math.random().toString(36).slice(2)} />`;
+const RAW_BREAK_TAG = `<br data-platy-raw-br-${Math.random().toString(36).slice(2)} />`;
 const tagRawBreaks = (markdown: string) => markdown.replaceAll("<br />", RAW_BREAK_TAG);
 const respellAlerts = (markdown: string) => markdown.replace(WRITTEN_ALERT_MARKER, "[\uE000");
 
@@ -874,7 +874,7 @@ function codexDirective(node: Element, walk: Walk, inLink: boolean): ElementCont
   };
 }
 
-const INLINE_PREFIX = "aide-markdown-inline-prefix ";
+const INLINE_PREFIX = "platy-markdown-inline-prefix ";
 
 function stripPositions(node: ElementContent) {
   delete node.position;
@@ -1698,8 +1698,8 @@ function insightSource(text: string, options: RenderOptions): InsightSource | nu
   // Footnotes are the last elements, wherever the message defines them.
   code.sort((a, b) => a[0] - b[0]);
   const nonce = Math.random().toString(36).slice(2);
-  const marker = new RegExp(String.raw`^\[!aide-INSIGHT-${nonce}-(\d+)\](?:\r?\n)?`);
-  const anywhere = new RegExp(String.raw`\[!aide-INSIGHT-${nonce}-(\d+)\]`, "g");
+  const marker = new RegExp(String.raw`^\[!platy-INSIGHT-${nonce}-(\d+)\](?:\r?\n)?`);
+  const anywhere = new RegExp(String.raw`\[!platy-INSIGHT-${nonce}-(\d+)\]`, "g");
   const lines = text.split(/(?<=\n)|(?<=\r)(?!\n)/u);
   const skipped = new Set<number>();
   for (;;) {
@@ -1725,7 +1725,7 @@ function insightSource(text: string, options: RenderOptions): InsightSource | nu
             indent = opening[1] ?? "";
             opened++;
             unopened.add(lineIndex);
-            output = `> [!aide-INSIGHT-${nonce}-${lineIndex}]${ending}`;
+            output = `> [!platy-INSIGHT-${nonce}-${lineIndex}]${ending}`;
           }
         } else {
           const closing = inCode ? null : INSIGHT_CLOSING.exec(value);
@@ -2050,7 +2050,7 @@ function walks(
     mathEnabled: renderOptions.math === true,
     math: new Map(),
     mathEntries: [],
-    mathKey: `aide-math-${Math.random().toString(36).slice(2)}`,
+    mathKey: `platy-math-${Math.random().toString(36).slice(2)}`,
     insightMarker,
     breakHeadings,
   });

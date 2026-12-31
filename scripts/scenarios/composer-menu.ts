@@ -3,7 +3,7 @@
 import type { Browser } from "@e2e-dev/web";
 import { expect, type Screen } from "e2e";
 
-import type { aide } from "./aide.ts";
+import type { platy } from "./platy.ts";
 
 const FILE_NAMES = Array.from(
   { length: 40 },
@@ -11,11 +11,11 @@ const FILE_NAMES = Array.from(
 );
 
 /** Seeds a project with enough files to overflow the menu and opens a thread in it. */
-export async function openThreadWithManyFiles(aide: aide) {
+export async function openThreadWithManyFiles(platy: platy) {
   const files = Object.fromEntries(FILE_NAMES.map((name) => [`src/${name}`, `export {};\n`]));
-  const project = await aide.project("demo", files);
-  const thread = await aide.thread({ project, title: "Short window", messages: ["hello"] });
-  await aide.open(thread);
+  const project = await platy.project("demo", files);
+  const thread = await platy.thread({ project, title: "Short window", messages: ["hello"] });
+  await platy.open(thread);
 }
 
 /** Types a fourteen-line draft, then opens the `@` file suggestions at its end. */
