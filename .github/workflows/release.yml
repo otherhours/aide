@@ -4,6 +4,22 @@ on:
   push:
     tags:
       - "v*.*.*"
+  workflow_call:
+    inputs:
+      platform:
+        description: Platform to build (all, mac, linux, win)
+        required: false
+        type: string
+        default: all
+      version:
+        description: Release version to build (without leading v)
+        required: true
+        type: string
+      publish:
+        description: Publish a GitHub Release for v<version>
+        required: false
+        type: boolean
+        default: true
   workflow_dispatch:
     inputs:
       platform:
@@ -24,7 +40,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.version || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -35,6 +51,7 @@ jobs:
     outputs:
       version: ${{ steps.meta.outputs.version }}
       set_version: ${{ steps.meta.outputs.set_version }}
+      should_publish: ${{ steps.meta.outputs.should_publish }}
       matrix: ${{ steps.meta.outputs.matrix }}
     steps:
       # Sparse checkout skips orphaned gitlinks under .repos/.
@@ -63,6 +80,7 @@ jobs:
         env:
           INPUT_PLATFORM: ${{ inputs.platform || 'all' }}
           INPUT_VERSION: ${{ inputs.version }}
+          INPUT_PUBLISH: ${{ inputs.publish }}
         run: |
           base_version="$(node -p "require('./apps/desktop/package.json').version")"
           set_version=false
@@ -76,12 +94,17 @@ jobs:
             version="$base_version"
           fi
 
+          should_publish=false
+          if [[ "$GITHUB_REF" == refs/tags/v* || "$INPUT_PUBLISH" == "true" ]]; then
+            should_publish=true
+          fi
+
           matrix='[
             {"platform":"mac","runner":"macos-26","target":"dmg","rust_target":"aarch64-apple-darwin","glob":"release/*.dmg"},
             {"platform":"linux","runner":"ubuntu-24.04-arm","target":"AppImage","rust_target":"aarch64-unknown-linux-gnu","glob":"release/*.AppImage"},
             {"platform":"win","runner":"windows-11-arm","target":"nsis","rust_target":"aarch64-pc-windows-msvc","glob":"release/*.exe"}
           ]'
-          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "$INPUT_PLATFORM" != "all" ]]; then
+          if [[ "$INPUT_PLATFORM" != "all" ]]; then
             matrix="$(jq -c --arg p "$INPUT_PLATFORM" '[.[] | select(.platform == $p)]' <<< "$matrix")"
           else
             matrix="$(jq -c '.' <<< "$matrix")"
@@ -89,6 +112,7 @@ jobs:
 
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "set_version=$set_version" >> "$GITHUB_OUTPUT"
+          echo "should_publish=$should_publish" >> "$GITHUB_OUTPUT"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "Building version $version for $(jq -r 'map(.platform) | join(", ")' <<< "$matrix")"
 
@@ -226,7 +250,7 @@ jobs:
   publish:
     name: Publish GitHub Release
     needs: [bundle, build]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: needs.bundle.outputs.should_publish == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -247,11 +271,13 @@ jobs:
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: v${{ needs.bundle.outputs.version }}
         run: |
           set -euo pipefail
-          tag="$GITHUB_REF_NAME"
+          tag="$RELEASE_TAG"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" release-assets/* --clobber
           else
-            gh release create "$tag" release-assets/* --title "$tag" --generate-notes
+            gh release create "$tag" release-assets/* --title "$tag" --generate-notes --verify-tag
           fi
