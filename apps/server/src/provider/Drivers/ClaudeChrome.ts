@@ -1,4 +1,4 @@
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+import { directoryCandidateNames } from "@platy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";

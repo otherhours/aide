@@ -9,17 +9,17 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Queue from "effect/Queue";
 import * as Tracer from "effect/Tracer";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import { TextGenerationError } from "@aide/contracts/git";
-import type { PullRequestActivity, PullRequestRef } from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import { TextGenerationError } from "@platy/contracts/git";
+import type { PullRequestActivity, PullRequestRef } from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import * as TextGenerationOperations from "@platy/provider-core/server/textGenerationOperations";
 import type {
   ProviderChangeRequestDetail,
   ProviderChangeRequestStack,
-} from "@aide/source-control-core/server/PullRequestProvider";
-import { fakePullRequestProvider } from "@aide/source-control-testing/fakeSourceControlDriver";
+} from "@platy/source-control-core/server/PullRequestProvider";
+import { fakePullRequestProvider } from "@platy/source-control-testing/fakeSourceControlDriver";
 
 import * as ServerConfig from "../config.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
@@ -63,7 +63,7 @@ const git = (cwd: string, args: ReadonlyArray<string>) =>
 
 const makeRepositories = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-guide-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-review-guide-" });
   const remote = `${root}/remote`;
   const workspace = `${root}/workspace`;
   yield* fs.makeDirectory(remote);
@@ -252,7 +252,7 @@ const makeService = (input: {
             : { worktreesDirectory: input.worktreesDirectory }),
         }),
       ),
-      Layer.provide(ServerConfig.layerTest(input.root, { prefix: "aide-review-guide-config-" })),
+      Layer.provide(ServerConfig.layerTest(input.root, { prefix: "platy-review-guide-config-" })),
     );
     const context = yield* Layer.build(
       input.gitDriver === undefined
@@ -264,7 +264,7 @@ const makeService = (input: {
 
 const layerBase = Layer.mergeAll(
   GitVcsDriver.layer.pipe(
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-review-guide-git-" })),
+    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "platy-review-guide-git-" })),
     Layer.provideMerge(VcsProcess.layer),
   ),
   SqlitePersistence.layerMemory,

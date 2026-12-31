@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
   resolvePromptInjectedEffort,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,

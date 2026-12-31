@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopPreviewBridge, DesktopPreviewWebviewConfig } from "@aide/contracts/ipc";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { DesktopPreviewBridge, DesktopPreviewWebviewConfig } from "@platy/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

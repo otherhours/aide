@@ -1,7 +1,7 @@
-import { routineSpan } from "@aide/shared/routineSpan";
+import { routineSpan } from "@platy/shared/routineSpan";
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
@@ -250,7 +250,7 @@ export class EnvironmentRegistry extends Context.Service<
       },
     ) => Stream.Stream<A, E, Exclude<R, EnvironmentSupervisor.EnvironmentSupervisor>>;
   }
->()("@aide/client-runtime/connection/registry/EnvironmentRegistry") {}
+>()("@platy/client-runtime/connection/registry/EnvironmentRegistry") {}
 
 interface EnvironmentServiceScope {
   readonly entry: ConnectionCatalogEntry;

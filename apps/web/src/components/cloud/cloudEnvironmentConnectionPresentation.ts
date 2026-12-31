@@ -1,7 +1,7 @@
 import {
   connectionStatusText,
   type EnvironmentConnectionPresentation,
-} from "@aide/client-runtime/connection";
+} from "@platy/client-runtime/connection";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";

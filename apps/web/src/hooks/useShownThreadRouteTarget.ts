@@ -1,4 +1,4 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
 import { useMatches } from "@tanstack/react-router";
 import { useState } from "react";
 

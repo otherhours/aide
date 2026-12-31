@@ -1,5 +1,5 @@
 import * as NodeModule from "node:module";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
 import * as NodePath from "@effect/platform-node/NodePath";
 import {
   EDITORS,
@@ -15,11 +15,11 @@ import {
   type EditorId,
   type FileManagerRevealKind,
   type LaunchEditorInput,
-} from "@aide/contracts/editor";
-import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
-import { resolveEditorCommand } from "@aide/shared/editor";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { isCommandAvailable, resolveSpawnCommand } from "@aide/shared/shell";
+} from "@platy/contracts/editor";
+import { stripAppImageRuntimeEnv } from "@platy/shared/appImageRuntimeEnv";
+import { resolveEditorCommand } from "@platy/shared/editor";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { isCommandAvailable, resolveSpawnCommand } from "@platy/shared/shell";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -50,7 +50,7 @@ export {
   ExternalLauncherUnknownEditorError,
   ExternalLauncherUnsupportedEditorError,
   ExternalLauncherUnsupportedTargetError,
-} from "@aide/contracts/editor";
+} from "@platy/contracts/editor";
 export type { LaunchEditorInput };
 interface EditorLaunch {
   readonly editor: EditorId;
@@ -549,7 +549,7 @@ export class ExternalLauncher extends Context.Service<
     readonly launchBrowser: (target: string) => Effect.Effect<void, ExternalLauncherError>;
     readonly launchEditor: (input: LaunchEditorInput) => Effect.Effect<void, ExternalLauncherError>;
   }
->()("aide/process/externalLauncher") {}
+>()("platy/process/externalLauncher") {}
 
 const resolveEditorLaunch = Effect.fn("resolveEditorLaunch")(function* (
   input: LaunchEditorInput,
@@ -953,7 +953,7 @@ const defaultWindowsNativeProbes = makeWindowsNativeProbes(
 
 /** Native Win32 session and HKCR registry probes via `koffi`; `null` forces subprocess fallbacks. */
 export const WindowsNativeProbes = Context.Reference<WindowsNativeProbesService | null>(
-  "aide/process/externalLauncher/WindowsNativeProbes",
+  "platy/process/externalLauncher/WindowsNativeProbes",
   {
     defaultValue: () => defaultWindowsNativeProbes,
   },

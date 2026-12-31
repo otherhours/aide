@@ -1,5 +1,5 @@
 import type { AnyRouter } from "@tanstack/react-router";
-import { parseScopedThreadKey } from "@aide/client-runtime/environment";
+import { parseScopedThreadKey } from "@platy/client-runtime/environment";
 import { dismissContextMenu } from "../contextMenuFallback";
 import { useRightPanelStore } from "../rightPanelStore";
 import { threadPopoutWindow } from "../threadPopoutStore";

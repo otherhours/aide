@@ -1,6 +1,6 @@
-import { type ClockStore, durationClock, secondTick } from "@aide/client-runtime/clock";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { formatLiveDuration } from "@aide/shared/orchestrationTimingCopy";
+import { type ClockStore, durationClock, secondTick } from "@platy/client-runtime/clock";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { formatLiveDuration } from "@platy/shared/orchestrationTimingCopy";
 import type { MessageResolver } from "~/i18n/messages";
 import { visibleClock } from "./visibleClock";
 

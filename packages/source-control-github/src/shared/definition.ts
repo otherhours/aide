@@ -1,5 +1,5 @@
-import { makeProviderSettingsSchema } from "@aide/contracts/settings";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { makeProviderSettingsSchema } from "@platy/contracts/settings";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -14,7 +14,7 @@ import {
   projectChangeRequestHost,
   remoteWebOrigin,
   type SourceControlAppSignIn,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 
 import { gitHubMediaUrl, gitHubRawFileUrl } from "./gitHubMedia.ts";
 import { icon } from "./icon.ts";
@@ -51,11 +51,11 @@ function isRepositoryPath(repository: string): boolean {
   );
 }
 
-/** Signing in through the aide for GitHub app lifts the per-user API rate limit to the app's. */
+/** Signing in through the platy for GitHub app lifts the per-user API rate limit to the app's. */
 export const APP_SIGN_IN: SourceControlAppSignIn = {
-  appName: "aide for GitHub",
+  appName: "platy for GitHub",
   hosts: ["github.com"],
-  installUrl: "https://github.com/otherhours/aide",
+  installUrl: "https://github.com/otherhours/platy",
   revokeUrl: "https://github.com/settings/apps/authorizations",
 };
 

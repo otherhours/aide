@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

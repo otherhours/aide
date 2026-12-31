@@ -1,8 +1,8 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import { type EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DeviceServiceState } from "@aide/contracts/device";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
-import type { ServerConfig } from "@aide/contracts/server";
+import { scopedThreadKey, scopeThreadRef } from "@platy/client-runtime/environment";
+import { type EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { DeviceServiceState } from "@platy/contracts/device";
+import type { PreviewSessionSnapshot } from "@platy/contracts/preview";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it, vi } from "vite-plus/test";

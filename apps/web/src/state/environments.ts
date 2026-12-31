@@ -3,10 +3,10 @@ import {
   connectionCatalogDisplayUrl,
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
-} from "@aide/client-runtime/connection";
-import { Discovery } from "@aide/client-runtime/relay";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+} from "@platy/client-runtime/connection";
+import { Discovery } from "@platy/client-runtime/relay";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
@@ -79,7 +79,7 @@ export function useProviderUpdateCandidates() {
   return useAtomValue(providerUpdateCandidatesByEnvironmentAtom);
 }
 
-/** Providers aide could update, by environment, whose latest version it could not look up. */
+/** Providers platy could update, by environment, whose latest version it could not look up. */
 export function useUncheckedProviders() {
   return useAtomValue(uncheckedProvidersByEnvironmentAtom);
 }

@@ -4,9 +4,9 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeChildProcess from "node:child_process";
 
 import { withTerminalLease } from "../workspace/workspaceLease.ts";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ResourceMonitorProcessTableEntry } from "@aide/contracts/resourceTelemetry";
-import { ClaudeSettings, CodexSettings } from "@aide/contracts/settings";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ResourceMonitorProcessTableEntry } from "@platy/contracts/resourceTelemetry";
+import { ClaudeSettings, CodexSettings } from "@platy/contracts/settings";
 import {
   DEFAULT_TERMINAL_ID,
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
@@ -42,18 +42,18 @@ import {
   type TerminalSessionStatus,
   type TerminalSummary,
   type TerminalWriteInput,
-} from "@aide/contracts/terminal";
-import { makeKeyedCoalescingWorker } from "@aide/shared/KeyedCoalescingWorker";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { AgentScope } from "@aide/shared/AgentScope";
-import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { serializeCodeBlockToMarkdown } from "@aide/shared/markdownClipboard";
-import { SpawnExecutableResolution, mergePathEntries } from "@aide/shared/shell";
-import { terminalOutputPlainText } from "@aide/shared/terminalOutput";
+} from "@platy/contracts/terminal";
+import { makeKeyedCoalescingWorker } from "@platy/shared/KeyedCoalescingWorker";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { AgentScope } from "@platy/shared/AgentScope";
+import { stripAppImageRuntimeEnv } from "@platy/shared/appImageRuntimeEnv";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { serializeCodeBlockToMarkdown } from "@platy/shared/markdownClipboard";
+import { SpawnExecutableResolution, mergePathEntries } from "@platy/shared/shell";
+import { terminalOutputPlainText } from "@platy/shared/terminalOutput";
 
-import { acpRegistryManagedBinaryDirectories } from "@aide/provider-acp-registry/server/AcpRegistrySupport";
-import { getTerminalLabel } from "@aide/shared/terminalLabels";
+import { acpRegistryManagedBinaryDirectories } from "@platy/provider-acp-registry/server/AcpRegistrySupport";
+import { getTerminalLabel } from "@platy/shared/terminalLabels";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -84,7 +84,7 @@ import { writeTerminalBrowserCommand } from "./browserCommand.ts";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@aide/provider-core/server/instanceEnvironment";
+} from "@platy/provider-core/server/instanceEnvironment";
 import {
   resolveCodexHomeLayout,
   withCodexSqliteHome,
@@ -93,13 +93,13 @@ import { makeClaudeEnvironment } from "../provider/Drivers/ClaudeHome.ts";
 import type { deriveProviderInstanceConfigMap } from "../provider/ProviderInstanceRegistryHydration.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { increment, terminalSessionsTotal } from "../observability/Metrics.ts";
-import { expandHomeVariable } from "@aide/provider-core/server/pathExpansion";
+import { expandHomeVariable } from "@platy/provider-core/server/pathExpansion";
 import * as ProcessRunner from "../processRunner.ts";
 import * as WindowsProcessTable from "../process/windowsProcessTable.ts";
 import * as PortScanner from "../preview/PortScanner.ts";
 import * as NativeTelemetryClient from "../resourceTelemetry/NativeTelemetryClient.ts";
 import { terminalOutputStream } from "./OutputProtocol.ts";
-import * as PtyAdapter from "@aide/shared/PtyAdapter";
+import * as PtyAdapter from "@platy/shared/PtyAdapter";
 
 export {
   TerminalCwdError,
@@ -203,7 +203,7 @@ class TerminalProcessSignalError extends Schema.TaggedError<TerminalProcessSigna
 
 export class TerminalCwdRecovery extends Context.Reference<
   (error: TerminalCwdNotFoundError) => Effect.Effect<void, TerminalCwdNotFoundError>
->("aide/terminal/TerminalCwdRecovery", { defaultValue: () => (error) => Effect.fail(error) }) {}
+>("platy/terminal/TerminalCwdRecovery", { defaultValue: () => (error) => Effect.fail(error) }) {}
 
 export class TerminalManager extends Context.Service<
   TerminalManager,
@@ -304,7 +304,7 @@ export class TerminalManager extends Context.Service<
       listener: (event: TerminalMetadataStreamEvent) => Effect.Effect<void>,
     ) => Effect.Effect<() => void>;
   }
->()("aide/terminal/Manager/TerminalManager") {}
+>()("platy/terminal/Manager/TerminalManager") {}
 
 interface TerminalSubprocessInspectResult {
   readonly hasRunningSubprocess: boolean;
@@ -2133,7 +2133,7 @@ function toSessionKey(threadId: string, terminalId: string): string {
 
 function shouldExcludeTerminalEnvKey(key: string): boolean {
   const normalizedKey = key.toUpperCase();
-  if (normalizedKey.startsWith("AIDE_")) {
+  if (normalizedKey.startsWith("PLATY_")) {
     return true;
   }
   if (normalizedKey.startsWith("VITE_")) {
@@ -2142,7 +2142,7 @@ function shouldExcludeTerminalEnvKey(key: string): boolean {
   return TERMINAL_ENV_BLOCKLIST.has(normalizedKey);
 }
 
-// `npx aide` exports the launching Node's own prefix as npm_config_prefix. In a terminal it makes nvm
+// `npx platy` exports the launching Node's own prefix as npm_config_prefix. In a terminal it makes nvm
 // refuse to switch, or sends global installs to that Node. Any other prefix is the user's choice.
 function launcherNpmPrefix(
   baseEnv: NodeJS.ProcessEnv,
@@ -2191,8 +2191,8 @@ function createTerminalSpawnEnv(
     spawnEnv[key] = value;
   }
   // The server inherits its launcher's identity (e.g. Apple_Terminal); shells
-  // and tools inside the integrated terminal should see aide instead.
-  spawnEnv.TERM_PROGRAM = "aide";
+  // and tools inside the integrated terminal should see platy instead.
+  spawnEnv.TERM_PROGRAM = "platy";
   spawnEnv.TERM_PROGRAM_VERSION = packageJson.version;
   if (runtimeEnv) {
     for (const [key, value] of Object.entries(runtimeEnv)) {
@@ -2208,7 +2208,7 @@ function createTerminalSpawnEnv(
     }
   }
   spawnEnv[PortScanner.AGENT_THREAD_ENV] = threadId;
-  // A BROWSER the user or provider set, even an empty one, wins over aide's browser,
+  // A BROWSER the user or provider set, even an empty one, wins over platy's browser,
   // and so does a provider instance that removes BROWSER.
   if (
     browserCommand !== undefined &&
@@ -3776,7 +3776,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
               shellResolver,
               platform,
               baseEnv,
-              session.runtimeEnv?.AIDE_TERMINAL_SHELL ?? baseEnv.AIDE_TERMINAL_SHELL,
+              session.runtimeEnv?.PLATY_TERMINAL_SHELL ?? baseEnv.PLATY_TERMINAL_SHELL,
             ).pipe(
               Effect.provideService(FileSystem.FileSystem, fileSystem),
               withShellPreparationTimeout,

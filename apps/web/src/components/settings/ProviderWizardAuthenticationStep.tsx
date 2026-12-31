@@ -1,15 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   isProviderSignedIn,
   isProviderSignInActive,
   providerNames,
-} from "@aide/client-runtime/provider-sign-in";
+} from "@platy/client-runtime/provider-sign-in";
 import {
   isProviderCheckPending,
   isProviderSnapshotHealthy,
-} from "@aide/client-runtime/state/provider-instance-display";
+} from "@platy/client-runtime/state/provider-instance-display";
 import { useGT, useMessages } from "gt-react";
 
 import { useEnvironmentQuery } from "../../state/query";

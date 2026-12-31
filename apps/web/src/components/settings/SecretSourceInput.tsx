@@ -1,11 +1,11 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { SecretReference, type SecretProviderId } from "@aide/contracts/secretReference";
-import type { SecretProviderConfig, SecretProviderKind } from "@aide/contracts/settings";
-import { builtInSecretProviderDefinitions } from "@aide/secret-provider-definitions/registry";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { SecretReference, type SecretProviderId } from "@platy/contracts/secretReference";
+import type { SecretProviderConfig, SecretProviderKind } from "@platy/contracts/settings";
+import { builtInSecretProviderDefinitions } from "@platy/secret-provider-definitions/registry";
 import {
   invalidSecretReferenceText,
   supportsSecretReferences,
-} from "@aide/client-runtime/secret-request";
+} from "@platy/client-runtime/secret-request";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

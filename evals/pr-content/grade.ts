@@ -1,4 +1,4 @@
-import type { ChangeProducer } from "@aide/provider-core/server/textGenerationPrompts";
+import type { ChangeProducer } from "@platy/provider-core/server/textGenerationPrompts";
 
 export const gradePrContent = (generated: { title: string; body: string }) =>
   /retir|deprecat|legacy/i.test(generated.title) &&

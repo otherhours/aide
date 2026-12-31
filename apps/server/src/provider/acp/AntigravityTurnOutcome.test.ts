@@ -6,7 +6,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import type * as EffectAcpSchema from "effect-acp/compat";
-import type { OrchestrationV2ProviderFailure } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2ProviderFailure } from "@platy/contracts/orchestrationV2";
 
 import {
   readAntigravityTurnUsage,

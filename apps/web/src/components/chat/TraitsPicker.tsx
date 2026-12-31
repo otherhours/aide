@@ -5,19 +5,19 @@ import {
   replaceDescriptorCurrentValue,
   selectableProviderOptionChoices,
   isReasoningSelect,
-} from "@aide/client-runtime/model-traits";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+} from "@platy/client-runtime/model-traits";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,
   getProviderOptionDescriptors,
   isClaudeUltrathinkPrompt,
   resolveSelectableModel,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 import { type M, mSource, msg, T, useMessages, type Msg } from "gt-react";
 import { memo } from "react";
 import { GaugeIcon } from "lucide-react";

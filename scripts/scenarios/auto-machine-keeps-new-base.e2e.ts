@@ -2,20 +2,20 @@ import { expect } from "e2e";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Automatic routing keeps a base branch just created on the destination machine",
   WEB,
-  async ({ aide, app, screen, browser }) => {
+  async ({ platy, app, screen, browser }) => {
     const repository = {
       ".git/config": '[remote "origin"]\n\turl = https://github.com/scenario/demo.git\n',
-      "aide.json": JSON.stringify({ defaultThreadEnvMode: "worktree" }),
+      "platy.json": JSON.stringify({ defaultThreadEnvMode: "worktree" }),
     };
-    await aide.project("demo", repository);
+    await platy.project("demo", repository);
     const configure = (home: string, origin: string) =>
       runPromise(
         Effect.scoped(
@@ -30,7 +30,7 @@ test(
           }),
         ),
       );
-    await configure(AIDE_HOME, app.baseUrl ?? "");
+    await configure(PLATY_HOME, app.baseUrl ?? "");
     const second = makeState(SECOND_HOME);
     const server = startSecondServer(app.baseUrl ?? "");
     try {
@@ -62,7 +62,7 @@ test(
         ),
       );
 
-      await aide.open();
+      await platy.open();
       await screen
         .getByRole("combobox", /^Branch: (From )?main/)
         .first()

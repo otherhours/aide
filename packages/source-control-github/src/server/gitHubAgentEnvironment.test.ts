@@ -1,8 +1,8 @@
 import { describe, expect, it } from "@effect/vitest";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { applyServerSettingsPatch } from "@platy/shared/serverSettings";
+import * as TestSourceControlHost from "@platy/source-control-testing/TestSourceControlHost";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
@@ -97,7 +97,7 @@ describe("GitHubAgentEnvironment", () => {
           credential: { ...work, account: "personal" },
         }),
       ).toEqual({});
-      // A saved token outranks the choice for aide and is never handed to an agent.
+      // A saved token outranks the choice for platy and is never handed to an agent.
       expect(
         yield* forCheckout({
           remote: "https://github.com/acme/web.git",

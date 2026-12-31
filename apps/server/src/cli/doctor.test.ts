@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as NetService from "@platy/shared/Net";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import { assert, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -28,7 +28,7 @@ const makeBootServiceLayer = (stateDir: string, calls: Array<string>) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const homeDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-doctor-service-home-" });
+      const homeDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-doctor-service-home-" });
       const unitPath = path.join(
         homeDir,
         ".config",
@@ -40,7 +40,7 @@ const makeBootServiceLayer = (stateDir: string, calls: Array<string>) =>
       yield* fs.writeFileString(
         unitPath,
         BootService.renderBootServiceUnit({
-          program: ["/usr/bin/aide", "__service-launcher"],
+          program: ["/usr/bin/platy", "__service-launcher"],
           baseDir: stateDir,
           logPath: path.join(stateDir, BootService.BOOT_SERVICE_LOG_FILE),
           unitPath,
@@ -106,7 +106,7 @@ it.effect("doctor --dry-run leaves the data directory and uploads alone", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-doctor-dry-run-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-doctor-dry-run-" });
     const stateDir = path.join(baseDir, "userdata");
     const attachmentsDir = path.join(stateDir, "attachments");
     const upload = path.join(attachmentsDir, "upload.part");
@@ -129,8 +129,8 @@ it.effect("doctor --dry-run leaves the data directory and uploads alone", () =>
         ConfigProvider.layer(
           ConfigProvider.fromEnv({
             env: {
-              AIDE_PORT: "3773",
-              AIDE_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
+              PLATY_PORT: "3773",
+              PLATY_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
             },
           }),
         ),
@@ -150,7 +150,7 @@ it.effect("doctor distinguishes missing, unreadable and invalid settings files",
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-doctor-settings-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-doctor-settings-" });
     const stateDir = path.join(baseDir, "userdata");
     const settingsPath = path.join(stateDir, "settings.json");
     yield* fs.makeDirectory(stateDir, { recursive: true });
@@ -168,8 +168,8 @@ it.effect("doctor distinguishes missing, unreadable and invalid settings files",
         ConfigProvider.layer(
           ConfigProvider.fromEnv({
             env: {
-              AIDE_PORT: "3773",
-              AIDE_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
+              PLATY_PORT: "3773",
+              PLATY_TRACE_FILE: path.join(baseDir, "trace", "trace.ndjson"),
             },
           }),
         ),
@@ -205,7 +205,7 @@ it.effect(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const stateDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-doctor-" });
+      const stateDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-doctor-" });
       const serverRuntimeStatePath = path.join(stateDir, "server-runtime.json");
       const dbPath = path.join(stateDir, "statev2.sqlite");
       yield* fs.writeFileString(dbPath, "");
@@ -281,7 +281,7 @@ it.effect(
       ).pipe(Effect.flip);
       assert.equal(
         refused.message,
-        `Stop aide server process ${state.pid}, which the background service did not start, before repairing the database.`,
+        `Stop platy server process ${state.pid}, which the background service did not start, before repairing the database.`,
       );
       assert.deepEqual(calls, ["pause", "resume"]);
     }).pipe(Effect.provide(layerHost)),
@@ -293,7 +293,7 @@ it.effect(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const stateDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-doctor-space-" });
+      const stateDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-doctor-space-" });
       const dbPath = path.join(stateDir, "statev2.sqlite");
       yield* fs.writeFileString(dbPath, "");
       const file = yield* fs.stat(dbPath);

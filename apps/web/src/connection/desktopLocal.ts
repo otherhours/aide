@@ -1,9 +1,9 @@
-import type { ConnectionTarget } from "@aide/client-runtime/connection";
+import type { ConnectionTarget } from "@platy/client-runtime/connection";
 import {
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   type DesktopBridge,
   type DesktopEnvironmentBootstrap,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 
 const DESKTOP_LOCAL_CONNECTION_ID_PREFIX = "local:";
 

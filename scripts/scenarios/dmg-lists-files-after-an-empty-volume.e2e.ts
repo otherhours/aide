@@ -1,7 +1,7 @@
 import * as NodeZlib from "node:zlib";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 // A GPT disk with a fresh HFS+ volume and demo.dmg's HFS+ volume, both checked with fsck.hfsplus.
 const disk =
@@ -97,9 +97,9 @@ ${table.toString("base64")}
 test(
   "A disk image preview finds files after an empty HFS+ volume",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo", { "installer.dmg": diskImage() });
-    await aide.open();
+  async ({ platy, app, browser, screen }) => {
+    await platy.project("demo", { "installer.dmg": diskImage() });
+    await platy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("installer.dmg");

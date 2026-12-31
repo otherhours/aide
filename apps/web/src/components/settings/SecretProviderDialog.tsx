@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import type { SecretProviderConfig } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SecretProviderId } from "@platy/contracts/secretReference";
+import type { SecretProviderConfig } from "@platy/contracts/settings";
 import * as Result from "effect/Result";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

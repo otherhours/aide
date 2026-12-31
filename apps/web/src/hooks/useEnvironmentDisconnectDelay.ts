@@ -1,5 +1,5 @@
-import { deadlineAfter } from "@aide/client-runtime/clock";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { deadlineAfter } from "@platy/client-runtime/clock";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

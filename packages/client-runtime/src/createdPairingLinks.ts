@@ -1,5 +1,5 @@
-import type { AuthAccessSnapshot, AuthEnvironmentScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AuthAccessSnapshot, AuthEnvironmentScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

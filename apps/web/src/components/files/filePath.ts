@@ -1,6 +1,6 @@
-import { projectEntryPath, projectPanelPath } from "@aide/client-runtime/project-entry-path";
-import type { ProjectEntry } from "@aide/contracts/project";
-import { isWindowsAbsolutePath, isHostPath } from "@aide/shared/path";
+import { projectEntryPath, projectPanelPath } from "@platy/client-runtime/project-entry-path";
+import type { ProjectEntry } from "@platy/contracts/project";
+import { isWindowsAbsolutePath, isHostPath } from "@platy/shared/path";
 
 export interface FileBreadcrumb {
   label: string;

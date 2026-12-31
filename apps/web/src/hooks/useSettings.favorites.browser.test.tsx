@@ -1,20 +1,20 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import {
   AVAILABLE_CONNECTION_STATE,
   type SupervisorConnectionState,
-} from "@aide/client-runtime/connection";
+} from "@platy/client-runtime/connection";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+import { applyServerSettingsPatch } from "@platy/shared/serverSettings";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 

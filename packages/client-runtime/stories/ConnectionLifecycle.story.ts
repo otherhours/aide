@@ -1,4 +1,4 @@
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@aide/contracts/environment";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@platy/contracts/environment";
 import { describe, expect, it } from "@effect/vitest";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

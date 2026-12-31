@@ -1,22 +1,22 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import {
   isProviderInstallActive,
   providerRuntimeState,
   vendorInstallerNote,
-} from "@aide/client-runtime/provider-install";
-import { isProviderSignInActive } from "@aide/client-runtime/provider-sign-in";
-import { isProviderCheckPending } from "@aide/client-runtime/state/provider-instance-display";
-import { providerVersionState } from "@aide/client-runtime/provider-update";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/client-runtime/provider-install";
+import { isProviderSignInActive } from "@platy/client-runtime/provider-sign-in";
+import { isProviderCheckPending } from "@platy/client-runtime/state/provider-instance-display";
+import { providerVersionState } from "@platy/client-runtime/provider-update";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { T, useGT, useMessages } from "gt-react";
 import { Fragment, type ReactNode, useRef, useState } from "react";
 
@@ -47,7 +47,7 @@ interface ProviderSetupSectionProps {
   readonly readOnly: boolean;
   // The name the user sees, such as "Antigravity" or "Claude Code".
   readonly displayName: string;
-  // Antigravity can also download a runtime aide manages, next to a CLI on PATH.
+  // Antigravity can also download a runtime platy manages, next to a CLI on PATH.
   readonly managedRuntime?: boolean;
 }
 
@@ -105,7 +105,7 @@ export function ProviderSetupSection(
   );
 }
 
-/** The program a provider runs, and what aide can do about it. */
+/** The program a provider runs, and what platy can do about it. */
 function useProviderRuntime({
   environmentId,
   instanceId,
@@ -141,7 +141,7 @@ function useProviderRuntime({
     megabytes,
     m,
   );
-  // A provider that is off isn't checked, so only what aide downloaded itself is known. The
+  // A provider that is off isn't checked, so only what platy downloaded itself is known. The
   // page's header offers version updates.
   const offer =
     runtime.install !== null &&
@@ -295,7 +295,7 @@ function ProviderInstallationRow(
       : program.customBinary
         ? gt`Check the command below.`
         : provider.setup?.canInstall !== true
-          ? gt`aide can't install it here. Install it yourself or set its command below.`
+          ? gt`platy can't install it here. Install it yourself or set its command below.`
           : installerNote === null
             ? null
             : m(installerNote);

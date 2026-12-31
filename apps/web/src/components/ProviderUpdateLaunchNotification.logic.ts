@@ -3,15 +3,15 @@ import {
   getProviderUpdatedDescription,
   type ProviderUpdateCandidate,
   providerUpdateTargets,
-} from "@aide/client-runtime/provider-update-all";
+} from "@platy/client-runtime/provider-update-all";
 import {
   getProviderRestartNotice,
   isProviderUpdateActive,
-} from "@aide/client-runtime/provider-update";
-import { formatConjunctionList } from "@aide/client-runtime/list-format";
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/client-runtime/provider-update";
+import { formatConjunctionList } from "@platy/client-runtime/list-format";
+import { PROVIDER_DISPLAY_NAMES } from "@platy/contracts/model";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { getLocale, mSource, msg, plural, part } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";

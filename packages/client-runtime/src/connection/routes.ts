@@ -4,9 +4,9 @@ import {
   isSharedAddressSpaceHost,
   isTailnetHost,
   normalizeHostname,
-} from "@aide/shared/hostClassification";
-import { parseUrl } from "@aide/shared/url";
-import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
+} from "@platy/shared/hostClassification";
+import { parseUrl } from "@platy/shared/url";
+import type { DesktopSshEnvironmentTarget } from "@platy/contracts/ipc";
 import * as Option from "effect/Option";
 
 import {

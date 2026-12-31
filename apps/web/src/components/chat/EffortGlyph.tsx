@@ -1,5 +1,5 @@
-import type { ProviderOptionDescriptor } from "@aide/contracts/model";
-import { DEFAULT_VARIANT_CHOICE_ID } from "@aide/shared/model";
+import type { ProviderOptionDescriptor } from "@platy/contracts/model";
+import { DEFAULT_VARIANT_CHOICE_ID } from "@platy/shared/model";
 import { ZapIcon } from "lucide-react";
 
 import type { ComposerControlSize } from "./ComposerControl";

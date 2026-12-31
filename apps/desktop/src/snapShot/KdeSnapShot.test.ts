@@ -30,7 +30,7 @@ const window = {
 };
 
 beforeEach(async () => {
-  directory = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "aide-kde-test-"));
+  directory = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "platy-kde-test-"));
   paths = {
     bundle: NodePath.join(directory, "bundled-helper"),
     dataHome: NodePath.join(directory, "user data"),
@@ -91,7 +91,7 @@ it("detects a bundled update, updates explicitly, and removes only capture's reg
   expect(await NodeFSP.readFile(unrelated, "utf8")).toBe("keep me");
 });
 
-it("captures with verified identity, cleans private files, and activates only the owning aide PID/title", async () => {
+it("captures with verified identity, cleans private files, and activates only the owning platy PID/title", async () => {
   await setup.perform("install-kde-helper");
   const capture = await captureKdeWindow(paths);
   expect(capture.png).toEqual(png);

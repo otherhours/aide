@@ -5,16 +5,16 @@ import * as Schema from "effect/Schema";
 import {
   SourceControlProviderError,
   SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import { CURSOR_ORIGIN_WEB_BASE_URL } from "../shared/definition.ts";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@platy/source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
 import {
   probeSourceControlProvider,
   providerAuth,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@aide/source-control-core/server/discovery";
+} from "@platy/source-control-core/server/discovery";
 
 import * as OriginCli from "./OriginCli.ts";
 import {

@@ -1,10 +1,10 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   isListedThreadLineage,
   isProviderNativeSubagentThread,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { Project } from "@aide/contracts/project";
+} from "@platy/contracts/orchestrationV2";
+import type { Project } from "@platy/contracts/project";
 import * as DateTime from "effect/DateTime";
 
 import {
@@ -55,7 +55,7 @@ export function requestOutlivesRun(
 }
 
 /**
- * What a aide subagent or side chat waits on the user for, keyed so each wait alerts once. The
+ * What a platy subagent or side chat waits on the user for, keyed so each wait alerts once. The
  * coordinator answers child questions, but not user-only cards. A wait only the user can end
  * has no card and outlives the run, so it skips the live-run gate; it is all a side chat sends.
  */

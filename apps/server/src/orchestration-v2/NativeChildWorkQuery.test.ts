@@ -8,9 +8,9 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

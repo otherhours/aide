@@ -16,7 +16,7 @@ export const releaseResourceAttributes = (
     return typeof value === "string" && value !== "" ? value : undefined;
   };
   return {
-    "aide.release.channel": operatorValue("aide.release.channel") ?? channel,
+    "platy.release.channel": operatorValue("platy.release.channel") ?? channel,
     "deployment.environment.name":
       operatorValue("deployment.environment.name") ??
       (channel === "dev" ? "development" : channel === "preview" ? "staging" : "production"),

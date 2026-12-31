@@ -1,9 +1,9 @@
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,
-} from "@aide/source-control-core/server/driver";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+} from "@platy/source-control-core/server/driver";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -28,7 +28,7 @@ export class SourceControlDrivers extends Context.Service<
     /** The instances built so far, in `kinds` order. */
     readonly loaded: () => ReadonlyArray<SourceControlDriverInstance>;
   }
->()("aide/sourceControl/builtInDrivers/SourceControlDrivers") {}
+>()("platy/sourceControl/builtInDrivers/SourceControlDrivers") {}
 
 /** @public */
 export function fromInstances(
@@ -46,20 +46,20 @@ type DriverImport = () => Promise<{ readonly driver: Pick<SourceControlDriver, "
 
 // Each driver is a large module graph, and most servers only ever talk to one host.
 const DRIVERS: Readonly<Record<string, DriverImport>> = {
-  github: () => import("@aide/source-control-github/server/driver"),
-  "cursor-origin": () => import("@aide/source-control-cursor-origin/server/driver"),
-  gitlab: () => import("@aide/source-control-gitlab/server/driver"),
-  gitcafe: () => import("@aide/source-control-gitcafe/server/driver"),
-  "tanstack-source": () => import("@aide/source-control-tanstack-source/server/driver"),
-  forgejo: () => import("@aide/source-control-forgejo/server/driver"),
-  bitbucket: () => import("@aide/source-control-bitbucket/server/driver"),
-  "bitbucket-data-center": () => import("@aide/source-control-bitbucket-data-center/server/driver"),
-  "azure-devops": () => import("@aide/source-control-azure-devops/server/driver"),
+  github: () => import("@platy/source-control-github/server/driver"),
+  "cursor-origin": () => import("@platy/source-control-cursor-origin/server/driver"),
+  gitlab: () => import("@platy/source-control-gitlab/server/driver"),
+  gitcafe: () => import("@platy/source-control-gitcafe/server/driver"),
+  "tanstack-source": () => import("@platy/source-control-tanstack-source/server/driver"),
+  forgejo: () => import("@platy/source-control-forgejo/server/driver"),
+  bitbucket: () => import("@platy/source-control-bitbucket/server/driver"),
+  "bitbucket-data-center": () => import("@platy/source-control-bitbucket-data-center/server/driver"),
+  "azure-devops": () => import("@platy/source-control-azure-devops/server/driver"),
 };
 
 /** @public */
 export const DriverLoaders = Context.Reference<Readonly<Record<string, DriverImport>>>(
-  "aide/sourceControl/builtInDrivers/DriverLoaders",
+  "platy/sourceControl/builtInDrivers/DriverLoaders",
   { defaultValue: () => DRIVERS },
 );
 

@@ -2,12 +2,12 @@ import type {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListResult,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import {
   sortPullRequestsByRecency,
   type EnvironmentPullRequestEntry,
-} from "@aide/client-runtime/pull-request-list-merge";
-import { matchesPullRequestQuery } from "@aide/shared/pullRequestComposerTrigger";
+} from "@platy/client-runtime/pull-request-list-merge";
+import { matchesPullRequestQuery } from "@platy/shared/pullRequestComposerTrigger";
 
 import type { PullRequestTabStatusSeed } from "~/components/RightPanelTabs";
 import { pullRequestSurfaceId } from "~/rightPanelStore";

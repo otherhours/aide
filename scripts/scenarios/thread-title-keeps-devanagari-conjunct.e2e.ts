@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "An automatic thread title keeps a Devanagari conjunct intact",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("demo");
-    await aide.open();
+  async ({ platy, app, screen }) => {
+    await platy.project("demo");
+    await platy.open();
 
     const prefix = "Please review the changes we made in the module";
     const composer = screen.getByRole("textbox");

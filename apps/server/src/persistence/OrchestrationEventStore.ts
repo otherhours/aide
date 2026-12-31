@@ -2,7 +2,7 @@ import {
   ApplicationEventMetadata,
   ApplicationProjectEvent,
   type ApplicationStoredEvent,
-} from "@aide/contracts/applicationEvent";
+} from "@platy/contracts/applicationEvent";
 import {
   CommandId,
   EventId,
@@ -11,17 +11,17 @@ import {
   ProjectId,
   ThreadId,
   TrimmedString,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   isKnownOrchestrationV2EventType,
   OrchestrationV2DomainEventJson,
   OrchestrationV2DynamicToolInput,
   OrchestrationV2StoredEvent,
   type OrchestrationV2DomainEvent,
-} from "@aide/contracts/orchestrationV2";
-import { StoredProjectIcon } from "@aide/contracts/project";
+} from "@platy/contracts/orchestrationV2";
+import { StoredProjectIcon } from "@platy/contracts/project";
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import type * as Statement from "effect/sql/Statement";
 import * as SqlSchema from "effect/sql/SqlSchema";
@@ -169,7 +169,7 @@ export class OrchestrationEventStore extends Context.Service<
       readonly filter?: (event: ApplicationStoredEvent) => boolean;
     }) => Stream.Stream<A, OrchestrationEventStoreError>;
   }
->()("aide/persistence/OrchestrationEventStore") {}
+>()("platy/persistence/OrchestrationEventStore") {}
 
 const encodeProjectIcon = Schema.encodeSync(StoredProjectIcon);
 const decodeProjectEvent = Schema.decodeUnknownEffect(ApplicationProjectEvent);

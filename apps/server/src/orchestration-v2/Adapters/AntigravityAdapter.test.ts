@@ -13,14 +13,14 @@ import {
   ProviderSessionId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ChatFileAttachment } from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import { makeAcpAdapter, type AcpAdapterFlavor } from "@aide/provider-acp/server/adapter";
+} from "@platy/contracts/baseSchemas";
+import { ChatFileAttachment } from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import type * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+import { makeAcpAdapter, type AcpAdapterFlavor } from "@platy/provider-acp/server/adapter";
 import {
   acpRequestError,
   acpTransportError,
@@ -28,21 +28,21 @@ import {
   makeFakeAcpRuntime,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@aide/provider-acp/testing";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+} from "@platy/provider-acp/testing";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@platy/shared/nodeRuntime";
 import {
   compactDynamicToolOutput,
   htmlRenderFromToolItem,
   previewRecordingIdFromToolItem,
   sentMessageFromToolItem,
   toolOutputImages,
-} from "@aide/shared/toolOutput";
+} from "@platy/shared/toolOutput";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -197,7 +197,7 @@ const tStep = (
   ...extra,
 });
 
-const makeAgyProfile = Effect.fn("makeAgyProfile")(function* (prefix = "aide-agy-") {
+const makeAgyProfile = Effect.fn("makeAgyProfile")(function* (prefix = "platy-agy-") {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix });
@@ -1197,8 +1197,8 @@ describe("AntigravityAdapter client file system", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const host = yield* ProviderHost.ProviderHost;
-      const workspace = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-ag-ws-" });
-      const outside = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-ag-out-" });
+      const workspace = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-ag-ws-" });
+      const outside = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-ag-out-" });
       const outsideFile = path.join(outside, "secret.txt");
       yield* fileSystem.writeFileString(outsideFile, "secret");
       const attachment = path.join(host.paths.attachmentsDir, "pasted.txt");
@@ -1211,7 +1211,7 @@ describe("AntigravityAdapter client file system", () => {
         readTextFile: true,
         writeTextFile: false,
       });
-      assert.equal(attached.clientInfo?.name, "aide");
+      assert.equal(attached.clientInfo?.name, "platy");
 
       const read = (
         filePath: string,
@@ -1269,8 +1269,8 @@ describe("AntigravityAdapter workspace changes", () => {
       });
       const documentPath = host.resolveAttachmentPath(document)!;
       yield* fileSystem.writeFileString(documentPath, "%PDF-1.7");
-      const workspaceA = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-ag-a-" });
-      const workspaceB = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-ag-b-" });
+      const workspaceA = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-ag-a-" });
+      const workspaceB = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-ag-b-" });
       yield* fileSystem.writeFileString(path.join(workspaceA, "a.txt"), "from a");
       yield* fileSystem.writeFileString(path.join(workspaceB, "b.txt"), "from b");
 
@@ -1330,7 +1330,7 @@ describe("AntigravityAdapter workspace changes", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const folderWith = Effect.fn("folderWith")(function* (name: string) {
-        const folder = yield* fileSystem.makeTempDirectoryScoped({ prefix: `aide-ag-${name}-` });
+        const folder = yield* fileSystem.makeTempDirectoryScoped({ prefix: `platy-ag-${name}-` });
         const file = path.join(folder, "note.txt");
         yield* fileSystem.writeFileString(file, `from ${name}`);
         return { folder, file };
@@ -1343,7 +1343,7 @@ describe("AntigravityAdapter workspace changes", () => {
         folderWith("unrelated"),
       ]);
       const linkedFolder = path.join(
-        yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-ag-links-" }),
+        yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-ag-links-" }),
         "linked",
       );
       yield* fileSystem.symlink(linkTarget.folder, linkedFolder);
@@ -1400,7 +1400,7 @@ describe("AntigravityAdapter silent prompts", () => {
   // regression: #44286 agy finished the reply but never answered session/prompt
   it.effect("completes a silent prompt whose session log already records the finished reply", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-ag-silent-");
+      const profile = yield* makeAgyProfile("platy-ag-silent-");
       yield* profile.appendStep(14, 3, "Summarize the README.");
       const replied = yield* Deferred.make<void>();
       const agy = yield* openAgyHarness({
@@ -1410,10 +1410,10 @@ describe("AntigravityAdapter silent prompts", () => {
             yield* ctrl.emitSessionUpdate(
               normalizeAntigravitySessionUpdate({
                 sessionId: SESSION_ID,
-                update: u.msg("The README describes aide."),
+                update: u.msg("The README describes platy."),
               }).update,
             );
-            yield* profile.appendStep(15, 3, "The README describes aide.");
+            yield* profile.appendStep(15, 3, "The README describes platy.");
             yield* Deferred.succeed(replied, undefined);
             return yield* Effect.never;
           }),
@@ -1519,7 +1519,7 @@ describe("AntigravityAdapter html_render pages", () => {
             yield* start(
               "agy-1.5.8",
               { ...telemetry, toolSummary: "Render telemetry" },
-              "Run mcp_aide_html_render",
+              "Run mcp_platy_html_render",
             );
             yield* mcpSessions.recordHtmlRender(threadId, telemetry, page("agy-1.5.8"));
             yield* finish("agy-1.5.8", "completed");
@@ -1527,7 +1527,7 @@ describe("AntigravityAdapter html_render pages", () => {
             yield* start(
               "tool-call-proxy",
               { name: "html_render", arguments: proxied, toolSummary: "Render proxied" },
-              "Run mcp_aide_tool_call",
+              "Run mcp_platy_tool_call",
             );
             yield* mcpSessions.recordHtmlRender(threadId, proxied, page("tool-call-proxy"));
             yield* finish("tool-call-proxy", "completed");
@@ -1558,7 +1558,7 @@ describe("AntigravityAdapter html_render pages", () => {
       ] as const) {
         assert.deepEqual(
           tool(id),
-          { status, toolName: "aide.html_render", page: expectedPage, output },
+          { status, toolName: "platy.html_render", page: expectedPage, output },
           id,
         );
       }
@@ -1593,7 +1593,7 @@ describe("AntigravityAdapter html_render pages", () => {
           : [];
       assert.isTrue(
         stdioEnv.some(
-          (e) => e.name === "AIDE_ACP_MCP_TOOL_EXPOSURE" && e.value === "deferred-proxy",
+          (e) => e.name === "PLATY_ACP_MCP_TOOL_EXPOSURE" && e.value === "deferred-proxy",
         ),
       );
       assert.isTrue(
@@ -1602,7 +1602,7 @@ describe("AntigravityAdapter html_render pages", () => {
             typeof e === "object" &&
             e !== null &&
             "name" in e &&
-            e.name === "aide-tool-exposure" &&
+            e.name === "platy-tool-exposure" &&
             "value" in e &&
             e.value === "deferred-proxy",
         ),
@@ -1611,7 +1611,7 @@ describe("AntigravityAdapter html_render pages", () => {
   );
 
   it.effect(
-    "recovers aide MCP tool results across omitted outputs, replays, errors, and turn boundaries",
+    "recovers platy MCP tool results across omitted outputs, replays, errors, and turn boundaries",
     () =>
       Effect.gen(function* () {
         const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
@@ -1637,7 +1637,7 @@ describe("AntigravityAdapter html_render pages", () => {
                   normalizeAntigravitySessionUpdate({ sessionId: SESSION_ID, update }).update,
                 );
               const start = (id: string, name: string, rawInput: Record<string, unknown>) =>
-                emitNorm(u.tc(id, `Run mcp_aide_${name}`, "other", "in_progress", rawInput));
+                emitNorm(u.tc(id, `Run mcp_platy_${name}`, "other", "in_progress", rawInput));
               const upd = (
                 id: string,
                 status: "in_progress" | "completed" | "failed",
@@ -1933,7 +1933,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
 
   it.effect("keeps the run open while a command the agent waits for still runs", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-deferred-usage-");
+      const profile = yield* makeAgyProfile("platy-agy-deferred-usage-");
       const agy = yield* openRunningCommand(
         { WaitMsBeforeAsync: 10000 },
         {
@@ -2030,7 +2030,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
 
   it.effect("handles two parallel background commands finishing 500 ms apart", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-race-");
+      const profile = yield* makeAgyProfile("platy-agy-race-");
       const cmd1 = {
         toolCallId: "call_gates",
         kind: "execute",
@@ -2124,7 +2124,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
   // regression: #49150 a wake an earlier turn left unread holds every later turn for two minutes
   it.effect("ends a turn at once when an unread inbox wake predates its prompt", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-orphan-");
+      const profile = yield* makeAgyProfile("platy-agy-orphan-");
       yield* profile.writeJson(SESSION_ID, "messages", "orphan.json", {
         id: "orphan",
         priority: "MESSAGE_PRIORITY_HIGH",
@@ -2149,7 +2149,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
     }).pipe(Effect.provide(layerSession)),
   );
 
-  it.effect("ends the run when aide_background_wait releases a running command", () =>
+  it.effect("ends the run when platy_background_wait releases a running command", () =>
     Effect.gen(function* () {
       const agy = yield* openRunningCommand({ WaitMsBeforeAsync: 10000 });
       const turn = yield* agy.thread.startTurn("chart");
@@ -2191,7 +2191,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
 
   it.effect("steers a running prompt with the next one and leaves its work running", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-steer-usage-");
+      const profile = yield* makeAgyProfile("platy-agy-steer-usage-");
       const agy = yield* openRunningCommand(
         {},
         {
@@ -2278,7 +2278,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
     "keeps a silent coordinator turn open while a woken swarm worker makes progress or runs a background command, and retires once that work ends",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-ag-swarm-wd-");
+        const profile = yield* makeAgyProfile("platy-ag-swarm-wd-");
         const workerId = "11111111-1111-4000-8000-111111111111";
         yield* profile.writeMembers(workerId, "working", "worker");
         yield* profile.writeTranscript(workerId, [tStep(0, "PLANNER_RESPONSE", "Starting work")]);
@@ -2773,7 +2773,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
       { label: "reports a launch notice answered in one reply after a tool", read: true },
     ])("$label", ({ read }) =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-ag-notice-");
+        const profile = yield* makeAgyProfile("platy-ag-notice-");
         yield* profile.appendStep(14, 3, "prompt 1");
         const agy = yield* openRunningCommand(
           {},
@@ -2837,7 +2837,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
     // regression: #51206 agy left the steer's session/prompt open after its final reply
     it.effect("completes a steered turn whose steer prompt stays open", () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-ag-open-steer-");
+        const profile = yield* makeAgyProfile("platy-ag-open-steer-");
         yield* profile.appendStep(14, 3, "prompt 1");
         const agy = yield* openRunningCommand(
           { WaitMsBeforeAsync: 500 },
@@ -2877,7 +2877,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
     { reports: "while the prompt runs", duringPrompt: true },
   ])("keeps a detached subagent running until it reports $reports", ({ duringPrompt }) =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-ag-kids-");
+      const profile = yield* makeAgyProfile("platy-ag-kids-");
       yield* profile.seedSubagent("child-1");
       const report = profile.writeJson(SESSION_ID, "messages", "report.json", {
         sender: "child-1",
@@ -2912,7 +2912,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
     "projects Antigravity subagent transcript thinking, typed tools, and assistant reply live and keeps them when Idle",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-ag-sub-live-");
+        const profile = yield* makeAgyProfile("platy-ag-sub-live-");
         yield* profile.seedSubagent("child-1", {
           role: "Codebase Researcher",
           content: "Read README.md",
@@ -3031,7 +3031,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
     "captures a subagent's closing assistant reply written shortly after send_message marks it Idle",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-ag-sub-trail-");
+        const profile = yield* makeAgyProfile("platy-ag-sub-trail-");
         yield* profile.seedSubagent("child-1", {
           role: "Rich Format Tester",
           content: "Format a markdown summary",
@@ -3128,7 +3128,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
     () =>
       Effect.gen(function* () {
         const { profile, roundOneSteps, agy, authorFinal } = yield* openSwarmAuthor(
-          "aide-ag-swarm-re-",
+          "platy-ag-swarm-re-",
           "Fix bug 1",
           "working",
         );
@@ -3408,7 +3408,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
     () =>
       Effect.gen(function* () {
         const { profile, roundOneSteps, agy, authorFinal } = yield* openSwarmAuthor(
-          "aide-ag-swarm-park-",
+          "platy-ag-swarm-park-",
           "Initial task",
           "mentions",
         );
@@ -3483,10 +3483,10 @@ describe("AntigravityAdapter work after the prompt ends", () => {
 describe("AntigravityAdapter executed model", () => {
   it.effect("records the model agy's transcript reports on the completed provider turn", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-model-");
+      const profile = yield* makeAgyProfile("platy-agy-model-");
       yield* profile.writeTranscript(SESSION_ID, [
         tStep(0, "USER_INPUT", undefined, { source: "USER_EXPLICIT" }),
-        tStep(1, "PLANNER_RESPONSE", "aide READY", { source: "MODEL", model: "gemini-test-high" }),
+        tStep(1, "PLANNER_RESPONSE", "platy READY", { source: "MODEL", model: "gemini-test-high" }),
       ]);
       const agy = yield* openRunningCommand(
         {},
@@ -3576,7 +3576,7 @@ describe("AntigravityAdapter runtime mode ceiling", () => {
       modelSelection: {
         instanceId,
         model: "gemini-test-low",
-        options: [{ id: "_aide/session-mode", value: pickedMode }],
+        options: [{ id: "_platy/session-mode", value: pickedMode }],
       },
       runtimePolicy: modes,
       runtime: { onSetMode: () => Effect.succeed({}) },
@@ -3673,9 +3673,9 @@ describe("AntigravityAdapter workspace change", () => {
   const openAfterMove = Effect.fn("openAfterMove")(function* (recordedCwd: "old" | "new") {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const profile = yield* makeAgyProfile("aide-agy-move-");
-    const checkout = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-agy-checkout-" });
-    const worktree = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-agy-worktree-" });
+    const profile = yield* makeAgyProfile("platy-agy-move-");
+    const checkout = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-agy-checkout-" });
+    const worktree = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-agy-worktree-" });
     yield* fileSystem.writeFileString(
       path.join(profile.dir, "antigravity-acp", "conversations", `${NATIVE_SESSION_ID}.meta`),
       JSON.stringify({ cwd: recordedCwd === "old" ? checkout : worktree }),
@@ -3777,7 +3777,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "completes a silent prompt after usage_update once the native log finishes and recycles the runtime",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-agy-silent-");
+        const profile = yield* makeAgyProfile("platy-agy-silent-");
         let pendingReply = true;
         const resumedSessions: Array<string> = [];
         const usageSent = yield* Deferred.make<void>();
@@ -3839,7 +3839,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "detaches a running background command after reply end so queued turns run and its completion wakes",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-agy-detach-");
+        const profile = yield* makeAgyProfile("platy-agy-detach-");
         const turn2UsageSent = yield* Deferred.make<void>();
         const turn3UsageSent = yield* Deferred.make<void>();
         const agy = yield* openRunningCommand(
@@ -4020,7 +4020,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
   // regression: #67079 the detached prompt belongs to the session the rewind dropped
   it.effect("opens a fresh session after a rewind while a detached command still runs", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-detach-rewind-");
+      const profile = yield* makeAgyProfile("platy-agy-detach-rewind-");
       const agy = yield* openRunningCommand(
         { WaitMsBeforeAsync: 10000 },
         {
@@ -4070,7 +4070,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "drops a finished detached command from pendingBackgroundTasks when its wake turn starts",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-agy-wake-roster-");
+        const profile = yield* makeAgyProfile("platy-agy-wake-roster-");
         const agy = yield* openRunningCommand(
           { WaitMsBeforeAsync: 10000 },
           {
@@ -4117,7 +4117,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "drops a finished detached command from pendingBackgroundTasks when its wake ends without starting",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-agy-abandoned-wake-roster-");
+        const profile = yield* makeAgyProfile("platy-agy-abandoned-wake-roster-");
         const agy = yield* openRunningCommand(
           { WaitMsBeforeAsync: 10000 },
           {
@@ -4174,7 +4174,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "drops a detached command from pendingBackgroundTasks when it ends in a later turn",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-agy-later-turn-end-");
+        const profile = yield* makeAgyProfile("platy-agy-later-turn-end-");
         const agy = yield* openRunningCommand(
           { WaitMsBeforeAsync: 10000 },
           {
@@ -4225,7 +4225,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
   // regression: #56585 a detached command blocked on stdin must not hold a finished thread forever
   it.effect("stops awaiting a detached command that never reports again", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-silent-");
+      const profile = yield* makeAgyProfile("platy-agy-silent-");
       const agy = yield* openRunningCommand(
         { WaitMsBeforeAsync: 10000 },
         {
@@ -4263,7 +4263,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
   // regression: #68248 a later turn could not wait on a command an earlier turn left running
   it.effect("waits on a running command from an earlier turn by its native task ID", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-later-wait-");
+      const profile = yield* makeAgyProfile("platy-agy-later-wait-");
       const endFollowUp = yield* Deferred.make<void>();
       const agy = yield* openRunningCommand(
         { WaitMsBeforeAsync: 10000 },
@@ -4324,7 +4324,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     { last: "releases", awaited: false },
   ])("from a later turn, $last only the released command it names", ({ awaited }) =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-later-stale-");
+      const profile = yield* makeAgyProfile("platy-agy-later-stale-");
       const endFollowUp = yield* Deferred.make<void>();
       const agy = yield* openRunningCommand(
         { WaitMsBeforeAsync: 10000 },
@@ -4387,7 +4387,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     { command: "a released", awaited: false },
   ])("keeps $command running command when a provider error fails the turn", ({ awaited }) =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-error-command-");
+      const profile = yield* makeAgyProfile("platy-agy-error-command-");
       const failPrompt = yield* Deferred.make<void>();
       const providerError = profile.appendStep(
         17,
@@ -4484,7 +4484,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "keeps agy running for a wake's command after its hold expires and a follow-up ends",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-agy-wake-hold-");
+        const profile = yield* makeAgyProfile("platy-agy-wake-hold-");
         const followUpUsageSent = yield* Deferred.make<void>();
         const agy = yield* openRunningCommand(
           { WaitMsBeforeAsync: 10000 },
@@ -4560,7 +4560,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "reports the settled thread's lost command before clearing it when the agent exits",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("aide-agy-exit-bg-");
+        const profile = yield* makeAgyProfile("platy-agy-exit-bg-");
         const agy = yield* openRunningCommand(
           { WaitMsBeforeAsync: 10000 },
           {
@@ -4616,7 +4616,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
 
   it.effect("keeps an open prompt running when PLANNER_RESPONSE still has pending tool calls", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("aide-agy-toolcall-");
+      const profile = yield* makeAgyProfile("platy-agy-toolcall-");
       const agy = yield* openRunningCommand(
         { WaitMsBeforeAsync: 10000 },
         {
@@ -4695,7 +4695,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const profile = yield* makeAgyProfile("aide-agy-resume-");
+      const profile = yield* makeAgyProfile("platy-agy-resume-");
       if (withDetachedSubagent)
         yield* profile.seedSubagent("child-1", { toolCallId: "call_child" });
       const ops: Array<"cancel" | "prompt"> = [];

@@ -1,4 +1,4 @@
-import { nextCodeFence } from "@aide/shared/composerCodeFence";
+import { nextCodeFence } from "@platy/shared/composerCodeFence";
 import { splitPromptIntoComposerSegments } from "./mentions.ts";
 
 export interface ComposerListEdit {

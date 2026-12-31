@@ -2,17 +2,17 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 const LINES = ["Plan", "   Step one", "   Step two", "        Detail a", "        Detail b"];
 
 test(
   "A sent message shows the spaces typed at the start of its lines",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Outline", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Outline", messages: ["Start"] });
+    await platy.open(thread);
 
     const composer = screen.getByRole("textbox");
     for (const [index, line] of LINES.entries()) {

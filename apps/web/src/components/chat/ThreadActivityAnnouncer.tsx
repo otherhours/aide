@@ -1,4 +1,4 @@
-import type { ScreenReaderAnnouncements } from "@aide/contracts/settings";
+import type { ScreenReaderAnnouncements } from "@platy/contracts/settings";
 import { memo, useEffect, useRef } from "react";
 
 import { useLiveRegion } from "../../hooks/useLiveRegion";
@@ -10,7 +10,7 @@ import {
   nextThreadAnnouncement,
   type ThreadActivitySnapshot,
   type ThreadAnnouncementMemory,
-} from "@aide/client-runtime/state/thread-activity-announcement";
+} from "@platy/client-runtime/state/thread-activity-announcement";
 import {
   nextTurnDetailAnnouncement,
   NO_TURN_DETAIL,
@@ -84,7 +84,7 @@ export const ThreadActivityAnnouncer = memo(function ThreadActivityAnnouncer({
     waiting: { label: string; timer: ReturnType<typeof setTimeout> } | null;
   }>({ quietUntil: 0, waiting: null });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- writes the turn's status, messages and steps to the aria-live region after commit
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- writes the turn's status, messages and steps to the aria-live region after commit
   useEffect(() => {
     const step = stepRef.current;
     const write = (text: string, quietMs: number) => {

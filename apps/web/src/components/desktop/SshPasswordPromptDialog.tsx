@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { settlePromise } from "@aide/client-runtime/state/runtime";
-import type { DesktopSshPasswordPromptRequest } from "@aide/contracts/ipc";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { settlePromise } from "@platy/client-runtime/state/runtime";
+import type { DesktopSshPasswordPromptRequest } from "@platy/contracts/ipc";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { type M, msg, T, useGT, Var, useMessages } from "gt-react";
@@ -177,8 +177,8 @@ function ActiveSshPasswordPrompt({
               <code>
                 <Var>{target}</Var>
               </code>
-              . aide passes your response to the local SSH process and keeps it in memory to reuse
-              for this host. aide does not write it to disk.
+              . platy passes your response to the local SSH process and keeps it in memory to reuse
+              for this host. platy does not write it to disk.
             </T>
           </DialogDescription>
         </DialogHeader>

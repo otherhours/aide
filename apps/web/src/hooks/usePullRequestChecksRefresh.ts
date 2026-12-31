@@ -1,5 +1,5 @@
-import { pullRequestChecksRefreshIntervalMs } from "@aide/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@aide/contracts/pullRequest";
+import { pullRequestChecksRefreshIntervalMs } from "@platy/client-runtime/pull-request-checks";
+import type { PullRequestCheck } from "@platy/contracts/pullRequest";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

@@ -1,10 +1,10 @@
 import type {
   OrchestrationV2FileChangeDetail,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { turnItemHasDetail } from "@aide/client-runtime/work-log/item-detail";
-import { isHostPath, resolveWorkspaceFilePath } from "@aide/shared/path";
-import { collectToolFilePaths } from "@aide/shared/toolActivity";
+} from "@platy/contracts/orchestrationV2";
+import { turnItemHasDetail } from "@platy/client-runtime/work-log/item-detail";
+import { isHostPath, resolveWorkspaceFilePath } from "@platy/shared/path";
+import { collectToolFilePaths } from "@platy/shared/toolActivity";
 
 export function fileReadNotFoundText(
   item: OrchestrationV2TurnItem,

@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { guestLinkEnd, guestLinkStatus } from "@aide/client-runtime/shared-threads";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { guestLinkEnd, guestLinkStatus } from "@platy/client-runtime/shared-threads";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { Link } from "@tanstack/react-router";
 import { useMessages } from "gt-react";
 

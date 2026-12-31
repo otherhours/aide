@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { DesktopUpdateState } from "@aide/contracts/ipc";
+import type { DesktopUpdateState } from "@platy/contracts/ipc";
 import * as Effect from "effect/Effect";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as FileSystem from "effect/FileSystem";
 import * as PlatformError from "effect/PlatformError";
 import * as Layer from "effect/Layer";
@@ -46,7 +46,7 @@ export interface UpdatesHarnessOptions {
   readonly packageType?: string | undefined;
   /** Whether `dpkg --search` finds the running executable. */
   readonly dpkgSearchFinds?: boolean;
-  /** dpkg's file list for the aide package. /opt links to /srv/opt, where the app runs. */
+  /** dpkg's file list for the platy package. /opt links to /srv/opt, where the app runs. */
   readonly dpkgFileList?: string;
   readonly extractedAppImage?: boolean;
   readonly installRecord?: string | undefined;
@@ -205,7 +205,7 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
 
   const layerEnvironment = DesktopEnvironment.layer({
     dirname: "/repo/apps/desktop/src",
-    homeDirectory: `/tmp/aide-desktop-updates-home-${process.pid}`,
+    homeDirectory: `/tmp/platy-desktop-updates-home-${process.pid}`,
     platform: options.platform ?? "darwin",
     processArch: "x64",
     appVersion: options.appVersion ?? "1.2.3",
@@ -219,9 +219,9 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
         NodeServices.layer,
         NodePath.layerPosix,
         DesktopConfig.layerTest({
-          AIDE_HOME: `/tmp/aide-desktop-updates-test-${process.pid}`,
-          AIDE_DESKTOP_MOCK_UPDATES: "true",
-          AIDE_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
+          PLATY_HOME: `/tmp/platy-desktop-updates-test-${process.pid}`,
+          PLATY_DESKTOP_MOCK_UPDATES: "true",
+          PLATY_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
           ...options.env,
         }),
       ),
@@ -277,7 +277,7 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
   const deletedFiles = new Set<string>();
   const packageFiles: Record<string, string | undefined> = {
     "/missing/resources/package-type": options.packageType,
-    "/var/lib/dpkg/info/aide.list": options.dpkgFileList,
+    "/var/lib/dpkg/info/platy.list": options.dpkgFileList,
   };
   let previousInstallRecord = options.installRecord;
   const isInstallRecord = (path: string) =>
@@ -349,7 +349,7 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
       }),
     ),
     Layer.provide(Layer.succeed(HostProcess.UserId, 1000)),
-    Layer.provide(Layer.succeed(HostProcess.ExecutablePath, "/srv/opt/aide/aide")),
+    Layer.provide(Layer.succeed(HostProcess.ExecutablePath, "/srv/opt/platy/platy")),
     Layer.provide(layerFileSystem),
     Layer.provide(DesktopUpdatePolicy.layerTest(options.policy)),
     Layer.provide(
@@ -375,9 +375,9 @@ export function makeHarness(options: UpdatesHarnessOptions = {}) {
     Layer.provideMerge(layerSettings),
     Layer.provideMerge(
       DesktopConfig.layerTest({
-        AIDE_HOME: `/tmp/aide-desktop-updates-test-${process.pid}`,
-        AIDE_DESKTOP_MOCK_UPDATES: "true",
-        AIDE_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
+        PLATY_HOME: `/tmp/platy-desktop-updates-test-${process.pid}`,
+        PLATY_DESKTOP_MOCK_UPDATES: "true",
+        PLATY_DESKTOP_MOCK_UPDATE_SERVER_PORT: "4141",
         ...options.env,
       }),
     ),

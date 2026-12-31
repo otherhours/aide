@@ -1,4 +1,4 @@
-import { ProjectId, ThreadId, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+import { ProjectId, ThreadId, TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
 import {
   IssueCapabilities,
   IssueCommentAudience,
@@ -8,9 +8,9 @@ import {
   IssueTrackerKind,
   IssueUnavailableError,
   ThreadIssueLinkSource,
-} from "@aide/contracts/issue";
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
-import { McpCapabilityUnavailableError } from "@aide/contracts/previewAutomation";
+} from "@platy/contracts/issue";
+import { OrchestratorMcpFailure } from "@platy/contracts/orchestratorMcp";
+import { McpCapabilityUnavailableError } from "@platy/contracts/previewAutomation";
 import * as Schema from "effect/Schema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
@@ -66,7 +66,7 @@ export class IssueTargetIncompleteError extends Schema.TaggedError<IssueTargetIn
   {},
 ) {
   override get message(): string {
-    return "Pass either url, or key (with projectId when not running inside a aide thread).";
+    return "Pass either url, or key (with projectId when not running inside a platy thread).";
   }
 }
 
@@ -75,7 +75,7 @@ export class IssueProjectRequiredError extends Schema.TaggedError<IssueProjectRe
   {},
 ) {
   override get message(): string {
-    return "Pass projectId: this MCP client is not running inside a aide thread.";
+    return "Pass projectId: this MCP client is not running inside a platy thread.";
   }
 }
 
@@ -84,7 +84,7 @@ export class IssueThreadRequiredError extends Schema.TaggedError<IssueThreadRequ
   {},
 ) {
   override get message(): string {
-    return "Pass threadId: this MCP client is not running inside a aide thread.";
+    return "Pass threadId: this MCP client is not running inside a platy thread.";
   }
 }
 
@@ -348,7 +348,7 @@ const SetIssueStateTool = Tool.make("set_issue_state", {
 
 const LinkIssueTool = Tool.make("link_issue", {
   description:
-    "Link an issue to a thread so aide shows it beside the thread. Link every issue you work on or file.",
+    "Link an issue to a thread so platy shows it beside the thread. Link every issue you work on or file.",
   parameters: Schema.Struct({ ...IssueTargetInput.fields, ...ThreadTargetInput.fields }),
   success: LinkIssueResult,
   failure: IssueToolError,

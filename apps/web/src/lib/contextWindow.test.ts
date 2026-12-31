@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { ThreadStructureTurnItem } from "@aide/client-runtime/state/shell";
-import { ContextTransferId, ProviderThreadId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import { OrchestrationV2ProviderTurnTokenUsage } from "@aide/contracts/orchestrationV2";
+import type { ThreadStructureTurnItem } from "@platy/client-runtime/state/shell";
+import { ContextTransferId, ProviderThreadId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import { OrchestrationV2ProviderTurnTokenUsage } from "@platy/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 import { formatContextWindowCompactionMessage } from "../components/chat/compaction.logic";
 import * as DateTime from "effect/DateTime";
@@ -11,7 +11,7 @@ import {
   deriveLatestContextWindowSnapshot,
   latestProviderTurnTokenUsage,
   shouldOfferResumeCompaction,
-} from "@aide/client-runtime/state/context-window";
+} from "@platy/client-runtime/state/context-window";
 
 const decodeTokenUsage = Schema.decodeSync(OrchestrationV2ProviderTurnTokenUsage);
 

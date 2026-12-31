@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { Fragment, useRef, useState, type ReactNode, type RefObject } from "react";
@@ -7,8 +7,8 @@ import type { MessageResolver } from "../../i18n/messages";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthSettingsWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type {
   DevicePlatform,
   DevicePlatformAvailability,
@@ -16,9 +16,9 @@ import type {
   EasDeviceHostConfig,
   SimlockDeviceHostConfig,
   SshDeviceHostConfig,
-} from "@aide/contracts/device";
-import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
-import type { ServerSettingsPatch } from "@aide/contracts/settings";
+} from "@platy/contracts/device";
+import { isManagedSettingPath } from "@platy/contracts/managedPolicy";
+import type { ServerSettingsPatch } from "@platy/contracts/settings";
 import { ChevronDownIcon, MoreVertical, PlusIcon } from "lucide-react";
 
 import { cn, randomUUID } from "../../lib/utils";

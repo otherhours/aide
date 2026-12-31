@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@platy/contracts/environment";
 import {
   resolveEnvironmentMachineKind,
   type ServerConfig,
   type ServerProvider,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 
 export type ThreadListProvider = Pick<

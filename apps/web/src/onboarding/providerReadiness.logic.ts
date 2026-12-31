@@ -1,7 +1,7 @@
-import { isProviderCheckPending } from "@aide/client-runtime/state/provider-instance-display";
-import type { ExecutionEnvironmentPlatformOs } from "@aide/contracts/environment";
-import type { ServerProvider } from "@aide/contracts/server";
-import { ClaudeSettings, CodexSettings, type ServerSettings } from "@aide/contracts/settings";
+import { isProviderCheckPending } from "@platy/client-runtime/state/provider-instance-display";
+import type { ExecutionEnvironmentPlatformOs } from "@platy/contracts/environment";
+import type { ServerProvider } from "@platy/contracts/server";
+import { ClaudeSettings, CodexSettings, type ServerSettings } from "@platy/contracts/settings";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

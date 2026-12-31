@@ -17,8 +17,8 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { describe, expect } from "vite-plus/test";
 
-import * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import { AgentScope } from "@aide/shared/AgentScope";
+import * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+import { AgentScope } from "@platy/shared/AgentScope";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
@@ -29,7 +29,7 @@ const mockAgentArgs = [mockAgentPath];
 const mockRuntimeOptions = {
   spawn: { command: mockAgentCommand, args: mockAgentArgs },
   cwd: process.cwd(),
-  clientInfo: { name: "aide-test", version: "0.0.0" },
+  clientInfo: { name: "platy-test", version: "0.0.0" },
   authMethodId: "test",
 } satisfies AcpSessionRuntime.AcpSessionRuntimeOptions;
 
@@ -57,7 +57,7 @@ describe("AcpSessionRuntime", () => {
             ? {
                 spawn: {
                   ...mockRuntimeOptions.spawn,
-                  env: { AIDE_ACP_SESSION_LIFECYCLE: "1" },
+                  env: { PLATY_ACP_SESSION_LIFECYCLE: "1" },
                 },
                 resumeSessionId: "mock-session-1",
                 resumeMethod: "resume" as const,
@@ -128,7 +128,7 @@ describe("AcpSessionRuntime", () => {
         ...mockRuntimeOptions,
         spawn: {
           ...mockRuntimeOptions.spawn,
-          env: { AIDE_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL: "1" },
+          env: { PLATY_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL: "1" },
         },
         cancelBehavior: "wait-for-prompt",
         requestLogger: (event) =>
@@ -219,7 +219,7 @@ describe("AcpSessionRuntime", () => {
         Effect.provideService(AgentScope, {
           ...AgentScope.defaultValue(),
           wrap: ({ command, args }) =>
-            Effect.succeed({ command, args, unit: "aide-acp-test.scope" }),
+            Effect.succeed({ command, args, unit: "platy-acp-test.scope" }),
           stop: (unit) => Deferred.succeed(stopped, unit).pipe(Effect.asVoid),
         }),
       );
@@ -227,7 +227,7 @@ describe("AcpSessionRuntime", () => {
       expect(yield* Deferred.isDone(stopped)).toBe(false);
       yield* runtime.notify("_test/exit", {});
       const events = yield* runtime.getEvents().pipe(Stream.take(1), Stream.runCollect);
-      expect(yield* Deferred.await(stopped)).toBe("aide-acp-test.scope");
+      expect(yield* Deferred.await(stopped)).toBe("platy-acp-test.scope");
       const event = events[0];
       expect(event).toMatchObject({ _tag: "ConnectionTerminated", error: { code: 19 } });
       if (event?._tag !== "ConnectionTerminated") return;
@@ -259,7 +259,7 @@ describe("AcpSessionRuntime", () => {
         ...mockRuntimeOptions,
         spawn: {
           ...mockRuntimeOptions.spawn,
-          env: { AIDE_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL: "1" },
+          env: { PLATY_ACP_COMPLETE_FIRST_PROMPT_ON_CANCEL: "1" },
         },
         cancelBehavior: "wait-for-prompt",
       });
@@ -300,7 +300,7 @@ describe("AcpSessionRuntime", () => {
       });
       const runtime = yield* AcpSessionRuntime.make({
         ...mockRuntimeOptions,
-        spawn: { ...mockRuntimeOptions.spawn, env: { AIDE_ACP_FLOOD_STDERR: "1" } },
+        spawn: { ...mockRuntimeOptions.spawn, env: { PLATY_ACP_FLOOD_STDERR: "1" } },
         onStderr: () => Effect.fail(failure),
       });
       expect(yield* runtime.start().pipe(Effect.flip)).toBe(failure);
@@ -359,7 +359,7 @@ describe("AcpSessionRuntime", () => {
         yield* Effect.gen(function* () {
           const runtime = yield* AcpSessionRuntime.make({
             ...mockRuntimeOptions,
-            spawn: { ...mockRuntimeOptions.spawn, env: { AIDE_ACP_FLOOD_STDERR: "1" } },
+            spawn: { ...mockRuntimeOptions.spawn, env: { PLATY_ACP_FLOOD_STDERR: "1" } },
             ...(logStderr
               ? {
                   onStderr: (text: string) =>
@@ -385,7 +385,7 @@ describe("AcpSessionRuntime", () => {
     ({ extendEnv }) =>
       Effect.gen(function* () {
         yield* Effect.acquireRelease(
-          Effect.sync(() => setProcessEnv("AIDE_ACP_RUNTIME_AMBIENT", "sentinel")),
+          Effect.sync(() => setProcessEnv("PLATY_ACP_RUNTIME_AMBIENT", "sentinel")),
           (restore) => Effect.sync(restore),
         );
         const runtime = yield* AcpSessionRuntime.make({
@@ -394,7 +394,7 @@ describe("AcpSessionRuntime", () => {
             command: process.execPath,
             args: mockAgentArgs,
             ...(extendEnv === undefined ? {} : { extendEnv }),
-            env: { AIDE_ACP_RUNTIME_EXPLICIT: "kept" },
+            env: { PLATY_ACP_RUNTIME_EXPLICIT: "kept" },
           },
         });
         yield* runtime.initialize();
@@ -426,7 +426,7 @@ describe("AcpSessionRuntime", () => {
         (event) => event.method === "session/new" && event.status === "started",
       );
       expect(created?.payload).toMatchObject({
-        mcpServers: [{ type: "acp", name: "aide", serverId: "aide" }],
+        mcpServers: [{ type: "acp", name: "platy", serverId: "platy" }],
       });
       // This agent does not advertise additional directories, so the thread's other folders stay out.
       expect(created?.payload).not.toHaveProperty("additionalDirectories");
@@ -436,14 +436,14 @@ describe("AcpSessionRuntime", () => {
           spawn: {
             command: mockAgentCommand,
             args: mockAgentArgs,
-            env: { AIDE_ACP_MCP_ACP: "1" },
+            env: { PLATY_ACP_MCP_ACP: "1" },
           },
           cwd: process.cwd(),
-          clientInfo: { name: "aide-test", version: "0.0.0" },
+          clientInfo: { name: "platy-test", version: "0.0.0" },
           authMethodId: "test",
-          mcpServers: [{ type: "stdio", name: "aide", command: "/usr/bin/node", args: [] }],
-          acpMcpServers: [{ type: "acp", name: "aide", serverId: "aide" }],
-          extraRoots: ["/tmp/aide-tracked"],
+          mcpServers: [{ type: "stdio", name: "platy", command: "/usr/bin/node", args: [] }],
+          acpMcpServers: [{ type: "acp", name: "platy", serverId: "platy" }],
+          extraRoots: ["/tmp/platy-tracked"],
           requestLogger: (event) =>
             Effect.sync(() => {
               requestEvents.push(event);
@@ -475,17 +475,17 @@ describe("AcpSessionRuntime", () => {
           (created?.payload as { mcpServers?: ReadonlyArray<{ name: string }> } | undefined)
             ?.mcpServers ?? []
         ).map((server) => server.name);
-        expect(names).toEqual(acceptsUnadvertisedHttpMcp ? ["aide", "better-auth"] : ["aide"]);
+        expect(names).toEqual(acceptsUnadvertisedHttpMcp ? ["platy", "better-auth"] : ["platy"]);
       }).pipe(
         Effect.provide(
           AcpSessionRuntime.layer({
             spawn: { command: mockAgentCommand, args: mockAgentArgs },
             cwd: process.cwd(),
-            clientInfo: { name: "aide-test", version: "0.0.0" },
+            clientInfo: { name: "platy-test", version: "0.0.0" },
             authMethodId: "test",
             ...(acceptsUnadvertisedHttpMcp ? { acceptsUnadvertisedHttpMcp } : {}),
             mcpServers: [
-              { name: "aide", command: "/usr/bin/node", args: [], env: [] },
+              { name: "platy", command: "/usr/bin/node", args: [], env: [] },
               {
                 type: "http",
                 name: "better-auth",
@@ -494,7 +494,7 @@ describe("AcpSessionRuntime", () => {
               },
             ],
             httpMcpServers: [
-              { type: "http", name: "aide", url: "http://127.0.0.1:1/mcp", headers: [] },
+              { type: "http", name: "platy", url: "http://127.0.0.1:1/mcp", headers: [] },
               {
                 type: "http",
                 name: "better-auth",
@@ -550,10 +550,10 @@ describe("AcpSessionRuntime", () => {
           spawn: {
             command: mockAgentCommand,
             args: mockAgentArgs,
-            env: { AIDE_ACP_V2_MANAGEMENT: "1" },
+            env: { PLATY_ACP_V2_MANAGEMENT: "1" },
           },
           cwd: process.cwd(),
-          clientInfo: { name: "aide-test", version: "0.0.0" },
+          clientInfo: { name: "platy-test", version: "0.0.0" },
           authMethodId: "test",
           requestLogger: (event) =>
             Effect.sync(() => {
@@ -593,12 +593,12 @@ describe("AcpSessionRuntime", () => {
             command: mockAgentCommand,
             args: mockAgentArgs,
             env: {
-              AIDE_ACP_AUTH_METHOD_ID: "test",
-              AIDE_ACP_REQUIRE_AUTH: "1",
+              PLATY_ACP_AUTH_METHOD_ID: "test",
+              PLATY_ACP_REQUIRE_AUTH: "1",
             },
           },
           cwd: process.cwd(),
-          clientInfo: { name: "aide-test", version: "0.0.0" },
+          clientInfo: { name: "platy-test", version: "0.0.0" },
           requestLogger: (event) =>
             Effect.sync(() => {
               requestEvents.push(event);
@@ -631,12 +631,12 @@ describe("AcpSessionRuntime", () => {
             command: mockAgentCommand,
             args: mockAgentArgs,
             env: {
-              AIDE_ACP_AUTH_METHOD_ID: "test",
-              AIDE_ACP_REQUIRE_AUTH: "1",
+              PLATY_ACP_AUTH_METHOD_ID: "test",
+              PLATY_ACP_REQUIRE_AUTH: "1",
             },
           },
           cwd: process.cwd(),
-          clientInfo: { name: "aide-test", version: "0.0.0" },
+          clientInfo: { name: "platy-test", version: "0.0.0" },
           onInitialized: (initializeResult) =>
             Effect.sync(() => {
               advertisedAuthMethodName = initializeResult.authMethods?.[0]?.name;
@@ -672,7 +672,7 @@ describe("AcpSessionRuntime", () => {
           ...mockRuntimeOptions,
           spawn: {
             ...mockRuntimeOptions.spawn,
-            env: { AIDE_ACP_EMIT_FOREIGN_SESSION_UPDATES: "1" },
+            env: { PLATY_ACP_EMIT_FOREIGN_SESSION_UPDATES: "1" },
           },
         }),
       ),
@@ -728,7 +728,7 @@ describe("AcpSessionRuntime", () => {
           requestEvents.find((event) => event.method === method && event.status === "started")
             ?.payload,
         ).toMatchObject({
-          additionalDirectories: ["/tmp/aide-attachments", "/tmp/aide-tracked"],
+          additionalDirectories: ["/tmp/platy-attachments", "/tmp/platy-tracked"],
           _meta: { negotiated: "0.0.0" },
         });
       }
@@ -740,16 +740,16 @@ describe("AcpSessionRuntime", () => {
             command: mockAgentCommand,
             args: mockAgentArgs,
             env: {
-              AIDE_ACP_SESSION_LIFECYCLE: "1",
+              PLATY_ACP_SESSION_LIFECYCLE: "1",
             },
           },
-          additionalDirectories: ["/tmp/aide-attachments"],
-          extraRoots: ["/tmp/aide-tracked"],
+          additionalDirectories: ["/tmp/platy-attachments"],
+          extraRoots: ["/tmp/platy-tracked"],
           sessionMeta: (initializeResult) => ({
             negotiated: initializeResult.agentInfo?.version ?? "none",
           }),
           cwd: process.cwd(),
-          clientInfo: { name: "aide-test", version: "0.0.0" },
+          clientInfo: { name: "platy-test", version: "0.0.0" },
           requestLogger: (event) =>
             Effect.sync(() => {
               requestEvents.push(event);
@@ -776,12 +776,12 @@ describe("AcpSessionRuntime", () => {
             command: mockAgentCommand,
             args: mockAgentArgs,
             env: {
-              AIDE_ACP_FAIL_LOAD_SESSION: "1",
+              PLATY_ACP_FAIL_LOAD_SESSION: "1",
             },
           },
           cwd: process.cwd(),
           resumeSessionId: "stale-session-id",
-          clientInfo: { name: "aide-test", version: "0.0.0" },
+          clientInfo: { name: "platy-test", version: "0.0.0" },
         }),
       ),
       Effect.scoped,
@@ -807,14 +807,14 @@ describe("AcpSessionRuntime", () => {
             command: mockAgentCommand,
             args: mockAgentArgs,
             env: {
-              AIDE_ACP_EMIT_LOAD_REPLAY: "1",
-              AIDE_ACP_LOAD_REPLY_DELAY_MS: "500",
-              AIDE_ACP_REJECT_PROMPT_UNTIL_LOADED: "1",
+              PLATY_ACP_EMIT_LOAD_REPLAY: "1",
+              PLATY_ACP_LOAD_REPLY_DELAY_MS: "500",
+              PLATY_ACP_REJECT_PROMPT_UNTIL_LOADED: "1",
             },
           },
           cwd: process.cwd(),
           resumeSessionId: "mock-session-1",
-          clientInfo: { name: "aide-test", version: "0.0.0" },
+          clientInfo: { name: "platy-test", version: "0.0.0" },
         }),
       ),
       Effect.scoped,
@@ -835,8 +835,8 @@ describe("AcpSessionRuntime", () => {
         spawn: {
           ...mockRuntimeOptions.spawn,
           env: {
-            AIDE_ACP_LOAD_REPLY_DELAY_MS: "2000",
-            AIDE_ACP_LOAD_REPLAY_INTERVAL_MS: replay ? "20" : "0",
+            PLATY_ACP_LOAD_REPLY_DELAY_MS: "2000",
+            PLATY_ACP_LOAD_REPLAY_INTERVAL_MS: replay ? "20" : "0",
           },
         },
         resumeSessionId: "mock-session-1",
@@ -901,7 +901,7 @@ describe("AcpSessionRuntime", () => {
           spawn: {
             command: mockAgentCommand,
             args: mockAgentArgs,
-            env: { AIDE_ACP_REQUEST_LOG_PATH: requestLogPath },
+            env: { PLATY_ACP_REQUEST_LOG_PATH: requestLogPath },
           },
           customModels: ["cline-free/custom-model"],
         }),

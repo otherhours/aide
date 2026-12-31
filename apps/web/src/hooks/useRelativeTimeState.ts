@@ -6,7 +6,7 @@ import {
   msUntilRelativeTimeChange,
   relativeTimeElapsedMs,
   type RelativeTimeParts,
-} from "@aide/client-runtime/relative-time";
+} from "@platy/client-runtime/relative-time";
 
 export type RelativeTimeState =
   | { status: "missing" }

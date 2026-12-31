@@ -5,14 +5,14 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { PositiveInt } from "@aide/contracts/baseSchemas";
-import type { PullRequestChecks } from "@aide/contracts/pullRequest";
+import { PositiveInt } from "@platy/contracts/baseSchemas";
+import type { PullRequestChecks } from "@platy/contracts/pullRequest";
 
 import * as GitHubRest from "./GitHubRest.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
 import type { GitHubPullRequestDetail } from "./gitHubPullRequestJson.ts";
 import type { GitHubPullRequestApiError } from "./GitHubPullRequestApi.ts";
-import type { ProviderRepositoryRef } from "@aide/source-control-core/server/PullRequestProvider";
+import type { ProviderRepositoryRef } from "@platy/source-control-core/server/PullRequestProvider";
 
 const HeadSchema = Schema.Struct({
   head: Schema.Struct({
@@ -44,7 +44,7 @@ export type KnownWorkflowRun = typeof WorkflowRunSchema.Type;
 export const KnownWorkflowRuns = Context.Reference<{
   readonly headSha: string;
   readonly runs: ReadonlyArray<KnownWorkflowRun>;
-} | null>("@aide/source-control-github/server/gitHubConditionalChecks/KnownWorkflowRuns", {
+} | null>("@platy/source-control-github/server/gitHubConditionalChecks/KnownWorkflowRuns", {
   defaultValue: () => null,
 });
 

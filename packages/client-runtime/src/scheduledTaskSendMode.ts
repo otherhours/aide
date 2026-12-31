@@ -1,4 +1,4 @@
-import { ScheduledTaskSendMode } from "@aide/contracts/scheduledTask";
+import { ScheduledTaskSendMode } from "@platy/contracts/scheduledTask";
 import { msg, type Msg } from "gt-i18n";
 
 export const SCHEDULED_TASK_SEND_MODES = ScheduledTaskSendMode.literals;

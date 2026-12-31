@@ -1,11 +1,11 @@
-import type { OrchestrationV2PlanStep } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2PlanStep } from "@platy/contracts/orchestrationV2";
 import { CheckIcon, ChevronDownIcon, CircleDotIcon, CircleIcon } from "lucide-react";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 import { useState } from "react";
 
 import { textDirection } from "~/textDirection";
 import { cn } from "../../lib/utils";
-import { formatDuration } from "@aide/shared/orchestrationTimingCopy";
+import { formatDuration } from "@platy/shared/orchestrationTimingCopy";
 import { type TaskListPlan } from "../../session-logic";
 import { Button } from "../ui/button";
 import { ThreadDetailsSection } from "./ThreadDetailsSection";

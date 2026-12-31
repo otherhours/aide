@@ -1,11 +1,11 @@
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { RuntimeMode } from "@aide/contracts/providerPolicy";
-import { type ProviderInstallState, ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
-import { AntigravitySettings } from "@aide/contracts/settings";
-import { settingsSecretLiteral } from "@aide/contracts/settingsSecretValue";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@platy/contracts/model";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import { RuntimeMode } from "@platy/contracts/providerPolicy";
+import { type ProviderInstallState, ProviderSetupError } from "@platy/contracts/providerSetup";
+import type { ServerProvider } from "@platy/contracts/server";
+import { AntigravitySettings } from "@platy/contracts/settings";
+import { settingsSecretLiteral } from "@platy/contracts/settingsSecretValue";
 import {
   createProviderVersionAdvisory,
   homebrewOwnershipFromCommandPath,
@@ -14,17 +14,17 @@ import {
   makeProviderMaintenanceCapabilities,
   normalizeCommandPath,
   type ProviderMaintenanceCapabilities,
-} from "@aide/provider-core/server/maintenanceResolver";
-import type { ProviderMaintenanceManagedAction } from "@aide/provider-core/server/maintenance";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/provider-core/server/maintenanceResolver";
+import type { ProviderMaintenanceManagedAction } from "@platy/provider-core/server/maintenance";
+import { writeFileStringAtomically } from "@platy/shared/atomicWrite";
+import * as HostProcess from "@platy/shared/HostProcess";
 import {
   NodeRuntimeUnavailableError,
   nodeRuntimeUnavailableMessage,
   resolveNodeExecutable,
   resolveSelfInvocation,
-} from "@aide/shared/nodeRuntime";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+} from "@platy/shared/nodeRuntime";
+import { resolveSpawnCommand } from "@platy/shared/shell";
 import * as Digest from "effect/crypto/Digest";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -46,14 +46,14 @@ import * as AcpErrors from "effect-acp/errors";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@aide/provider-core/server/lazyAdapter";
-import { acpSelectionTransition } from "@aide/provider-core/server/selectionTransition";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+} from "@platy/provider-core/server/lazyAdapter";
+import { acpSelectionTransition } from "@platy/provider-core/server/selectionTransition";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
 import {
   antigravityExpandsSkillsConfigHome,
   antigravityModelOptions,
   AntigravityProviderCapabilities,
-  antigravityServesAideCode,
+  antigravityServesPlatyCode,
   antigravitySessionMode,
   antigravitySharesProcess,
   isAntigravityTextGenerationAvailable,
@@ -80,15 +80,15 @@ import {
 } from "../antigravityAuthSupport.ts";
 import type { AntigravityAcpRuntimeInput } from "../acp/AntigravityAcpSupport.ts";
 import { makeAntigravitySessionShell } from "../acp/AntigravitySessionShell.ts";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import { makeSharedAcpProcesses } from "@aide/provider-acp/server/SharedAcpProcess";
-import type { ServerProviderDraft } from "@aide/provider-core/server/snapshotProbe";
+import type * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+import { makeSharedAcpProcesses } from "@platy/provider-acp/server/SharedAcpProcess";
+import type { ServerProviderDraft } from "@platy/provider-core/server/snapshotProbe";
 import {
   removeAntigravitySessionFiles,
   retireAntigravityRuntimeTempDirs,
 } from "../acp/AntigravitySessionFiles.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
 import type {
   AntigravityAdapterOptions,
   AntigravityAdapterRuntimeInput,
@@ -99,19 +99,19 @@ import {
   makeAntigravityProvider,
 } from "../AntigravityProvider.ts";
 import { makeAntigravityUsageProbe } from "../antigravityUsageLimits.ts";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import * as ModelCatalog from "@aide/provider-core/server/ModelCatalog";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import * as ModelCatalog from "@platy/provider-core/server/ModelCatalog";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
+} from "@platy/provider-core/server/driver";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@aide/provider-core/server/instanceEnvironment";
-import { DeferringFailedCheck } from "@aide/provider-core/server/managedProvider";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
+} from "@platy/provider-core/server/instanceEnvironment";
+import { DeferringFailedCheck } from "@platy/provider-core/server/managedProvider";
+import { withInstanceIdentity } from "@platy/provider-core/server/instanceIdentity";
 import { readProviderStatusCache, resolveProviderStatusCachePath } from "../providerStatusCache.ts";
 import { discoverAntigravitySkills, resolveAntigravityUserHome } from "./AntigravitySkills.ts";
 
@@ -125,7 +125,7 @@ const isAcpErrorDetails = Schema.is(Schema.Struct({ details: Schema.String }));
 /**
  * Threads that agree on this share a process. While agy connects a session's HTTP MCP servers it
  * starts no turn in any session, for up to 10 seconds, so a dead server only slows its own users.
- * aide's own address for a server differs per worktree, so its name counts there.
+ * platy's own address for a server differs per worktree, so its name counts there.
  */
 const sharedProcessKey = (
   executable: AntigravityInstallation.AntigravityExecutable,
@@ -139,7 +139,7 @@ const sharedProcessKey = (
     mcpServers
       .map((server) => {
         const url = "url" in server ? String(server.url) : "";
-        return url.startsWith(`${session.AIDE_ACP_MCP_ENDPOINT}/`) ? String(server.name) : url;
+        return url.startsWith(`${session.PLATY_ACP_MCP_ENDPOINT}/`) ? String(server.name) : url;
       })
       .toSorted(),
   ]);
@@ -342,7 +342,7 @@ function antigravityManagedMaintenanceCapabilities(
   };
 }
 
-// Route advisories by whichever runtime aide resolves: standalone PATH `agy` updates via
+// Route advisories by whichever runtime platy resolves: standalone PATH `agy` updates via
 // `agy update`, other PATH installs stay manual-only, and managed installs use the installer.
 function withVersionAdvisory(input: {
   readonly snapshot: ServerProvider;
@@ -482,7 +482,7 @@ export const AntigravityDriver: ProviderDriver<
     );
     const profileDirectory = directories.profile;
     // Only a session reports whether agy offers Auto, so keep the last answer across restarts.
-    const runtimeModesPath = path.join(profileDirectory, "aide-runtime-modes.json");
+    const runtimeModesPath = path.join(profileDirectory, "platy-runtime-modes.json");
     const rememberedRuntimeModes = yield* fileSystem.readFileString(runtimeModesPath).pipe(
       Effect.map((contents) =>
         decodeRememberedRuntimeModes(contents).pipe(
@@ -762,11 +762,11 @@ export const AntigravityDriver: ProviderDriver<
         action,
       });
       if (refused) return refused;
-      if (!antigravityServesAideCode(version)) {
+      if (!antigravityServesPlatyCode(version)) {
         return new ProviderSetupError({
           instanceId,
           operation: "runtime",
-          detail: `Antigravity ${version} only serves allowlisted editors, not aide. ${action} to ${OPEN_MODEL_ACCESS_RELEASE.join(".")} or newer, then retry.`,
+          detail: `Antigravity ${version} only serves allowlisted editors, not platy. ${action} to ${OPEN_MODEL_ACCESS_RELEASE.join(".")} or newer, then retry.`,
         });
       }
     });
@@ -870,7 +870,7 @@ export const AntigravityDriver: ProviderDriver<
         ...(shared === undefined
           ? {}
           : {
-              threadId: shared.session.AIDE_THREAD_ID,
+              threadId: shared.session.PLATY_THREAD_ID,
               connect: sharedProcesses
                 .connect({
                   key: sharedProcessKey(executable, shared, mcpServers),
@@ -941,7 +941,7 @@ export const AntigravityDriver: ProviderDriver<
       input: Pick<AntigravityAcpRuntimeInput, "onAuthorizationUrl">,
     ) {
       const cwd = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "aide-antigravity-setup-" })
+        .makeTempDirectoryScoped({ prefix: "platy-antigravity-setup-" })
         .pipe(
           Effect.mapError(
             (cause) =>
@@ -982,14 +982,14 @@ export const AntigravityDriver: ProviderDriver<
       };
     });
 
-    // The agy CLI ignores aide's browser helper during ACP `authenticate`, so Google sign-in runs its
+    // The agy CLI ignores platy's browser helper during ACP `authenticate`, so Google sign-in runs its
     // remote-friendly `--login`, which stores the sign-in where the ACP process reads it.
     const codeLogin = Effect.fn("AntigravityDriver.codeLogin")(function* (input: {
       readonly onAuthorizationUrl: (url: string) => Effect.Effect<void, AcpErrors.AcpError>;
     }) {
       if (auth.authMethod !== "oauth-personal") return undefined;
       const cwd = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "aide-antigravity-login-" })
+        .makeTempDirectoryScoped({ prefix: "platy-antigravity-login-" })
         .pipe(
           Effect.mapError(
             (cause) =>
@@ -1338,7 +1338,7 @@ export const AntigravityDriver: ProviderDriver<
       loadModule: () =>
         Promise.all([
           import("../../orchestration-v2/Adapters/AntigravityAdapter.ts"),
-          import("@aide/provider-acp/server/nativeLogging"),
+          import("@platy/provider-acp/server/nativeLogging"),
         ]),
       create: Effect.fn("AntigravityDriver.createAdapter")(function* ([
         { makeAntigravityAdapter },

@@ -1,9 +1,9 @@
-import { AuthDiagnosticsReadScope, AuthEnvironmentMaintainScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthDiagnosticsReadScope, AuthEnvironmentMaintainScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type {
   ResourceTelemetryHistoryInput,
   ResourceTelemetrySnapshot,
-} from "@aide/contracts/resourceTelemetry";
+} from "@platy/contracts/resourceTelemetry";
 import * as Cause from "effect/Cause";
 import { msg, useMessages } from "gt-react";
 

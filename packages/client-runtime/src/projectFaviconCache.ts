@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { mediaMimeType } from "@aide/shared/mediaPreview";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { mediaMimeType } from "@platy/shared/mediaPreview";
 import {
   getProjectFaviconCacheKey,
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@aide/shared/projectFavicon";
+} from "@platy/shared/projectFavicon";
 import * as Base64 from "effect/encoding/Base64";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

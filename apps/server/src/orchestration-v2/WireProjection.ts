@@ -1,4 +1,4 @@
-import type { CheckpointId, MessageId, NodeId } from "@aide/contracts/baseSchemas";
+import type { CheckpointId, MessageId, NodeId } from "@platy/contracts/baseSchemas";
 import {
   isIntermediateCheckpointBaseline,
   type OrchestrationV2Checkpoint,
@@ -12,21 +12,21 @@ import {
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
   type OrchestrationV2TurnItemStatus,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   dedupeSubagentBodies,
   dedupeTurnItemBodies,
-} from "@aide/shared/orchestrationV2DedupedBodies";
+} from "@platy/shared/orchestrationV2DedupedBodies";
 import * as Predicate from "effect/Predicate";
-import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@aide/shared/mcpApp";
+import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@platy/shared/mcpApp";
 import {
   commandIndicatesFailure,
   compactDynamicToolOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@aide/shared/toolOutput";
+} from "@platy/shared/toolOutput";
 
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@platy/shared/graphemes";
 
 // A checkpoint over vendored or generated trees can list 15k+ files; the card needs a prefix.
 const MAX_WIRE_CHECKPOINT_FILES = 200;

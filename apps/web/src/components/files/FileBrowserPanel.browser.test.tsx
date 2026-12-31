@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProjectEntry } from "@aide/contracts/project";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProjectEntry } from "@platy/contracts/project";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

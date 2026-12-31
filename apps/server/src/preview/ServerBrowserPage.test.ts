@@ -200,7 +200,7 @@ describe("server browser element refs", () => {
     const secret = "s3cret".repeat(40);
     const rows = Array.from({ length: 1_500 }, (_, i) => `<li><button>Row ${i}</button></li>`);
     const nativeRefs = (tree: unknown) =>
-      String(tree).replace(/\[ref=aide-\S+-(\w+)\]/g, "[ref=$1]");
+      String(tree).replace(/\[ref=platy-\S+-(\w+)\]/g, "[ref=$1]");
     await page.setContent(`<ul>${rows.join("")}</ul>`);
     const full = await page.ariaSnapshot({ mode: "ai", boxes: true });
     expect(full.length).toBeGreaterThan(100_000);
@@ -525,7 +525,7 @@ describe("server browser element refs", () => {
     expect(tree.match(/\/url: data:text\/plain,…$/gm)).toHaveLength(8);
     expect(tree).toContain("/url: data:,…");
     expect(tree).toContain("/url: https://example.com/data:report,2026");
-    expect(tree).toMatch(/link "data:text\/plain,label" \[ref=aide-/);
+    expect(tree).toMatch(/link "data:text\/plain,label" \[ref=platy-/);
     expect(tree).not.toMatch(/PAYLOAD|tail|charset|\u2028/);
     expect(tree).toContain('/url: "\\"data:text/plain,relative"');
   });
@@ -754,7 +754,7 @@ describe("server browser drag", () => {
       void settled.then(() => (finished = true));
       // Two macrotask turns: Node reports a rejection nobody observed after the first.
       for (let turn = 0; turn < 2; turn++) {
-        // oxlint-disable-next-line aide/no-real-time-wait-in-tests -- Node emits unhandledRejection only between macrotasks; no promise can mark that point.
+        // oxlint-disable-next-line platy/no-real-time-wait-in-tests -- Node emits unhandledRejection only between macrotasks; no promise can mark that point.
         await new Promise((resolve) => setImmediate(resolve));
       }
       expect(finished).toBe(false);
@@ -840,14 +840,14 @@ describe("recording encoder cursor", () => {
         createElement: () => ({ getContext: () => context, captureStream: () => ({}) }),
       },
       window: {} as {
-        __aideRecorder?: {
+        __platyRecorder?: {
           frame(data: string, width: number): Promise<boolean>;
           cursor(x: number, y: number, click: boolean): void;
         };
       },
     });
     NodeVM.runInContext(ServerBrowserPage.recordingEncoderScript(30), sandbox);
-    const recorder = sandbox.window.__aideRecorder!;
+    const recorder = sandbox.window.__platyRecorder!;
     await recorder.frame("", 100);
     recorder.cursor(0, 0, false);
     now = 1000;

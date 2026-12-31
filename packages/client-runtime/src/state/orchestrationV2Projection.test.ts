@@ -9,7 +9,7 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ConversationMessage,
   OrchestrationV2DomainEvent,
@@ -19,9 +19,9 @@ import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import * as DateTime from "effect/DateTime";
 
 import {
@@ -121,9 +121,9 @@ describe("applyOrchestrationV2ProjectionEvent", () => {
   it("applies a compact PR sync without replacing other links or thread metadata", () => {
     const link = (number: number): ThreadPullRequestLink => ({
       host: "github.com",
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number,
-      url: `https://github.com/otherhours/aide/pull/${number}`,
+      url: `https://github.com/otherhours/platy/pull/${number}`,
       source: "manual",
       linkedAt: DateTime.formatIso(now),
       snapshot: null,

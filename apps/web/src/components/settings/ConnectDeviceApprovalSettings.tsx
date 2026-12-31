@@ -1,10 +1,10 @@
-import { type AccessPairingLink } from "@aide/client-runtime/environment-access";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { type AccessPairingLink } from "@platy/client-runtime/environment-access";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { type M, msg, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 

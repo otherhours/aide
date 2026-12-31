@@ -1,21 +1,21 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 const MESSAGE = "See [the docs](https://example.com/) for details.";
 
 test(
-  "Shift-click and Alt-click on a chat link stay with the browser when links open in aide",
+  "Shift-click and Alt-click on a chat link stay with the browser when links open in platy",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     // The setting's control is desktop-only, so seed the stored web preference.
     await browser.addInitScript(() => {
-      localStorage.setItem("aide:client-settings:v1", JSON.stringify({ browserLinkTarget: "app" }));
+      localStorage.setItem("platy:client-settings:v1", JSON.stringify({ browserLinkTarget: "app" }));
     });
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Docs", messages: [MESSAGE] });
-    await aide.open(thread);
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Docs", messages: [MESSAGE] });
+    await platy.open(thread);
     // A message sent through the CLI shows collapsed under its sender.
     await screen.getByRole("button", /^Agent See/).tap();
     const link = browser.locator('a[href="https://example.com/"]').last();

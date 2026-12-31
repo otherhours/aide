@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 import {
   usagePriceTableChanges,

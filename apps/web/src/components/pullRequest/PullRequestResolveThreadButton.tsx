@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type {
   PullRequestDetailView,
   PullRequestRef,
   PullRequestConversationThread,
-} from "@aide/contracts/pullRequest";
-import { canResolvePullRequestThread } from "@aide/client-runtime/pull-request-editing";
+} from "@platy/contracts/pullRequest";
+import { canResolvePullRequestThread } from "@platy/client-runtime/pull-request-editing";
 import { useMessages, msg, useGT } from "gt-react";
 import { useState } from "react";
 

@@ -1,6 +1,6 @@
 import { expect, it } from "@effect/vitest";
-import type { OtlpTraceRecord, TraceRecord, TraceSink } from "@aide/shared/observability";
-import { routineSpan } from "@aide/shared/routineSpan";
+import type { OtlpTraceRecord, TraceRecord, TraceSink } from "@platy/shared/observability";
+import { routineSpan } from "@platy/shared/routineSpan";
 import * as Effect from "effect/Effect";
 
 import * as BrowserTraceCollector from "./BrowserTraceCollector.ts";

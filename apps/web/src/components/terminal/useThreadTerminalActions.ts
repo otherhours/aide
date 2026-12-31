@@ -1,9 +1,9 @@
-import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@aide/contracts/auth";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { isAtomCommandInterrupted } from "@aide/client-runtime/state/runtime";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@aide/shared/projectScripts";
-import { nextTerminalId } from "@aide/shared/terminalLabels";
+import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@platy/contracts/auth";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import { isAtomCommandInterrupted } from "@platy/client-runtime/state/runtime";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@platy/shared/projectScripts";
+import { nextTerminalId } from "@platy/shared/terminalLabels";
 import { useComposerDraftStore } from "../../composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";

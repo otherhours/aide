@@ -7,7 +7,7 @@ import {
   ORCHESTRATION_PROTOCOL_VERSION,
   SETTINGS_SECRET_REFERENCES_CAPABILITY,
   type ExecutionEnvironmentDescriptor,
-} from "@aide/contracts/environment";
+} from "@platy/contracts/environment";
 
 import { ConnectionBlockedError } from "./model.ts";
 
@@ -29,7 +29,7 @@ export function orchestrationProtocolCompatibilityError(
     : new ConnectionBlockedError({
         reason: "unsupported",
         ...translatableDetail(
-          msg`This client requires a newer server. Update aide on ${{ host: descriptor.label }} to connect.`,
+          msg`This client requires a newer server. Update platy on ${{ host: descriptor.label }} to connect.`,
         ),
         ...(canSelfUpdate(descriptor) ? { serverUpdateRequired: true } : {}),
       });

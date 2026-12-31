@@ -1,6 +1,6 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { withoutPromptLinkParams } from "@aide/shared/promptLinks";
-import { parseThreadLinkPrompt } from "@aide/shared/promptLinksCopy";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { withoutPromptLinkParams } from "@platy/shared/promptLinks";
+import { parseThreadLinkPrompt } from "@platy/shared/promptLinksCopy";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useMessages, msg } from "gt-react";
 import { useEffect } from "react";
@@ -25,7 +25,7 @@ export function ThreadLinkPrompt({ threadRef }: { readonly threadRef: ScopedThre
     structuralSharing: true,
   });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- places a ?prompt link into the composer once per location and strips it from the URL via the router
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- places a ?prompt link into the composer once per location and strips it from the URL via the router
   useEffect(() => {
     // A pending navigation shows the next location while the params still name this thread.
     if (!isThreadRoutePathname(location.pathname, threadRef)) return;

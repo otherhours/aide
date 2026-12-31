@@ -1,9 +1,9 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { TextGenerationError } from "@aide/contracts/git";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { PullRequestReviewGuide } from "@aide/contracts/pullRequestReviewGuide";
-import type { BranchNamingOptions } from "@aide/contracts/settings";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import type { TextGenerationError } from "@platy/contracts/git";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { PullRequestReviewGuide } from "@platy/contracts/pullRequestReviewGuide";
+import type { BranchNamingOptions } from "@platy/contracts/settings";
 import type * as Duration from "effect/Duration";
 import type * as Effect from "effect/Effect";
 

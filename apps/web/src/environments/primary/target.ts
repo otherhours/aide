@@ -1,12 +1,12 @@
 import {
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   type DesktopEnvironmentBootstrap,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 import * as Schema from "effect/Schema";
 
 import { isLocalEnvironmentDisabled } from "../../localEnvironment";
 import { msg } from "gt-react";
-import { markedTextEnglish, type MarkedText } from "@aide/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@platy/client-runtime/errors";
 
 const PrimaryEnvironmentTargetSource = Schema.Literals([
   "configured",

@@ -3,10 +3,10 @@ import {
   BearerConnectionTarget,
   PrimaryConnectionTarget,
   type SupervisorConnectionState,
-} from "@aide/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@aide/client-runtime/state/connections";
-import { EMPTY_SHELL_STATE, type EnvironmentShellState } from "@aide/client-runtime/state/shell";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/connection";
+import type { EnvironmentCatalogState } from "@platy/client-runtime/state/connections";
+import { EMPTY_SHELL_STATE, type EnvironmentShellState } from "@platy/client-runtime/state/shell";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

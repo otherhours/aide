@@ -1,7 +1,7 @@
 import { mSource, msg, part, plural } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { IssueRef } from "@aide/contracts/issue";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
+import type { IssueRef } from "@platy/contracts/issue";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
 import {
   WorkflowIssueAddress,
   WorkflowPullRequestAddress,
@@ -15,14 +15,14 @@ import {
   type WorkflowRunSubject,
   type WorkflowStep,
   type WorkflowSummary,
-} from "@aide/contracts/workflow";
-import { GITHUB_ALERT_MARKER } from "@aide/shared/markdownGithubAlerts";
+} from "@platy/contracts/workflow";
+import { GITHUB_ALERT_MARKER } from "@platy/shared/markdownGithubAlerts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { isTableDelimiter, markdownLinkDestinationScanner } from "@aide/shared/markdownLinks";
-import { formatDuration } from "@aide/shared/orchestrationTimingCopy";
-import { graphemeCutIndex } from "@aide/shared/String";
-import { isWebUrl, parseUrl } from "@aide/shared/url";
+import { isTableDelimiter, markdownLinkDestinationScanner } from "@platy/shared/markdownLinks";
+import { formatDuration } from "@platy/shared/orchestrationTimingCopy";
+import { graphemeCutIndex } from "@platy/shared/String";
+import { isWebUrl, parseUrl } from "@platy/shared/url";
 
 export interface WorkflowQuestionChoice {
   readonly value: string;

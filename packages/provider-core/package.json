@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-core",
+  "name": "@platy/provider-core",
   "private": true,
   "type": "module",
   "exports": {
@@ -55,8 +55,8 @@
     "./server/usageLimits": "./src/server/usageLimits.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -2,10 +2,10 @@ import type {
   ServerProviderAuth,
   ServerProviderModel,
   ServerProviderSubProvider,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import type { FxSettings } from "../settings.ts";
-import { createModelCapabilities } from "@aide/shared/model";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import { createModelCapabilities } from "@platy/shared/model";
+import { resolveSpawnCommand } from "@platy/shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -39,7 +39,7 @@ import {
   providerProbeEnvironment,
   resolveProviderProbeTimeoutMs,
   spawnAndCollect,
-} from "@aide/provider-core/server/snapshotProbe";
+} from "@platy/provider-core/server/snapshotProbe";
 
 const fxPresentation = (fullAccess: boolean) => ({
   displayName: "fx",
@@ -159,7 +159,7 @@ export const buildInitialFxProviderSnapshot = (
       auth: { status: "unknown" },
       message: settings.enabled
         ? "Checking fx CLI availability..."
-        : "fx is disabled in aide settings.",
+        : "fx is disabled in platy settings.",
     }),
   );
 
@@ -369,7 +369,7 @@ export const checkFxProviderStatus = Effect.fn("checkFxProviderStatus")(function
       version: null,
       status: "warning",
       auth: { status: "unknown" },
-      message: "fx is disabled in aide settings.",
+      message: "fx is disabled in platy settings.",
     });
   }
 

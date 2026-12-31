@@ -1,4 +1,4 @@
-import { MarkedText, translatableMessage, thrownErrorMessage } from "@aide/client-runtime/errors";
+import { MarkedText, translatableMessage, thrownErrorMessage } from "@platy/client-runtime/errors";
 import { ChevronRightIcon, ExternalLinkIcon, SearchIcon } from "lucide-react";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
@@ -17,7 +17,7 @@ import {
   formatLicenseBundles,
   thirdPartyLicenseEntryKey,
   type ThirdPartyLicenseEntry,
-} from "@aide/shared/thirdPartyLicenses";
+} from "@platy/shared/thirdPartyLicenses";
 
 import { Button } from "../ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";

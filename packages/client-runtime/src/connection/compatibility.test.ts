@@ -1,8 +1,8 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@aide/contracts/environment";
+} from "@platy/contracts/environment";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

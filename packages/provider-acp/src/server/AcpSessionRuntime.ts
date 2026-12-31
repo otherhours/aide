@@ -20,15 +20,15 @@ import * as EffectAcpClient from "effect-acp/client";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpProtocol from "effect-acp/protocol";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import { resolveSpawnCommand } from "@platy/shared/shell";
 import {
   trackAgentProcess,
   AgentScope,
   AgentScopeThreadId,
   createScopeStopper,
   exitSignalFromCause,
-} from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/shared/AgentScope";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 import { appendAcpStderrTail, sanitizeAcpStderrExcerpt } from "./stderr.ts";
 import {
@@ -87,7 +87,7 @@ export interface AcpSpawnInput {
 const spawnExtendsEnv = (spawn: AcpSpawnInput): boolean =>
   spawn.extendEnv ?? spawn.env === undefined;
 
-/** A running agent. `beginTeardown` marks its coming exit as aide's own, not an OOM kill. */
+/** A running agent. `beginTeardown` marks its coming exit as platy's own, not an OOM kill. */
 export interface AcpAgentProcess {
   readonly child: ChildProcessSpawner.ChildProcessHandle;
   readonly beginTeardown: () => void;
@@ -317,7 +317,7 @@ export class AcpSessionRuntime extends Context.Service<
       payload: unknown,
     ) => Effect.Effect<void, EffectAcpErrors.AcpError>;
   }
->()("@aide/provider-acp/server/AcpSessionRuntime") {}
+>()("@platy/provider-acp/server/AcpSessionRuntime") {}
 
 interface AcpStartedState extends AcpSessionRuntimeStartResult {}
 

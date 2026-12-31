@@ -1,13 +1,13 @@
 import { ArrowDownIcon, ArrowUpIcon, MoreVertical, PlusIcon, StarIcon } from "lucide-react";
 import { part, plural, T, useGT, useMessages } from "gt-react";
 import { memo, useEffect, useId, useRef, useState } from "react";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import {
   customModelPlaceholder,
   customModelSlugProblem,
   supportsCustomModels,
-} from "@aide/client-runtime/custom-model-editor";
+} from "@platy/client-runtime/custom-model-editor";
 import {
   bulkHideModels,
   describeModelCapabilities,
@@ -16,8 +16,8 @@ import {
   listProviderModels,
   moveProviderModel,
   providerModelCounts,
-} from "@aide/client-runtime/provider-models";
-import type { CustomModelDefinition } from "@aide/shared/model";
+} from "@platy/client-runtime/provider-models";
+import type { CustomModelDefinition } from "@platy/shared/model";
 
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { cn } from "../../lib/utils";
@@ -117,7 +117,7 @@ export function ProviderModelsSection({
   const positions = new Map(rows.map((row, index) => [row, index]));
 
   // An added model lands in a later commit, so each commit looks for the pending row.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- scrolls the pending model's DOM row into view once a later commit renders it
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- scrolls the pending model's DOM row into view once a later commit renders it
   useEffect(() => {
     const slug = scrollToSlugRef.current;
     if (slug === null) return;

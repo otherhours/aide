@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 const REPOSITORIES = [
   "a",
@@ -20,8 +20,8 @@ const REPOSITORIES = [
 test(
   "A scheduled run's new worktree gets the project's nine tracked repositories",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("many-repos", {
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("many-repos", {
       ".gitignore": "/a/\n/b/\n/c/\n/d/\n/services/\n",
     });
     const git = (cwd: string, ...args: ReadonlyArray<string>) =>
@@ -48,7 +48,7 @@ test(
       );
     }
 
-    await aide.open("/settings/scheduled-tasks");
+    await platy.open("/settings/scheduled-tasks");
     await screen.getByRole("button", "New task").tap();
     await screen.getByRole("textbox", "Name").fill("Nightly sweep");
     await screen.getByRole("textbox", "Prompt").fill("Look at every repository");

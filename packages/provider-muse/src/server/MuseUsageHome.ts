@@ -1,7 +1,7 @@
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import { writeFileStringAtomically } from "@platy/shared/atomicWrite";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -36,7 +36,7 @@ export class MuseUsageHome extends Context.Service<
       readonly awaitRefresh: boolean;
     }) => Effect.Effect<Option.Option<string | undefined>>;
   }
->()("@aide/provider-muse/server/MuseUsageHome") {}
+>()("@platy/provider-muse/server/MuseUsageHome") {}
 
 const make = Effect.gen(function* () {
   const scope = yield* Effect.scope;

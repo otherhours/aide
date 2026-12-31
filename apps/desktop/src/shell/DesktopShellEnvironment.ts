@@ -1,7 +1,7 @@
 import {
   DesktopShellEnvironmentSnapshot,
   ShellEnvironmentPatch,
-} from "@aide/contracts/resourceTelemetry";
+} from "@platy/contracts/resourceTelemetry";
 import {
   applyShellEnvironment,
   buildEnvironmentCaptureCommand,
@@ -13,7 +13,7 @@ import {
   setWindowsPath,
   windowsEnvironmentValueCommand,
   WindowsPathRegistry,
-} from "@aide/shared/shell";
+} from "@platy/shared/shell";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -106,7 +106,7 @@ export class DesktopShellEnvironment extends Context.Service<
     readonly discoveryFinished: Effect.Effect<boolean>;
     readonly updates: Stream.Stream<DesktopShellEnvironmentSnapshot>;
   }
->()("@aide/desktop/shell/DesktopShellEnvironment") {}
+>()("@platy/desktop/shell/DesktopShellEnvironment") {}
 
 const LOGIN_SHELL_ENV_NAMES = [
   "PATH",
@@ -131,11 +131,11 @@ const LOGIN_SHELL_ENV_NAMES = [
   "SSL_CERT_FILE",
   "SSL_CERT_DIR",
   "NODE_EXTRA_CA_CERTS",
-  "AIDE_TELEMETRY_ENABLED",
-  "AIDE_TELEMETRY_TIER",
+  "PLATY_TELEMETRY_ENABLED",
+  "PLATY_TELEMETRY_TIER",
   "DO_NOT_TRACK",
-  "AIDE_FEATURE_FLAGS",
-  "AIDE_RELEASE_BASE_URL",
+  "PLATY_FEATURE_FLAGS",
+  "PLATY_RELEASE_BASE_URL",
   "__MISE_DIFF",
   "JAVA_HOME",
   "PNPM_HOME",
@@ -147,8 +147,8 @@ const WINDOWS_PROFILE_ENV_NAMES = [
   "PATH",
   "FNM_DIR",
   "FNM_MULTISHELL_PATH",
-  "AIDE_TELEMETRY_ENABLED",
-  "AIDE_TELEMETRY_TIER",
+  "PLATY_TELEMETRY_ENABLED",
+  "PLATY_TELEMETRY_TIER",
   "DO_NOT_TRACK",
 ] as const;
 const LOCALE_ENV_NAMES = ["LANG", "LC_ALL", "LC_CTYPE"] as const;
@@ -246,8 +246,8 @@ const knownWindowsCliDirs = (env: NodeJS.ProcessEnv): ReadonlyArray<string> => [
   ),
 ];
 
-const startMarker = (name: string) => `__AIDE_ENV_${name}_START__`;
-const endMarker = (name: string) => `__AIDE_ENV_${name}_END__`;
+const startMarker = (name: string) => `__PLATY_ENV_${name}_START__`;
+const endMarker = (name: string) => `__PLATY_ENV_${name}_END__`;
 
 const executableName = (command: string): string => command.split(/[\\/]/u).at(-1) ?? command;
 
@@ -528,7 +528,7 @@ const installWindowsEnvironment = Effect.fn("desktop.shellEnvironment.installWin
     if (!config.env.FNM_MULTISHELL_PATH && profile.FNM_MULTISHELL_PATH) {
       config.env.FNM_MULTISHELL_PATH = profile.FNM_MULTISHELL_PATH;
     }
-    for (const name of ["AIDE_TELEMETRY_ENABLED", "AIDE_TELEMETRY_TIER", "DO_NOT_TRACK"] as const) {
+    for (const name of ["PLATY_TELEMETRY_ENABLED", "PLATY_TELEMETRY_TIER", "DO_NOT_TRACK"] as const) {
       if (!config.env[name] && profile[name]) {
         config.env[name] = profile[name];
       }
@@ -636,11 +636,11 @@ const installPosixEnvironment = Effect.fn("desktop.shellEnvironment.installPosix
       "AZURE_CONFIG_DIR",
       "GH_CONFIG_DIR",
       "GLAB_CONFIG_DIR",
-      "AIDE_TELEMETRY_ENABLED",
-      "AIDE_TELEMETRY_TIER",
+      "PLATY_TELEMETRY_ENABLED",
+      "PLATY_TELEMETRY_TIER",
       "DO_NOT_TRACK",
-      "AIDE_FEATURE_FLAGS",
-      "AIDE_RELEASE_BASE_URL",
+      "PLATY_FEATURE_FLAGS",
+      "PLATY_RELEASE_BASE_URL",
     ] as const) {
       if (!config.env[name] && shellEnvironment[name]) {
         config.env[name] = shellEnvironment[name];
@@ -755,11 +755,11 @@ const CACHED_ENV_NAMES = [
   "SSL_CERT_FILE",
   "SSL_CERT_DIR",
   "NODE_EXTRA_CA_CERTS",
-  "AIDE_TELEMETRY_ENABLED",
-  "AIDE_TELEMETRY_TIER",
+  "PLATY_TELEMETRY_ENABLED",
+  "PLATY_TELEMETRY_TIER",
   "DO_NOT_TRACK",
   // The server reads its flags once at start, before discovery can finish.
-  "AIDE_FEATURE_FLAGS",
+  "PLATY_FEATURE_FLAGS",
 ] as const;
 
 // A fallback's PATH replaces an untrusted cached PATH together with the mise metadata describing it.
@@ -783,7 +783,7 @@ export const make = Effect.gen(function* () {
     const kept = target.PATH.split(":").filter(
       (entry) =>
         !(appDir && (entry === appDir || entry.startsWith(`${appDir}/`))) &&
-        !/^\/tmp\/\.mount_Aide-[^/]+(?:\/|$)/u.test(entry),
+        !/^\/tmp\/\.mount_Platy-[^/]+(?:\/|$)/u.test(entry),
     );
     if (kept.length > 0) target.PATH = kept.join(":");
     else delete target.PATH;

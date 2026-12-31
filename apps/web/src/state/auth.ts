@@ -1,4 +1,4 @@
-import { createAuthEnvironmentAtoms } from "@aide/client-runtime/state/auth";
+import { createAuthEnvironmentAtoms } from "@platy/client-runtime/state/auth";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

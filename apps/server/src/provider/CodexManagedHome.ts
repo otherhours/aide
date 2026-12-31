@@ -1,5 +1,5 @@
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { CodexSettings } from "@aide/contracts/settings";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { CodexSettings } from "@platy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 import { resolveCodexHomeLayout } from "./Drivers/CodexHomeLayout.ts";

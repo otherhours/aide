@@ -1,14 +1,14 @@
 import { isEditableFocused } from "../lib/editableFocus";
 import { isScopedSelectAllEvent } from "../lib/selectAll";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { type M, msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { useSearchQueryHistoryStore } from "../searchQueryHistoryStore";
 import { attachSidebarTree } from "../lib/sidebarTree";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
-import type { ContextMenuSource } from "@aide/contracts/ipc";
-import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@platy/contracts/environment";
+import type { ContextMenuSource } from "@platy/contracts/ipc";
+import type { ThreadGroup } from "@platy/contracts/orchestrationV2";
 import {
   dropThreadContext,
   endThreadContextDrag,
@@ -36,13 +36,13 @@ import {
   canSnooze,
   effectiveSnoozed,
   threadWokeAt,
-} from "@aide/client-runtime/state/thread-settled";
+} from "@platy/client-runtime/state/thread-settled";
 import {
   asLaunchingThread,
   createInboxReturnTracker,
   inboxActiveOrder,
   isThreadWorking,
-} from "@aide/client-runtime/state/thread-inbox";
+} from "@platy/client-runtime/state/thread-inbox";
 import {
   createMemoizedSettledThreadSorter,
   deriveThreadListShelves,
@@ -53,13 +53,13 @@ import {
   searchThreadList,
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
-} from "@aide/client-runtime/state/thread-list";
-import { activeSortKeys, sortSettledThreads } from "@aide/client-runtime/state/thread-sort";
+} from "@platy/client-runtime/state/thread-list";
+import { activeSortKeys, sortSettledThreads } from "@platy/client-runtime/state/thread-sort";
 import {
   pinnedThreadsByGroup,
   threadGroupDestinations,
   threadGroupPinTargets,
-} from "@aide/client-runtime/state/thread-groups";
+} from "@platy/client-runtime/state/thread-groups";
 import {
   filterSearchableThreads,
   groupProjectIdsByEnvironment,
@@ -68,20 +68,20 @@ import {
   threadSearchMatchKey,
   threadSearchSubject,
   type ShownOrder,
-} from "@aide/client-runtime/state/thread-search";
-import { foldSearchQuery, rankMessageMatches } from "@aide/shared/paletteSearch";
+} from "@platy/client-runtime/state/thread-search";
+import { foldSearchQuery, rankMessageMatches } from "@platy/shared/paletteSearch";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
   threadRuntimeCanArchive,
   type EnvironmentThreadShell,
-} from "@aide/client-runtime/state/models";
+} from "@platy/client-runtime/state/models";
 import {
   parseScopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
-} from "@aide/client-runtime/environment";
-import { resolveListedAncestorThreadRef } from "@aide/client-runtime/state/threads";
+} from "@platy/client-runtime/environment";
+import { resolveListedAncestorThreadRef } from "@platy/client-runtime/state/threads";
 
 import { ChevronDownIcon, ListFilterIcon, PlusIcon, XIcon } from "lucide-react";
 import {
@@ -105,7 +105,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { isElectron } from "../env";
 import {
   resolveShortcutCommand,
@@ -124,7 +124,7 @@ import {
   pickableProjectGroups,
   projectDisplayNamesByKey,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@platy/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,
@@ -187,7 +187,7 @@ import {
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { canShareWithGuestAtom } from "./chat/guestShareAvailability";
 import { openGuestShareDialog } from "./chat/guestShareDialogState";
-import { threadCanStartHandoff } from "@aide/client-runtime/state/peerLinks";
+import { threadCanStartHandoff } from "@platy/client-runtime/state/peerLinks";
 import { canMoveThreadWorkspace, openThreadWorkspaceDialog } from "../state/threadWorkspace";
 import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
 import {
@@ -257,7 +257,7 @@ import {
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { titleRegenerationToast } from "./threadTitleRegenerationToast";
 import { copyThreadReference } from "../lib/copyThreadReference";
-import { threadChipCopyTarget } from "@aide/client-runtime/thread-reference";
+import { threadChipCopyTarget } from "@platy/client-runtime/thread-reference";
 import { blockConfirmationShortcut, isInsideKeybindingCapture } from "../shortcuts/dispatcher";
 import { Button } from "./ui/button";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
@@ -421,9 +421,9 @@ const EMPTY_DRAFT_IDS: readonly DraftId[] = [];
 
 const REVEAL_ROW_CLASS_NAME =
   "flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left text-sm text-sidebar-muted-foreground hover:bg-sidebar-row-hover hover:text-sidebar-foreground aria-disabled:cursor-default";
-const SETTLED_SHELF_EXPANDED_KEY = "aide:sidebar:settled-expanded";
-const SNOOZED_SHELF_EXPANDED_KEY = "aide:sidebar:snoozed-expanded";
-const WORKING_SHELF_EXPANDED_KEY = "aide:sidebar:working-expanded";
+const SETTLED_SHELF_EXPANDED_KEY = "platy:sidebar:settled-expanded";
+const SNOOZED_SHELF_EXPANDED_KEY = "platy:sidebar:snoozed-expanded";
+const WORKING_SHELF_EXPANDED_KEY = "platy:sidebar:working-expanded";
 
 const inboxReturns = createInboxReturnTracker();
 const sortSettled = createMemoizedSettledThreadSorter<EnvironmentThreadShell>();
@@ -1360,7 +1360,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   // scope. Route changes arrive from history, links and the palette, and only this
   // component holds the project groups that decide a widening, so no single
   // navigation handler can make the write.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- writes a route reveal's widened project scope back to the persisted sidebar scope and clears selection
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- writes a route reveal's widened project scope back to the persisted sidebar scope and clears selection
   useEffect(() => {
     if (widenedProjectScopeKeys === null) return;
     clearSelection();
@@ -2032,14 +2032,14 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     })();
   };
   const attemptSettleStable = useStableCallback(attemptSettle);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- registers this sidebar's settle handler in the module-level settleAndAdvance registry
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- registers this sidebar's settle handler in the module-level settleAndAdvance registry
   useEffect(() => registerSettleAndAdvance(attemptSettleStable), [attemptSettleStable]);
   // Send-and-next stops at the end of the list (new thread) instead of wrapping to the top.
   const planNextThreadStable = useStableCallback(
     (threadRef: ScopedThreadRef) =>
       planForwardNavigation(scopedThreadKey(threadRef), undefined, false) ?? (() => {}),
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- registers this sidebar's list order in the module-level advanceToNextThread registry
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- registers this sidebar's list order in the module-level advanceToNextThread registry
   useEffect(() => registerAdvanceToNextThread(planNextThreadStable), [planNextThreadStable]);
   const settleThreads = (threadKeys: readonly string[]) => {
     const coSettlingKeys = new Set(threadKeys);
@@ -2289,7 +2289,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   };
   const dndSensors = useSensors(useSensor(SidebarPointerSensor, pointerSensorOptions));
   const sectionByThreadKeyRef = useRef(sectionByThreadKey);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- publishes committed list data to refs read by stable drag and sweep callbacks
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- publishes committed list data to refs read by stable drag and sweep callbacks
   useLayoutEffect(() => {
     projectGroupsRef.current = projectGroups;
     orderedThreadKeysRef.current = orderedThreadKeys;
@@ -2654,7 +2654,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           ) + 1,
         )
       : sidebarListItems;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- cancels the dnd-kit drag sensor when the dragged row leaves the list
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- cancels the dnd-kit drag sensor when the dragged row leaves the list
   useEffect(() => {
     if (
       dragState !== null &&
@@ -2684,7 +2684,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     showEmptyState,
   ].join(":");
   const previousShelfLayoutKeyRef = useRef(shelfLayoutKey);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- records moved rows and updates list motion after each layout-affecting commit
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- records moved rows and updates list motion after each layout-affecting commit
   useLayoutEffect(() => {
     shiftGuardRef.current?.update();
     // Expanding a shelf or hiding the empty state shifts offsets even for stationary rows.
@@ -3041,7 +3041,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       })();
     },
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- registers this sidebar's snooze handler in the module-level snoozeAndAdvance registry
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- registers this sidebar's snooze handler in the module-level snoozeAndAdvance registry
   useEffect(() => registerSnoozeAndAdvance(attemptSnooze), [attemptSnooze]);
 
   const snoozeThreads = async (
@@ -3716,7 +3716,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       handleThreadContextMenu(threadRef, position, source, true),
   );
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to window keydown for thread navigation shortcuts using the current thread list
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- subscribes to window keydown for thread navigation shortcuts using the current thread list
   useEffect(() => {
     const onWindowKeyDown = (event: KeyboardEvent, capture: boolean) => {
       if (event.defaultPrevented || event.repeat || isCommandPaletteOpen() || isModelPickerOpen()) {

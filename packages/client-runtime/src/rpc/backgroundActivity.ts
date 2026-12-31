@@ -1,6 +1,6 @@
-import type { BackgroundScope, ClientActivityReportInput } from "@aide/contracts/background";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import type { BackgroundScope, ClientActivityReportInput } from "@platy/contracts/background";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

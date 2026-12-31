@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 const themeJson = (css?: string) =>
   JSON.stringify({
@@ -18,9 +18,9 @@ const NYX_CSS =
 test(
   "Keep both on a theme import conflict keeps the imported theme's CSS",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
-    await aide.open("/settings/appearance");
+  async ({ platy, app, screen, browser }) => {
+    await platy.project("demo");
+    await platy.open("/settings/appearance");
 
     const importTheme = async (json: string) => {
       await screen.getByRole("button", "Add theme", { exact: true }).tap();

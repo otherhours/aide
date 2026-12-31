@@ -1,15 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { WorkflowQuestion, WorkflowRun, WorkflowRunReference } from "@aide/contracts/workflow";
-import { formatModelSlugName } from "@aide/shared/model";
-import { formatDuration } from "@aide/shared/orchestrationTimingCopy";
+} from "@platy/client-runtime/state/runtime";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { WorkflowQuestion, WorkflowRun, WorkflowRunReference } from "@platy/contracts/workflow";
+import { formatModelSlugName } from "@platy/shared/model";
+import { formatDuration } from "@platy/shared/orchestrationTimingCopy";
 import {
   getMessages,
   msg,
@@ -33,7 +33,7 @@ import {
   MoonIcon,
   SquareIcon,
 } from "lucide-react";
-import { secondTick, toServerClock } from "@aide/client-runtime/clock";
+import { secondTick, toServerClock } from "@platy/client-runtime/clock";
 import {
   createContext,
   useContext,
@@ -56,7 +56,7 @@ import { providersIgnoringCheckedAtAtom, serverEnvironment } from "../../state/s
 import { useEnvironmentSessionId } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { textDirection } from "../../textDirection";
-import { formatRelativeTimeLabel } from "@aide/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@platy/client-runtime/relative-time";
 import ChatMarkdown from "../ChatMarkdown";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Button } from "../ui/button";
@@ -87,7 +87,7 @@ import {
   type WorkflowQuickSteps,
   type WorkflowRunNode,
   type WorkflowRunTone,
-} from "@aide/client-runtime/workflows";
+} from "@platy/client-runtime/workflows";
 import type { WorkflowPaneTab } from "./workflowPane.logic";
 import { WorkflowReferenceChip } from "./WorkflowReferences";
 import { useWorkflowThreadOpen } from "./useWorkflowThreadOpen";

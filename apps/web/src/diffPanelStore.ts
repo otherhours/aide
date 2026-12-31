@@ -1,13 +1,13 @@
-import type { ThreadStructureVisibleTurnItem } from "@aide/client-runtime/state/shell";
-import { turnItemDetailRevision } from "@aide/client-runtime/work-log/item-detail";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+import type { ThreadStructureVisibleTurnItem } from "@platy/client-runtime/state/shell";
+import { turnItemDetailRevision } from "@platy/client-runtime/work-log/item-detail";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
 import {
   trimAsciiWhitespace,
   type RunId,
   type ThreadId,
   type TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -275,7 +275,7 @@ export const useDiffPanelStore = create<DiffPanelStoreState>()(
         }),
     }),
     {
-      name: "aide:diff-panel-state:v1",
+      name: "platy:diff-panel-state:v1",
       version: 2,
       storage: diffPanelStorage,
       partialize: (state) => ({

@@ -1,4 +1,4 @@
-import type { DesktopUpdateState } from "@aide/contracts/ipc";
+import type { DesktopUpdateState } from "@platy/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 import {
   isServerNetworkAccessible,

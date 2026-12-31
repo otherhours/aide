@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -34,7 +34,7 @@ const layerServerConfig = (overrides?: Partial<ServerConfig.ServerConfig["Servic
       } satisfies ServerConfig.ServerConfig["Service"];
     }),
   ).pipe(
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-auth-session-test-" })),
+    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "platy-auth-session-test-" })),
   );
 
 const layerServerEnvironment = (environmentId: EnvironmentId) =>
@@ -279,8 +279,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("SessionStore.lay
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const token = "reusable-dev-auth-token-that-is-long-enough";
-      const baseA = yield* fs.makeTempDirectoryScoped({ prefix: "aide-dev-auth-a-" });
-      const baseB = yield* fs.makeTempDirectoryScoped({ prefix: "aide-dev-auth-b-" });
+      const baseA = yield* fs.makeTempDirectoryScoped({ prefix: "platy-dev-auth-a-" });
+      const baseB = yield* fs.makeTempDirectoryScoped({ prefix: "platy-dev-auth-b-" });
       const layerA = yield* makeDiskSessionStoreLayer(baseA, token);
       const fromA = yield* Effect.gen(function* () {
         const sessions = yield* SessionStore.SessionStore;

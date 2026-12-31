@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { getMessages, mSource, msg, plural, part, type Msg } from "gt-react";
 import { create } from "zustand";
 
@@ -13,7 +13,7 @@ import { shortcutLabelForCommand } from "../keybindings";
 import { announce, cancelAnnouncement } from "../lib/announce";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { primaryServerKeybindingsAtom } from "../state/server";
-import * as ThreadUndo from "@aide/client-runtime/state/thread-undo";
+import * as ThreadUndo from "@platy/client-runtime/state/thread-undo";
 
 type UndoResult =
   | AtomCommandResult<unknown, unknown>

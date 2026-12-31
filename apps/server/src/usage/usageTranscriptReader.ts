@@ -13,7 +13,7 @@ import type {
   SelectedFields,
   TranscriptUsageFormat,
   UsageRecord,
-} from "@aide/provider-core/server/usage";
+} from "@platy/provider-core/server/usage";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -203,7 +203,7 @@ export async function readDirectoryVolumeId(path: string): Promise<string> {
  * the WSL server it manages, so both can name one Windows directory alike
  * without merging separate machines that share a hostname and path.
  */
-export const DESKTOP_HOST_SCOPE_ENV = "AIDE_DESKTOP_HOST_SCOPE";
+export const DESKTOP_HOST_SCOPE_ENV = "PLATY_DESKTOP_HOST_SCOPE";
 
 /**
  * drvfs keeps the casing a path was typed with, while Windows reports the

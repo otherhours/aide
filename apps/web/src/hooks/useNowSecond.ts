@@ -1,4 +1,4 @@
-import { secondTick } from "@aide/client-runtime/clock";
+import { secondTick } from "@platy/client-runtime/clock";
 import { useSyncExternalStore } from "react";
 
 import { useOwnerWindow } from "../lib/ownerWindow";

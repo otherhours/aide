@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
-test("A response fork gets its title in the app's language", WEB, async ({ aide, app, screen }) => {
-  const project = await aide.project("demo");
-  const thread = await aide.thread({ project, title: "Notizen", messages: ["first"] });
-  await aide.open("/settings/general");
+test("A response fork gets its title in the app's language", WEB, async ({ platy, app, screen }) => {
+  const project = await platy.project("demo");
+  const thread = await platy.thread({ project, title: "Notizen", messages: ["first"] });
+  await platy.open("/settings/general");
   await screen.getByLabel("Language", { exact: true }).tap({ timeout: 120_000 });
   await screen.getByText("Deutsch", { exact: true }).tap();
   await screen.getByLabel("Sprache", { exact: true }).waitFor();
 
-  await aide.open(thread);
+  await platy.open(thread);
   await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
   await screen.getByRole("button", "Ab dieser Antwort forken").first().tap();
   const forkActions = screen.getByRole("button", "Thread-Aktionen für Fork von Notizen");

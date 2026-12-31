@@ -1,5 +1,5 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@aide/shared/nodeRuntime";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@platy/shared/nodeRuntime";
 import type { FxSettings } from "../settings.ts";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -12,10 +12,10 @@ import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import type * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import { makeAcpNativeLoggerFactory } from "@aide/provider-acp/server/nativeLogging";
+import type * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import type * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
+import { makeAcpNativeLoggerFactory } from "@platy/provider-acp/server/nativeLogging";
 import {
   applyFxEffortDefault,
   applyFxModelSelection,
@@ -29,22 +29,22 @@ import {
   makeFxAcpRuntime,
   withFxSessionMode,
 } from "./acpSupport.ts";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import type * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import { mergeProviderInstanceEnvironment } from "@platy/provider-core/server/instanceEnvironment";
+import type * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import type * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@aide/provider-core/server/adapterDriver";
+} from "@platy/provider-core/server/adapterDriver";
 import {
   makeAcpAdapter,
   type AcpAdapterFlavor,
   type AcpAdapterRuntimeInput,
   type AcpAdapterSubagentUpdate,
-} from "@aide/provider-acp/server/adapter";
-import type { AcpToolCallState } from "@aide/provider-acp/server/runtimeModel";
+} from "@platy/provider-acp/server/adapter";
+import type { AcpToolCallState } from "@platy/provider-acp/server/runtimeModel";
 
 import { FxProviderCapabilities } from "./constants.ts";
 export { FX_DRIVER_KIND } from "./constants.ts";

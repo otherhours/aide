@@ -1,10 +1,10 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { DEFAULT_TERMINAL_ID, type TerminalSessionSnapshot } from "@aide/contracts/terminal";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { type PtyExitEvent, type PtyProcess } from "@aide/shared/PtyAdapter";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import { DEFAULT_TERMINAL_ID, type TerminalSessionSnapshot } from "@platy/contracts/terminal";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { type PtyExitEvent, type PtyProcess } from "@platy/shared/PtyAdapter";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -49,7 +49,7 @@ it.layer(services, { excludeTestServices: true })("terminal startup deadlines", 
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-terminal-startup-" });
+      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "platy-terminal-startup-" });
       const cacheDir = path.join(cwd, "cache");
       const receiptsDir = path.join(cacheDir, "acp-registry", "package-installs");
       const waiting = yield* Deferred.make<void>();
@@ -91,7 +91,7 @@ it.layer(services, { excludeTestServices: true })("terminal startup deadlines", 
         cwd,
         threadId: "thread",
         terminalId: DEFAULT_TERMINAL_ID,
-        ...(stalled === "lookup" ? { env: { AIDE_TERMINAL_SHELL: "stalled-shell" } } : {}),
+        ...(stalled === "lookup" ? { env: { PLATY_TERMINAL_SHELL: "stalled-shell" } } : {}),
       };
       const opening = yield* manager.open(input).pipe(Effect.forkChild({ startImmediately: true }));
       yield* Deferred.await(waiting);

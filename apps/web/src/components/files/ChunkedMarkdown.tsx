@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
-import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@aide/shared/fileLinks";
-import { isMarkdownFileLinkLabel } from "@aide/shared/markdownLinks";
-import { THREAD_FIND_BLOCK_TAGS } from "@aide/shared/threadFindBlockTags";
-import { createMarkdownSelectionMatcher } from "@aide/client-runtime/markdown-selection";
+import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@platy/shared/fileLinks";
+import { isMarkdownFileLinkLabel } from "@platy/shared/markdownLinks";
+import { THREAD_FIND_BLOCK_TAGS } from "@platy/shared/threadFindBlockTags";
+import { createMarkdownSelectionMatcher } from "@platy/client-runtime/markdown-selection";
 import type { Nodes, Root } from "hast";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 
@@ -207,7 +207,7 @@ function copyEnclosedMarkdown(event: ClipboardEvent, container: HTMLElement, mar
 // dragged past them. Keep the selected rows, and every row between them, mounted.
 function useSelectedRowIndices(container: HTMLElement | null) {
   const [span, setSpan] = useState<readonly [number, number] | null>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to document selectionchange to track which rows a native selection covers
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- subscribes to document selectionchange to track which rows a native selection covers
   useEffect(() => {
     if (!container) return;
     const { ownerDocument } = container;

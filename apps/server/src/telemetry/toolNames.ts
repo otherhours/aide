@@ -1,7 +1,7 @@
-import { resolveAideMcpToolId, AIDE_MCP_TOOL_NAMES } from "@aide/shared/aideMcpToolPresentation";
+import { resolvePlatyMcpToolId, PLATY_MCP_TOOL_NAMES } from "@platy/shared/platyMcpToolPresentation";
 
 /**
- * Provider tools that reach aide as a generic tool call. A tool with its own kind, such as a
+ * Provider tools that reach platy as a generic tool call. A tool with its own kind, such as a
  * shell command or a file edit, is counted by that kind. The list is closed, and ingest keeps
  * the same one.
  */
@@ -40,18 +40,18 @@ const OTHER_TOOL = "other";
 const MAX_TOOL_NAME_KEYS = 24;
 const BUILT_IN: ReadonlySet<string> = new Set(BUILT_IN_TOOL_NAMES);
 
-/** Every key `toolNameCounts` can hold. aide's own MCP tools carry the `aide.` prefix. */
+/** Every key `toolNameCounts` can hold. platy's own MCP tools carry the `platy.` prefix. */
 export const TOOL_NAME_KEYS: ReadonlySet<string> = new Set([
   ...BUILT_IN_TOOL_NAMES,
-  ...Array.from(AIDE_MCP_TOOL_NAMES, (tool) => `aide.${tool}`),
+  ...Array.from(PLATY_MCP_TOOL_NAMES, (tool) => `platy.${tool}`),
   OTHER_TOOL,
 ]);
 
 /** The key a generic tool call is counted under. Never an MCP server or a custom tool name. */
 export function toolNameKey(toolName: string | null): string {
   if (toolName !== null && BUILT_IN.has(toolName)) return toolName;
-  const aideTool = resolveAideMcpToolId(toolName);
-  return aideTool === null ? OTHER_TOOL : `aide.${aideTool}`;
+  const platyTool = resolvePlatyMcpToolId(toolName);
+  return platyTool === null ? OTHER_TOOL : `platy.${platyTool}`;
 }
 
 /** Counts by key for one turn. The most used keys stay, and the rest go to `other`. */

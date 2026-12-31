@@ -1,14 +1,14 @@
-import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@aide/contracts/server";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@platy/contracts/managedPolicy";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@platy/contracts/server";
 import type {
   ModelPreferences,
   ServerSettings,
   ServerSettingsPatch,
-} from "@aide/contracts/settings";
-import type { CustomModelDefinition } from "@aide/shared/model";
-import { foldSearchText } from "@aide/shared/path";
-import { modelFavoriteChanges } from "@aide/shared/serverSettings";
+} from "@platy/contracts/settings";
+import type { CustomModelDefinition } from "@platy/shared/model";
+import { foldSearchText } from "@platy/shared/path";
+import { modelFavoriteChanges } from "@platy/shared/serverSettings";
 import { type M, msg, part, plural } from "gt-i18n";
 
 import { sortModelsForProviderInstance } from "./modelOrdering.ts";

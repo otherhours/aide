@@ -1,11 +1,11 @@
 import { T, useGT, useLocale, Var, plural, part } from "gt-react";
-import { formatPercent, formatTokens, formatUsd } from "@aide/shared/usageFormat";
-import { isModelCostUnknown, type ModelTotals } from "@aide/shared/usageMerge";
+import { formatPercent, formatTokens, formatUsd } from "@platy/shared/usageFormat";
+import { isModelCostUnknown, type ModelTotals } from "@platy/shared/usageMerge";
 
 import {
   mergeAnsweredUsage,
   type EnvironmentUsageStatus,
-} from "@aide/client-runtime/state/usage-selection";
+} from "@platy/client-runtime/state/usage-selection";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Button } from "../ui/button";
 import {

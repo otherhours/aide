@@ -4,8 +4,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./platy.ts";
 
 const SettingsJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 const decodeSettings = Schema.decodeEffect(SettingsJson);
@@ -13,7 +13,7 @@ const encodeSettings = Schema.encodeEffect(SettingsJson);
 
 const threadRuntimeSettings = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const settingsPath = (yield* Path.Path).join(AIDE_HOME, "userdata/settings.json");
+  const settingsPath = (yield* Path.Path).join(PLATY_HOME, "userdata/settings.json");
   const original = yield* fs.readFileString(settingsPath);
   const settings = yield* decodeSettings(original);
   return {
@@ -28,20 +28,20 @@ const threadRuntimeSettings = Effect.gen(function* () {
 test(
   "A queued message runs with the model chosen while editing it",
   WEB,
-  async ({ aide, app, screen, browser }) => {
+  async ({ platy, app, screen, browser }) => {
     const settings = await runPromise(threadRuntimeSettings);
     try {
       await runPromise(settings.supervise);
-      const project = await aide.project("demo");
-      const thread = await aide.thread({
+      const project = await platy.project("demo");
+      const thread = await platy.thread({
         project,
         title: "Queued model",
         messages: ["Change the file"],
         model: "approval",
       });
-      const { cli } = makeState(AIDE_HOME);
+      const { cli } = makeState(PLATY_HOME);
       await runPromise(cli(["thread", "send", thread.threadId, "Queued message"]));
-      await aide.open(thread);
+      await platy.open(thread);
       await screen.getByRole("button", "Edit queued message").tap();
       await browser.locator("[data-chat-provider-model-picker-label]").first().tap();
       await browser.keyboard.type("Showcase");

@@ -1,9 +1,9 @@
 import { assert, describe, it } from "@effect/vitest";
-import { MessageId, NodeId, RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { MessageId, NodeId, RunId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 import { backgroundWorkNotification, notificationTurnItem } from "./notification.ts";

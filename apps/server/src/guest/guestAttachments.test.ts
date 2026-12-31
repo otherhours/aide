@@ -1,4 +1,4 @@
-import { chatMarkdownImageSources } from "@aide/shared/markdownPipeline";
+import { chatMarkdownImageSources } from "@platy/shared/markdownPipeline";
 import { describe, expect, it } from "vite-plus/test";
 
 import { classifyGuestUploads, guestHostImageType, repliesShowImage } from "./guestAttachments.ts";

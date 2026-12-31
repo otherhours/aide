@@ -1,13 +1,13 @@
-import * as ClientState from "@aide/client-runtime/state/client-state";
-import { Connection, type ConnectionTarget } from "@aide/client-runtime/connection";
-import { ClientCapabilities } from "@aide/client-runtime/platform";
-import type { ServerConfigSubscriptionOptions } from "@aide/client-runtime/state/server";
-import { ShellSnapshotLoader } from "@aide/client-runtime/state/shell";
+import * as ClientState from "@platy/client-runtime/state/client-state";
+import { Connection, type ConnectionTarget } from "@platy/client-runtime/connection";
+import { ClientCapabilities } from "@platy/client-runtime/platform";
+import type { ServerConfigSubscriptionOptions } from "@platy/client-runtime/state/server";
+import { ShellSnapshotLoader } from "@platy/client-runtime/state/shell";
 import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
-} from "@aide/client-runtime/state/threads";
-import { PullRequestDiffLoader } from "@aide/client-runtime/state/pull-requests";
+} from "@platy/client-runtime/state/threads";
+import { PullRequestDiffLoader } from "@platy/client-runtime/state/pull-requests";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Atom from "effect/reactivity/Atom";

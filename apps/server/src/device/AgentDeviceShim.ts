@@ -1,6 +1,6 @@
 import { ensureDeviceDirectory } from "./DeviceDirectory.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveNodeExecutable } from "@aide/shared/nodeRuntime";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveNodeExecutable } from "@platy/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -9,7 +9,7 @@ import { rawAsset } from "../rawAsset.ts";
 const SHIM_DIR = "device/bin";
 const TARGETS_DIR = "device/targets";
 const STALE_RUNTIME =
-  "This agent-device command is out of date because aide moved or updated its runtime. Call device_open again for a fresh one.";
+  "This agent-device command is out of date because platy moved or updated its runtime. Call device_open again for a fresh one.";
 
 const quoteShell = (value: string) => "'" + value.replaceAll("'", "'\"'\"'") + "'";
 
@@ -171,7 +171,7 @@ const launcherTemplate = rawAsset("device/agentDeviceLauncher.raw.mjs");
 
 // Help gets no bound flags (agent-device reads --config even for help); only args before `--` are flags.
 // agent-device 0.21.31 refuses some bound flags per command; connect/disconnect/auth/daemon would
-// replace aide's connection; device status reads this machine's claims. It reports a sandboxed shell and a
+// replace platy's connection; device status reads this machine's claims. It reports a sandboxed shell and a
 // dropped tunnel alike, so check first, at --daemon-base-url if given, as agent-device prefers it.
 const launcherSource = (
   node: string,

@@ -1,23 +1,23 @@
-import { CommandId, type EnvironmentId, type ThreadId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { CommandId, type EnvironmentId, type ThreadId } from "@platy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@platy/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   wasBootstrapThreadDeleted,
   wasBootstrapThreadNotCreated,
-} from "@aide/client-runtime/errors";
+} from "@platy/client-runtime/errors";
 import * as Atom from "effect/reactivity/Atom";
 import { type M, getMessages, msg, plural, part } from "gt-react";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { readLocalApi } from "../../localApi";
 import {
   getUploadedAttachments,
   refreshExpiredAttachmentUploads,
 } from "../../lib/attachmentUploadQueue";
-import { findRevertCheckpoint } from "@aide/client-runtime/state/thread-checkpoints";
+import { findRevertCheckpoint } from "@platy/client-runtime/state/thread-checkpoints";
 import { type ChatMessage } from "../../types";
 import { randomUUID } from "~/lib/utils";
 import { stackedThreadToast, toastManager } from "../ui/toast";
@@ -30,8 +30,8 @@ import {
   useComposerDraftStore,
   DraftId,
 } from "../../composerDraftStore";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@aide/shared/composerContextReferences";
-import { createModelSelection } from "@aide/shared/model";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@platy/shared/composerContextReferences";
+import { createModelSelection } from "@platy/shared/model";
 import type { ProviderInstanceEntry } from "../../providerInstances";
 import { getComposerPromptInjectionState, getComposerProviderState } from "./composerProviderState";
 import {
@@ -62,7 +62,7 @@ import {
 } from "../../lib/composerContextRecords";
 import type { TerminalContextDraft } from "../../lib/terminalContext";
 import type { ReviewCommentContext } from "../../reviewCommentContext";
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@platy/client-runtime/composer-editor/inline-context-references";
 
 // Kept per route so a send in flight, and the multiple-model selections, survive
 // ChatView remounting while the user navigates.

@@ -1,9 +1,9 @@
-import { GitCommandError } from "@aide/contracts/git";
+import { GitCommandError } from "@platy/contracts/git";
 import {
   SourceControlProviderKind,
   SourceControlProviderError,
   type SourceControlCloneRepositoryInput,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -18,14 +18,14 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as ServerConfig from "../config.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
-import type * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
+import type * as SourceControlProvider from "@platy/source-control-core/server/SourceControlProvider";
 import * as SourceControlProviderRegistry from "./SourceControlProviderRegistry.ts";
 import * as SourceControlRepositoryService from "./SourceControlRepositoryService.ts";
 
 const CLONE_URLS = {
-  nameWithOwner: "octocat/aide",
-  url: "https://github.com/octocat/aide",
-  sshUrl: "git@github.com:octocat/aide.git",
+  nameWithOwner: "octocat/platy",
+  url: "https://github.com/octocat/platy",
+  sshUrl: "git@github.com:octocat/platy.git",
 };
 
 function makeProvider(
@@ -105,8 +105,8 @@ function layer(input: {
       ServerConfig.layerTest(
         process.cwd(),
         input.fileSystem
-          ? "/tmp/aide-source-control-repos"
-          : { prefix: "aide-source-control-repos-" },
+          ? "/tmp/platy-source-control-repos"
+          : { prefix: "platy-source-control-repos-" },
       ),
     ),
   );
@@ -159,17 +159,17 @@ it.effect("clones a looked-up repository after creating missing parent directori
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const temporaryDirectory = yield* fs.makeTempDirectoryScoped({
-      prefix: "aide-source-control-clone-parent-",
+      prefix: "platy-source-control-clone-parent-",
     });
     const parent = path.join(temporaryDirectory, "missing", "nested");
-    const destinationPath = path.join(parent, "aide");
+    const destinationPath = path.join(parent, "platy");
     const cloneCalls: Array<{ cwd: string; args: ReadonlyArray<string> }> = [];
 
     yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
       const result = yield* service.cloneRepository({
         provider: SourceControlProviderKind.make("github"),
-        repository: "octocat/aide",
+        repository: "octocat/platy",
         destinationPath,
         protocol: "https",
       });
@@ -182,7 +182,7 @@ it.effect("clones a looked-up repository after creating missing parent directori
       assert.deepStrictEqual(cloneCalls, [
         {
           cwd: parent,
-          args: ["clone", "--progress", "--", CLONE_URLS.url, "aide"],
+          args: ["clone", "--progress", "--", CLONE_URLS.url, "platy"],
         },
       ]);
     }).pipe(
@@ -207,18 +207,18 @@ it.effect("reports clone progress from git's stderr and keeps its error text on 
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fs.makeTempDirectoryScoped({
-      prefix: "aide-source-control-clone-progress-",
+      prefix: "platy-source-control-clone-progress-",
     });
-    const destinationPath = path.join(parent, "aide");
+    const destinationPath = path.join(parent, "platy");
     const progress: Array<{ stage: string; percent: number | null; detail: string | null }> = [];
 
     const stderrLines = [
-      "Cloning into 'aide'...",
+      "Cloning into 'platy'...",
       "remote: Enumerating objects: 10, done.",
       "Receiving objects:  40% (4/10), 1.00 MiB | 2.00 MiB/s",
       "Receiving objects: 100% (10/10), 2.50 MiB | 2.00 MiB/s, done.",
       "fatal: early EOF",
-      "fatal: unable to access 'https://user:s3c@ret@github.com/octocat/aide.git/': could not resolve host",
+      "fatal: unable to access 'https://user:s3c@ret@github.com/octocat/platy.git/': could not resolve host",
     ];
     const error = yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
@@ -257,7 +257,7 @@ it.effect("reports clone progress from git's stderr and keeps its error text on 
     ]);
     assert.strictEqual(
       error.detail,
-      "fatal: early EOF fatal: unable to access 'https://github.com/octocat/aide.git/': could not resolve host",
+      "fatal: early EOF fatal: unable to access 'https://github.com/octocat/platy.git/': could not resolve host",
     );
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
 );
@@ -292,13 +292,13 @@ const cloneInTemporaryDirectory = (
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fs
-      .makeTempDirectoryScoped({ prefix: "aide-clone-fallback-" })
+      .makeTempDirectoryScoped({ prefix: "platy-clone-fallback-" })
       .pipe(Effect.orDie);
     return yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
       return yield* service.cloneRepository({
         ...input,
-        destinationPath: path.join(parent, "aide"),
+        destinationPath: path.join(parent, "platy"),
       });
     }).pipe(Effect.provide(layer({ git }).pipe(Layer.orDie)));
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)));
@@ -310,8 +310,8 @@ it.effect("retries a clone over HTTPS when the SSH login is refused", () =>
       remoteUrl: CLONE_URLS.sshUrl,
     });
 
-    assert.deepStrictEqual(urls, [CLONE_URLS.sshUrl, "https://github.com/octocat/aide.git"]);
-    assert.strictEqual(result.remoteUrl, "https://github.com/octocat/aide.git");
+    assert.deepStrictEqual(urls, [CLONE_URLS.sshUrl, "https://github.com/octocat/platy.git"]);
+    assert.strictEqual(result.remoteUrl, "https://github.com/octocat/platy.git");
   }),
 );
 
@@ -374,24 +374,24 @@ it.effect("retries a GitHub HTTPS clone over SSH when HTTPS authentication is re
   Effect.gen(function* () {
     const calls: Array<{ readonly url: string; readonly env: NodeJS.ProcessEnv | undefined }> = [];
     const result = yield* cloneInTemporaryDirectory(rejectingHttps(calls), {
-      remoteUrl: "https://github.com/octocat/aide.git",
+      remoteUrl: "https://github.com/octocat/platy.git",
     });
 
     assert.deepStrictEqual(
       calls.map((call) => call.url),
-      ["https://github.com/octocat/aide.git", "git@github.com:octocat/aide.git"],
+      ["https://github.com/octocat/platy.git", "git@github.com:octocat/platy.git"],
     );
     assert.strictEqual(calls[1]?.env?.SSH_ASKPASS, "");
     assert.strictEqual(calls[1]?.env?.SSH_ASKPASS_REQUIRE, "never");
-    assert.strictEqual(result.remoteUrl, "git@github.com:octocat/aide.git");
+    assert.strictEqual(result.remoteUrl, "git@github.com:octocat/platy.git");
   }),
 );
 
 it.effect.each([
-  ["the caller asked for HTTPS", "https://github.com/octocat/aide.git", undefined, "https"],
+  ["the caller asked for HTTPS", "https://github.com/octocat/platy.git", undefined, "https"],
   [
     "the remote is not GitHub",
-    "https://gitlab.com/octocat/aide.git",
+    "https://gitlab.com/octocat/platy.git",
     SourceControlProviderKind.make("github"),
     undefined,
   ],
@@ -427,8 +427,8 @@ it.effect.each([
       token === "abc@secret"
         ? "https://github.com"
         : token === "path-token"
-          ? "https://github.com/octocat/aide's.git"
-          : "https://github.com/octocat/aide.git";
+          ? "https://github.com/octocat/platy's.git"
+          : "https://github.com/octocat/platy.git";
     const error = yield* Effect.flip(
       cloneInTemporaryDirectory(
         {
@@ -473,17 +473,17 @@ it.effect("strips embedded credentials from the remote URL it reports", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "aide-source-control-redact-" });
-    const destinationPath = path.join(parent, "aide");
+    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "platy-source-control-redact-" });
+    const destinationPath = path.join(parent, "platy");
     const result = yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
       return yield* service.prepareClone({
-        remoteUrl: "https://user:s3cret@github.com/octocat/aide.git",
+        remoteUrl: "https://user:s3cret@github.com/octocat/platy.git",
         destinationPath,
       });
     }).pipe(Effect.provide(layer({})));
-    assert.equal(result.remoteUrl, "https://github.com/octocat/aide.git");
-    assert.equal(result.cloneUrl, "https://user:s3cret@github.com/octocat/aide.git");
+    assert.equal(result.remoteUrl, "https://github.com/octocat/platy.git");
+    assert.equal(result.cloneUrl, "https://user:s3cret@github.com/octocat/platy.git");
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
 );
 
@@ -491,7 +491,7 @@ it.effect("discards only a directory git wrote to", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "aide-source-control-discard-" });
+    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "platy-source-control-discard-" });
     const partial = path.join(parent, "partial");
     yield* fs.makeDirectory(path.join(partial, ".git"), { recursive: true });
     yield* fs.writeFileString(path.join(partial, "README.md"), "half");
@@ -522,19 +522,19 @@ it.effect("redacts query tokens and userinfo containing '@' from reported URLs",
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "aide-source-control-redact2-" });
+    const parent = yield* fs.makeTempDirectoryScoped({ prefix: "platy-source-control-redact2-" });
     yield* Effect.gen(function* () {
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
       const query = yield* service.prepareClone({
-        remoteUrl: "https://github.com/octocat/aide.git?access_token=s3cret",
+        remoteUrl: "https://github.com/octocat/platy.git?access_token=s3cret",
         destinationPath: path.join(parent, "a"),
       });
-      assert.equal(query.remoteUrl, "https://github.com/octocat/aide.git");
+      assert.equal(query.remoteUrl, "https://github.com/octocat/platy.git");
       const nested = yield* service.prepareClone({
-        remoteUrl: "https://user:pa@rt@github.com/octocat/aide.git",
+        remoteUrl: "https://user:pa@rt@github.com/octocat/platy.git",
         destinationPath: path.join(parent, "b"),
       });
-      assert.equal(nested.remoteUrl, "https://github.com/octocat/aide.git");
+      assert.equal(nested.remoteUrl, "https://github.com/octocat/platy.git");
     }).pipe(Effect.provide(layer({})));
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
 );
@@ -544,7 +544,7 @@ it.effect("preserves destination probe failures instead of treating them as miss
     _tag: "PermissionDenied",
     module: "FileSystem",
     method: "exists",
-    pathOrDescriptor: "/restricted/aide",
+    pathOrDescriptor: "/restricted/platy",
   });
 
   return Effect.gen(function* () {
@@ -552,7 +552,7 @@ it.effect("preserves destination probe failures instead of treating them as miss
     const error = yield* Effect.flip(
       service.cloneRepository({
         remoteUrl: CLONE_URLS.sshUrl,
-        destinationPath: "/restricted/aide",
+        destinationPath: "/restricted/platy",
       }),
     );
 
@@ -579,7 +579,7 @@ it.effect("publishes to the remote name returned by ensureRemote", () => {
     const result = yield* service.publishRepository({
       cwd: "/workspace",
       provider: SourceControlProviderKind.make("github"),
-      repository: "octocat/aide",
+      repository: "octocat/platy",
       visibility: "private",
       remoteName: "origin",
       protocol: "ssh",
@@ -617,7 +617,7 @@ it.effect("switches an auto-selected remote to HTTPS when the SSH push is refuse
     const result = yield* service.publishRepository({
       cwd: "/workspace",
       provider: SourceControlProviderKind.make("github"),
-      repository: "octocat/aide",
+      repository: "octocat/platy",
       visibility: "private",
     });
 
@@ -669,7 +669,7 @@ it.effect("publish succeeds with status remote_added when the local repo has no 
     const result = yield* service.publishRepository({
       cwd: "/workspace",
       provider: SourceControlProviderKind.make("github"),
-      repository: "octocat/aide",
+      repository: "octocat/platy",
       visibility: "private",
       remoteName: "origin",
       protocol: "ssh",

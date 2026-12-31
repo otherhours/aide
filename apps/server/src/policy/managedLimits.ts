@@ -4,8 +4,8 @@
  *
  * @module managedLimits
  */
-import type { ServerAuthPolicy } from "@aide/contracts/auth";
-import type { ManagedPolicyClient, ManagedPolicyDocument } from "@aide/contracts/managedPolicy";
+import type { ServerAuthPolicy } from "@platy/contracts/auth";
+import type { ManagedPolicyClient, ManagedPolicyDocument } from "@platy/contracts/managedPolicy";
 import {
   disableTailscaleServe,
   disableTailscaleServeTcp,
@@ -14,12 +14,12 @@ import {
   readTailscaleStatus,
   type TailscaleServeRoute,
   type TailscaleStderrDiagnostic,
-} from "@aide/tailscale";
+} from "@platy/tailscale";
 import * as Effect from "effect/Effect";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 
-import * as NetService from "@aide/shared/Net";
+import * as NetService from "@platy/shared/Net";
 
 import { loopbackBindAddress } from "../auth/utils.ts";
 
@@ -102,7 +102,7 @@ const NOTHING_TO_CLOSE: ReadonlySet<TailscaleStderrDiagnostic | undefined> = new
 
 /**
  * Turns off the Tailscale Serve routes that forward to the server at `target`, such as one
- * `aide pair --tailscale` left from before the policy, and keeps every other route. Runs before the
+ * `platy pair --tailscale` left from before the policy, and keeps every other route. Runs before the
  * server binds, and fails unless a fresh read shows no route here, since `off` can exit 0 and
  * leave it. Without the CLI, or with Tailscale down or logged out, nothing forwards.
  */
@@ -224,7 +224,7 @@ export const checkServerReachability = Effect.fn("managedLimits.checkServerReach
       refuseRemoteClients(
         policy,
         input.privateNetworkOnly === true
-          ? "so the background service cannot listen on private networks; set AIDE_HOST=127.0.0.1 in its service.env"
+          ? "so the background service cannot listen on private networks; set PLATY_HOST=127.0.0.1 in its service.env"
           : `so the server cannot listen on ${input.host === "" ? "every interface" : (input.host ?? "this host")}`,
       );
     if (!allowsAuthPolicy(policy, input.authPolicy)) {

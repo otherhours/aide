@@ -1,11 +1,11 @@
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import {
   defineSourceControl,
   isChangeRequestInProjectRepository,
   isChangeRequestOnProjectHost,
   type ParsedChangeRequestUrl,
   projectChangeRequestHost,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 
 /** Origin's git host; its browser pages live under `cursor.com/codebase` instead. */

@@ -1,6 +1,6 @@
-// aide-apple-speech available                      -> {"value":"en-US,fr-FR,..."}
-// aide-apple-speech prepare <locale>               -> {"value":"en-US"}  (resolved locale)
-// aide-apple-speech transcribe <locale> <wav-path> -> {"value":"..."}    (transcript)
+// platy-apple-speech available                      -> {"value":"en-US,fr-FR,..."}
+// platy-apple-speech prepare <locale>               -> {"value":"en-US"}  (resolved locale)
+// platy-apple-speech transcribe <locale> <wav-path> -> {"value":"..."}    (transcript)
 // Exit codes are consumed by AppleSpeech.ts; failures print one message line to stderr.
 
 import Foundation

@@ -406,7 +406,7 @@ export interface EnvironmentSessionPrincipalShape {
 export class EnvironmentAuthenticatedPrincipal extends Context.Service<
   EnvironmentAuthenticatedPrincipal,
   EnvironmentSessionPrincipalShape
->()("@aide/contracts/environmentHttp/EnvironmentAuthenticatedPrincipal") {}
+>()("@platy/contracts/environmentHttp/EnvironmentAuthenticatedPrincipal") {}
 
 export class EnvironmentAuthenticatedAuth extends HttpApiMiddleware.Service<
   EnvironmentAuthenticatedAuth,
@@ -470,13 +470,13 @@ export function formatConnectReachable(
 const REMOTE_RELAY_TROUBLESHOOTING_SECTIONS = [
   "the-hosts-tunnel-is-offline",
   "port-7844-is-blocked-on-the-host",
-  "the-tunnel-works-but-aide-code-does-not-answer",
-  "aide-code-on-the-host-returned-an-error",
+  "the-tunnel-works-but-platy-code-does-not-answer",
+  "platy-code-on-the-host-returned-an-error",
   "the-remote-relay-address-does-not-resolve-or-answer",
   "this-device-cant-reach-remote-relay",
   "sign-in-account-or-link-problems",
   "the-clock-is-off",
-  "the-host-runs-an-older-aide-code",
+  "the-host-runs-an-older-platy-code",
   "remote-relay-returned-an-error",
 ] as const;
 export type RemoteRelayTroubleshootingSection =
@@ -484,7 +484,7 @@ export type RemoteRelayTroubleshootingSection =
 
 /** Clients, the CLI, and server logs link here as "More info". */
 export function remoteRelayTroubleshootingUrl(section: RemoteRelayTroubleshootingSection): string {
-  return `https://github.com/otherhours/aide/blob/main/docs/user/remote-relay-troubleshooting.md#${section}`;
+  return `https://github.com/otherhours/platy/blob/main/docs/user/remote-relay-troubleshooting.md#${section}`;
 }
 
 const REACHABILITY_SECTION = {
@@ -493,8 +493,8 @@ const REACHABILITY_SECTION = {
   connector_not_ready: "the-hosts-tunnel-is-offline",
   no_connector: "the-hosts-tunnel-is-offline",
   edge_unreachable: "port-7844-is-blocked-on-the-host",
-  origin_unreachable: "the-tunnel-works-but-aide-code-does-not-answer",
-  unexpected_response: "the-tunnel-works-but-aide-code-does-not-answer",
+  origin_unreachable: "the-tunnel-works-but-platy-code-does-not-answer",
+  unexpected_response: "the-tunnel-works-but-platy-code-does-not-answer",
   dns_failed: "the-remote-relay-address-does-not-resolve-or-answer",
   timeout: "the-remote-relay-address-does-not-resolve-or-answer",
 } satisfies Record<EnvironmentConnectReachabilityCause, RemoteRelayTroubleshootingSection>;
@@ -543,7 +543,7 @@ export const AuthOtherClientSessionsRevokeResult = Schema.Struct({
 export type AuthOtherClientSessionsRevokeResult = typeof AuthOtherClientSessionsRevokeResult.Type;
 
 class EnvironmentMetadataHttpApi extends HttpApiGroup.make("metadata").add(
-  HttpApiEndpoint.get("descriptor", "/.well-known/aide/environment", {
+  HttpApiEndpoint.get("descriptor", "/.well-known/platy/environment", {
     success: ExecutionEnvironmentDescriptor,
   }),
 ) {}

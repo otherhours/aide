@@ -18,8 +18,8 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- derive ids are synchronous, so the hash must be too.
 import * as NodeCrypto from "node:crypto";
 
@@ -198,7 +198,7 @@ export class IdAllocatorV2 extends Context.Service<
     readonly allocate: IdAllocatorV2Allocate;
     readonly derive: IdAllocatorV2Derive;
   }
->()("@aide/provider-core/server/IdAllocator/IdAllocatorV2") {}
+>()("@platy/provider-core/server/IdAllocator/IdAllocatorV2") {}
 
 const encodePart = (part: string | number): string => encodeURIComponent(String(part));
 

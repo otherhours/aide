@@ -7,10 +7,10 @@ import type {
   UsageModelSelector,
   UsageResolution,
   UsageTokenTotals,
-} from "@aide/contracts/usage";
+} from "@platy/contracts/usage";
 
-import { EMPTY_TOTALS, type UsageRecord } from "@aide/provider-core/server/usage";
-import { formatUsageDay } from "@aide/shared/usageFormat";
+import { EMPTY_TOTALS, type UsageRecord } from "@platy/provider-core/server/usage";
+import { formatUsageDay } from "@platy/shared/usageFormat";
 import { lookupRate, priceUsageWithCacheSavings, type RateTable } from "./usagePricing.ts";
 
 function makeDayFormatter(timeZone: string): (timestampMs: number) => string | null {
@@ -101,7 +101,7 @@ const HOUR_MS = 60 * 60 * 1000;
 interface MutableBucket {
   totals: { -readonly [K in keyof UsageTokenTotals]: number };
   costUsd: number;
-  aideCostUsd: number;
+  platyCostUsd: number;
   cacheSavingsUsd: number;
   pricedCachedInputTokens: number;
   categoryCostUsd: UsageCategoryCost | null;
@@ -127,10 +127,10 @@ export interface AggregateOptions {
   readonly resolution?: UsageResolution;
   readonly sinceTimeMs?: number;
   readonly untilTimeMs?: number;
-  /** Sessions aide ran, by the provider's own id. Claude's subagents carry their parent's. */
-  readonly aideSessions?: ReadonlySet<string>;
-  /** Ids derived from what aide stores. They count only for their own provider's records. */
-  readonly aideProviderSessions?: ReadonlyMap<UsageRecord["provider"], ReadonlySet<string>>;
+  /** Sessions platy ran, by the provider's own id. Claude's subagents carry their parent's. */
+  readonly platySessions?: ReadonlySet<string>;
+  /** Ids derived from what platy stores. They count only for their own provider's records. */
+  readonly platyProviderSessions?: ReadonlyMap<UsageRecord["provider"], ReadonlySet<string>>;
 }
 
 export function usageTimestampFilter(
@@ -294,7 +294,7 @@ export function preAggregateFileRecords(
           bucket: {
             totals: { ...EMPTY_TOTALS },
             costUsd: 0,
-            aideCostUsd: 0,
+            platyCostUsd: 0,
             cacheSavingsUsd: 0,
             pricedCachedInputTokens: 0,
             categoryCostUsd: null,
@@ -473,8 +473,8 @@ interface Contribution {
   record: UsageRecord;
   /** Null when the first copy fell outside the window. */
   readonly bucket: MutableBucket | null;
-  /** A fork copies records under its own session, so any copy aide ran counts for all. */
-  ranByAide: boolean;
+  /** A fork copies records under its own session, so any copy platy ran counts for all. */
+  ranByPlaty: boolean;
 }
 
 /** Deduplicates across the whole scan; Claude copies records into resumed/forked transcripts. */
@@ -516,7 +516,7 @@ export class UsageAggregator {
       const held = this.#seen.get(record.dedupeKey);
       if (held !== undefined) {
         if (held.bucket !== null) {
-          held.ranByAide ||= this.#ranByAide(record.provider, sessionId);
+          held.ranByPlaty ||= this.#ranByPlaty(record.provider, sessionId);
           held.record =
             record.provider === "grok"
               ? smallestGrokCopy(held.record, record)
@@ -531,21 +531,21 @@ export class UsageAggregator {
       this.#seen.set(record.dedupeKey, {
         record,
         bucket,
-        ranByAide: this.#ranByAide(record.provider, sessionId),
+        ranByPlaty: this.#ranByPlaty(record.provider, sessionId),
       });
     }
     if (bucket === null) return false;
     // Keyed usage is counted in finish(), once all its copies are merged.
     if (record.dedupeKey === null)
-      this.#accumulate(bucket, record, this.#ranByAide(record.provider, sessionId));
+      this.#accumulate(bucket, record, this.#ranByPlaty(record.provider, sessionId));
     if (sessionId.length > 0) bucket.sessions.add(sessionId);
     return true;
   }
 
-  /** Another session has this same record. It adds no usage, but aide may have run that one. */
+  /** Another session has this same record. It adds no usage, but platy may have run that one. */
   addCopy(dedupeKey: string, sessionId: string): void {
     const held = this.#seen.get(dedupeKey);
-    if (held !== undefined) held.ranByAide ||= this.#ranByAide(held.record.provider, sessionId);
+    if (held !== undefined) held.ranByPlaty ||= this.#ranByPlaty(held.record.provider, sessionId);
   }
 
   addPreAggregated(entry: PreAggregatedDayBucket, sourcePath?: string): boolean {
@@ -565,8 +565,8 @@ export class UsageAggregator {
     totals.reasoningTokens += entry.totals.reasoningTokens;
     bucket.costUsd += entry.costUsd;
     // A file holds one session, or forks of one.
-    if (entry.sessionIds.some((id) => this.#ranByAide(entry.provider, id))) {
-      bucket.aideCostUsd += entry.costUsd;
+    if (entry.sessionIds.some((id) => this.#ranByPlaty(entry.provider, id))) {
+      bucket.platyCostUsd += entry.costUsd;
     }
     if (entry.categoryCostUsd !== null) {
       const sum = bucket.categoryCostUsd;
@@ -619,18 +619,18 @@ export class UsageAggregator {
     return this.#bucketFor(day, hourIndex, record.provider, record.model, source);
   }
 
-  #ranByAide(provider: UsageRecord["provider"], sessionId: string): boolean {
-    const { aideSessions, aideProviderSessions } = this.#options;
+  #ranByPlaty(provider: UsageRecord["provider"], sessionId: string): boolean {
+    const { platySessions, platyProviderSessions } = this.#options;
     return (
-      aideSessions?.has(sessionId) === true ||
-      aideProviderSessions?.get(provider)?.has(sessionId) === true
+      platySessions?.has(sessionId) === true ||
+      platyProviderSessions?.get(provider)?.has(sessionId) === true
     );
   }
 
-  #accumulate(bucket: MutableBucket, record: UsageRecord, ranByAide: boolean): void {
+  #accumulate(bucket: MutableBucket, record: UsageRecord, ranByPlaty: boolean): void {
     const before = bucket.costUsd;
     accumulateRecord(bucket, record, this.#options.rates, this.#options.priceOverrides);
-    if (ranByAide) bucket.aideCostUsd += bucket.costUsd - before;
+    if (ranByPlaty) bucket.platyCostUsd += bucket.costUsd - before;
   }
 
   // Aliases use the target's rate. Only an unpriced target goes through the provider's own rate naming.
@@ -673,7 +673,7 @@ export class UsageAggregator {
       bucket = {
         totals: { ...EMPTY_TOTALS },
         costUsd: 0,
-        aideCostUsd: 0,
+        platyCostUsd: 0,
         cacheSavingsUsd: 0,
         pricedCachedInputTokens: 0,
         categoryCostUsd: null,
@@ -693,8 +693,8 @@ export class UsageAggregator {
   }
 
   finish(): AggregateResult {
-    for (const { record, bucket, ranByAide } of this.#seen.values()) {
-      if (bucket !== null) this.#accumulate(bucket, record, ranByAide);
+    for (const { record, bucket, ranByPlaty } of this.#seen.values()) {
+      if (bucket !== null) this.#accumulate(bucket, record, ranByPlaty);
     }
     this.#seen.clear();
     const buckets: UsageBucket[] = [];
@@ -708,7 +708,7 @@ export class UsageAggregator {
       const fastCostUsd = roundUsd(bucket.fastCostUsd);
       const ultrafastCostUsd = roundUsd(bucket.ultrafastCostUsd);
       const speedPremiumUsd = roundUsd(bucket.speedPremiumUsd);
-      const aideCostUsd = roundUsd(bucket.aideCostUsd);
+      const platyCostUsd = roundUsd(bucket.platyCostUsd);
       buckets.push({
         day: day as UsageDay,
         ...(hourStart === "" ? {} : { hourStart }),
@@ -717,7 +717,7 @@ export class UsageAggregator {
         ...(sourcePath === "" ? {} : { sourcePath }),
         totals: { ...bucket.totals },
         costUsd: bucket.costUsd,
-        ...(aideCostUsd === 0 ? {} : { aideCostUsd }),
+        ...(platyCostUsd === 0 ? {} : { platyCostUsd }),
         cacheSavingsUsd: bucket.cacheSavingsUsd,
         ...(bucket.totals.cachedInputTokens === 0
           ? {}

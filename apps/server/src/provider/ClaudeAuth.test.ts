@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderAuthState } from "@aide/contracts/providerSetup";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderAuthState } from "@platy/contracts/providerSetup";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -76,7 +76,7 @@ const makeHarness = Effect.fn("ClaudeAuth.test.makeHarness")(function* (
   } = {},
 ) {
   const fs = yield* FileSystem.FileSystem;
-  const dir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-claude-auth-" });
+  const dir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-claude-auth-" });
   const binaryPath = `${dir}/claude`;
   const script = fakeClaude(dir, options);
   yield* fs.writeFileString(

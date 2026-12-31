@@ -1,9 +1,9 @@
-import { RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { RunId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

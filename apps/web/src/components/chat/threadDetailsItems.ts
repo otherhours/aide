@@ -1,4 +1,4 @@
-import type { ClientSettings } from "@aide/contracts/settings";
+import type { ClientSettings } from "@platy/contracts/settings";
 import { arrayMove } from "@dnd-kit/sortable";
 import { msg } from "gt-react";
 

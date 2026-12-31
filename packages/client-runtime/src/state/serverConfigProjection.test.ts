@@ -2,16 +2,16 @@ import {
   compactProviderModelCapabilities,
   type ServerConfig,
   type ServerConfigStreamEvent,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   diffServerSettingsWire,
   encodeSparseServerSettings,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,
-} from "@aide/shared/keybindings";
+} from "@platy/shared/keybindings";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 

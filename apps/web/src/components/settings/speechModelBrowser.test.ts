@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel } from "@aide/contracts/speech";
+import type { EnvironmentSpeechModel } from "@platy/contracts/speech";
 import { expect, it, vi } from "vite-plus/test";
 
 import { filterSpeechModels } from "./speechModelBrowser";

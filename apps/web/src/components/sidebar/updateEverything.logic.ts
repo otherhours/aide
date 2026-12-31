@@ -4,17 +4,17 @@ import {
   serverUpdateSkipReason,
   UPDATE_ON_THAT_MACHINE,
   type UpdatableMachine,
-} from "@aide/client-runtime/update-servers";
-import { refusedUpdateReason, type ServerUpdateState } from "@aide/client-runtime/state/server";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSelfUpdateCapability } from "@aide/contracts/environment";
-import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerConfig } from "@aide/contracts/server";
-import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@aide/shared/cliRelease";
-import { compareSemverVersions } from "@aide/shared/semver";
-import { formatConjunctionList } from "@aide/client-runtime/list-format";
+} from "@platy/client-runtime/update-servers";
+import { refusedUpdateReason, type ServerUpdateState } from "@platy/client-runtime/state/server";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerSelfUpdateCapability } from "@platy/contracts/environment";
+import type { DesktopUpdateChannel } from "@platy/contracts/ipc";
+import { PROVIDER_DISPLAY_NAMES } from "@platy/contracts/model";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerConfig } from "@platy/contracts/server";
+import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@platy/shared/cliRelease";
+import { compareSemverVersions } from "@platy/shared/semver";
+import { formatConjunctionList } from "@platy/client-runtime/list-format";
 import { getLocale, type M, mSource, msg, plural, part } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";
@@ -26,7 +26,7 @@ import {
 import {
   countUpdatedProviders,
   type ProviderUpdateRunOutcome,
-} from "@aide/client-runtime/provider-update-all";
+} from "@platy/client-runtime/provider-update-all";
 import type { ServerUpdateOutcome, ServerUpdateTarget } from "../ServerUpdateAction";
 
 export interface UpdateEverythingMachine extends UpdatableMachine {
@@ -348,7 +348,7 @@ export function collectChannelSwitchTargets(
     ) {
       skip(
         resolve(
-          msg`run \`${{ command: `aide update --channel ${release.channel === "nightly" ? "nightly" : "stable"} --allow-downgrade` }}\` there`,
+          msg`run \`${{ command: `platy update --channel ${release.channel === "nightly" ? "nightly" : "stable"} --allow-downgrade` }}\` there`,
         ),
       );
       continue;

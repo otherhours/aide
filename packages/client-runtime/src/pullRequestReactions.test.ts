@@ -1,4 +1,4 @@
-import type { PullRequestReaction, PullRequestReactionContent } from "@aide/contracts/pullRequest";
+import type { PullRequestReaction, PullRequestReactionContent } from "@platy/contracts/pullRequest";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

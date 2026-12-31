@@ -1,8 +1,8 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's symlink has no type argument, and Windows needs a junction to link without elevation.
 import * as NodeFSP from "node:fs/promises";
 
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { CodexSettings } from "@aide/contracts/settings";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { CodexSettings } from "@platy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -10,8 +10,8 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as PlatformError from "effect/PlatformError";
 
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 export interface CodexHomeLayout {
   readonly mode: "direct" | "authOverlay";

@@ -115,4 +115,4 @@ class PcmCaptureProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor("aide-pcm-capture", PcmCaptureProcessor);
+registerProcessor("platy-pcm-capture", PcmCaptureProcessor);

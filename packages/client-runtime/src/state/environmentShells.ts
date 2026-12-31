@@ -1,14 +1,14 @@
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@platy/contracts/environment";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ShellStreamItem,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/orchestrationV2";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Clock from "effect/Clock";
@@ -1371,7 +1371,7 @@ export class EnvironmentShells extends Context.Service<
     /** The environment's shell state, then each change, for as long as the stream runs. */
     readonly changes: (environmentId: EnvironmentId) => Stream.Stream<EnvironmentShellState>;
   }
->()("@aide/client-runtime/state/environmentShells") {}
+>()("@platy/client-runtime/state/environmentShells") {}
 
 // A reader that leaves and returns within this time keeps the sync instead of reloading it.
 const IDLE_TIME_TO_LIVE = "30 seconds";

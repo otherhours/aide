@@ -1,21 +1,21 @@
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { CommandId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { writeFakeCli } from "@platy/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Retrying merged worktree cleanup reads a forge that has recovered",
   WEB,
-  async ({ aide, app, screen }) => {
+  async ({ platy, app, screen }) => {
     const exists = (path: string) =>
       runPromise(Effect.flatMap(FileSystem.FileSystem, (fs) => fs.exists(path)));
-    const project = await aide.project("cleanup-demo");
+    const project = await platy.project("cleanup-demo");
     const upstream = `${project}-upstream.git`;
     const recovered = `${project}/../forge-recovered.json`;
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
@@ -35,7 +35,7 @@ test(
     await git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main");
 
     const branch = "merged-review";
-    const worktree = `${AIDE_HOME}/worktrees/cleanup-demo-merged-review`;
+    const worktree = `${PLATY_HOME}/worktrees/cleanup-demo-merged-review`;
     await git("worktree", "add", "-b", branch, worktree);
     const gitInWorktree = (...args: string[]) => runPromise(run("git", args, { cwd: worktree }));
     await gitInWorktree(
@@ -58,7 +58,7 @@ test(
 
     const withClient = <A, E, R>(
       use: (client: Effect.Success<ReturnType<typeof rpcClient>>) => Effect.Effect<A, E, R>,
-    ) => Effect.flatMap(rpcClient(AIDE_HOME, app.baseUrl ?? ""), use);
+    ) => Effect.flatMap(rpcClient(PLATY_HOME, app.baseUrl ?? ""), use);
     const setCleanup = (worktreeOnMerge: boolean) =>
       runPromise(
         withClient((client) =>
@@ -90,7 +90,7 @@ test(
     );
     try {
       writeFakeCli({
-        directory: `${AIDE_HOME}/bin`,
+        directory: `${PLATY_HOME}/bin`,
         name: "glab",
         source: `
           const { existsSync, readFileSync } = await import("node:fs");
@@ -107,7 +107,7 @@ test(
         `,
       });
       await setCleanup(true);
-      await aide.open("/settings/maintenance");
+      await platy.open("/settings/maintenance");
       const deleteNow = screen.getByRole("button", "Delete now", { exact: true });
       await deleteNow.tap();
       await screen.getByText(/Cleanup failed on/).waitFor();
@@ -141,7 +141,7 @@ test(
         Effect.flatMap(FileSystem.FileSystem, (fs) =>
           Effect.forEach(
             ["glab", "glab-stub.mjs", "glab-env.json"],
-            (name) => fs.remove(`${AIDE_HOME}/bin/${name}`, { force: true }),
+            (name) => fs.remove(`${PLATY_HOME}/bin/${name}`, { force: true }),
             { discard: true },
           ),
         ),

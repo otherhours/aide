@@ -1,4 +1,4 @@
-import type { ProviderAuthMethod, ProviderAuthState } from "@aide/contracts/providerSetup";
+import type { ProviderAuthMethod, ProviderAuthState } from "@platy/contracts/providerSetup";
 import { type Msg, msg } from "gt-i18n";
 
 export const CHATGPT_METHOD = "chatgpt";

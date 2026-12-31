@@ -1,7 +1,7 @@
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 interface Fault {
   readonly failConfigStreamWhileInterrupted: () => boolean;
@@ -10,9 +10,9 @@ interface Fault {
 test(
   "The app reconnects after its config stream fails while interrupted",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({
       project,
       title: "Earlier work",
       messages: ["Print the JSON"],
@@ -62,7 +62,7 @@ test(
       };
     });
     await browser.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-    await aide.open(thread);
+    await platy.open(thread);
 
     const reply = screen.getByText("The command printed one JSON line.");
     await expect(reply.first()).toBeVisible();

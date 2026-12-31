@@ -17,9 +17,9 @@ import * as Flag from "effect/cli/Flag";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import { fromYaml } from "@aide/shared/schemaYaml";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { fromYaml } from "@platy/shared/schemaYaml";
+import { resolveSpawnCommand } from "@platy/shared/shell";
 import rootPackageJson from "../package.json" with { type: "json" };
 import serverPackageJson from "../apps/server/package.json" with { type: "json" };
 
@@ -103,7 +103,7 @@ export function cliArchivePlatformKey(platform: BuildPlatform, arch: BuildArch):
 }
 
 export function cliArchiveStem(version: string, platform: BuildPlatform, arch: BuildArch): string {
-  return `aide-${version}-${cliArchivePlatformKey(platform, arch)}`;
+  return `platy-${version}-${cliArchivePlatformKey(platform, arch)}`;
 }
 
 export function cliArchiveFileName(version: string, platform: BuildPlatform, arch: BuildArch) {
@@ -176,7 +176,7 @@ const stageRuntimeExternals = Effect.fn("stageRuntimeExternals")(function* (inpu
   yield* fs.writeFileString(
     path.join(input.stageDir, "package.json"),
     `${yield* encodeJsonString({
-      name: "aide-runtime",
+      name: "platy-runtime",
       version: input.version,
       private: true,
       packageManager: rootPackageJson.packageManager,
@@ -279,7 +279,7 @@ const stageWebClient = Effect.fn("stageWebClient")(function* (source: string, ta
   }
 });
 
-/** Node links libatomic.so.1, which Ubuntu server and container images lack, so aide carries its own. */
+/** Node links libatomic.so.1, which Ubuntu server and container images lack, so platy carries its own. */
 const bundleLinuxLibatomic = Effect.fn("bundleLinuxLibatomic")(function* (input: {
   readonly repoRoot: string;
   readonly contentDir: string;
@@ -343,8 +343,8 @@ const bundleLinuxLibatomic = Effect.fn("bundleLinuxLibatomic")(function* (input:
 });
 
 const MacSigningConfig = Config.all({
-  identity: Config.String("AIDE_CLI_MAC_SIGN_IDENTITY").pipe(Config.option),
-  // oxlint-disable-next-line aide/prefer-redacted-config -- not the key: notarytool's --key takes the path of the .p8 file
+  identity: Config.String("PLATY_CLI_MAC_SIGN_IDENTITY").pipe(Config.option),
+  // oxlint-disable-next-line platy/prefer-redacted-config -- not the key: notarytool's --key takes the path of the .p8 file
   appleApiKey: Config.String("APPLE_API_KEY").pipe(Config.option),
   appleApiKeyId: Config.String("APPLE_API_KEY_ID").pipe(Config.option),
   appleApiIssuer: Config.String("APPLE_API_ISSUER").pipe(Config.option),
@@ -427,7 +427,7 @@ const requireAccepted = Effect.fn("requireAccepted")(function* (
       status: submission.status ?? "without a status",
     });
   }
-  yield* Effect.log(`[cli-archive] Notarized aide (${submission.id}).`);
+  yield* Effect.log(`[cli-archive] Notarized platy (${submission.id}).`);
 });
 
 /** Apple Silicon requires signed binaries; notarization's hardened runtime also requires every native addon signed. */
@@ -451,7 +451,7 @@ export const signMacArchiveContents = Effect.fn("signMacArchiveContents")(functi
         entry.endsWith(".node") ||
         entry.endsWith(".dylib") ||
         entry.endsWith("spawn-helper") ||
-        entry.endsWith("aide-resource-monitor"),
+        entry.endsWith("platy-resource-monitor"),
     )
     .map((entry) => path.join(input.contentDir, entry));
 
@@ -469,7 +469,7 @@ export const signMacArchiveContents = Effect.fn("signMacArchiveContents")(functi
     );
   }
   if (identity === "-") {
-    yield* Effect.log("[cli-archive] Signed ad hoc (no AIDE_CLI_MAC_SIGN_IDENTITY).");
+    yield* Effect.log("[cli-archive] Signed ad hoc (no PLATY_CLI_MAC_SIGN_IDENTITY).");
     return;
   }
   if (Option.isNone(credentials)) {
@@ -479,7 +479,7 @@ export const signMacArchiveContents = Effect.fn("signMacArchiveContents")(functi
     return;
   }
   // notarytool requires an archive; bare executables rely on online tickets because they cannot be stapled.
-  const notarizeZip = path.join(path.dirname(input.executablePath), ".notarize-aide.zip");
+  const notarizeZip = path.join(path.dirname(input.executablePath), ".notarize-platy.zip");
   yield* runCommand(
     ChildProcess.make("ditto", ["-c", "-k", "--keepParent", input.executablePath, notarizeZip]),
     "ditto (notarization zip)",
@@ -495,7 +495,7 @@ export const signMacArchiveContents = Effect.fn("signMacArchiveContents")(functi
   // The ticket lives with Apple, not in the archive, so the archive bytes are final before approval.
   yield* fs.writeFileString(deferred, submission.id);
   yield* Effect.log(
-    `[cli-archive] Submitted aide for notarization (${submission.id}). Run await-notarization before publishing.`,
+    `[cli-archive] Submitted platy for notarization (${submission.id}). Run await-notarization before publishing.`,
   );
 });
 
@@ -509,7 +509,7 @@ export const awaitCliNotarization = Effect.fn("awaitCliNotarization")(function* 
   if (Option.isNone(credentials)) {
     if (submitted) {
       return yield* new CliArchiveInputMissingError({
-        inputPath: "AIDE_CLI_MAC_SIGN_IDENTITY and APPLE_API_KEY*",
+        inputPath: "PLATY_CLI_MAC_SIGN_IDENTITY and APPLE_API_KEY*",
         hint: `${submissionFile} names a submission, but its credentials are not set.`,
       });
     }
@@ -581,7 +581,7 @@ const signWindowsExecutable = Effect.fn("signWindowsExecutable")(function* (
   yield* stripStaleAuthenticodeEntry(executablePath);
   if ((yield* HostProcess.Platform) !== "win32") {
     yield* signWithJsign([executablePath]);
-    yield* Effect.log("[cli-archive] Signed aide.exe (Azure Trusted Signing via jsign).");
+    yield* Effect.log("[cli-archive] Signed platy.exe (Azure Trusted Signing via jsign).");
     return;
   }
   const quote = (value: string) => `'${value.replaceAll("'", "''")}'`;
@@ -598,16 +598,16 @@ const signWindowsExecutable = Effect.fn("signWindowsExecutable")(function* (
   ].join(" ");
   yield* runCommand(
     ChildProcess.make("pwsh", ["-NoProfile", "-NonInteractive", "-Command", script]),
-    "Invoke-TrustedSigning aide.exe",
+    "Invoke-TrustedSigning platy.exe",
   );
-  yield* Effect.log("[cli-archive] Signed aide.exe (Azure Trusted Signing).");
+  yield* Effect.log("[cli-archive] Signed platy.exe (Azure Trusted Signing).");
 });
 
 // The server's ETags compare only size and mtime, so only web files with a content hash in their name
 // may get a fixed time.
 const HASHED_WEB_ASSET = /^client\/assets\/[^/]+-[\w-]{8}(\.[^/]+)?$/;
 const changesEveryRelease = (name: string) =>
-  name === "aide" ||
+  name === "platy" ||
   (/^client\/(?!assets$)/.test(name) &&
     (!HASHED_WEB_ASSET.test(name) || /\.(js|css|json)$/.test(name)));
 const changesOften = (name: string) => /^node_modules\/@cursor(\/|$)/.test(name);
@@ -684,13 +684,13 @@ const buildCliArchive = Effect.fn("buildCliArchive")(function* (input: {
   const path = yield* Path.Path;
   const repoRoot = yield* RepoRoot;
   const serverDir = path.join(repoRoot, "apps/server");
-  const executableName = input.platform === "win" ? "aide.exe" : "aide";
+  const executableName = input.platform === "win" ? "platy.exe" : "platy";
   // tsdown suffixes cross-built executables; prefer the exact target over the plain host build.
   const targetKey = `${input.platform === "mac" ? "darwin" : input.platform}-${input.arch}`;
   const targetExecutable = path.join(
     serverDir,
     "dist-exe",
-    `aide-${targetKey}${input.platform === "win" ? ".exe" : ""}`,
+    `platy-${targetKey}${input.platform === "win" ? ".exe" : ""}`,
   );
   // The unsuffixed executable is valid only for the host platform and architecture.
   const hostPlatform = yield* HostProcess.Platform;
@@ -711,7 +711,7 @@ const buildCliArchive = Effect.fn("buildCliArchive")(function* (input: {
   );
   yield* requireInput(
     path.join(webClient, "index.html"),
-    "Run `vp run --filter aide build` first.",
+    "Run `vp run --filter platy build` first.",
   );
   yield* requireInput(
     resourceMonitorDir,
@@ -722,7 +722,7 @@ const buildCliArchive = Effect.fn("buildCliArchive")(function* (input: {
     input.platform === "linux"
       ? wslRuntimeArchiveStem(input.arch)
       : cliArchiveStem(input.version, input.platform, input.arch);
-  const stageRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cli-archive-" });
+  const stageRoot = yield* fs.makeTempDirectoryScoped({ prefix: "platy-cli-archive-" });
   const contentDir = path.join(stageRoot, stem);
   yield* fs.makeDirectory(contentDir, { recursive: true });
 
@@ -821,7 +821,7 @@ const command = Command.make(
   },
   (input) => buildCliArchive(input).pipe(Effect.scoped),
 ).pipe(
-  Command.withDescription("Package the aide single-executable into a per-platform archive."),
+  Command.withDescription("Package the platy single-executable into a per-platform archive."),
   Command.withSubcommands([
     Command.make(
       "await-notarization",

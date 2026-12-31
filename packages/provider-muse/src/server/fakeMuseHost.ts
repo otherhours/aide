@@ -1,11 +1,11 @@
 import type { ProcessExit } from "@muse-code/sdk";
-import { ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2ProviderThread } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ProviderSessionId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationV2ProviderThread } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";

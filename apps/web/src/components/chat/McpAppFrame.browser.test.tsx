@@ -1,11 +1,11 @@
-import { EnvironmentId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
   injectMcpAppDocumentBootstrap,
   MCP_APP_DOCUMENT_MESSAGE,
   MCP_APP_DOCUMENT_TIMEOUT_MS,
-} from "@aide/shared/mcpApp";
+} from "@platy/shared/mcpApp";
 
 import "~/index.css";
 import { fakeTimers, render } from "../../../test/render";
@@ -122,7 +122,7 @@ describe("McpAppFrame", () => {
     await expect
       .element(
         screen.getByText(
-          "The Demo app needs a newer aide server on this environment. Update the server to use it.",
+          "The Demo app needs a newer platy server on this environment. Update the server to use it.",
         ),
       )
       .toBeInTheDocument();
@@ -189,8 +189,8 @@ describe("McpAppFrame", () => {
     );
   });
 
-  it("opens a same-environment thread link in aide instead of a browser tab", async () => {
-    const target = "https://aide.invalid/threads/environment/other-thread";
+  it("opens a same-environment thread link in platy instead of a browser tab", async () => {
+    const target = "https://platy.invalid/threads/environment/other-thread";
     setup(
       injectMcpAppDocumentBootstrap(
         `<script>
@@ -324,7 +324,7 @@ describe("McpApp document link", () => {
       window.dispatchEvent(
         new MessageEvent("message", {
           source: frame.contentWindow,
-          data: { aide: MCP_APP_DOCUMENT_MESSAGE, proof: "other-document" },
+          data: { platy: MCP_APP_DOCUMENT_MESSAGE, proof: "other-document" },
           ports: [channel.port1],
         }),
       );

@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { selectProjectGroupingSettings } from "@aide/client-runtime/state/project-grouping";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/models";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ThreadContextRecord } from "@aide/contracts/composerContext";
+import { selectProjectGroupingSettings } from "@platy/client-runtime/state/project-grouping";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/models";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ThreadContextRecord } from "@platy/contracts/composerContext";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MessagesSquareIcon } from "lucide-react";
 import { useGT } from "gt-react";

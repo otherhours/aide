@@ -12,7 +12,7 @@ import {
   type DesktopCaptureConfigApplied,
   type DesktopSnapShotEvent,
   type DesktopSnapShotId,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 import {
   DEFAULT_CLIENT_SETTINGS,
   isModifierPairShortcut,
@@ -22,7 +22,7 @@ import {
   type SnapShotModifier,
   type SnapShotModifierPairShortcut,
   type SnapShotShortcut,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -94,8 +94,8 @@ import {
   snapShotShortcutRegistrationFailureMessage,
   snapShotShortcutSystemConflict,
 } from "./snapShot.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { readImageDimensions } from "@aide/shared/imageDimensions";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { readImageDimensions } from "@platy/shared/imageDimensions";
 
 const isCaptureSetupRequiredError = Schema.is(CaptureSetupRequiredError);
 
@@ -110,11 +110,11 @@ const FLASH_FRAME_INTERVAL_MS = 16;
 const FLASH_PEAK_OPACITY = 0.08;
 const MAC_SCREEN_CAPTURE_SETTINGS_URL = MAC_PERMISSION_SETTINGS_URLS["screen-recording"];
 const MAC_SCREEN_CAPTURE_PERMISSION_MESSAGE =
-  "Allow Screen Recording in System Settings, then restart aide.";
+  "Allow Screen Recording in System Settings, then restart platy.";
 const MAC_ACCESSIBILITY_PERMISSION_MESSAGE =
-  "Allow Accessibility in System Settings, then restart aide.";
+  "Allow Accessibility in System Settings, then restart platy.";
 const MAC_BOTH_PERMISSIONS_MESSAGE =
-  "Allow Accessibility and Screen Recording in System Settings, then restart aide.";
+  "Allow Accessibility and Screen Recording in System Settings, then restart platy.";
 const MAC_PERMISSION_MESSAGES = new Set([
   MAC_SCREEN_CAPTURE_PERMISSION_MESSAGE,
   MAC_ACCESSIBILITY_PERMISSION_MESSAGE,
@@ -223,7 +223,7 @@ export class DesktopSnapShot extends Context.Service<
     readonly dismissAnimation: (id: string) => Effect.Effect<void>;
     readonly acknowledge: (id: string) => Effect.Effect<void, DesktopSnapShotError>;
   }
->()("@aide/desktop/snapShot/DesktopSnapShot") {}
+>()("@platy/desktop/snapShot/DesktopSnapShot") {}
 
 export class DesktopSnapShotSetupError extends Schema.TaggedError<DesktopSnapShotSetupError>()(
   "DesktopSnapShotSetupError",
@@ -826,14 +826,14 @@ export const make = Effect.gen(function* () {
   };
   const shiftShortcutWorkerPath = path.join(__dirname, "snapShot", "GlobalShiftShortcutWorker.cjs");
   const macModifierPairHelperPath = environment.isPackaged
-    ? path.join(environment.resourcesPath, "mac-modifier-pair", "aide-mac-modifier-pair")
+    ? path.join(environment.resourcesPath, "mac-modifier-pair", "platy-mac-modifier-pair")
     : path.join(
         environment.rootDir,
         "native",
         "mac-modifier-pair",
         "build",
         environment.processArch,
-        "aide-mac-modifier-pair",
+        "platy-mac-modifier-pair",
       );
   const shortcutConfig = new CaptureShortcutConfig(home);
   const accessibilityWorkerPath = path.join(
@@ -977,7 +977,7 @@ export const make = Effect.gen(function* () {
       const capturedAt = yield* DateTime.now.pipe(Effect.map(DateTime.formatIso));
       if (snapshot.linuxActivationFailure) {
         yield* Effect.logWarning(
-          "The compositor could not activate aide after the snapshot",
+          "The compositor could not activate platy after the snapshot",
           snapshot.linuxActivationFailure.cause,
         );
       }
@@ -1096,7 +1096,7 @@ export const make = Effect.gen(function* () {
     if (mode === "portal" && niriSocketPath()) {
       return {
         available: false,
-        message: "Configure the capture shortcut in your Niri config, not in aide.",
+        message: "Configure the capture shortcut in your Niri config, not in platy.",
       };
     }
     if (mode === "portal" && isHyprlandCaptureSession()) {
@@ -1250,7 +1250,7 @@ export const make = Effect.gen(function* () {
           const { startNiriCaptureShortcut } = await import("./NiriCaptureShortcut.ts");
           return startNiriCaptureShortcut(linuxAppId, onCurrentShortcut, () => {
             void runPromise(
-              setShortcutFailure("The Niri capture endpoint disconnected. Restart aide."),
+              setShortcutFailure("The Niri capture endpoint disconnected. Restart platy."),
             ).catch(() => undefined);
           });
         },
@@ -1274,7 +1274,7 @@ export const make = Effect.gen(function* () {
         shortcutActionRegistered: registered,
         shortcutMessage: registered
           ? "Set up the shortcut to add it to your Niri config."
-          : "Could not start the Niri capture endpoint. Another aide instance may be using it.",
+          : "Could not start the Niri capture endpoint. Another platy instance may be using it.",
         message: null,
       });
       return;
@@ -1424,7 +1424,7 @@ export const make = Effect.gen(function* () {
       yield* Effect.scoped(
         Effect.gen(function* () {
           const directory = yield* fileSystem
-            .makeTempDirectoryScoped({ prefix: "aide-snapshot-test-" })
+            .makeTempDirectoryScoped({ prefix: "platy-snapshot-test-" })
             .pipe(
               Effect.mapError(
                 (cause) => new DesktopSnapShotSetupError({ action, reason: "setup-failed", cause }),

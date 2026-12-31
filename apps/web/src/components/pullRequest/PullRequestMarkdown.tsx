@@ -1,12 +1,12 @@
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon, PaperclipIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
-import { markdownImageSourceFragment } from "@aide/client-runtime/markdown-images";
-import { makePullRequestMediaKindAtom } from "@aide/client-runtime/pull-request-markdown";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@aide/contracts/assets";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { markdownImageSourceFragment } from "@platy/client-runtime/markdown-images";
+import { makePullRequestMediaKindAtom } from "@platy/client-runtime/pull-request-markdown";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
+import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@platy/contracts/assets";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 

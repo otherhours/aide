@@ -1,4 +1,4 @@
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -10,7 +10,7 @@ export class DesktopClockFormat extends Context.Service<
   {
     readonly hourCycle: "h12" | "h23" | undefined;
   }
->()("@aide/desktop/app/DesktopClockFormat") {}
+>()("@platy/desktop/app/DesktopClockFormat") {}
 
 // GNOME keeps the 12h/24h choice apart from LC_TIME. Its schema default ('24h') is what GNOME's
 // own clock shows, so it is only read inside a GNOME session.

@@ -1,17 +1,17 @@
-import type { ClaudeSettings } from "@aide/contracts/settings";
+import type { ClaudeSettings } from "@platy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
 import {
   parseTimestampMs,
   tokenCount,
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@aide/provider-core/server/usage";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/provider-core/server/usage";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 // Claude Code uses this model for local placeholders that never reached the API.
 export const CLAUDE_SYNTHETIC_MODEL = "<synthetic>";

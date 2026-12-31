@@ -1,20 +1,20 @@
-import { requireSettingsSecretLiteral } from "@aide/contracts/settingsSecretValue";
+import { requireSettingsSecretLiteral } from "@platy/contracts/settingsSecretValue";
 import {
   SourceControlProviderError,
   type ChangeRequest,
   type SourceControlProviderAuth,
   type SourceControlProviderDiscoveryItem,
-} from "@aide/contracts/sourceControl";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/contracts/sourceControl";
+import * as HostProcess from "@platy/shared/HostProcess";
 import {
   isExecutableOnPath,
   isMissingExecutable,
   providerAuth,
   type SourceControlManagedCliDiscoverySpec,
-} from "@aide/source-control-core/server/discovery";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
-import { readSourceControlHostSettings } from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/server/discovery";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@platy/source-control-core/server/SourceControlProvider";
+import { readSourceControlHostSettings } from "@platy/source-control-core/shared/definition";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -611,10 +611,10 @@ export const make = Effect.gen(function* () {
             args: ["fetch", "--no-tags", remoteName, `+refs/pull/${pull.number}/head:${tracking}`],
           });
           const exists = branches.includes(localBranch);
-          // aide records which pull request it made `pr-<n>` for, and reuses only that branch, and
+          // platy records which pull request it made `pr-<n>` for, and reuses only that branch, and
           // only while it holds nothing the pull request lacks: an unrelated branch of the name,
           // or local commits, are never switched to, moved or lost.
-          const ownerKey = `branch.${localBranch}.aideTanstackSourcePull`;
+          const ownerKey = `branch.${localBranch}.platyTanstackSourcePull`;
           const owner = `${pullRepository ?? ""}#${pull.number}`;
           if (exists && input.force !== true) {
             const recorded = yield* git

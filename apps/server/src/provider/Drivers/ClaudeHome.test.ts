@@ -63,12 +63,12 @@ it.layer(NodeServices.layer)("ClaudeHome", (it) => {
   );
 
   it.effect(
-    "drops the launching Claude session and Electron's run-as-Node flag, and labels processes aide-code unless overridden, without reading settings while turned off",
+    "drops the launching Claude session and Electron's run-as-Node flag, and labels processes platy-code unless overridden, without reading settings while turned off",
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const homePath = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-home-" });
+        const homePath = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-home-" });
         const host = {
           CLAUDE_CODE_ENTRYPOINT: "claude-desktop",
           CLAUDECODE: "1",
@@ -86,7 +86,7 @@ it.layer(NodeServices.layer)("ClaudeHome", (it) => {
         expect(
           yield* mergeClaudeProcessEnvironment({ homePath, enabled: true }, undefined, host),
         ).toEqual({
-          CLAUDE_CODE_ENTRYPOINT: "aide",
+          CLAUDE_CODE_ENTRYPOINT: "platy",
           CLAUDE_CODE_MCP_APPS_HOST: "1",
           KEEP: "1",
         });

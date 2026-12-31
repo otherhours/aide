@@ -1,10 +1,10 @@
-import type { UsageProviderKind } from "@aide/contracts/usage";
+import type { UsageProviderKind } from "@platy/contracts/usage";
 import type {
   TranscriptUsageFormat,
   UsageRecord,
   UsageSpeed,
-} from "@aide/provider-core/server/usage";
-import { PI_FAUX_PROVIDER } from "@aide/provider-pi/server/usage";
+} from "@platy/provider-core/server/usage";
+import { PI_FAUX_PROVIDER } from "@platy/provider-pi/server/usage";
 import * as Schema from "effect/Schema";
 
 import { CLAUDE_SYNTHETIC_MODEL } from "../provider/Drivers/claudeUsage.ts";

@@ -1,9 +1,9 @@
 import type { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card";
-import { isAtomCommandInterrupted } from "@aide/client-runtime/state/runtime";
+import { isAtomCommandInterrupted } from "@platy/client-runtime/state/runtime";
 import { T, useMessages, Var } from "gt-react";
-import { parsePullRequestAnchor, pullRequestLinkCommit } from "@aide/shared/pullRequestAnchor";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
+import { parsePullRequestAnchor, pullRequestLinkCommit } from "@platy/shared/pullRequestAnchor";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
 import {
   cloneElement,
   useRef,

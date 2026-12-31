@@ -1,7 +1,7 @@
 import { msg } from "gt-react";
-import { MarkedText, translatableMessage } from "@aide/client-runtime/errors";
-import { DpopProof } from "@aide/client-runtime/relay";
-import { computeDpopJwkThumbprint, DpopPublicJwk } from "@aide/shared/dpop";
+import { MarkedText, translatableMessage } from "@platy/client-runtime/errors";
+import { DpopProof } from "@platy/client-runtime/relay";
+import { computeDpopJwkThumbprint, DpopPublicJwk } from "@platy/shared/dpop";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Signature from "effect/crypto/Signature";
@@ -23,7 +23,7 @@ export class BrowserDpopError extends Schema.TaggedError<BrowserDpopError>()("Br
 
 const isBrowserDpopError = Schema.is(BrowserDpopError);
 
-const DPOP_DATABASE_NAME = "aide:cloud-auth";
+const DPOP_DATABASE_NAME = "platy:cloud-auth";
 const DPOP_DATABASE_VERSION = 1;
 const DPOP_KEY_STORE_NAME = "keys";
 const DPOP_KEY_ID = "relay-dpop-proof-key";

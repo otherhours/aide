@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { OrchestrationV2AppThreadJson } from "@aide/contracts/orchestrationV2";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import { ThreadId } from "@platy/contracts/baseSchemas";
+import { OrchestrationV2AppThreadJson } from "@platy/contracts/orchestrationV2";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as DateTime from "effect/DateTime";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";

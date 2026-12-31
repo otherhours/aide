@@ -1,5 +1,5 @@
-import type { ConnectionTarget } from "@aide/client-runtime/connection";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { ConnectionTarget } from "@platy/client-runtime/connection";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { isLoopbackHostname } from "../environments/primary/target";

@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ProjectCloneSnapshot } from "@aide/contracts/projectClone";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ProjectCloneSnapshot } from "@platy/contracts/projectClone";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

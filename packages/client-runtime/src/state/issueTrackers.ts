@@ -1,4 +1,4 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
 import {
   IssueTrackerConnectionError,
   MAX_ISSUE_TRACKER_ADDITIONAL_SCOPES,
@@ -7,8 +7,8 @@ import {
   type IssueTrackerConnection,
   type IssueTrackerConnectionList,
   type IssueTrackerProjectBinding,
-} from "@aide/contracts/issue";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/issue";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";

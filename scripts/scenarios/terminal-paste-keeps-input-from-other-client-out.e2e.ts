@@ -1,13 +1,13 @@
 /// <reference lib="dom" />
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_TERMINAL_ID } from "@aide/contracts/terminal";
+import { ThreadId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_TERMINAL_ID } from "@platy/contracts/terminal";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 const TAIL = "end-of-first-paste";
 const OTHER_INPUT = "second-client-input";
@@ -43,9 +43,9 @@ interface PasteGate {
 test(
   "A second connection cannot insert input inside a web terminal paste",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const cwd = await aide.project("demo", { "paste-probe.mjs": PROBE });
-    const thread = await aide.thread({
+  async ({ platy, app, browser, screen }) => {
+    const cwd = await platy.project("demo", { "paste-probe.mjs": PROBE });
+    const thread = await platy.thread({
       project: cwd,
       title: "Shared terminal paste",
       messages: ["hello"],
@@ -62,7 +62,7 @@ test(
       );
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, origin);
+        const client = yield* rpcClient(PLATY_HOME, origin);
         yield* client["terminal.open"]({ threadId, terminalId, cwd });
       }).pipe(Effect.scoped),
     );
@@ -87,7 +87,7 @@ test(
       };
     }, TAIL);
     await browser.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const terminal = screen.getByLabel("Terminal input");
     // The terminal surface can appear before its session can accept keystrokes.
@@ -129,7 +129,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, origin);
+        const client = yield* rpcClient(PLATY_HOME, origin);
         const write = yield* client["terminal.write"]({
           threadId,
           terminalId,

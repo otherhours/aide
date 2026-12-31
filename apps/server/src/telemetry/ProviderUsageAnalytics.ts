@@ -4,16 +4,16 @@
  *
  * @module ProviderUsageAnalytics
  */
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { RunId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2Actor,
   OrchestrationV2CreationSource,
   OrchestrationV2ProviderTurn,
   OrchestrationV2RunAttempt,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { TurnTokenUsage } from "@aide/contracts/providerRuntime";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderInteractionMode, RuntimeMode } from "@platy/contracts/providerPolicy";
+import type { TurnTokenUsage } from "@platy/contracts/providerRuntime";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -22,9 +22,9 @@ import * as Layer from "effect/Layer";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
-} from "@aide/shared/model";
-import { PROVIDER_PROCESS_EXIT_CODES } from "@aide/provider-core/server/failure";
-import { scrubModelId } from "@aide/shared/telemetryScrub";
+} from "@platy/shared/model";
+import { PROVIDER_PROCESS_EXIT_CODES } from "@platy/provider-core/server/failure";
+import { scrubModelId } from "@platy/shared/telemetryScrub";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as AnalyticsService from "./AnalyticsService.ts";
 import type { ToolCountField } from "./eventProjection.ts";
@@ -177,7 +177,7 @@ function selectionProperties(
 
 function childKind(context: ProviderTurnAnalyticsContext | undefined) {
   if (context?.segment === "native_child") return "native";
-  return context?.origin?.subagent === true ? "aide" : undefined;
+  return context?.origin?.subagent === true ? "platy" : undefined;
 }
 
 function counters(usage: TurnTokenUsage | undefined): Properties {
@@ -231,7 +231,7 @@ export function providerTurnProperties(
 function requestKind(origin: ProviderTurnOrigin | undefined) {
   if (origin === undefined) return "unknown";
   if (origin.scheduled) return "scheduled";
-  if (origin.subagent) return "aide_child";
+  if (origin.subagent) return "platy_child";
   if (origin.createdBy === "user") return "user";
   if (origin.creationSource === "provider") return "provider_continuation";
   return origin.createdBy;
@@ -416,7 +416,7 @@ export class ProviderTurnAnalytics extends Context.Reference<{
   }) => Effect.Effect<void>;
   readonly turnCompleted: (report: ProviderTurnReport) => Effect.Effect<void>;
   readonly runSettled: (report: RunSettledReport) => Effect.Effect<void>;
-}>("aide/telemetry/ProviderTurnAnalytics", {
+}>("platy/telemetry/ProviderTurnAnalytics", {
   defaultValue: () => ({
     runStarted: () => Effect.void,
     turnCompleted: () => Effect.void,

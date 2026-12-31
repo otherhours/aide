@@ -1,8 +1,8 @@
-import { pullRequestFilterProjects } from "@aide/client-runtime/pull-request-project-filter";
-import type { EnvironmentProject } from "@aide/client-runtime/state/models";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { ISSUE_LIST_MAX_EXCLUDED_PROJECTS, type IssueListInput } from "@aide/contracts/issue";
-import type { IssueListTarget } from "@aide/client-runtime/state/issues";
+import { pullRequestFilterProjects } from "@platy/client-runtime/pull-request-project-filter";
+import type { EnvironmentProject } from "@platy/client-runtime/state/models";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { ISSUE_LIST_MAX_EXCLUDED_PROJECTS, type IssueListInput } from "@platy/contracts/issue";
+import type { IssueListTarget } from "@platy/client-runtime/state/issues";
 
 import { boundIssueFilterText } from "./issueListPreferences";
 import type { IssuesSearch } from "./IssuesPage";

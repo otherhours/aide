@@ -1,14 +1,14 @@
 import { useAuth, useClerk } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
-import { ConnectionTransientError } from "@aide/client-runtime/connection";
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import { managedRelaySessionAtom } from "@aide/client-runtime/relay";
+import { ConnectionTransientError } from "@platy/client-runtime/connection";
+import { errorDisplayMessage } from "@platy/client-runtime/errors";
+import { managedRelaySessionAtom } from "@platy/client-runtime/relay";
 import {
   type ConnectMcpApprovalCall,
   ConnectMcpApprovalUnavailableError,
-} from "@aide/client-runtime/state/connectMcpApproval";
-import type { AuthMcpApprovalDetails } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/state/connectMcpApproval";
+import type { AuthMcpApprovalDetails } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { getMessages, msg, T, useGT } from "gt-react";
@@ -110,7 +110,7 @@ export function ApproveAgentSurface() {
     clerk.openSignIn(resolveClerkSignInProps(window.location.href, isElectron));
   const openSignInOnLoad = useEffectEvent(openSignIn);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- opens Clerk sign-in once Clerk has loaded and nobody is signed in
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- opens Clerk sign-in once Clerk has loaded and nobody is signed in
   useEffect(() => {
     if (!isLoaded || isSignedIn || signInOpened.current || framed) return;
     signInOpened.current = true;

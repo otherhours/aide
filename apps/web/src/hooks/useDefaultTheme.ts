@@ -1,7 +1,7 @@
 import {
   newestAgentSidebarRowLayout,
   sidebarRowLayoutEditedAt,
-} from "@aide/client-runtime/thread-row-layout";
+} from "@platy/client-runtime/thread-row-layout";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { localEnvironmentIdAtom } from "../state/primaryEnvironment";
@@ -10,8 +10,8 @@ import { getThemeDefinition, singleAppearanceOf, subscribeToCustomThemes } from 
 import { getClientSettings, persistClientSettingsUpdate } from "./useSettings";
 import { getThemeSnapshot, setAppearanceMode, setTheme } from "./useTheme";
 
-const APPLIED_DEFAULT_THEME_STORAGE_PREFIX = "aide:default-theme-applied:v2:";
-const APPLIED_DEFAULT_APPEARANCE_STORAGE_PREFIX = "aide:default-appearance-applied:v1:";
+const APPLIED_DEFAULT_THEME_STORAGE_PREFIX = "platy:default-theme-applied:v2:";
+const APPLIED_DEFAULT_APPEARANCE_STORAGE_PREFIX = "platy:default-appearance-applied:v1:";
 
 /** Include set time so reasserting the same theme still applies. */
 export function defaultThemeGeneration(theme: string, setAt: string): string {

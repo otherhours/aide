@@ -1,11 +1,11 @@
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
 import {
   SPEECH_STREAM_PATH,
   SPEECH_STREAM_MAX_CHUNK_BYTES,
   SpeechStreamCommand,
   SPEECH_MAX_OPTIONS_BYTES,
   type SpeechStreamEvent,
-} from "@aide/contracts/speech";
+} from "@platy/contracts/speech";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

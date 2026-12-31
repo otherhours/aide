@@ -1,10 +1,10 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { PreviewError } from "@aide/contracts/preview";
-import { type BrowserLinkTarget, DEFAULT_BROWSER_LINK_TARGET } from "@aide/contracts/settings";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { PreviewError } from "@platy/contracts/preview";
+import { type BrowserLinkTarget, DEFAULT_BROWSER_LINK_TARGET } from "@platy/contracts/settings";
 import {
   CLIENT_SETTINGS_FILE_NAME,
   decodeClientSettingsJson,
-} from "@aide/shared/clientSettingsFile";
+} from "@platy/shared/clientSettingsFile";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -28,7 +28,7 @@ export class ThreadBrowser extends Context.Service<
       readonly url: string;
     }) => Effect.Effect<BrowserLinkTarget, PreviewError>;
   }
->()("aide/preview/ThreadBrowser") {}
+>()("platy/preview/ThreadBrowser") {}
 
 const make = Effect.gen(function* () {
   const previews = yield* PreviewManager.PreviewManager;

@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { qrCodePath, type QrCodeLevel } from "@aide/client-runtime/qr-code-path";
+import { qrCodePath, type QrCodeLevel } from "@platy/client-runtime/qr-code-path";
 
 type QRCodeSvgProps = {
   value: string;

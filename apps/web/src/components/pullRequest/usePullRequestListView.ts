@@ -1,24 +1,24 @@
-import type { EnvironmentConnectionPhase } from "@aide/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@platy/client-runtime/connection";
 import {
   pullRequestProjectRefKey,
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
   pullRequestProjectQueries,
   type PullRequestHostAvailability,
-} from "@aide/client-runtime/pull-request-list-merge";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+} from "@platy/client-runtime/pull-request-list-merge";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import {
   boundPullRequestFilters,
   combinePullRequestFilters,
   parsePullRequestQuery,
-} from "@aide/client-runtime/pull-request-query";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/pull-request-query";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import type {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListResult,
   PullRequestListState,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import { useEffect, useState } from "react";
 
 import { useAllEnvironmentShellsBootstrapped, useProjects } from "~/state/entities";
@@ -44,7 +44,7 @@ import {
 } from "./pullRequestList.logic";
 import type { PullRequestExpectedHost } from "./PullRequestListFilters";
 import type { PullRequestListPreferences, PullRequestListSort } from "./pullRequestListPreferences";
-import { pullRequestFilterProjects } from "@aide/client-runtime/pull-request-project-filter";
+import { pullRequestFilterProjects } from "@platy/client-runtime/pull-request-project-filter";
 import { pullRequestListEntryId } from "./pullRequestListGroups.logic";
 
 export interface PullRequestsSearch extends PullRequestListPreferences {
@@ -211,7 +211,7 @@ export function usePullRequestScope(
 
 export function usePullRequestQueryFilters(search: PullRequestsSearch, typedQuery: string) {
   const [sentQuery, setSentQuery] = useState(typedQuery);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- debounce timer that sends the typed query after SEARCH_DEBOUNCE_MS
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- debounce timer that sends the typed query after SEARCH_DEBOUNCE_MS
   useEffect(() => {
     const timer = window.setTimeout(() => setSentQuery(typedQuery), SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timer);

@@ -1,24 +1,24 @@
 import { useMessages, msg } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
-import type { ThreadStructure } from "@aide/client-runtime/state/shell";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ThreadStructure } from "@platy/client-runtime/state/shell";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   ProviderApprovalDecision,
   UserInputAttachments,
-} from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/providerPolicy";
 import {
   type PendingThreadRequests,
   questionAnswerModel,
   seedUserInputDraftAnswers,
   userInputDraftKey,
-} from "@aide/client-runtime/state/thread-requests";
+} from "@platy/client-runtime/state/thread-requests";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { useRef, useState, type RefObject, type SetStateAction } from "react";
 import { useShallow } from "zustand/react/shallow";
 import {
@@ -38,7 +38,7 @@ import {
   setPendingUserInputCustomAnswer,
   togglePendingUserInputOptionSelection,
   type PendingUserInputDraftAnswer,
-} from "@aide/client-runtime/state/pending-user-input";
+} from "@platy/client-runtime/state/pending-user-input";
 import {
   carryDisplacedCustomAnswerIntoPrompt,
   withdrawDisplacedCustomAnswerFromPrompt,

@@ -29,8 +29,8 @@ describe("environmentBootstrap", () => {
     vi.stubEnv("VITE_HTTP_URL", "https://remote.example.com");
     vi.stubEnv("VITE_WS_URL", "wss://remote.example.com");
 
-    expect(resolvePrimaryEnvironmentHttpUrl("/.well-known/aide/environment")).toBe(
-      "https://remote.example.com/.well-known/aide/environment",
+    expect(resolvePrimaryEnvironmentHttpUrl("/.well-known/platy/environment")).toBe(
+      "https://remote.example.com/.well-known/platy/environment",
     );
   });
 });

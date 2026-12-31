@@ -1,5 +1,5 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import { gitBashPathToWindows, isWindowsDrivePath } from "@aide/shared/path";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { gitBashPathToWindows, isWindowsDrivePath } from "@platy/shared/path";
 import * as Effect from "effect/Effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";

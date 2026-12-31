@@ -1,4 +1,4 @@
-import { parseScopedThreadKey } from "@aide/client-runtime/environment";
+import { parseScopedThreadKey } from "@platy/client-runtime/environment";
 
 import { useRightPanelStore } from "../../rightPanelStore";
 import { threadPopoutWindow } from "../../threadPopoutStore";

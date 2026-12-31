@@ -1,11 +1,11 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -22,7 +22,7 @@ import * as ProviderHostLive from "../ProviderHostLive.ts";
 import { AntigravityDriver } from "./AntigravityDriver.ts";
 
 const dependencies = ServerConfig.layerTest(process.cwd(), {
-  prefix: "aide-antigravity-runtime-health-",
+  prefix: "platy-antigravity-runtime-health-",
 }).pipe(
   Layer.provideMerge(
     BackgroundPolicy.layer.pipe(
@@ -59,7 +59,7 @@ const makeHarness = Effect.fn("AntigravityRuntimeHealthTest.makeHarness")(functi
   const agent = yield* path.fromFileUrl(
     new URL("../../../scripts/acp-mock-agent.ts", import.meta.url),
   );
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-antigravity-executable-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-antigravity-executable-" });
   const executable = path.join(root, "agy");
   const target = path.join(root, "runtime");
   const versionFile = path.join(root, "version");
@@ -75,7 +75,7 @@ const makeHarness = Effect.fn("AntigravityRuntimeHealthTest.makeHarness")(functi
                 'if [ "$1" = "acp" ] && [ "$2" = "--help" ]; then exit 0; fi',
               ]
             : []),
-          `export AIDE_ACP_AGENT_VERSION=${version === "variable" ? `$(cat ${shellQuote(versionFile)})` : shellQuote(version)}`,
+          `export PLATY_ACP_AGENT_VERSION=${version === "variable" ? `$(cat ${shellQuote(versionFile)})` : shellQuote(version)}`,
           `exec ${shellQuote(node)} ${shellQuote(agent)} "$@"`,
           "",
         ].join("\n"),
@@ -101,7 +101,7 @@ const makeHarness = Effect.fn("AntigravityRuntimeHealthTest.makeHarness")(functi
     },
     environment: [
       { name: "PATH", value: `${root}:${environment.PATH ?? ""}`, sensitive: false },
-      { name: "AIDE_ACP_ANTIGRAVITY", value: "1", sensitive: false },
+      { name: "PLATY_ACP_ANTIGRAVITY", value: "1", sensitive: false },
     ],
   }).pipe(Effect.provideService(AntigravityInstallation.AntigravityInstallation, installation));
   if (!instance.refreshModels) return yield* Effect.die("Antigravity model refresh is missing");

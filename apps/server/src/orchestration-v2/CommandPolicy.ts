@@ -1,6 +1,6 @@
-import { CommandId, ThreadId, type RunId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { CommandId, ThreadId, type RunId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2Command,
   type OrchestrationV2GoalCommand,
@@ -8,18 +8,18 @@ import {
   type OrchestrationV2Run,
   OrchestrationV2ProviderCapabilities,
   OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { isSlashCommand } from "@aide/shared/composerTrigger";
-import { modelSelectionsEqual } from "@aide/shared/model";
-import { latestExecutedRun } from "@aide/shared/orchestrationV2ThreadError";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { isSlashCommand } from "@platy/shared/composerTrigger";
+import { modelSelectionsEqual } from "@platy/shared/model";
+import { latestExecutedRun } from "@platy/shared/orchestrationV2ThreadError";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
 export const CanRememberProjectApproval = Context.Reference<boolean>(
-  "aide/orchestration-v2/CanRememberProjectApproval",
+  "platy/orchestration-v2/CanRememberProjectApproval",
   { defaultValue: () => false },
 );
 
@@ -81,7 +81,7 @@ export function isNativeMaintenanceCommand(message: {
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;
   readonly context?:
-    | import("@aide/contracts/composerContext").OrchestrationMessageContext
+    | import("@platy/contracts/composerContext").OrchestrationMessageContext
     | undefined;
 }): boolean {
   return (
@@ -336,7 +336,7 @@ export interface CommandPolicyV2Shape {
 }
 
 export class CommandPolicyV2 extends Context.Service<CommandPolicyV2, CommandPolicyV2Shape>()(
-  "aide/orchestration-v2/CommandPolicy/CommandPolicyV2",
+  "platy/orchestration-v2/CommandPolicy/CommandPolicyV2",
 ) {}
 
 function unsupported(

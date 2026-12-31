@@ -1,7 +1,7 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@platy/shared/keybindings";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -228,21 +228,21 @@ describe("root reopen shortcut", () => {
 
   it("reopens a closed pull request tab from another route with saved list preferences and no foreign search params", async () => {
     setup();
-    window.localStorage.removeItem("aide.pullRequests.preferences");
+    window.localStorage.removeItem("platy.pullRequests.preferences");
     using _cleanup = {
-      [Symbol.dispose]: () => window.localStorage.removeItem("aide.pullRequests.preferences"),
+      [Symbol.dispose]: () => window.localStorage.removeItem("platy.pullRequests.preferences"),
     };
     writePullRequestListPreferences({ involvement: "reviewing", state: "merged" });
     useClosedViewStore.getState().remember({
       kind: "panel-tab",
       threadRef: PULL_REQUESTS_PANEL_REF,
       surface: {
-        id: "pull-request:remote:project-1:github.com:otherhours/aide#42",
+        id: "pull-request:remote:project-1:github.com:otherhours/platy#42",
         kind: "pull-request",
         environmentId: "remote",
         projectId: "project-1",
         host: "github.com",
-        repository: "otherhours/aide",
+        repository: "otherhours/platy",
         number: 42,
       },
     });
@@ -279,7 +279,7 @@ describe("root reopen shortcut", () => {
     expect(router.state.location.search).toEqual({
       involvement: "reviewing",
       state: "merged",
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number: 42,
       selectedProjectId: "project-1",
       selectedHost: "github.com",

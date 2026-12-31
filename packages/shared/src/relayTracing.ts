@@ -32,13 +32,13 @@ export interface RelayClientTracingResource {
 }
 
 export class RelayClientTracer extends Context.Reference(
-  "@aide/shared/relayTracing/RelayClientTracer",
+  "@platy/shared/relayTracing/RelayClientTracer",
   {
     defaultValue: () => Option.none<Tracer.Tracer>(),
   },
 ) {}
 
-class LocalTracer extends Context.Reference("@aide/shared/relayTracing/LocalTracer", {
+class LocalTracer extends Context.Reference("@platy/shared/relayTracing/LocalTracer", {
   defaultValue: () => Option.none<Tracer.Tracer>(),
 }) {}
 
@@ -157,7 +157,7 @@ export function nonInterferingTracer(
           if (safeEnd < startTime || safeEnd > finished) {
             safeEnd = finished < startTime ? startTime : finished;
           }
-          if (shift !== 0n || safeEnd !== endTime) attribute("aide.timestamp_corrected", true);
+          if (shift !== 0n || safeEnd !== endTime) attribute("platy.timestamp_corrected", true);
           end(safeEnd, traceSafeExit(exit));
         } catch {}
       };
@@ -260,11 +260,11 @@ export function layer(
       serviceName: resource.serviceName,
       serviceVersion: resource.serviceVersion,
       attributes: {
-        "service.namespace": "aide",
+        "service.namespace": "platy",
         "service.instance.id": resource.serviceInstanceId,
         "service.runtime": resource.runtime,
-        "aide.component": resource.component ?? "relay-client",
-        "aide.client.surface": resource.client,
+        "platy.component": resource.component ?? "relay-client",
+        "platy.client.surface": resource.client,
         ...resource.attributes,
       },
     },

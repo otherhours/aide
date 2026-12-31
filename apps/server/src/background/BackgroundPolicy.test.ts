@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { HostPowerSnapshot, ClientActivityReportInput } from "@aide/contracts/background";
-import { AuthSessionId, RpcClientId } from "@aide/contracts/baseSchemas";
+import type { HostPowerSnapshot, ClientActivityReportInput } from "@platy/contracts/background";
+import { AuthSessionId, RpcClientId } from "@platy/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

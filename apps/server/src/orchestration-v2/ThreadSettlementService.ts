@@ -2,19 +2,19 @@ import {
   backgroundWorkHoldsCompletion,
   isPullRequestWatchTask,
   turnItemUpdateCanEndBackgroundWork,
-} from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { resolveProjectScripts, settleProjectScript } from "@aide/shared/projectScripts";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { visibleThreadPullRequests } from "@aide/shared/threadPullRequests";
-import { CommandId, type RunId, type ThreadId } from "@aide/contracts/baseSchemas";
+} from "@platy/shared/orchestrationV2PendingBackgroundWork";
+import { resolveProjectScripts, settleProjectScript } from "@platy/shared/projectScripts";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
+import { visibleThreadPullRequests } from "@platy/shared/threadPullRequests";
+import { CommandId, type RunId, type ThreadId } from "@platy/contracts/baseSchemas";
 import {
   isDelegatedAppThread,
   isOrchestrationV2WorkActive,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { ThreadPullRequestSnapshot } from "@aide/contracts/threadPullRequest";
-import { makeDrainableWorker } from "@aide/shared/DrainableWorker";
+} from "@platy/contracts/orchestrationV2";
+import type { ThreadPullRequestSnapshot } from "@platy/contracts/threadPullRequest";
+import { makeDrainableWorker } from "@platy/shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -380,10 +380,10 @@ class ThreadSettlementServiceV2 extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly drain: Effect.Effect<void>;
   }
->()("aide/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
+>()("platy/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
 
 function autoSettlementConfigured(
-  settings: import("@aide/contracts/settings").ServerSettings,
+  settings: import("@platy/contracts/settings").ServerSettings,
 ): boolean {
   if (settings.sidebarAutoSettleOnMerge || settings.sidebarAutoSettleAfterDays !== null) {
     return true;
@@ -396,7 +396,7 @@ function autoSettlementConfigured(
 }
 
 function autoSettlementSettingsKey(
-  settings: import("@aide/contracts/settings").ServerSettings,
+  settings: import("@platy/contracts/settings").ServerSettings,
 ): string {
   return JSON.stringify([
     settings.sidebarAutoSettleOnMerge,

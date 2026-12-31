@@ -1,18 +1,18 @@
-import { builtInSourceControlDefinitions } from "@aide/source-control-definitions/registry";
+import { builtInSourceControlDefinitions } from "@platy/source-control-definitions/registry";
 import {
   HostCredentialSettings,
   readSourceControlHostSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@aide/source-control-core/shared/definition";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import { PullRequestUnavailableError } from "@aide/contracts/pullRequest";
-import type { ServerSettings } from "@aide/contracts/settings";
+} from "@platy/source-control-core/shared/definition";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import { PullRequestUnavailableError } from "@platy/contracts/pullRequest";
+import type { ServerSettings } from "@platy/contracts/settings";
 import type {
   SourceControlAppAccessInput,
   SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
-import { parseGitRemoteRepository } from "@aide/shared/git";
+} from "@platy/contracts/sourceControl";
+import { parseGitRemoteRepository } from "@platy/shared/git";
 import * as Schema from "effect/Schema";
 
 export {
@@ -28,7 +28,7 @@ export {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlIcon,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 
 export const sourceControlClients = builtInSourceControlDefinitions;
 

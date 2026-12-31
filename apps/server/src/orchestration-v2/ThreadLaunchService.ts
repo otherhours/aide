@@ -2,8 +2,8 @@ import type { ResolvedTarget } from "../pullRequest/pullRequestTarget.ts";
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
 import * as ProjectCloneTracker from "../project/ProjectCloneTracker.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import type { ThreadToolOverrides } from "@aide/contracts/agentTools";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
+import type { ThreadToolOverrides } from "@platy/contracts/agentTools";
 import {
   CommandId,
   ProjectId,
@@ -11,10 +11,10 @@ import {
   type MessageId,
   type RunId,
   type ScheduledTaskId,
-} from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import { GitCommandError } from "@aide/contracts/git";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import { GitCommandError } from "@platy/contracts/git";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2Actor,
   OrchestrationV2CreationSource,
@@ -27,14 +27,14 @@ import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadLaunchInput,
   ThreadGroup,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@platy/contracts/providerPolicy";
 import {
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   TaskFolderError,
-} from "@aide/contracts/workspaceFolders";
-import { WORKTREE_SETUP_STAGE_ORDER } from "@aide/contracts/worktreeSetup";
+} from "@platy/contracts/workspaceFolders";
+import { WORKTREE_SETUP_STAGE_ORDER } from "@platy/contracts/worktreeSetup";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -59,7 +59,7 @@ import {
   flattenTemporaryWorktreeBranchName,
   formatGeneratedBranchName,
   isTemporaryWorktreeBranch,
-} from "@aide/shared/git";
+} from "@platy/shared/git";
 
 import * as CheckpointStore from "../checkpointing/CheckpointStore.ts";
 import * as GitWorkflow from "../git/GitWorkflowService.ts";
@@ -74,10 +74,10 @@ import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as CommandReceiptStore from "./CommandReceiptStore.ts";
 import * as EventSink from "./EventSink.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import * as Orchestrator from "./Orchestrator.ts";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import { randomUuidV4 } from "@aide/provider-core/server/randomUuid";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
+import { randomUuidV4 } from "@platy/provider-core/server/randomUuid";
 import { DispatchModeLimit } from "./DispatchModeLimit.ts";
 import * as ThreadManagement from "./ThreadManagementService.ts";
 import { isWithinRoot } from "../workspace/KnownWorkspaces.ts";
@@ -111,7 +111,7 @@ export interface ThreadLaunchInitialMessage {
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;
   readonly context?:
-    | import("@aide/contracts/composerContext").OrchestrationMessageContext
+    | import("@platy/contracts/composerContext").OrchestrationMessageContext
     | undefined;
   /** Ask the first run for a result as data matching this JSON Schema. */
   readonly outputSchema?: Readonly<Record<string, Schema.Json>> | undefined;
@@ -343,7 +343,7 @@ export class ThreadLaunchService extends Context.Service<
     >;
     readonly prepareRun: (input: ThreadLaunchPreparationInput) => Effect.Effect<void>;
   }
->()("aide/orchestration-v2/ThreadLaunchService") {}
+>()("platy/orchestration-v2/ThreadLaunchService") {}
 
 const isThreadLaunchError = Schema.is(ThreadLaunchError);
 const isGitCommandError = Schema.is(GitCommandError);
@@ -1524,7 +1524,7 @@ const make = Effect.gen(function* () {
                   ),
                 ),
             ),
-            // oxlint-disable-next-line aide/no-unbounded-retry -- nothing else moves the run out of preparing; ends when storage recovers, the run settles another way, or the fiber is interrupted
+            // oxlint-disable-next-line platy/no-unbounded-retry -- nothing else moves the run out of preparing; ends when storage recovers, the run settles another way, or the fiber is interrupted
             Effect.retry(
               Schedule.exponential("1 second").pipe(
                 Schedule.modifyDelay(({ duration }) =>

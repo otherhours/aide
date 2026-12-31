@@ -7,9 +7,9 @@ import {
   type AuthClientSession,
   type AuthEnvironmentScope,
   type ServerAuthSessionMethod,
-} from "@aide/contracts/auth";
-import { AuthSessionId } from "@aide/contracts/baseSchemas";
-import { RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/auth";
+import { AuthSessionId } from "@platy/contracts/baseSchemas";
+import { RuntimeMode } from "@platy/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -63,7 +63,7 @@ export interface VerifiedSession {
   readonly scopes: ReadonlyArray<AuthEnvironmentScope>;
   readonly proofKeyThumbprint?: string;
   readonly runtimeModeCeiling?: RuntimeMode;
-  /** An MCP client that is another aide environment's peer link. */
+  /** An MCP client that is another platy environment's peer link. */
   readonly peerLink?: true;
 }
 
@@ -503,7 +503,7 @@ export class SessionStore extends Context.Service<
     readonly markConnected: (sessionId: AuthSessionId) => Effect.Effect<void, never>;
     readonly markDisconnected: (sessionId: AuthSessionId) => Effect.Effect<void, never>;
   }
->()("aide/auth/SessionStore") {}
+>()("platy/auth/SessionStore") {}
 
 const SIGNING_SECRET_NAME = "server-signing-key";
 const DEFAULT_SESSION_TTL = Duration.days(30);

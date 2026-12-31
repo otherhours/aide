@@ -1,13 +1,13 @@
-import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
+import type { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { EditorId } from "@platy/contracts/editor";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import type { ProjectScript } from "@platy/contracts/project";
 
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { isScratchProject } from "@aide/client-runtime/state/projects";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import { isScratchProject } from "@platy/client-runtime/state/projects";
 
 import type { ComposerThreadTarget, DraftId } from "../../composerDraftStore";
-import { useAideProjectFileState } from "../../hooks/useAideProjectFileScripts";
+import { usePlatyProjectFileState } from "../../hooks/usePlatyProjectFileScripts";
 import { type EnvMode, type EnvironmentOption } from "../BranchToolbar.logic";
 import { BranchToolbar } from "../BranchToolbar";
 import GitActionsControl from "../GitActionsControl";
@@ -114,7 +114,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
   const visible = useClientSettings(resolveThreadDetailsVisibility);
   const order = useClientSettings(resolveThreadDetailsOrder);
   const [menuPosition, setMenuPosition] = useState<{ x: number; y: number } | null>(null);
-  const aideFile = useAideProjectFileState(
+  const platyFile = usePlatyProjectFileState(
     props.environmentId,
     props.activeProjectScripts && visible.scripts ? props.gitCwd : null,
   );
@@ -265,8 +265,8 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
                 environmentId={props.environmentId}
                 displayMode="panel"
                 scripts={props.activeProjectScripts}
-                fileScripts={aideFile.scripts}
-                onActionsMenuOpen={aideFile.refresh}
+                fileScripts={platyFile.scripts}
+                onActionsMenuOpen={platyFile.refresh}
                 preferredScriptId={props.preferredScriptId}
                 onRunScript={props.onRunProjectScript}
                 onAddScript={props.onAddProjectScript}

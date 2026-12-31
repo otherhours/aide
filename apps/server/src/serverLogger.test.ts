@@ -2,7 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 
-import { ExternalLauncherBrowserSpawnError } from "@aide/contracts/editor";
+import { ExternalLauncherBrowserSpawnError } from "@platy/contracts/editor";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -56,7 +56,7 @@ const layerConfig = (overrides: Partial<ServerConfig.ServerConfig["Service"]>) =
     ),
   ).pipe(
     Layer.provide(
-      ServerConfig.layerTest(process.cwd(), { prefix: "aide-server-logger-test-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "platy-server-logger-test-" }).pipe(
         Layer.provide(NodeServices.layer),
         Layer.orDie,
       ),

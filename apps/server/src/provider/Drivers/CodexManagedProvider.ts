@@ -1,14 +1,14 @@
-import { TextGenerationError } from "@aide/contracts/git";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { ProviderSetupError, type ProviderInstallState } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { CodexSettings } from "@aide/contracts/settings";
+import { TextGenerationError } from "@platy/contracts/git";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import { ProviderSetupError, type ProviderInstallState } from "@platy/contracts/providerSetup";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { CodexSettings } from "@platy/contracts/settings";
 import {
   createProviderVersionAdvisory,
   makeManualOnlyProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilities,
-} from "@aide/provider-core/server/maintenanceResolver";
-import type { ProviderMaintenanceManagedAction } from "@aide/provider-core/server/maintenance";
+} from "@platy/provider-core/server/maintenanceResolver";
+import type { ProviderMaintenanceManagedAction } from "@platy/provider-core/server/maintenance";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -19,13 +19,13 @@ import * as Stream from "effect/Stream";
 import * as Option from "effect/Option";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { makeCodexTextGeneration } from "../../textGeneration/CodexTextGeneration.ts";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
 import { chatGptModels } from "../CodexChatGptModels.ts";
 import { makeCodexManagedRuntime } from "../CodexManagedRuntime.ts";
 import { CodexInstallationError, type CodexExecutable } from "../CodexInstallation.ts";
 import { ProviderDriverError } from "../Errors.ts";
-import { makeLazyProviderAdapter } from "@aide/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+import { makeLazyProviderAdapter } from "@platy/provider-core/server/lazyAdapter";
+import { turnScopedSelectionTransition } from "@platy/provider-core/server/selectionTransition";
 import {
   codexViewedIdlePolicy,
   CodexProviderCapabilities,
@@ -38,14 +38,14 @@ import {
   probeCodexAppServerProvider,
   probeCodexSkillsForCwd,
 } from "../CodexProvider.ts";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
+import { makeManagedServerProvider } from "@platy/provider-core/server/managedProvider";
+import { mergeProviderInstanceEnvironment } from "@platy/provider-core/server/instanceEnvironment";
 import {
   type ProviderDriverCreateInput,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
+} from "@platy/provider-core/server/driver";
 import { codexContinuationIdentity, codexSharedConfigChanges } from "./CodexHomeLayout.ts";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
+import { withInstanceIdentity } from "@platy/provider-core/server/instanceIdentity";
 import * as HttpClient from "effect/http/HttpClient";
 const DRIVER = ProviderDriverKind.make("codex");
 const INSTALLING_PHASES: ReadonlySet<ProviderInstallState["phase"]> = new Set([
@@ -207,7 +207,7 @@ export const makeManagedCodexProvider = Effect.fn("makeManagedCodexProvider")(fu
       unavailable: {
         reason: "unsupported" as const,
         message:
-          "aide cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
+          "platy cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
       },
       externalUsage: { label: "ChatGPT usage", url: "https://chatgpt.com/#settings/Usage" },
     };

@@ -1,8 +1,8 @@
-import { markdownDefinitionAt } from "@aide/shared/markdownChunks";
-import { maskMarkdownFrontmatter } from "@aide/shared/markdownFrontmatter";
-import { inlineCodeRanges, visitMarkdownLines } from "@aide/shared/markdownLinks";
-import { ascendingRangeLookup, type MarkdownRange } from "@aide/shared/markdownRanges";
-import { scanRawHtmlAnchors } from "@aide/shared/markdownRawHtmlAnchors";
+import { markdownDefinitionAt } from "@platy/shared/markdownChunks";
+import { maskMarkdownFrontmatter } from "@platy/shared/markdownFrontmatter";
+import { inlineCodeRanges, visitMarkdownLines } from "@platy/shared/markdownLinks";
+import { ascendingRangeLookup, type MarkdownRange } from "@platy/shared/markdownRanges";
+import { scanRawHtmlAnchors } from "@platy/shared/markdownRawHtmlAnchors";
 import { decodeHTMLStrict } from "entities";
 
 // GFM tagfilter displays these tags as literal text, including their closing tags.

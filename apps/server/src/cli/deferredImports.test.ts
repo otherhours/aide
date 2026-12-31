@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 import * as ChildProcess from "effect/process/ChildProcess";
@@ -37,7 +37,7 @@ const [NodeCrypto, NodeServices, NetService, Effect, Layer, FetchHttpClient, { r
   await Promise.all([
     import("@effect/platform-node/NodeCrypto"),
     import("@effect/platform-node/NodeServices"),
-    import("@aide/shared/Net"),
+    import("@platy/shared/Net"),
     import("effect/Effect"),
     import("effect/Layer"),
     import("effect/http/FetchHttpClient"),

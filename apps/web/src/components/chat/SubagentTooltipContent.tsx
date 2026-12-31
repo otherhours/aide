@@ -1,17 +1,17 @@
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
 import type {
   OrchestrationV2ThreadShell,
   OrchestrationV2TurnItemStatus,
   OrchestrationV2Subagent,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   resolveSubagentMetadata,
   subagentCardPreview,
-} from "@aide/client-runtime/state/subagent-display";
-import { formatSelectedEffort } from "@aide/client-runtime/state/thread-execution";
-import { resolveSelectableModel } from "@aide/shared/model";
+} from "@platy/client-runtime/state/subagent-display";
+import { formatSelectedEffort } from "@platy/client-runtime/state/thread-execution";
+import { resolveSelectableModel } from "@platy/shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import { useGT, useMessages } from "gt-react";
 import type { ReactNode } from "react";

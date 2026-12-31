@@ -1,4 +1,4 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
+import { ProjectId } from "@platy/contracts/baseSchemas";
 import { expect, it } from "@effect/vitest";
 
 import {

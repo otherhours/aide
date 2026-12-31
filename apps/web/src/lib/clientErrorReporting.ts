@@ -1,6 +1,6 @@
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
-import { type ClientErrorSource, sendingTelemetryTier } from "@aide/contracts/server";
-import { extractAppStackFrames, scrubErrorTag } from "@aide/shared/telemetryScrub";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
+import { type ClientErrorSource, sendingTelemetryTier } from "@platy/contracts/server";
+import { extractAppStackFrames, scrubErrorTag } from "@platy/shared/telemetryScrub";
 
 import { getClientTelemetryTier } from "~/cloud/publicConfig";
 import { appAtomRegistry } from "~/rpc/atomRegistry";

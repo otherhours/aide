@@ -10,16 +10,16 @@ import {
 it("keeps typed text after a save that reached only some environments", () => {
   const drafts = withSettingsTextDraft<"prefix">(null, "a,b", "prefix", {
     text: "feat/",
-    over: "aide",
+    over: "platy",
   });
   const patchOver = (targetsKey: string, prefix: string | null) =>
     readSettingsTextDrafts(drafts, targetsKey, { prefix }).patch;
 
-  expect(patchOver("a,b", "aide")).toEqual({ prefix: "feat/" });
+  expect(patchOver("a,b", "platy")).toEqual({ prefix: "feat/" });
   expect(patchOver("a,b", null)).toEqual({ prefix: "feat/" });
   expect(patchOver("a,b", "feat/")).toEqual({});
   expect(patchOver("a,b", "someone-else")).toEqual({});
-  expect(patchOver("a", "aide")).toEqual({});
+  expect(patchOver("a", "platy")).toEqual({});
 });
 
 it("keeps text typed while saves run, whether they fail or not, and forgets a saved text", () => {
@@ -30,19 +30,19 @@ it("keeps text typed while saves run, whether they fail or not, and forgets a sa
     readSettingsTextDrafts(drafts, "a", { prefix }).patch;
 
   // The field shows each value on its way, so the next edit replaces that one.
-  const first = type(null, "feat/", "aide");
+  const first = type(null, "feat/", "platy");
   const second = type(first, "fix/", "feat/");
   const third = type(second, "chore/", "fix/");
-  expect(patchOver(third, "aide")).toEqual({ prefix: "chore/" });
+  expect(patchOver(third, "platy")).toEqual({ prefix: "chore/" });
   // A save the server has not reported yet still shows the old value; its late report is ours.
   const late = type(
-    withSentTexts(type(null, "feat/", "aide"), { prefix: "feat/" }),
+    withSentTexts(type(null, "feat/", "platy"), { prefix: "feat/" }),
     "fix/",
-    "aide",
+    "platy",
   );
   expect(patchOver(late, "feat/")).toEqual({ prefix: "fix/" });
   const saved = forgetSavedTextDrafts(second, first, { prefix: "feat/" });
   expect(patchOver(saved, "feat/")).toEqual({ prefix: "fix/" });
   // Another device puts the old value back; leaving the page must not send the text again.
-  expect(patchOver(forgetSavedTextDrafts(first, first, { prefix: "feat/" }), "aide")).toEqual({});
+  expect(patchOver(forgetSavedTextDrafts(first, first, { prefix: "feat/" }), "platy")).toEqual({});
 });

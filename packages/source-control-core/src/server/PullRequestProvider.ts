@@ -40,11 +40,11 @@ import type {
   PullRequestUpdateMethod,
   PullRequestViewerPermissions,
   PullRequestVisibility,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import {
   type SourceControlProviderKind,
   SourceControlProviderKind as SourceControlProviderKindSchema,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 
 export class PullRequestProviderError extends Schema.TaggedError<PullRequestProviderError>()(
   "PullRequestProviderError",

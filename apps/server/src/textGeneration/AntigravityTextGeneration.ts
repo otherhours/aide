@@ -1,6 +1,6 @@
-import { TextGenerationError } from "@aide/contracts/git";
-import { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import { TextGenerationError } from "@platy/contracts/git";
+import { ProviderSetupError } from "@platy/contracts/providerSetup";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -22,8 +22,8 @@ import {
   ANTIGRAVITY_SIGN_IN_REQUIRED_MESSAGE,
   isAntigravitySignInRequiredError,
 } from "../provider/antigravityAuthSupport.ts";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
+import type * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+import * as TextGenerationOperations from "@platy/provider-core/server/textGenerationOperations";
 
 import { isAntigravityTextGenerationAvailable } from "../provider/acp/AntigravityConfig.ts";
 export { isAntigravityTextGenerationAvailable };
@@ -121,7 +121,7 @@ export const makeAntigravityTextGeneration = Effect.fn("makeAntigravityTextGener
           });
         }
 
-        const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-antigravity-text-" });
+        const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "platy-antigravity-text-" });
         let sessionId: string | undefined;
         yield* Effect.addFinalizer(() =>
           removeAntigravitySessionFiles({

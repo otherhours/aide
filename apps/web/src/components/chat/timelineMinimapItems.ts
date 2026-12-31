@@ -2,15 +2,15 @@ import {
   assistantCitationsToPlainText,
   collectAssistantCitations,
   splitsSurrogatePair,
-} from "@aide/shared/assistantCitations";
-import { GITHUB_ALERT_MARKER } from "@aide/shared/markdownGithubAlerts";
-import { scriptNumber } from "@aide/shared/scriptNumber";
-import { parseThreadLinkHref } from "@aide/shared/threadLinks";
+} from "@platy/shared/assistantCitations";
+import { GITHUB_ALERT_MARKER } from "@platy/shared/markdownGithubAlerts";
+import { scriptNumber } from "@platy/shared/scriptNumber";
+import { parseThreadLinkHref } from "@platy/shared/threadLinks";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@aide/shared/composerContextReferences";
-import { composerModelMentionsToPlainText } from "@aide/client-runtime/composer-model-mentions";
+} from "@platy/shared/composerContextReferences";
+import { composerModelMentionsToPlainText } from "@platy/client-runtime/composer-model-mentions";
 import type { Nodes } from "hast";
 
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";

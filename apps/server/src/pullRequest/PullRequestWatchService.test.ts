@@ -1,16 +1,16 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { EventId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+import { EventId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2ServerCommand as OrchestrationCommand,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { PullRequestSummary } from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
-import { PullRequestProviderError } from "@aide/source-control-core/server/PullRequestProvider";
-import { fakePullRequestProvider } from "@aide/source-control-testing/fakeSourceControlDriver";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { PullRequestSummary } from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
+import { PullRequestProviderError } from "@platy/source-control-core/server/PullRequestProvider";
+import { fakePullRequestProvider } from "@platy/source-control-testing/fakeSourceControlDriver";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -40,16 +40,16 @@ function makeProject(): OrchestrationProjectShell {
     defaultModelSelection: null,
     scripts: [],
     repositoryIdentity: {
-      canonicalKey: "github.com/otherhours/aide",
+      canonicalKey: "github.com/otherhours/platy",
       locator: {
         source: "git-remote",
         remoteName: "origin",
-        remoteUrl: "git@github.com:otherhours/aide.git",
+        remoteUrl: "git@github.com:otherhours/platy.git",
       },
       provider: SourceControlProviderKind.make("github"),
-      displayName: "otherhours/aide",
-      owner: "AideTools",
-      name: "AideCode",
+      displayName: "otherhours/platy",
+      owner: "PlatyTools",
+      name: "PlatyCode",
     },
     createdAt: "2026-08-01T00:00:00.000Z",
     updatedAt: "2026-08-01T00:00:00.000Z",
@@ -100,9 +100,9 @@ function makeLink(
   const { headBranch, ...rest } = overrides;
   return {
     host: "github.com",
-    repository: "otherhours/aide",
+    repository: "otherhours/platy",
     number,
-    url: `https://github.com/otherhours/aide/pull/${number}`,
+    url: `https://github.com/otherhours/platy/pull/${number}`,
     source: "manual",
     linkedAt: "2026-08-10T00:00:00.000Z",
     snapshot:
@@ -237,7 +237,7 @@ describe("PullRequestWatchService", () => {
         for (const [options, checksPending] of cases) {
           const harness = yield* makeHarness(options);
           const result = yield* harness.setWatching(true, {
-            url: "https://github.com/otherhours/aide/pull/9",
+            url: "https://github.com/otherhours/platy/pull/9",
           });
           expect(result).toMatchObject({ number: 9, wasWatching: false });
           const commands = yield* Ref.get(harness.commands);
@@ -246,7 +246,7 @@ describe("PullRequestWatchService", () => {
               type: "thread.pull-request.watch",
               number: 9,
               watching: true,
-              link: { url: "https://github.com/otherhours/aide/pull/9", source: "agent" },
+              link: { url: "https://github.com/otherhours/platy/pull/9", source: "agent" },
             },
           ]);
           const [command] = commands;
@@ -267,7 +267,7 @@ describe("PullRequestWatchService", () => {
       Effect.gen(function* () {
         const harness = yield* makeHarness({ readChecksState: "passing" });
         const result = yield* harness.setWatching(true, {
-          url: "https://github.com/otherhours/aide/pull/9",
+          url: "https://github.com/otherhours/platy/pull/9",
         });
         expect(result).toMatchObject({ wasWatching: false, checksState: "passing" });
       }),
@@ -280,12 +280,12 @@ describe("PullRequestWatchService", () => {
         const harness = yield* makeHarness();
         expect(yield* harness.setWatching(true, { number: 9 })).toMatchObject({
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 9,
           watching: true,
         });
         expect(yield* harness.setWatching(false, { number: 9 })).toMatchObject({
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 9,
           wasWatching: true,
         });
@@ -301,9 +301,9 @@ describe("PullRequestWatchService", () => {
             branch: "feature",
             branchPullRequest: {
               projectId: PROJECT_ID,
-              repository: "otherhours/aide",
+              repository: "otherhours/platy",
               number: 9,
-              url: "https://github.com/otherhours/aide/pull/9",
+              url: "https://github.com/otherhours/platy/pull/9",
             },
           }),
         });
@@ -330,7 +330,7 @@ describe("PullRequestWatchService", () => {
       Effect.gen(function* () {
         const freshMerged = yield* makeHarness({ readState: "merged" });
         expect(
-          yield* freshMerged.setWatching(true, { repository: "otherhours/aide", number: 1 }),
+          yield* freshMerged.setWatching(true, { repository: "otherhours/platy", number: 1 }),
         ).toMatchObject({ number: 1, watching: false, wasWatching: false, state: "merged" });
         expect(yield* Ref.get(freshMerged.commands)).toEqual([]);
 
@@ -360,13 +360,13 @@ describe("PullRequestWatchService", () => {
           ]),
         });
         expect(
-          yield* harness.setWatching(true, { repository: "otherhours/aide", number: 1 }),
+          yield* harness.setWatching(true, { repository: "otherhours/platy", number: 1 }),
         ).toMatchObject({ number: 1, watching: false, state: "merged" });
         expect(
-          yield* harness.setWatching(true, { repository: "otherhours/aide", number: 3 }),
+          yield* harness.setWatching(true, { repository: "otherhours/platy", number: 3 }),
         ).toMatchObject({ watching: true, wasWatching: true });
         expect(
-          yield* harness.setWatching(false, { repository: "otherhours/aide", number: 3 }),
+          yield* harness.setWatching(false, { repository: "otherhours/platy", number: 3 }),
         ).toMatchObject({ wasWatching: true });
         expect(yield* Ref.get(harness.commands)).toMatchObject([
           { type: "thread.pull-request.watch", number: 3, watching: true },
@@ -384,12 +384,12 @@ describe("PullRequestWatchService", () => {
         // link_pull_request on the old name stores the old repository with the URL the host reports.
         const linked = makeLink(9, {
           repository: "otherhours/old-name",
-          url: "https://github.com/aide/new-name/pull/9",
+          url: "https://github.com/platy/new-name/pull/9",
           source: "agent",
           headBranch: "feature",
         });
         const harness = yield* makeHarness({ thread: makeThread([linked]) });
-        yield* harness.setWatching(true, { url: "https://github.com/aide/new-name/pull/9" });
+        yield* harness.setWatching(true, { url: "https://github.com/platy/new-name/pull/9" });
         expect(yield* Ref.get(harness.commands)).toMatchObject([
           {
             type: "thread.pull-request.watch",
@@ -416,7 +416,7 @@ describe("PullRequestWatchService", () => {
           }),
         });
         const error = yield* harness
-          .setWatching(true, { repository: "otherhours/aide", number: 1 })
+          .setWatching(true, { repository: "otherhours/platy", number: 1 })
           .pipe(Effect.flip);
         expect(error).toMatchObject({ _tag: "PullRequestWatchFromSubagentError" });
         expect(yield* Ref.get(harness.commands)).toEqual([]);
@@ -443,7 +443,7 @@ describe("PullRequestWatchService", () => {
           snoozedUntil: "9999-12-31T23:59:59.000Z",
         });
         const result = yield* harness.setWatching(false, {
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 3,
         });
         expect(result).toMatchObject({ wasWatching: true });

@@ -2,17 +2,17 @@ import {
   type ChatAttachment,
   getProviderAttachmentLimitError,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2Run,
   type OrchestrationV2RunAttempt,
   withMessageSenderNote,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderAdapterSessionRuntime } from "@aide/provider-core/server/ProviderAdapter";
-import { projectComposerContextForProvider } from "@aide/shared/composerContextReferences";
-import { isSlashCommand } from "@aide/shared/composerTrigger";
-import { modelSelectionsEqual } from "@aide/shared/model";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderAdapterSessionRuntime } from "@platy/provider-core/server/ProviderAdapter";
+import { projectComposerContextForProvider } from "@platy/shared/composerContextReferences";
+import { isSlashCommand } from "@platy/shared/composerTrigger";
+import { modelSelectionsEqual } from "@platy/shared/model";
 import * as Effect from "effect/Effect";
 
 import { hasClaudeSkillMention } from "../provider/Drivers/ClaudeSkillDispatch.ts";

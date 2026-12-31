@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { isEnvironmentSettingCustomized, settingInheritanceLayers } from "./SettingInheritance";

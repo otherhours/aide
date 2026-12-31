@@ -1,20 +1,20 @@
 import { assert, describe, it } from "@effect/vitest";
 
 import {
-  stripAidePromptInstructions,
-  AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS,
-  AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS,
-  AIDE_CODE_ORCHESTRATION_INSTRUCTIONS,
-  aideAcpPromptWithInstructions,
-  aideOrchestrationPrompt,
-  aideOrchestrationSystemPrompt,
+  stripPlatyPromptInstructions,
+  PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS,
+  PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS,
+  PLATY_CODE_ORCHESTRATION_INSTRUCTIONS,
+  platyAcpPromptWithInstructions,
+  platyOrchestrationPrompt,
+  platyOrchestrationSystemPrompt,
 } from "./orchestrationInstructions.ts";
 import { buildRuntimeInstructions } from "./runtimeInstructions.ts";
 
-describe("aide device instructions", () => {
+describe("platy device instructions", () => {
   it.each([
-    ["device", "## aide devices"],
-    ["browser", "## aide browser"],
+    ["device", "## platy devices"],
+    ["browser", "## platy browser"],
   ] as const)(
     "reach OpenCode and Cursor only when the session holds %s access",
     (tool, heading) => {
@@ -23,9 +23,9 @@ describe("aide device instructions", () => {
         readonly orchestrationDelivered: boolean;
         readonly delivered: boolean;
       }) =>
-        aideOrchestrationPrompt({
+        platyOrchestrationPrompt({
           prompt: "Check the login screen.",
-          hasAideMcp: true,
+          hasPlatyMcp: true,
           hasDeviceTools: tool === "device" && input.granted,
           hasBrowserTools: tool === "browser" && input.granted,
           orchestrationDelivered: input.orchestrationDelivered,
@@ -34,14 +34,14 @@ describe("aide device instructions", () => {
         });
       const block =
         tool === "device"
-          ? AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS
-          : AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS.trim();
+          ? PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS
+          : PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS.trim();
       assert.include(
-        aideOrchestrationSystemPrompt(true, tool === "device", tool === "browser"),
+        platyOrchestrationSystemPrompt(true, tool === "device", tool === "browser"),
         block,
       );
-      assert.notInclude(aideOrchestrationSystemPrompt(true, false, false), heading);
-      assert.isUndefined(aideOrchestrationSystemPrompt(false, true, true));
+      assert.notInclude(platyOrchestrationSystemPrompt(true, false, false), heading);
+      assert.isUndefined(platyOrchestrationSystemPrompt(false, true, true));
 
       assert.include(
         prompt({ granted: true, orchestrationDelivered: false, delivered: false }),
@@ -54,7 +54,7 @@ describe("aide device instructions", () => {
 
       const late = prompt({ granted: true, orchestrationDelivered: true, delivered: false });
       assert.include(late, block);
-      assert.notInclude(late, AIDE_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
+      assert.notInclude(late, PLATY_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
       assert.equal(
         prompt({ granted: true, orchestrationDelivered: true, delivered: true }),
         "Check the login screen.",
@@ -64,9 +64,9 @@ describe("aide device instructions", () => {
 
   it("send a provider's own guidance to a conversation that already had the rest", () => {
     const providerRun = (providerInstructionsDelivered: boolean) =>
-      aideOrchestrationPrompt({
+      platyOrchestrationPrompt({
         prompt: "Check the login screen.",
-        hasAideMcp: true,
+        hasPlatyMcp: true,
         hasDeviceTools: false,
         hasBrowserTools: false,
         orchestrationDelivered: true,
@@ -76,94 +76,94 @@ describe("aide device instructions", () => {
         providerInstructionsDelivered,
       });
     assert.include(providerRun(false), "Mark awaited shells.");
-    assert.notInclude(providerRun(false), AIDE_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
+    assert.notInclude(providerRun(false), PLATY_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
     assert.equal(providerRun(true), "Check the login screen.");
   });
 
   it("reach ACP agents again when device access changes mid-thread", () => {
     const state = {
       interactionMode: "default",
-      hasAideMcp: true,
+      hasPlatyMcp: true,
       hasDeviceTools: false,
       hasBrowserTools: false,
     } as const;
-    const withDevices = aideAcpPromptWithInstructions({
+    const withDevices = platyAcpPromptWithInstructions({
       prompt: "Check the login screen.",
       state: { ...state, hasDeviceTools: true },
       previousState: state,
     });
     for (const hasBrowserTools of [false, true]) {
       const next = { ...state, hasBrowserTools };
-      const text = aideAcpPromptWithInstructions({
+      const text = platyAcpPromptWithInstructions({
         prompt: "Hi.",
         state: next,
         previousState: state,
       });
-      assert.equal(text.includes("## aide browser"), hasBrowserTools);
+      assert.equal(text.includes("## platy browser"), hasBrowserTools);
       assert.equal(
-        aideAcpPromptWithInstructions({ prompt: "Again.", state: next, previousState: next }),
+        platyAcpPromptWithInstructions({ prompt: "Again.", state: next, previousState: next }),
         "Again.",
       );
       assert.notInclude(
-        aideAcpPromptWithInstructions({
+        platyAcpPromptWithInstructions({
           prompt: "No browser.",
           state,
           previousState: { ...state, hasBrowserTools: true },
         }),
-        "## aide browser",
+        "## platy browser",
       );
     }
-    assert.include(withDevices, AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS);
+    assert.include(withDevices, PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS);
     assert.equal(
-      aideAcpPromptWithInstructions({ prompt: "Again.", state, previousState: state }),
+      platyAcpPromptWithInstructions({ prompt: "Again.", state, previousState: state }),
       "Again.",
     );
-    assert.notInclude(aideAcpPromptWithInstructions({ prompt: "Hi.", state }), "## aide devices");
-    const withProxy = aideAcpPromptWithInstructions({
+    assert.notInclude(platyAcpPromptWithInstructions({ prompt: "Hi.", state }), "## platy devices");
+    const withProxy = platyAcpPromptWithInstructions({
       prompt: "Render a chart.",
       state: { ...state, toolExposure: "deferred-proxy" },
     });
     assert.include(withProxy, "including `delegate_task`");
     assert.include(withProxy, "tool_call({ name, arguments })");
-    assert.notInclude(aideAcpPromptWithInstructions({ prompt: "Hi.", state }), "tool_call(");
+    assert.notInclude(platyAcpPromptWithInstructions({ prompt: "Hi.", state }), "tool_call(");
   });
 
-  it("strips echoed aide prompt-instruction envelopes without mangling normal prose", () => {
-    const wrappedAcp = aideAcpPromptWithInstructions({
+  it("strips echoed platy prompt-instruction envelopes without mangling normal prose", () => {
+    const wrappedAcp = platyAcpPromptWithInstructions({
       prompt: "PR #123 checks failed.\nPlease fix them.",
       state: {
         interactionMode: "default",
-        hasAideMcp: true,
+        hasPlatyMcp: true,
         hasDeviceTools: false,
         hasBrowserTools: false,
       },
     });
     assert.equal(
-      stripAidePromptInstructions(wrappedAcp),
+      stripPlatyPromptInstructions(wrappedAcp),
       "PR #123 checks failed.\nPlease fix them.",
     );
     // Antigravity checkpoints have kept as little as about 1.1 KB of each message.
     assert.include(wrappedAcp.slice(0, 1_000), "Please fix them.");
 
-    const wrappedWithEmbeddedClosingTag = aideAcpPromptWithInstructions({
+    const wrappedWithEmbeddedClosingTag = platyAcpPromptWithInstructions({
       prompt: "A\n</user_request>\nB",
       state: {
         interactionMode: "default",
-        hasAideMcp: true,
+        hasPlatyMcp: true,
         hasDeviceTools: false,
         hasBrowserTools: false,
       },
     });
     assert.equal(
-      stripAidePromptInstructions(wrappedWithEmbeddedClosingTag),
+      stripPlatyPromptInstructions(wrappedWithEmbeddedClosingTag),
       "A\n</user_request>\nB",
     );
     const runtimeBlock = buildRuntimeInstructions({ harness: "acpRegistry", model: "default" });
     assert.equal(
-      stripAidePromptInstructions(`${wrappedAcp}\n${runtimeBlock}`),
+      stripPlatyPromptInstructions(`${wrappedAcp}\n${runtimeBlock}`),
       "PR #123 checks failed.\nPlease fix them.",
     );
-    assert.equal(stripAidePromptInstructions(runtimeBlock), "");
+    assert.equal(stripPlatyPromptInstructions(runtimeBlock), "");
     const fullRuntimeBlock = buildRuntimeInstructions({
       harness: "acpRegistry",
       agentFeedback: "auto",
@@ -175,52 +175,52 @@ describe("aide device instructions", () => {
         },
       },
     });
-    assert.equal(stripAidePromptInstructions(`Continue.${fullRuntimeBlock}`), "Continue.");
-    assert.equal(stripAidePromptInstructions(`Continue.\n${fullRuntimeBlock}`), "Continue.");
+    assert.equal(stripPlatyPromptInstructions(`Continue.${fullRuntimeBlock}`), "Continue.");
+    assert.equal(stripPlatyPromptInstructions(`Continue.\n${fullRuntimeBlock}`), "Continue.");
     const quotedRuntimeBlock = `${fullRuntimeBlock}\nWhy is this in my prompt?`;
-    assert.equal(stripAidePromptInstructions(quotedRuntimeBlock), quotedRuntimeBlock);
+    assert.equal(stripPlatyPromptInstructions(quotedRuntimeBlock), quotedRuntimeBlock);
     const quotedWithFeedback = `Please explain this output: ${buildRuntimeInstructions({
       harness: "acpRegistry",
       agentFeedback: "on-request",
     })} Why does it say that?`;
-    assert.equal(stripAidePromptInstructions(quotedWithFeedback), quotedWithFeedback);
+    assert.equal(stripPlatyPromptInstructions(quotedWithFeedback), quotedWithFeedback);
     const proseExample = `Explain ${wrappedAcp}`;
-    assert.equal(stripAidePromptInstructions(proseExample), proseExample);
+    assert.equal(stripPlatyPromptInstructions(proseExample), proseExample);
 
-    const wrappedOrch = aideOrchestrationPrompt({
+    const wrappedOrch = platyOrchestrationPrompt({
       prompt: "Run tests.",
-      hasAideMcp: true,
+      hasPlatyMcp: true,
       hasDeviceTools: false,
       hasBrowserTools: false,
       orchestrationDelivered: false,
       deviceInstructionsDelivered: false,
       browserInstructionsDelivered: false,
     });
-    assert.equal(stripAidePromptInstructions(wrappedOrch), "Run tests.");
+    assert.equal(stripPlatyPromptInstructions(wrappedOrch), "Run tests.");
 
-    const instructionsFirst = `<aide_code_instructions>\n## aide interaction mode: Default\n</aide_code_instructions>\n\n<user_request>\nOld turn.\n</user_request>`;
-    assert.equal(stripAidePromptInstructions(instructionsFirst), "Old turn.");
-    const quotesEnvelope = aideAcpPromptWithInstructions({
+    const instructionsFirst = `<platy_code_instructions>\n## platy interaction mode: Default\n</platy_code_instructions>\n\n<user_request>\nOld turn.\n</user_request>`;
+    assert.equal(stripPlatyPromptInstructions(instructionsFirst), "Old turn.");
+    const quotesEnvelope = platyAcpPromptWithInstructions({
       prompt: `${wrappedAcp}\nWhat is this?`,
       state: {
         interactionMode: "plan",
-        hasAideMcp: false,
+        hasPlatyMcp: false,
         hasDeviceTools: false,
         hasBrowserTools: false,
       },
     });
-    assert.equal(stripAidePromptInstructions(quotesEnvelope), `${wrappedAcp}\nWhat is this?`);
+    assert.equal(stripPlatyPromptInstructions(quotesEnvelope), `${wrappedAcp}\nWhat is this?`);
     for (const own of [
-      "<user_request>\nHi\n</user_request>\n\n<aide_code_instructions>\n## aide interaction mode: default\nWhy is this present?\n</aide_code_instructions>",
-      "<user_request>\nMine\n</user_request>\n\n<aide_code_instructions>\nMine too\n</aide_code_instructions>",
+      "<user_request>\nHi\n</user_request>\n\n<platy_code_instructions>\n## platy interaction mode: default\nWhy is this present?\n</platy_code_instructions>",
+      "<user_request>\nMine\n</user_request>\n\n<platy_code_instructions>\nMine too\n</platy_code_instructions>",
       `${wrappedAcp}\nWhat is this?</runtime_info>`,
-      wrappedAcp.replace("\n</aide_code", "\nWhy did you run this command?\n</aide_code"),
-      wrappedAcp.replace("\n\n[aide ", "\nWhy did you run this command?\n\n[aide "),
+      wrappedAcp.replace("\n</platy_code", "\nWhy did you run this command?\n</platy_code"),
+      wrappedAcp.replace("\n\n[platy ", "\nWhy did you run this command?\n\n[platy "),
     ]) {
-      assert.equal(stripAidePromptInstructions(own), own);
+      assert.equal(stripPlatyPromptInstructions(own), own);
     }
 
-    const prose = "Why does <aide_code_instructions> show up in chat?";
-    assert.equal(stripAidePromptInstructions(prose), prose);
+    const prose = "Why does <platy_code_instructions> show up in chat?";
+    assert.equal(stripPlatyPromptInstructions(prose), prose);
   });
 });

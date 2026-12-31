@@ -1,8 +1,8 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 
 export function getCodexServiceTierOptionValue(
   modelSelection: ModelSelection | null | undefined,

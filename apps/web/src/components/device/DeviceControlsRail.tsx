@@ -1,4 +1,4 @@
-import type { DeviceHostSummary, DevicePlatform } from "@aide/contracts/device";
+import type { DeviceHostSummary, DevicePlatform } from "@platy/contracts/device";
 import {
   Camera,
   ChevronLeft,

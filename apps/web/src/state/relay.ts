@@ -1,4 +1,4 @@
-import { createRelayEnvironmentDiscoveryAtoms } from "@aide/client-runtime/state/relay";
+import { createRelayEnvironmentDiscoveryAtoms } from "@platy/client-runtime/state/relay";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

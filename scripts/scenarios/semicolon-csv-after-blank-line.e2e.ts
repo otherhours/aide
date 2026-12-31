@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Semicolon CSV after a blank line uses the first nonblank line as the header",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", {
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo", {
       "inventory.csv": "\r\nItem;Price\r\nBolt;3\r\n",
     });
-    const thread = await aide.thread({ project, title: "Check inventory", messages: ["Start"] });
-    await aide.open(thread);
+    const thread = await platy.thread({ project, title: "Check inventory", messages: ["Start"] });
+    await platy.open(thread);
     await screen.getByText("fixture turn complete", { exact: false }).waitFor();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("inventory.csv");

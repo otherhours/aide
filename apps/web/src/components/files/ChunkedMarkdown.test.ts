@@ -1,5 +1,5 @@
-import { setMarkdownTaskChecked } from "@aide/shared/markdownTaskEdits";
-import { countThreadSearchOccurrences } from "@aide/shared/threadSearch";
+import { setMarkdownTaskChecked } from "@platy/shared/markdownTaskEdits";
+import { countThreadSearchOccurrences } from "@platy/shared/threadSearch";
 import type { Element, Nodes } from "hast";
 import { expect, it } from "vite-plus/test";
 

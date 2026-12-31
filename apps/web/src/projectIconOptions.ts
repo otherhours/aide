@@ -1,6 +1,6 @@
-import { searchIconNames } from "@aide/client-runtime/icon-search";
-import { ProjectMonogramText } from "@aide/contracts/project";
-import { countProjectMonogramGraphemes } from "@aide/shared/projectMonogram";
+import { searchIconNames } from "@platy/client-runtime/icon-search";
+import { ProjectMonogramText } from "@platy/contracts/project";
+import { countProjectMonogramGraphemes } from "@platy/shared/projectMonogram";
 import * as Schema from "effect/Schema";
 import { msg, type Msg } from "gt-react";
 import { lucideIconNames } from "./lib/lucideIconByName";

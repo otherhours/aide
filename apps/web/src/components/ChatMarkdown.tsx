@@ -1,10 +1,10 @@
-import { projectPanelPath } from "@aide/client-runtime/project-entry-path";
-import type { ProviderMentionSkill } from "@aide/client-runtime/providerSkills";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { projectPanelPath } from "@platy/client-runtime/project-entry-path";
+import type { ProviderMentionSkill } from "@platy/client-runtime/providerSkills";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { resolvePathLinkTarget } from "@aide/shared/fileLinks";
+import { resolvePathLinkTarget } from "@platy/shared/fileLinks";
 import { clientHostEnvironmentAtom } from "../state/clientHostEnvironment";
-import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@aide/shared/fileLinks";
+import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@platy/shared/fileLinks";
 import {
   isMarkdownFileLinkLabel,
   shouldRenderMarkdownImageAsFileLink,
@@ -16,31 +16,31 @@ import {
   parseMarkdownSandboxFileLink,
   markdownImageSizeKey,
   safeDecodeURIComponent,
-} from "@aide/shared/markdownLinks";
-import { maskMarkdownFrontmatter } from "@aide/shared/markdownFrontmatter";
-import { isHostPath, isWindowsDrivePath, resolveWorkspaceFilePath } from "@aide/shared/path";
+} from "@platy/shared/markdownLinks";
+import { maskMarkdownFrontmatter } from "@platy/shared/markdownFrontmatter";
+import { isHostPath, isWindowsDrivePath, resolveWorkspaceFilePath } from "@platy/shared/path";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 import {
   SOURCE_CONTROL_MEDIA_ASSET,
   AssetWorkspaceAssetNotFoundError,
-} from "@aide/contracts/assets";
+} from "@platy/contracts/assets";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   AuthPreviewOperateScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2MessageMediaSizes } from "@aide/contracts/orchestrationV2";
-import type { ServerConfig } from "@aide/contracts/server";
-import type { ThreadPullRequestKey } from "@aide/contracts/threadPullRequest";
-import { chatMarkdownImageSource } from "@aide/shared/markdownHast";
+} from "@platy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { EditorId } from "@platy/contracts/editor";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { OrchestrationV2MessageMediaSizes } from "@platy/contracts/orchestrationV2";
+import type { ServerConfig } from "@platy/contracts/server";
+import type { ThreadPullRequestKey } from "@platy/contracts/threadPullRequest";
+import { chatMarkdownImageSource } from "@platy/shared/markdownHast";
 import { useAtomValue } from "@effect/atom-react";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@aide/shared/composerContextClipboard";
+} from "@platy/shared/composerContextClipboard";
 import {
   Code2Icon,
   EyeIcon,
@@ -62,19 +62,19 @@ import {
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+} from "@platy/client-runtime/state/runtime";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
 import type {
   CodexArtifactTemplate,
   CodexArtifactTemplateKind,
-} from "@aide/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@aide/shared/codexArtifactTemplatesCopy";
+} from "@platy/shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@platy/shared/codexArtifactTemplatesCopy";
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@aide/client-runtime/markdown-images";
-import { mediaUrlReference } from "@aide/client-runtime/media-reference";
-import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@aide/shared/mediaPreview";
+} from "@platy/client-runtime/markdown-images";
+import { mediaUrlReference } from "@platy/client-runtime/media-reference";
+import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@platy/shared/mediaPreview";
 import { InlineAudioPreview } from "./files/InlineAudioPreview";
 import { AttachedImagesContext, HostImageUrlContext } from "./chat/hostImageUrl";
 import * as Cause from "effect/Cause";
@@ -95,14 +95,14 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
-import { parseAssistantCitationHref } from "@aide/shared/assistantCitations";
-import { parseComposerContextHref } from "@aide/shared/composerContextReferences";
-import { parseThreadLinkHref } from "@aide/shared/threadLinks";
-import { parseWorkflowRunHref } from "@aide/shared/workflowRunLinks";
+import { parseAssistantCitationHref } from "@platy/shared/assistantCitations";
+import { parseComposerContextHref } from "@platy/shared/composerContextReferences";
+import { parseThreadLinkHref } from "@platy/shared/threadLinks";
+import { parseWorkflowRunHref } from "@platy/shared/workflowRunLinks";
 import { Link } from "@tanstack/react-router";
 import { AssistantCitationEmbed } from "./chat/AssistantCitationChip";
 import { MarkdownThreadLink, threadLinkOrigins } from "./chat/MarkdownThreadLink";
-import { artifactTemplateFromHastProperties } from "@aide/shared/codexArtifactTemplates";
+import { artifactTemplateFromHastProperties } from "@platy/shared/codexArtifactTemplates";
 import {
   decodeMarkdownLinkEscapes,
   renderCodexInlineDirectivesAsMarkdown,
@@ -141,7 +141,7 @@ import { useDiffThemeName } from "../lib/diffRendering";
 import { RenderErrorBoundary } from "./RenderErrorBoundary";
 import { useRenderedAppearance } from "../hooks/useTheme";
 import { useClientSettings } from "../hooks/useSettings";
-import { chatMarkdownClipboardPayload } from "@aide/shared/markdownClipboard";
+import { chatMarkdownClipboardPayload } from "@platy/shared/markdownClipboard";
 import {
   isLocalEditorFileHref,
   normalizeMarkdownLinkHrefKey,
@@ -163,7 +163,7 @@ import { resolveRemoteOpenState, useRemoteOpenResolution } from "../remoteOpen";
 import { rightPanelHostRef, startPanelOpen, useRightPanelStore } from "../rightPanelStore";
 import { FileLinkOpenerContext } from "./files/fileLinkOpener";
 import { useDiffPanelStore } from "../diffPanelStore";
-import { findLatestTurnChangingFile } from "@aide/client-runtime/state/thread-checkpoints";
+import { findLatestTurnChangingFile } from "@platy/client-runtime/state/thread-checkpoints";
 import { useOpenIssueLink } from "../lib/openIssueLink";
 import {
   preloadIssueDetailPanel,
@@ -194,13 +194,13 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@aide/client-runtime/workspace-basename-lookup";
-import { resolvePullRequestPreviewTarget } from "@aide/client-runtime/change-request-links";
+} from "@platy/client-runtime/workspace-basename-lookup";
+import { resolvePullRequestPreviewTarget } from "@platy/client-runtime/change-request-links";
 import {
   mayContainStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@aide/client-runtime/issue-links";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+} from "@platy/client-runtime/issue-links";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import {
   pullRequestLinkPanelTarget,
   startDeferredChangeRequestLinkOpen,
@@ -237,12 +237,12 @@ import {
   withProperties,
 } from "./chat/markdownIslands";
 import type { Element as HastElement, Root as HastRoot } from "hast";
-import { matchInlineSkills } from "@aide/shared/inlineSkills";
-import { collectComposerModelMentions } from "@aide/client-runtime/composer-model-mentions";
+import { matchInlineSkills } from "@platy/shared/inlineSkills";
+import { collectComposerModelMentions } from "@platy/client-runtime/composer-model-mentions";
 import {
   splitMarkdownStreamBlocks,
   type MarkdownStreamBlocks,
-} from "@aide/shared/markdownStreamBlocks";
+} from "@platy/shared/markdownStreamBlocks";
 import { MarkdownMermaidCodeBlock } from "./chat/MarkdownMermaidCodeBlock";
 import { MarkdownTable } from "./chat/MarkdownTable";
 import { MarkdownDetails } from "./chat/MarkdownDetails";
@@ -816,7 +816,7 @@ function useChatMarkdownState(
     setLocalMedia(null);
   }
   // Layout cleanup blocks stale requests from reaching onImageExpand before paint.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
   useLayoutEffect(
     () => () => {
       mediaRequestId.current += 1;
@@ -2600,7 +2600,7 @@ const MarkdownSource = memo(function MarkdownSource({
 }) {
   const render = markdownRenderer(markdown);
   const entry = render.parse(text, offset);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
   useEffect(() => {
     if (cache) {
       render.remember(entry);
@@ -2680,7 +2680,7 @@ function ChatMarkdown({
   const [remounted] = useState(
     () => streamingId !== undefined && shownStreamingIds.has(streamingId),
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Records the reply outside React so the next mount after a thread switch or virtualized scroll knows it was shown.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Records the reply outside React so the next mount after a thread switch or virtualized scroll knows it was shown.
   useEffect(() => {
     if (isStreaming && streamingId !== undefined) shownStreamingIds.add(streamingId);
   }, [isStreaming, streamingId]);

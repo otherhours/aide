@@ -1,5 +1,5 @@
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AuthMcpClientAccess } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 
 import { ANOTHER_ADDRESS, type LinkableMachine } from "./linkRequest.ts";

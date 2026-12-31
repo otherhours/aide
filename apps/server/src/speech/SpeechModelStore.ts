@@ -15,7 +15,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
 import { UNTRUSTED_CERTIFICATE_CODES } from "../httpClientErrors.ts";
@@ -140,10 +140,10 @@ export class SpeechModelStore extends Context.Service<
     ) => Effect.Effect<ReadonlyArray<ModelFile>, PlatformError.PlatformError>;
     /** The outside file a linked model points at. */
     readonly linkedFrom: (model: ModelFile) => Effect.Effect<string | undefined>;
-    /** Removes aide's file or link; a linked file itself is left in place. */
+    /** Removes platy's file or link; a linked file itself is left in place. */
     readonly remove: (model: ModelFile) => Effect.Effect<void, PlatformError.PlatformError>;
   }
->()("aide/speech/SpeechModelStore") {}
+>()("platy/speech/SpeechModelStore") {}
 
 const DOWNLOAD_ATTEMPTS = 3;
 const PARTIAL_FILENAME =
@@ -338,7 +338,7 @@ const make = Effect.gen(function* () {
           const version = fileVersion(model, size);
           if (!version || linked.has(model)) continue;
           const finalPath = modelPath(model);
-          // Pointing at aide's own model folder must not replace a file with a link to itself.
+          // Pointing at platy's own model folder must not replace a file with a link to itself.
           if ((yield* realPath(file)) === (yield* realPath(finalPath))) continue;
           if (yield* verifiedPath(model, finalPath)) continue;
           const hashed = yield* expectedFile(model, file);

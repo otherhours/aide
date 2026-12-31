@@ -1,7 +1,7 @@
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
-import type { ServerProvider } from "@aide/contracts/server";
-import { foldSearchText } from "@aide/shared/path";
-import { compareSemverVersions, parseSemver } from "@aide/shared/semver";
+import { PROVIDER_DISPLAY_NAMES } from "@platy/contracts/model";
+import type { ServerProvider } from "@platy/contracts/server";
+import { foldSearchText } from "@platy/shared/path";
+import { compareSemverVersions, parseSemver } from "@platy/shared/semver";
 import { mSource, msg, select, part } from "gt-i18n";
 import { formatConjunctionList } from "./listFormat.ts";
 import type { M } from "gt-i18n";

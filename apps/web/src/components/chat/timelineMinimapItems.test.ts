@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { serializeAssistantCitation } from "@aide/shared/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@platy/contracts/baseSchemas";
+import { serializeAssistantCitation } from "@platy/shared/assistantCitations";
 import {
   formatComposerContextReference,
   toComposerContextId,
-} from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextReferences";
 
 import { markdownPlainText, resolveTimelineMinimapPreview } from "./timelineMinimapItems";
 

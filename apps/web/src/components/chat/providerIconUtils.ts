@@ -1,5 +1,5 @@
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { resolveModelShortName } from "@aide/client-runtime/provider-clients";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import { resolveModelShortName } from "@platy/client-runtime/provider-clients";
 
 export type ModelEsque = {
   slug: string;

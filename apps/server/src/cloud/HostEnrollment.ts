@@ -5,11 +5,11 @@ import {
   RelayHostRequestStatus,
   RelayProtectedError,
   type RelayHostRequestReported,
-} from "@aide/contracts/relay";
-import { hostKeyThumbprint, maskHostRequestAddress } from "@aide/shared/hostRequest";
-import { normalizeRelayIssuer, RELAY_HOST_REQUEST_TYP } from "@aide/shared/relayJwt";
-import { withRelayClientTracing } from "@aide/shared/relayTracing";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/contracts/relay";
+import { hostKeyThumbprint, maskHostRequestAddress } from "@platy/shared/hostRequest";
+import { normalizeRelayIssuer, RELAY_HOST_REQUEST_TYP } from "@platy/shared/relayJwt";
+import { withRelayClientTracing } from "@platy/shared/relayTracing";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -29,12 +29,12 @@ import { EnvironmentSigningKey } from "./environmentKeys.ts";
 import { acquireServiceSelectionLock } from "./serviceSelectionLock.ts";
 
 /**
- * `aide connect --for`: the CLI files a request and exits. The background server polls it with
+ * `platy connect --for`: the CLI files a request and exits. The background server polls it with
  * proofs signed by the environment key and, once a signed-in device approves, links through the
  * normal link flow exactly once. See docs/internals/06_remote-relay.md.
  */
 
-const RETRY_HINT = "Run `aide connect --for <email>` to ask again.";
+const RETRY_HINT = "Run `platy connect --for <email>` to ask again.";
 
 /** `failed` is local only: the approval was spent but this machine did not finish linking. */
 export const LocalHostRequestStatus = Schema.Union([
@@ -215,7 +215,7 @@ const signHostProof = Effect.fn("cloud.host_enrollment.sign_proof")(function* (
     .sign({
       typ: RELAY_HOST_REQUEST_TYP,
       payload: {
-        iss: `aide-env:${environmentId}`,
+        iss: `platy-env:${environmentId}`,
         aud: normalizeRelayIssuer(relayUrl),
         sub: environmentId,
         jti: yield* random.uuidV4(),

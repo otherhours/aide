@@ -1,8 +1,8 @@
 import { flushSync } from "react-dom";
 
-export const DRAFT_HERO_TRANSITION_ANIMATION_ID = "aide-draft-hero-transition";
+export const DRAFT_HERO_TRANSITION_ANIMATION_ID = "platy-draft-hero-transition";
 export const DRAFT_HERO_TRANSITION_EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
-export const MOBILE_DRAFT_HEADLINE_VIEW_TRANSITION_NAME = "aide-mobile-draft-headline";
+export const MOBILE_DRAFT_HEADLINE_VIEW_TRANSITION_NAME = "platy-mobile-draft-headline";
 const MOBILE_COMPOSER_TRANSITION_DURATION_PROPERTY = "--mobile-composer-transition-duration";
 
 type ComposerViewTransition = {

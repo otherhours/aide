@@ -1,6 +1,6 @@
 # Kiro
 
-Run the [Kiro CLI](https://kiro.dev/docs/cli/) (V3 engine) in aide with your Kiro account, custom agents, steering, hooks, and MCP config.
+Run the [Kiro CLI](https://kiro.dev/docs/cli/) (V3 engine) in platy with your Kiro account, custom agents, steering, hooks, and MCP config.
 
 ## Set up Kiro
 
@@ -30,4 +30,4 @@ Run the [Kiro CLI](https://kiro.dev/docs/cli/) (V3 engine) in aide with your Kir
 
 ## Limitations
 
-- **Not supported**: aide text generation (titles, commit messages, PR descriptions, branch names). Pick another provider for those in **Settings → Threads → Text generation model**.
+- **Not supported**: platy text generation (titles, commit messages, PR descriptions, branch names). Pick another provider for those in **Settings → Threads → Text generation model**.

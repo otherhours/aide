@@ -1,7 +1,7 @@
-import type { OrchestrationV2ProviderThread } from "@aide/contracts/orchestrationV2";
-import { ProviderMcpSignInError } from "@aide/contracts/provider";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import { oauthCallbackUrl } from "@aide/shared/oauthCallback";
+import type { OrchestrationV2ProviderThread } from "@platy/contracts/orchestrationV2";
+import { ProviderMcpSignInError } from "@platy/contracts/provider";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import { oauthCallbackUrl } from "@platy/shared/oauthCallback";
 import * as Effect from "effect/Effect";
 import * as Schedule from "effect/Schedule";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";

@@ -2,8 +2,8 @@ import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadStreamItem,
-} from "@aide/contracts/orchestrationV2";
-import { boundedSnapshotProjection } from "@aide/shared/orchestrationV2BoundedSnapshot";
+} from "@platy/contracts/orchestrationV2";
+import { boundedSnapshotProjection } from "@platy/shared/orchestrationV2BoundedSnapshot";
 
 import {
   applyOrchestrationV2ProjectionEvent,

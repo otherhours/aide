@@ -1,30 +1,30 @@
-import { resolveTextGenerationProvider } from "@aide/client-runtime/provider-instance-settings";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
+import { resolveTextGenerationProvider } from "@platy/client-runtime/provider-instance-settings";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
 import {
   DEFAULT_TEXT_GENERATION_MODEL,
   DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER,
-} from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   type ServerSettings,
   type ClientSettings,
   UnifiedSettings,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import {
   type CustomModelDefinition,
   createModelSelection,
   normalizeCustomModelSlug,
   readCustomModelEntries,
   resolveSelectableModel,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 import { getComposerProviderState } from "./components/chat/composerProviderState";
-import { resolveModelPreferences } from "@aide/shared/serverSettings";
+import { resolveModelPreferences } from "@platy/shared/serverSettings";
 import * as Arr from "effect/Array";
 import * as Equal from "effect/Equal";
 import * as Result from "effect/Result";
@@ -43,9 +43,9 @@ import {
   resolveDefaultProviderModelSelection,
   resolveProjectDefaultProviderModelSelection,
 } from "./providerInstances";
-import { MAX_CUSTOM_MODEL_LENGTH } from "@aide/client-runtime/custom-model-editor";
-import { sortModelsForProviderInstance } from "@aide/client-runtime/model-ordering";
-import { resolveModelShortName } from "@aide/client-runtime/provider-clients";
+import { MAX_CUSTOM_MODEL_LENGTH } from "@platy/client-runtime/custom-model-editor";
+import { sortModelsForProviderInstance } from "@platy/client-runtime/model-ordering";
+import { resolveModelShortName } from "@platy/client-runtime/provider-clients";
 
 const DEFAULT_TEXT_GENERATION_INSTANCE_ID = ProviderInstanceId.make("codex");
 

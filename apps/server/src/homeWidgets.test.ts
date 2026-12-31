@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@platy/contracts/baseSchemas";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -63,7 +63,7 @@ it.layer(layer)("HomeWidgetService", (it) => {
           content: { title: "Gone", elements: [{ type: "text", text: "x" }] },
         })
         .pipe(Effect.flip);
-      assert.include(missing.message, "aide_widget_list");
+      assert.include(missing.message, "platy_widget_list");
     }),
   );
 

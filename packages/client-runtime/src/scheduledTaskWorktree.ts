@@ -1,6 +1,6 @@
-import { trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
-import type { VcsRef } from "@aide/contracts/git";
-import { refSearchMatcher, sanitizeNewRefName } from "@aide/shared/git";
+import { trimAsciiWhitespace } from "@platy/contracts/baseSchemas";
+import type { VcsRef } from "@platy/contracts/git";
+import { refSearchMatcher, sanitizeNewRefName } from "@platy/shared/git";
 
 /** An empty base is automatic: the project's default branch, else `main` or `master`. */
 export function scheduledTaskWorktreeBaseRef(

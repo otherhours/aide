@@ -1,4 +1,4 @@
-import "@aide/client-runtime/highlighting-extensions";
+import "@platy/client-runtime/highlighting-extensions";
 import {
   getSharedHighlighter,
   type DiffsHighlighter,

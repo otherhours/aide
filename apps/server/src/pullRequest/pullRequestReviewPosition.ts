@@ -1,4 +1,4 @@
-import type { PullRequestReviewPosition } from "@aide/contracts/pullRequest";
+import type { PullRequestReviewPosition } from "@platy/contracts/pullRequest";
 
 import { HUNK_HEADER, headerPath } from "./pullRequestReviewGuideNormalize.ts";
 

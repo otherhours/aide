@@ -1,4 +1,4 @@
-import { createCloudLinkCommands } from "@aide/client-runtime/cloud-link";
+import { createCloudLinkCommands } from "@platy/client-runtime/cloud-link";
 import * as Effect from "effect/Effect";
 import { getMessages } from "gt-react";
 

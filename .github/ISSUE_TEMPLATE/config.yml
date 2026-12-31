@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Upstream source policy
-    url: https://github.com/otherhours/aide/blob/main/FORK.md
+    url: https://github.com/otherhours/platy/blob/main/FORK.md
     about: Read fork scope and defaults before filing an issue.

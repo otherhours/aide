@@ -3,8 +3,8 @@ import {
   connectLoopbackRedirectUri,
   CONNECT_OAUTH_SCOPES,
   type ConnectAuthorizeRequest,
-} from "@aide/shared/connectAuth";
-import { clerkFrontendApiUrlFromPublishableKey } from "@aide/shared/relayAuth";
+} from "@platy/shared/connectAuth";
+import { clerkFrontendApiUrlFromPublishableKey } from "@platy/shared/relayAuth";
 
 import { isHostedStaticApp } from "../hostedPairing";
 import { hasCloudPublicConfig, resolveCloudPublicConfig, trimNonEmpty } from "./publicConfig";

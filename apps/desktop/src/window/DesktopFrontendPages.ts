@@ -8,8 +8,8 @@ import pickerTemplate from "./frontendPicker.html?raw";
 import unavailableTemplate from "./frontendUnavailable.html?raw";
 
 export const PICKER_ORIGIN = "https://frontend-picker.invalid";
-export const GUIDE = "https://github.com/otherhours/aide/blob/main/docs/user/custom-frontends.md";
-export const TERMS = "https://github.com/otherhours/aide/blob/main/FORK.md#liability";
+export const GUIDE = "https://github.com/otherhours/platy/blob/main/docs/user/custom-frontends.md";
+export const TERMS = "https://github.com/otherhours/platy/blob/main/FORK.md#liability";
 
 export function pickerHtml(source: string, error?: string) {
   return renderHtml(pickerTemplate, {
@@ -24,7 +24,7 @@ export function pickerHtml(source: string, error?: string) {
     guide: GUIDE,
     title: escapeHtml(m(msg("Custom frontend"))),
     description: escapeHtml(
-      m(msg("aide will load this frontend at startup. Switch back anytime from View.")),
+      m(msg("platy will load this frontend at startup. Switch back anytime from View.")),
     ),
     label: escapeHtml(m(msg("Development server URL or build folder"))),
     browse: escapeHtml(m(msg("Browse…"))),

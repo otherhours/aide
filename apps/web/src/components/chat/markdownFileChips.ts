@@ -1,8 +1,8 @@
-import { classifyMarkdownImageSource } from "@aide/client-runtime/markdown-images";
-import { chatMarkdownImageSource } from "@aide/shared/markdownHast";
-import { shouldRenderMarkdownImageAsFileLink } from "@aide/shared/markdownLinks";
-import { mediaKindFromPath } from "@aide/shared/mediaPreview";
-import { isWindowsDrivePath } from "@aide/shared/path";
+import { classifyMarkdownImageSource } from "@platy/client-runtime/markdown-images";
+import { chatMarkdownImageSource } from "@platy/shared/markdownHast";
+import { shouldRenderMarkdownImageAsFileLink } from "@platy/shared/markdownLinks";
+import { mediaKindFromPath } from "@platy/shared/mediaPreview";
+import { isWindowsDrivePath } from "@platy/shared/path";
 import type { Element, Nodes } from "hast";
 
 import {

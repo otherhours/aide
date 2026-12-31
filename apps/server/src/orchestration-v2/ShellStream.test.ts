@@ -1,13 +1,13 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { ApplicationStoredEvent } from "@aide/contracts/applicationEvent";
-import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { ApplicationStoredEvent } from "@platy/contracts/applicationEvent";
+import { ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ShellStreamItem,
   type OrchestrationV2ThreadShell,
   OrchestrationV2ShellStreamItem as ShellStreamItemSchema,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

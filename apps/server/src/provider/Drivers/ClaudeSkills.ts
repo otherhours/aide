@@ -1,19 +1,19 @@
 import type { Settings as ClaudeSdkSettings } from "@anthropic-ai/claude-agent-sdk";
-import type { ServerProviderSkill } from "@aide/contracts/server";
-import type { ClaudeSettings } from "@aide/contracts/settings";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+import type { ServerProviderSkill } from "@platy/contracts/server";
+import type { ClaudeSettings } from "@platy/contracts/settings";
+import { directoryCandidateNames } from "@platy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { parseCliArgs, tokenizeCliArgs } from "@aide/shared/cliArgs";
-import { fromLenientJson } from "@aide/shared/schemaJson";
-import { SKILL_MENTION_PATTERN } from "@aide/shared/composerInlineTokens";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { parseCliArgs, tokenizeCliArgs } from "@platy/shared/cliArgs";
+import { fromLenientJson } from "@platy/shared/schemaJson";
+import { SKILL_MENTION_PATTERN } from "@platy/shared/composerInlineTokens";
 
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
 
 import { claudeAccountConfigPath, readClaudeOauthAccount } from "../claudeResetCredits.ts";
 import { parseGitfileTarget } from "../../project/worktreeContainer.ts";
@@ -947,7 +947,7 @@ const decodeSettingsEnv = Schema.decodeUnknownEffect(
   fromLenientJson(Schema.Struct({ env: Schema.optional(SettingsEnv) })),
 );
 
-/** The `env` values aide reads from Claude's user and managed settings; later files win. */
+/** The `env` values platy reads from Claude's user and managed settings; later files win. */
 export const readClaudeSettingsEnv = Effect.fn("readClaudeSettingsEnv")(function* (
   config: Pick<ClaudeSettings, "homePath">,
   cwd: string | undefined,
@@ -1048,7 +1048,7 @@ const decodeClaudeLaunchArgSettings = Schema.decodeUnknownEffect(
  * Reads the --settings launch argument: a value starting with a brace is inline
  * JSON, anything else is a file path that expands a leading ~ and is otherwise
  * relative to the thread's cwd (the project or its worktree).
- * makeClaudeQueryOptions merges the result beneath aide's own settings.
+ * makeClaudeQueryOptions merges the result beneath platy's own settings.
  */
 export const readClaudeLaunchArgSettings = Effect.fn("ClaudeAdapter.readLaunchArgSettings")(
   function* (input: {

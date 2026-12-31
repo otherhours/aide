@@ -1,6 +1,6 @@
-import { currentThreadGroup } from "@aide/client-runtime/state/thread-groups";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
+import { currentThreadGroup } from "@platy/client-runtime/state/thread-groups";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ThreadGroup } from "@platy/contracts/orchestrationV2";
 
 import { readEnvironmentThreadGroupsEnabled, readThreadShells } from "../state/entities";
 

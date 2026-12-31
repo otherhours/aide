@@ -1,4 +1,4 @@
-import type { SecretProviderKind } from "@aide/contracts/settings";
+import type { SecretProviderKind } from "@platy/contracts/settings";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";

@@ -1,17 +1,17 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 const BLOCK = "```markdown\nExample:\n  ```ts\n  const x = 1;\n  ```\nAfter inner block\n```";
 
 test(
   "A sent code block holding an indented closing fence stays one block",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Indented fence", messages: ["first"] });
-    await aide.open(thread);
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Indented fence", messages: ["first"] });
+    await platy.open(thread);
     await screen.getByRole("textbox").tap();
 
     await browser.evaluate((text) => {

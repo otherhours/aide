@@ -1,12 +1,12 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@platy/shared/graphemes";
 import * as Schema from "effect/Schema";
 
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListState,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 
 export const PullRequestListSort = Schema.Literals([
   "ready",
@@ -67,7 +67,7 @@ export const PullRequestListPreferencesSchema = Schema.Struct({
 const decodePullRequestListPreferences = Schema.decodeUnknownOption(
   PullRequestListPreferencesSchema,
 );
-const PULL_REQUEST_LIST_PREFERENCES_STORAGE_KEY = "aide.pullRequests.preferences";
+const PULL_REQUEST_LIST_PREFERENCES_STORAGE_KEY = "platy.pullRequests.preferences";
 type PreferenceStorage = Pick<Storage, "getItem" | "setItem">;
 
 function resolvePreferenceStorage(

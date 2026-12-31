@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 declare global {
   interface Window {
@@ -12,9 +12,9 @@ declare global {
 test(
   "A removed unreadable image does not cancel sending the remaining image",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Screenshot work", messages: ["first"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Screenshot work", messages: ["first"] });
     await browser.addInitScript(() => {
       const read = Promise.withResolvers<void>();
       window.finishRemovedImageRead = read.resolve;
@@ -29,7 +29,7 @@ test(
       };
     });
 
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByText("first fixture turn complete", { exact: false }).waitFor();
     const composer = screen.getByRole("textbox");
     await composer.fill("What is in this screenshot?");

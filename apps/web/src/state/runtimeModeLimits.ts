@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderRuntimeModeLimit } from "@aide/contracts/server";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderRuntimeModeLimit } from "@platy/contracts/server";
 import { createContext } from "react";
 
 import { useEnvironmentQuery } from "./query";

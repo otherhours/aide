@@ -1,5 +1,5 @@
-import { markdownFlowLineLookup } from "@aide/shared/markdownChunks";
-import { markdownLinkDestinationScanner } from "@aide/shared/markdownLinks";
+import { markdownFlowLineLookup } from "@platy/shared/markdownChunks";
+import { markdownLinkDestinationScanner } from "@platy/shared/markdownLinks";
 import * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 import githubShortcodes from "emojibase-data/en/shortcodes/github.json" with { type: "json" };

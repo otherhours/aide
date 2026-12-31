@@ -1,6 +1,6 @@
-import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
-import type { RelayManagedEndpoint, RelayManagedEndpointProviderKind } from "@aide/contracts/relay";
-import { parseUrl } from "@aide/shared/url";
+import type { EnvironmentCloudLinkStateResult } from "@platy/contracts/environmentHttp";
+import type { RelayManagedEndpoint, RelayManagedEndpointProviderKind } from "@platy/contracts/relay";
+import { parseUrl } from "@platy/shared/url";
 
 // Require managed discovery: stale tunnel config after a publish-only switch causes endpoint_provider_not_managed.
 export function isManagedTunnelActive(

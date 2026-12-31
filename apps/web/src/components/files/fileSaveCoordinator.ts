@@ -1,4 +1,4 @@
-import type { AtomCommandResult } from "@aide/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@platy/client-runtime/state/runtime";
 
 export interface FileSaveCoordinatorOptions<A, E> {
   readonly debounceMs: number;

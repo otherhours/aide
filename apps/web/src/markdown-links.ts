@@ -1,17 +1,17 @@
-import { isLocalEditorFileUrl } from "@aide/contracts/editor";
-import type { FileLinkOpenTarget } from "@aide/contracts/settings";
-import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@aide/shared/path";
+import { isLocalEditorFileUrl } from "@platy/contracts/editor";
+import type { FileLinkOpenTarget } from "@platy/contracts/settings";
+import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@platy/shared/path";
 import {
   inlineCodeFilePathCandidate,
   isRelativeFilePath,
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   resolveMarkdownFileLink,
-} from "@aide/shared/markdownLinks";
-import { parseFileUrlHref, splitFilePathPosition } from "@aide/shared/fileLinks";
+} from "@platy/shared/markdownLinks";
+import { parseFileUrlHref, splitFilePathPosition } from "@platy/shared/fileLinks";
 
 import { formatWorkspaceRelativePath } from "./filePathDisplay";
-import { isTerminalLinkActivation } from "@aide/terminal-ghostty/links";
+import { isTerminalLinkActivation } from "@platy/terminal-ghostty/links";
 
 export interface MarkdownFileLinkMeta {
   filePath: string;

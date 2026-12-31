@@ -1,17 +1,17 @@
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@platy/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Committing on a new branch keeps the starting branch as its base",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("demo");
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
     await git("config", "user.name", "Scenario");
     await git("config", "user.email", "scenario@example.invalid");
@@ -20,24 +20,24 @@ test(
     await git("switch", "main");
 
     const input = { project, title: "Commit work", messages: ["Start"] };
-    const thread = await aide.thread({ ...input, model: "default" }).catch((error: unknown) => {
+    const thread = await platy.thread({ ...input, model: "default" }).catch((error: unknown) => {
       if (!String(error).includes("Model default is not advertised by provider devReplay.")) {
         throw error;
       }
-      return aide.thread(input);
+      return platy.thread(input);
     });
     await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) =>
         fs.writeFileString(`${project}/README.md`, "A local edit\n"),
       ),
     );
-    await aide.open(thread, { threadDetailsItems: { gitActions: true } });
+    await platy.open(thread, { threadDetailsItems: { gitActions: true } });
     await screen.getByRole("button", "Git action options").tap();
     await screen.getByRole("menuitem", "Commit", { exact: true }).tap();
     await screen.getByPlaceholder("Leave empty to auto-generate").fill("Add local notes");
 
     const shim = writeFakeCli({
-      directory: `${AIDE_HOME}/bin`,
+      directory: `${PLATY_HOME}/bin`,
       name: "git",
       source: `
         import { spawnSync } from "node:child_process";

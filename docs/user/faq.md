@@ -1,41 +1,41 @@
 # FAQ
 
-## Is aide a harness?
+## Is platy a harness?
 
-No. A harness turns an LLM into an agent (tools, execution loop, and results)—like Claude Code's Agent SDK or Codex App Server. aide drives those harnesses through one fast interface; it does not work without at least one installed agent.
+No. A harness turns an LLM into an agent (tools, execution loop, and results)—like Claude Code's Agent SDK or Codex App Server. platy drives those harnesses through one fast interface; it does not work without at least one installed agent.
 
 Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Kiro, Pi, Muse Code, fx, GitHub Copilot, or any [ACP agent](./providers-acp.md). See [Provider setup](./install.md#providers).
 
-## Why use aide instead of Claude Code or the Codex app?
+## Why use platy instead of Claude Code or the Codex app?
 
 - **Bring your own subscription**: Use Claude, Codex, and every other agent you already have installed in one place.
-- **Remote-first**: Run `aide up` on any box and drive it from anywhere.
+- **Remote-first**: Run `platy up` on any box and drive it from anywhere.
 - **Native mobile app**: Approve steps, review PRs, and steer threads from iOS and Android.
 - **Open source (MIT)**: Fork the source code under your own branding if you ever want something different.
 
-## Can I use aide with my Claude Code subscription?
+## Can I use platy with my Claude Code subscription?
 
 Yes.
 
-## How much does aide cost?
+## How much does platy cost?
 
 Nothing. You pay your own model/agent providers. remote relay is free for up to 3 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
 
-## Can I fork or redistribute aide?
+## Can I fork or redistribute platy?
 
 Yes, for the source code. The [MIT License](https://github.com/pingdotgg/t3code/blob/main/LICENSE) covers source code only—not T3 Code's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with T3 Tools, Inc. See [TRADEMARK.md](https://github.com/pingdotgg/t3code/blob/main/TRADEMARK.md).
 
 ## Why is my Claude 5-hour limit draining so fast?
 
-Since v0.1.7, Claude in aide drains your 5-hour limit at the same rate as Claude Code directly (an earlier Anthropic Agent SDK discrepancy has been resolved). If you still see it, [update aide](./updating.md) on the machine running your agents.
+Since v0.1.7, Claude in platy drains your 5-hour limit at the same rate as Claude Code directly (an earlier Anthropic Agent SDK discrepancy has been resolved). If you still see it, [update platy](./updating.md) on the machine running your agents.
 
-## How do I use aide remotely?
+## How do I use platy remotely?
 
-Your agents run wherever the aide server runs (desktop, server, or VPS). Run `aide up` on that machine and connect via remote relay, LAN, Tailscale, or [aide.invalid](https://aide.invalid). See [Remote access](./remote-access.md).
+Your agents run wherever the platy server runs (desktop, server, or VPS). Run `platy up` on that machine and connect via remote relay, LAN, Tailscale, or [platy.invalid](https://platy.invalid). See [Remote access](./remote-access.md).
 
-## How do I use aide on my phone?
+## How do I use platy on my phone?
 
-Install the [iOS](https://github.com/otherhours/aide) or [Android](https://github.com/otherhours/aide) app and connect it to your computer with remote relay or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+Install the [iOS](https://github.com/otherhours/platy) or [Android](https://github.com/otherhours/platy) app and connect it to your computer with remote relay or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
 
 ## Why does remote relay keep disconnecting?
 
@@ -43,25 +43,25 @@ Open **Settings → Environments**, select the machine, and choose **Details**�
 
 ## Will I get banned for using my subscription?
 
-No. aide stays within the TOS of Claude Code, Codex, Google Antigravity, Grok Build, and official ACP bindings.
+No. platy stays within the TOS of Claude Code, Codex, Google Antigravity, Grok Build, and official ACP bindings.
 
 ## Can I add a bunch of accounts for one provider?
 
-aide intentionally does not include an automatic multi-account switcher to avoid risking provider TOS bans. Adding a separate work/personal account is supported ([Codex](./providers-codex.md#use-multiple-accounts), [Claude](./providers-claude.md#multiple-accounts-and-presets)). For larger pools managed externally (e.g. via [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)), aide can display pooled limits under Usage ([Connect a hub](./usage.md#connect-a-cliproxyapi-hub)).
+platy intentionally does not include an automatic multi-account switcher to avoid risking provider TOS bans. Adding a separate work/personal account is supported ([Codex](./providers-codex.md#use-multiple-accounts), [Claude](./providers-claude.md#multiple-accounts-and-presets)). For larger pools managed externally (e.g. via [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)), platy can display pooled limits under Usage ([Connect a hub](./usage.md#connect-a-cliproxyapi-hub)).
 
 ## Can I use an API key or OpenRouter instead of a subscription?
 
 Yes. Add another provider instance in **Settings → Providers** with its own environment variables and endpoint (your subscription setup stays untouched). See [OpenRouter for Claude](./providers-claude.md#openrouter-and-local-routers) and [Providers](./install.md#providers).
 
-## Does aide support local models?
+## Does platy support local models?
 
-No. aide focuses on frontier coding agents.
+No. platy focuses on frontier coding agents.
 
-## Does my code go to aide servers?
+## Does my code go to platy servers?
 
-No. Code and prompts go directly from your machine to your chosen provider. With remote relay, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); aide's relay coordinates the link without proxying your HTTP/WebSocket sessions.
+No. Code and prompts go directly from your machine to your chosen provider. With remote relay, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); platy's relay coordinates the link without proxying your HTTP/WebSocket sessions.
 
-By default, aide sends usage events with hashed IDs, provider and model names, token counts and timings. A custom model name is replaced by a label. Connection diagnostics are also on. Choose **Off**, **Minimal** or **Full** in **Settings → General → Privacy & telemetry** in the web or desktop app, or set `AIDE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` on the host. The mobile app's own crash reports and connection traces have separate switches in **Settings → About aide → Diagnostics**. See [Product usage data](./telemetry.md).
+By default, platy sends usage events with hashed IDs, provider and model names, token counts and timings. A custom model name is replaced by a label. Connection diagnostics are also on. Choose **Off**, **Minimal** or **Full** in **Settings → General → Privacy & telemetry** in the web or desktop app, or set `PLATY_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` on the host. The mobile app's own crash reports and connection traces have separate switches in **Settings → About platy → Diagnostics**. See [Product usage data](./telemetry.md).
 
 ## Worktrees are eating my disk. How do I clean them up?
 
@@ -73,7 +73,7 @@ Yes—on-device speech on iOS, Android, and macOS 26+ desktop, or via a paired e
 
 ## Does it work on Windows, Mac, and Linux?
 
-Yes, all three (desktop app and CLI). Note: there is no standalone `aide` binary for Intel Macs (use the desktop app there), and Windows users can also run agents inside WSL. See [Install](./install.md).
+Yes, all three (desktop app and CLI). Note: there is no standalone `platy` binary for Intel Macs (use the desktop app there), and Windows users can also run agents inside WSL. See [Install](./install.md).
 
 ## Why is my provider not showing up?
 

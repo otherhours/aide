@@ -1,7 +1,7 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect has no free-space query.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@platy/contracts/baseSchemas";
 import {
   type HostDiskSnapshot,
   type HostPressure,
@@ -12,10 +12,10 @@ import {
   CALM_HOST_PRESSURE,
   HOST_PRESSURE_KINDS,
   hostPressureRanking,
-} from "@aide/contracts/resourceTelemetry";
-import * as AgentScope from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { windowsPowerShellPath } from "@aide/shared/windowsSystem";
+} from "@platy/contracts/resourceTelemetry";
+import * as AgentScope from "@platy/shared/AgentScope";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { windowsPowerShellPath } from "@platy/shared/windowsSystem";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -47,7 +47,7 @@ export class HostResources extends Context.Service<
     /** The latest pressure, sampling once when nobody listens. */
     readonly readPressure: Effect.Effect<HostPressure>;
   }
->()("aide/resourceTelemetry/HostResources") {}
+>()("platy/resourceTelemetry/HostResources") {}
 
 interface HostCpuSample {
   readonly times: {
@@ -73,7 +73,7 @@ export const HostSystemProbes = Context.Reference<{
   readonly freemem: () => number;
   readonly loadavg: () => ReadonlyArray<number>;
   readonly availableParallelism: () => number;
-}>("aide/resourceTelemetry/HostResources/HostSystemProbes", {
+}>("platy/resourceTelemetry/HostResources/HostSystemProbes", {
   defaultValue: () => ({
     statfs: (path) => NodeFSP.statfs(path),
     realpath: (path) => NodeFSP.realpath(path),
@@ -251,7 +251,7 @@ const cpuPsiLevel = (previous: HostPressureLevel, cpuSome: number) =>
 
 /**
  * Waiting work counts as CPU overload only while the CPUs are nearly all busy, with the same
- * hysteresis. Load also counts disk waits, and host PSI also counts a cgroup outside aide held at
+ * hysteresis. Load also counts disk waits, and host PSI also counts a cgroup outside platy held at
  * its own cpu.max.
  */
 function whileCpusBusy(
@@ -274,7 +274,7 @@ function diskLevel(previous: HostPressureLevel, free: number, total: number): Ho
 
 /**
  * `full` means every task waited. The agents slice is throttled first, so it gets looser
- * thresholds. Host PSI also rises for a cgroup outside aide stalled at its own limit, so it counts
+ * thresholds. Host PSI also rises for a cgroup outside platy stalled at its own limit, so it counts
  * only while memory is short. An unreadable kind keeps its level.
  */
 export function nextPressureLevels(
@@ -378,7 +378,7 @@ const MAX_IN_FLIGHT_OPTIONAL_PROBES = 1;
 export interface DiscoveredMount {
   readonly mount: string;
   readonly label?: string;
-  readonly isAideStorage: boolean;
+  readonly isPlatyStorage: boolean;
   readonly isWslDrive?: boolean;
 }
 
@@ -459,12 +459,12 @@ const prefersMountCandidate = (
 
 /**
  * Local storage mounts from Linux `/proc/self/mountinfo`, deduplicated across bind mounts and
- * btrfs subvolumes. Matches `aideDirs` before deduplicating so a bind mount such as
- * `~/.aide -> /work/.aide` maps back to `/work`.
+ * btrfs subvolumes. Matches `platyDirs` before deduplicating so a bind mount such as
+ * `~/.platy -> /work/.platy` maps back to `/work`.
  */
 export function parseLinuxMounts(
   mountInfo: string,
-  aideDirs: ReadonlyArray<string>,
+  platyDirs: ReadonlyArray<string>,
 ): ReadonlyArray<DiscoveredMount> {
   interface RawLinuxMount {
     readonly mount: string;
@@ -506,14 +506,14 @@ export function parseLinuxMounts(
   }
   const visible = [...visibleByMount.values()];
 
-  const aideKeys = new Set<string>();
-  for (const dir of aideDirs) {
+  const platyKeys = new Set<string>();
+  for (const dir of platyDirs) {
     let deepest: RawLinuxMount | null = null;
     for (const entry of visible) {
       if (!posixPathContains(entry.mount, dir)) continue;
       if (deepest === null || entry.mount.length > deepest.mount.length) deepest = entry;
     }
-    if (deepest !== null) aideKeys.add(deepest.key);
+    if (deepest !== null) platyKeys.add(deepest.key);
   }
 
   const kept = new Map<string, RawLinuxMount>();
@@ -521,9 +521,9 @@ export function parseLinuxMounts(
     if (!LINUX_STORAGE_FS_TYPES.has(entry.fsType) && !entry.isWslDrive) continue;
     if (/^\/dev\/(?:loop|zram|ram|sr)\d*/.test(entry.source)) continue;
     if (entry.options.includes("ro") && entry.mount !== "/") continue;
-    const isAide = aideKeys.has(entry.key);
+    const isPlaty = platyKeys.has(entry.key);
     if (
-      !isAide &&
+      !isPlaty &&
       !posixPathContains("/run/media", entry.mount) &&
       LINUX_IGNORED_MOUNT_PREFIXES.some((prefix) => posixPathContains(prefix, entry.mount))
     ) {
@@ -537,7 +537,7 @@ export function parseLinuxMounts(
 
   return [...kept.values()].map((entry) => ({
     mount: entry.mount,
-    isAideStorage: aideKeys.has(entry.key),
+    isPlatyStorage: platyKeys.has(entry.key),
     ...(entry.isWslDrive ? { isWslDrive: true } : {}),
   }));
 }
@@ -556,7 +556,7 @@ const darwinMountDedupKey = (device: string, fsType: string) => {
  */
 export function parseDarwinMounts(
   output: string,
-  aideDirs: ReadonlyArray<string>,
+  platyDirs: ReadonlyArray<string>,
 ): ReadonlyArray<DiscoveredMount> {
   interface RawDarwinMount {
     readonly device: string;
@@ -584,14 +584,14 @@ export function parseDarwinMounts(
     });
   }
 
-  const aideKeys = new Set<string>();
-  for (const dir of aideDirs) {
+  const platyKeys = new Set<string>();
+  for (const dir of platyDirs) {
     let deepest: RawDarwinMount | null = null;
     for (const entry of parsed) {
       if (!posixPathContains(entry.mount, dir)) continue;
       if (deepest === null || entry.mount.length > deepest.mount.length) deepest = entry;
     }
-    if (deepest !== null) aideKeys.add(deepest.key);
+    if (deepest !== null) platyKeys.add(deepest.key);
   }
 
   const kept = new Map<string, RawDarwinMount>();
@@ -600,8 +600,8 @@ export function parseDarwinMounts(
     if (!entry.flags.has("local")) continue;
     if (entry.flags.has("nobrowse")) continue;
     if (entry.flags.has("read-only") && entry.mount !== "/") continue;
-    const isAide = aideKeys.has(entry.key);
-    if (entry.mount !== "/" && !entry.mount.startsWith("/Volumes/") && !isAide) continue;
+    const isPlaty = platyKeys.has(entry.key);
+    if (entry.mount !== "/" && !entry.mount.startsWith("/Volumes/") && !isPlaty) continue;
     const existing = kept.get(entry.key);
     if (
       existing === undefined ||
@@ -618,7 +618,7 @@ export function parseDarwinMounts(
     return {
       mount: entry.mount,
       ...(volumeName ? { label: volumeName } : {}),
-      isAideStorage: aideKeys.has(entry.key),
+      isPlatyStorage: platyKeys.has(entry.key),
     };
   });
 }
@@ -627,12 +627,12 @@ const windowsDriveLetter = (path: string) => /^([A-Za-z]):/.exec(path.trim())?.[
 
 function buildWindowsMounts(
   drives: ReadonlyArray<WindowsFixedDrive>,
-  aideDirs: ReadonlyArray<string>,
+  platyDirs: ReadonlyArray<string>,
 ): ReadonlyArray<DiscoveredMount> {
-  const aideLetters = new Set<string>();
-  for (const dir of aideDirs) {
+  const platyLetters = new Set<string>();
+  for (const dir of platyDirs) {
     const letter = windowsDriveLetter(dir);
-    if (letter) aideLetters.add(letter);
+    if (letter) platyLetters.add(letter);
   }
   const kept = new Map<string, DiscoveredMount>();
   for (const drive of drives) {
@@ -644,7 +644,7 @@ function buildWindowsMounts(
     kept.set(letter, {
       mount: `${letter}:\\`,
       ...(rawLabel ? { label: rawLabel } : {}),
-      isAideStorage: aideLetters.has(letter),
+      isPlatyStorage: platyLetters.has(letter),
     });
   }
   return [...kept.values()];
@@ -653,7 +653,7 @@ function buildWindowsMounts(
 /** Local fixed drives from PowerShell `[System.IO.DriveInfo]::GetDrives()` TSV output. */
 function parseWindowsDrives(
   output: string,
-  aideDirs: ReadonlyArray<string>,
+  platyDirs: ReadonlyArray<string>,
 ): ReadonlyArray<DiscoveredMount> {
   const drives: Array<WindowsFixedDrive> = [];
   for (const rawLine of output.split(/\r?\n/)) {
@@ -663,7 +663,7 @@ function parseWindowsDrives(
     const label = tab === -1 ? "" : rawLine.slice(tab + 1).trim();
     drives.push({ mount, label });
   }
-  return buildWindowsMounts(drives, aideDirs);
+  return buildWindowsMounts(drives, platyDirs);
 }
 
 function cgroupNumber(text: string, pattern: RegExp): number | null {
@@ -789,7 +789,7 @@ const make = Effect.fn("makeHostResources")(function* () {
   });
 
   // libuv cannot cancel started `statfs`/`realpath` calls; keep separate bounded budgets for primary
-  // aide storage (2) and optional discovery (1) so total probes stay below libuv's 4-worker default.
+  // platy storage (2) and optional discovery (1) so total probes stay below libuv's 4-worker default.
   type StatfsResult = {
     readonly blocks: number;
     readonly bsize: number;
@@ -884,12 +884,12 @@ const make = Effect.fn("makeHostResources")(function* () {
     );
   };
 
-  const aideDiskDirs = [...new Set([config.baseDir, config.worktreesDir])];
+  const platyDiskDirs = [...new Set([config.baseDir, config.worktreesDir])];
 
   // The volume under the most pressure decides, so a severe small volume is not hidden by a larger one.
   const diskSpace = Effect.gen(function* () {
     const previous = (yield* Ref.get(levels)).disk;
-    const volumes = yield* Effect.forEach(aideDiskDirs, (dir) => readDiskSpace(dir), {
+    const volumes = yield* Effect.forEach(platyDiskDirs, (dir) => readDiskSpace(dir), {
       concurrency: MAX_IN_FLIGHT_PRIMARY_PROBES,
     });
     return pickWorstDiskSpace(previous, volumes);
@@ -897,7 +897,7 @@ const make = Effect.fn("makeHostResources")(function* () {
 
   const resolvedStorageDirs = new Map<string, string>();
 
-  // Resolve symlinked storage dirs (e.g. `~/.aide -> /work/.aide`) once per discovery TTL before matching mounts.
+  // Resolve symlinked storage dirs (e.g. `~/.platy -> /work/.platy`) once per discovery TTL before matching mounts.
   const resolveStorageDir = (directory: string) =>
     Effect.promise<string | null>(() => {
       if (
@@ -928,7 +928,7 @@ const make = Effect.fn("makeHostResources")(function* () {
     );
 
   const discoverSubprocessMounts = Effect.fn("HostResources.discoverMounts")(function* () {
-    const resolvedDirs = yield* Effect.forEach(aideDiskDirs, resolveStorageDir, { concurrency: 1 });
+    const resolvedDirs = yield* Effect.forEach(platyDiskDirs, resolveStorageDir, { concurrency: 1 });
     if (platform === "darwin") {
       const output = yield* spawner
         .string(ChildProcess.make("/sbin/mount", [], { stdin: "ignore", stderr: "ignore" }))
@@ -981,7 +981,7 @@ const make = Effect.fn("makeHostResources")(function* () {
   const discoverMounts = Effect.gen(function* () {
     if (platform === "linux") {
       // Read Linux mountinfo fresh so unmounted drives disappear immediately instead of probing their parent.
-      const resolvedDirs = yield* Effect.forEach(aideDiskDirs, resolveStorageDir, {
+      const resolvedDirs = yield* Effect.forEach(platyDiskDirs, resolveStorageDir, {
         concurrency: 1,
       });
       return parseLinuxMounts(yield* readFile("/proc/self/mountinfo"), resolvedDirs);
@@ -994,21 +994,21 @@ const make = Effect.fn("makeHostResources")(function* () {
 
   const sampleDisks = Effect.gen(function* () {
     const previous = (yield* Ref.get(levels)).disk;
-    const primaryStats = yield* Effect.forEach(aideDiskDirs, (dir) => readDiskSpace(dir), {
+    const primaryStats = yield* Effect.forEach(platyDiskDirs, (dir) => readDiskSpace(dir), {
       concurrency: MAX_IN_FLIGHT_PRIMARY_PROBES,
     });
     const disk = pickWorstDiskSpace(previous, primaryStats);
     const statsByPath = new Map(
-      aideDiskDirs.map((dir, index) => [dir, primaryStats[index] ?? null]),
+      platyDiskDirs.map((dir, index) => [dir, primaryStats[index] ?? null]),
     );
     let mounts: ReadonlyArray<DiscoveredMount> = [];
-    // Reserve primary slots strictly for `aideDiskDirs`; run all optional discovery and mount probes
-    // (aide-first) under one shared deadline so slow drives never starve pressure checks or the 5 s RPC.
+    // Reserve primary slots strictly for `platyDiskDirs`; run all optional discovery and mount probes
+    // (platy-first) under one shared deadline so slow drives never starve pressure checks or the 5 s RPC.
     yield* Effect.gen(function* () {
       const discovered = yield* discoverMounts;
       mounts = [
-        ...discovered.filter((entry) => entry.isAideStorage),
-        ...discovered.filter((entry) => !entry.isAideStorage),
+        ...discovered.filter((entry) => entry.isPlatyStorage),
+        ...discovered.filter((entry) => !entry.isPlatyStorage),
       ].slice(0, MAX_REPORTED_DISKS);
       const optionalMounts = mounts
         .filter((entry) => !statsByPath.has(entry.mount))
@@ -1035,13 +1035,13 @@ const make = Effect.fn("makeHostResources")(function* () {
         ...(entry.label ? { label: entry.label } : {}),
         freeBytes: stats.free,
         totalBytes: stats.total,
-        ...(entry.isAideStorage ? { isAideStorage: true } : {}),
+        ...(entry.isPlatyStorage ? { isPlatyStorage: true } : {}),
         ...(entry.isWslDrive ? { isWslDrive: true } : {}),
       });
     }
     disks.sort((left, right) => {
-      const aideDelta = Number(right.isAideStorage === true) - Number(left.isAideStorage === true);
-      if (aideDelta !== 0) return aideDelta;
+      const platyDelta = Number(right.isPlatyStorage === true) - Number(left.isPlatyStorage === true);
+      if (platyDelta !== 0) return platyDelta;
       if (right.totalBytes !== left.totalBytes) return right.totalBytes - left.totalBytes;
       return left.mount.localeCompare(right.mount);
     });
@@ -1131,7 +1131,7 @@ const make = Effect.fn("makeHostResources")(function* () {
         ? probes.loadavg()[0]! / Math.max(1, probes.availableParallelism())
         : null;
     const previous = yield* Ref.get(levels);
-    // Host PSI also counts tasks a cgroup outside aide holds back at its own cpu.max, so a level it
+    // Host PSI also counts tasks a cgroup outside platy holds back at its own cpu.max, so a level it
     // would raise is checked against the CPUs and the quotas the server itself has.
     const cgroup =
       cpuSome !== null && cpuPsiLevel(previous.cpu, cpuSome) !== "none"

@@ -2,13 +2,13 @@ import {
   markedTextEnglish,
   type MarkedText,
   thrownErrorMessage,
-} from "@aide/client-runtime/errors";
-import type { AuthBrowserSessionResult, AuthSessionState } from "@aide/contracts/auth";
+} from "@platy/client-runtime/errors";
+import type { AuthBrowserSessionResult, AuthSessionState } from "@platy/contracts/auth";
 import {
   EnvironmentHttpCommonError,
   type EnvironmentHttpCommonError as EnvironmentHttpCommonErrorType,
-} from "@aide/contracts/environmentHttp";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aide/contracts/ipc";
+} from "@platy/contracts/environmentHttp";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@platy/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as HttpClientError from "effect/http/HttpClientError";
@@ -16,7 +16,7 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import {
   getPairingTokenFromUrl,
   stripPairingTokenFromUrl as stripPairingTokenUrl,
-} from "@aide/shared/remote";
+} from "@platy/shared/remote";
 
 import { PrimaryEnvironmentHttpClient } from "./httpClient";
 import { readDesktopPrimaryBearerToken } from "./desktopAuth";

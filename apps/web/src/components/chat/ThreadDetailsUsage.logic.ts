@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import type {
   ServerProviderUsageLimits,
   UsageLimitSourceSnapshots,
-} from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   collectLimitAccounts,
   collectLimitPools,
@@ -14,8 +14,8 @@ import {
   instanceHubs,
   sortUsageWindows,
   type LimitPoolWindow,
-} from "@aide/shared/usageLimits";
-import { limitsNotice } from "@aide/shared/usageLimitsCopy";
+} from "@platy/shared/usageLimits";
+import { limitsNotice } from "@platy/shared/usageLimitsCopy";
 
 export type ThreadDetailsLimits =
   | { readonly kind: "instance"; readonly limits: ServerProviderUsageLimits }

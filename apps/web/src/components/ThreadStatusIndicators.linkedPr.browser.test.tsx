@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import { expect, it, vi } from "vite-plus/test";
 
 import { render } from "../../test/render";

@@ -1,19 +1,19 @@
-import type { GuestMessageId } from "@aide/contracts/baseSchemas";
+import type { GuestMessageId } from "@platy/contracts/baseSchemas";
 import type {
   GuestMessageAttribution,
   OrchestrationMessageContext,
-} from "@aide/contracts/composerContext";
+} from "@platy/contracts/composerContext";
 import {
   GUEST_PENDING_ATTACHMENT_BYTES_LIMIT,
   GUEST_PENDING_MESSAGE_LIMIT,
   GUEST_RESOLVED_MESSAGE_LIMIT,
   type ThreadGuestMessage,
   type ThreadGuestShare,
-} from "@aide/contracts/guestShare";
+} from "@platy/contracts/guestShare";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2ServerCommand,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 

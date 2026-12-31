@@ -2,13 +2,13 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 const DRAFT = "Fix login";
 const CORRECTED = "Fix logout";
@@ -47,15 +47,15 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "Regenerating a thread title uses the replacement after an ACP agent clears its draft",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo", { "title-agent.mjs": ACP });
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("demo", { "title-agent.mjs": ACP });
     const instanceId = ProviderInstanceId.make("scenario-title-agent");
-    const settingsPath = NodePath.join(AIDE_HOME, "userdata/settings.json");
+    const settingsPath = NodePath.join(PLATY_HOME, "userdata/settings.json");
     const originalSettings = await NodeFSP.readFile(settingsPath, "utf8");
     try {
       await runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(PLATY_HOME, app.baseUrl ?? "");
           yield* client["server.updateSettings"]({
             patch: {},
             providerInstanceMutation: {
@@ -94,12 +94,12 @@ test(
         }).pipe(Effect.scoped),
       );
 
-      const thread = await aide.thread({
+      const thread = await platy.thread({
         project,
         title: "Earlier work",
         messages: ["Fix the bug that happens when signing out."],
       });
-      await aide.open(thread);
+      await platy.open(thread);
       await screen.getByRole("button", "Thread actions for Earlier work").tap();
       await screen.getByRole("menuitem", "Regenerate title").tap();
       await screen.getByRole("button", /^Thread actions for Fix (?:login|logout)$/).waitFor();

@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@platy/provider-core/server/snapshotProbe";
 import * as Function from "effect/Function";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -27,18 +27,18 @@ import {
   type ModelCapabilities,
   type ProviderOptionDescriptor,
   PREFERRED_DEFAULT_CODEX_MODELS,
-} from "@aide/contracts/model";
-import { RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/model";
+import { RuntimeMode } from "@platy/contracts/providerPolicy";
 import type {
   ServerProvider,
   ServerProviderState,
   ServerProviderModel,
   ServerProviderSkill,
-} from "@aide/contracts/server";
-import { type CodexSettings, ServerSettingsError } from "@aide/contracts/settings";
+} from "@platy/contracts/server";
+import { type CodexSettings, ServerSettingsError } from "@platy/contracts/settings";
 
-import { codexModelFamily, createModelCapabilities } from "@aide/shared/model";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import { codexModelFamily, createModelCapabilities } from "@platy/shared/model";
+import { resolveSpawnCommand } from "@platy/shared/shell";
 import {
   codexAppServerArgs,
   codexUsesStrictConfig,
@@ -52,16 +52,16 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@aide/provider-core/server/snapshotProbe";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { makeUnavailableUsageLimits } from "@aide/provider-core/server/usageLimits";
+} from "@platy/provider-core/server/snapshotProbe";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import { makeUnavailableUsageLimits } from "@platy/provider-core/server/usageLimits";
 import {
   codexRateLimitsFailureMessage,
   codexRateLimitsToLimits,
   type CodexRateLimitSnapshot,
   type CodexResetCreditsSummary,
 } from "./codexUsageLimits.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import packageJson from "../../package.json" with { type: "json" };
 const isCodexAppServerSpawnError = Schema.is(CodexErrors.CodexAppServerSpawnError);
 
@@ -144,7 +144,7 @@ const CODEX_APP_SERVER_PROBE_FORCE_KILL_AFTER = "2 seconds" as const;
 const CODEX_CATALOG_REFRESH_TIMEOUT_MS = 3_000;
 const CODEX_CONFIG_PROBE_TIMEOUT_MS = 3_000;
 const CODEX_CATALOG_REFRESH_POLL = "100 millis" as const;
-const CODEX_CLIENT_NAME = "aide";
+const CODEX_CLIENT_NAME = "platy";
 // Handshake plus account/models/skills requests can exceed the shared 10s probe budget.
 const CODEX_AUTH_PROBE_TIMEOUT_MS = 20_000;
 const CODEX_DISCOVERY_MARGIN_MS = 250;
@@ -170,7 +170,7 @@ export interface CodexAppServerProviderSnapshot {
   readonly models: ReadonlyArray<ServerProviderModel> | undefined;
   readonly reasoningEffort?: string | undefined;
   readonly serviceTier?: string | undefined;
-  /** Undefined when `config/read` failed, so aide cannot know Codex's default program. */
+  /** Undefined when `config/read` failed, so platy cannot know Codex's default program. */
   readonly daybreakEnabled?: boolean | undefined;
   readonly cyberAccessProgramsUnavailable?: boolean | undefined;
   readonly skills: ReadonlyArray<ServerProviderSkill>;
@@ -1212,7 +1212,7 @@ const makePendingCodexProvider = Effect.fn("CodexProvider.makePendingCodexProvid
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Codex is disabled in aide settings.",
+        message: "Codex is disabled in platy settings.",
       },
     });
   }
@@ -1315,7 +1315,7 @@ export const checkCodexProviderStatus = Effect.fn("checkCodexProviderStatus")(fu
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Codex is disabled in aide settings.",
+        message: "Codex is disabled in platy settings.",
       },
     });
   }

@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "holding the stash shortcut keeps the prompt saved",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
-    await aide.open();
+  async ({ platy, app, screen, browser }) => {
+    await platy.project("demo");
+    await platy.open();
 
     const composer = screen.getByRole("textbox");
     await composer.fill("Save for later");

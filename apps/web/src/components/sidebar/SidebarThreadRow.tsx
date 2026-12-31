@@ -1,7 +1,7 @@
-import { formatModelSlugName } from "@aide/shared/model";
+import { formatModelSlugName } from "@platy/shared/model";
 import { useSharedThreadPullRequestBadge } from "~/state/pullRequests";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { asLaunchingThread } from "@aide/client-runtime/state/thread-inbox";
+import { asLaunchingThread } from "@platy/client-runtime/state/thread-inbox";
 import { ThreadHoverCard, ThreadHoverCardTrigger } from "../ThreadHoverCard";
 import { ThreadTerminalStatusButton } from "../ThreadStatusIndicators";
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
@@ -10,7 +10,7 @@ import { contextMenuSourceOf } from "../../contextMenuSource";
 import { requestCustomSnooze } from "../customSnoozeDialogStore";
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import { useDeadlinePassed } from "~/hooks/useDeadline";
-import { resolveThreadCurrentPullRequestLink } from "@aide/client-runtime/thread-pull-requests";
+import { resolveThreadCurrentPullRequestLink } from "@platy/client-runtime/thread-pull-requests";
 import { useDraggable } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -18,25 +18,25 @@ import {
   canSnooze,
   hasQueuedTurnStart,
   QUEUED_TURN_START_GRACE_MS,
-} from "@aide/client-runtime/state/thread-settled";
+} from "@platy/client-runtime/state/thread-settled";
 import {
   resolveSettledThreadTimestamp,
   resolveThreadActivityTimestamp,
-} from "@aide/client-runtime/state/thread-sort";
-import { type EnvironmentThreadSearchMatch } from "@aide/client-runtime/state/thread-search";
+} from "@platy/client-runtime/state/thread-sort";
+import { type EnvironmentThreadSearchMatch } from "@platy/client-runtime/state/thread-search";
 import {
   formatWorkingDurationLabel,
   resolveThreadProviderStack,
   workingDurationShownMs,
-} from "@aide/client-runtime/state/models";
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
-import { secondTick, toServerClock } from "@aide/client-runtime/clock";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind, ScopedThreadRef } from "@aide/contracts/environment";
-import type { ContextMenuSource } from "@aide/contracts/ipc";
+} from "@platy/client-runtime/state/models";
+import { scopeThreadRef, scopedThreadKey } from "@platy/client-runtime/environment";
+import { secondTick, toServerClock } from "@platy/client-runtime/clock";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@platy/contracts/environment";
+import type { ContextMenuSource } from "@platy/contracts/ipc";
 
-import type { TimestampFormat } from "@aide/contracts/settings";
+import type { TimestampFormat } from "@platy/contracts/settings";
 import {
   AlarmClockIcon,
   AlarmClockOffIcon,
@@ -87,10 +87,10 @@ import {
   useEnvironmentScope,
   useEnvironmentScopeDenied,
 } from "../../state/session";
-import { formatCompactRelativeTime } from "@aide/client-runtime/relative-time";
+import { formatCompactRelativeTime } from "@platy/client-runtime/relative-time";
 import { parseTimestampDate } from "../../timestampFormat";
 import type { SidebarThreadSummary } from "../../types";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
@@ -108,7 +108,7 @@ import {
   resolveThreadListRowStatus,
   shouldRecedeThreadListRow,
   type ThreadListStatus,
-} from "@aide/client-runtime/state/thread-status";
+} from "@platy/client-runtime/state/thread-status";
 import {
   animateSidebarLayoutChanges,
   resolveSidebarRowAccessibility,

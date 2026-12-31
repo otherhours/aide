@@ -1,5 +1,5 @@
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { SidebarProjectSortOrder } from "@aide/contracts/settings";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
+import type { SidebarProjectSortOrder } from "@platy/contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 

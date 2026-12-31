@@ -1,6 +1,6 @@
-import { Persistence } from "@aide/client-runtime/platform";
-import { EnvironmentQueryStore } from "@aide/client-runtime/state/query-persistence";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { Persistence } from "@platy/client-runtime/platform";
+import { EnvironmentQueryStore } from "@platy/client-runtime/state/query-persistence";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

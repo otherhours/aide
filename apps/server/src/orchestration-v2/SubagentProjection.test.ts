@@ -9,11 +9,11 @@ import {
   ProjectId,
   ProviderThreadId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind } from "@aide/contracts/issue";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2Run, OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/baseSchemas";
+import { IssueTrackerKind } from "@platy/contracts/issue";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationV2Run, OrchestrationV2AppThread } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import {
@@ -22,7 +22,7 @@ import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@aide/provider-core/server/subagentProjection";
+} from "@platy/provider-core/server/subagentProjection";
 import * as ProjectionStore from "./ProjectionStore.ts";
 
 const parentThreadId = ThreadId.make("thread:subagent-snoozed-parent");

@@ -5,11 +5,11 @@ import {
   ProviderThreadId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { McpAppRequestError } from "@aide/contracts/mcpApps";
-import type { OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/contracts/baseSchemas";
+import type { McpAppRequestError } from "@platy/contracts/mcpApps";
+import type { OrchestrationV2AppThread } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import { assert, describe, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -74,7 +74,7 @@ const appItem = makeTurnItem(threadId, itemId, now, {
   completedAt: null,
   toolName: "weather.get_weather",
   input: {},
-  output: { aideMcpApp: app },
+  output: { platyMcpApp: app },
 });
 
 const makeAdapter = (

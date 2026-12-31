@@ -1,10 +1,10 @@
-import { translatableError, thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { translatableError, thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   type DeviceHostSummary,
   type DevicePlatformAvailability,
   SshDeviceHostConfig,
-} from "@aide/contracts/device";
+} from "@platy/contracts/device";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 

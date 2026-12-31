@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@platy/contracts/environment";
 import {
   RelayAccessTokenType,
   RelayMobileClientId,
@@ -7,7 +7,7 @@ import {
   type RelayEnvironmentConnectResponse,
   type RelayEnvironmentStatusResponse,
   type RelayManagedEndpoint,
-} from "@aide/contracts/relay";
+} from "@platy/contracts/relay";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

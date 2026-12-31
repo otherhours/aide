@@ -2,9 +2,9 @@
 // device, before the event is queued. Ingest (`/v2/events`) keeps the same lists and drops what it
 // does not know, so a new event or property needs an entry in both before it is stored.
 
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { DESKTOP_RENDERER_GONE_REASONS } from "@aide/contracts/resourceTelemetry";
-import { CLIENT_LABS_SETTING_KEYS } from "@aide/contracts/settings";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
+import { DESKTOP_RENDERER_GONE_REASONS } from "@platy/contracts/resourceTelemetry";
+import { CLIENT_LABS_SETTING_KEYS } from "@platy/contracts/settings";
 
 import { TOOL_NAME_KEYS } from "./toolNames.ts";
 

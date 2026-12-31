@@ -3,9 +3,9 @@ import {
   RelayConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
-} from "@aide/client-runtime/connection";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { buildRemoteOpenUrl } from "@aide/contracts/editor";
+} from "@platy/client-runtime/connection";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { buildRemoteOpenUrl } from "@platy/contracts/editor";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 

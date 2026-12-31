@@ -1,12 +1,12 @@
-import type { ApplicationProjectEvent } from "@aide/contracts/applicationEvent";
-import { IsoDateTime, NonNegativeInt, ProjectId } from "@aide/contracts/baseSchemas";
-import { ThreadEnvMode } from "@aide/contracts/environment";
-import { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import { StoredProjectIcon, ProjectScript, ProjectTrackedFolders } from "@aide/contracts/project";
+import type { ApplicationProjectEvent } from "@platy/contracts/applicationEvent";
+import { IsoDateTime, NonNegativeInt, ProjectId } from "@platy/contracts/baseSchemas";
+import { ThreadEnvMode } from "@platy/contracts/environment";
+import { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
+import { StoredProjectIcon, ProjectScript, ProjectTrackedFolders } from "@platy/contracts/project";
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
-import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "@aide/shared/path";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
+import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "@platy/shared/path";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -106,7 +106,7 @@ export class ProjectStoreV2 extends Context.Service<
       readonly workspaceRoots?: ReadonlyArray<string>;
     }) => Effect.Effect<ReadonlyArray<OrchestrationProjectShell>, ProjectStoreV2Error>;
   }
->()("aide/orchestration-v2/ProjectStore/ProjectStoreV2") {}
+>()("platy/orchestration-v2/ProjectStore/ProjectStoreV2") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

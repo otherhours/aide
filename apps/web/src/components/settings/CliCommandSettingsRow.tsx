@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { msg, T, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -15,12 +15,12 @@ import { SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
 const FAILURE_TITLES = {
-  install: msg("Could not install aide"),
-  uninstall: msg("Could not remove aide"),
-  addToPath: msg("Could not add aide to PATH"),
+  install: msg("Could not install platy"),
+  uninstall: msg("Could not remove platy"),
+  addToPath: msg("Could not add platy to PATH"),
 } as const;
 
-/** The desktop `aide` command's state, and its actions with a toast on failure. */
+/** The desktop `platy` command's state, and its actions with a toast on failure. */
 export function useDesktopCliCommand() {
   const m = useMessages();
   const bridge = getDesktopCliCommandBridge();
@@ -63,22 +63,22 @@ export function CliCommandSettingsRow() {
   const installed = state.installedPath !== null;
   const description = state.shadowedBy
     ? resolve(
-        msg`Another aide at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use aide's.`,
+        msg`Another platy at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use platy's.`,
       )
     : state.wslDistro !== undefined
       ? !installed
         ? resolve(
-            msg`Run aide's CLI as \`aide\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
+            msg`Run platy's CLI as \`platy\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
           )
         : state.onPath
           ? resolve(
               msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}. Open a new WSL terminal to use it.`,
             )
           : resolve(
-              msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`aide\`.`,
+              msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`platy\`.`,
             )
       : !installed
-        ? resolve(msg("Run aide's CLI as `aide` from any terminal."))
+        ? resolve(msg("Run platy's CLI as `platy` from any terminal."))
         : state.onPath
           ? resolve(
               msg`Installed at ${{ path: state.installedPath }}. Open a new terminal to use it.`,
@@ -92,7 +92,7 @@ export function CliCommandSettingsRow() {
                   msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet.`,
                 )
               : resolve(
-                  msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`aide\`.`,
+                  msg`Installed at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`platy\`.`,
                 );
 
   return (
@@ -113,8 +113,8 @@ export function CliCommandSettingsRow() {
             onClick={() => run(installed ? "uninstall" : "install")}
           >
             {installed
-              ? resolve(msg({ context: "verb, uninstalls the aide command" })`Remove`)
-              : resolve(msg({ context: "verb, installs the aide command" })`Install`)}
+              ? resolve(msg({ context: "verb, uninstalls the platy command" })`Remove`)
+              : resolve(msg({ context: "verb, installs the platy command" })`Install`)}
           </Button>
         </div>
       }

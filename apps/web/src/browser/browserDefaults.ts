@@ -2,13 +2,13 @@ import {
   DEFAULT_BROWSER_PROFILE_ID,
   resolveBrowserProfiles,
   type BrowserProfile,
-} from "@aide/contracts/browserProfile";
-import type { DesktopPreviewTabDefaults } from "@aide/contracts/ipc";
+} from "@platy/contracts/browserProfile";
+import type { DesktopPreviewTabDefaults } from "@platy/contracts/ipc";
 import type {
   PreviewAppearancePreference,
   PreviewViewportSetting,
   PreviewZoomFactor,
-} from "@aide/contracts/preview";
+} from "@platy/contracts/preview";
 
 import {
   ensureClientSettingsHydrated,

@@ -1,9 +1,9 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   makeManualOnlyProviderMaintenanceCapabilities,
   makeProviderMaintenanceCapabilities,
-} from "@aide/provider-core/server/maintenanceResolver";
+} from "@platy/provider-core/server/maintenanceResolver";
 import { assert, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -79,7 +79,7 @@ it.effect("waits while another server on the machine replaces the installation i
     const fileSystem = yield* FileSystem.FileSystem;
     // The lock files another server process would see.
     const marker = fileInstallingMarker(
-      yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-installing-" }),
+      yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-installing-" }),
     );
     const otherServer = ProviderInstallationGate.make(marker);
     const thisServer = ProviderInstallationGate.make(marker);

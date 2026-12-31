@@ -2,9 +2,9 @@ import type {
   AtomCommand,
   AtomCommandOptions,
   AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";

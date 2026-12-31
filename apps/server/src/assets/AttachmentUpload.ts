@@ -5,9 +5,9 @@ import {
   ATTACHMENT_UPLOAD_URL_TTL_MS,
   AttachmentUploadSigningKeyError,
   type AttachmentCreateUploadUrlInput,
-} from "@aide/contracts/assets";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aide/contracts/chatAttachment";
-import { isSvgAttachment } from "@aide/shared/image";
+} from "@platy/contracts/assets";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@platy/contracts/chatAttachment";
+import { isSvgAttachment } from "@platy/shared/image";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -148,7 +148,7 @@ export const validateAttachmentUploadToken = Effect.fn("AttachmentUpload.validat
 const LARGE_UPLOAD_FREE_SPACE_RESERVE_BYTES = 1024 * 1024 * 1024;
 
 export const FreeDiskBytes = Context.Reference<(directory: string) => Effect.Effect<number>>(
-  "aide/assets/AttachmentUpload/FreeDiskBytes",
+  "platy/assets/AttachmentUpload/FreeDiskBytes",
   {
     defaultValue: () => (directory) =>
       Effect.promise(() =>

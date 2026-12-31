@@ -1,6 +1,6 @@
-import { NodeId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { toolOutputImages } from "@aide/shared/toolOutput";
+import { NodeId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
+import { toolOutputImages } from "@platy/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -79,7 +79,7 @@ describe("stripUnservedToolOutputImageBytes", () => {
     const mcpImage = { type: "image", data: PADDED_BASE64, mimeType: "image/jpeg" };
     const item = toolItem(
       { content: [{ type: "text", text: "captured" }, claudeImage, mcpImage] },
-      "mcp__aide__device_screenshot",
+      "mcp__platy__device_screenshot",
     );
 
     const stripped = stripUnservedToolOutputImageBytes(item);
@@ -95,7 +95,7 @@ describe("stripUnservedToolOutputImageBytes", () => {
     const panelImage = { type: "image", mimeType: "image/png", data: PNG_BASE64 };
     const item = toolItem(
       {
-        aideMcpApp: {
+        platyMcpApp: {
           attachmentId: "mcp-app-html",
           server: "grafana",
           tool: "get_panel_image",

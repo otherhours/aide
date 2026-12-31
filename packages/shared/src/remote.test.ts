@@ -31,7 +31,7 @@ describe("remote", () => {
     expect(
       resolveRemotePairingTarget({
         pairingUrl:
-          "https://aide.invalid/pair?host=https%3A%2F%2Fdesktop.tailnet.ts.net%3A44342%2F#token=pairing-token",
+          "https://platy.invalid/pair?host=https%3A%2F%2Fdesktop.tailnet.ts.net%3A44342%2F#token=pairing-token",
       }),
     ).toEqual({
       credential: "pairing-token",
@@ -69,13 +69,13 @@ describe("remote", () => {
   it("round-trips pairing urls through app links on every channel scheme", () => {
     const pairingUrl = "https://vps.example.com/pair#token=ABC123";
     const appLink = buildPairingAppLink(pairingUrl);
-    expect(appLink.startsWith("aide://pair?")).toBe(true);
+    expect(appLink.startsWith("platy://pair?")).toBe(true);
     expect(readPairingAppLink(appLink)).toBe(pairingUrl);
-    expect(readPairingAppLink(appLink.replace("aide:", "aide-dev:"))).toBe(pairingUrl);
-    expect(readPairingAppLink("aide://pair")).toBeNull();
+    expect(readPairingAppLink(appLink.replace("platy:", "platy-dev:"))).toBe(pairingUrl);
+    expect(readPairingAppLink("platy://pair")).toBeNull();
     expect(readPairingAppLink(appLink.replace("//pair?", "//pair/other?"))).toBeNull();
     expect(
-      readPairingAppLink(`aide://threads?pairingUrl=${encodeURIComponent(pairingUrl)}`),
+      readPairingAppLink(`platy://threads?pairingUrl=${encodeURIComponent(pairingUrl)}`),
     ).toBeNull();
     expect(
       readPairingAppLink(`https://pair?pairingUrl=${encodeURIComponent(pairingUrl)}`),

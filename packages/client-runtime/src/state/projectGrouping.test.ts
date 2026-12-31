@@ -1,7 +1,7 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import { mSource, type M } from "gt-i18n";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -75,16 +75,16 @@ describe("load balancing shared project machines", () => {
   });
 });
 const repositoryIdentity = {
-  canonicalKey: "github.com/otherhours/aide",
+  canonicalKey: "github.com/otherhours/platy",
   locator: {
     source: "git-remote" as const,
     remoteName: "upstream",
-    remoteUrl: "https://github.com/otherhours/aide.git",
+    remoteUrl: "https://github.com/otherhours/platy.git",
   },
   provider: SourceControlProviderKind.make("github"),
   owner: "otherhours",
-  name: "aide",
-  displayName: "aide",
+  name: "platy",
+  displayName: "platy",
 };
 
 function makeProject(
@@ -211,18 +211,18 @@ describe("buildProjectGroups", () => {
 
   it("preserves every physical clone as a selectable member in repository modes", () => {
     const projects = [
-      makeProject("aide", "/work/aide"),
-      makeProject("aide-2", "/work/aide-2"),
-      makeProject("aide-3", "/work/aide-3"),
+      makeProject("platy", "/work/platy"),
+      makeProject("platy-2", "/work/platy-2"),
+      makeProject("platy-3", "/work/platy-3"),
     ];
 
     for (const mode of ["repository", "repository_path"] as const) {
       const groups = buildProjectGroups({ projects, settings: settings(mode) });
       expect(groups).toHaveLength(1);
       expect(groups[0]?.members.map((member) => member.project.id)).toEqual([
-        "aide",
-        "aide-2",
-        "aide-3",
+        "platy",
+        "platy-2",
+        "platy-3",
       ]);
       expect(groups[0]?.memberProjectRefs).toHaveLength(3);
     }
@@ -351,13 +351,13 @@ describe("buildProjectGroups", () => {
       settings: settings("repository_path"),
     });
     expect(groups.map((group) => group.key)).toEqual([
-      "github.com/otherhours/aide",
-      "github.com/otherhours/aide::apps/web",
-      "github.com/otherhours/aide::apps/api",
+      "github.com/otherhours/platy",
+      "github.com/otherhours/platy::apps/web",
+      "github.com/otherhours/platy::apps/api",
     ]);
     expect(isRepositoryRootProject(root)).toBe(true);
     expect(isRepositoryRootProject(web)).toBe(false);
-    expect(isSubfolderOfRepositoryGroup("github.com/otherhours/aide", web)).toBe(true);
+    expect(isSubfolderOfRepositoryGroup("github.com/otherhours/platy", web)).toBe(true);
   });
 
   it("does not treat other shares, sibling folders or POSIX `//` roots as UNC repository members", () => {
@@ -374,38 +374,38 @@ describe("buildProjectGroups", () => {
       }),
     ];
     for (const project of cases) {
-      expect(isSubfolderOfRepositoryGroup("github.com/otherhours/aide", project)).toBe(false);
+      expect(isSubfolderOfRepositoryGroup("github.com/otherhours/platy", project)).toBe(false);
     }
   });
 
   it("keeps a fork apart from its upstream checkout and labels it by its own remote", () => {
-    const fork = makeProject("fork", "/work/aide-fork", {
+    const fork = makeProject("fork", "/work/platy-fork", {
       repositoryIdentity: {
         ...repositoryIdentity,
         origin: {
-          canonicalKey: "github.com/julius/aide-fork",
-          displayName: "julius/aide-fork",
+          canonicalKey: "github.com/julius/platy-fork",
+          displayName: "julius/platy-fork",
         },
       },
     });
-    const forkWorktree = makeProject("fork-2", "/work/aide-fork-2", {
+    const forkWorktree = makeProject("fork-2", "/work/platy-fork-2", {
       repositoryIdentity: fork.repositoryIdentity,
     });
-    const projects = [makeProject("aide", "/work/aide"), fork, forkWorktree];
+    const projects = [makeProject("platy", "/work/platy"), fork, forkWorktree];
 
     const groups = buildProjectGroups({ projects, settings: settings("repository") });
     expect(groups.map((group) => group.key)).toEqual([
-      "github.com/otherhours/aide",
-      "github.com/julius/aide-fork",
+      "github.com/otherhours/platy",
+      "github.com/julius/platy-fork",
     ]);
     expect(groups[1]?.members.map((member) => member.project.id)).toEqual(["fork", "fork-2"]);
-    expect(groups[1]?.label).toBe("julius/aide-fork");
+    expect(groups[1]?.label).toBe("julius/platy-fork");
   });
 
   it("applies a physical-project override without dropping its siblings", () => {
-    const first = makeProject("aide", "/work/aide");
-    const second = makeProject("aide-2", "/work/aide-2");
-    const third = makeProject("aide-3", "/work/aide-3");
+    const first = makeProject("platy", "/work/platy");
+    const second = makeProject("platy-2", "/work/platy-2");
+    const third = makeProject("platy-3", "/work/platy-3");
     const groups = buildProjectGroups({
       projects: [first, second, third],
       settings: settings("repository", {
@@ -415,18 +415,18 @@ describe("buildProjectGroups", () => {
 
     expect(groups).toHaveLength(2);
     expect(groups.flatMap((group) => group.members.map((member) => member.project.id))).toEqual([
-      "aide",
-      "aide-3",
-      "aide-2",
+      "platy",
+      "platy-3",
+      "platy-2",
     ]);
   });
 
   it("dedupes stale registrations at one physical path using the freshest project", () => {
-    const stale = makeProject("stale", "/work/aide", {
+    const stale = makeProject("stale", "/work/platy", {
       repositoryIdentity: null,
       updatedAt: "2026-07-01T00:00:00.000Z",
     });
-    const fresh = makeProject("fresh", "/work/aide/", {
+    const fresh = makeProject("fresh", "/work/platy/", {
       updatedAt: "2026-07-02T00:00:00.000Z",
     });
 
@@ -448,8 +448,8 @@ describe("project pins and archives", () => {
     buildProjectGroups({ projects, settings: settings("repository") })[0]!;
 
   it("keeps a project visible while its machines disagree", () => {
-    const local = makeProject("local", "/work/aide");
-    const other = makeProject("remote", "/work/aide", { environmentId: remote });
+    const local = makeProject("local", "/work/platy");
+    const other = makeProject("remote", "/work/platy", { environmentId: remote });
     const partial = group({ ...local, pinnedAt: at, archivedAt: at }, other);
     expect(partial).toMatchObject({ pinned: true, archived: false });
     expect(group({ ...local, archivedAt: at }, { ...other, archivedAt: at }).archived).toBe(true);

@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
-import type { IssueComment, IssueDetail, IssueRef } from "@aide/contracts/issue";
+import type { IssueComment, IssueDetail, IssueRef } from "@platy/contracts/issue";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A failed issue refresh keeps the older comments already loaded",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
+  async ({ platy, app, browser, screen }) => {
+    await platy.project("demo");
     await browser.addInitScript(() => {
       let rateLimited = false;
       Object.assign(window, {
@@ -124,7 +124,7 @@ test(
       };
     });
 
-    await aide.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
+    await platy.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
     const loadOlder = screen.getByRole("button", "Load older comments", { exact: true });
     const loadedComment = screen.getByText("Older comment already read", { exact: true });
     await loadOlder.waitFor({ timeout: 60_000 });

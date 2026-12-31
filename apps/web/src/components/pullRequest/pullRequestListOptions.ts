@@ -1,4 +1,4 @@
-import type { PullRequestInvolvement, PullRequestListState } from "@aide/contracts/pullRequest";
+import type { PullRequestInvolvement, PullRequestListState } from "@platy/contracts/pullRequest";
 import {
   CalendarArrowDownIcon,
   CalendarArrowUpIcon,

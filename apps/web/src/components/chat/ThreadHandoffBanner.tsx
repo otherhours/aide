@@ -1,15 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { environmentTurnedOff } from "@aide/client-runtime/state/connections";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { environmentTurnedOff } from "@platy/client-runtime/state/connections";
 import {
   threadAwaitsAdoption,
   threadHandoffClosesComposer,
-} from "@aide/client-runtime/state/peerLinks";
+} from "@platy/client-runtime/state/peerLinks";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+} from "@platy/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
 import { Navigate, useNavigate } from "@tanstack/react-router";
 import { mSource, msg, useGT } from "gt-react";
 import { ArrowUpRightIcon, MonitorUpIcon, TriangleAlertIcon } from "lucide-react";

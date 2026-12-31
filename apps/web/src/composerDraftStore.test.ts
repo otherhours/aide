@@ -1,9 +1,9 @@
-import { PrimaryConnectionTarget } from "@aide/client-runtime/connection";
+import { PrimaryConnectionTarget } from "@platy/client-runtime/connection";
 import {
   beginAttachmentAddition,
   endAttachmentAddition,
-} from "@aide/client-runtime/state/attachments";
-import { createEnvironmentThreadShellAtoms } from "@aide/client-runtime/state/threads";
+} from "@platy/client-runtime/state/attachments";
+import { createEnvironmentThreadShellAtoms } from "@platy/client-runtime/state/threads";
 import {
   applyShellStreamEvent,
   createEnvironmentSnapshotAtom,
@@ -11,7 +11,7 @@ import {
   type EnvironmentShellState,
   type EnvironmentShellStatus,
   type EnvironmentThreadShell,
-} from "@aide/client-runtime/state/shell";
+} from "@platy/client-runtime/state/shell";
 import { makeThreadProjectionFixture } from "./test-fixtures";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -22,25 +22,25 @@ import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import { DEFAULT_UNIFIED_SETTINGS } from "@aide/contracts/settings";
-import { EnvironmentId, ProjectId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import { DEFAULT_MODEL_BY_PROVIDER, type ProviderOptionSelection } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/client-runtime/environment";
+import { DEFAULT_UNIFIED_SETTINGS } from "@platy/contracts/settings";
+import { EnvironmentId, ProjectId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@platy/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PreviewAnnotationPayload } from "@platy/contracts/ipc";
+import { DEFAULT_MODEL_BY_PROVIDER, type ProviderOptionSelection } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2ThreadShell,
   OrchestrationV2ShellSnapshot,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { createModelSelection } from "@aide/shared/model";
+} from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import { createModelSelection } from "@platy/shared/model";
 
 const CODEX_INSTANCE = ProviderInstanceId.make("codex");
 const CLAUDE_AGENT_INSTANCE = ProviderInstanceId.make("claudeAgent");
@@ -63,7 +63,7 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import {
   clearAllComposerDraftHistory,
   getOrCreateComposerDraftPayloads,
-} from "@aide/client-runtime/composer-editor/draft-history-cache";
+} from "@platy/client-runtime/composer-editor/draft-history-cache";
 import { createMemoryStorage } from "./lib/storage";
 
 import {
@@ -94,12 +94,12 @@ import {
   addPreparingComposerImages,
   getPreparingComposerImages,
 } from "./components/chat/preparingComposerImages";
-import { insertInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { insertInlineContextReference } from "@platy/client-runtime/composer-editor/inline-context-references";
 import { buildMessageContext, terminalContextReference } from "./lib/composerContextRecords";
 import {
   environmentContextRecord,
   threadContextRecord,
-} from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextReferences";
 import { formatTerminalContextReference, type TerminalContextDraft } from "./lib/terminalContext";
 import { createDeferredStorage } from "./lib/storage";
 import { questionAttachmentDraftId } from "./questionAttachments";
@@ -621,7 +621,7 @@ describe("composerDraftStore context persistence", () => {
     store.addTerminalContexts(threadRef, [terminal]);
     store.addPreviewAnnotation(threadRef, annotation);
     const terminalLink = formatTerminalContextReference(terminal);
-    const prompt = `Inspect ${terminalLink}. Apply [Retry note](aide-context://v1/preview-annotation/preview-annotation_retry-note). Compare ${terminalLink} again.`;
+    const prompt = `Inspect ${terminalLink}. Apply [Retry note](platy-context://v1/preview-annotation/preview-annotation_retry-note). Compare ${terminalLink} again.`;
     store.setPrompt(threadRef, prompt);
     let state = useComposerDraftStore.getState();
     const merge = useComposerDraftStore.persist.getOptions().merge!;
@@ -943,7 +943,7 @@ describe("composerDraftStore thread contexts", () => {
     expect(draft?.threadContexts).toEqual([attached]);
     expect(attached.label).toBe("Fix login flow");
     expect(draft?.prompt).toBe(
-      `Compare with [${attached.label}](aide-context://v1/thread/${attached.contextId}) `,
+      `Compare with [${attached.label}](platy-context://v1/thread/${attached.contextId}) `,
     );
 
     const merge = useComposerDraftStore.persist.getOptions().merge!;
@@ -977,7 +977,7 @@ describe("composerDraftStore environment contexts", () => {
     expect(draft?.environmentContexts).toEqual([vps]);
     expect(vps.label).toBe("Hetzner vps");
     expect(draft?.prompt).toBe(
-      `Run it on [${vps.label}](aide-context://v1/environment/${vps.contextId}) `,
+      `Run it on [${vps.label}](platy-context://v1/environment/${vps.contextId}) `,
     );
 
     const merge = useComposerDraftStore.persist.getOptions().merge!;
@@ -2175,7 +2175,7 @@ describe("composerDraftStore inline context references", () => {
     text: "Why?",
     diff: "const x = 1;",
   };
-  const reviewLink = "[b.ts L4](aide-context://v1/review-comment/review-comment_rc-1)";
+  const reviewLink = "[b.ts L4](platy-context://v1/review-comment/review-comment_rc-1)";
 
   beforeEach(() => {
     resetComposerDraftStore();
@@ -2204,8 +2204,8 @@ describe("composerDraftStore inline context references", () => {
 describe("composerDraftStore attachment references", () => {
   const threadId = ThreadId.make("thread-attachment-refs");
   const threadRef = scopeThreadRef(TEST_ENVIRONMENT_ID, threadId);
-  const fileLink = "[notes.txt](aide-context://v1/file/file_file-1)";
-  const imageLink = "[shot.png](aide-context://v1/image/image_img-1)";
+  const fileLink = "[notes.txt](platy-context://v1/file/file_file-1)";
+  const imageLink = "[shot.png](platy-context://v1/image/image_img-1)";
 
   beforeEach(() => {
     resetComposerDraftStore();

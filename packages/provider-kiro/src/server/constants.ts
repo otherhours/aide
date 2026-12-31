@@ -1,6 +1,6 @@
-import type { OrchestrationV2ProviderCapabilities } from "@aide/contracts/orchestrationV2";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import { AcpProviderCapabilities } from "@aide/provider-acp/server/capabilities";
+import type { OrchestrationV2ProviderCapabilities } from "@platy/contracts/orchestrationV2";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import { AcpProviderCapabilities } from "@platy/provider-acp/server/capabilities";
 
 /**
  * Kiro's agent session option. Kiro V3 offers its agents (the bundled ones,
@@ -10,7 +10,7 @@ import { AcpProviderCapabilities } from "@aide/provider-acp/server/capabilities"
 export const KIRO_AGENT_CONFIG_ID = "mode";
 
 /**
- * Kiro offers two permission postures, Supervised and Autopilot, which aide's
+ * Kiro offers two permission postures, Supervised and Autopilot, which platy's
  * Supervised and Full access select. Any other mode runs Supervised.
  */
 export const KIRO_SUPPORTED_RUNTIME_MODES = [

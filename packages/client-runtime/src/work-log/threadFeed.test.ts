@@ -11,14 +11,14 @@ import {
   RunAttemptId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ExecutionNode,
   OrchestrationV2RunAttempt,
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId, ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId, ProviderDriverKind } from "@platy/contracts/providerInstance";
 import { v2Projection } from "../state/orchestrationV2TestFixtures.ts";
 import { mergeOlderHistoryIntoProjection } from "../state/threadHistoryMerge.ts";
 import { summarizeToolGroup } from "./presentation.ts";
@@ -79,7 +79,7 @@ it("shows a captured MCP app for a failed deferred write", () => {
     toolName: "github.create_pull_request",
     status: "failed",
     input: {},
-    output: { aideMcpApp: mcpApp, result: { content: [], isError: true } },
+    output: { platyMcpApp: mcpApp, result: { content: [], isError: true } },
   };
   expect(buildThreadFeed([projected(item, 0)])).toMatchObject([
     { type: "activity-group" },
@@ -100,7 +100,7 @@ it("keeps an MCP app call's tool activity beside its app card", () => {
     toolName: "repro.aggregate_rum_events",
     input: { query: "@type:view" },
     output: {
-      aideMcpApp: mcpApp,
+      platyMcpApp: mcpApp,
       result: { content: [{ type: "text", text: "Notice\nview\tcount\n/home\t42" }] },
     },
   };
@@ -158,7 +158,7 @@ it("finds text an agent sent with send_to_user by its item id", () => {
   const item: OrchestrationV2TurnItem = {
     ...base("sent-draft", "2026-08-29T00:00:00.000Z", 1),
     type: "dynamic_tool",
-    toolName: "mcp__aide__send_to_user",
+    toolName: "mcp__platy__send_to_user",
     input: {},
     output: { sentMessage: "Draft plan" },
   };
@@ -171,7 +171,7 @@ it("finds a cited HTML preview by its tool item id", () => {
   const item: OrchestrationV2TurnItem = {
     ...base("chart", "2026-08-29T00:00:00.000Z", 1),
     type: "dynamic_tool",
-    toolName: "mcp__aide__html_render",
+    toolName: "mcp__platy__html_render",
     input: {},
     output: { htmlRender: { attachmentId: "report", title: "Chart", height: 240 } },
   };
@@ -1551,7 +1551,7 @@ describe("buildThreadFeed", () => {
     const watchTool: OrchestrationV2TurnItem = {
       ...base("item-watch", "2026-06-20T00:00:03.000Z", 3),
       type: "dynamic_tool",
-      toolName: "mcp__aide__watch_pull_request",
+      toolName: "mcp__platy__watch_pull_request",
       input: { number: 25632 },
       output: { watching: true },
     };
@@ -2382,7 +2382,7 @@ describe("retained v2 feed presentation", () => {
           {
             ...base(id, "2026-06-20T00:00:02.000Z", index),
             type: "dynamic_tool",
-            toolName: "aide-code.delegate_task",
+            toolName: "platy-code.delegate_task",
             input: { task: "Identical task" },
             output,
             ...overrides,
@@ -3050,7 +3050,7 @@ describe("streamed feed updates", () => {
   const delegation: OrchestrationV2TurnItem = {
     ...item("delegation", 3, runs[0]),
     type: "dynamic_tool",
-    toolName: "aide-code.delegate_task",
+    toolName: "platy-code.delegate_task",
     input: { task: "Check" },
     output: { taskId: "child" },
   };
@@ -3933,10 +3933,10 @@ describe("createWorkRowCopyCoordinator", () => {
     });
     deferredQueued.resolve(fullA);
     await Promise.resolve();
-    copyOtherClipboardAction("https://aide.invalid/thread/123");
+    copyOtherClipboardAction("https://platy.invalid/thread/123");
     await pendingQueued;
     expect(commitCopy).not.toHaveBeenCalled();
-    expect(clipboard).toBe("https://aide.invalid/thread/123");
+    expect(clipboard).toBe("https://platy.invalid/thread/123");
 
     // Subsequent uninterrupted work-row copies still commit even when commitCopy triggers cancel().
     const deferredNext = createDeferred<OrchestrationV2TurnItem | null>();

@@ -1,15 +1,15 @@
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
 import {
   getNewProjectRepository,
   type NewProjectPublishTarget,
-} from "@aide/client-runtime/operations/projects";
+} from "@platy/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
 import { type M, msg, useMessages } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";

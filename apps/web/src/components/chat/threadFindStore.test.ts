@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { messageMatcher } from "@aide/shared/paletteSearch";
-import { countThreadSearchOccurrences } from "@aide/shared/threadSearch";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { EnvironmentId, MessageId, ThreadId } from "@platy/contracts/baseSchemas";
+import { messageMatcher } from "@platy/shared/paletteSearch";
+import { countThreadSearchOccurrences } from "@platy/shared/threadSearch";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

@@ -11,8 +11,8 @@ import * as TestClock from "effect/testing/TestClock";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as NetService from "@platy/shared/Net";
 
 import {
   ensureTailscaleServe,
@@ -113,7 +113,7 @@ describe("tailscale", () => {
               request,
               Response.json({
                 environmentId,
-                label: "aide server",
+                label: "platy server",
                 platform: { os: "linux", arch: "x64" },
                 serverVersion: "0.1.9",
                 capabilities: { repositoryIdentity: true },
@@ -159,7 +159,7 @@ describe("tailscale", () => {
       Web: {
         "box.tailnet.ts.net:443": {
           Handlers: {
-            "/aide": { Proxy: "http://127.0.0.1:3773" },
+            "/platy": { Proxy: "http://127.0.0.1:3773" },
             "/dashboard": { Proxy: "http://127.0.0.1:9000" },
           },
         },
@@ -191,9 +191,9 @@ describe("tailscale", () => {
         },
       },
       Services: {
-        "svc:aide": {
+        "svc:platy": {
           Web: {
-            "aide.tailnet.ts.net:443": { Handlers: { "/": { Proxy: "http://127.0.0.1:3773" } } },
+            "platy.tailnet.ts.net:443": { Handlers: { "/": { Proxy: "http://127.0.0.1:3773" } } },
           },
         },
       },
@@ -203,7 +203,7 @@ describe("tailscale", () => {
     });
     assert.deepEqual(parseTailscaleServeRoutesTo(status, { host: "127.0.0.1", port: 3773 }), [
       { servePort: 7000 },
-      { servePort: 443, mount: "/aide", host: "box.tailnet.ts.net" },
+      { servePort: 443, mount: "/platy", host: "box.tailnet.ts.net" },
       // `localhost` and `[::]` can dial either loopback, so they might be another service's.
       ...(
         [
@@ -226,7 +226,7 @@ describe("tailscale", () => {
         host: "box.tailnet.ts.net",
         ...(ambiguous === undefined ? {} : { ambiguous }),
       })),
-      { servePort: 443, mount: "/", host: "aide.tailnet.ts.net", owner: "svc:aide" },
+      { servePort: 443, mount: "/", host: "platy.tailnet.ts.net", owner: "svc:platy" },
       { servePort: 9000, ambiguous: "localhost", owner: "foreground" },
     ]);
     assert.deepEqual(
@@ -257,8 +257,8 @@ describe("tailscale", () => {
         "box.tailnet.ts.net:10002": { Handlers: { "/": { Text: "hi" } } },
       },
       Services: {
-        "svc:aide": {
-          Web: { "aide.tailnet.ts.net:10000": { Handlers: { "/": { Proxy: "4003" } } } },
+        "svc:platy": {
+          Web: { "platy.tailnet.ts.net:10000": { Handlers: { "/": { Proxy: "4003" } } } },
         },
       },
     });

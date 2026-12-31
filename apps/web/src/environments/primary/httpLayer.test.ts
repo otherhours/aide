@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@aide/contracts/ipc";
+import type { DesktopBridge } from "@platy/contracts/ipc";
 import { afterEach, describe, expect, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -50,7 +50,7 @@ describe("primary environment HTTP layer", { concurrent: false }, () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
       value: {
-        location: { origin: "aide://app" },
+        location: { origin: "platy://app" },
         desktopBridge: {
           getLocalEnvironmentBootstrap: () => ({
             label: "Local environment",

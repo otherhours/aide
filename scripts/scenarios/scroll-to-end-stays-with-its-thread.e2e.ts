@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Scroll to end in one conversation keeps the next conversation's reading position",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
     const seed = (title: string) =>
-      aide.thread({
+      platy.thread({
         project,
         title,
         messages: Array.from({ length: 8 }, (_, index) => `${title} note ${index + 1}`),
@@ -19,7 +19,7 @@ test(
 
     await browser.emulateMedia({ reducedMotion: "reduce" });
     await browser.setViewport({ width: 1280, height: 600 });
-    await aide.open(incoming);
+    await platy.open(incoming);
     const end = screen.getByRole("button", /^Scroll to end/);
     const scroller = ".messages-timeline-scroll";
     const scrollUp = async () => {

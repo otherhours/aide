@@ -5,16 +5,16 @@ import {
   holdImageCompression,
   pasteWideScreenshot,
 } from "./image-compression-hold.ts";
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Enter while a pasted image compresses sends the message with the image once it finishes",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     await holdImageCompression(browser);
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Screenshot work", messages: ["first"] });
-    await aide.open(thread);
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Screenshot work", messages: ["first"] });
+    await platy.open(thread);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
 
     const composer = screen.getByRole("textbox");

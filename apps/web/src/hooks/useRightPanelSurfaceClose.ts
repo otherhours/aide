@@ -2,10 +2,10 @@ import {
   AuthOrchestrationOperateScope,
   AuthPreviewOperateScope,
   AuthTerminalOperateScope,
-} from "@aide/contracts/auth";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { getTerminalLabel } from "@aide/shared/terminalLabelsCopy";
+} from "@platy/contracts/auth";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { getTerminalLabel } from "@platy/shared/terminalLabelsCopy";
 import { agentControlledBrowserCloseConfirmation } from "../components/ChatView.logic";
 import { useClosedViewStore } from "../closedViewStore";
 import { closePreviewSession } from "../components/preview/closePreviewSession";

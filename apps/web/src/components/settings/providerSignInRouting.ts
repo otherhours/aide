@@ -1,6 +1,6 @@
-import type { PreparedConnection } from "@aide/client-runtime/connection";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isLoopbackHost } from "@aide/shared/preview";
+import type { PreparedConnection } from "@platy/client-runtime/connection";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { isLoopbackHost } from "@platy/shared/preview";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { environmentPresentations } from "../../state/presentation";

@@ -5,8 +5,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@platy/source-control-testing/TestSourceControlHost";
 
 import * as GitHubAppAccess from "./GitHubAppAccess.ts";
 import { cascadeRebaseStack } from "./githubStackRebase.ts";
@@ -21,7 +21,7 @@ const layer = Layer.mergeAll(
 const setup = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const { process } = yield* SourceControlHost.SourceControlHost;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cascade-test-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-cascade-test-" });
   const remote = `${root}/remote.git`;
   const work = `${root}/work`;
   const git = (cwd: string, ...args: string[]) =>
@@ -96,8 +96,8 @@ it.layer(layer)("cascadeRebaseStack", (it) => {
     Effect.gen(function* () {
       const repo = yield* setup;
       const fs = yield* FileSystem.FileSystem;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cascade-signing-" });
-      // A signing program that always fails, like gpg with no key for aide's identity.
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "platy-cascade-signing-" });
+      // A signing program that always fails, like gpg with no key for platy's identity.
       yield* fs.writeFileString(
         `${home}/gitconfig`,
         "[commit]\n\tgpgsign = true\n[gpg]\n\tprogram = false\n",
@@ -123,7 +123,7 @@ it.layer(layer)("cascadeRebaseStack", (it) => {
       const repo = yield* setup;
       const fs = yield* FileSystem.FileSystem;
       const { process } = yield* SourceControlHost.SourceControlHost;
-      const scratch = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cascade-squash-" });
+      const scratch = yield* fs.makeTempDirectoryScoped({ prefix: "platy-cascade-squash-" });
       const run = (...args: string[]) =>
         process
           .run({
@@ -195,7 +195,7 @@ it.layer(layer)("cascadeRebaseStack", (it) => {
       const repo = yield* setup;
       const fs = yield* FileSystem.FileSystem;
       const { process } = yield* SourceControlHost.SourceControlHost;
-      const scratch = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cascade-conflict-" });
+      const scratch = yield* fs.makeTempDirectoryScoped({ prefix: "platy-cascade-conflict-" });
       const run = (...args: string[]) =>
         process.run({
           operation: "test",

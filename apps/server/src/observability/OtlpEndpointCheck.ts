@@ -2,9 +2,9 @@ import type {
   OtlpEndpointCheckInput,
   OtlpEndpointCheckResult,
   OtlpSignal,
-} from "@aide/contracts/server";
-import { redactConfiguredUrl } from "@aide/shared/httpObservability";
-import { layerOtlpSerialization } from "@aide/shared/observability";
+} from "@platy/contracts/server";
+import { redactConfiguredUrl } from "@platy/shared/httpObservability";
+import { layerOtlpSerialization } from "@platy/shared/observability";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -24,7 +24,7 @@ export class OtlpEndpointCheck extends Context.Service<
   {
     readonly check: (input: OtlpEndpointCheckInput) => Effect.Effect<OtlpEndpointCheckResult>;
   }
->()("aide/observability/OtlpEndpointCheck") {}
+>()("platy/observability/OtlpEndpointCheck") {}
 
 const emptyExport = (
   serialization: OtlpSerialization.OtlpSerialization["Service"],

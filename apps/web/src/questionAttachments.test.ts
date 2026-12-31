@@ -1,17 +1,17 @@
 import {
   makeThreadRequestsResolvedAnnouncer,
   userInputDraftKey,
-} from "@aide/client-runtime/state/thread-requests";
-import { scopedThreadKey, scopeProjectRef } from "@aide/client-runtime/environment";
+} from "@platy/client-runtime/state/thread-requests";
+import { scopedThreadKey, scopeProjectRef } from "@platy/client-runtime/environment";
 import {
   ApprovalRequestId,
   EnvironmentId,
   ProjectId,
   RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import { threadContextRecord } from "@aide/shared/composerContextReferences";
+} from "@platy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@platy/contracts/chatAttachment";
+import { threadContextRecord } from "@platy/shared/composerContextReferences";
 import { beforeEach, expect, it, onTestFinished, vi } from "vite-plus/test";
 import {
   addPreparingComposerImages,
@@ -22,7 +22,7 @@ import { restoreComposerDraft } from "./components/chat/chatViewSend";
 import { toastManager } from "./components/ui/toast";
 import { shouldRenderThreadScopedToast } from "./components/ui/toast.logic";
 import { DraftId, queuedRunEditDraftId, useComposerDraftStore } from "./composerDraftStore";
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@platy/client-runtime/composer-editor/inline-context-references";
 import { fileContextReference, threadContextReference } from "./lib/composerContextRecords";
 import {
   createPendingUserInputVoicePersistentDraft,

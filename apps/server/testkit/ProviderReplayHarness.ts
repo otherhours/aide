@@ -1,11 +1,11 @@
-import * as OtelEnvironment from "@aide/shared/otelEnvironment";
-import { DEFAULT_SIGNAL_EXPORT } from "@aide/shared/observability";
+import * as OtelEnvironment from "@platy/shared/otelEnvironment";
+import { DEFAULT_SIGNAL_EXPORT } from "@platy/shared/observability";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ManagedPolicyDocument } from "@aide/contracts/managedPolicy";
-import type { ProviderReplayTranscript } from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ResponseStreamingMode } from "@aide/contracts/settings";
+import type { ManagedPolicyDocument } from "@platy/contracts/managedPolicy";
+import type { ProviderReplayTranscript } from "@platy/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ResponseStreamingMode } from "@platy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -17,10 +17,10 @@ import type * as SqlClient from "effect/sql/SqlClient";
 import type * as Migrator from "effect/sql/Migrator";
 import type * as SqlError from "effect/sql/SqlError";
 
-import { checkpointWorkspace } from "@aide/provider-testing/replayWorkspace";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import { checkpointWorkspace } from "@platy/provider-testing/replayWorkspace";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as TestSourceControlHost from "@platy/source-control-testing/TestSourceControlHost";
 import * as CheckpointStore from "../src/checkpointing/CheckpointStore.ts";
 import * as ServerConfig from "../src/config.ts";
 import * as McpSessionRegistryTestkit from "../src/mcp/McpSessionRegistry.testkit.ts";
@@ -59,7 +59,7 @@ import {
   type OrchestratorV2Scenario,
   type OrchestratorV2ScenarioResult,
 } from "./OrchestratorScenario.ts";
-import { makeProviderReplayGate, type ProviderReplayGate } from "@aide/provider-testing/replayGate";
+import { makeProviderReplayGate, type ProviderReplayGate } from "@platy/provider-testing/replayGate";
 
 export function makeReplayServerConfig(
   scenario: string,
@@ -73,7 +73,7 @@ export function makeReplayServerConfig(
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const baseDir = yield* fs.makeTempDirectoryScoped({
-      prefix: `aide-orchestration-v2-replay-${safeScenario}-`,
+      prefix: `platy-orchestration-v2-replay-${safeScenario}-`,
     });
     const stateDir = path.join(baseDir, "userdata");
     const logsDir = path.join(stateDir, "logs");
@@ -335,7 +335,7 @@ export function layerWithRegistry<Error>(
           ProjectionStore.ProjectionStoreV2,
           Effect.map(ProjectionStore.ProjectionStoreV2, wrapProjectionStore),
         ).pipe(Layer.provide(ProjectionStore.layer));
-  // Replays were recorded without aide's MCP server, so no provider session is handed one.
+  // Replays were recorded without platy's MCP server, so no provider session is handed one.
   const layerMcpProviderSessions = Layer.effect(
     McpProviderSessions.McpProviderSessions,
     Effect.map(McpProviderSessions.McpProviderSessions, (sessions) => ({

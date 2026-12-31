@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { AuthSessionState } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AuthSessionState } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -45,7 +45,7 @@ const SESSION = {
     policy: "remote-reachable",
     bootstrapMethods: [],
     sessionMethods: [],
-    sessionCookieName: "aide_session",
+    sessionCookieName: "platy_session",
   },
   scopes: ["orchestration:read"],
 } satisfies AuthSessionState;

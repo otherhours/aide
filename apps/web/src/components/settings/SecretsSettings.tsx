@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import type { SecretProviderConfig } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SecretProviderId } from "@platy/contracts/secretReference";
+import type { SecretProviderConfig } from "@platy/contracts/settings";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
@@ -25,7 +25,7 @@ import { secretProviderUses } from "./SecretsSettings.logic";
 import {
   classifyProviderEnvironmentAccess,
   resolveRemoteOperateAccess,
-} from "@aide/client-runtime/provider-instance-settings";
+} from "@platy/client-runtime/provider-instance-settings";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { RedactedSensitiveText } from "./RedactedSensitiveText";
 import { useSearchableSetting } from "./settingsSearch";
@@ -54,7 +54,7 @@ export function SecretsSettingsPanel() {
         <SettingsSection {...setting("secret-providers")}>
           <p className="px-4 py-3 text-sm text-muted-foreground">
             <T>
-              Update aide on <Var>{environment.label}</Var> to manage its secret providers.
+              Update platy on <Var>{environment.label}</Var> to manage its secret providers.
             </T>
           </p>
         </SettingsSection>

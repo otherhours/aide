@@ -1,8 +1,8 @@
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 
-import type { ProviderInstance } from "@aide/provider-core/server/driver";
-import type { ServerProviderDraft } from "@aide/provider-core/server/snapshotProbe";
+import type { ProviderInstance } from "@platy/provider-core/server/driver";
+import type { ServerProviderDraft } from "@platy/provider-core/server/snapshotProbe";
 
 export const withInstanceIdentity =
   (input: {

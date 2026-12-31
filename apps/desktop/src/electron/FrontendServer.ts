@@ -13,8 +13,8 @@ import {
   frontendFingerprint,
   frontendProof,
   isDevProxiedPath,
-} from "@aide/shared/devProxy";
-import { isPrivateNetworkHost, isWildcardHost } from "@aide/shared/hostClassification";
+} from "@platy/shared/devProxy";
+import { isPrivateNetworkHost, isWildcardHost } from "@platy/shared/hostClassification";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Schedule from "effect/Schedule";

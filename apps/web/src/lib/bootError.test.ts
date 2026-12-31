@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopCliCommandState } from "@aide/contracts/ipc";
+import type { DesktopBridge, DesktopCliCommandState } from "@platy/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import { type BootErrorEnvironment, buildErrorReport, resolveTriageCommand } from "./bootError";
@@ -14,18 +14,18 @@ const notOnPath = (launcherPath: string | null): DesktopCliCommandState => ({
 });
 
 describe("resolveTriageCommand", () => {
-  it("prefers aide on PATH, then the desktop launcher", async () => {
-    const onPath = { ...notOnPath("/home/me/.aide/bin/aide"), onPath: true };
+  it("prefers platy on PATH, then the desktop launcher", async () => {
+    const onPath = { ...notOnPath("/home/me/.platy/bin/platy"), onPath: true };
     await expect(resolveTriageCommand(desktopWith(async () => onPath))).resolves.toBe(
-      "aide triage",
+      "platy triage",
     );
     await expect(
-      resolveTriageCommand(desktopWith(async () => notOnPath("/home/me/.aide/bin/aide"))),
-    ).resolves.toBe("/home/me/.aide/bin/aide triage");
+      resolveTriageCommand(desktopWith(async () => notOnPath("/home/me/.platy/bin/platy"))),
+    ).resolves.toBe("/home/me/.platy/bin/platy triage");
   });
 
   it("in WSL-only mode runs the Windows launcher whatever the distro's PATH says", async () => {
-    const launcher = "C:\\Users\\me\\.aide\\bin\\aide.cmd";
+    const launcher = "C:\\Users\\me\\.platy\\bin\\platy.cmd";
     for (const onPath of [false, true]) {
       const state = { ...notOnPath(launcher), onPath, wslDistro: "Ubuntu" };
       await expect(resolveTriageCommand(desktopWith(async () => state))).resolves.toBe(

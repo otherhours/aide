@@ -1,14 +1,14 @@
-import type { ModelCapabilities, ProviderOptionDescriptor } from "@aide/contracts/model";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderInstanceConfig } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ModelCapabilities, ProviderOptionDescriptor } from "@platy/contracts/model";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ProviderInstanceConfig } from "@platy/contracts/providerInstance";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import {
   type CustomModelDefinition,
   createModelCapabilities,
   normalizeCustomModelSlug,
   readCustomModelEntries,
   toCustomModelSetting,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 export interface EditorChoice {
@@ -318,7 +318,7 @@ export const customModelPlaceholder = (driver: ProviderDriverKind | null): strin
 /** Antigravity's models come from its own account only. */
 export const supportsCustomModels = (driver: string | null): boolean => driver !== "antigravity";
 
-/** The options aide knows how to pass to a driver, labelled in the UI language. */
+/** The options platy knows how to pass to a driver, labelled in the UI language. */
 export const optionPresets = (
   driver: ProviderDriverKind | null,
   resolve: M,

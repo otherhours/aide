@@ -5,8 +5,8 @@ import {
   type OrchestrationV2CheckpointScope,
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { TaskFolder } from "@aide/contracts/workspaceFolders";
+} from "@platy/contracts/orchestrationV2";
+import type { TaskFolder } from "@platy/contracts/workspaceFolders";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

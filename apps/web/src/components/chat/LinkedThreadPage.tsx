@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import { Navigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 

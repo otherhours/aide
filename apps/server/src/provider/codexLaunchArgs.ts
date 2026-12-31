@@ -1,13 +1,13 @@
-import { tokenizeCliArgs } from "@aide/shared/cliArgs";
-import { compareSemverVersions, parseSemver } from "@aide/shared/semver";
+import { tokenizeCliArgs } from "@platy/shared/cliArgs";
+import { compareSemverVersions, parseSemver } from "@platy/shared/semver";
 
-const AIDE_CODEX_LAUNCH_ARGS_ENV = "AIDE_CODEX_LAUNCH_ARGS";
+const PLATY_CODEX_LAUNCH_ARGS_ENV = "PLATY_CODEX_LAUNCH_ARGS";
 
 export const resolveCodexLaunchArgs = (
   launchArgs?: string,
   environment: NodeJS.ProcessEnv = process.env,
 ) => {
-  const override = environment[AIDE_CODEX_LAUNCH_ARGS_ENV];
+  const override = environment[PLATY_CODEX_LAUNCH_ARGS_ENV];
   return override?.trim() ? override : launchArgs?.trim() ? launchArgs : "";
 };
 

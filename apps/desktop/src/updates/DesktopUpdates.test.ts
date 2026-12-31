@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@aide/contracts/desktopBootstrap";
-import { DesktopUpdateStateSchema } from "@aide/contracts/ipc";
+import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@platy/contracts/desktopBootstrap";
+import { DesktopUpdateStateSchema } from "@platy/contracts/ipc";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -53,7 +53,7 @@ describe("DesktopUpdates", () => {
 
       const listed = yield* linuxState({
         packageType: "deb\n",
-        dpkgFileList: "/usr/share/doc/aide\n/opt/aide/aide\n",
+        dpkgFileList: "/usr/share/doc/platy\n/opt/platy/platy\n",
       });
       assert.equal(listed.state.status, "idle");
       assert.isTrue(listed.canInstallUpdates);
@@ -64,7 +64,7 @@ describe("DesktopUpdates", () => {
 
       const repackaged = yield* linuxState({
         packageType: "deb\n",
-        dpkgFileList: "/opt/aide (Nightly)/aide\n",
+        dpkgFileList: "/opt/platy (Nightly)/platy\n",
       });
       assert.equal(repackaged.state.status, "disabled");
       assert.isFalse(repackaged.canInstallUpdates);
@@ -850,9 +850,9 @@ describe("DesktopUpdates", () => {
   // regression: #20103 Squirrel.Mac renamed the app on a channel switch and could not relaunch it
   it.effect("keeps the installed macOS app name when installing an update", () => {
     const harness = makeHarness();
-    const statePath = `/tmp/aide-desktop-updates-home-${process.pid}/Library/Caches/io.github.otherhours.aide.ShipIt/ShipItState.plist`;
+    const statePath = `/tmp/platy-desktop-updates-home-${process.pid}/Library/Caches/io.github.otherhours.platy.ShipIt/ShipItState.plist`;
     const staged = {
-      targetBundleURL: "file:///Applications/aide%20Code%20(Nightly).app/",
+      targetBundleURL: "file:///Applications/platy%20Code%20(Nightly).app/",
       launchAfterInstallation: false,
     };
     harness.files.set(statePath, JSON.stringify({ ...staged, useUpdateBundleName: true }));
@@ -1119,7 +1119,7 @@ describe("describeUpdateErrorCause", () => {
 });
 
 describe("DesktopUpdates under a managed policy", () => {
-  const message = "Example Corp manages aide updates.";
+  const message = "Example Corp manages platy updates.";
   const managed = (
     policy: Partial<DesktopUpdatePolicy.UpdatePolicy>,
   ): DesktopUpdatePolicy.UpdatePolicy => ({
@@ -1151,8 +1151,8 @@ describe("DesktopUpdates under a managed policy", () => {
   it.effect("updates from the administrator's feed", () => {
     const harness = makeHarness({
       // Any user can set the mock flag; it must not redirect a managed feed.
-      env: { AIDE_DESKTOP_MOCK_UPDATES: "true" },
-      policy: managed({ feedUrl: "https://updates.example.com/aide" }),
+      env: { PLATY_DESKTOP_MOCK_UPDATES: "true" },
+      policy: managed({ feedUrl: "https://updates.example.com/platy" }),
     });
 
     return Effect.scoped(
@@ -1161,7 +1161,7 @@ describe("DesktopUpdates under a managed policy", () => {
         yield* updates.configure;
         assert.equal((yield* updates.getState).status, "idle");
         assert.deepEqual(harness.feedUrls(), [
-          { provider: "generic", url: "https://updates.example.com/aide" },
+          { provider: "generic", url: "https://updates.example.com/platy" },
         ]);
       }),
     ).pipe(Effect.provide(Layer.merge(TestClock.layer(), harness.layer)));
@@ -1185,7 +1185,7 @@ describe("DesktopUpdates under a managed policy", () => {
     const harness = makeHarness({
       appVersion: "1.2.3-nightly.20261028.1",
       // A managed app ignores the mock feed, so give it a real one.
-      policy: managed({ allowNightly: false, feedUrl: "https://updates.example.com/aide" }),
+      policy: managed({ allowNightly: false, feedUrl: "https://updates.example.com/platy" }),
     });
 
     return Effect.scoped(

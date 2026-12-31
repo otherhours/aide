@@ -1,13 +1,13 @@
 import { act, render } from "../../../test/render";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import type { ProjectScript } from "@platy/contracts/project";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+} from "@platy/contracts/settings";
+import { applyServerSettingsPatch } from "@platy/shared/serverSettings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vite-plus/test";
 

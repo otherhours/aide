@@ -1,8 +1,8 @@
-import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@aide/contracts/desktopBootstrap";
+import { DESKTOP_UPDATE_RESTART_MARKER_FILE } from "@platy/contracts/desktopBootstrap";
 import * as NodeSqlite from "node:sqlite";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Duration from "effect/Duration";
@@ -43,7 +43,7 @@ const windowsTaskOptions = {
 };
 
 it.each([
-  ["a unit", "/home/theo/aide Data/100%$x", BootService.renderBootServiceUnit],
+  ["a unit", "/home/theo/platy Data/100%$x", BootService.renderBootServiceUnit],
   [
     "a plist",
     "/Users/theo/a&b <c>",
@@ -52,12 +52,12 @@ it.each([
   ],
   [
     "a task",
-    "C:\\Users\\theo\\aide a&b <c>",
+    "C:\\Users\\theo\\platy a&b <c>",
     (plan: BootService.BootServicePlan) =>
       BootService.renderBootServiceTask(plan, windowsTaskOptions),
   ],
 ] as const)("reads the launcher back out of %s", (_, baseDir, render) => {
-  const program = `${baseDir}/runtime/versions/1.2.3/aide`;
+  const program = `${baseDir}/runtime/versions/1.2.3/platy`;
   expect(
     BootService.bootServiceProgramOf(
       render({ program: [program, "__service-launcher"], baseDir, logPath: "/log", unitPath: "" }),
@@ -77,7 +77,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const home = yield* fs.makeTempDirectoryScoped({ prefix: "aide-boot-service-test-" });
+  const home = yield* fs.makeTempDirectoryScoped({ prefix: "platy-boot-service-test-" });
   const managerUnitDir = path.join(
     managerXdgConfigHome !== undefined && path.isAbsolute(managerXdgConfigHome)
       ? managerXdgConfigHome
@@ -85,7 +85,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
     "systemd",
     "user",
   );
-  const baseDir = path.join(home, ".aide");
+  const baseDir = path.join(home, ".platy");
   const statePath = path.join(baseDir, "runtime", "service-state.json");
   const runtime = pinnedRuntimePaths(path, baseDir, "1.2.3", platform);
   yield* fs.makeDirectory(path.dirname(runtime.entryPath), { recursive: true });
@@ -131,9 +131,9 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
       commands.push(command);
       const marker = path.join(baseDir, "runtime", DESKTOP_UPDATE_RESTART_MARKER_FILE);
       if (
-        command === "systemctl --user stop aide.service" ||
-        command === "systemctl --user disable --now aide.service" ||
-        command === "systemctl --user restart --no-block aide.service" ||
+        command === "systemctl --user stop platy.service" ||
+        command === "systemctl --user disable --now platy.service" ||
+        command === "systemctl --user restart --no-block platy.service" ||
         command.startsWith("launchctl bootout --wait ") ||
         (input.command === SCHTASKS && input.args[0] === "/End")
       ) {
@@ -159,7 +159,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
       }
       if (
         !failed &&
-        (command === "systemctl --user enable aide.service" ||
+        (command === "systemctl --user enable platy.service" ||
           command.startsWith("launchctl enable "))
       ) {
         control.enabled = true;
@@ -194,18 +194,18 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
       }
       // The manager loads units only from its own unit directory.
       const unitOutsideManager =
-        command === "systemctl --user enable aide.service" &&
-        !(yield* fs.exists(path.join(managerUnitDir, "aide.service")));
+        command === "systemctl --user enable platy.service" &&
+        !(yield* fs.exists(path.join(managerUnitDir, "platy.service")));
       // A timed-out stop may still stop the service.
       if (
-        command === "systemctl --user stop aide.service" ||
+        command === "systemctl --user stop platy.service" ||
         command.startsWith("launchctl bootout --wait ")
       ) {
         control.active = false;
       }
       if (
         control.stateAfterStop !== undefined &&
-        (command === "systemctl --user stop aide.service" ||
+        (command === "systemctl --user stop platy.service" ||
           command.startsWith("launchctl bootout --wait "))
       ) {
         yield* fs.writeFileString(statePath, control.stateAfterStop);
@@ -278,7 +278,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
     cliVersion = "1.2.3",
     serviceBaseDir = baseDir,
     insideService = false,
-    hostExecPath = "/usr/bin/aide",
+    hostExecPath = "/usr/bin/platy",
     underSudo = false,
   ) =>
     Effect.gen(function* () {
@@ -319,12 +319,12 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                   : { PATH: environmentPath }),
                 ...(insideService
                   ? {
-                      AIDE_BOOT_SERVICE_UNIT:
+                      PLATY_BOOT_SERVICE_UNIT:
                         platform === "win32"
-                          ? "aide-task.xml"
+                          ? "platy-task.xml"
                           : platform === "darwin"
-                            ? "io.github.otherhours.aide.service.plist"
-                            : "aide.service",
+                            ? "io.github.otherhours.platy.service.plist"
+                            : "platy.service",
                     }
                   : {}),
                 ...(underSudo ? { SUDO_USER: "julius" } : {}),
@@ -511,7 +511,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const fs = yield* FileSystem.FileSystem;
-      const configRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aide-xdg-config-" });
+      const configRoot = yield* fs.makeTempDirectoryScoped({ prefix: "platy-xdg-config-" });
       const xdgConfigHome = {
         unset: undefined,
         empty: "",
@@ -535,7 +535,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           : path.join(home, ".config"),
         "systemd",
         "user",
-        "aide.service",
+        "platy.service",
       );
       expect(yield* service.status).toMatchObject({ installed: false, unitPath });
       const plan = yield* service.install();
@@ -553,7 +553,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       });
       expect(plan.program).toEqual([runtime.entryPath, "__service-launcher"]);
       const unit = yield* fs.readFileString(plan.unitPath);
-      expect(unit).not.toContain("AIDE_INSTALL_BIN_DIR");
+      expect(unit).not.toContain("PLATY_INSTALL_BIN_DIR");
       expect(unit).toContain(`ExecStart=${runtime.entryPath} __service-launcher`);
       expect(unit).not.toContain("ManagedOOMPreference=");
       expect(yield* service.status).toMatchObject({
@@ -583,7 +583,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(yield* fs.exists(unitPath)).toBe(false);
       expect((yield* discoveredService.status).installed).toBe(false);
       // systemd can take 90s to stop, exceeding the runner's 60s default.
-      expect(timeouts.get("systemctl --user disable --now aide.service")).toEqual(
+      expect(timeouts.get("systemctl --user disable --now platy.service")).toEqual(
         Duration.seconds(120),
       );
     }),
@@ -693,7 +693,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(error).toMatchObject({
         _tag: "BootServiceUpdatePendingError",
         recoveryCommand: expect.stringContaining(
-          "/runtime/versions/1.2.3/aide' __service-launcher",
+          "/runtime/versions/1.2.3/platy' __service-launcher",
         ),
       });
       expect(CliError.getUserMessage(error)).toBe(error.message);
@@ -724,9 +724,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           (command) => command.startsWith("systemctl ") && !command.includes("show-environment"),
         ),
       ).toEqual([
-        "systemctl --user stop aide.service",
-        "systemctl --user reset-failed aide.service",
-        "systemctl --user restart aide.service",
+        "systemctl --user stop platy.service",
+        "systemctl --user reset-failed platy.service",
+        "systemctl --user restart platy.service",
       ]);
     }),
   );
@@ -739,7 +739,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         const path = yield* Path.Path;
         const envPath = path.join(baseDir, SERVICE_ENV_FILE);
         const envBytes = new TextEncoder().encode(
-          '# user configuration\r\nAIDE_TOKEN="literal $HOME # token"',
+          '# user configuration\r\nPLATY_TOKEN="literal $HOME # token"',
         );
         yield* fs.writeFile(envPath, envBytes);
         yield* service.install();
@@ -756,7 +756,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           protocol: SERVICE_LAUNCHER_PROTOCOL,
           activeVersion: "1.2.4",
         });
-        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.4/aide");
+        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.4/platy");
         expect(
           commands.filter(
             (command) => command.startsWith("systemctl ") && !command.includes("show-environment"),
@@ -777,7 +777,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           protocol: SERVICE_LAUNCHER_PROTOCOL,
           activeVersion: "1.2.5",
         });
-        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.5/aide");
+        expect(yield* fs.readFileString(plan.unitPath)).toContain("versions/1.2.5/platy");
         expect((yield* latest.status).current).toBe(true);
         expect(
           yield* fs.exists(path.join(path.dirname(statePath), SERVICE_RESTART_PENDING_FILE)),
@@ -796,7 +796,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(markersAtStop).toEqual([false]);
       expect(control.active).toBe(true);
 
-      control.failCommand = "systemctl --user stop aide.service";
+      control.failCommand = "systemctl --user stop platy.service";
       let ran = false;
       const stopFailure = yield* service
         .withStopped(
@@ -817,12 +817,12 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
       expect(commands).toEqual([
-        "systemctl --user is-enabled aide.service",
-        "systemctl --user is-active aide.service",
-        "systemctl --user stop aide.service",
+        "systemctl --user is-enabled platy.service",
+        "systemctl --user is-active platy.service",
+        "systemctl --user stop platy.service",
         "repair",
-        "systemctl --user reset-failed aide.service",
-        "systemctl --user restart aide.service",
+        "systemctl --user reset-failed platy.service",
+        "systemctl --user restart platy.service",
       ]);
       expect(control.active).toBe(true);
       control.enabled = false;
@@ -832,14 +832,14 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       control.enabled = false;
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
-      expect(commands).toContain("systemctl --user stop aide.service");
-      expect(commands).not.toContain("systemctl --user restart aide.service");
+      expect(commands).toContain("systemctl --user stop platy.service");
+      expect(commands).not.toContain("systemctl --user restart platy.service");
       expect(control.active).toBe(false);
       control.enabled = true;
       control.active = true;
 
       const fs = yield* FileSystem.FileSystem;
-      const otherHome = yield* fs.makeTempDirectoryScoped({ prefix: "aide-doctor-other-" });
+      const otherHome = yield* fs.makeTempDirectoryScoped({ prefix: "platy-doctor-other-" });
       const other = yield* makeService(undefined, "1.2.3", otherHome);
       commands.length = 0;
       expect(yield* other.withStopped(Effect.sync(() => control.active))).toBe(true);
@@ -847,15 +847,15 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     }),
   );
 
-  it.effect("restart and install leave a service that serves another aide home alone", () =>
+  it.effect("restart and install leave a service that serves another platy home alone", () =>
     Effect.gen(function* () {
       const { service, fs, baseDir, commands, makeService } = yield* makeHarness();
       const plan = yield* service.install();
       const unit = yield* fs.readFileString(plan.unitPath);
       const path = yield* Path.Path;
-      const otherHome = yield* fs.makeTempDirectoryScoped({ prefix: "aide-other-home-" });
+      const otherHome = yield* fs.makeTempDirectoryScoped({ prefix: "platy-other-home-" });
 
-      const other = yield* makeService(undefined, "1.2.3", path.join(otherHome, ".aide"));
+      const other = yield* makeService(undefined, "1.2.3", path.join(otherHome, ".platy"));
       commands.length = 0;
       expect(yield* other.restart).toBe("skipped");
       const refused = yield* other.install().pipe(Effect.flip);
@@ -866,7 +866,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(commands).toEqual([]);
       expect((yield* other.status).otherBaseDir).toBe(baseDir);
 
-      const quoted = yield* makeService(undefined, "1.2.3", path.join(otherHome, 'aide "Data"'));
+      const quoted = yield* makeService(undefined, "1.2.3", path.join(otherHome, 'platy "Data"'));
       commands.length = 0;
       const unloadable = yield* quoted.install().pipe(Effect.flip);
       expect(unloadable._tag).toBe("BootServiceBaseDirUnsupportedError");
@@ -880,8 +880,8 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     Effect.gen(function* () {
       const { fs, commands, invocations, control, makeService } = yield* makeHarness();
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aide-handoff-" });
-      const baseDir = path.join(home, "aide Data 100%", "${UNSET}", "$literal");
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "platy-handoff-" });
+      const baseDir = path.join(home, "platy Data 100%", "${UNSET}", "$literal");
       const outside = yield* makeService(undefined, "1.2.3", baseDir);
       const plan = yield* outside.install();
       const statePath = path.join(baseDir, "runtime", "service-state.json");
@@ -895,7 +895,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
 
       expect(yield* fs.readFileString(statePath)).toBe(state);
       expect(yield* fs.readFileString(plan.unitPath)).toBe(unit);
-      expect(commands).not.toContain("systemctl --user stop aide.service");
+      expect(commands).not.toContain("systemctl --user stop platy.service");
       expect(result).toMatchObject({ handedOff: true, logPath: plan.logPath });
       const handoffs = invocations.filter(({ command }) => command === "systemd-run");
       expect(handoffs).toHaveLength(1);
@@ -905,12 +905,12 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         "--quiet",
         `--property=StandardOutput=append:${plan.logPath}`,
         `--property=StandardError=append:${plan.logPath}`,
-        "--setenv=AIDE_BOOT_SERVICE_UNIT=",
+        "--setenv=PLATY_BOOT_SERVICE_UNIT=",
         pinnedRuntimePaths(path, baseDir, "1.2.4", "linux").entryPath,
         "service",
         "install",
         "--base-dir",
-        path.join(home, "aide Data 100%", "$${UNSET}", "$$literal"),
+        path.join(home, "platy Data 100%", "$${UNSET}", "$$literal"),
         "--allow-downgrade",
       ]);
 
@@ -921,7 +921,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(yield* fs.readFileString(statePath)).toBe(state);
       expect(yield* fs.readFileString(plan.unitPath)).toBe(unit);
       expect(control.active).toBe(true);
-      expect(commands).not.toContain("systemctl --user stop aide.service");
+      expect(commands).not.toContain("systemctl --user stop platy.service");
     }),
   );
 
@@ -956,7 +956,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         expect(markersAtPreparation.at(-1)).toBe(false);
         expect(markersAtStop).toEqual([]);
 
-        const queueCommand = "systemctl --user restart --no-block aide.service";
+        const queueCommand = "systemctl --user restart --no-block platy.service";
         control.failCommand = queueCommand;
         expect((yield* inside.restart.pipe(Effect.flip))._tag).toBe("BootServiceCommandError");
         expect(markersAtStop).toEqual([true]);
@@ -976,9 +976,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         expect(commands).toEqual([
           "systemctl --user daemon-reload",
           `/bin/sh -c ${RESTORE_OOMD_WATCH_SCRIPT}`,
-          "systemctl --user enable aide.service",
-          "systemctl --user reset-failed aide.service",
-          "systemctl --user restart --no-block aide.service",
+          "systemctl --user enable platy.service",
+          "systemctl --user reset-failed platy.service",
+          "systemctl --user restart --no-block platy.service",
         ]);
         expect(outcome).toBe("queued");
         expect(markersAtStop).toEqual([true, true, true]);
@@ -1016,24 +1016,24 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
             (command) => command.startsWith("systemctl ") && !command.includes("show-environment"),
           ),
         ).toEqual([
-          "systemctl --user stop aide.service",
-          "systemctl --user reset-failed aide.service",
-          "systemctl --user restart aide.service",
+          "systemctl --user stop platy.service",
+          "systemctl --user reset-failed platy.service",
+          "systemctl --user restart platy.service",
         ]);
       }
     }),
   );
 
-  it.effect("keeps macOS service logs in Library when the aide home is elsewhere", () =>
+  it.effect("keeps macOS service logs in Library when the platy home is elsewhere", () =>
     Effect.gen(function* () {
       const { makeService, fs, home } = yield* makeHarness("darwin");
       const path = yield* Path.Path;
-      const volume = yield* fs.makeTempDirectoryScoped({ prefix: "aide-external-home-" });
-      const baseDir = path.join(volume, "AideCode");
+      const volume = yield* fs.makeTempDirectoryScoped({ prefix: "platy-external-home-" });
+      const baseDir = path.join(volume, "PlatyCode");
       const service = yield* makeService(undefined, "1.2.3", baseDir);
 
       const plan = yield* service.install();
-      const logDir = path.join(home, "Library", "Logs", "AideCode");
+      const logDir = path.join(home, "Library", "Logs", "PlatyCode");
       const logPath = path.join(logDir, "boot-service.log");
       expect(plan.logPath).toBe(logPath);
       expect(yield* fs.exists(logDir)).toBe(true);
@@ -1043,11 +1043,11 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     }),
   );
 
-  it.effect("repairs a macOS service whose logs are still in the aide home", () =>
+  it.effect("repairs a macOS service whose logs are still in the platy home", () =>
     Effect.gen(function* () {
       const { service, fs, home, baseDir } = yield* makeHarness("darwin");
       const path = yield* Path.Path;
-      const logPath = path.join(home, "Library", "Logs", "AideCode", "boot-service.log");
+      const logPath = path.join(home, "Library", "Logs", "PlatyCode", "boot-service.log");
       const plan = yield* service.install();
       const plist = yield* fs.readFileString(plan.unitPath);
       const legacyLogPath = path.join(baseDir, "userdata", "logs", "boot-service.log");
@@ -1070,7 +1070,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
 
       expect(
         plan.unitPath.endsWith(
-          path.join("Library", "LaunchAgents", "io.github.otherhours.aide.service.plist"),
+          path.join("Library", "LaunchAgents", "io.github.otherhours.platy.service.plist"),
         ),
       ).toBe(true);
       expect(yield* fs.readFileString(plan.unitPath)).toContain(
@@ -1081,7 +1081,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         activeVersion: "1.2.3",
       });
       expect(yield* fs.readFileString(plan.unitPath)).toContain(
-        `    <string>${path.join(launcherDir, "aide")}</string>\n    <string>__service-launcher</string>`,
+        `    <string>${path.join(launcherDir, "platy")}</string>\n    <string>__service-launcher</string>`,
       );
       expect(yield* service.status).toMatchObject({
         current: true,
@@ -1110,7 +1110,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(commands.some((command) => command.startsWith("systemctl "))).toBe(false);
       // launchd can take 90s to bootout; the runner's 60s default could let bootstrap race it.
       expect(
-        timeouts.get("launchctl bootout --wait gui/501/io.github.otherhours.aide.service"),
+        timeouts.get("launchctl bootout --wait gui/501/io.github.otherhours.platy.service"),
       ).toEqual(Duration.seconds(120));
     }),
   );
@@ -1125,7 +1125,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const running = yield* fs.open(program ?? "", { flag: "r" });
 
       const newer = yield* makeService(undefined, "1.2.4");
-      const newerEntry = path.join(plan.baseDir, "runtime", "versions", "1.2.4", "aide");
+      const newerEntry = path.join(plan.baseDir, "runtime", "versions", "1.2.4", "platy");
       yield* fs.writeFileString(newerEntry, "#!/bin/sh\n# 1.2.4\n");
       yield* newer.install();
 
@@ -1150,7 +1150,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const task = decodeServiceUnit(yield* fs.readFile(plan.unitPath));
 
       expect(plan.unitPath).toBe(
-        path.join(path.dirname(plan.baseDir), "AppData", "Local", "aide", "aide-task.xml"),
+        path.join(path.dirname(plan.baseDir), "AppData", "Local", "platy", "platy-task.xml"),
       );
       expect(BootService.bootServiceProgramOf(task)).toBe(runtime.entryPath);
       expect(BootService.bootServiceBaseDirOf(task)).toBe(plan.baseDir);
@@ -1163,8 +1163,8 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         activeVersion: "1.2.3",
       });
       expect(commands.filter((command) => command.startsWith(`${SCHTASKS} `))).toEqual([
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN aide-PC-theo /F`,
-        `${SCHTASKS} /Run /TN aide-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN platy-PC-theo /F`,
+        `${SCHTASKS} /Run /TN platy-PC-theo`,
       ]);
       // No launcher holds the lock here.
       expect(yield* service.status).toMatchObject({
@@ -1174,7 +1174,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       });
 
       // A task that Task Scheduler refuses to delete stays installed, so a retry finds it.
-      control.failCommand = `${SCHTASKS} /Delete /TN aide-PC-theo /F`;
+      control.failCommand = `${SCHTASKS} /Delete /TN platy-PC-theo /F`;
       expect((yield* service.uninstall.pipe(Effect.flip))._tag).toBe("BootServiceCommandError");
       expect((yield* service.status).installed).toBe(true);
       control.failCommand = undefined;
@@ -1182,9 +1182,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       expect(yield* service.uninstall).toBe(true);
       expect(commands).toEqual([
-        `${SCHTASKS} /Change /TN aide-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN aide-PC-theo`,
-        `${SCHTASKS} /Delete /TN aide-PC-theo /F`,
+        `${SCHTASKS} /Change /TN platy-PC-theo /DISABLE`,
+        `${SCHTASKS} /End /TN platy-PC-theo`,
+        `${SCHTASKS} /Delete /TN platy-PC-theo /F`,
       ]);
       expect(control.task).toBeUndefined();
       expect((yield* service.status).installed).toBe(false);
@@ -1224,11 +1224,11 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
       expect(commands.filter((command) => !command.includes("/Query"))).toEqual([
-        `${SCHTASKS} /Change /TN aide-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN aide-PC-theo`,
+        `${SCHTASKS} /Change /TN platy-PC-theo /DISABLE`,
+        `${SCHTASKS} /End /TN platy-PC-theo`,
         "repair",
-        `${SCHTASKS} /Change /TN aide-PC-theo /ENABLE`,
-        `${SCHTASKS} /Run /TN aide-PC-theo`,
+        `${SCHTASKS} /Change /TN platy-PC-theo /ENABLE`,
+        `${SCHTASKS} /Run /TN platy-PC-theo`,
       ]);
     }),
   );
@@ -1242,9 +1242,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       control.launcher = launcher;
       // As Win32_Process reports them: conhost quotes only the launcher arguments that need it.
       const host = (baseDir: string) =>
-        `C:\\Windows\\System32\\conhost.exe --headless "C:\\aide\\aide.exe" "__service-launcher" "--base-dir" "${baseDir}" "--log-file" "C:\\aide\\x.log"`;
+        `C:\\Windows\\System32\\conhost.exe --headless "C:\\platy\\platy.exe" "__service-launcher" "--base-dir" "${baseDir}" "--log-file" "C:\\platy\\x.log"`;
       const launcherOf = (baseDir: string) =>
-        `C:\\aide\\aide.exe __service-launcher --base-dir ${baseDir} --log-file C:\\aide\\x.log`;
+        `C:\\platy\\platy.exe __service-launcher --base-dir ${baseDir} --log-file C:\\platy\\x.log`;
       control.processes = [
         {
           ProcessId: 4242,
@@ -1255,7 +1255,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         {
           ProcessId: 4243,
           ParentProcessId: 4242,
-          Name: "aide.exe",
+          Name: "platy.exe",
           CommandLine: launcherOf(plan.baseDir),
         },
         // Another home's launcher keeps running.
@@ -1268,7 +1268,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         {
           ProcessId: 5253,
           ParentProcessId: 5252,
-          Name: "aide.exe",
+          Name: "platy.exe",
           CommandLine: launcherOf(`${plan.baseDir}2`),
         },
       ];
@@ -1310,9 +1310,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
           ProcessId: 4242,
           ParentProcessId: 8,
           Name: "conhost.exe",
-          CommandLine: `C:\\Windows\\System32\\conhost.exe --headless "C:\\aide\\aide.exe" "__service-launcher" "--base-dir" "${plan.baseDir}"`,
+          CommandLine: `C:\\Windows\\System32\\conhost.exe --headless "C:\\platy\\platy.exe" "__service-launcher" "--base-dir" "${plan.baseDir}"`,
         },
-        { ProcessId: 4243, ParentProcessId: 4242, Name: "aide.exe", CommandLine: null },
+        { ProcessId: 4243, ParentProcessId: 4242, Name: "platy.exe", CommandLine: null },
       ];
       delete control.task;
       commands.length = 0;
@@ -1323,7 +1323,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(repaired).toMatchObject({ _tag: "Success", value: "repaired" });
       expect(commands).toContain(`${TASKKILL} /PID 4242 /F`);
       expect(control.task).toMatchObject({ enabled: true });
-      expect(commands.at(-1)).toBe(`${SCHTASKS} /Run /TN aide-PC-theo`);
+      expect(commands.at(-1)).toBe(`${SCHTASKS} /Run /TN platy-PC-theo`);
     }),
   );
 
@@ -1343,9 +1343,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const inside = yield* makeService(undefined, "1.2.4", undefined, true);
       const relayMarker = `${plan.baseDir}/runtime/${DESKTOP_UPDATE_RESTART_MARKER_FILE}`;
       const handoff = [
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN aide-PC-theo /F`,
-        `${SCHTASKS} /End /TN aide-PC-theo`,
-        `${SCHTASKS} /Run /TN aide-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN platy-PC-theo /F`,
+        `${SCHTASKS} /End /TN platy-PC-theo`,
+        `${SCHTASKS} /Run /TN platy-PC-theo`,
       ];
       commands.length = 0;
 
@@ -1455,11 +1455,11 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     }),
   );
 
-  it.effect("puts the runtime an update installs on PATH through a symlinked aide home", () =>
+  it.effect("puts the runtime an update installs on PATH through a symlinked platy home", () =>
     Effect.gen(function* () {
       const { makeService, fs, home, baseDir, runtime } = yield* makeHarness("darwin");
       const path = yield* Path.Path;
-      const linkedBaseDir = path.join(home, "aide-link");
+      const linkedBaseDir = path.join(home, "platy-link");
       yield* fs.symlink(baseDir, linkedBaseDir);
       const installed = pinnedRuntimePaths(path, linkedBaseDir, "1.2.4", "darwin").versionDir;
       // The update runs through the link while PATH still names 1.2.3 by its physical path.
@@ -1527,7 +1527,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-boot-service-project-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-boot-service-project-" });
       const project = path.join(root, "project");
       const linked = path.join(root, "linked");
       yield* fs.makeDirectory(path.join(project, ".git"), { recursive: true });
@@ -1561,7 +1561,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
     Effect.gen(function* () {
       const { service, control } = yield* makeHarness("darwin");
       yield* service.install();
-      control.failCommand = "launchctl bootout --wait gui/501/io.github.otherhours.aide.service";
+      control.failCommand = "launchctl bootout --wait gui/501/io.github.otherhours.platy.service";
 
       yield* service.install();
       expect((yield* service.status).current).toBe(true);

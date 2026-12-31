@@ -1,7 +1,7 @@
 import { msg } from "gt-i18n";
 import { MarkedText, translatableMessage } from "../errors/translatable.ts";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { VcsStatusResult } from "@aide/contracts/git";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { VcsStatusResult } from "@platy/contracts/git";
 import {
   PullRequestActivity,
   PullRequestDetail as PullRequestDetailSchema,
@@ -33,9 +33,9 @@ import {
   type PullRequestRefreshScope,
   type PullRequestState,
   type PullRequestSubscribeRefreshesInput,
-} from "@aide/contracts/pullRequest";
-import { PullRequestReviewGuideResult } from "@aide/contracts/pullRequestReviewGuide";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/pullRequest";
+import { PullRequestReviewGuideResult } from "@platy/contracts/pullRequestReviewGuide";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";

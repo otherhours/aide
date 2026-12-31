@@ -7,12 +7,12 @@ import * as NodeHttp2 from "node:http2";
 import * as NodeNet from "node:net";
 
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import type {
   PullRequestListInput,
   PullRequestListResult,
   PullRequestRef,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
@@ -97,7 +97,7 @@ export const serveFakeGitHub = Effect.fn("serverMetrics.serveFakeGitHub")(functi
   const detail = options.detail;
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const dir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-server-metrics-forge-" });
+  const dir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-server-metrics-forge-" });
   const keyFile = path.join(dir, "key.pem");
   const certFile = path.join(dir, "cert.pem");
   yield* run("openssl", [
@@ -252,7 +252,7 @@ export const serveFakeGitHub = Effect.fn("serverMetrics.serveFakeGitHub")(functi
             committedDate: at(500 - index),
             parents: { totalCount: 1 },
             authors: {
-              nodes: [{ name: "Bench", email: "bench@aide.invalid", user: { login: OWNER } }],
+              nodes: [{ name: "Bench", email: "bench@platy.invalid", user: { login: OWNER } }],
             },
           },
         })),
@@ -567,7 +567,7 @@ export const serveFakeGitHub = Effect.fn("serverMetrics.serveFakeGitHub")(functi
     yield* git(["add", "."]);
     yield* git([
       "-c",
-      "user.email=bench@aide.invalid",
+      "user.email=bench@platy.invalid",
       "-c",
       "user.name=bench",
       "commit",
@@ -607,7 +607,7 @@ export const serveFakeGitHub = Effect.fn("serverMetrics.serveFakeGitHub")(functi
     const git = (args: ReadonlyArray<string>) => run("git", ["--git-dir", bare, ...args]);
     const commit = (yield* git([
       "-c",
-      "user.email=bench@aide.invalid",
+      "user.email=bench@platy.invalid",
       "-c",
       "user.name=bench",
       "commit-tree",

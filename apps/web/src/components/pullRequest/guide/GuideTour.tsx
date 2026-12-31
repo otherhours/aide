@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import type { PullRequestReviewGuide } from "@aide/contracts/pullRequestReviewGuide";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
+import type { PullRequestReviewGuide } from "@platy/contracts/pullRequestReviewGuide";
 import { T, Var } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 
@@ -27,7 +27,7 @@ import {
   useGuideRunStore,
   type GuideProgress,
 } from "./guideRunStore";
-import { stepTourPosition, stopFilePaths } from "@aide/client-runtime/review-guide-tour";
+import { stepTourPosition, stopFilePaths } from "@platy/client-runtime/review-guide-tour";
 import { useGuideDiffFiles } from "./useGuideDiffFiles";
 
 export function GuideTour({
@@ -117,7 +117,7 @@ export function GuideTour({
     event.preventDefault();
     step(key === "j" ? 1 : -1);
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- document keydown listener for j/k tour stepping while the guide is active
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- document keydown listener for j/k tour stepping while the guide is active
   useEffect(() => {
     if (!active) return;
     const onKeyDown = (event: KeyboardEvent) => stepFromKey(event);

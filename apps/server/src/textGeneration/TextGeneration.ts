@@ -2,25 +2,25 @@ import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { TextGenerationError } from "@aide/contracts/git";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { isProviderAvailable, isProviderTextGenerationCapable } from "@aide/contracts/server";
-import { resolveProjectProviderInstanceEnabled } from "@aide/contracts/settings";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import { TextGenerationError } from "@platy/contracts/git";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { isProviderAvailable, isProviderTextGenerationCapable } from "@platy/contracts/server";
+import { resolveProjectProviderInstanceEnabled } from "@platy/contracts/settings";
 import * as DateTime from "effect/DateTime";
-import { exhaustedUsageWindow } from "@aide/shared/usageLimits";
-import { fallbackTextGenerationModelSelection } from "@aide/shared/serverSettings";
+import { exhaustedUsageWindow } from "@platy/shared/usageLimits";
+import { fallbackTextGenerationModelSelection } from "@platy/shared/serverSettings";
 import * as ServerSettings from "../serverSettings.ts";
-import type { ProviderTextGeneration } from "@aide/provider-core/server/textGeneration";
+import type { ProviderTextGeneration } from "@platy/provider-core/server/textGeneration";
 
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import type { ProviderInstance } from "@aide/provider-core/server/driver";
+import type { ProviderInstance } from "@platy/provider-core/server/driver";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as ThreadTitleLinks from "./ThreadTitleLinks.ts";
 import * as TextGenerators from "./TextGenerators.ts";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@platy/provider-core/server/textGenerationOperations";
 
 export type {
   BranchNameGenerationInput,
@@ -35,10 +35,10 @@ export type {
   ThreadTitleGenerationResult,
   TranscriptionPostProcessingInput,
   TranscriptionPostProcessingResult,
-} from "@aide/provider-core/server/textGeneration";
+} from "@platy/provider-core/server/textGeneration";
 
 export class TextGeneration extends Context.Service<TextGeneration, ProviderTextGeneration>()(
-  "aide/textGeneration/TextGeneration",
+  "platy/textGeneration/TextGeneration",
 ) {}
 
 type TextGenerationOp =

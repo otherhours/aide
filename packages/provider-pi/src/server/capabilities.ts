@@ -1,4 +1,4 @@
-import type { OrchestrationV2ProviderCapabilities } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2ProviderCapabilities } from "@platy/contracts/orchestrationV2";
 
 export const PiProviderCapabilities = {
   runtimePolicy: { enforcement: "client-boundary" },

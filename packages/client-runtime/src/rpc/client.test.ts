@@ -1,7 +1,7 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { RelayClientInstallProgressEvent } from "@aide/contracts/relayClient";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { ServerConfig, ServerLifecycleStreamEvent } from "@aide/contracts/server";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { RelayClientInstallProgressEvent } from "@platy/contracts/relayClient";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import type { ServerConfig, ServerLifecycleStreamEvent } from "@platy/contracts/server";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";

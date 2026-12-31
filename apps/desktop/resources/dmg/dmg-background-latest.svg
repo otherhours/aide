@@ -16,12 +16,12 @@
   <path d="M-60 293C95 220 214 304 362 256S559 191 707 257" stroke="url(#veil)" stroke-width="146" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M-60 306C113 252 223 298 367 272S553 242 707 280" stroke="url(#silk)" stroke-width="86" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M-60 266C113 212 223 258 367 232S553 202 707 240" stroke="#ffffff" stroke-width="0.8" fill="none" opacity="0.52" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- aide monogram from apps/web/src/components/T3Wordmark.tsx -->
+  <!-- platy monogram from apps/web/src/components/T3Wordmark.tsx -->
   <svg x="32" y="23" width="28" height="21" viewBox="24 34 80 60" fill="#121f1c">
     <path d="M53.5 37A27 27 0 1 0 53.5 91A27 27 0 0 0 67.5 87.1L67.5 91L80.5 91L80.5 37L67.5 37L67.5 40.9A27 27 0 0 0 53.5 37ZM53.5 50A14 14 0 1 1 53.5 78A14 14 0 1 1 53.5 50Z"/>
     <path d="M94 76A7.5 7.5 0 1 1 94 91A7.5 7.5 0 1 1 94 76Z" fill="#10b981"/>
   </svg>
-  <text x="320" y="104" fill="#121f1c" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="middle">Drag aide into Applications.</text>
+  <text x="320" y="104" fill="#121f1c" font-family="Helvetica" font-size="23" font-weight="700" text-anchor="middle">Drag platy into Applications.</text>
   <path d="M270 204Q320 179 370 204M358 190L370 204L351 209" stroke="#374151" stroke-width="2.2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="320" y="367" fill="#4b5563" font-family="Helvetica" font-size="12" font-weight="400" text-anchor="middle">Once copied, open it from Applications.</text>
 </svg>

@@ -13,12 +13,12 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/baseSchemas";
+import { ChatAttachmentId } from "@platy/contracts/chatAttachment";
 import type {
   OrchestrationV2Command,
   OrchestrationV2ServerCommand,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -53,7 +53,7 @@ const dispatchCommand = (command: OrchestrationV2Command, sender = { managesProv
   ThreadMessageIntake.dispatchCommand(command, sender);
 
 const layerIntakeTest = ServerConfig.layerTest(process.cwd(), {
-  prefix: "aide-question-intake-",
+  prefix: "platy-question-intake-",
 }).pipe(
   Layer.provideMerge(DocumentText.layer.pipe(Layer.provideMerge(NodeServices.layer))),
   Layer.provideMerge(ServerSettings.layerTest()),

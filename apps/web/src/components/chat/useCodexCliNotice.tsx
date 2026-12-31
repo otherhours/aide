@@ -2,11 +2,11 @@ import {
   CodexCliNoticeDismissals,
   hideCodexCliNotice,
   showsCodexCliNotice,
-} from "@aide/client-runtime/codex-cli-switch";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/client-runtime/codex-cli-switch";
+import { AuthProvidersManageScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { useMessages } from "gt-react";
 import { AlertTriangleIcon } from "lucide-react";
 import { useState } from "react";
@@ -17,7 +17,7 @@ import { CODEX_CLI_SWITCH } from "../settings/codexCliSwitchCopy";
 import { Button } from "../ui/button";
 import type { ComposerBannerStackItem } from "./ComposerBannerStack";
 
-const DISMISSALS_KEY = "aide:codex-cli-notice-dismissals";
+const DISMISSALS_KEY = "platy:codex-cli-notice-dismissals";
 const NO_DISMISSALS: CodexCliNoticeDismissals = {};
 
 /** Points a thread on a ChatGPT connection to its provider's page, where it can be switched. */

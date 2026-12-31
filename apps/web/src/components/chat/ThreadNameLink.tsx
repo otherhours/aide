@@ -1,6 +1,6 @@
-import { threadReferenceRef } from "@aide/client-runtime/thread-origin";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadReference } from "@aide/contracts/orchestrationV2";
+import { threadReferenceRef } from "@platy/client-runtime/thread-origin";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadReference } from "@platy/contracts/orchestrationV2";
 import { useGT } from "gt-react";
 import { use, type KeyboardEvent } from "react";
 

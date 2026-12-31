@@ -1,6 +1,6 @@
-import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { WorktreeLayoutCommand } from "@aide/contracts/workspaceFolders";
+import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@platy/contracts/auth";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { WorktreeLayoutCommand } from "@platy/contracts/workspaceFolders";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { commands, page, userEvent } from "vite-plus/test/browser";
 
@@ -15,7 +15,7 @@ const state = vi.hoisted(() => ({
   approved: [] as unknown[],
 }));
 
-vi.mock(import("@aide/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@platy/client-runtime/state/runtime"), async (original) => ({
   ...(await original()),
   runAtomCommand: (async (_registry: unknown, command: string, value: { input: unknown }) => {
     if (command === "approve") state.approved.push(value.input);

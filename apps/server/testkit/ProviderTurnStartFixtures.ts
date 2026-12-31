@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as FeatureFlags from "@platy/shared/FeatureFlags";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
+import * as TestSourceControlHost from "@platy/source-control-testing/TestSourceControlHost";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
@@ -30,7 +30,7 @@ import * as ProjectFaviconResolver from "../src/project/ProjectFaviconResolver.t
 import * as ProjectService from "../src/project/ProjectService.ts";
 import * as ProjectSetupScriptRunner from "../src/project/ProjectSetupScriptRunner.ts";
 import * as RepositoryIdentityResolver from "../src/project/RepositoryIdentityResolver.ts";
-import * as AideProjectFileLoader from "../src/project/AideProjectFileLoader.ts";
+import * as PlatyProjectFileLoader from "../src/project/PlatyProjectFileLoader.ts";
 import * as ProviderInstallationGate from "../src/provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "../src/provider/ProviderInstanceRegistry.ts";
 import * as ProviderRegistry from "../src/provider/ProviderRegistry.ts";
@@ -118,7 +118,7 @@ const makeIsolatedSupport = (prefix: string) => {
       Layer.mergeAll(
         layerEmptyIdentityResolver,
         ProjectFaviconResolver.layer.pipe(
-          Layer.provide(Layer.mergeAll(layerWorkspacePaths, AideProjectFileLoader.layer)),
+          Layer.provide(Layer.mergeAll(layerWorkspacePaths, PlatyProjectFileLoader.layer)),
         ),
       ),
     ),
@@ -221,7 +221,7 @@ const isolateMemoMap = <A, E, R>(layer: Layer.Layer<A, E, R>): Layer.Layer<A, E,
 export const layerRealGit = isolateMemoMap(
   Layer.unwrap(
     Effect.sync(() => {
-      const support = makeIsolatedSupport("aide-recreate-");
+      const support = makeIsolatedSupport("platy-recreate-");
       return support.layerGitWorkflow.pipe(
         Layer.provideMerge(support.layerGitVcsDriver),
         Layer.provideMerge(support.layerVcsProcess),
@@ -234,7 +234,7 @@ export const layerRealGit = isolateMemoMap(
 
 // Real TaskFolders over an empty isolated SQLite store: no project tracks folders unless created.
 export const layerNoTaskFolders = isolateMemoMap(
-  Layer.unwrap(Effect.sync(() => makeIsolatedSupport("aide-task-folders-").layerTaskFolders)).pipe(
+  Layer.unwrap(Effect.sync(() => makeIsolatedSupport("platy-task-folders-").layerTaskFolders)).pipe(
     Layer.orDie,
   ),
 );
@@ -245,7 +245,7 @@ export const layer = Layer.mergeAll(
   isolateMemoMap(
     Layer.unwrap(
       Effect.sync(() => {
-        const support = makeIsolatedSupport("aide-turn-start-");
+        const support = makeIsolatedSupport("platy-turn-start-");
         return Layer.mergeAll(
           support.layerTaskFolders,
           support.layerGitWorkflow,

@@ -6,9 +6,9 @@ import {
   thrownErrorMessage,
   withI18nMessage,
 } from "../errors/translatable.ts";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { DesktopUpdateChannel } from "@platy/contracts/ipc";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import {
   type ServerConfig,
   type ServerFeatureFlags,
@@ -16,24 +16,24 @@ import {
   type ServerSelfUpdateProgressEvent,
   type ServerSelfUpdateResult,
   ServerSelfUpdateError,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import {
   SERVER_SETTINGS_DEFAULTS_DIGEST,
   resolveProviderInstanceEnabled,
   canReclaimDatabase,
   shouldRecommendDatabaseCompaction,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import {
   USAGE_CONTRACT_VERSION,
   UsageSummary,
   type UsageSummaryInput,
-} from "@aide/contracts/usage";
+} from "@platy/contracts/usage";
 import {
   applyWorkflowRunsUpdate,
   type WorkflowRunsAboutInput,
   type WorkflowRunsSnapshot,
-} from "@aide/contracts/workflow";
-import { KEYBINDINGS_DEFAULTS_DIGEST, mergeWithDefaultKeybindings } from "@aide/shared/keybindings";
+} from "@platy/contracts/workflow";
+import { KEYBINDINGS_DEFAULTS_DIGEST, mergeWithDefaultKeybindings } from "@platy/shared/keybindings";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -324,7 +324,7 @@ export class ServerUpdateResumeTimeoutError extends Schema.TaggedError<ServerUpd
 
   get i18nMessage(): MarkedText {
     return [
-      msg`Could not confirm that the server resumed on aide@${{ version: this.targetVersion }}. Reconnect to check the update outcome.`,
+      msg`Could not confirm that the server resumed on platy@${{ version: this.targetVersion }}. Reconnect to check the update outcome.`,
     ];
   }
 }
@@ -341,7 +341,7 @@ export class ServerUpdateProgressIncompleteError extends Schema.TaggedError<Serv
 
   get i18nMessage(): MarkedText {
     return [
-      msg`The aide@${{ version: this.targetVersion }} update ended before the server accepted the restart.`,
+      msg`The platy@${{ version: this.targetVersion }} update ended before the server accepted the restart.`,
     ];
   }
 }
@@ -374,11 +374,11 @@ export class ServerUpdateTerminalError extends Schema.TaggedError<ServerUpdateTe
     const version = this.targetVersion;
     switch (this.status) {
       case "committed":
-        return [msg`The aide@${{ version }} update committed.`];
+        return [msg`The platy@${{ version }} update committed.`];
       case "rolled-back":
-        return [msg`The aide@${{ version }} update rolled-back.`];
+        return [msg`The platy@${{ version }} update rolled-back.`];
       case "failed":
-        return [msg`The aide@${{ version }} update failed.`];
+        return [msg`The platy@${{ version }} update failed.`];
     }
   }
 }
@@ -618,15 +618,15 @@ export function serverUpdateFailureText(
 }
 
 const MORE_INFO_TRAILER_RE = /\s+More info:\s+(https:\/\/\S+)\s*$/;
-const AIDE_DOCS_ORIGIN = "https://github.com";
-const AIDE_DOCS_PATH_PREFIX = "/otherhours/aide/blob/main/docs/";
+const PLATY_DOCS_ORIGIN = "https://github.com";
+const PLATY_DOCS_PATH_PREFIX = "/otherhours/platy/blob/main/docs/";
 
 export interface MoreInfoLinkParts {
   readonly text: string;
   readonly moreInfoUrl: string | null;
 }
 
-/** Splits a trailing `More info: https://...` aide docs link from a server error string. */
+/** Splits a trailing `More info: https://...` platy docs link from a server error string. */
 export function splitMoreInfoLink(message: string): MoreInfoLinkParts {
   const match = MORE_INFO_TRAILER_RE.exec(message);
   if (match === null) return { text: message, moreInfoUrl: null };
@@ -634,10 +634,10 @@ export function splitMoreInfoLink(message: string): MoreInfoLinkParts {
   try {
     const parsed = new URL(candidate);
     if (
-      parsed.origin !== AIDE_DOCS_ORIGIN ||
+      parsed.origin !== PLATY_DOCS_ORIGIN ||
       parsed.username !== "" ||
       parsed.password !== "" ||
-      !parsed.pathname.startsWith(AIDE_DOCS_PATH_PREFIX)
+      !parsed.pathname.startsWith(PLATY_DOCS_PATH_PREFIX)
     ) {
       return { text: message, moreInfoUrl: null };
     }
@@ -1292,7 +1292,7 @@ export function createServerEnvironmentAtoms<R, E>(
     ),
   );
   // A server picks an instance's installer when it is watched. Only Codex on a ChatGPT connection,
-  // which runs a download of aide's own, reports its folders.
+  // which runs a download of platy's own, reports its folders.
   const providerInstallerAtom = Atom.family((key: string) => {
     const [environmentId, instanceId] = JSON.parse(key) as [EnvironmentId, string];
     return Atom.make((get) => {

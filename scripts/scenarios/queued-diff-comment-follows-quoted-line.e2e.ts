@@ -3,12 +3,12 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 test(
   "A queued diff comment stays on the line it quotes after the diff refreshes",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     await browser.setViewport({ width: 1440, height: 1000 });
     const lines = ["line one", "line two", "line three", "line four", "line five"];
     const write = (inserted: ReadonlyArray<string>) =>
@@ -20,11 +20,11 @@ test(
           ),
         ),
       );
-    const project = await aide.project("demo", { "notes.txt": lines.join("\n") + "\n" });
-    const thread = await aide.thread({ project, title: "Review notes", messages: ["Start"] });
+    const project = await platy.project("demo", { "notes.txt": lines.join("\n") + "\n" });
+    const thread = await platy.thread({ project, title: "Review notes", messages: ["Start"] });
     await write(["QUOTED ADDITION"]);
 
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByText("Diff", { exact: true }).tap();
     await screen.getByRole("button", "Expand notes.txt").tap();

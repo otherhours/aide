@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import type { ManagedPolicyDocument, ManagedPolicyRemote } from "@aide/contracts/managedPolicy";
+import type { ManagedPolicyDocument, ManagedPolicyRemote } from "@platy/contracts/managedPolicy";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as HttpClient from "effect/http/HttpClient";
@@ -208,7 +208,7 @@ describe("readManagedPolicy", () => {
         }
         assert.include(
           yield* win32({}, new WindowsRegistryError({})),
-          "cannot load its registry reader; reinstall aide",
+          "cannot load its registry reader; reinstall platy",
         );
         assert.include(
           yield* win32({}, policyKey([{ name: "Policy", type: "other" }])),
@@ -315,14 +315,14 @@ describe("readManagedPolicy", () => {
       // Anything the template does not write fails closed rather than being ignored.
       for (const [registry, reason] of [
         [policyKey([organization, dword("Telemetry", 2)]), "DWORD of 0 or 1"],
-        [policyKey([organization, text("MaxMode", "auto")]), "not a aide policy value"],
-        [policyKey([organization], { Other: { x: 1 } }), "Other is not a aide policy key"],
+        [policyKey([organization, text("MaxMode", "auto")]), "not a platy policy value"],
+        [policyKey([organization], { Other: { x: 1 } }), "Other is not a platy policy key"],
         [
           {
             ...policyKey([organization, dword("Clients", 1)], { Clients: { desktop: 1 } }),
             Clients: { values: [dword("desktop", 1)], subkeys: ["Nested"] },
           },
-          "Clients\\Nested is not a aide policy key",
+          "Clients\\Nested is not a platy policy key",
         ],
         [policyKey([organization, text("Settings", "{")]), "not valid JSON"],
         [policyKey([organization, dword("Clients", 2)]), "DWORD of 0 or 1"],
@@ -339,7 +339,7 @@ describe("readManagedPolicy", () => {
         [policyKey([{ name: "Organization", type: "other" }]), "Organization must be a string"],
         [
           policyKey([text("MaxRuntimeMode", "auto-accept-edits")]),
-          "set the Organization policy whenever another aide policy is set",
+          "set the Organization policy whenever another platy policy is set",
         ],
       ] as const) {
         assert.include(yield* document(registry), reason);
@@ -359,7 +359,7 @@ describe("readManagedPolicy", () => {
         const product = value("ProductName");
         assert.match(product?.type === "REG_SZ" ? product.data : "", /Windows/);
         assert.equal(value("CurrentMajorVersionNumber")?.type, "REG_DWORD");
-        assert.isUndefined(yield* registry.readMachineKey("SOFTWARE\\AideCodeNoSuchKey"));
+        assert.isUndefined(yield* registry.readMachineKey("SOFTWARE\\PlatyCodeNoSuchKey"));
         const windows = yield* registry.readMachineKey(
           "SOFTWARE\\Microsoft\\Windows\\CurrentVersion",
         );
@@ -375,7 +375,7 @@ describe("readManagedPolicy", () => {
 });
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("resolveRemotePolicy", (it) => {
-  const url = "https://it.example/aide.jwt";
+  const url = "https://it.example/platy.jwt";
   const strict: ManagedPolicyDocument = {
     schemaVersion: 1,
     organization: "Example Corp",
@@ -387,7 +387,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("resolveRemotePol
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aide-remote-policy-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "platy-remote-policy-" });
       const keyPair = Effect.gen(function* () {
         const pair = yield* Jwk.generateKeyPair({ algorithm: "EdDSA" });
         return {
@@ -464,7 +464,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("resolveRemotePol
         unenforceable,
       );
       assert.deepEqual(yield* resolve(undefined, true, false), unenforceable);
-      // `aide policy check` on a draft leaves the installed policy's copy alone.
+      // `platy policy check` on a draft leaves the installed policy's copy alone.
       const draft: ManagedPolicyDocument = { ...strict, limits: { telemetry: true } };
       assert.deepEqual(yield* resolve(yield* sign(admin, draft), false, true, false), draft);
       for (const body of unusable) {
@@ -474,9 +474,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("resolveRemotePol
       }
       assert.deepEqual(yield* resolve(yield* sign(next, draft), true), draft);
 
-      const aideHome = path.join(home, ".aide");
-      for (const name of yield* fs.readDirectory(aideHome)) {
-        yield* fs.writeFileString(path.join(aideHome, name), yield* sign(user));
+      const platyHome = path.join(home, ".platy");
+      for (const name of yield* fs.readDirectory(platyHome)) {
+        yield* fs.writeFileString(path.join(platyHome, name), yield* sign(user));
       }
       assert.equal(yield* resolve(undefined), "unrestricted");
       assert.equal(yield* resolve(undefined, true), "refused");

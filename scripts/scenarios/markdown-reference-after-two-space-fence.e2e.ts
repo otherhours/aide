@@ -1,22 +1,22 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A long Markdown preview resolves a reference after an indented fence",
   WEB,
-  async ({ aide, app, screen }) => {
+  async ({ platy, app, screen }) => {
     const markdown =
       "[Release notes][release]\n\n" +
       "Background for this release. ".repeat(180) +
       "\n\n## Appendix\n\n  ```text\n  example\n  ```\n[release]: https://example.com/releases\n";
-    const project = await aide.project("documentation", { "release.md": markdown });
-    const thread = await aide.thread({
+    const project = await platy.project("documentation", { "release.md": markdown });
+    const thread = await platy.thread({
       project,
       title: "Release",
       messages: ['See :codex-file-citation{path="release.md"}'],
     });
-    await aide.open(thread);
+    await platy.open(thread);
 
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^release\.md/).tap();

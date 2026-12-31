@@ -2,13 +2,13 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Expanding visible diffs keeps a hidden test file folded",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo", {
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("demo", {
       "notes.txt": "Old implementation notes\n",
       "notes.test.ts": "const expected = 1;\n",
     });
@@ -19,9 +19,9 @@ test(
         yield* fs.writeFileString(`${project}/notes.test.ts`, "const expected = 2;\n");
       }),
     );
-    const thread = await aide.thread({ project, title: "Diff folds", messages: ["first"] });
+    const thread = await platy.thread({ project, title: "Diff folds", messages: ["first"] });
 
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByText("first fixture turn complete", { exact: false }).waitFor();
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByText("Diff").tap();

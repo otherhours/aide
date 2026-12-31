@@ -1,6 +1,6 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@aide/contracts/orchestrationV2";
-import { subagentResultForRun } from "@aide/provider-core/server/subagentProjection";
+import type { ProviderReplayTranscript } from "@platy/contracts/orchestrationV2";
+import { subagentResultForRun } from "@platy/provider-core/server/subagentProjection";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

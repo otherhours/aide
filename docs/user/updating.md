@@ -1,10 +1,10 @@
-# Updating aide
+# Updating platy
 
-aide clients and servers can run on different machines and must share a compatible orchestration protocol. When a server or provider is behind, the sidebar update button and **Settings → Environments** handle updates.
+platy clients and servers can run on different machines and must share a compatible orchestration protocol. When a server or provider is behind, the sidebar update button and **Settings → Environments** handle updates.
 
 ## Update everything at once
 
-On a machine that is always on (up about 22 hours a day for two of the last three days), the desktop app and the aide background service download updates for their current track in advance. On other machines, such as laptops and new installs, updates download when you choose to update. Preparing an update leaves the app and server running. Choose when to install it, since restarting can interrupt work. Nightly builds can download several times a day. The desktop app also waits for you when Windows or NetworkManager marks the connection as metered.
+On a machine that is always on (up about 22 hours a day for two of the last three days), the desktop app and the platy background service download updates for their current track in advance. On other machines, such as laptops and new installs, updates download when you choose to update. Preparing an update leaves the app and server running. Choose when to install it, since restarting can interrupt work. Nightly builds can download several times a day. The desktop app also waits for you when Windows or NetworkManager marks the connection as metered.
 
 Click the **Update** button at the bottom of the sidebar (web or desktop) to update outdated providers, behind servers, and the desktop app in one step.
 
@@ -16,24 +16,24 @@ Click the **Update** button at the bottom of the sidebar (web or desktop) to upd
 
 In the desktop app, change **Settings → About → Update track** to switch connected machines together.
 
-- Moving a background service to an older Stable release requires running `aide update --channel stable --allow-downgrade` on that host.
+- Moving a background service to an older Stable release requires running `platy update --channel stable --allow-downgrade` on that host.
 - A switch is blocked if the machine's database has schema changes the target track doesn't support yet. macOS desktop apps must switch on that Mac.
 
 ## Continue threads after restarts
 
-**Settings → Maintenance → Continue threads after restarts** is enabled by default. After an update, crash, or reboot (once aide starts again), supported active threads automatically resume—and threads waiting on subagents or monitors are woken and notified that background work stopped.
+**Settings → Maintenance → Continue threads after restarts** is enabled by default. After an update, crash, or reboot (once platy starts again), supported active threads automatically resume—and threads waiting on subagents or monitors are woken and notified that background work stopped.
 
 - Threads waiting for your approval/answer/secret—or archived, snoozed, or settled—are not auto-resumed.
 - After 3 consecutive crash recoveries of an unfinished turn, the thread waits for your next message.
-- Updating from V1? Read [Threads from older aide versions](./thread-migration.md).
+- Updating from V1? Read [Threads from older platy versions](./thread-migration.md).
 
 ## Update a connected server manually
 
 | Situation                           | Action                                                                                                    |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Background service / desktop server | Click **Update server** in **Settings → Environments** (desktop hosts relaunch automatically).            |
-| Installed `aide` CLI                | Run `aide update <version>` on the host (then `aide service restart` if you declined the restart prompt). |
-| `npx` server                        | Stop the server and relaunch with `npx aide@<version>` and your usual flags.                              |
+| Installed `platy` CLI                | Run `platy update <version>` on the host (then `platy service restart` if you declined the restart prompt). |
+| `npx` server                        | Stop the server and relaunch with `npx platy@<version>` and your usual flags.                              |
 | Package manager (Nix, AUR)          | Update via your package manager.                                                                          |
 
 Each server checks npm/Homebrew/pnpm using its own local registry and proxy settings.
@@ -46,28 +46,28 @@ Turn on **Automatically update provider CLIs** (**Automatic updates** on mobile)
 
 ## Mobile updates
 
-- On mobile, **Settings → Environments** says when connected environments are behind and updates them together with **Update all**; open one to update only that one. A provider's own page in **Settings → Providers** can install a recommended version and copy the update command, and **Update all** at the top of **Providers** updates every provider that is behind on the environments you have selected. It leaves out environments you can only view and installations aide can't update itself, and it is hidden while a project is selected.
+- On mobile, **Settings → Environments** says when connected environments are behind and updates them together with **Update all**; open one to update only that one. A provider's own page in **Settings → Providers** can install a recommended version and copy the update command, and **Update all** at the top of **Providers** updates every provider that is behind on the environments you have selected. It leaves out environments you can only view and installations platy can't update itself, and it is hidden while a project is selected.
 - Update the mobile app via the App Store or Google Play (background over-the-air updates apply on next app switch and preserve drafts/queued messages).
 - When a newer store release has been out for about half a day and your device has not installed it, the thread list shows **Update available**. Dismissing it hides that release; **Settings → About** keeps the link.
 
 ## Troubleshooting
 
 - **Version mismatch**: Update whichever side (app or server) the connection notice names.
-- **Failed update**: Retry once; confirm you updated the host machine (not just the client) and that only one server owns the aide home directory.
-- **Update refused: run the command from the refusal on the server machine**: A background service last started by an older version may roll an update back when its database upgrade takes long. After an earlier timeout, or with a large database, the server refuses the update from the app and keeps running. Update on the host once instead, in a terminal outside aide, since stopping the service closes aide's terminals. It has no time limit but makes no backup, and the server is down until the upgrade ends. On Linux:
-  1. Stop the service: `systemctl --user stop aide`.
-  2. Copy the database file that the message names, with any `-wal` and `-shm` files beside it. For the default aide home: `mkdir -m 700 ~/aide-backup && cp ~/.aide/userdata/statev2.sqlite* ~/aide-backup/`. Versions before 0.1.0 use `state.sqlite` instead of `statev2.sqlite`.
-  3. Run the command from the message (`aide update --yes --base-dir <aide home>`). It returns right away and the service finishes the upgrade; follow "Upgrading database (N of M)" in `userdata/logs/boot-service.log` in that aide home. If the upgrade is interrupted, finished steps are kept and only the interrupted one starts over. Later updates can run from the app again, however long the database upgrade takes.
-- **macOS app did not reopen after an update**: Older versions renamed the app when its label or track changed. Open aide from `/Applications` and re-pin it to the Dock.
+- **Failed update**: Retry once; confirm you updated the host machine (not just the client) and that only one server owns the platy home directory.
+- **Update refused: run the command from the refusal on the server machine**: A background service last started by an older version may roll an update back when its database upgrade takes long. After an earlier timeout, or with a large database, the server refuses the update from the app and keeps running. Update on the host once instead, in a terminal outside platy, since stopping the service closes platy's terminals. It has no time limit but makes no backup, and the server is down until the upgrade ends. On Linux:
+  1. Stop the service: `systemctl --user stop platy`.
+  2. Copy the database file that the message names, with any `-wal` and `-shm` files beside it. For the default platy home: `mkdir -m 700 ~/platy-backup && cp ~/.platy/userdata/statev2.sqlite* ~/platy-backup/`. Versions before 0.1.0 use `state.sqlite` instead of `statev2.sqlite`.
+  3. Run the command from the message (`platy update --yes --base-dir <platy home>`). It returns right away and the service finishes the upgrade; follow "Upgrading database (N of M)" in `userdata/logs/boot-service.log` in that platy home. If the upgrade is interrupted, finished steps are kept and only the interrupted one starts over. Later updates can run from the app again, however long the database upgrade takes.
+- **macOS app did not reopen after an update**: Older versions renamed the app when its label or track changed. Open platy from `/Applications` and re-pin it to the Dock.
 - **Desktop won't start?** If the recovery window reports an incompatible migration history, use the build that last wrote to the database or install a compatible update. Select **Update** if available or **Copy details** for a bug report.
 
 ### Update refused: old service launcher
 
-An app update replaces the server process, but an older background service launcher keeps running until the service restarts. Launchers from before `0.1.17-nightly.20261217.6373` (or launchers whose version cannot be verified) can damage the database if an update rolls back, so aide refuses the remote update and leaves everything running unchanged.
+An app update replaces the server process, but an older background service launcher keeps running until the service restarts. Launchers from before `0.1.17-nightly.20261217.6373` (or launchers whose version cannot be verified) can damage the database if an update rolls back, so platy refuses the remote update and leaves everything running unchanged.
 
-#### If the error gives a `aide service restart` command
+#### If the error gives a `platy service restart` command
 
-Your service definition already points to a safe launcher, and only the old launcher process is still running. Run the `aide service restart` command from the error on the server machine (keeping its `--base-dir` flag if shown), wait for the server to reconnect, and update from the app again. You do not need the manual steps below.
+Your service definition already points to a safe launcher, and only the old launcher process is still running. Run the `platy service restart` command from the error on the server machine (keeping its `--base-dir` flag if shown), wait for the server to reconnect, and update from the app again. You do not need the manual steps below.
 
 #### Manual update on the server
 
@@ -75,46 +75,46 @@ Use these steps when a restart is not enough or the running launcher could not b
 
 > **Warning:** This manual update path makes **no automatic database backup**. Do not skip the backup step below.
 
-First, identify the aide home directory (`<aide home>`) and database path for the service:
+First, identify the platy home directory (`<platy home>`) and database path for the service:
 
-- The default aide home is `~/.aide` on Linux/macOS and `%USERPROFILE%\.aide` on Windows (`$HOME\.aide` in PowerShell).
-- If the service uses a custom home, run `aide service status` or inspect the installed service definition:
-  - **Linux**: Check `AIDE_HOME` in `systemctl --user cat aide.service` (`~/.config/systemd/user/aide.service`).
-  - **macOS**: Check `AIDE_HOME` in `~/Library/LaunchAgents/io.github.otherhours.aide.service.plist`.
-  - **Windows**: Check the `--base-dir` argument in the `aide-<domain>-<user>` task's action in Task Scheduler.
-- The database is `<aide home>/userdata/statev2.sqlite` (versions before `0.1.0` use `state.sqlite`).
+- The default platy home is `~/.platy` on Linux/macOS and `%USERPROFILE%\.platy` on Windows (`$HOME\.platy` in PowerShell).
+- If the service uses a custom home, run `platy service status` or inspect the installed service definition:
+  - **Linux**: Check `PLATY_HOME` in `systemctl --user cat platy.service` (`~/.config/systemd/user/platy.service`).
+  - **macOS**: Check `PLATY_HOME` in `~/Library/LaunchAgents/io.github.otherhours.platy.service.plist`.
+  - **Windows**: Check the `--base-dir` argument in the `platy-<domain>-<user>` task's action in Task Scheduler.
+- The database is `<platy home>/userdata/statev2.sqlite` (versions before `0.1.0` use `state.sqlite`).
 
 Then follow these steps in order:
 
-1. **Disconnect all aide SSH environments for this home** on every desktop before stopping the service. Keep them disconnected on every desktop until recovery is complete, so a desktop SSH environment does not reconnect and start another server against the same database while the service is stopped. Regular SSH terminals can stay open.
+1. **Disconnect all platy SSH environments for this home** on every desktop before stopping the service. Keep them disconnected on every desktop until recovery is complete, so a desktop SSH environment does not reconnect and start another server against the same database while the service is stopped. Regular SSH terminals can stay open.
 2. **Stop the running service** while keeping its service definition installed:
    - If you started `__service-launcher` in the foreground, press `Ctrl-C` in its terminal.
-   - **Linux**: Run `systemctl --user stop aide.service`. Keep the unit installed.
-   - **macOS**: Run `launchctl bootout gui/$(id -u)/io.github.otherhours.aide.service`. Keep the plist (`~/Library/LaunchAgents/io.github.otherhours.aide.service.plist`).
-   - **Windows**: Open Task Scheduler, find the `aide-<domain>-<user>` task (for `%USERDOMAIN%` and `%USERNAME%`), **disable** it, and then **End** it. Keep the task.
+   - **Linux**: Run `systemctl --user stop platy.service`. Keep the unit installed.
+   - **macOS**: Run `launchctl bootout gui/$(id -u)/io.github.otherhours.platy.service`. Keep the plist (`~/Library/LaunchAgents/io.github.otherhours.platy.service.plist`).
+   - **Windows**: Open Task Scheduler, find the `platy-<domain>-<user>` task (for `%USERDOMAIN%` and `%USERNAME%`), **disable** it, and then **End** it. Keep the task.
 3. **Wait for both the launcher and server processes to exit completely** before touching the database:
-   - **Linux**: Confirm `systemctl --user status aide.service` shows the service is inactive with no running processes.
-   - **macOS**: Confirm `launchctl print gui/$(id -u)/io.github.otherhours.aide.service` reports that the service could not be found (plain `bootout` can return before shutdown finishes).
-   - **Windows**: Confirm the task shows Ready/Disabled in Task Scheduler and no `aide.exe` process for this home is still running.
+   - **Linux**: Confirm `systemctl --user status platy.service` shows the service is inactive with no running processes.
+   - **macOS**: Confirm `launchctl print gui/$(id -u)/io.github.otherhours.platy.service` reports that the service could not be found (plain `bootout` can return before shutdown finishes).
+   - **Windows**: Confirm the task shows Ready/Disabled in Task Scheduler and no `platy.exe` process for this home is still running.
 4. **Copy the database with its `-wal` and `-shm` files** (this path makes no automatic backup):
-   - **Linux / macOS** (replace `~/.aide` with your `<aide home>` and `statev2.sqlite` with `state.sqlite` if pre-0.1.0):
+   - **Linux / macOS** (replace `~/.platy` with your `<platy home>` and `statev2.sqlite` with `state.sqlite` if pre-0.1.0):
      ```sh
-     mkdir -m 700 ~/aide-backup && cp ~/.aide/userdata/statev2.sqlite* ~/aide-backup/
+     mkdir -m 700 ~/platy-backup && cp ~/.platy/userdata/statev2.sqlite* ~/platy-backup/
      ```
-   - **Windows (PowerShell)** (replace `$HOME\.aide` with your `<aide home>` and `statev2.sqlite` with `state.sqlite` if pre-0.1.0):
+   - **Windows (PowerShell)** (replace `$HOME\.platy` with your `<platy home>` and `statev2.sqlite` with `state.sqlite` if pre-0.1.0):
      ```powershell
-     New-Item -ItemType Directory "$HOME\aide-backup" -ErrorAction Stop | Out-Null
-     Copy-Item "$HOME\.aide\userdata\statev2.sqlite*" "$HOME\aide-backup\" -ErrorAction Stop
+     New-Item -ItemType Directory "$HOME\platy-backup" -ErrorAction Stop | Out-Null
+     Copy-Item "$HOME\.platy\userdata\statev2.sqlite*" "$HOME\platy-backup\" -ErrorAction Stop
      ```
-   Use a new backup directory name if `aide-backup` already exists so you never overwrite an earlier backup or mix `-wal` files from different runs. Verify that the main database file and any `-wal` and `-shm` files beside it were copied.
-5. **Run the update in a fresh terminal outside aide** (a fresh PowerShell window on Windows):
+   Use a new backup directory name if `platy-backup` already exists so you never overwrite an earlier backup or mix `-wal` files from different runs. Verify that the main database file and any `-wal` and `-shm` files beside it were copied.
+5. **Run the update in a fresh terminal outside platy** (a fresh PowerShell window on Windows):
    - **Linux / macOS**:
      ```sh
-     aide update --yes --base-dir ~/.aide
+     platy update --yes --base-dir ~/.platy
      ```
    - **Windows (PowerShell)**:
      ```powershell
-     aide update --yes --base-dir "$HOME\.aide"
+     platy update --yes --base-dir "$HOME\.platy"
      ```
-   Replace `~/.aide` / `$HOME\.aide` with your `<aide home>` so an outside shell's `AIDE_HOME` cannot redirect the update. Pass `--channel nightly` if this host tracks Nightly, or pass an exact release (`aide update <version> --yes --base-dir <aide home>`).
-6. **Check and repair the service**: With the updated `aide` CLI and the same `--base-dir`, check `aide service status --base-dir <aide home>`. If the service is stopped, disabled, or missing (including on Windows after disabling the Task Scheduler task), run `aide service install --base-dir <aide home>`. Once the service is running again, you can reconnect the aide SSH environments from step 1.
+   Replace `~/.platy` / `$HOME\.platy` with your `<platy home>` so an outside shell's `PLATY_HOME` cannot redirect the update. Pass `--channel nightly` if this host tracks Nightly, or pass an exact release (`platy update <version> --yes --base-dir <platy home>`).
+6. **Check and repair the service**: With the updated `platy` CLI and the same `--base-dir`, check `platy service status --base-dir <platy home>`. If the service is stopped, disabled, or missing (including on Windows after disabling the Task Scheduler task), run `platy service install --base-dir <platy home>`. Once the service is running again, you can reconnect the platy SSH environments from step 1.

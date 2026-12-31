@@ -1,10 +1,10 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import type { ResponseContextRecord } from "@aide/contracts/composerContext";
+import { scopedThreadKey, scopeThreadRef } from "@platy/client-runtime/environment";
+import type { AssistantCitation } from "@platy/contracts/assistantCitations";
+import type { ResponseContextRecord } from "@platy/contracts/composerContext";
 import {
   assistantCitationLabel,
   serializeAssistantCitation,
-} from "@aide/shared/assistantCitations";
+} from "@platy/shared/assistantCitations";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { PencilIcon, QuoteIcon } from "lucide-react";
@@ -259,7 +259,7 @@ export function AssistantCitationChip({
   const sourceAnchor = commentEditor?.sourceAnchor;
   const source = pencil ? pencil.source : sourceAnchor;
   const activeSourceAnchor = pencil ? undefined : (scrolledSource ?? sourceAnchor);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- drops the uncommitted comment draft held in a ref once the parent closes the comment editor
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- drops the uncommitted comment draft held in a ref once the parent closes the comment editor
   useEffect(() => {
     if (!commentOpen) return;
     return () => {
@@ -290,7 +290,7 @@ export function AssistantCitationChip({
     });
     return !finishing && settleDraft(reason);
   };
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- observes the cited DOM source while the comment editor is open and reacts when it disappears
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- observes the cited DOM source while the comment editor is open and reacts when it disappears
   useEffect(() => {
     const trigger = triggerRef.current;
     if (!commentOpen || !trigger) return;

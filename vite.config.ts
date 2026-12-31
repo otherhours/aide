@@ -3,7 +3,7 @@ import { defineConfig } from "vite-plus";
 import { cachedTestTasks } from "./scripts/lib/cached-tests.ts";
 import { cliTestFiles } from "./scripts/lib/cli-test-files.ts";
 import packageConfig from "./vite.package.config.ts";
-import legacyMockSoupAllowlist from "./oxlint-plugin-aide/legacy-mock-soup-allowlist.json" with { type: "json" };
+import legacyMockSoupAllowlist from "./oxlint-plugin-platy/legacy-mock-soup-allowlist.json" with { type: "json" };
 
 // Directories whose tests belong to a package's own test config. desktop also
 // owns the kde-snap-shot tests through its `include`.
@@ -29,14 +29,14 @@ const includesTestProject = (project: string) => ownedTestProjects?.has(project)
 
 const RESTRICTED_IMPORT_PATHS = [
   {
-    name: "@aide/client-runtime",
+    name: "@platy/client-runtime",
     message:
-      "Import from an explicit @aide/client-runtime/* subpath. The package has no root export.",
+      "Import from an explicit @platy/client-runtime/* subpath. The package has no root export.",
   },
   {
-    name: "@aide/contracts",
+    name: "@platy/contracts",
     message:
-      "Import from an explicit @aide/contracts/* subpath. The package has no root export: a barrel loads every schema.",
+      "Import from an explicit @platy/contracts/* subpath. The package has no root export: a barrel loads every schema.",
   },
   {
     name: "@pierre/diffs/react",
@@ -265,14 +265,14 @@ export const untranslatedCopy = {
     "**/{test-fixtures,*TestFixtures}.ts",
     "packages/client-runtime/src/rpc/**",
   ],
-  rules: { "aide/no-untranslated-copy": "error" as const },
+  rules: { "platy/no-untranslated-copy": "error" as const },
 };
 
 export default defineConfig({
   run: {
     cache: taskCacheConfig,
     tasks: {
-      ...cachedTestTasks(process.env.AIDE_CACHED_TESTS_FILE),
+      ...cachedTestTasks(process.env.PLATY_CACHED_TESTS_FILE),
     },
   },
   resolve: packageConfig.resolve!,
@@ -351,7 +351,7 @@ export default defineConfig({
       // Only the Effect build of Oxlint knows this plugin, so lint runs through `effect-tsgo vp`.
       "effecttsgo" as never,
     ],
-    jsPlugins: ["./oxlint-plugin-aide/index.ts", "@shadcn/lint"],
+    jsPlugins: ["./oxlint-plugin-platy/index.ts", "@shadcn/lint"],
     settings: {
       shadcn: { ui: "~/components/ui" },
     },
@@ -434,29 +434,29 @@ export default defineConfig({
         { paths: [...RESTRICTED_IMPORT_PATHS, RESTRICTED_PULL_REQUEST_GLYPH_IMPORTS] },
       ],
       ...EFFECT_RULES,
-      "aide/no-global-process-runtime": "error",
-      "aide/no-inline-schema-compile": "error",
-      "aide/no-low-value-comments": "error",
-      "aide/no-manual-effect-runtime-in-tests": "error",
-      "aide/no-native-title-tooltip": "error",
+      "platy/no-global-process-runtime": "error",
+      "platy/no-inline-schema-compile": "error",
+      "platy/no-low-value-comments": "error",
+      "platy/no-manual-effect-runtime-in-tests": "error",
+      "platy/no-native-title-tooltip": "error",
       // Test files only (the rule checks the filename).
-      "aide/no-polling-loop-in-tests": "error",
-      "aide/no-layout-command-approval-writes": "error",
-      "aide/no-raw-mcp-registration": "error",
-      "aide/no-real-time-wait-in-tests": "error",
-      "aide/no-test-in-loop": "error",
-      "aide/no-test-timeout-or-unreasoned-skip": "error",
-      "aide/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }],
-      "aide/no-unbounded-retry": "error",
-      "aide/no-unscoped-has": "error",
-      "aide/no-wall-clock-in-tests": "error",
-      "aide/namespace-node-imports": "error",
-      "aide/prefer-catch-tags": "error",
-      "aide/prefer-effect-fn": "error",
-      "aide/prefer-redacted-config": "error",
-      "aide/require-centered-scroll-gutter": "error",
-      "aide/require-error-cause": "error",
-      "aide/require-suppression-reason": "error",
+      "platy/no-polling-loop-in-tests": "error",
+      "platy/no-layout-command-approval-writes": "error",
+      "platy/no-raw-mcp-registration": "error",
+      "platy/no-real-time-wait-in-tests": "error",
+      "platy/no-test-in-loop": "error",
+      "platy/no-test-timeout-or-unreasoned-skip": "error",
+      "platy/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }],
+      "platy/no-unbounded-retry": "error",
+      "platy/no-unscoped-has": "error",
+      "platy/no-wall-clock-in-tests": "error",
+      "platy/namespace-node-imports": "error",
+      "platy/prefer-catch-tags": "error",
+      "platy/prefer-effect-fn": "error",
+      "platy/prefer-redacted-config": "error",
+      "platy/require-centered-scroll-gutter": "error",
+      "platy/require-error-cause": "error",
+      "platy/require-suppression-reason": "error",
     },
     overrides: [
       {
@@ -465,7 +465,7 @@ export default defineConfig({
           "**/{test,tests,testkit,testing,fixtures}/**",
           "packages/provider-testing/**",
         ],
-        rules: { "aide/prefer-effect-fn": "off" },
+        rules: { "platy/prefer-effect-fn": "off" },
       },
       {
         files: [
@@ -502,29 +502,29 @@ export default defineConfig({
           "**/testkit/**/*.{ts,tsx}",
         ],
         excludeFiles: legacyMockSoupAllowlist,
-        rules: { "aide/no-mock-soup-in-tests": "error" },
+        rules: { "platy/no-mock-soup-in-tests": "error" },
       },
       {
         files: ["apps/web/src/**", "apps/desktop/src/**"],
         // Users still pick their own project icon from the full Lucide set.
         excludeFiles: ["apps/web/src/projectIconOptions.ts"],
-        rules: { "aide/no-sparkles-icon": "error" },
+        rules: { "platy/no-sparkles-icon": "error" },
       },
       {
         files: ["apps/web/**/*.test.{ts,tsx}"],
-        rules: { "aide/require-disposable-render": "error" },
+        rules: { "platy/require-disposable-render": "error" },
       },
       {
         files: ["apps/web/src/**/*.browser.test.{ts,tsx}"],
-        rules: { "aide/no-frame-waits-in-browser-tests": "error" },
+        rules: { "platy/no-frame-waits-in-browser-tests": "error" },
       },
       {
         files: ["apps/**/src/**", "packages/**/src/**"],
-        rules: { "aide/no-dom-test-environment": "error" },
+        rules: { "platy/no-dom-test-environment": "error" },
       },
       {
         files: ["packages/client-runtime/src/state/**", "apps/{web,desktop}/src/**"],
-        rules: { "aide/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
+        rules: { "platy/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
       },
       {
         files: [
@@ -532,7 +532,7 @@ export default defineConfig({
           "packages/client-runtime/src/state/vcsAction.ts",
         ],
         rules: {
-          "aide/no-rpc-permission-bypass": [
+          "platy/no-rpc-permission-bypass": [
             "error",
             { allowGuardInstallation: true, allowRawClientAccess: false },
           ],
@@ -544,34 +544,34 @@ export default defineConfig({
           "apps/web/src/components/device/DevicePhoneViewport.tsx",
           "apps/web/src/components/device/DeviceDuoViewport.tsx",
         ],
-        rules: { "aide/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }] },
+        rules: { "platy/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }] },
       },
       {
         files: ["packages/client-runtime/src/connection/outdatedHostUpdate.ts"],
-        rules: { "aide/no-rpc-permission-bypass": "off" },
+        rules: { "platy/no-rpc-permission-bypass": "off" },
       },
       {
         files: [
           "packages/client-runtime/src/rpc/**",
           "**/*.{test,spec,story}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
-        rules: { "aide/no-rpc-permission-bypass": "off" },
+        rules: { "platy/no-rpc-permission-bypass": "off" },
       },
       {
         files: ["packages/shared/src/HostProcess.ts"],
-        rules: { "aide/no-global-process-runtime": "off" },
+        rules: { "platy/no-global-process-runtime": "off" },
       },
       {
-        // The `aide` npm launcher is published as plain, dependency-free Node.
+        // The `platy` npm launcher is published as plain, dependency-free Node.
         files: ["scripts/npm-launcher/**"],
         rules: {
-          "aide/no-global-process-runtime": "off",
-          "aide/namespace-node-imports": "off",
+          "platy/no-global-process-runtime": "off",
+          "platy/namespace-node-imports": "off",
         },
       },
       {
         files: ["apps/server/src/mcp/McpHttpServer.ts"],
-        rules: { "aide/no-raw-mcp-registration": "off" },
+        rules: { "platy/no-raw-mcp-registration": "off" },
       },
       {
         // The client RPC, the layer that builds it, and the tests that stand in for a person.
@@ -581,7 +581,7 @@ export default defineConfig({
           "apps/server/src/ws.test.ts",
           "apps/server/src/workspace/TaskFolders.testkit.ts",
         ],
-        rules: { "aide/no-layout-command-approval-writes": "off" },
+        rules: { "platy/no-layout-command-approval-writes": "off" },
       },
       {
         files: ["apps/web/src/**"],
@@ -618,16 +618,16 @@ export default defineConfig({
                     "expo",
                     "expo-*",
                     "lucide-react",
-                    "@aide/client-runtime",
-                    "@aide/client-runtime/*",
+                    "@platy/client-runtime",
+                    "@platy/client-runtime/*",
                     "../client/*",
                     "../server/*",
                     "../../client/*",
                     "../../server/*",
                     "../../../client/*",
                     "../../../server/*",
-                    "@aide/source-control-*/client/*",
-                    "@aide/source-control-*/server/*",
+                    "@platy/source-control-*/client/*",
+                    "@platy/source-control-*/server/*",
                   ],
                   message:
                     "Shared forge definitions load on the server and every client; keep UI and server code out.",
@@ -647,7 +647,7 @@ export default defineConfig({
               patterns: [
                 {
                   group: [
-                    "@aide/source-control-*/client/*",
+                    "@platy/source-control-*/client/*",
                     "../client/*",
                     "../../client/*",
                     "../../../client/*",
@@ -656,9 +656,9 @@ export default defineConfig({
                     "A forge's client entry is UI-only; the server reads its `shared/definition`.",
                 },
                 {
-                  group: ["@aide/shared/*Copy"],
+                  group: ["@platy/shared/*Copy"],
                   message:
-                    "The server stays English without gt-i18n; import the non-Copy sibling from @aide/shared.",
+                    "The server stays English without gt-i18n; import the non-Copy sibling from @platy/shared.",
                 },
               ],
             },
@@ -672,7 +672,7 @@ export default defineConfig({
           "apps/web/src/lib/observeResize.ts",
           "**/*.{test,spec,story}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
-        rules: { "aide/no-raw-resize-observer": "error" },
+        rules: { "platy/no-raw-resize-observer": "error" },
       },
       {
         files: ["apps/web/src/**"],
@@ -680,11 +680,11 @@ export default defineConfig({
       },
       {
         files: ["apps/web/src/**"],
-        rules: { "aide/no-outset-state-indicators": "error" },
+        rules: { "platy/no-outset-state-indicators": "error" },
       },
       {
         files: ["apps/web/src/**"],
-        rules: { "aide/max-settings-description-length": "error" },
+        rules: { "platy/max-settings-description-length": "error" },
       },
       {
         files: ["apps/*/src/**", "packages/*/src/**"],
@@ -693,7 +693,7 @@ export default defineConfig({
           "**/testkit/**",
           "**/_generated/**",
         ],
-        rules: { "aide/no-em-dash-copy": "error" },
+        rules: { "platy/no-em-dash-copy": "error" },
       },
       {
         files: ["apps/web/src/**"],
@@ -760,7 +760,7 @@ export default defineConfig({
           "react/jsx-no-constructed-context-values": "off",
           "react/memo-dependencies": "error",
           "react/preserve-manual-memoization": "error",
-          // Render-time clock reads use @aide/client-runtime/clock or state seeded with the
+          // Render-time clock reads use @platy/client-runtime/clock or state seeded with the
           // time; any other read carries a suppression that says why. oxlint also flags time reads
           // inside event handlers (oxc#27309); those suppressions cite it.
           "react/purity": "error",
@@ -769,18 +769,18 @@ export default defineConfig({
           "react/set-state-in-render": "error",
           "react/static-components": "error",
           "react/unsupported-syntax": "error",
-          "aide/no-manual-memo": "error",
+          "platy/no-manual-memo": "error",
         },
       },
       {
         files: ["apps/web/src/**", "packages/*/src/**"],
-        rules: { "aide/no-unreasoned-state-sync": "error" },
+        rules: { "platy/no-unreasoned-state-sync": "error" },
       },
       {
         // React Compiler caches use* functions only if they call a hook.
         files: ["apps/web/src/**/*.{ts,tsx}"],
         excludeFiles: ["**/*.{test,story}.{ts,tsx}"],
-        rules: { "aide/no-hookless-use-function": "error" },
+        rules: { "platy/no-hookless-use-function": "error" },
       },
     ],
     options: {

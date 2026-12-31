@@ -1,6 +1,6 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DiscoveredLocalServer } from "@aide/contracts/preview";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@platy/contracts/preview";
 import * as Option from "effect/Option";
 import type * as Atom from "effect/reactivity/Atom";
 import { Profiler } from "react";

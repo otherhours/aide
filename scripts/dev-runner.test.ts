@@ -3,8 +3,8 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import * as NetService from "@aide/shared/Net";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as NetService from "@platy/shared/Net";
+import * as HostProcess from "@platy/shared/HostProcess";
 import { afterAll, assert, describe, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -49,12 +49,12 @@ function mockProcess(exit: number | PlatformError.PlatformError) {
 }
 
 // The runner locks its home on disk, so tests never point it at a shared path.
-const devServerHome = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-dev-runner-"));
+const devServerHome = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-dev-runner-"));
 afterAll(() => NodeFS.rmSync(devServerHome, { recursive: true, force: true }));
 
 const devServerInput = {
   mode: "dev:server",
-  aideHome: devServerHome,
+  platyHome: devServerHome,
   browser: undefined,
   autoBootstrapProjectFromCwd: undefined,
   logWebSocketEvents: undefined,
@@ -76,10 +76,10 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           // An inherited value, like one from .env, must not move Vite's bind.
           const env = yield* createDevRunnerEnv({
             mode,
-            baseEnv: { AIDE_DEV_WEB_HOST: "::1" },
+            baseEnv: { PLATY_DEV_WEB_HOST: "::1" },
             serverOffset: 0,
             webOffset: 0,
-            aideHome: undefined,
+            platyHome: undefined,
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
@@ -87,7 +87,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             port: undefined,
             devUrl: undefined,
           });
-          assert.equal(env.AIDE_DEV_WEB_HOST, "127.0.0.1");
+          assert.equal(env.PLATY_DEV_WEB_HOST, "127.0.0.1");
           assert.equal(env.VITE_DEV_SERVER_URL, "http://127.0.0.1:5733");
         }),
     );
@@ -98,7 +98,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           mode: "dev",
           serverOffset: 0,
           webOffset: 0,
-          aideHome: undefined,
+          platyHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -109,11 +109,11 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const byDefault = yield* createDevRunnerEnv({ ...input, baseEnv: {} });
         const optedIn = yield* createDevRunnerEnv({
           ...input,
-          baseEnv: { AIDE_TELEMETRY_ENABLED: "true" },
+          baseEnv: { PLATY_TELEMETRY_ENABLED: "true" },
         });
 
-        assert.equal(byDefault.AIDE_TELEMETRY_ENABLED, "false");
-        assert.equal(optedIn.AIDE_TELEMETRY_ENABLED, "true");
+        assert.equal(byDefault.PLATY_TELEMETRY_ENABLED, "false");
+        assert.equal(optedIn.PLATY_TELEMETRY_ENABLED, "true");
       }),
     );
 
@@ -127,7 +127,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           },
           serverOffset: 0,
           webOffset: 0,
-          aideHome: undefined,
+          platyHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -138,23 +138,23 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
         assert.equal(env.VITE_HTTP_URL, undefined);
         assert.equal(env.VITE_WS_URL, undefined);
-        assert.equal(env.AIDE_PORT, "13773");
+        assert.equal(env.PLATY_PORT, "13773");
         // Vite binds 127.0.0.1; a `localhost` pairing link could open another account's ::1.
         assert.equal(env.VITE_DEV_SERVER_URL, "http://127.0.0.1:5733");
         // Vite binds this even when a HOST from .env would point it elsewhere.
-        assert.equal(env.AIDE_DEV_WEB_HOST, "127.0.0.1");
-        assert.equal(env.AIDE_SINGLE_ORIGIN_DEV, "1");
+        assert.equal(env.PLATY_DEV_WEB_HOST, "127.0.0.1");
+        assert.equal(env.PLATY_SINGLE_ORIGIN_DEV, "1");
       }),
     );
 
-    it.effect("drops an inherited AIDE_HOST and AIDE_LAN from a parent aide server", () =>
+    it.effect("drops an inherited PLATY_HOST and PLATY_LAN from a parent platy server", () =>
       Effect.gen(function* () {
         const env = yield* createDevRunnerEnv({
           mode: "dev",
-          baseEnv: { AIDE_PORT: "3773", AIDE_HOST: "0.0.0.0", AIDE_LAN: "true" },
+          baseEnv: { PLATY_PORT: "3773", PLATY_HOST: "0.0.0.0", PLATY_LAN: "true" },
           serverOffset: 0,
           webOffset: 0,
-          aideHome: undefined,
+          platyHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -163,9 +163,9 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           devUrl: undefined,
         });
 
-        assert.equal(env.AIDE_PORT, "13773");
-        assert.equal(env.AIDE_HOST, undefined);
-        assert.equal(env.AIDE_LAN, undefined);
+        assert.equal(env.PLATY_PORT, "13773");
+        assert.equal(env.PLATY_HOST, undefined);
+        assert.equal(env.PLATY_LAN, undefined);
       }),
     );
   });
@@ -188,16 +188,16 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
   });
 
   describe("runDevRunnerWithInput", () => {
-    it.effect("expands a home-relative aide home the way the server does", () =>
+    it.effect("expands a home-relative platy home the way the server does", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const homeFor = (aideHome: string) =>
+        const homeFor = (platyHome: string) =>
           createDevRunnerEnv({
             mode: "dev",
             baseEnv: {},
             serverOffset: 0,
             webOffset: 0,
-            aideHome,
+            platyHome,
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
@@ -206,27 +206,27 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             devUrl: undefined,
           }).pipe(
             Effect.provideService(HostProcess.HomeDirectory, "/home/dev"),
-            Effect.map((env) => env.AIDE_HOME),
+            Effect.map((env) => env.PLATY_HOME),
           );
 
-        assert.equal(yield* homeFor("~/aide-dev"), path.join("/home/dev", "aide-dev"));
+        assert.equal(yield* homeFor("~/platy-dev"), path.join("/home/dev", "platy-dev"));
         assert.equal(yield* homeFor("~"), "/home/dev");
-        assert.equal(yield* homeFor("~\\aide-dev"), path.join("/home/dev", "aide-dev"));
-        assert.equal(yield* homeFor("  ~/aide-dev  "), path.join("/home/dev", "aide-dev"));
-        assert.equal(yield* homeFor("~someone/aide-dev"), path.resolve("~someone/aide-dev"));
-        assert.equal(yield* homeFor("relative/aide-dev"), path.resolve("relative/aide-dev"));
-        assert.equal(yield* homeFor("/tmp/aide-dev"), path.resolve("/tmp/aide-dev"));
-        // An explicit ~/.aide would put state in the live userdata; leaving it implicit selects ~/.aide/dev.
-        assert.equal(yield* homeFor("~/.aide"), undefined);
-        assert.equal(yield* homeFor("~/.aide/"), undefined);
-        assert.equal(yield* homeFor("/home/dev/.aide/"), undefined);
+        assert.equal(yield* homeFor("~\\platy-dev"), path.join("/home/dev", "platy-dev"));
+        assert.equal(yield* homeFor("  ~/platy-dev  "), path.join("/home/dev", "platy-dev"));
+        assert.equal(yield* homeFor("~someone/platy-dev"), path.resolve("~someone/platy-dev"));
+        assert.equal(yield* homeFor("relative/platy-dev"), path.resolve("relative/platy-dev"));
+        assert.equal(yield* homeFor("/tmp/platy-dev"), path.resolve("/tmp/platy-dev"));
+        // An explicit ~/.platy would put state in the live userdata; leaving it implicit selects ~/.platy/dev.
+        assert.equal(yield* homeFor("~/.platy"), undefined);
+        assert.equal(yield* homeFor("~/.platy/"), undefined);
+        assert.equal(yield* homeFor("/home/dev/.platy/"), undefined);
       }),
     );
 
     // A shared origin means a remote browser, where unbundled dev's
     // per-module waterfall pays a tailnet round trip per import level. The
     // runner defaults bundled dev on for the spawned stack, but only
-    // defaults: an explicit AIDE_BUNDLED_DEV (even "0") must pass through.
+    // defaults: an explicit PLATY_BUNDLED_DEV (even "0") must pass through.
     describe("--share spawn wiring", () => {
       const shareSpawned = (input: {
         readonly ambientBundledDev?: string | undefined;
@@ -293,7 +293,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
               HostProcess.Environment,
               input.ambientBundledDev === undefined
                 ? {}
-                : { AIDE_BUNDLED_DEV: input.ambientBundledDev },
+                : { PLATY_BUNDLED_DEV: input.ambientBundledDev },
             ),
           );
 
@@ -304,7 +304,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "::" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://[::1]:${env?.AIDE_PORT}`);
+          assert.equal(serve?.at(-1), `http://[::1]:${env?.PLATY_PORT}`);
         }),
       );
 
@@ -313,15 +313,15 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "localhost" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://127.0.0.1:${env?.AIDE_PORT}`);
+          assert.equal(serve?.at(-1), `http://127.0.0.1:${env?.PLATY_PORT}`);
         }),
       );
     });
 
-    describe("aide home precedence", () => {
+    describe("platy home precedence", () => {
       const makeWorktree = Effect.acquireRelease(
         Effect.sync(() => {
-          const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-devrunner-"));
+          const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-devrunner-"));
           NodeFS.writeFileSync(
             NodePath.join(root, ".git"),
             "gitdir: /elsewhere/.git/worktrees/x\n",
@@ -332,7 +332,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       );
 
       const spawnedHome = (input: {
-        readonly aideHome: string | undefined;
+        readonly platyHome: string | undefined;
         readonly cwd: string;
         readonly ambientHome: string | undefined;
       }) =>
@@ -350,41 +350,41 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             }),
           );
 
-          yield* runDevRunnerWithInput({ ...devServerInput, aideHome: input.aideHome }).pipe(
+          yield* runDevRunnerWithInput({ ...devServerInput, platyHome: input.platyHome }).pipe(
             Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
             Effect.provideService(HostProcess.Platform, "linux"),
             Effect.provideService(HostProcess.WorkingDirectory, input.cwd),
-            // No ~/.aide here, so these runs never seed from this machine's install.
+            // No ~/.platy here, so these runs never seed from this machine's install.
             Effect.provideService(HostProcess.HomeDirectory, NodePath.join(input.cwd, "home")),
             Effect.provideService(
               HostProcess.Environment,
-              input.ambientHome === undefined ? {} : { AIDE_HOME: input.ambientHome },
+              input.ambientHome === undefined ? {} : { PLATY_HOME: input.ambientHome },
             ),
           );
 
-          return captured?.AIDE_HOME;
+          return captured?.PLATY_HOME;
         });
 
-      it.effect("prefers the worktree .aide over an ambient AIDE_HOME", () =>
+      it.effect("prefers the worktree .platy over an ambient PLATY_HOME", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = yield* spawnedHome({
-            aideHome: undefined,
+            platyHome: undefined,
             cwd: root,
             ambientHome: path.join(root, "ambient-home"),
           });
-          assert.equal(home, path.join(path.resolve(root), ".aide"));
+          assert.equal(home, path.join(path.resolve(root), ".platy"));
         }).pipe(Effect.scoped),
       );
 
-      it.effect("seeds a worktree database from ~/.aide only when it has none", () =>
+      it.effect("seeds a worktree database from ~/.platy only when it has none", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = path.join(root, "home");
-          NodeFS.mkdirSync(path.join(home, ".aide", "userdata"), { recursive: true });
-          NodeFS.writeFileSync(path.join(home, ".aide", "userdata", "statev2.sqlite"), "");
+          NodeFS.mkdirSync(path.join(home, ".platy", "userdata"), { recursive: true });
+          NodeFS.writeFileSync(path.join(home, ".platy", "userdata", "statev2.sqlite"), "");
 
           const spawnedArgs = (seed: boolean | undefined) =>
             Effect.gen(function* () {
@@ -398,7 +398,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
                   return Effect.succeed(mockProcess(0));
                 }),
               );
-              yield* runDevRunnerWithInput({ ...devServerInput, aideHome: undefined, seed }).pipe(
+              yield* runDevRunnerWithInput({ ...devServerInput, platyHome: undefined, seed }).pipe(
                 Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
                 Effect.provideService(HostProcess.Platform, "linux"),
                 Effect.provideService(HostProcess.WorkingDirectory, root),
@@ -414,11 +414,11 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
           assert.deepStrictEqual(yield* spawnedArgs(false), []);
           const [seedArgs] = yield* spawnedArgs(undefined);
-          assert.includeMembers([...(seedArgs ?? [])], ["--base-dir", path.join(root, ".aide")]);
+          assert.includeMembers([...(seedArgs ?? [])], ["--base-dir", path.join(root, ".platy")]);
 
           // Either database means the worktree already has data.
           for (const name of ["state.sqlite", "statev2.sqlite"]) {
-            const file = path.join(root, ".aide", "userdata", name);
+            const file = path.join(root, ".platy", "userdata", name);
             NodeFS.mkdirSync(path.dirname(file), { recursive: true });
             NodeFS.writeFileSync(file, "");
             assert.deepStrictEqual(yield* spawnedArgs(undefined), []);

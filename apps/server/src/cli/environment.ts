@@ -1,7 +1,7 @@
-import { AuthMcpClientAccess } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ENVIRONMENT_NAME_MAX_LENGTH } from "@aide/contracts/environment";
-import { PeerLinkError, peerLinkFailureKind, type PeerLinkSummary } from "@aide/contracts/peerLink";
+import { AuthMcpClientAccess } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ENVIRONMENT_NAME_MAX_LENGTH } from "@platy/contracts/environment";
+import { PeerLinkError, peerLinkFailureKind, type PeerLinkSummary } from "@platy/contracts/peerLink";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -226,7 +226,7 @@ const environmentLinkCommand = Command.make("link", {
     Flag.atLeast(0),
   ),
   pairingCode: Flag.String("pairing-code").pipe(
-    Flag.withDescription("A pairing code from the other environment (`aide pair` there)."),
+    Flag.withDescription("A pairing code from the other environment (`platy pair` there)."),
     Flag.optional,
   ),
   from: Flag.String("from").pipe(
@@ -243,7 +243,7 @@ const environmentLinkCommand = Command.make("link", {
   ),
 }).pipe(
   Command.withDescription(
-    "Link another aide environment, so agents here can work there. It shows up there under Clients in Settings → Sharing & access, where it can be revoked.",
+    "Link another platy environment, so agents here can work there. It shows up there under Clients in Settings → Sharing & access, where it can be revoked.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -302,7 +302,7 @@ const environmentListCommand = Command.make("list", { ...authLocationFlags, json
 const environmentUnlinkCommand = Command.make("unlink", {
   ...authLocationFlags,
   environmentId: Argument.String("environment-id").pipe(
-    Argument.withDescription("The linked environment's id, from `aide environment list`."),
+    Argument.withDescription("The linked environment's id, from `platy environment list`."),
     Argument.withSchema(Schema.String.pipe(Schema.decodeTo(Schema.toType(EnvironmentId)))),
   ),
 }).pipe(
@@ -398,7 +398,7 @@ const environmentNameCommand = Command.make("name", {
 
 export const environmentCommand = Command.make("environment").pipe(
   Command.withDescription(
-    "Name this environment, or link other aide environments so agents here can work there.",
+    "Name this environment, or link other platy environments so agents here can work there.",
   ),
   Command.withSubcommands([
     environmentNameCommand,

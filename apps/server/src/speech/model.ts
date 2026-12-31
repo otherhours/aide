@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel } from "@aide/contracts/speech";
+import type { EnvironmentSpeechModel } from "@platy/contracts/speech";
 import catalog from "./catalog.json" with { type: "json" };
 
 export type SpeechModel = {
@@ -47,4 +47,4 @@ export const DEFAULT_SPEECH_MODEL_ID = "handy-computer/parakeet-unified-en-0.6b-
 export const getSpeechModel = (modelId: string): SpeechModel | undefined =>
   SPEECH_MODELS.find((model) => model.id === modelId);
 
-export { effectiveSpeechLanguage } from "@aide/shared/speech";
+export { effectiveSpeechLanguage } from "@platy/shared/speech";

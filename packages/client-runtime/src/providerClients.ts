@@ -1,15 +1,15 @@
-import { isProviderDriverKind, ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@aide/contracts/settings";
-import { acpRegistryClient } from "@aide/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@aide/provider-core/client";
-import { modelShortName } from "@aide/provider-core/modelShortName";
-import { copilotClient } from "@aide/provider-copilot/client";
-import { cursorClient } from "@aide/provider-cursor/client";
-import { fxClient } from "@aide/provider-fx/client";
-import { kiroClient } from "@aide/provider-kiro/client";
-import { museClient } from "@aide/provider-muse/client";
-import { openCodeClient } from "@aide/provider-opencode/client";
-import { piClient } from "@aide/provider-pi/client";
+import { isProviderDriverKind, ProviderDriverKind } from "@platy/contracts/providerInstance";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@platy/contracts/settings";
+import { acpRegistryClient } from "@platy/provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@platy/provider-core/client";
+import { modelShortName } from "@platy/provider-core/modelShortName";
+import { copilotClient } from "@platy/provider-copilot/client";
+import { cursorClient } from "@platy/provider-cursor/client";
+import { fxClient } from "@platy/provider-fx/client";
+import { kiroClient } from "@platy/provider-kiro/client";
+import { museClient } from "@platy/provider-muse/client";
+import { openCodeClient } from "@platy/provider-opencode/client";
+import { piClient } from "@platy/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
 export const openRouterIcon: ProviderIcon = {

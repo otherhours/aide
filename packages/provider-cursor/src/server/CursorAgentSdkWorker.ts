@@ -1,4 +1,4 @@
-import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
+import { stripAppImageRuntimeEnv } from "@platy/shared/appImageRuntimeEnv";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";

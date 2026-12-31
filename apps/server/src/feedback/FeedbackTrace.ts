@@ -1,8 +1,8 @@
-import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
-import { FEEDBACK_TRACE_TURNS, type FeedbackTrace, resolveAideToolName } from "./FeedbackReport.ts";
-import { scrubFeedbackText } from "@aide/shared/telemetryScrub";
+import { FEEDBACK_TRACE_TURNS, type FeedbackTrace, resolvePlatyToolName } from "./FeedbackReport.ts";
+import { scrubFeedbackText } from "@platy/shared/telemetryScrub";
 
 const MAX_ENTRIES = 80;
 const MAX_TEXT_CHARS = 1_000;
@@ -21,7 +21,7 @@ export const FEEDBACK_TRACE_ITEM_TYPES = [
 ] as const satisfies ReadonlyArray<OrchestrationV2TurnItem["type"]>;
 
 // Claude, Codex and Copilot namespace or mark tools from other MCP servers; other harnesses name them
-// like built-ins, so there every tool that is not aide's could be one.
+// like built-ins, so there every tool that is not platy's could be one.
 const NAMES_BUILT_IN_TOOLS: ReadonlySet<string> = new Set([
   "claudeAgent",
   "codex",
@@ -35,14 +35,14 @@ type Entry = FeedbackTrace["entries"][number];
 
 const toolName = (
   item: OrchestrationV2TurnItem,
-  aideTools: ReadonlyArray<string>,
+  platyTools: ReadonlyArray<string>,
   namesBuiltIns: boolean,
 ): string => {
   if (item.type === "command_execution") return "shell";
   if (item.type !== "dynamic_tool") return item.type;
   const name = item.toolName ?? "";
-  const aide = resolveAideToolName(name, aideTools);
-  if (aide !== undefined) return aide;
+  const platy = resolvePlatyToolName(name, platyTools);
+  if (platy !== undefined) return platy;
   return namesBuiltIns &&
     item.toolSource?.kind !== "integration" &&
     !/^mcp/iu.test(name) &&
@@ -76,7 +76,7 @@ export const buildFeedbackTrace = (input: {
   readonly turns: number;
   readonly withText: boolean;
   readonly sensitive: ReadonlyArray<string>;
-  readonly aideTools: ReadonlyArray<string>;
+  readonly platyTools: ReadonlyArray<string>;
   readonly driverOf: (run: OrchestrationV2Run) => string | undefined;
   readonly submittingRunId: OrchestrationV2Run["id"];
 }): FeedbackTrace => {
@@ -87,12 +87,12 @@ export const buildFeedbackTrace = (input: {
   const runs = started.slice(-window);
   const firstTextTurn = input.withText ? runs.length - input.turns + 1 : Infinity;
   const turnOf = new Map(runs.map((run, index) => [run.id, { turn: index + 1, run }] as const));
-  // The `aide_feedback` call making this report is still running; listed, it reads as a hung call.
+  // The `platy_feedback` call making this report is still running; listed, it reads as a hung call.
   const submitting = (item: OrchestrationV2TurnItem) =>
     item.runId === input.submittingRunId &&
     item.type === "dynamic_tool" &&
     outcome(item) === "unfinished" &&
-    resolveAideToolName(item.toolName ?? "", input.aideTools) === "aide_feedback";
+    resolvePlatyToolName(item.toolName ?? "", input.platyTools) === "platy_feedback";
   // Asked for more turns than the window holds, in a thread long enough to have them.
   let truncated = input.turns > window && started.length >= window;
   const entries = input.items
@@ -123,7 +123,7 @@ export const buildFeedbackTrace = (input: {
       return {
         turn,
         type: "tool",
-        tool: toolName(item, input.aideTools, NAMES_BUILT_IN_TOOLS.has(input.driverOf(run) ?? "")),
+        tool: toolName(item, input.platyTools, NAMES_BUILT_IN_TOOLS.has(input.driverOf(run) ?? "")),
         outcome: outcome(item),
         ...(started !== null && completed !== null
           ? {

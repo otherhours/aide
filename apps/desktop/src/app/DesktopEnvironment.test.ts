@@ -14,9 +14,9 @@ const defaultInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "0.0.22",
-  appPath: "/Applications/aide.app/Contents/Resources/app.asar",
+  appPath: "/Applications/platy.app/Contents/Resources/app.asar",
   isPackaged: false,
-  resourcesPath: "/Applications/aide.app/Contents/Resources",
+  resourcesPath: "/Applications/platy.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 
@@ -69,21 +69,21 @@ describe("DesktopEnvironment", () => {
       );
       const production = yield* makeEnvironment();
 
-      assert.equal(development.stateDir, "/Users/alice/.aide/dev");
-      assert.equal(production.stateDir, "/Users/alice/.aide/userdata");
+      assert.equal(development.stateDir, "/Users/alice/.platy/dev");
+      assert.equal(production.stateDir, "/Users/alice/.platy/userdata");
     }),
   );
 
   // regression: #67749
-  it.effect("expands a home-relative AIDE_HOME the way the server does", () =>
+  it.effect("expands a home-relative PLATY_HOME the way the server does", () =>
     Effect.gen(function* () {
-      const nested = yield* makeEnvironment({}, { AIDE_HOME: "~/aide-data" });
-      const bare = yield* makeEnvironment({}, { AIDE_HOME: "~" });
+      const nested = yield* makeEnvironment({}, { PLATY_HOME: "~/platy-data" });
+      const bare = yield* makeEnvironment({}, { PLATY_HOME: "~" });
 
-      assert.equal(nested.stateDir, "/Users/alice/aide-data/userdata");
+      assert.equal(nested.stateDir, "/Users/alice/platy-data/userdata");
       assert.equal(bare.stateDir, "/Users/alice/userdata");
       // The AppImage link handler starts the app with this one.
-      assert.deepEqual(nested.configuredAideHome, Option.some("/Users/alice/aide-data"));
+      assert.deepEqual(nested.configuredPlatyHome, Option.some("/Users/alice/platy-data"));
     }),
   );
 

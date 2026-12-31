@@ -4,13 +4,13 @@ import * as NodeNet from "node:net";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-} from "@aide/contracts/desktopAppActivation";
-import { resolveDesktopAppControlAddress } from "@aide/shared/desktopAppControl";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/contracts/desktopAppActivation";
+import { resolveDesktopAppControlAddress } from "@platy/shared/desktopAppControl";
+import * as HostProcess from "@platy/shared/HostProcess";
 import { it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { afterEach, describe, expect } from "vite-plus/test";
@@ -91,7 +91,7 @@ describe("desktop app control server", () => {
       if (platform === "win32") return;
       yield* Effect.promise(async () => {
         const root = await NodeFSP.mkdtemp(
-          NodePath.join(NodeOS.tmpdir(), "aide-app-takeover-test-"),
+          NodePath.join(NodeOS.tmpdir(), "platy-app-takeover-test-"),
         );
         const target = makeTarget(NodePath.join(root, "userdata"), platform, userId);
         const older = await startOkServer(target, userId, platform);

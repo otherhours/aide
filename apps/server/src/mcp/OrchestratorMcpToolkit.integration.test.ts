@@ -8,24 +8,24 @@ import {
   MessageId,
   ProjectId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { isProviderNativeSubagentThread } from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { isProviderNativeSubagentThread } from "@platy/contracts/orchestrationV2";
 import {
   OrchestratorMcpDelegateTaskResult,
   OrchestratorMcpThreadInterruptResult,
   OrchestratorMcpThreadSendResult,
   OrchestratorMcpThreadReadPage,
-} from "@aide/contracts/orchestratorMcp";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+} from "@platy/contracts/orchestratorMcp";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
 import {
   decodeProviderReplayNdjson,
   materializeReplayTranscriptWorkspace,
-} from "@aide/provider-testing/replayTranscript";
-import { checkpointWorkspace } from "@aide/provider-testing/replayWorkspace";
+} from "@platy/provider-testing/replayTranscript";
+import { checkpointWorkspace } from "@platy/provider-testing/replayWorkspace";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -157,7 +157,7 @@ describe("orchestrator MCP toolkit", () => {
       );
       const layerDatabase = SqlitePersistence.layerMemory.pipe(Layer.provide(NodeServices.layer));
       const layerConfig = ServerConfig.layerTest(process.cwd(), {
-        prefix: "aide-orchestrator-mcp-toolkit-",
+        prefix: "platy-orchestrator-mcp-toolkit-",
       }).pipe(Layer.provide(NodeServices.layer));
       const layerSettings = ServerSettings.layerTest();
       const environmentId = EnvironmentId.make("environment:mcp-replay");
@@ -370,7 +370,7 @@ describe("orchestrator MCP toolkit", () => {
         const followupStartSequence = yield* orchestrator.getThreadEventSequence(
           localChild(delegated.childThreadId),
         );
-        const runningFollowupCall = yield* invoke("aide_thread_send", {
+        const runningFollowupCall = yield* invoke("platy_thread_send", {
           threadId: localChild(delegated.childThreadId),
           message: cancellationPrompt,
           clientRequestId: "delegated-child-replay-running-1",
@@ -398,7 +398,7 @@ describe("orchestrator MCP toolkit", () => {
             ),
           );
 
-        const queuedFollowupCall = yield* invoke("aide_thread_send", {
+        const queuedFollowupCall = yield* invoke("platy_thread_send", {
           threadId: localChild(delegated.childThreadId),
           message: queuedFollowupPrompt,
           mode: "queue",
@@ -442,7 +442,7 @@ describe("orchestrator MCP toolkit", () => {
         ).toBe(true);
 
         const beforeSelfRead = threadRecordReads.length;
-        yield* invoke("aide_thread_read", { threadId: parentThreadId, limit: 1 });
+        yield* invoke("platy_thread_read", { threadId: parentThreadId, limit: 1 });
         expect(
           threadRecordReads
             .slice(beforeSelfRead)
@@ -450,7 +450,7 @@ describe("orchestrator MCP toolkit", () => {
         ).toBe(false);
 
         const beforeProgress = threadRecordReads.length;
-        const progress = yield* invoke("aide_thread_read", {
+        const progress = yield* invoke("platy_thread_read", {
           threadId: delegated.childThreadId,
           limit: 1,
         });
@@ -488,7 +488,7 @@ describe("orchestrator MCP toolkit", () => {
         const finalSequence = yield* orchestrator.getThreadEventSequence(
           localChild(delegated.childThreadId),
         );
-        const interruptCall = yield* invoke("aide_thread_interrupt", {
+        const interruptCall = yield* invoke("platy_thread_interrupt", {
           threadId: localChild(delegated.childThreadId),
           runId: runningFollowup.runId,
           reason: "Allow the queued replay follow-up to run.",
@@ -647,7 +647,7 @@ describe("orchestrator MCP toolkit", () => {
           },
         });
         const wait = yield* invoke(
-          "aide_thread_wait",
+          "platy_thread_wait",
           { threadId: delegated.childThreadId, runId: queuedFollowup.runId },
           { ...invocation, thread: undefined },
         ).pipe(Effect.withTracer(tracer));
@@ -662,7 +662,7 @@ describe("orchestrator MCP toolkit", () => {
         expect(messageReads).toEqual([]);
         expect(transferReads).toHaveLength(0);
         const settledWait = yield* invoke(
-          "aide_thread_wait",
+          "platy_thread_wait",
           {
             threadId: delegated.childThreadId,
             runId: queuedFollowup.runId,
@@ -684,7 +684,7 @@ describe("orchestrator MCP toolkit", () => {
           messageReads.filter((query) => !query.includes("$.notification.source.kind")),
         ).toHaveLength(0);
         const parentlessRead = yield* invoke(
-          "aide_thread_read",
+          "platy_thread_read",
           {
             threadId: delegated.childThreadId,
             limit: 100,
@@ -700,7 +700,7 @@ describe("orchestrator MCP toolkit", () => {
             ?.completionDelivery?.state,
         ).toBe("claimed");
 
-        const read = yield* invoke("aide_thread_read", {
+        const read = yield* invoke("platy_thread_read", {
           threadId: delegated.childThreadId,
           limit: 100,
         }).pipe(Effect.withTracer(tracer));
@@ -710,7 +710,7 @@ describe("orchestrator MCP toolkit", () => {
         const finalItem = firstPage.items.find((item) => item.text === result.slice(0, 500));
         expect(finalItem).toBeDefined();
         if (result.length > 500) {
-          yield* invoke("aide_thread_read", {
+          yield* invoke("platy_thread_read", {
             threadId: delegated.childThreadId,
             itemId: finalItem!.itemId,
             textOffset: result.length,
@@ -729,7 +729,7 @@ describe("orchestrator MCP toolkit", () => {
             beforeContinuation.subagents.find((task) => task.id === queuedFollowup.taskId)
               ?.completionDelivery?.state,
           ).toBe("claimed");
-          const continuation = yield* invoke("aide_thread_read", {
+          const continuation = yield* invoke("platy_thread_read", {
             threadId: delegated.childThreadId,
             itemId: finalItem!.itemId,
             textOffset: nextTextOffset,
@@ -789,7 +789,7 @@ describe("orchestrator MCP toolkit", () => {
         // Archiving detaches the provider session, so it must not land under the caller's own turn.
         const beforeSelfArchive = yield* orchestrator.getThreadProjection(parentThreadId);
         expect(beforeSelfArchive.runs.map((run) => run.status)).toContain("running");
-        yield* invoke("aide_thread_organize", { action: "archive" });
+        yield* invoke("platy_thread_organize", { action: "archive" });
         const afterSelfArchive = yield* orchestrator.getThreadProjection(parentThreadId);
         expect(afterSelfArchive.thread.archivedAt).toBeNull();
       }).pipe(Effect.provide(layerTest));

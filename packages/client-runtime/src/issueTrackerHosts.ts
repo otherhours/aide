@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { IssueTrackerConnection, IssueTrackerConnectionList } from "@aide/contracts/issue";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { IssueTrackerConnection, IssueTrackerConnectionList } from "@platy/contracts/issue";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type M, msg, type Msg } from "gt-i18n";
 

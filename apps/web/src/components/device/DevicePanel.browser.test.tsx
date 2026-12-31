@@ -1,6 +1,6 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DeviceServiceState } from "@aide/contracts/device";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { DeviceServiceState } from "@platy/contracts/device";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 

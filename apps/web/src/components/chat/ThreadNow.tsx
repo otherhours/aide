@@ -13,7 +13,7 @@ import {
   threadErrorText,
   type ThreadSyncError,
   type ThreadSyncPhase,
-} from "@aide/client-runtime/state/threads";
+} from "@platy/client-runtime/state/threads";
 
 import { observeResize } from "~/lib/observeResize";
 import { threadSyncLabel } from "../../threadSync";
@@ -65,7 +65,7 @@ function ThreadNowLine({
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const textRef = useRef<HTMLSpanElement>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- only layout knows whether the text fits, and new text can overflow without a resize; actions that only repeat the text show when it does not fit
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- only layout knows whether the text fits, and new text can overflow without a resize; actions that only repeat the text show when it does not fit
   useLayoutEffect(() => {
     const text = textRef.current;
     if (!text) return;

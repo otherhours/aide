@@ -76,7 +76,7 @@ jobs:
           key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
 
       - name: Ensure Electron runtime is installed
-        run: vp run --filter @aide/desktop ensure:electron
+        run: vp run --filter @platy/desktop ensure:electron
 
       - name: Save Electron download
         if: github.event_name == 'push' && steps.electron_cache.outputs.cache-hit != 'true'
@@ -123,7 +123,7 @@ jobs:
       - name: Setup Vite+
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=@aide/desktop... --filter=@aide/web... --filter=aide... --filter=@aide/scripts --filter=@aide/monorepo
+          install-args: --filter=@platy/desktop... --filter=@platy/web... --filter=platy... --filter=@platy/scripts --filter=@platy/monorepo
           save-pnpm-store: false
 
       - name: Restore Electron download
@@ -133,7 +133,7 @@ jobs:
           key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
 
       - name: Ensure Electron runtime is installed
-        run: vp run --filter @aide/desktop ensure:electron
+        run: vp run --filter @platy/desktop ensure:electron
 
       - name: Build desktop pipeline
         run: vp run build:desktop
@@ -147,7 +147,7 @@ jobs:
       - name: Build CLI single-executable
         run: |
           timeout -k 10 3m node apps/server/scripts/cli.ts build-exe
-          timeout -k 10 30 apps/server/dist-exe/aide --version
+          timeout -k 10 30 apps/server/dist-exe/platy --version
 
   test:
     name: Test
@@ -164,29 +164,29 @@ jobs:
         run: *shallow_checkout
 
       - name: Install browser secret helper build libraries
-        if: needs.changes.outputs.test_packages == '' || contains(needs.changes.outputs.test_packages, '@aide/desktop')
+        if: needs.changes.outputs.test_packages == '' || contains(needs.changes.outputs.test_packages, '@platy/desktop')
         run: sudo apt-get update && sudo apt-get install -y libsecret-1-dev pkg-config
 
       - name: Setup Vite+
         uses: ./.github/actions/setup-ci-deps
 
       - name: Restore Electron download
-        if: needs.changes.outputs.test_packages == '' || contains(needs.changes.outputs.test_packages, '@aide/desktop')
+        if: needs.changes.outputs.test_packages == '' || contains(needs.changes.outputs.test_packages, '@platy/desktop')
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/electron
           key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
 
       - name: Ensure Electron runtime is installed
-        if: needs.changes.outputs.test_packages == '' || contains(needs.changes.outputs.test_packages, '@aide/desktop')
-        run: vp run --filter @aide/desktop ensure:electron
+        if: needs.changes.outputs.test_packages == '' || contains(needs.changes.outputs.test_packages, '@platy/desktop')
+        run: vp run --filter @platy/desktop ensure:electron
 
       - name: Run package tests
         env:
           TEST_PACKAGES: ${{ needs.changes.outputs.test_packages }}
         run: |
           set -o pipefail
-          filters=(--filter '!aide' --filter '!@aide/monorepo' --filter '!@aide/web')
+          filters=(--filter '!platy' --filter '!@platy/monorepo' --filter '!@platy/web')
           if [[ -n "$TEST_PACKAGES" ]]; then
             filters=()
             for package in $TEST_PACKAGES; do
@@ -247,7 +247,7 @@ jobs:
           fi
 
       - name: Test
-        run: vp run --filter @aide/web test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: vp run --filter @platy/web test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
 
   test_server:
     name: Test Server ${{ matrix.shard }}
@@ -284,7 +284,7 @@ jobs:
       - name: Setup Vite+
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=aide... --filter=@aide/monorepo --filter=@aide/scripts --filter=!@aide/web
+          install-args: --filter=platy... --filter=@platy/monorepo --filter=@platy/scripts --filter=!@platy/web
           save-pnpm-store: ${{ matrix.shard == 1 }}
 
       - name: Resolve Playwright version
@@ -318,7 +318,7 @@ jobs:
           restore-keys: vitest-modules-server-${{ matrix.shard }}-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
 
       - name: Test
-        run: vp run --filter aide test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: vp run --filter platy test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Save Vitest module cache
         if: github.event_name == 'push'

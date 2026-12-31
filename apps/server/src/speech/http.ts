@@ -3,18 +3,18 @@ import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
+} from "@platy/contracts/auth";
 import {
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
   EnvironmentVoiceBodyLimit,
-} from "@aide/contracts/environmentHttp";
-import { TextGenerationError } from "@aide/contracts/git";
-import { SpeechSynthesisError, type SpeechSynthesisCatalog } from "@aide/contracts/readAloud";
-import { requiredScopesForServerSettingsPatch } from "@aide/contracts/settings";
-import type { EnvironmentSpeechModels } from "@aide/contracts/speech";
-import { hasM4aHeader } from "@aide/shared/m4a";
-import { decodeSpeechUpload } from "@aide/shared/speech";
+} from "@platy/contracts/environmentHttp";
+import { TextGenerationError } from "@platy/contracts/git";
+import { SpeechSynthesisError, type SpeechSynthesisCatalog } from "@platy/contracts/readAloud";
+import { requiredScopesForServerSettingsPatch } from "@platy/contracts/settings";
+import type { EnvironmentSpeechModels } from "@platy/contracts/speech";
+import { hasM4aHeader } from "@platy/shared/m4a";
+import { decodeSpeechUpload } from "@platy/shared/speech";
 import * as ByteSize from "effect/ByteSize";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -343,7 +343,7 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
           if (callbackUrl !== null && !isOpenRouterCallback(callbackUrl))
             return yield* failEnvironmentInvalidRequest("invalid_command");
           const { label } = yield* environment.getDescriptor;
-          return yield* openRouter.start({ callbackUrl, label: `aide (${label})` });
+          return yield* openRouter.start({ callbackUrl, label: `platy (${label})` });
         }),
       )
       .handle(
@@ -373,10 +373,10 @@ export const speechHttpApiLayer = HttpApiBuilder.group(
             signInPage(
               signedIn ? "Signed in to OpenRouter" : "OpenRouter sign-in didn’t finish",
               signedIn
-                ? "Return to aide. You can close this tab."
+                ? "Return to platy. You can close this tab."
                 : outcome?._tag === "Failure"
                   ? outcome.failure.message
-                  : "OpenRouter didn’t send a sign-in. Return to aide and sign in again.",
+                  : "OpenRouter didn’t send a sign-in. Return to platy and sign in again.",
             ),
             {
               status: signedIn ? 200 : 400,

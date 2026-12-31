@@ -1,8 +1,8 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ComposerContextId } from "@aide/contracts/composerContext";
-import { formatComposerContextReference } from "@aide/shared/composerContextReferences";
-import { parseNewThreadLink } from "@aide/client-runtime/prompt-links";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ComposerContextId } from "@platy/contracts/composerContext";
+import { formatComposerContextReference } from "@platy/shared/composerContextReferences";
+import { parseNewThreadLink } from "@platy/client-runtime/prompt-links";
 import { describe, expect, it } from "vite-plus/test";
 
 import { useComposerDraftStore } from "~/composerDraftStore";

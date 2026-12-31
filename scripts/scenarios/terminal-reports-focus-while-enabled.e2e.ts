@@ -4,7 +4,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 // One raw-mode process logs every byte the terminal sends to `received` and steps on exact
 // input: DECRQM replies mark when 1004 is on or off, and `x` ends it.
@@ -37,9 +37,9 @@ const DISABLED = "\x1b[?1004;2$y";
 test(
   "The web terminal reports focus changes only while a program enables DEC 1004",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { "focus-probe.mjs": PROBE });
-    const thread = await aide.thread({ project, title: "Focus", messages: ["hello"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo", { "focus-probe.mjs": PROBE });
+    const thread = await platy.thread({ project, title: "Focus", messages: ["hello"] });
     const read = (file: string) =>
       runPromise(
         Effect.gen(function* () {
@@ -47,12 +47,12 @@ test(
           return yield* fs.readFileString(`${project}/${file}`);
         }).pipe(Effect.orElseSucceed(() => "")),
       );
-    await aide.open(thread);
+    await platy.open(thread);
     await browser.evaluate(() => {
-      localStorage.setItem("aide:theme", "dark");
+      localStorage.setItem("platy:theme", "dark");
       return null;
     });
-    await aide.open(thread);
+    await platy.open(thread);
 
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const terminal = screen.getByLabel("Terminal input");

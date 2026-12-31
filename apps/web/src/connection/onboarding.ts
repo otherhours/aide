@@ -1,10 +1,10 @@
-import { ConnectionOnboarding } from "@aide/client-runtime/connection";
+import { ConnectionOnboarding } from "@platy/client-runtime/connection";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
+} from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { DesktopSshEnvironmentTarget } from "@platy/contracts/ipc";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "./runtime";

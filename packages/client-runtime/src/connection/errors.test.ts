@@ -1,5 +1,5 @@
-import { EnvironmentAuthInvalidError } from "@aide/contracts/environmentHttp";
-import { RelayEnvironmentConnectNotAuthorizedError } from "@aide/contracts/relay";
+import { EnvironmentAuthInvalidError } from "@platy/contracts/environmentHttp";
+import { RelayEnvironmentConnectNotAuthorizedError } from "@platy/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

@@ -1,6 +1,6 @@
-import type { AssetCreateUrlInput } from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import type { AssetCreateUrlInput } from "@platy/contracts/assets";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -40,7 +40,7 @@ export class AssetUrlMinter extends Context.Service<
       EnvironmentSupervisor.EnvironmentSupervisor
     >;
   }
->()("@aide/client-runtime/state/assetUrlMinter") {}
+>()("@platy/client-runtime/state/assetUrlMinter") {}
 
 const make = Effect.sync(() => {
   const limits = new Map<

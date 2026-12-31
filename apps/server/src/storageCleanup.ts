@@ -5,31 +5,31 @@ import {
   trimAsciiWhitespace,
   type ProjectId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { GitCommandError } from "@aide/contracts/git";
+} from "@platy/contracts/baseSchemas";
+import { GitCommandError } from "@platy/contracts/git";
 import {
   OrchestrationV2AppThreadJson,
   OrchestrationV2ProviderSessionJson,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   StorageCleanupReportEntry,
   type ServerSettings,
   type ServerSettingsError,
   type WorktreeCleanupRules,
   type StorageCleanupReport,
-} from "@aide/contracts/settings";
-import type { TaskFolder } from "@aide/contracts/workspaceFolders";
+} from "@platy/contracts/settings";
+import type { TaskFolder } from "@platy/contracts/workspaceFolders";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { usageLimitNoticeResetAt } from "@aide/shared/orchestrationV2ThreadError";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import { unquoteGitPatchPath } from "@aide/shared/gitPatchPath";
-import { resolveWorktreeCleanup } from "@aide/shared/projectSettings";
-import { resolveWorktreeAideHome } from "@aide/shared/devHome";
-import { makeDrainableWorker } from "@aide/shared/DrainableWorker";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import { usageLimitNoticeResetAt } from "@platy/shared/orchestrationV2ThreadError";
+import { writeFileStringAtomically } from "@platy/shared/atomicWrite";
+import { unquoteGitPatchPath } from "@platy/shared/gitPatchPath";
+import { resolveWorktreeCleanup } from "@platy/shared/projectSettings";
+import { resolveWorktreePlatyHome } from "@platy/shared/devHome";
+import { makeDrainableWorker } from "@platy/shared/DrainableWorker";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Layer from "effect/Layer";
@@ -83,9 +83,9 @@ import {
 } from "./vcs/worktreeRemoval.ts";
 import * as TaskFolders from "./workspace/TaskFolders.ts";
 import { withWorkspaceLease } from "./workspace/workspaceLease.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
-import { isNetworkPath, isWslSharePath } from "@aide/shared/path";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
+import { isNetworkPath, isWslSharePath } from "@platy/shared/path";
 
 const decodeCleanupThread = Schema.decodeUnknownEffect(
   Schema.fromJsonString(OrchestrationV2AppThreadJson),
@@ -349,7 +349,7 @@ export function storageCleanupPullRequestMerged(
     readonly defaultBranch: string;
     readonly headSha: string;
     readonly integrated: boolean;
-    /** aide checked this pull request out onto the branch, under a fork-safe name. */
+    /** platy checked this pull request out onto the branch, under a fork-safe name. */
     readonly checkedOut?: boolean;
   },
 ): boolean {
@@ -370,7 +370,7 @@ export class StorageCleanup extends Context.Service<
     readonly reports: Stream.Stream<StorageCleanupReport | null>;
     readonly drain: Effect.Effect<void>;
   }
->()("aide/storageCleanup") {}
+>()("platy/storageCleanup") {}
 
 const make = Effect.gen(function* () {
   const config = yield* ServerConfig.ServerConfig;
@@ -1513,7 +1513,7 @@ const make = Effect.gen(function* () {
             "--max-count=1",
             "HEAD",
             // Checkpoint refs hold workspace snapshots, not commits a user could lose.
-            "--exclude=refs/aide/*",
+            "--exclude=refs/platy/*",
             "--all",
             "--reflog",
             "--not",
@@ -1710,7 +1710,7 @@ const make = Effect.gen(function* () {
     // A git worktree's dev home is seeded from real data, so its threads and any
     // copied settings can point at the developer's real worktrees.
     const isWorktreeDevHome =
-      (yield* resolveWorktreeAideHome(config.baseDir)) === path.resolve(config.baseDir);
+      (yield* resolveWorktreePlatyHome(config.baseDir)) === path.resolve(config.baseDir);
     for (const directory of isWorktreeDevHome
       ? [config.worktreesDir]
       : managedWorktreesDirectories(
@@ -2959,7 +2959,7 @@ const make = Effect.gen(function* () {
     const deletedThreadLogs = rotatedLogs ? yield* deletedThreadProviderLogs(root) : undefined;
     const expiredLogs: string[] = [];
     const logOwners = new Map<ThreadId, Owner>();
-    // A symlinked parent (a linked aide home) is fine; a symlinked folder is not.
+    // A symlinked parent (a linked platy home) is fine; a symlinked folder is not.
     const realRoot = yield* fs.realPath(root);
     const realParent = yield* fs.realPath(path.dirname(root));
     if (realRoot !== path.join(realParent, path.basename(root))) return removed;
@@ -3106,8 +3106,8 @@ const make = Effect.gen(function* () {
     const cleanedScopeIds = new Set<string>();
     for (const row of rows) {
       // Derive ownership from tombstones, never from absence in this database:
-      // another aide home can own refs in the same Git repository.
-      const prefixes = [`refs/aide/checkpoints/${Base64Url.encode(row.threadId)}/turn/`];
+      // another platy home can own refs in the same Git repository.
+      const prefixes = [`refs/platy/checkpoints/${Base64Url.encode(row.threadId)}/turn/`];
       if (row.scopeId !== null) {
         prefixes.push(
           (yield* checkpointRefForScopeOrdinal({
@@ -3195,7 +3195,7 @@ const make = Effect.gen(function* () {
       const patterns =
         prefixes.size <= 64
           ? [...prefixes].map((prefix) => prefix.slice(0, -1))
-          : ["refs/aide/checkpoints/", "refs/aide/orchestration-v2/checkpoints/"];
+          : ["refs/platy/checkpoints/", "refs/platy/orchestration-v2/checkpoints/"];
       // Live threads' refs can outgrow any output cap, so keep only owned refs as lines arrive.
       const ownedRefs: string[] = [];
       const result = yield* git

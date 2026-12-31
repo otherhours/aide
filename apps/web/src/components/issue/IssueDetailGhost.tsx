@@ -1,10 +1,10 @@
-import type { IssueListEntry } from "@aide/contracts/issue";
+import type { IssueListEntry } from "@platy/contracts/issue";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
-import { formatRelativeTimeLabel } from "@aide/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@platy/client-runtime/relative-time";
 
 import { Button } from "../ui/button";
 import { PullRequestDetailTitleRow } from "../pullRequest/PullRequestDetailLayout";

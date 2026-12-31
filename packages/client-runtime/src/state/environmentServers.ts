@@ -1,6 +1,6 @@
-import { type EnvironmentId, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { type EnvironmentId, TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import {
   isProviderWorkspaceSnapshotPending,
   type ServerConfig,
@@ -10,9 +10,9 @@ import {
   type ServerLifecycleWelcomePayload,
   type ServerSelfUpdateOutcome,
   type ServerProviderWorkspaceSnapshot,
-} from "@aide/contracts/server";
-import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@aide/contracts/settings";
-import { KEYBINDINGS_DEFAULTS_DIGEST } from "@aide/shared/keybindings";
+} from "@platy/contracts/server";
+import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@platy/contracts/settings";
+import { KEYBINDINGS_DEFAULTS_DIGEST } from "@platy/shared/keybindings";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -677,7 +677,7 @@ export class EnvironmentServers extends Context.Service<
       reply: ProviderRefreshReply,
     ) => Effect.Effect<void>;
   }
->()("@aide/client-runtime/state/environmentServers") {}
+>()("@platy/client-runtime/state/environmentServers") {}
 
 // Matches the idle TTL the config and welcome atoms had.
 const IDLE_TIME_TO_LIVE = "5 minutes";

@@ -1,7 +1,7 @@
-import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@aide/shared/htmlRender";
+import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@platy/shared/htmlRender";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 import { useSyncExternalStore } from "react";
 

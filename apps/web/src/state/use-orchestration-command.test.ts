@@ -1,6 +1,6 @@
-import type { AtomCommand } from "@aide/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AtomCommand } from "@platy/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { assert, beforeEach, expect, it, vi } from "vite-plus/test";

@@ -1,6 +1,6 @@
-import { EnvironmentId, RuntimeRequestId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ShellSnapshot } from "@aide/contracts/orchestrationV2";
-import type { ServerConfig } from "@aide/contracts/server";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ShellSnapshot } from "@platy/contracts/orchestrationV2";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

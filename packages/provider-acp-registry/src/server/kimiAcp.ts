@@ -1,7 +1,7 @@
-import type { OrchestrationV2ProviderFailure } from "@aide/contracts/orchestrationV2";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+import type { OrchestrationV2ProviderFailure } from "@platy/contracts/orchestrationV2";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { directoryCandidateNames } from "@platy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

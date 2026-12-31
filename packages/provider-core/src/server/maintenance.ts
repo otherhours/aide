@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import type * as Effect from "effect/Effect";
 
 export interface ProviderMaintenanceCapabilities {
@@ -29,11 +29,11 @@ export interface ProviderMaintenanceCapabilities {
   readonly compareVersions?: (current: string, latest: string) => number;
   /** Resolved executable path for advisories when no update command is proven. */
   readonly installPath?: string;
-  /** Names the installation the launched command runs, alike across aide servers and versions. */
+  /** Names the installation the launched command runs, alike across platy servers and versions. */
   readonly commandPath?: string;
-  /** Displayed for manual updates; never executed by aide. */
+  /** Displayed for manual updates; never executed by platy. */
   readonly manualCommand?: string;
-  /** Updates a runtime aide installed itself, used when there is no `update` command. */
+  /** Updates a runtime platy installed itself, used when there is no `update` command. */
   readonly managedUpdate?: ProviderMaintenanceManagedAction;
 }
 

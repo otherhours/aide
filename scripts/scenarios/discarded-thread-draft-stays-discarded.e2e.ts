@@ -5,17 +5,17 @@ import {
   holdImageCompression,
   pasteWideScreenshot,
 } from "./image-compression-hold.ts";
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A thread draft discarded while its pasted image compresses stays discarded and can be restored",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     await holdImageCompression(browser);
-    const project = await aide.project("demo");
-    const source = await aide.thread({ project, title: "Screenshot work", messages: ["first"] });
-    await aide.thread({ project, title: "Other work", messages: ["first"] });
-    await aide.open(source);
+    const project = await platy.project("demo");
+    const source = await platy.thread({ project, title: "Screenshot work", messages: ["first"] });
+    await platy.thread({ project, title: "Other work", messages: ["first"] });
+    await platy.open(source);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
 
     const composer = screen.getByRole("textbox");

@@ -3,16 +3,16 @@ import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import { threadKey } from "@aide/client-runtime/state/entities";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import { threadSearchRecency } from "@aide/client-runtime/state/thread-search";
-import { threadWokeAt } from "@aide/client-runtime/state/thread-settled";
-import { resolveThreadActivityTimestamp } from "@aide/client-runtime/state/thread-sort";
-import { movedThreadCopyKeys } from "@aide/client-runtime/state/threads";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import { isMacPlatform } from "@aide/shared/keybindings";
-import { threadRecentUse } from "@aide/shared/paletteSearch";
+} from "@platy/client-runtime/environment";
+import { threadKey } from "@platy/client-runtime/state/entities";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
+import { threadSearchRecency } from "@platy/client-runtime/state/thread-search";
+import { threadWokeAt } from "@platy/client-runtime/state/thread-settled";
+import { resolveThreadActivityTimestamp } from "@platy/client-runtime/state/thread-sort";
+import { movedThreadCopyKeys } from "@platy/client-runtime/state/threads";
+import type { EnvironmentMachineKind } from "@platy/contracts/environment";
+import { isMacPlatform } from "@platy/shared/keybindings";
+import { threadRecentUse } from "@platy/shared/paletteSearch";
 import { useRouter, type AnyRouter } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

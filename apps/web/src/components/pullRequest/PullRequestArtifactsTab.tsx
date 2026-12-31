@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PullRequestArtifactsInput, PullRequestRef } from "@aide/contracts/pullRequest";
-import { pullRequestArtifactDocument } from "@aide/shared/pullRequestArtifact";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PullRequestArtifactsInput, PullRequestRef } from "@platy/contracts/pullRequest";
+import { pullRequestArtifactDocument } from "@platy/shared/pullRequestArtifact";
 import { T, useGT } from "gt-react";
 import {
   ChevronRightIcon,

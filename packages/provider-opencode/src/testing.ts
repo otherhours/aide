@@ -3,4 +3,4 @@ export {
   OPENCODE_PROVIDER,
   OPENCODE_SDK_PROTOCOL,
 } from "./server/adapter.ts";
-export { OPENCODE_2_STILL_STOPPING, aideMcpServerName } from "./server/v2/adapter.ts";
+export { OPENCODE_2_STILL_STOPPING, platyMcpServerName } from "./server/v2/adapter.ts";

@@ -1,10 +1,10 @@
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId, RuntimeRequestId } from "@aide/contracts/baseSchemas";
+import { AuthSettingsWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId, RuntimeRequestId } from "@platy/contracts/baseSchemas";
 import type {
   ProviderApprovalDecision,
   ProviderApprovalOption,
-} from "@aide/contracts/providerPolicy";
-import { PROJECT_APPROVAL_LABEL } from "@aide/client-runtime/state/thread-requests";
+} from "@platy/contracts/providerPolicy";
+import { PROJECT_APPROVAL_LABEL } from "@platy/client-runtime/state/thread-requests";
 import { msg, useGT, useMessages } from "gt-react";
 import { memo } from "react";
 import { EllipsisIcon, TriangleAlertIcon } from "lucide-react";

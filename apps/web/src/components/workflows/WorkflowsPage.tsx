@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { workflowReferenceThreadId } from "@aide/client-runtime/workflows";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { WorkflowRunSubject } from "@aide/contracts/workflow";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { workflowReferenceThreadId } from "@platy/client-runtime/workflows";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { WorkflowRunSubject } from "@platy/contracts/workflow";
 import { Link, useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import { FileCode2Icon } from "lucide-react";
@@ -138,7 +138,7 @@ export function WorkflowsPage() {
   };
   const sidebar = useSidebar();
   // Workflows wants the width the threads sidebar takes, in either view; leaving gives it back.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- collapses the app sidebar while Workflows is open and restores it after
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- collapses the app sidebar while Workflows is open and restores it after
   useEffect(() => {
     const wasOpen = sidebar.open && !sidebar.isMobile;
     if (wasOpen) sidebar.setOpen(false);
@@ -317,7 +317,7 @@ export function WorkflowsPage() {
                 <SelectTrigger
                   size="sm"
                   className="w-auto max-w-72"
-                  aria-label={gt({ context: "a aide server to pick" })`Environment`}
+                  aria-label={gt({ context: "a platy server to pick" })`Environment`}
                 >
                   <SelectValue>{serverLabel}</SelectValue>
                 </SelectTrigger>

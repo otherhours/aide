@@ -1,13 +1,13 @@
-import { projectPanelPath } from "@aide/client-runtime/project-entry-path";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { joinPath } from "@aide/shared/fileLinks";
+import { projectPanelPath } from "@platy/client-runtime/project-entry-path";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { joinPath } from "@platy/shared/fileLinks";
 import {
   isAbsolutePath,
   isPosixAbsolutePath,
   isWindowsAbsolutePath,
   normalizeFileMetadataPath,
   workspaceRelativeFilePath,
-} from "@aide/shared/path";
+} from "@platy/shared/path";
 
 import { useRightPanelStore } from "./rightPanelStore";
 

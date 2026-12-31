@@ -1,9 +1,9 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/models";
-import { threadCanChangeProject } from "@aide/client-runtime/state/peerLinks";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadWorkspaceDestination } from "@aide/contracts/rpc";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/models";
+import { threadCanChangeProject } from "@platy/client-runtime/state/peerLinks";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ThreadWorkspaceDestination } from "@platy/contracts/rpc";
 import * as Atom from "effect/reactivity/Atom";
 
 import {

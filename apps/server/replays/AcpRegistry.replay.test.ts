@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ProviderReplayTranscript } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -10,8 +10,8 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { checkpointWorkspace } from "@aide/provider-testing/replayWorkspace";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import { checkpointWorkspace } from "@platy/provider-testing/replayWorkspace";
 import {
   AcpRegistryOrchestratorReplayHarness,
   layerAcpRegistryProviderAdapterRegistryReplay,
@@ -25,7 +25,7 @@ import {
   readReplayFixtureTranscript,
   runReplayFixture,
 } from "../testkit/ProviderReplayFixtures.ts";
-import { makeProviderReplayGate } from "@aide/provider-testing/replayGate";
+import { makeProviderReplayGate } from "@platy/provider-testing/replayGate";
 import { layerProviderReplay, layerWithRegistry } from "../testkit/ProviderReplayHarness.ts";
 import { materializeReplayTranscriptRuntimeInstructions } from "../testkit/ReplayRuntimeInstructions.ts";
 

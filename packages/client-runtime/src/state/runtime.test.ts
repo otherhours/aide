@@ -1,17 +1,17 @@
 import { describe, expect, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PreviewEvent } from "@aide/contracts/preview";
-import type { ReviewDiffPreviewInput, ReviewDiffPreviewResult } from "@aide/contracts/review";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { ServerConfig } from "@aide/contracts/server";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PreviewEvent } from "@platy/contracts/preview";
+import type { ReviewDiffPreviewInput, ReviewDiffPreviewResult } from "@platy/contracts/review";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import type { ServerConfig } from "@platy/contracts/server";
 import {
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
   type TerminalAttachInput,
   type TerminalAttachStreamEvent,
   type TerminalMetadataStreamEvent,
   type TerminalSummary,
-} from "@aide/contracts/terminal";
+} from "@platy/contracts/terminal";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

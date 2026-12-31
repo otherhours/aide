@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
 
 import { isTerminalCloseShortcut, type ShortcutEventLike } from "../keybindings";
 

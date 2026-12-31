@@ -1,27 +1,27 @@
-import type { AssetResource } from "@aide/contracts/assets";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { AssetResource } from "@platy/contracts/assets";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2FileSearchResult,
   OrchestrationV2ThreadReference,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { commandItemOutput } from "@aide/shared/commandOutput";
-import { MCP_APP_OUTPUT_KEY } from "@aide/shared/mcpApp";
-import { viewedImagePreviewPath } from "@aide/shared/mediaPreview";
+} from "@platy/contracts/orchestrationV2";
+import { commandItemOutput } from "@platy/shared/commandOutput";
+import { MCP_APP_OUTPUT_KEY } from "@platy/shared/mcpApp";
+import { viewedImagePreviewPath } from "@platy/shared/mediaPreview";
 import {
   collectToolFilePaths,
   isJavaScriptReplTool,
   truncatedCommandNotificationPrefix,
-} from "@aide/shared/toolActivity";
+} from "@platy/shared/toolActivity";
 import {
   compactDynamicToolOutput,
   mcpToolResultOutput,
   THREAD_ACTION_TOOLS,
   toolOutputImageBlocks,
   toolOutputImages,
-} from "@aide/shared/toolOutput";
-import { resolveAideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
-import { replaceThreadLinks, threadLinkCandidates } from "@aide/shared/threadLinks";
+} from "@platy/shared/toolOutput";
+import { resolvePlatyMcpToolId } from "@platy/shared/platyMcpToolPresentation";
+import { replaceThreadLinks, threadLinkCandidates } from "@platy/shared/threadLinks";
 import * as DateTime from "effect/DateTime";
 
 const MAX_TEXT_BLOCK_DEPTH = 4;
@@ -30,7 +30,7 @@ export function threadReadTarget(
   item: OrchestrationV2TurnItem | undefined,
   sourceEnvironmentId: EnvironmentId,
 ) {
-  if (item?.type !== "dynamic_tool" || resolveAideMcpToolId(item.toolName) !== "aide_thread_read") {
+  if (item?.type !== "dynamic_tool" || resolvePlatyMcpToolId(item.toolName) !== "platy_thread_read") {
     return null;
   }
   const input = isRecord(item.input) ? item.input : undefined;
@@ -80,7 +80,7 @@ export function threadActionReference(
   sourceEnvironmentId: EnvironmentId,
 ): OrchestrationV2ThreadReference | null {
   if (item?.type !== "dynamic_tool" || item.status !== "completed") return null;
-  const tool = resolveAideMcpToolId(item.toolName) ?? "";
+  const tool = resolvePlatyMcpToolId(item.toolName) ?? "";
   if (!THREAD_ACTION_TOOLS.has(tool)) return null;
   const output = compactDynamicToolOutput(item.output, item.toolName);
   if (output?.isError || output?.threadId === undefined) return null;
@@ -94,7 +94,7 @@ export function threadActionReference(
     !named &&
     output.link === undefined &&
     input?.truncated === true &&
-    tool !== "aide_thread_send_attachments"
+    tool !== "platy_thread_send_attachments"
   ) {
     return null;
   }

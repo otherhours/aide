@@ -3,8 +3,8 @@ import type {
   AuthClientSession,
   AuthConnectDevice,
   AuthSessionState,
-} from "@aide/contracts/auth";
-import { AuthSessionId, EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/auth";
+import { AuthSessionId, EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
@@ -131,7 +131,7 @@ describe("access clients", () => {
   });
 
   it("shows a linked machine as one only for a session from that sign-in, and never joins them", () => {
-    const client = { label: "aide · cups", deviceType: "bot" as const };
+    const client = { label: "platy · cups", deviceType: "bot" as const };
     const environments = [
       environment("mac", [
         session("mine", OWN, { current: true }),
@@ -149,7 +149,7 @@ describe("access clients", () => {
         places.map((p) => p.sessions.length),
       ]),
     ).toEqual([
-      ["aide · cups", null, [1]],
+      ["platy · cups", null, [1]],
       ["cups", "laptop", [1, 1]],
     ]);
     expect(otherClientsRevocationCopy(environments, mSource).message).toContain(

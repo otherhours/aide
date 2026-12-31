@@ -1,34 +1,34 @@
-import { imageMimeType } from "@aide/shared/image";
+import { imageMimeType } from "@platy/shared/image";
 import type {
   MessageId,
   PlanId,
   RunId,
   ScheduledTaskId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   ChatFileAttachment as ContractChatFileAttachment,
   ChatImageAttachment as ContractChatImageAttachment,
   ChatUnknownAttachment as ContractChatUnknownAttachment,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import type {
   OrchestrationV2Actor,
   OrchestrationV2CreationSource,
   OrchestrationV2PlanArtifact,
   OrchestrationV2UserMessageInputIntent,
   OrchestrationV2LinkedSender,
-} from "@aide/contracts/orchestrationV2";
-import type { ProjectScript as ContractProjectScript } from "@aide/contracts/project";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/orchestrationV2";
+import type { ProjectScript as ContractProjectScript } from "@platy/contracts/project";
+import type { ProviderInteractionMode, RuntimeMode } from "@platy/contracts/providerPolicy";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
   ThreadRuntimeSummary,
-} from "@aide/client-runtime/state/shell";
-import type { ThreadCheckpointSummary } from "@aide/client-runtime/state/thread-checkpoints";
-import { videoMimeType } from "@aide/shared/video";
+} from "@platy/client-runtime/state/shell";
+import type { ThreadCheckpointSummary } from "@platy/client-runtime/state/thread-checkpoints";
+import { videoMimeType } from "@platy/shared/video";
 
-export { videoMimeType } from "@aide/shared/video";
+export { videoMimeType } from "@platy/shared/video";
 
 export type SessionPhase = "disconnected" | "connecting" | "ready" | "running";
 export const DEFAULT_RUNTIME_MODE: RuntimeMode = "auto";
@@ -77,14 +77,14 @@ export function isVideoAttachment(attachment: ChatFileAttachment): boolean {
 
 export interface ChatMessage {
   readonly context?:
-    | import("@aide/contracts/composerContext").OrchestrationMessageContext
+    | import("@platy/contracts/composerContext").OrchestrationMessageContext
     | undefined;
   readonly id: MessageId;
   readonly role: "user" | "assistant" | "system";
   readonly text: string;
   readonly attachments?: ReadonlyArray<ChatAttachment> | undefined;
   readonly mediaSizes?:
-    | import("@aide/contracts/orchestrationV2").OrchestrationV2MessageMediaSizes
+    | import("@platy/contracts/orchestrationV2").OrchestrationV2MessageMediaSizes
     | undefined;
   readonly runId: RunId | null;
   readonly streaming: boolean;
@@ -93,7 +93,7 @@ export interface ChatMessage {
   readonly scheduledTaskId?: ScheduledTaskId;
   readonly senderThreadId?: ThreadId;
   readonly linkedSender?: OrchestrationV2LinkedSender;
-  readonly idleCompaction?: import("@aide/contracts/orchestrationV2").OrchestrationV2IdleCompaction;
+  readonly idleCompaction?: import("@platy/contracts/orchestrationV2").OrchestrationV2IdleCompaction;
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly inputIntent?: OrchestrationV2UserMessageInputIntent | undefined;

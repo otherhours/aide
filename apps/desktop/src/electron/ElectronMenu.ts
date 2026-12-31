@@ -1,4 +1,4 @@
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -41,7 +41,7 @@ export class ElectronMenu extends Context.Service<
     readonly pasteAndMatchStyle: Effect.Effect<void>;
     readonly popupTemplate: (input: ElectronMenuTemplateInput) => Effect.Effect<void>;
   }
->()("@aide/desktop/electron/ElectronMenu") {}
+>()("@platy/desktop/electron/ElectronMenu") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

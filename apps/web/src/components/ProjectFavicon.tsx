@@ -1,10 +1,10 @@
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
 import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@aide/shared/projectFavicon";
-import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
-import type { ProjectIconOverride } from "@aide/contracts/project";
+} from "@platy/shared/projectFavicon";
+import type { ThreadGroup } from "@platy/contracts/orchestrationV2";
+import type { ProjectIconOverride } from "@platy/contracts/project";
 import { FolderCodeIcon, ListTreeIcon } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import { createElement, lazy, Suspense, useState } from "react";

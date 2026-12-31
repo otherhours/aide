@@ -2,11 +2,11 @@ import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import { TextGenerationError } from "@aide/contracts/git";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@aide/shared/git";
-import { extractJsonObject } from "@aide/shared/schemaJson";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import { TextGenerationError } from "@platy/contracts/git";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@platy/shared/git";
+import { extractJsonObject } from "@platy/shared/schemaJson";
 
 import type { ProviderTextGeneration } from "./textGeneration.ts";
 import {

@@ -9,10 +9,10 @@ import {
   type AuthSessionState,
   AuthTerminalOperateScope,
   sessionGrantsScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
-import { AUTH_SCOPE_OPTIONS } from "@aide/shared/authScopeOptions";
+} from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
+import { AUTH_SCOPE_OPTIONS } from "@platy/shared/authScopeOptions";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -49,7 +49,7 @@ import type { AtomCommandResult } from "./state/runtime.ts";
 
 // The server's `MCP_CLIENT_SUBJECT` and `LINK_CLIENT_NAME_PREFIX`.
 const MCP_CLIENT_SUBJECT = "mcp-client";
-const LINKED_MACHINE_PREFIX = "aide · ";
+const LINKED_MACHINE_PREFIX = "platy · ";
 
 export interface AccessEnvironment extends MatrixEnvironment {
   /** "denied": this client may not see who has access. "pending" also while offline. */

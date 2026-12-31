@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Raising Appearance contrast strengthens the open thread details toggle",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("appearance-contrast");
-    const thread = await aide.thread({
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("appearance-contrast");
+    const thread = await platy.thread({
       project,
       title: "Panel contrast",
       messages: ["Hello"],
@@ -30,15 +30,15 @@ test(
     };
 
     await browser.emulateMedia({ colorScheme: "dark" });
-    await aide.open(thread);
+    await platy.open(thread);
     const background100 = await readPressedBackground();
     await app.screenshot("contrast-100");
 
-    await aide.open("/settings/appearance");
+    await platy.open("/settings/appearance");
     await screen.getByRole("slider", "Contrast", { exact: true }).press("End");
     await screen.getByText("200%", { exact: true }).waitFor();
 
-    await aide.open(thread);
+    await platy.open(thread);
     const background200 = await readPressedBackground();
     await app.screenshot("contrast-200");
     expect(background200).not.toBe(background100);

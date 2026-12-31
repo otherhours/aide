@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { managedUpdatesDenial } from "@aide/client-runtime/contract-labels";
-import type { DesktopBridge, DesktopUpdateState } from "@aide/contracts/ipc";
-import { desktopDownloadPage } from "@aide/shared/cliRelease";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { managedUpdatesDenial } from "@platy/client-runtime/contract-labels";
+import type { DesktopBridge, DesktopUpdateState } from "@platy/contracts/ipc";
+import { desktopDownloadPage } from "@platy/shared/cliRelease";
 import * as Schema from "effect/Schema";
 import { ArrowUpCircleIcon, TriangleAlertIcon } from "lucide-react";
 import { getMessages, msg, T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, type ReactNode, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
 import { requestConfirmDialog } from "../../confirmDialog";
 import { isElectron } from "../../env";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
@@ -248,7 +248,7 @@ function ManualUpdateNotice({
 }) {
   const gt = useGT();
   const messages = useMessages();
-  const [dismissed, dismiss] = useLocalStorage("aide:dismissed-manual-update", "", Schema.String);
+  const [dismissed, dismiss] = useLocalStorage("platy:dismissed-manual-update", "", Schema.String);
   if (dismissed === version) return null;
   const title = gt`Update ${{ version }} available`;
   return (
@@ -520,7 +520,7 @@ function SidebarUpdateControl() {
       rows={everything.rows}
       notes={[
         ...(manualVersion
-          ? [gt`Update aide to ${{ version: manualVersion }} manually on this machine.`]
+          ? [gt`Update platy to ${{ version: manualVersion }} manually on this machine.`]
           : []),
         ...(everything.uncheckedProvidersNote === null ? [] : [everything.uncheckedProvidersNote]),
       ]}

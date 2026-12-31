@@ -1,10 +1,10 @@
-import type { DesktopBridge, DesktopDiscoveredSshHost } from "@aide/contracts/ipc";
+import type { DesktopBridge, DesktopDiscoveredSshHost } from "@platy/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-react";
 
-import { markedTextEnglish, type MarkedText } from "@aide/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@platy/client-runtime/errors";
 
 type DesktopSshDiscoveryBridge = Pick<DesktopBridge, "discoverSshHosts">;
 

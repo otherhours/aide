@@ -1,10 +1,10 @@
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { ServerSettings, ServerSettingsPatch } from "@aide/contracts/settings";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import type { ServerSettings, ServerSettingsPatch } from "@platy/contracts/settings";
 import type {
   SourceControlDiscoveryResult,
   SourceControlProviderAuth,
   SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 
 import {
   type AccountRuleLabels,

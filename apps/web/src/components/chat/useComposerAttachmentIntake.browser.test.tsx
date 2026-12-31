@@ -1,15 +1,15 @@
 import { useEffect } from "react";
-import { EnvironmentId, RuntimeRequestId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@aide/contracts/chatAttachment";
-import { inlineContextReferenceReplacement } from "@aide/client-runtime/composer-editor/inline-context-references";
-import { collectComposerContextReferences } from "@aide/shared/composerContextReferences";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { makeThreadRequestsResolvedAnnouncer } from "@aide/client-runtime/state/thread-requests";
-import { PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES } from "@aide/client-runtime/text-paste";
+} from "@platy/contracts/chatAttachment";
+import { inlineContextReferenceReplacement } from "@platy/client-runtime/composer-editor/inline-context-references";
+import { collectComposerContextReferences } from "@platy/shared/composerContextReferences";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { makeThreadRequestsResolvedAnnouncer } from "@platy/client-runtime/state/thread-requests";
+import { PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES } from "@platy/client-runtime/text-paste";
 import { expect, it, vi } from "vite-plus/test";
 import { act, render } from "../../../test/render";
 import {

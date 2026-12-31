@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { useRouter } from "@tanstack/react-router";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
 import { useMessages, msg } from "gt-react";
 
 import { DraftId, useComposerDraftStore } from "../composerDraftStore";

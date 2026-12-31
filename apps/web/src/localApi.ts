@@ -3,10 +3,10 @@ import type {
   ContextMenuItem,
   ContextMenuSource,
   LocalApi,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 import { getMessages, msg } from "gt-react";
 
-import { isWebUrl } from "@aide/shared/url";
+import { isWebUrl } from "@platy/shared/url";
 import { requestConfirmDialog } from "./confirmDialog";
 import { dismissContextMenu, showContextMenuFallback } from "./contextMenuFallback";
 import { readBrowserClientSettings, writeBrowserClientSettings } from "./clientPersistenceStorage";

@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { allowsPreviewTunnel } from "@aide/contracts/managedPolicy";
-import type { PreviewRuntime, PreviewSessionSnapshot } from "@aide/contracts/preview";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { allowsPreviewTunnel } from "@platy/contracts/managedPolicy";
+import type { PreviewRuntime, PreviewSessionSnapshot } from "@platy/contracts/preview";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "~/connection/catalog";

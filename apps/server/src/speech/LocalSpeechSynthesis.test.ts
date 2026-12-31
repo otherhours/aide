@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { AUDIO_CPP_ESPEAK_DATA, AUDIO_CPP_VERSION, audioCppRuntime } from "@aide/audio-cpp";
-import { WORD_TIMING_MODEL_ID } from "@aide/contracts/readAloud";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { AUDIO_CPP_ESPEAK_DATA, AUDIO_CPP_VERSION, audioCppRuntime } from "@platy/audio-cpp";
+import { WORD_TIMING_MODEL_ID } from "@platy/contracts/readAloud";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -37,7 +37,7 @@ const withService = <A, E>(
     );
     if (options.runtime !== false) {
       yield* fs.makeDirectory(path.join(runtime, "libs"), { recursive: true });
-      yield* fs.writeFileString(path.join(runtime, ".aide-complete"), AUDIO_CPP_VERSION);
+      yield* fs.writeFileString(path.join(runtime, ".platy-complete"), AUDIO_CPP_VERSION);
       yield* fs.writeFileString(path.join(runtime, "libs", "libaudiocpp.0.1.0.dylib"), "");
     }
     return yield* body(yield* LocalSpeechSynthesis.LocalSpeechSynthesis);
@@ -58,7 +58,7 @@ const withService = <A, E>(
             }),
           ),
         ),
-        Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "aide-local-speech-" })),
+        Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "platy-local-speech-" })),
         Layer.provide(NodeCrypto.layerSecureRandom),
         Layer.provideMerge(NodeServices.layer),
       ),

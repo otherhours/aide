@@ -1,7 +1,7 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestKey } from "@aide/contracts/threadPullRequest";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
+import type { ThreadPullRequestKey } from "@platy/contracts/threadPullRequest";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { normalizeThreadPullRequestKey } from "../sourceControl/threadPullRequests.ts";
 

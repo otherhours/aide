@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { visibleLinkedThreads } from "@aide/client-runtime/state/threads";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { visibleLinkedThreads } from "@platy/client-runtime/state/threads";
+import { settlePromise, squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
 import { MessageSquareIcon } from "lucide-react";
 import { useMessages, Select, msg, T, useGT, select, plural, part } from "gt-react";
 import { useState } from "react";
 
-import { threadPullRequestLinkMode } from "@aide/client-runtime/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@platy/client-runtime/thread-pull-request-compatibility";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { normalizeThreadPullRequestKey } from "@aide/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
+import { normalizeThreadPullRequestKey } from "@platy/client-runtime/thread-pull-requests";
 import {
   useAnyEnvironmentHiding,
   useEnvironmentThreadRefs,

@@ -1,10 +1,10 @@
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@platy/provider-core/server/snapshotProbe";
 import type { SendUserTurnOptions } from "@muse-code/sdk";
-import { ModelCapabilities } from "@aide/contracts/model";
-import { ServerProviderModel } from "@aide/contracts/server";
+import { ModelCapabilities } from "@platy/contracts/model";
+import { ServerProviderModel } from "@platy/contracts/server";
 import { MuseSettings } from "../settings.ts";
-import { createModelCapabilities, getProviderOptionDescriptors } from "@aide/shared/model";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { createModelCapabilities, getProviderOptionDescriptors } from "@platy/shared/model";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {

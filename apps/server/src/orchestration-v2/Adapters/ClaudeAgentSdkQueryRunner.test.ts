@@ -8,8 +8,8 @@ import * as NodePath from "node:path";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { EnvironmentId, ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId, ProviderSessionId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Deferred from "effect/Deferred";
@@ -20,11 +20,11 @@ import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import { AgentScope } from "@aide/shared/AgentScope";
-import { ProviderEventLoggers } from "@aide/provider-core/server/ProviderEventLoggers";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import { signalProcessGroup } from "@aide/provider-core/server/processGroup";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { AgentScope } from "@platy/shared/AgentScope";
+import { ProviderEventLoggers } from "@platy/provider-core/server/ProviderEventLoggers";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
+import { signalProcessGroup } from "@platy/provider-core/server/processGroup";
 import * as PortScanner from "../../preview/PortScanner.ts";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Gateway from "../../mcp/McpGateway.ts";
@@ -90,7 +90,7 @@ it.effect("forks a session stored under the instance's own CLAUDE_CONFIG_DIR", (
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const configDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-claude-fork-config-",
+        prefix: "platy-claude-fork-config-",
       });
       const projectDir = yield* writeClaudeSession(configDir);
       const hostConfigDir = (yield* HostProcess.Environment).CLAUDE_CONFIG_DIR;
@@ -128,7 +128,7 @@ it.effect("finds a subagent's launch call under the instance's own CLAUDE_CONFIG
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const configDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-claude-subagent-config-",
+        prefix: "platy-claude-subagent-config-",
       });
       const subagentsDir = path.join(
         yield* writeClaudeSession(configDir),
@@ -179,7 +179,7 @@ const resumedMcpQueryInput = {
     tools: [],
     permissionMode: "default",
     mcpServers: {
-      aide: {
+      platy: {
         type: "http",
         url: "http://localhost:3773/mcp",
         headers: { Authorization: "Bearer test-mcp-credential" },
@@ -192,7 +192,7 @@ it.effect("resumes a session whose history exceeds the status-probe output limit
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const configDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "aide-claude-large-history-",
+      prefix: "platy-claude-large-history-",
     });
     yield* writeClaudeSession(configDir, [
       sessionEntry("aaaaaaaa-0000-4000-8000-000000000001", null, {
@@ -253,7 +253,7 @@ it.effect(
       const secondRegistration = async (servers: Record<string, ClaudeSdk.McpServerConfig>) => {
         secondRegistrationCalls.push(servers);
         return {
-          added: ["tracker", "offline", "aide"],
+          added: ["tracker", "offline", "platy"],
           removed: [],
           errors: { offline: "connection timed out" },
         };
@@ -340,7 +340,7 @@ it.effect("drops the user's MCP servers when registration stalls on the retry to
               setMcpServers: (servers: Record<string, ClaudeSdk.McpServerConfig>) => {
                 registrations.push(servers);
                 if (attempt === 2) {
-                  return Promise.resolve({ added: ["aide"], removed: [], errors: {} });
+                  return Promise.resolve({ added: ["platy"], removed: [], errors: {} });
                 }
                 stalled[attempt]!.resolve();
                 return new Promise<ClaudeSdk.McpSetServersResult>(() => {});
@@ -506,7 +506,7 @@ it.effect("times out a CLI that never boots", () =>
               setMcpServers: async () => {
                 waiting.resolve();
                 await booted.promise;
-                return { added: ["aide"], removed: [], errors: {} };
+                return { added: ["platy"], removed: [], errors: {} };
               },
               close: () => {},
               [Symbol.asyncDispose]: async () => {},
@@ -538,7 +538,7 @@ it.effect("times out a CLI that never boots", () =>
 );
 
 function fakeClaudeCli(script: string): string {
-  const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-claude-cli-"));
+  const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-claude-cli-"));
   const cli = NodePath.join(dir, "claude");
   NodeFS.writeFileSync(cli, `#!/bin/sh\n${script}\n`, { mode: 0o755 });
   return cli;
@@ -635,7 +635,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
                     Effect.succeed({
                       command,
                       args,
-                      unit: missingScope ? "aide-missing.scope" : undefined,
+                      unit: missingScope ? "platy-missing.scope" : undefined,
                     }),
                 }),
                 ServerSettingsService.layerTest(),
@@ -727,7 +727,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
               Layer.succeed(AgentScope, {
                 ...AgentScope.defaultValue(),
                 wrap: ({ command, args }) =>
-                  Effect.succeed({ command, args, unit: "aide-claude-test.scope" }),
+                  Effect.succeed({ command, args, unit: "platy-claude-test.scope" }),
                 stop: (unit) => Deferred.succeed(stopped, unit).pipe(Effect.asVoid),
               }),
             ),
@@ -737,7 +737,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
       yield* Effect.promise(() => leftoverStarted);
       yield* session.close;
       yield* Effect.promise(() => leftoverStopped);
-      assert.strictEqual(yield* Deferred.await(stopped), "aide-claude-test.scope");
+      assert.strictEqual(yield* Deferred.await(stopped), "platy-claude-test.scope");
     }),
   );
 
@@ -756,7 +756,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
                 Layer.succeed(AgentScope, {
                   ...AgentScope.defaultValue(),
                   wrap: ({ command, args }) =>
-                    Effect.succeed({ command, args, unit: "aide-claude.scope" }),
+                    Effect.succeed({ command, args, unit: "platy-claude.scope" }),
                   stop: (_unit, options) =>
                     Deferred.succeed(stopped, options?.sigkill).pipe(Effect.asVoid),
                 }),
@@ -924,7 +924,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
 
   it.effect("spares LaunchServices .app bundles but still stops other marked macOS jobs", () =>
     Effect.gen(function* () {
-      const marker = "AIDE_CLAUDE_CLI=cli-test-id";
+      const marker = "PLATY_CLAUDE_CLI=cli-test-id";
       const rows = [
         processRow(4728, 1, 10),
         processRow(4729, 4728, 11),

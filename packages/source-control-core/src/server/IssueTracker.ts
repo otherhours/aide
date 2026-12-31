@@ -26,7 +26,7 @@ import {
   type IssueViewerPermissions,
   type StandaloneIssueTrackerDescriptor,
   IssueTrackerKind as IssueTrackerKindSchema,
-} from "@aide/contracts/issue";
+} from "@platy/contracts/issue";
 import type { IssueLink } from "../shared/definition.ts";
 
 /**

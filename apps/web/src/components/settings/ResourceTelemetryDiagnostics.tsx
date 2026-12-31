@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { isStaleProcessSignalMessage } from "@aide/client-runtime/process-signal";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { isStaleProcessSignalMessage } from "@platy/client-runtime/process-signal";
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { AuthEnvironmentMaintainScope } from "@aide/contracts/auth";
-import type { BackgroundBooleanState } from "@aide/contracts/background";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthEnvironmentMaintainScope } from "@platy/contracts/auth";
+import type { BackgroundBooleanState } from "@platy/contracts/background";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type {
   ResourceAttributionEntry,
   ResourceTelemetryAggregate,
@@ -14,8 +14,8 @@ import type {
   ResourceTelemetryProcessSummary,
   ResourceTelemetrySourceHealth,
   ResourceTelemetrySourceStatus,
-} from "@aide/contracts/resourceTelemetry";
-import type { ServerProcessSignal } from "@aide/contracts/server";
+} from "@platy/contracts/resourceTelemetry";
+import type { ServerProcessSignal } from "@platy/contracts/server";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
   ActivityIcon,
@@ -36,7 +36,7 @@ import { useContext, useRef, useState, type ReactNode } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { mSource, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
 
@@ -112,8 +112,8 @@ function categoryLabel(
       return resolve(msg("Electron utility"));
     case "resource-monitor":
       return resolve(msg("Monitor"));
-    case "unknown-aide":
-      return resolve(msg("aide process"));
+    case "unknown-platy":
+      return resolve(msg("platy process"));
   }
 }
 
@@ -924,7 +924,7 @@ function ResourceTelemetryDiagnosticsBody({
   const signalingKeysRef = useRef<ReadonlySet<string>>(new Set());
   const [isRetrying, setIsRetrying] = useState(false);
   const snapshot = telemetry.data;
-  const allAide = snapshot?.groups.allAide;
+  const allPlaty = snapshot?.groups.allPlaty;
 
   const signalProcess = async (process: ResourceTelemetryProcess, signal: ServerProcessSignal) => {
     const targetEnvironmentId = environmentId;
@@ -993,7 +993,7 @@ function ResourceTelemetryDiagnosticsBody({
           toastManager.add({
             type: "info",
             title: gt`Process already exited`,
-            description: gt`The process is not a child of the aide Server. It might already have exited.`,
+            description: gt`The process is not a child of the platy Server. It might already have exited.`,
           });
           return;
         }
@@ -1104,7 +1104,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="flex flex-col gap-3 border-b border-border/60 bg-linear-to-r from-muted/45 via-muted/20 to-transparent px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div>
               <div className="text-3xs font-semibold uppercase tracking-widest text-muted-foreground/70">
-                <T>aide system footprint</T>
+                <T>platy system footprint</T>
               </div>
               <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground">
                 <T>
@@ -1131,40 +1131,40 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<CpuIcon className="size-3.5" />}
               label={gt`Current CPU`}
-              value={allAide ? `${formatCpuPercent(allAide.currentCpuPercent)}%` : "..."}
+              value={allPlaty ? `${formatCpuPercent(allPlaty.currentCpuPercent)}%` : "..."}
               detail={
-                allAide
-                  ? gt`${{ time: formatCpuTime(allAide.cpuTimeMs / 1_000, messages) }} observed CPU time`
+                allPlaty
+                  ? gt`${{ time: formatCpuTime(allPlaty.cpuTimeMs / 1_000, messages) }} observed CPU time`
                   : undefined
               }
             />
             <IconStat
               icon={<MemoryStickIcon className="size-3.5" />}
               label={gt`Resident memory`}
-              value={allAide ? formatBytes(allAide.currentRssBytes) : "..."}
+              value={allPlaty ? formatBytes(allPlaty.currentRssBytes) : "..."}
               detail={
-                allAide
-                  ? gt`${{ bytes: formatBytes(allAide.peakRssBytes) }} combined process peaks`
+                allPlaty
+                  ? gt`${{ bytes: formatBytes(allPlaty.peakRssBytes) }} combined process peaks`
                   : undefined
               }
             />
             <IconStat
               icon={<ActivityIcon className="size-3.5" />}
               label={gt`Process count`}
-              value={allAide ? String(allAide.processCount) : "..."}
+              value={allPlaty ? String(allPlaty.processCount) : "..."}
               detail={
-                allAide
+                allPlaty
                   ? gt`${plural(
-                      { processStarts: allAide.processStarts },
+                      { processStarts: allPlaty.processStarts },
                       {
-                        one: part`${{ processStarts: allAide.processStarts }} start`,
-                        other: part`${{ processStarts: allAide.processStarts }} starts`,
+                        one: part`${{ processStarts: allPlaty.processStarts }} start`,
+                        other: part`${{ processStarts: allPlaty.processStarts }} starts`,
                       },
                     )} · ${plural(
-                      { processExits: allAide.processExits },
+                      { processExits: allPlaty.processExits },
                       {
-                        one: part`${{ processExits: allAide.processExits }} exit`,
-                        other: part`${{ processExits: allAide.processExits }} exits`,
+                        one: part`${{ processExits: allPlaty.processExits }} exit`,
+                        other: part`${{ processExits: allPlaty.processExits }} exits`,
                       },
                     )}`
                   : undefined
@@ -1173,22 +1173,22 @@ function ResourceTelemetryDiagnosticsBody({
             <IconStat
               icon={<HardDriveIcon className="size-3.5" />}
               label={gt`Read throughput`}
-              value={allAide ? formatRate(allAide.ioReadBytesPerSecond) : "..."}
+              value={allPlaty ? formatRate(allPlaty.ioReadBytesPerSecond) : "..."}
               detail={
-                allAide ? gt`${{ bytes: formatBytes(allAide.ioReadBytes) }} observed` : undefined
+                allPlaty ? gt`${{ bytes: formatBytes(allPlaty.ioReadBytes) }} observed` : undefined
               }
             />
             <IconStat
               icon={<DatabaseIcon className="size-3.5" />}
               label={gt`Write throughput`}
-              value={allAide ? formatRate(allAide.ioWriteBytesPerSecond) : "..."}
+              value={allPlaty ? formatRate(allPlaty.ioWriteBytesPerSecond) : "..."}
               detail={
-                allAide ? gt`${{ bytes: formatBytes(allAide.ioWriteBytes) }} observed` : undefined
+                allPlaty ? gt`${{ bytes: formatBytes(allPlaty.ioWriteBytes) }} observed` : undefined
               }
               tone={
-                allAide && allAide.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
+                allPlaty && allPlaty.ioWriteBytesPerSecond >= 10 * 1_024 * 1_024
                   ? "danger"
-                  : allAide && allAide.ioWriteBytesPerSecond >= 1_024 * 1_024
+                  : allPlaty && allPlaty.ioWriteBytesPerSecond >= 1_024 * 1_024
                     ? "warning"
                     : "default"
               }
@@ -1445,7 +1445,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="bg-muted/15 px-4 py-3 text-2xs leading-relaxed text-muted-foreground sm:px-5">
             <T>
               Native counters identify which process is reading or writing. These application-level
-              counters identify known aide operations so process spikes can be correlated with
+              counters identify known platy operations so process spikes can be correlated with
               specific persistence and logging paths.
             </T>
           </div>

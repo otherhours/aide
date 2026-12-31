@@ -104,7 +104,7 @@ describe("nonInterferingTracer", () => {
 const testRelay = (consent?: RelayTracingConsent) =>
   layer(
     { tracesUrl: "https://traces.example.com", tracesDataset: "relay", tracesToken: "token" },
-    { serviceName: "aide-test", runtime: "node", serviceInstanceId: "id", client: "test" },
+    { serviceName: "platy-test", runtime: "node", serviceInstanceId: "id", client: "test" },
     consent === undefined ? undefined : { consent },
   );
 

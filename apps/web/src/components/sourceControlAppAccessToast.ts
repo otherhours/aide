@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { appSignInTargetForRemote } from "@aide/client-runtime/source-control-clients";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { appSignInTargetForRemote } from "@platy/client-runtime/source-control-clients";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
 import { getMessages, msg } from "gt-react";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";

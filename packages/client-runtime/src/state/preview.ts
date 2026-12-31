@@ -1,7 +1,7 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { HtmlPreviewColor } from "@aide/contracts/preview";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { HtmlRenderTheme } from "@aide/shared/htmlRender";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { HtmlPreviewColor } from "@platy/contracts/preview";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import type { HtmlRenderTheme } from "@platy/shared/htmlRender";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Atom from "effect/reactivity/Atom";

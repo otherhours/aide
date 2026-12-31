@@ -9,8 +9,8 @@ import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { decodeJsonResult } from "@platy/shared/schemaJson";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 export class BootstrapFdStatError extends Schema.TaggedError<BootstrapFdStatError>()(
   "BootstrapFdStatError",

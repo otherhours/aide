@@ -1,4 +1,4 @@
-import { RelayApi } from "@aide/contracts/relay";
+import { RelayApi } from "@platy/contracts/relay";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";

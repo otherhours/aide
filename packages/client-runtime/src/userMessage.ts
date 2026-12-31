@@ -1,30 +1,30 @@
-import { ScheduledTaskId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment, ChatFileAttachment } from "@aide/contracts/chatAttachment";
+import { ScheduledTaskId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment, ChatFileAttachment } from "@platy/contracts/chatAttachment";
 import type {
   ComposerContextRecord,
   GuestMessageAttribution,
   OrchestrationMessageContext,
   ReviewCommentContextRecord,
-} from "@aide/contracts/composerContext";
+} from "@platy/contracts/composerContext";
 import type {
   OrchestrationV2Actor,
   OrchestrationV2CreationSource,
   OrchestrationV2IdleCompaction,
   OrchestrationV2TurnItem,
   OrchestrationV2UserMessageInputIntent,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   collectComposerContextReferences,
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@aide/shared/composerContextReferences";
-import { filePreviewKind } from "@aide/shared/filePreview";
-import { imageMimeType } from "@aide/shared/image";
-import { isFileQuoteReviewComment } from "@aide/shared/reviewCommentFormat";
-import { videoMimeType } from "@aide/shared/video";
+} from "@platy/shared/composerContextReferences";
+import { filePreviewKind } from "@platy/shared/filePreview";
+import { imageMimeType } from "@platy/shared/image";
+import { isFileQuoteReviewComment } from "@platy/shared/reviewCommentFormat";
+import { videoMimeType } from "@platy/shared/video";
 import { msg } from "gt-i18n";
 
-/** The working row while aide's own compaction runs. */
+/** The working row while platy's own compaction runs. */
 export const IDLE_COMPACTING_LABELS = {
   beforeCacheExpires: msg("Compacting before the cache expires…"),
   onReturn: msg("Compacting…"),
@@ -121,7 +121,7 @@ export function resolveUserMessagePresentation(message: {
   readonly context?: { readonly guest?: GuestMessageAttribution | undefined } | undefined;
 }): {
   readonly text: string;
-  readonly attribution: "automation" | "agent" | "aide" | "guest" | null;
+  readonly attribution: "automation" | "agent" | "platy" | "guest" | null;
   readonly scheduledTaskId: ScheduledTaskId | undefined;
   /** Set when `attribution` is "guest". */
   readonly guestName?: string;
@@ -164,7 +164,7 @@ export function resolveUserMessagePresentation(message: {
     // The agent needs words to start a turn; people sent only the attachments.
     text: isAttachmentOnlyBootstrapPrompt(message.text) ? "" : message.text,
     attribution:
-      message.createdBy !== "agent" ? null : message.creationSource === "server" ? "aide" : "agent",
+      message.createdBy !== "agent" ? null : message.creationSource === "server" ? "platy" : "agent",
     scheduledTaskId: undefined,
   };
 }

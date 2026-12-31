@@ -1,88 +1,88 @@
-# Install aide
+# Install platy
 
-aide runs coding agents on your computer (or server) and lets you control them from the desktop app, web app, or mobile app. Install aide on the machine where your agents will run first.
+platy runs coding agents on your computer (or server) and lets you control them from the desktop app, web app, or mobile app. Install platy on the machine where your agents will run first.
 
 ## Requirements
 
-You need at least one installed, authenticated coding agent (provider) before starting a thread. You can launch aide first and set up providers from the [Welcome page](./welcome-page.md) or **Settings → Providers**.
+You need at least one installed, authenticated coding agent (provider) before starting a thread. You can launch platy first and set up providers from the [Welcome page](./welcome-page.md) or **Settings → Providers**.
 
 ## Command line
 
-Install the `aide` command to `~/.local/bin`:
+Install the `platy` command to `~/.local/bin`:
 
 ```bash
 # macOS / Linux
-curl -fsSL https://github.com/otherhours/aide | sh
+curl -fsSL https://github.com/otherhours/platy | sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://github.com/otherhours/aide | iex
+irm https://github.com/otherhours/platy | iex
 ```
 
-Set `AIDE_CHANNEL=nightly` for nightly builds or `AIDE_VERSION=<ver>` to pin a version. On macOS and Linux, if the desktop app already set up a newer `aide`, the script keeps it unless you set one of these. To try once without installing, run `npx aide@latest` (requires Node.js; always runs the latest stable release).
+Set `PLATY_CHANNEL=nightly` for nightly builds or `PLATY_VERSION=<ver>` to pin a version. On macOS and Linux, if the desktop app already set up a newer `platy`, the script keeps it unless you set one of these. To try once without installing, run `npx platy@latest` (requires Node.js; always runs the latest stable release).
 
 | Task                          | Command                                                                   |
 | ----------------------------- | ------------------------------------------------------------------------- |
-| Start server and open web app | `aide` (or `aide ./my-project`)                                           |
-| Start server without browser  | `aide serve`                                                              |
-| Set up remote access          | `aide up` ([Remote access](./remote-access.md))                           |
-| Run in the background         | `aide service install` ([Background service](./background-service.md))    |
-| Update                        | `aide update`                                                             |
-| Reclaim database space        | `aide doctor` ([Details](./background-service.md#reclaim-database-space)) |
-| Uninstall                     | `aide uninstall`                                                          |
+| Start server and open web app | `platy` (or `platy ./my-project`)                                           |
+| Start server without browser  | `platy serve`                                                              |
+| Set up remote access          | `platy up` ([Remote access](./remote-access.md))                           |
+| Run in the background         | `platy service install` ([Background service](./background-service.md))    |
+| Update                        | `platy update`                                                             |
+| Reclaim database space        | `platy doctor` ([Details](./background-service.md#reclaim-database-space)) |
+| Uninstall                     | `platy uninstall`                                                          |
 
-If `aide` reports a server is already running, connect with `aide pair` or pass a separate `--base-dir`. Run `aide --help` for all commands.
+If `platy` reports a server is already running, connect with `platy pair` or pass a separate `--base-dir`. Run `platy --help` for all commands.
 
 ### Intel Macs
 
-There is no standalone `aide` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/otherhours/aide/blob/main/docs/operations/00_development.md#first-checkout)):
+There is no standalone `platy` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/otherhours/platy/blob/main/docs/operations/00_development.md#first-checkout)):
 
 ```bash
-git clone https://github.com/otherhours/aide
-cd aide && vp i && vp run build:desktop
+git clone https://github.com/otherhours/platy
+cd platy && vp i && vp run build:desktop
 node apps/server/dist/bin.mjs
 ```
 
 ## Desktop app
 
-Choose your installer on the [download page](https://github.com/otherhours/aide/releases) or install via a package manager:
+Choose your installer on the [download page](https://github.com/otherhours/platy/releases) or install via a package manager:
 
 | Platform                | Command                                                         |
 | ----------------------- | --------------------------------------------------------------- |
-| macOS                   | `brew install --cask aide-code`                                 |
-| Windows                 | `winget install otherhours.aide` or `scoop install extras/aide` |
-| Debian / Ubuntu         | `sudo apt install ./aide-*.deb`                                 |
-| Arch Linux              | `yay -S aide-bin` (or `yay -S aide-nightly-bin`)                |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#aide`      |
+| macOS                   | `brew install --cask platy-code`                                 |
+| Windows                 | `winget install otherhours.platy` or `scoop install extras/platy` |
+| Debian / Ubuntu         | `sudo apt install ./platy-*.deb`                                 |
+| Arch Linux              | `yay -S platy-bin` (or `yay -S platy-nightly-bin`)                |
+| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#platy`      |
 
 If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
-- **Ubuntu and Debian**: Install the `.deb` package. aide asks for your password when it installs an update.
-- **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./aide-*.AppImage && ./aide-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
+- **Ubuntu and Debian**: Install the `.deb` package. platy asks for your password when it installs an update.
+- **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./platy-*.AppImage && ./platy-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
 - **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
-- **NixOS / Home Manager**: Add `pkgs.aide` to `environment.systemPackages` or `home.packages` (`aide-desktop` launches the app; `aide` is included). Update via Nix rather than the in-app updater.
+- **NixOS / Home Manager**: Add `pkgs.platy` to `environment.systemPackages` or `home.packages` (`platy-desktop` launches the app; `platy` is included). Update via Nix rather than the in-app updater.
 
-### The `aide` command
+### The `platy` command
 
-The desktop app bundles `aide` and sets it up on first launch (manage anytime under **Settings → About → aide command**). Use **Add to PATH** if needed, then open a new terminal.
+The desktop app bundles `platy` and sets it up on first launch (manage anytime under **Settings → About → platy command**). Use **Add to PATH** if needed, then open a new terminal.
 
-- **Open a folder in the running desktop app**: Run `aide app` (or `aide app ../my-project`) from a terminal, or drag folders from your file manager onto the desktop sidebar.
+- **Open a folder in the running desktop app**: Run `platy app` (or `platy app ../my-project`) from a terminal, or drag folders from your file manager onto the desktop sidebar.
 
 ### Windows Subsystem for Linux
 
-Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). aide manages its own server runtime inside WSL automatically. With **WSL only** on, the `aide` command installs inside that distro, where it uses the same server and data as the app.
+Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). platy manages its own server runtime inside WSL automatically. With **WSL only** on, the `platy` command installs inside that distro, where it uses the same server and data as the app.
 
 ## Mobile app
 
-Install from the [App Store](https://github.com/otherhours/aide) or [Google Play](https://github.com/otherhours/aide) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
+Install from the [App Store](https://github.com/otherhours/platy) or [Google Play](https://github.com/otherhours/platy) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
 
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/otherhours/aide/releases?q=android-beta-).
+- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/otherhours/platy/releases?q=android-beta-).
 - If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
 
 ## Providers
 
-Open **Settings → Providers**, select the environment, and enable the providers you use. Installation and sign-in always happen on the **environment's machine**. The mobile app lists each account once for all your environments: tap one, then an environment, to turn it on, sign in, or change its settings and environment variables. **Add provider** adds another account or provider to the environments you choose. If Codex, Claude or Antigravity is missing on an environment, you can install it there as you sign in. The same page updates a provider that is behind, or shows the command to run when aide can't update that installation.
+Open **Settings → Providers**, select the environment, and enable the providers you use. Installation and sign-in always happen on the **environment's machine**. The mobile app lists each account once for all your environments: tap one, then an environment, to turn it on, sign in, or change its settings and environment variables. **Add provider** adds another account or provider to the environments you choose. If Codex, Claude or Antigravity is missing on an environment, you can install it there as you sign in. The same page updates a provider that is behind, or shows the command to run when platy can't update that installation.
 
 | Provider           | Install and authenticate                                                                                                                | Guide                                     |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
@@ -104,30 +104,30 @@ Open **Settings → Providers**, select the environment, and enable the provider
 
 ### Provider check timeouts
 
-If a working CLI times out during aide's readiness check, increase its probe deadline (in milliseconds) in the server's environment (or systemd override / `service.env`) and restart:
+If a working CLI times out during platy's readiness check, increase its probe deadline (in milliseconds) in the server's environment (or systemd override / `service.env`) and restart:
 
 ```bash
-AIDE_CODEX_PROBE_TIMEOUT_MS=60000 AIDE_CLAUDE_PROBE_TIMEOUT_MS=60000 aide serve
+PLATY_CODEX_PROBE_TIMEOUT_MS=60000 PLATY_CLAUDE_PROBE_TIMEOUT_MS=60000 platy serve
 ```
 
 | Provider       | Environment variable                 |
 | -------------- | ------------------------------------ |
-| Codex          | `AIDE_CODEX_PROBE_TIMEOUT_MS`        |
-| Claude         | `AIDE_CLAUDE_PROBE_TIMEOUT_MS`       |
-| Grok Build     | `AIDE_CURSOR_PROBE_TIMEOUT_MS`       |
-| Antigravity    | `AIDE_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
-| Kiro           | `AIDE_KIRO_PROBE_TIMEOUT_MS`         |
-| fx             | `AIDE_FX_PROBE_TIMEOUT_MS`           |
-| Pi             | `AIDE_PI_PROBE_TIMEOUT_MS`           |
-| Muse Code      | `AIDE_MUSE_PROBE_TIMEOUT_MS`         |
-| OpenCode       | `AIDE_OPENCODE_PROBE_TIMEOUT_MS`     |
-| GitHub Copilot | `AIDE_COPILOT_PROBE_TIMEOUT_MS`      |
-| ACP Registry   | `AIDE_ACP_REGISTRY_PROBE_TIMEOUT_MS` |
+| Codex          | `PLATY_CODEX_PROBE_TIMEOUT_MS`        |
+| Claude         | `PLATY_CLAUDE_PROBE_TIMEOUT_MS`       |
+| Grok Build     | `PLATY_CURSOR_PROBE_TIMEOUT_MS`       |
+| Antigravity    | `PLATY_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
+| Kiro           | `PLATY_KIRO_PROBE_TIMEOUT_MS`         |
+| fx             | `PLATY_FX_PROBE_TIMEOUT_MS`           |
+| Pi             | `PLATY_PI_PROBE_TIMEOUT_MS`           |
+| Muse Code      | `PLATY_MUSE_PROBE_TIMEOUT_MS`         |
+| OpenCode       | `PLATY_OPENCODE_PROBE_TIMEOUT_MS`     |
+| GitHub Copilot | `PLATY_COPILOT_PROBE_TIMEOUT_MS`      |
+| ACP Registry   | `PLATY_ACP_REGISTRY_PROBE_TIMEOUT_MS` |
 
 ## Next steps
 
-- [User guide index](./README.md): overview of how aide works.
+- [User guide index](./README.md): overview of how platy works.
 - [Working with threads](./thread-sidebar.md): start tasks and organize parallel work.
 - [Permission modes](./permission-modes.md): control when agents ask before acting.
 - [Remote access](./remote-access.md): connect from another device.
-- [Updating aide](./updating.md): keep apps, servers, and providers up to date.
+- [Updating platy](./updating.md): keep apps, servers, and providers up to date.

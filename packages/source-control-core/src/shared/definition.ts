@@ -1,22 +1,22 @@
-import { TrimmedNonEmptyString, TrimmedString } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import { TrimmedNonEmptyString, TrimmedString } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
 import type {
   PullRequestAction,
   PullRequestActor,
   PullRequestReviewVerdict,
-} from "@aide/contracts/pullRequest";
-import { secretSetting } from "@aide/contracts/settings";
-import { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
+} from "@platy/contracts/pullRequest";
+import { secretSetting } from "@platy/contracts/settings";
+import { SettingsSecretValue } from "@platy/contracts/settingsSecretValue";
 import {
   SourceControlProviderKind,
   type SourceControlProviderInfo,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import {
   canonicalRepositoryPath,
   normalizeGitRemoteUrl,
   parseGitRemoteRepository,
-} from "@aide/shared/git";
-import { userlessScpRemoteHost } from "@aide/shared/sourceControl";
+} from "@platy/shared/git";
+import { userlessScpRemoteHost } from "@platy/shared/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";
@@ -343,7 +343,7 @@ export interface SourceControlDefinition {
   readonly checkoutCommand: (changeRequest: ChangeRequestCheckoutInput) => string | null;
   /**
    * Matches a shell command that merges or closes a change request with this host's CLI, which
-   * sends aide no notification of its own. Absent for a host with no such CLI.
+   * sends platy no notification of its own. Absent for a host with no such CLI.
    */
   readonly changeRequestCloseCommand?: RegExp;
   /**
@@ -358,7 +358,7 @@ export interface SourceControlDefinition {
   /**
    * The references this host's own renderer links in plain text, such as `#12` or a commit SHA,
    * resolved against `repositoryUrl`, in the order they appear. Absent for a host whose grammar
-   * aide does not apply.
+   * platy does not apply.
    */
   readonly referenceAutolinks?: {
     (text: string, repositoryUrl: string): ReadonlyArray<ReferenceAutolink>;
@@ -756,7 +756,7 @@ export interface SourceControlDefinitionRegistry {
   readonly findByPublicHost: (hostname: string) => SourceControlDefinition | undefined;
   /**
    * The host whose `publicHost` is `hostname` or a parent domain of it, such as GitHub for
-   * `gist.github.com`: which host a link is on, not one aide can read from.
+   * `gist.github.com`: which host a link is on, not one platy can read from.
    */
   readonly findByPublicDomain: (hostname: string) => SourceControlDefinition | undefined;
   /** The first host, in registry order, that reads `url` as one of its change requests. */
