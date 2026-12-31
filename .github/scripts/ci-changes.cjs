@@ -10,6 +10,8 @@ const INERT = [
   /^\.(agents|cursor|vscode|devcontainer|macroscope|repos)\//,
   /^[^/]+\.md$/,
   /^LICENSE$/,
+  /^osv-scanner\.toml$/,
+  /^\.github\/workflows\/osv-scanner\.yml$/,
 ];
 
 // Shared test setup affects every package.
