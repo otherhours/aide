@@ -43,14 +43,6 @@ jobs:
           SPARSE_PATTERNS: |
             /*
             !/.repos/
-            !/apps/mobile/*
-            /apps/mobile/package.json
-            /apps/mobile/deps/
-            !/apps/mobile-nitro/*
-            /apps/mobile-nitro/package.json
-            /apps/mobile-nitro/Modules/
-            !/apps/mobile-nitro/Modules/*/*
-            /apps/mobile-nitro/Modules/*/package.json
             !/apps/docs/*
             /apps/docs/package.json
             !/assets/nightly/
@@ -150,14 +142,6 @@ jobs:
           SPARSE_PATTERNS: |
             /*
             !/.repos/
-            !/apps/mobile/*
-            /apps/mobile/package.json
-            /apps/mobile/deps/
-            !/apps/mobile-nitro/*
-            /apps/mobile-nitro/package.json
-            /apps/mobile-nitro/Modules/
-            !/apps/mobile-nitro/Modules/*/*
-            /apps/mobile-nitro/Modules/*/package.json
             !/apps/docs/*
             /apps/docs/package.json
             !/assets/nightly/

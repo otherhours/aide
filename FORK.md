@@ -18,7 +18,7 @@ These rules override conflicting upstream defaults in `AGENTS.md` and internal d
 
 ## Scope & Parity
 
-- **Ignore mobile and client parity rules:** Disregard parity requirements from `AGENTS.md` and `docs/internals/18_client-parity.md`. Desktop and web local-only changes do NOT need `apps/mobile` or `apps/mobile-nitro` parity.
+- **Web and desktop only:** Both native mobile apps (`apps/mobile` and `apps/mobile-nitro`) have been removed. Disregard any leftover mobile parity notes.
 - **Keep unused provider adapters on disk:** Keep unused `packages/provider-*` adapter files intact on disk and hide them in the UI only, so cherry-picking upstream fixes for Codex, Claude Code, Antigravity (`agy`), and OpenCode stays trivial.
 
 ## Privacy, Security & Defaults

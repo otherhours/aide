@@ -1,9 +1,0 @@
-{
-  "name": "@aide/mobile-highlights-native",
-  "version": "0.0.0",
-  "private": true,
-  "types": "./src/AideHighlights.nitro.ts",
-  "peerDependencies": {
-    "react-native-nitro-modules": "*"
-  }
-}
