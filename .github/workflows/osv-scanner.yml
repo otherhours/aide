@@ -1,0 +1,40 @@
+name: OSV-Scanner
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - pnpm-lock.yaml
+      - native/resource-monitor/Cargo.lock
+      - native/kde-snap-shot/Cargo.lock
+      - native/hyprland-snap-shot/Cargo.lock
+      - .github/workflows/osv-scanner.yml
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+concurrency:
+  group: osv-scanner-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Scan Lockfiles
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@b063649de1d90608953d3544d68935524358a428 # v2.8.1
+    with:
+      runs-on: ubuntu-24.04
+      # Target explicit lockfiles to avoid scanning orphaned gitlinks under .repos/.
+      scan-args: |-
+        --lockfile=./pnpm-lock.yaml
+        --lockfile=./native/resource-monitor/Cargo.lock
+        --lockfile=./native/kde-snap-shot/Cargo.lock
+        --lockfile=./native/hyprland-snap-shot/Cargo.lock
+      # Upload baseline findings to Security > Code scanning without blocking main immediately.
+      fail-on-vuln: false
+      upload-sarif: true
