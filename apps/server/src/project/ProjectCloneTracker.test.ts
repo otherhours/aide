@@ -1,11 +1,11 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ProjectCloneSnapshot } from "@aide/contracts/projectClone";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ProjectCloneSnapshot } from "@diffy/contracts/projectClone";
 import {
   type SourceControlCloneProtocol,
   SourceControlProviderKind,
   SourceControlRepositoryError,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -21,10 +21,10 @@ import { ProjectConflictError } from "./ProjectService.ts";
 const projectId = ProjectId.make("project-1");
 const startInput = {
   projectId,
-  title: "aide",
+  title: "diffy",
   createdAt: "2026-01-01T00:00:00.000Z",
-  remoteUrl: "git@github.com:octocat/aide.git",
-  destinationPath: "/workspace/aide",
+  remoteUrl: "git@github.com:octocat/diffy.git",
+  destinationPath: "/workspace/diffy",
 };
 
 function makeRepositoryService(
@@ -126,8 +126,8 @@ describe("ProjectCloneTracker", () => {
       );
 
       const result = yield* tracker.start(startInput, harness.hooks);
-      expect(result.cwd).toBe("/workspace/aide");
-      expect(harness.created).toEqual([{ projectId, workspaceRoot: "/workspace/aide" }]);
+      expect(result.cwd).toBe("/workspace/diffy");
+      expect(harness.created).toEqual([{ projectId, workspaceRoot: "/workspace/diffy" }]);
 
       yield* Deferred.await(progressed);
       const running = yield* tracker.get(projectId);
@@ -172,7 +172,7 @@ describe("ProjectCloneTracker", () => {
       expect(failed).toMatchObject({ phase: "failed", error: "fatal: repository not found" });
 
       expect(yield* tracker.retry(projectId)).toBe(true);
-      expect(harness.discarded).toEqual(["/workspace/aide"]);
+      expect(harness.discarded).toEqual(["/workspace/diffy"]);
       expect((yield* awaitPhase(tracker, projectId, "done")).phase).toBe("done");
       expect(protocols).toEqual(["ssh", "ssh"]);
     }).pipe(Effect.provide(harness.layer));
@@ -207,7 +207,7 @@ describe("ProjectCloneTracker", () => {
 
       expect(yield* tracker.cancel(projectId)).toBe(true);
       expect((yield* tracker.get(projectId))?.phase).toBe("cancelled");
-      expect(harness.discarded).toEqual(["/workspace/aide"]);
+      expect(harness.discarded).toEqual(["/workspace/diffy"]);
       expect(yield* tracker.cancel(projectId)).toBe(false);
       expect(yield* tracker.retry(projectId)).toBe(true);
     }).pipe(Effect.provide(harness.layer));
@@ -250,8 +250,8 @@ describe("ProjectCloneTracker", () => {
       prepare: (input) =>
         Effect.succeed({
           destinationPath: input.destinationPath,
-          remoteUrl: "https://github.com/octocat/aide.git",
-          cloneUrl: "https://user:s3cret@github.com/octocat/aide.git",
+          remoteUrl: "https://github.com/octocat/diffy.git",
+          cloneUrl: "https://user:s3cret@github.com/octocat/diffy.git",
           repository: null,
         }),
       clone: (input) =>
@@ -264,8 +264,8 @@ describe("ProjectCloneTracker", () => {
       const tracker = yield* ProjectCloneTracker.ProjectCloneTracker;
       const result = yield* tracker.start(startInput, harness.hooks);
       yield* awaitPhase(tracker, projectId, "done");
-      expect(result.remoteUrl).toBe("https://github.com/octocat/aide.git");
-      expect(cloneUrls).toEqual(["https://user:s3cret@github.com/octocat/aide.git"]);
+      expect(result.remoteUrl).toBe("https://github.com/octocat/diffy.git");
+      expect(cloneUrls).toEqual(["https://user:s3cret@github.com/octocat/diffy.git"]);
     }).pipe(Effect.provide(harness.layer));
   });
 
@@ -278,7 +278,7 @@ describe("ProjectCloneTracker", () => {
       yield* Deferred.await(hanging.started);
       yield* tracker.discard(projectId);
       expect(yield* tracker.get(projectId)).toBeNull();
-      expect(harness.discarded).toEqual(["/workspace/aide"]);
+      expect(harness.discarded).toEqual(["/workspace/diffy"]);
     }).pipe(Effect.provide(harness.layer));
   });
 

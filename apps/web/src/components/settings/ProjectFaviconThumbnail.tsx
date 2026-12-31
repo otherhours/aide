@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { type ReactNode, useState } from "react";
 
 import { useAssetUrlState } from "~/assets/assetUrls";

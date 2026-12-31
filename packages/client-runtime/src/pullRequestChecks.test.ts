@@ -1,4 +1,4 @@
-import type { PullRequestCheck, PullRequestDetail } from "@aide/contracts/pullRequest";
+import type { PullRequestCheck, PullRequestDetail } from "@diffy/contracts/pullRequest";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolvePullRequestDetailChecks } from "./pullRequestChecks.ts";

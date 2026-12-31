@@ -1,12 +1,12 @@
 import { T, Var, msg, useGT, useMessages, type Msg } from "gt-react";
 import { textDirection } from "~/textDirection";
-import { runStopReasonLabel } from "@aide/client-runtime/contract-labels";
+import { runStopReasonLabel } from "@diffy/client-runtime/contract-labels";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { AgentElapsed } from "./AgentElapsed";
-import { projectedSubagentsToRuntime } from "@aide/client-runtime/state/subagentRuntime";
+import { projectedSubagentsToRuntime } from "@diffy/client-runtime/state/subagentRuntime";
 import { use, type ReactNode } from "react";
 import { useThreadShell, useProject } from "../../state/entities";
-import type { SideThreadOpenIntent } from "@aide/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@diffy/client-runtime/side-thread";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useLinkedThreadOpener } from "../../state/linkedThreadView";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
@@ -14,7 +14,7 @@ import { BACKGROUND_WORK_TOOLTIP } from "./threadDetailsPanelStyles";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
-import { scopeThreadRef, scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef, scopeProjectRef } from "@diffy/client-runtime/environment";
 import { environmentThreadDetails } from "../../state/threads";
 import {
   EMPTY_SERVER_PROVIDERS,
@@ -32,13 +32,13 @@ import {
   type HandoffEndpoints,
   type HandoffTimelineRun,
   resolveModelSwitchLabel,
-} from "@aide/client-runtime/handoff";
+} from "@diffy/client-runtime/handoff";
 import {
   formatSubagentDisplayTitle,
   subagentCardDetail,
-} from "@aide/client-runtime/state/subagent-display";
-import type { ThreadId, EnvironmentId, NodeId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/state/subagent-display";
+import type { ThreadId, EnvironmentId, NodeId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import type {
   OrchestrationV2ModelSwitch,
   OrchestrationV2Notification,
@@ -46,10 +46,10 @@ import type {
   OrchestrationV2TurnItem,
   OrchestrationV2RemoteTaskChild,
   OrchestrationV2Subagent,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, type ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { TimestampFormat } from "@aide/contracts/settings";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, type ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { TimestampFormat } from "@diffy/contracts/settings";
 import {
   BotIcon,
   CheckIcon,
@@ -82,9 +82,9 @@ import { TimelineSystemDivider } from "./TimelineSystemDivider";
 import { subagentResumedSince } from "./V2LifecycleRow.logic";
 import { Button, InlineButton } from "../ui/button";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { AideWordmark } from "../AideWordmark";
+import { DiffyWordmark } from "../DiffyWordmark";
 
-export type { HandoffTimelineRun } from "@aide/client-runtime/handoff";
+export type { HandoffTimelineRun } from "@diffy/client-runtime/handoff";
 
 export function V2LifecycleRow(props: {
   readonly item: OrchestrationV2TurnItem;
@@ -191,7 +191,7 @@ export function V2LifecycleRow(props: {
     return (
       <WorkLogRow
         data-v2-item-type={item.type}
-        icon={<AideWordmark className="size-4 text-icon-muted" aria-hidden />}
+        icon={<DiffyWordmark className="size-4 text-icon-muted" aria-hidden />}
         label={
           item.title ? (
             <T>

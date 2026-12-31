@@ -2,10 +2,10 @@ import {
   connectLoopbackRedirectUri,
   CONNECT_OAUTH_SCOPES,
   DEFAULT_HOSTED_APP_URL,
-} from "@aide/shared/connectAuth";
-import { clerkFrontendApiUrlFromPublishableKey } from "@aide/shared/relayAuth";
-import { isRelayTracingEnabled } from "@aide/shared/otelEnvironment";
-import { normalizeSecureRelayUrl } from "@aide/shared/relayUrl";
+} from "@diffy/shared/connectAuth";
+import { clerkFrontendApiUrlFromPublishableKey } from "@diffy/shared/relayAuth";
+import { isRelayTracingEnabled } from "@diffy/shared/otelEnvironment";
+import { normalizeSecureRelayUrl } from "@diffy/shared/relayUrl";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -20,10 +20,10 @@ import {
   readBuildTimeValue,
 } from "./hasCloudPublicConfig.ts";
 
-declare const __AIDE_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
-declare const __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: string | undefined;
-declare const __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: string | undefined;
-declare const __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: string | undefined;
+declare const __DIFFY_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
+declare const __DIFFY_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: string | undefined;
+declare const __DIFFY_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: string | undefined;
+declare const __DIFFY_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__: string | undefined;
 
 const CLOUD_CLI_OAUTH_LOOPBACK_PORT = 34338;
 const CLOUD_CLI_OAUTH_SCOPES = CONNECT_OAUTH_SCOPES;
@@ -54,19 +54,19 @@ function normalizeSecureUrl(value: string): string | null {
 
 const buildTimeRelayClientTracing = {
   tracesUrl: readBuildTimeValue(
-    typeof __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__ === "undefined"
+    typeof __DIFFY_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__ === "undefined"
       ? undefined
-      : __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__,
+      : __DIFFY_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__,
   ),
   tracesDataset: readBuildTimeValue(
-    typeof __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__ === "undefined"
+    typeof __DIFFY_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__ === "undefined"
       ? undefined
-      : __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__,
+      : __DIFFY_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__,
   ),
   tracesToken: readBuildTimeValue(
-    typeof __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__ === "undefined"
+    typeof __DIFFY_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__ === "undefined"
       ? undefined
-      : __AIDE_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__,
+      : __DIFFY_BUILD_RELAY_CLIENT_OTLP_TRACES_TOKEN__,
   ),
 } as const;
 
@@ -81,9 +81,9 @@ export function resolveRelayClientTracingConfig(
     return null;
   }
 
-  const tracesUrl = env.AIDE_RELAY_CLIENT_OTLP_TRACES_URL?.trim() || fallback.tracesUrl;
-  const tracesDataset = env.AIDE_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() || fallback.tracesDataset;
-  const tracesToken = env.AIDE_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() || fallback.tracesToken;
+  const tracesUrl = env.DIFFY_RELAY_CLIENT_OTLP_TRACES_URL?.trim() || fallback.tracesUrl;
+  const tracesDataset = env.DIFFY_RELAY_CLIENT_OTLP_TRACES_DATASET?.trim() || fallback.tracesDataset;
+  const tracesToken = env.DIFFY_RELAY_CLIENT_OTLP_TRACES_TOKEN?.trim() || fallback.tracesToken;
   const normalizedTracesUrl = normalizeSecureUrl(tracesUrl);
   return normalizedTracesUrl && tracesDataset && tracesToken
     ? { tracesUrl: normalizedTracesUrl, tracesDataset, tracesToken }
@@ -91,7 +91,7 @@ export function resolveRelayClientTracingConfig(
 }
 
 function makeRelayUrlConfig(fallback = buildTimeRelayUrl) {
-  const runtimeConfig = Config.NonEmptyString("AIDE_RELAY_URL");
+  const runtimeConfig = Config.NonEmptyString("DIFFY_RELAY_URL");
   return (fallback ? runtimeConfig.pipe(Config.withDefault(fallback)) : runtimeConfig).pipe(
     Config.mapEffect(validateRelayUrl),
   );
@@ -100,19 +100,19 @@ function makeRelayUrlConfig(fallback = buildTimeRelayUrl) {
 export const relayUrlConfig = makeRelayUrlConfig();
 
 export const hostedAppUrlConfig = makePublicValueConfig(
-  "AIDE_HOSTED_APP_URL",
+  "DIFFY_HOSTED_APP_URL",
   DEFAULT_HOSTED_APP_URL,
 ).pipe(Config.mapEffect(validateHostedAppUrl));
 
-const NIGHTLY_HOSTED_APP_URL = "https://aide.invalid";
+const NIGHTLY_HOSTED_APP_URL = "https://diffy.invalid";
 
 /**
  * Where agent sign-ins on the remote relay address are approved. A nightly build defaults to the
- * nightly hosted app, which ships the same approval page; aide.invalid serves stable.
+ * nightly hosted app, which ships the same approval page; diffy.invalid serves stable.
  */
 export const agentApprovalAppUrlConfig = makePublicValueConfig(
-  "AIDE_HOSTED_APP_URL",
-  typeof __AIDE_BUILD_CHANNEL__ !== "undefined" && __AIDE_BUILD_CHANNEL__ === "nightly"
+  "DIFFY_HOSTED_APP_URL",
+  typeof __DIFFY_BUILD_CHANNEL__ !== "undefined" && __DIFFY_BUILD_CHANNEL__ === "nightly"
     ? NIGHTLY_HOSTED_APP_URL
     : DEFAULT_HOSTED_APP_URL,
 ).pipe(Config.mapEffect(validateHostedAppUrl));
@@ -153,7 +153,7 @@ function makePublicValueConfig(name: string, fallback: string) {
 }
 
 export const clerkPublishableKeyConfig = makePublicValueConfig(
-  "AIDE_CLERK_PUBLISHABLE_KEY",
+  "DIFFY_CLERK_PUBLISHABLE_KEY",
   buildTimeClerkPublishableKey,
 );
 
@@ -175,11 +175,11 @@ export function makeCloudCliOAuthConfig({
 } = {}) {
   return Config.all({
     clerkPublishableKey: makePublicValueConfig(
-      "AIDE_CLERK_PUBLISHABLE_KEY",
+      "DIFFY_CLERK_PUBLISHABLE_KEY",
       clerkPublishableKeyFallback,
     ),
     clientId: makePublicValueConfig(
-      "AIDE_CLERK_CLI_OAUTH_CLIENT_ID",
+      "DIFFY_CLERK_CLI_OAUTH_CLIENT_ID",
       clerkCliOAuthClientIdFallback,
     ),
   }).pipe(

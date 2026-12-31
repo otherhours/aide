@@ -1,13 +1,13 @@
 import { expect } from "e2e";
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Moving the caret onto /mod leaves editing keys with the text",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Caret control", messages: ["Hello"] });
-    await aide.open(thread);
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Caret control", messages: ["Hello"] });
+    await diffy.open(thread);
     const composer = screen.getByRole("textbox");
 
     await composer.pressSequentially("/mod ab");

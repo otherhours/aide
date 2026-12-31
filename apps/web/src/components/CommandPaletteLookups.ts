@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
-import type { ClientSettings } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@diffy/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
+import type { ClientSettings } from "@diffy/contracts/settings";
 import * as Atom from "effect/reactivity/Atom";
 import { useGT, useMessages } from "gt-react";
 
@@ -11,7 +11,7 @@ import { useClientSettings } from "../hooks/useSettings";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@diffy/client-runtime/state/project-grouping";
 import { useProjects } from "../state/entities";
 import { usePrimaryEnvironmentId } from "../state/environments";
 import { environmentPresentations } from "../state/presentation";

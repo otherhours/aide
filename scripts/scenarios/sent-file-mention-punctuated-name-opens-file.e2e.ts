@@ -2,14 +2,14 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const FILE = "C#/Program.cs";
 
 test(
   "An @-mention of a file whose folder has # opens it after the message is sent",
   WEB,
-  async ({ aide, app, screen, browser }) => {
+  async ({ diffy, app, screen, browser }) => {
     // The editor renders in a shadow root that locators do not reach.
     const editorText = () =>
       browser.evaluate(() => {
@@ -20,9 +20,9 @@ test(
         return null;
       });
 
-    const project = await aide.project("demo", { [FILE]: "static void Main() {}\nProgram body\n" });
-    const thread = await aide.thread({ project, title: "Mention", messages: ["Show me around"] });
-    await aide.open(thread);
+    const project = await diffy.project("demo", { [FILE]: "static void Main() {}\nProgram body\n" });
+    const thread = await diffy.thread({ project, title: "Mention", messages: ["Show me around"] });
+    await diffy.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review @Program");

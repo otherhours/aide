@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ThreadContextRecord } from "@aide/contracts/composerContext";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ThreadContextRecord } from "@diffy/contracts/composerContext";
 import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
-import { collectInlineContextIds } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@diffy/client-runtime/composer-editor/inline-context-references";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";
 
 /** Compare user content, including edited image bytes, without treating upload metadata as an edit. */

@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { T, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon, TriangleAlertIcon } from "lucide-react";
 

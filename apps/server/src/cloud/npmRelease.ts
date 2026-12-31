@@ -2,9 +2,9 @@ import {
   ServerNpmReleaseError,
   ServerNpmReleaseInput,
   type ServerNpmRelease,
-} from "@aide/contracts/server";
-import { npmReleaseDatabaseMigration } from "@aide/shared/cliRelease";
-import { resolveCommandPath } from "@aide/shared/shell";
+} from "@diffy/contracts/server";
+import { npmReleaseDatabaseMigration } from "@diffy/shared/cliRelease";
+import { resolveCommandPath } from "@diffy/shared/shell";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -19,8 +19,8 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as ProcessRunner from "../processRunner.ts";
 
 const Version = Schema.String.check(Schema.isPattern(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/));
-const Manifest = Schema.Struct({ version: Version, aide: Schema.optionalKey(Schema.Unknown) });
-// npm prints a bare version string when the release has no `aide` field.
+const Manifest = Schema.Struct({ version: Version, diffy: Schema.optionalKey(Schema.Unknown) });
+// npm prints a bare version string when the release has no `diffy` field.
 const decodeManifest = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Union([Manifest, Schema.Tuple([Manifest]), Version])),
 );
@@ -36,7 +36,7 @@ export class NpmRelease extends Context.Service<
       input: ServerNpmReleaseInput,
     ) => Effect.Effect<ServerNpmRelease | null, ServerNpmReleaseError>;
   }
->()("aide/cloud/npmRelease") {}
+>()("diffy/cloud/npmRelease") {}
 
 function toRelease(spec: string, json: string) {
   const decoded = Option.getOrUndefined(decodeManifest(json));
@@ -64,7 +64,7 @@ export const make = Effect.fn("NpmRelease.make")(function* () {
       reason: "npm is not installed and the public npm registry could not be reached.",
     });
     const json = yield* Effect.gen(function* () {
-      const response = yield* http.get(`https://registry.npmjs.org/aide/${spec}`);
+      const response = yield* http.get(`https://registry.npmjs.org/diffy/${spec}`);
       if (response.status === 404) return Option.none<string>();
       if (response.status < 200 || response.status >= 300) return yield* unreachable;
       return Option.some(yield* response.text);
@@ -86,7 +86,7 @@ export const make = Effect.fn("NpmRelease.make")(function* () {
           runner.run({
             command: npmPath,
             // Named fields keep the output small; the full package document grows with every release.
-            args: ["view", "--global", "--json", `aide@${spec}`, "version", "aide"],
+            args: ["view", "--global", "--json", `diffy@${spec}`, "version", "diffy"],
             timeout: Duration.seconds(15),
             maxOutputBytes: 256 * 1024,
           }),
@@ -122,7 +122,7 @@ export const make = Effect.fn("NpmRelease.make")(function* () {
     get: Effect.fn("NpmRelease.get")(function* (input) {
       const { spec } = yield* decodeInput(input).pipe(
         Effect.mapError(
-          // oxlint-disable-next-line aide/require-error-cause -- RPC wire error with no cause field; the reason already names the invalid input
+          // oxlint-disable-next-line diffy/require-error-cause -- RPC wire error with no cause field; the reason already names the invalid input
           () => new ServerNpmReleaseError({ reason: "Invalid release version or track." }),
         ),
       );

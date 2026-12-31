@@ -2,11 +2,11 @@ import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import { TextGenerationError } from "@aide/contracts/git";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@aide/shared/git";
-import { extractJsonObject } from "@aide/shared/schemaJson";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
+import { TextGenerationError } from "@diffy/contracts/git";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@diffy/shared/git";
+import { extractJsonObject } from "@diffy/shared/schemaJson";
 
 import type { ProviderTextGeneration } from "./textGeneration.ts";
 import {

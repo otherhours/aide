@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@diffy/contracts/settings";
+import { applyServerSettingsPatch } from "@diffy/shared/serverSettings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it } from "vite-plus/test";
 

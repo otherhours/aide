@@ -1,6 +1,6 @@
-import { mapAtomCommandResult, type AtomCommandResult } from "@aide/client-runtime/state/runtime";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
+import { mapAtomCommandResult, type AtomCommandResult } from "@diffy/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewSessionSnapshot } from "@diffy/contracts/preview";
 
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { selectThreadRightPanelState, startPanelOpen, useRightPanelStore } from "~/rightPanelStore";

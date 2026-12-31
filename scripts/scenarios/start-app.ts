@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // The app command of e2e.config.ts: starts the dev stack of the checkout it runs in on a fresh
-// aide home. e2e stops it with a signal, which ends the scope and the processes it started.
+// diffy home. e2e stops it with a signal, which ends the scope and the processes it started.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as NetService from "@diffy/shared/Net";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -46,9 +46,9 @@ const REAL_PROVIDERS = [
 export const SCENARIO_LINEAR_PORT = 13_997;
 
 export const SCENARIO_MACHINE_ENV = {
-  AIDE_ENVIRONMENT_LABEL: "Scenario",
-  AIDE_ENVIRONMENT_MACHINE_KIND: "laptop",
-  AIDE_LINEAR_API_URL: `http://127.0.0.1:${SCENARIO_LINEAR_PORT}/graphql`,
+  DIFFY_ENVIRONMENT_LABEL: "Scenario",
+  DIFFY_ENVIRONMENT_MACHINE_KIND: "laptop",
+  DIFFY_LINEAR_API_URL: `http://127.0.0.1:${SCENARIO_LINEAR_PORT}/graphql`,
 };
 
 const encodeSettings = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
@@ -96,7 +96,7 @@ export const prepareHome = Effect.fn("startApp.prepareHome")(function* (home: st
 
 /**
  * Removes all but `userdata`, kept for looking into a failed run. Scenarios put Git repositories
- * anywhere in the home, and aide's storage cleanup never deletes a worktree that holds one.
+ * anywhere in the home, and diffy's storage cleanup never deletes a worktree that holds one.
  */
 const removeDemoProjects = Effect.fn("startApp.removeDemoProjects")(function* (home: string) {
   const fs = yield* FileSystem.FileSystem;
@@ -177,7 +177,7 @@ const startApp = Effect.fn("startApp")(function* (input: {
     PATH: [path.join(input.home, "bin"), hostEnvironment.PATH ?? ""].join(
       (yield* HostProcess.Platform) === "win32" ? ";" : ":",
     ),
-    AIDE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
+    DIFFY_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
     ...SCENARIO_MACHINE_ENV,
   };
   const devRunner = (mode: string, args: ReadonlyArray<string>) => [
@@ -201,15 +201,15 @@ const startApp = Effect.fn("startApp")(function* (input: {
     mode: 0o600,
   });
   const ports = ["--port", serverPort, "--dev-url", origin];
-  const webEnv = { ...env, AIDE_PORT_OFFSET: String(Number(webPort) - BASE_WEB_PORT) };
+  const webEnv = { ...env, DIFFY_PORT_OFFSET: String(Number(webPort) - BASE_WEB_PORT) };
   const server = yield* start({
     cwd: checkout,
     command: node,
     args: devRunner("dev:server", ports),
     env: {
       ...webEnv,
-      AIDE_DEV_ALLOWED_ORIGINS: origin,
-      AIDE_DEV_AUTH_TOKEN: credential,
+      DIFFY_DEV_ALLOWED_ORIGINS: origin,
+      DIFFY_DEV_AUTH_TOKEN: credential,
     },
     onLine: (line) => (line.includes("pairingUrl:") ? Effect.void : Console.log(line)),
   });
@@ -233,7 +233,7 @@ const startApp = Effect.fn("startApp")(function* (input: {
     );
     return 1;
   }).pipe(
-    // oxlint-disable-next-line aide/no-unbounded-retry -- polls until the web server binds somewhere; raced against the server and web exit codes below
+    // oxlint-disable-next-line diffy/no-unbounded-retry -- polls until the web server binds somewhere; raced against the server and web exit codes below
     Effect.retry({
       schedule: Schedule.spaced("1 second"),
       while: (error) => error._tag === "ScenarioError",
@@ -248,7 +248,7 @@ const command = Command.make(
     surface: Argument.Literals("surface", ["web"]).pipe(
       Argument.withDescription("web: server and Vite."),
     ),
-    home: Argument.String("aide-home").pipe(Argument.withDescription("aide home to recreate.")),
+    home: Argument.String("diffy-home").pipe(Argument.withDescription("diffy home to recreate.")),
     ports: Argument.String("port").pipe(
       Argument.withDescription("web: <host> <web-port>."),
       Argument.variadic(),

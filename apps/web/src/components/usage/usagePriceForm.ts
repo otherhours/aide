@@ -1,5 +1,5 @@
 import { msg } from "gt-react";
-import type { UsageModelPriceOverride } from "@aide/contracts/settings";
+import type { UsageModelPriceOverride } from "@diffy/contracts/settings";
 
 export const USAGE_PRICE_FIELDS = [
   {

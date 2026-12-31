@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { BrowserImportSource } from "@aide/contracts/browserImport";
+import type { BrowserImportSource } from "@diffy/contracts/browserImport";
 
 import { refreshedSourceProfileDirectory } from "./browserImportWizard.logic";
 

@@ -1,26 +1,26 @@
 /**
- * Translatable copies of the English labels in `@aide/contracts` helpers. Same ids, same
+ * Translatable copies of the English labels in `@diffy/contracts` helpers. Same ids, same
  * English; apps call these instead of the contracts helpers so the text follows the UI language.
  */
-import type { BrowserImportFailureReason } from "@aide/contracts/browserImport";
+import type { BrowserImportFailureReason } from "@diffy/contracts/browserImport";
 import {
   managedCapabilityDenial as contractsManagedCapabilityDenial,
   managedUpdatesDenial as contractsManagedUpdatesDenial,
   type ManagedPolicySummary,
-} from "@aide/contracts/managedPolicy";
+} from "@diffy/contracts/managedPolicy";
 import {
   CHECKPOINT_TOO_LARGE_NOTICE,
   RUN_STOPPED_BY_PROVIDER_REASON,
   RUN_STOPPED_BY_USER_REASON,
-} from "@aide/contracts/orchestrationV2";
-import type { ProjectCloneSnapshot, ProjectCloneStage } from "@aide/contracts/projectClone";
-import { isRuntimeModeAbove, type RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ProviderRuntimeModeLimit } from "@aide/contracts/server";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProjectCloneSnapshot, ProjectCloneStage } from "@diffy/contracts/projectClone";
+import { isRuntimeModeAbove, type RuntimeMode } from "@diffy/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimit } from "@diffy/contracts/server";
 import {
   type WorktreeSetupStageId,
   worktreeSetupStageLabel as contractsWorktreeSetupStageLabel,
-} from "@aide/contracts/worktreeSetup";
-import type { IdleCompactionMode } from "@aide/contracts/settings";
+} from "@diffy/contracts/worktreeSetup";
+import type { IdleCompactionMode } from "@diffy/contracts/settings";
 import { mSource, msg, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -90,13 +90,13 @@ export function projectCloneProgressSummary(
 
 /** @public */
 export function managedUpdatesMessage(organization: string, resolve: M = mSource): string {
-  return resolve(msg`${{ organization }} manages aide updates.`);
+  return resolve(msg`${{ organization }} manages diffy updates.`);
 }
 
 /** @public */
 export function managedNightlyDeniedMessage(organization: string, resolve: M = mSource): string {
   return resolve(
-    msg`${{ organization }} manages aide updates. Only stable releases can be installed.`,
+    msg`${{ organization }} manages diffy updates. Only stable releases can be installed.`,
   );
 }
 
@@ -232,7 +232,7 @@ const BROWSER_IMPORT_FAILURE_MESSAGES: Record<BrowserImportFailureReason, string
     "No encryption key in your Keychain. Sign in to that browser once, then retry.",
   ),
   needsFullDiskAccess: msg(
-    "Give aide Full Disk Access in System Settings → Privacy & Security, then retry.",
+    "Give diffy Full Disk Access in System Settings → Privacy & Security, then retry.",
   ),
   browserRunning: msg("Quit the browser first so its cookie database can be read."),
   unsupportedPlatform: msg("Importing from this browser isn't possible on this platform."),

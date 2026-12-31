@@ -15,21 +15,21 @@ import {
   AssetWorkspaceRootNormalizationError,
   SOURCE_CONTROL_MEDIA_ASSET,
   NativeAppIconReference,
-} from "@aide/contracts/assets";
-import { ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import { EnvironmentThemeId } from "@aide/contracts/server";
+} from "@diffy/contracts/assets";
+import { ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
+import { EnvironmentThemeId } from "@diffy/contracts/server";
 import {
   hostPreviewMimeTypeFromExtension,
   isWorkspaceAudioPreviewPath,
   isWorkspacePreviewEntryPath,
   isWorkspaceVideoPreviewPath,
   WORKSPACE_BROWSER_PREVIEW_EXTENSIONS,
-} from "@aide/shared/filePreview";
-import { readImageDimensions, type ImageDimensions } from "@aide/shared/imageDimensions";
-import { MCP_APP_MAX_HTML_BYTES } from "@aide/shared/mcpApp";
-import { isProjectFaviconPath, PROJECT_FAVICON_FALLBACK_MARKER } from "@aide/shared/projectFavicon";
-import { isNetworkPath } from "@aide/shared/path";
-import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@aide/shared/toolOutput";
+} from "@diffy/shared/filePreview";
+import { readImageDimensions, type ImageDimensions } from "@diffy/shared/imageDimensions";
+import { MCP_APP_MAX_HTML_BYTES } from "@diffy/shared/mcpApp";
+import { isProjectFaviconPath, PROJECT_FAVICON_FALLBACK_MARKER } from "@diffy/shared/projectFavicon";
+import { isNetworkPath } from "@diffy/shared/path";
+import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@diffy/shared/toolOutput";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
@@ -47,7 +47,7 @@ import { parseAttachmentFileExtension, resolveAttachmentPathById } from "../atta
 import * as ServerConfig from "../config.ts";
 import { findThemeBackground } from "../environmentTheme.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
 import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import * as BuiltInDrivers from "../sourceControl/builtInDrivers.ts";
 import { isWithinRoot } from "../workspace/KnownWorkspaces.ts";
@@ -66,7 +66,7 @@ import {
   type OpenMediaFile,
 } from "./MediaFile.ts";
 import * as WorkspacePreviewRevisions from "./WorkspacePreviewRevisions.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 
 export const ASSET_ROUTE_PREFIX = "/api/assets";
 

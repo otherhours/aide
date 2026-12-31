@@ -1,19 +1,19 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { promptLinkRepositoryOf } from "@aide/client-runtime/prompt-links";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { promptLinkRepositoryOf } from "@diffy/client-runtime/prompt-links";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@aide/shared/composerContextReferences";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerProvider } from "@aide/contracts/server";
-import { trimMessageText } from "@aide/shared/model";
+} from "@diffy/shared/composerContextReferences";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { trimMessageText } from "@diffy/shared/model";
 import {
   buildNewThreadLink,
   PROMPT_LINK_MAX_PROMPT_LENGTH,
   type PromptLinkRepository,
   sanitizeLinkedPrompt,
-} from "@aide/shared/promptLinks";
+} from "@diffy/shared/promptLinks";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";

@@ -1,18 +1,18 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Sending a new thread's first message leaves the sidebar where it was",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
     for (let index = 1; index <= 12; index += 1) {
-      await aide.thread({ project, title: `Earlier work ${index}`, messages: ["first"] });
+      await diffy.thread({ project, title: `Earlier work ${index}`, messages: ["first"] });
     }
     // Short enough that the Working shelf, below the listed threads, starts out of view.
     await browser.setViewport({ width: 1280, height: 520 });
-    await aide.open();
+    await diffy.open();
     await expect(screen.getByRole("button", "Earlier work 12", { exact: false })).toBeVisible();
     const sidebarScrollTop = () =>
       browser.evaluate(

@@ -2,13 +2,13 @@ import type {
   DesktopCaptureConfigApplied,
   DesktopCaptureConfigPreview,
   DesktopSnapShotState,
-} from "@aide/contracts/ipc";
-import { isModifierPairShortcut } from "@aide/contracts/settings";
-import { parseKeybindingShortcut } from "@aide/shared/keybindings";
+} from "@diffy/contracts/ipc";
+import { isModifierPairShortcut } from "@diffy/contracts/settings";
+import { parseKeybindingShortcut } from "@diffy/shared/keybindings";
 import { FileDiff } from "@pierre/diffs/react";
 import { T, useGT, Var } from "gt-react";
 import { parseDiffFromFile } from "@pierre/diffs";
-import { settlePromise } from "@aide/client-runtime/state/runtime";
+import { settlePromise } from "@diffy/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { useState } from "react";
 import { getDesktopSnapShotBridge } from "../../lib/desktopSnapShot";
@@ -222,7 +222,7 @@ export function CaptureShortcutConfig({
         <>
           <p className="text-muted-foreground">
             <T>
-              Allow aide to read your desktop settings. You'll review any changes here before
+              Allow diffy to read your desktop settings. You'll review any changes here before
               saving.
             </T>
           </p>
@@ -244,7 +244,7 @@ export function CaptureShortcutConfig({
         <p role="status" className="text-muted-foreground">
           {state.shortcutPending
             ? gt`Connecting to your desktop…`
-            : gt`Restart aide to finish connecting your shortcut.`}
+            : gt`Restart diffy to finish connecting your shortcut.`}
         </p>
       ) : null}
       <details className="text-xs text-muted-foreground">
@@ -271,7 +271,7 @@ export function CaptureShortcutConfig({
             </p>
             {niri ? (
               <p>
-                <T>aide also reads any files included by this file.</T>
+                <T>diffy also reads any files included by this file.</T>
               </p>
             ) : null}
             {preview && preview.resolvedPath !== preview.path ? (
@@ -341,7 +341,7 @@ export function CaptureShortcutConfig({
           </Button>
           <p>
             <T>
-              Turn capture off in aide to stop it. Remove the shortcut from <Var>{desktop}</Var> to
+              Turn capture off in diffy to stop it. Remove the shortcut from <Var>{desktop}</Var> to
               free up the keys.
             </T>
           </p>

@@ -1,4 +1,4 @@
-import { VcsStatusResult } from "@aide/contracts/git";
+import { VcsStatusResult } from "@diffy/contracts/git";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { runAtomCommand, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewViewportSetting } from "@aide/contracts/preview";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { runAtomCommand, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewViewportSetting } from "@diffy/contracts/preview";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 

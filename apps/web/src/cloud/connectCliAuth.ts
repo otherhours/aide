@@ -3,8 +3,8 @@ import {
   connectLoopbackRedirectUri,
   CONNECT_OAUTH_SCOPES,
   type ConnectAuthorizeRequest,
-} from "@aide/shared/connectAuth";
-import { clerkFrontendApiUrlFromPublishableKey } from "@aide/shared/relayAuth";
+} from "@diffy/shared/connectAuth";
+import { clerkFrontendApiUrlFromPublishableKey } from "@diffy/shared/relayAuth";
 
 import { isHostedStaticApp } from "../hostedPairing";
 import { hasCloudPublicConfig, resolveCloudPublicConfig, trimNonEmpty } from "./publicConfig";

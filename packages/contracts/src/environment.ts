@@ -15,7 +15,7 @@ import { SourceControlProviderKind } from "./sourceControl.ts";
 export const ORCHESTRATION_PROTOCOL_VERSION = 2;
 export const ORCHESTRATION_PROTOCOL_VERSION_TEXT = "2";
 export const ORCHESTRATION_PROTOCOL_QUERY_PARAM = "orchestrationProtocol";
-export const ORCHESTRATION_PROTOCOL_HEADER = "x-aide-orchestration-protocol";
+export const ORCHESTRATION_PROTOCOL_HEADER = "x-diffy-orchestration-protocol";
 
 /** Wire shapes a client understands, comma-separated; a client that omits one gets the older shape. */
 export const CLIENT_CAPABILITIES_QUERY_PARAM = "clientCapabilities";
@@ -75,9 +75,9 @@ const InstalledPath = Schema.String.check(Schema.isNonEmpty());
 export const ServerInstallation = Schema.Union([
   Schema.Struct({ kind: Schema.Literals(["npx", "pnpm-dlx", "bunx"]) }),
   Schema.Struct({ kind: Schema.Literal("npm-global"), prefix: TrimmedNonEmptyString }),
-  // A launcher (script, or a legacy symlink) into a downloaded runtime, as the install script and `aide update` leave.
+  // A launcher (script, or a legacy symlink) into a downloaded runtime, as the install script and `diffy update` leave.
   Schema.Struct({
-    kind: Schema.Literal("aide-launcher"),
+    kind: Schema.Literal("diffy-launcher"),
     launcher: InstalledPath,
     baseDir: InstalledPath,
   }),
@@ -218,7 +218,7 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   threadHandoffBlocked: Schema.optionalKey(Schema.Boolean),
   /** Server has the Thread groups beta and its `threadGroupsEnabled` setting. */
   threadGroups: Schema.optionalKey(Schema.Boolean),
-  /** Server's `/mcp` narrows an OAuth client's modes from `aide-Mode-Limit`, so
+  /** Server's `/mcp` narrows an OAuth client's modes from `diffy-Mode-Limit`, so
       a linked environment's calls keep its agent's limits. Another environment
       links to this one only when it is set. */
   mcpModeLimitHeader: Schema.optionalKey(Schema.Boolean),
@@ -234,10 +234,10 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   linkClientPairing: Schema.optionalKey(Schema.Boolean),
   /** The same route also mints a pairing code for a link from another environment. */
   linkPairingForLink: Schema.optionalKey(Schema.Boolean),
-  /** `aide_thread_wait` with `untilDelegatedWorkSettled` names the waited run's own answer as
+  /** `diffy_thread_wait` with `untilDelegatedWorkSettled` names the waited run's own answer as
       `resultRun`, never a run another send started or its restart. */
   runScopedThreadWait: Schema.optionalKey(Schema.Boolean),
-  /** Accepts `aide_thread_import`, for threads handed off here from a linked environment. */
+  /** Accepts `diffy_thread_import`, for threads handed off here from a linked environment. */
   threadImport: Schema.optionalKey(Schema.Boolean),
   /** Mints pairing codes that approve one agent sign-in at a set level (`AUTO-…`). */
   mcpApprovalCodes: Schema.optionalKey(Schema.Boolean),

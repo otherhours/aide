@@ -1,9 +1,9 @@
-import type { OrchestrationV2CommandOutputFrame } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2CommandOutputFrame } from "@diffy/contracts/orchestrationV2";
 import {
   appendTerminalOutput,
   EMPTY_TERMINAL_OUTPUT,
   type TerminalOutputState,
-} from "@aide/shared/terminalOutput";
+} from "@diffy/shared/terminalOutput";
 
 /** One command row's output as a client holds it. */
 export interface CommandOutputView {

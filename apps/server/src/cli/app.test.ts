@@ -7,10 +7,10 @@ import * as NodePath from "node:path";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { DesktopAppActivationRequest } from "@aide/contracts/desktopAppActivation";
-import { resolveDesktopAppControlAddress } from "@aide/shared/desktopAppControl";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
+import type { DesktopAppActivationRequest } from "@diffy/contracts/desktopAppActivation";
+import { resolveDesktopAppControlAddress } from "@diffy/shared/desktopAppControl";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as NetService from "@diffy/shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -131,9 +131,9 @@ const withTempDirectory = <A, E, R>(
     (root) => Effect.promise(() => NodeFSP.rm(root, { recursive: true, force: true })),
   );
 
-describe("aide server command safety", () => {
+describe("diffy server command safety", () => {
   it.effect("rejects unknown command words without creating a home or project", () =>
-    withTempDirectory("aide-cli-unknown-", (root) =>
+    withTempDirectory("diffy-cli-unknown-", (root) =>
       Effect.gen(function* () {
         const baseDir = NodePath.join(root, "home");
         for (const word of [
@@ -157,7 +157,7 @@ describe("aide server command safety", () => {
   );
 });
 
-describe("aide app", () => {
+describe("diffy app", () => {
   it.live.each(["permissions", "owner", "symlink", "missing owner"] as const)(
     "rejects unsafe %s on the socket directory before sending",
     (unsafe) =>
@@ -165,14 +165,14 @@ describe("aide app", () => {
         const platform = yield* HostProcess.Platform;
         if (platform === "win32") return;
         yield* withTempDirectory(
-          "aide-app-unsafe-",
+          "diffy-app-unsafe-",
           (root) =>
             Effect.gen(function* () {
               yield* Effect.acquireRelease(
                 Effect.sync(() => setProcessEnv("TMPDIR", root)),
                 (restore) => Effect.sync(restore),
               );
-              const baseDir = NodePath.join(root, ".aide");
+              const baseDir = NodePath.join(root, ".diffy");
               const userId = yield* HostProcess.UserId;
               assert(userId !== undefined);
               const expectedUserId =
@@ -208,16 +208,16 @@ describe("aide app", () => {
       }),
   );
 
-  it.effect("uses AIDE_HOME or --base-dir and sends the default or explicit path", () =>
-    withTempDirectory("aide-app-command-test-", (root) =>
+  it.effect("uses DIFFY_HOME or --base-dir and sends the default or explicit path", () =>
+    withTempDirectory("diffy-app-command-test-", (root) =>
       Effect.gen(function* () {
-        const baseDir = NodePath.join(root, "aide-home");
+        const baseDir = NodePath.join(root, "diffy-home");
         const explicitPath = NodePath.join(root, "project");
         const platform = yield* HostProcess.Platform;
         const workingDirectory = yield* HostProcess.WorkingDirectory;
         const desktop = yield* fakeDesktop({ baseDir });
 
-        yield* runCli(["app"], { AIDE_HOME: baseDir });
+        yield* runCli(["app"], { DIFFY_HOME: baseDir });
         yield* runCli(["app", explicitPath, "--base-dir", baseDir]);
 
         expect(desktop.received.map((request) => request.workspaceRoot)).toEqual([

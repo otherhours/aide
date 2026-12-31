@@ -1,20 +1,20 @@
 /// <reference lib="dom" />
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 type Observed = { attached: string[]; closedEvents: number };
 
 test(
   "A panel terminal closed by another client while it loads leaves the panel",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     await browser.emulateMedia({ colorScheme: "dark" });
-    const cwd = await aide.project("demo");
-    const thread = await aide.thread({
+    const cwd = await diffy.project("demo");
+    const thread = await diffy.thread({
       project: cwd,
       title: "Loading terminal",
       messages: ["first"],
@@ -55,7 +55,7 @@ test(
       await route.continue();
     });
 
-    await aide.open(thread);
+    await diffy.open(thread);
     const togglePanel = screen.getByRole("button", "Toggle right panel");
     await togglePanel.waitFor();
     holdRenderer = true;
@@ -70,7 +70,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
         yield* client["terminal.close"]({ threadId, terminalId, deleteHistory: true });
       }).pipe(Effect.scoped),
     );

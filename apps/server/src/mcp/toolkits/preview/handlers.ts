@@ -2,10 +2,10 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Record from "effect/Record";
 import * as Schema from "effect/Schema";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aide/contracts/chatAttachment";
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
-import type { PreviewTabId } from "@aide/contracts/preview";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@diffy/contracts/chatAttachment";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
+import type { PreviewTabId } from "@diffy/contracts/preview";
 import {
   PREVIEW_RECORDING_STOP_TIMEOUT_MS,
   PreviewAutomationRecordingTransferError,
@@ -21,8 +21,8 @@ import {
   type PreviewAutomationSnapshotMetadata,
   type PreviewAutomationSnapshotPixels,
   type PreviewAutomationStatus,
-} from "@aide/contracts/previewAutomation";
-import type { ToolActivityIcon } from "@aide/contracts/providerRuntime";
+} from "@diffy/contracts/previewAutomation";
+import type { ToolActivityIcon } from "@diffy/contracts/providerRuntime";
 
 import {
   parseAttachmentUuid,
@@ -58,7 +58,7 @@ const invoke = Effect.fn("PreviewToolkit.invoke")(function* <A>(
   tabId?: PreviewTabId,
 ): Effect.fn.Return<
   { result: A; toolIcon?: ToolActivityIcon },
-  import("@aide/contracts/previewAutomation").PreviewAutomationError,
+  import("@diffy/contracts/previewAutomation").PreviewAutomationError,
   McpInvocationContext.McpInvocationContext | PreviewAutomationBroker.PreviewAutomationBroker
 > {
   const scope = yield* McpInvocationContext.requireThreadMcpCapability("preview");

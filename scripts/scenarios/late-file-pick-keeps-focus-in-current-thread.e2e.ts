@@ -6,12 +6,12 @@ import {
   finishImageCompression,
   holdImageCompression,
 } from "./image-compression-hold.ts";
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "An image chosen in the previous thread leaves focus where it is in the current thread",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     await browser.addInitScript(() => {
       const WorkerConstructor = window.Worker;
       window.Worker = class extends WorkerConstructor {
@@ -24,18 +24,18 @@ test(
       };
     });
     await holdImageCompression(browser);
-    const project = await aide.project("demo");
-    await aide.open();
+    const project = await diffy.project("demo");
+    await diffy.open();
     await browser.locator("[data-chat-provider-model-picker-label]").first().tap();
     await screen.getByRole("option", /Multi turn/).waitFor();
     await browser.keyboard.press("Escape");
-    const source = await aide.thread({
+    const source = await diffy.thread({
       project,
       title: "Image work",
       messages: ["First thread prompt"],
     });
-    await aide.thread({ project, title: "Other work", messages: ["Second thread prompt"] });
-    await aide.open(source);
+    await diffy.thread({ project, title: "Other work", messages: ["Second thread prompt"] });
+    await diffy.open(source);
 
     const input = '[data-chat-composer-form] input[type="file"]';
     await browser.locator(input).waitFor({ state: "attached" });

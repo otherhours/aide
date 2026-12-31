@@ -1,10 +1,10 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestActivity,
   PullRequestDetail,
   PullRequestRef,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";

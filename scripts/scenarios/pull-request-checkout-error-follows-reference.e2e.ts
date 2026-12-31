@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
-import type { GitResolvePullRequestResult } from "@aide/contracts/git";
+import type { GitResolvePullRequestResult } from "@diffy/contracts/git";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A failed local checkout does not show its error on another pull request",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo");
     await browser.setViewport({ width: 1280, height: 800 });
     await browser.addInitScript(() => {
       const send = WebSocket.prototype.send;
@@ -65,7 +65,7 @@ test(
       };
     });
 
-    await aide.open("/");
+    await diffy.open("/");
     await browser
       .locator('[data-slot="combobox-trigger"][aria-label^="Branch:"]:visible')
       .first()

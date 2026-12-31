@@ -1,13 +1,13 @@
-import type { McpServerProjectOverride } from "@aide/contracts/agentTools";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ManagedPolicySetting } from "@aide/contracts/managedPolicy";
-import { isRuntimeModeAbove, type RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { McpServerProjectOverride } from "@diffy/contracts/agentTools";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ManagedPolicySetting } from "@diffy/contracts/managedPolicy";
+import { isRuntimeModeAbove, type RuntimeMode } from "@diffy/contracts/providerPolicy";
 import {
   DEFAULT_SERVER_SETTINGS,
   ProjectSettingsOverrides,
   ServerSettings,
   withIdleCompaction,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 import * as SchemaAST from "effect/SchemaAST";

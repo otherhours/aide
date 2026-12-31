@@ -3,9 +3,9 @@ import {
   type AssetCreateUrlResult,
   type AssetResource,
   AssetWorkspaceAssetNotFoundError,
-} from "@aide/contracts/assets";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/contracts/assets";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,5 +1,5 @@
-import type { MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { parseUrl } from "@aide/shared/url";
+import type { MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { parseUrl } from "@diffy/shared/url";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

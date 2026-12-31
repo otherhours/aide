@@ -1,6 +1,6 @@
-import { threadReferenceRef } from "@aide/client-runtime/thread-origin";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadReference } from "@aide/contracts/orchestrationV2";
+import { threadReferenceRef } from "@diffy/client-runtime/thread-origin";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadReference } from "@diffy/contracts/orchestrationV2";
 import { useGT } from "gt-react";
 import { use, type KeyboardEvent } from "react";
 

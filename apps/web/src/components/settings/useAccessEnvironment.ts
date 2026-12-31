@@ -1,5 +1,5 @@
-import { resolveAccessEnvironmentId } from "@aide/client-runtime/environment-access";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { resolveAccessEnvironmentId } from "@diffy/client-runtime/environment-access";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 
 import { useEnvironments, usePrimaryEnvironmentId } from "../../state/environments";
 import { settingsScopeEnvironmentLabel } from "./settingsScopeAxis";

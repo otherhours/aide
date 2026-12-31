@@ -1,5 +1,5 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -30,7 +30,7 @@ export class DatabaseMissingError extends Schema.TaggedError<DatabaseMissingErro
   { path: Schema.String },
 ) {
   override get message() {
-    return "No existing aide database was found in this data directory.";
+    return "No existing diffy database was found in this data directory.";
   }
 
   override get [CliError.userMessage]() {
@@ -49,9 +49,9 @@ export class DatabaseInUseError extends Schema.TaggedError<DatabaseInUseError>()
 ) {
   override get message() {
     if (this.pid !== undefined) {
-      return `Stop aide server process ${this.pid}${this.serviceManaged ? "" : ", which the background service did not start,"} before repairing the database.`;
+      return `Stop diffy server process ${this.pid}${this.serviceManaged ? "" : ", which the background service did not start,"} before repairing the database.`;
     }
-    return "Stop the aide server and desktop app, including any version before 0.1.0, before repairing the database.";
+    return "Stop the diffy server and desktop app, including any version before 0.1.0, before repairing the database.";
   }
 
   override get [CliError.userMessage]() {
@@ -165,7 +165,7 @@ type ReclaimRequest = RepairTarget & {
 
 // Only the server run that accepted the request may act on it. A crash drops the request.
 export const ReclaimOnExit = Context.Reference<Deferred.Deferred<ReclaimRequest> | null>(
-  "aide/persistence/DatabaseMaintenance/ReclaimOnExit",
+  "diffy/persistence/DatabaseMaintenance/ReclaimOnExit",
   { defaultValue: () => null },
 );
 
@@ -219,7 +219,7 @@ export class DatabaseMaintenance extends Context.Service<
       | LegacyDatabaseHasUnmigratedRecordsError
     >;
   }
->()("aide/persistence/DatabaseMaintenance") {}
+>()("diffy/persistence/DatabaseMaintenance") {}
 
 const isDomainError = Schema.is(
   Schema.Union([
@@ -523,7 +523,7 @@ const runRequestedReclaim = Effect.fn("DatabaseMaintenance.runRequestedReclaim")
             .writeFileString(
               failure,
               error._tag === "DatabaseInUseError"
-                ? "Another program kept the database open. Close other aide apps and aide commands on this machine, then try again."
+                ? "Another program kept the database open. Close other diffy apps and diffy commands on this machine, then try again."
                 : error.message,
             )
             .pipe(

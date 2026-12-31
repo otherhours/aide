@@ -2,7 +2,7 @@ import { expect } from "e2e";
 import * as Schema from "effect/Schema";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 const decodePairing = Schema.decodeEffect(
   Schema.fromJsonString(Schema.Struct({ credential: Schema.String })),
@@ -11,8 +11,8 @@ const decodePairing = Schema.decodeEffect(
 test(
   "Removing a connection clears its permission update notice",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("demo");
+  async ({ diffy, app, screen }) => {
+    await diffy.project("demo");
     const server = startSecondServer(app.baseUrl ?? "");
     try {
       const { host } = await server.ready;
@@ -22,7 +22,7 @@ test(
       );
       const { credential } = await runPromise(decodePairing(issued.stdout));
 
-      await aide.open("/settings/connections");
+      await diffy.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");

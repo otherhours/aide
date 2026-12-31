@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@aide/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@diffy/client-runtime/connection";
 import type { ReactNode } from "react";
 
 import { cn } from "~/lib/utils";

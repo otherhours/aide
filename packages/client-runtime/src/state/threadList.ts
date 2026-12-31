@@ -1,11 +1,11 @@
-import { ProjectId, type EnvironmentId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { ProjectId, type EnvironmentId, type ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   foldSearchQuery,
   isMessageWordMatch,
   rankSearchItems,
   scoreThreadSearch,
   type ThreadSearchSubject,
-} from "@aide/shared/paletteSearch";
+} from "@diffy/shared/paletteSearch";
 
 import { scopeThreadRef, scopedThreadKey } from "../environment/scoped.ts";
 import { threadKey as threadEntityKey } from "./entities.ts";

@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderAuthState } from "@aide/contracts/providerSetup";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ProviderAuthState } from "@diffy/contracts/providerSetup";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";

@@ -1,15 +1,15 @@
-import { ClientActivityReportInput } from "@aide/contracts/background";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { ClientActivityReportInput } from "@diffy/contracts/background";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import {
   ServerConfig,
   ServerConfigStreamEvent,
   compactProviderModelCapabilities,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
-} from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@aide/contracts/settings";
-import { splitSocketFrame } from "@aide/shared/socketFrameParts";
+} from "@diffy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@diffy/contracts/settings";
+import { splitSocketFrame } from "@diffy/shared/socketFrameParts";
 import { expect } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

@@ -1,15 +1,15 @@
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   type ServerProvider,
   ServerProvider as ServerProviderSchema,
-} from "@aide/contracts/server";
-import { causeErrorTag } from "@aide/shared/observability";
+} from "@diffy/contracts/server";
+import { causeErrorTag } from "@diffy/shared/observability";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
 
 const decodeProviderStatusCache = Schema.decodeUnknownEffect(
   Schema.fromJsonString(ServerProviderSchema),

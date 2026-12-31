@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 
 import {

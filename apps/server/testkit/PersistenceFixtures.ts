@@ -8,8 +8,8 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
@@ -18,8 +18,8 @@ import type {
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import { CodexProviderCapabilities } from "../src/orchestration-v2/Adapters/CodexAdapterSupport.ts";

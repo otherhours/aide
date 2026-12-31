@@ -1,20 +1,20 @@
 import { expect } from "e2e";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "A queued message shows its @-file mention by name, not as a raw link",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo", { "src/foo.ts": "export {};\n" });
-    const thread = await aide.thread({
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("demo", { "src/foo.ts": "export {};\n" });
+    const thread = await diffy.thread({
       project,
       title: "Long work",
       messages: ["Show me around"],
       model: "showcase",
     });
-    await aide.open(thread);
+    await diffy.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review @foo");
@@ -23,7 +23,7 @@ test(
 
     // The showcase recording streams for several seconds, long enough to queue behind its turn.
     await runPromise(
-      makeState(AIDE_HOME).cli(["thread", "send", thread.threadId, "Show me again"]),
+      makeState(DIFFY_HOME).cli(["thread", "send", thread.threadId, "Show me again"]),
     );
     await screen.getByText("Working for", { exact: false }).waitFor();
     // Enter steers by default; the alternate send queues.

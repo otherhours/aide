@@ -1,9 +1,9 @@
 import { useAtomMount } from "@effect/atom-react";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import { parseThreadKey, threadKey } from "@aide/client-runtime/state/entities";
-import { threadWokeAt } from "@aide/client-runtime/state/thread-settled";
-import { createThreadVisitTracker } from "@aide/client-runtime/state/thread-visits";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import { parseThreadKey, threadKey } from "@diffy/client-runtime/state/entities";
+import { threadWokeAt } from "@diffy/client-runtime/state/thread-settled";
+import { createThreadVisitTracker } from "@diffy/client-runtime/state/thread-visits";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../../connection/catalog";

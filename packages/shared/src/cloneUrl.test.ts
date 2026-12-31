@@ -112,11 +112,11 @@ describe("cloneUrlForProtocol", () => {
   });
 
   it("switches between scp-style SSH and HTTPS", () => {
-    expect(cloneUrlForProtocol("git@github.com:otherhours/aide.git", "https")).toBe(
-      "https://github.com/otherhours/aide.git",
+    expect(cloneUrlForProtocol("git@github.com:otherhours/diffy.git", "https")).toBe(
+      "https://github.com/otherhours/diffy.git",
     );
-    expect(cloneUrlForProtocol("https://github.com/otherhours/aide.git", "ssh")).toBe(
-      "git@github.com:otherhours/aide.git",
+    expect(cloneUrlForProtocol("https://github.com/otherhours/diffy.git", "ssh")).toBe(
+      "git@github.com:otherhours/diffy.git",
     );
     expect(cloneUrlForProtocol("ssh://git@gitlab.com/group/sub/repo.git", "https")).toBe(
       "https://gitlab.com/group/sub/repo.git",

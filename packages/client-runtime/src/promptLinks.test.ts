@@ -1,7 +1,7 @@
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
-import { buildNewThreadLink } from "@aide/shared/promptLinks";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
+import { buildNewThreadLink } from "@diffy/shared/promptLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -37,14 +37,14 @@ describe("parseNewThreadLink", () => {
   it("reads a repository by GitHub short form or by any known host's URL", () => {
     expect(
       parseNewThreadLink(
-        "?prompt=Rate+me&repo=https://github.com/otherhours/aide.git&provider=Codex&model=gpt-5",
+        "?prompt=Rate+me&repo=https://github.com/otherhours/diffy.git&provider=Codex&model=gpt-5",
       ),
     ).toEqual({
       ok: true,
       value: {
         kind: "new",
         prompt: { text: "Rate me", hiddenCharacters: 0 },
-        repository: github("otherhours/aide"),
+        repository: github("otherhours/diffy"),
         provider: "codex",
         model: "gpt-5",
       },
@@ -138,11 +138,11 @@ describe("parseNewThreadLink", () => {
   });
 
   it("reads a pull request by GitHub short form or by any known host's URL", () => {
-    const aide = { repository: github("otherhours/aide"), number: 42 };
+    const diffy = { repository: github("otherhours/diffy"), number: 42 };
     for (const [pr, pullRequest] of [
-      ["otherhours/aide/42", aide],
-      ["otherhours/aide#42", aide],
-      ["https://github.com/otherhours/aide/pull/42/files", aide],
+      ["otherhours/diffy/42", diffy],
+      ["otherhours/diffy#42", diffy],
+      ["https://github.com/otherhours/diffy/pull/42/files", diffy],
       [
         "https://bitbucket.org/atlassian/python-bitbucket/pull-requests/7/overview",
         {
@@ -222,21 +222,21 @@ describe("findPromptLinkProjects", () => {
     const projects = [
       {
         id: "fork",
-        repositoryIdentity: identity("github.com/otherhours/aide", "github.com/me/aide"),
+        repositoryIdentity: identity("github.com/otherhours/diffy", "github.com/me/diffy"),
       },
       { id: "none", repositoryIdentity: null },
       {
         id: "archived",
         archivedAt: "2026-12-01T00:00:00.000Z",
-        repositoryIdentity: identity("github.com/otherhours/aide"),
+        repositoryIdentity: identity("github.com/otherhours/diffy"),
       },
-      { id: "recent", repositoryIdentity: identity("github.com/otherhours/aide") },
-      { id: "older", repositoryIdentity: identity("github.com/otherhours/aide") },
+      { id: "recent", repositoryIdentity: identity("github.com/otherhours/diffy") },
+      { id: "older", repositoryIdentity: identity("github.com/otherhours/diffy") },
     ];
     const ids = (path: string) =>
       findPromptLinkProjects(projects, github(path)).map((project) => project.id);
-    expect(ids("otherhours/aide")).toEqual(["recent", "older"]);
-    expect(ids("me/aide")).toEqual(["fork"]);
+    expect(ids("otherhours/diffy")).toEqual(["recent", "older"]);
+    expect(ids("me/diffy")).toEqual(["fork"]);
     expect(ids("gitlab/x")).toEqual([]);
 
     expect(
@@ -245,10 +245,10 @@ describe("findPromptLinkProjects", () => {
           {
             id: "archived-only",
             archivedAt: "2026-12-01T00:00:00.000Z",
-            repositoryIdentity: identity("github.com/otherhours/aide"),
+            repositoryIdentity: identity("github.com/otherhours/diffy"),
           },
         ],
-        github("otherhours/aide"),
+        github("otherhours/diffy"),
       ),
     ).toEqual([]);
   });

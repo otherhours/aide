@@ -2,20 +2,20 @@ import type {
   AuthEnvironmentScope,
   AuthSessionState,
   EnvironmentAuthorizationError,
-} from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
 import {
   PeerLink,
   PeerLinkSummary,
   type PeerLinkSummary as PeerLinkSummaryType,
-} from "@aide/contracts/peerLink";
+} from "@diffy/contracts/peerLink";
 import {
   ProjectReadFileError,
   ProjectReadFileResult,
   type ProjectReadFileResult as ProjectReadFileResultType,
-} from "@aide/contracts/project";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/contracts/project";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import { expect } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";

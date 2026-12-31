@@ -1,7 +1,7 @@
 import type {
   ThreadPullRequestKey,
   ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
+} from "@diffy/contracts/threadPullRequest";
 
 import { foldPullRequestCompletionSearch } from "./pullRequestComposerTrigger.ts";
 import { visibleThreadPullRequests } from "./threadPullRequests.ts";

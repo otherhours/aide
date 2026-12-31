@@ -1,6 +1,6 @@
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
-import { type ClientErrorSource, sendingTelemetryTier } from "@aide/contracts/server";
-import { extractAppStackFrames, scrubErrorTag } from "@aide/shared/telemetryScrub";
+import { runAtomCommand } from "@diffy/client-runtime/state/runtime";
+import { type ClientErrorSource, sendingTelemetryTier } from "@diffy/contracts/server";
+import { extractAppStackFrames, scrubErrorTag } from "@diffy/shared/telemetryScrub";
 
 import { getClientTelemetryTier } from "~/cloud/publicConfig";
 import { appAtomRegistry } from "~/rpc/atomRegistry";

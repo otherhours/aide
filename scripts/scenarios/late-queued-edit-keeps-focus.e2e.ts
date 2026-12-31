@@ -1,10 +1,10 @@
 /// <reference lib="dom" />
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 declare global {
   interface Window {
@@ -18,12 +18,12 @@ declare global {
 test(
   "Saving a queued edit leaves keyboard focus in the thread just opened",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     // Returns the previous mode so the shared scenario server can be put back afterwards.
     const setRuntimeMode = (mode: RuntimeMode) =>
       runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
           const previous = (yield* client["server.getSettings"]({})).defaultRuntimeMode;
           yield* client["server.updateSettings"]({ patch: { defaultRuntimeMode: mode } });
           return previous;
@@ -32,15 +32,15 @@ test(
     // Supervised mode makes the approval recording wait for an answer, which keeps the run queued.
     const previousMode = await setRuntimeMode("approval-required");
     try {
-      const project = await aide.project("demo");
-      const source = await aide.thread({
+      const project = await diffy.project("demo");
+      const source = await diffy.thread({
         project,
         title: "Queued work",
         messages: ["Change the file"],
         model: "approval",
       });
-      await aide.thread({ project, title: "Other work", messages: ["Second thread prompt"] });
-      const { cli } = makeState(AIDE_HOME);
+      await diffy.thread({ project, title: "Other work", messages: ["Second thread prompt"] });
+      const { cli } = makeState(DIFFY_HOME);
       await runPromise(cli(["thread", "send", source.threadId, "Queued message"]));
 
       await browser.addInitScript(() => {
@@ -80,7 +80,7 @@ test(
         };
       });
 
-      await aide.open(source);
+      await diffy.open(source);
       const editQueued = screen.getByRole("button", "Edit queued message");
       await expect(editQueued).toBeEnabled({ timeout: 60_000 });
       await editQueued.tap();

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";

@@ -1,11 +1,11 @@
-import { toServerClock } from "@aide/client-runtime/clock";
+import { toServerClock } from "@diffy/client-runtime/clock";
 import {
   workflowMemberCachedLabel,
   type RuntimeSubagent,
-} from "@aide/client-runtime/state/subagentRuntime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isOrchestrationV2WorkActive } from "@aide/contracts/orchestrationV2";
-import { deriveSubagentElapsedMs } from "@aide/shared/orchestrationTiming";
+} from "@diffy/client-runtime/state/subagentRuntime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { isOrchestrationV2WorkActive } from "@diffy/contracts/orchestrationV2";
+import { deriveSubagentElapsedMs } from "@diffy/shared/orchestrationTiming";
 import { msg, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { tickTextContent } from "~/lib/tickTextContent";

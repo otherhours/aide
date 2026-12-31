@@ -1,14 +1,14 @@
-import { collectComposerModelMentions } from "@aide/client-runtime/composer-model-mentions";
+import { collectComposerModelMentions } from "@diffy/client-runtime/composer-model-mentions";
 import {
   providerSkillHasFile,
   type ProviderMentionSkill,
-} from "@aide/client-runtime/providerSkills";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { formatProviderSkillDisplayName } from "@aide/shared/inlineSkills";
+} from "@diffy/client-runtime/providerSkills";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { formatProviderSkillDisplayName } from "@diffy/shared/inlineSkills";
 import { T, useGT } from "gt-react";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
-import { matchInlineSkills } from "@aide/shared/inlineSkills";
+import { matchInlineSkills } from "@diffy/shared/inlineSkills";
 
 import { useRightPanelStore } from "~/rightPanelStore";
 import { SKILL_CHIP_ICON_SVG } from "../composerInlineChip";

@@ -1,6 +1,6 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import { type EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { PreviewEvent, PreviewSessionSnapshot } from "@aide/contracts/preview";
+import { scopedThreadKey, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { type EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { PreviewEvent, PreviewSessionSnapshot } from "@diffy/contracts/preview";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

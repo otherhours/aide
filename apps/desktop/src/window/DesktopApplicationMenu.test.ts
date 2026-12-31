@@ -1,5 +1,5 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -7,7 +7,7 @@ import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
 import * as TestClock from "effect/testing/TestClock";
 
-import type { DesktopUpdateState } from "@aide/contracts/ipc";
+import type { DesktopUpdateState } from "@diffy/contracts/ipc";
 import * as Electron from "electron";
 import { vi } from "vite-plus/test";
 

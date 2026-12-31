@@ -1,5 +1,5 @@
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProviderCompatibilityAdvisory } from "@aide/contracts/server";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ServerProviderCompatibilityAdvisory } from "@diffy/contracts/server";
 import * as Effect from "effect/Effect";
 
 /** Rates a detected provider version against the host's compatibility policy. */
@@ -20,5 +20,5 @@ export function brokenVersionDetail(input: {
   if (input.advisory?.status !== "broken") return undefined;
   const target =
     input.advisory.recommendedVersion ?? input.advisory.recommendedRange ?? "a newer version";
-  return `${input.name} ${input.version} does not work with this aide release. ${input.action ?? `Update ${input.name}`} to ${target}, then retry.`;
+  return `${input.name} ${input.version} does not work with this diffy release. ${input.action ?? `Update ${input.name}`} to ${target}, then retry.`;
 }

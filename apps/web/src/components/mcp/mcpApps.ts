@@ -11,9 +11,9 @@ import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";
 
-/** How the Connect step hands aide's MCP URL to an app. Every `link` is https. */
+/** How the Connect step hands diffy's MCP URL to an app. Every `link` is https. */
 export type McpAppHandoff =
-  /** Opens the app's add form with aide filled in. */
+  /** Opens the app's add form with diffy filled in. */
   | { readonly kind: "open"; readonly link: (mcpUrl: string) => string }
   /** Copies the URL, then opens the page it goes on. */
   | { readonly kind: "copy-url"; readonly link: string }
@@ -54,7 +54,7 @@ export const MCP_APPS: readonly McpApp[] = [
     logo: pokeLogo,
     handoff: {
       kind: "open",
-      link: (url) => `https://poke.com/integrations/new?name=aide%20Code&url=${encoded(url)}`,
+      link: (url) => `https://poke.com/integrations/new?name=diffy%20Code&url=${encoded(url)}`,
     },
     steps: [msg("Open poke.com/integrations/new."), msg("Paste the URL and add the integration.")],
     docs: "https://poke.com/docs/mcp-servers",
@@ -66,7 +66,7 @@ export const MCP_APPS: readonly McpApp[] = [
     handoff: {
       kind: "open",
       link: (url) =>
-        `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=aide%20Code&connectorUrl=${encoded(url)}`,
+        `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=diffy%20Code&connectorUrl=${encoded(url)}`,
     },
     steps: [
       msg("In Claude, open Customize, then Connectors."),
@@ -112,7 +112,7 @@ export const MCP_APPS: readonly McpApp[] = [
       msg("Choose Custom apps, then Add, and paste the URL."),
     ],
     docs: "https://support.google.com/gemini/answer/17209137",
-    // Gemini's sign-in and its tool schema checks do not work with aide yet.
+    // Gemini's sign-in and its tool schema checks do not work with diffy yet.
     hidden: true,
   },
   {
@@ -147,8 +147,8 @@ export const MCP_APPS: readonly McpApp[] = [
       commands: (url) => [
         // Its MCP commands refuse to write while the Gateway runs.
         "openclaw gateway stop",
-        `openclaw mcp add aide --url ${url} --transport streamable-http --auth oauth`,
-        "openclaw mcp login aide",
+        `openclaw mcp add diffy --url ${url} --transport streamable-http --auth oauth`,
+        "openclaw mcp login diffy",
         "openclaw gateway start",
       ],
     },
@@ -168,12 +168,12 @@ export const MCP_APPS: readonly McpApp[] = [
       commands: (url) => [
         // `add` signs in on its first connection (30 s by default, too short to get a code);
         // `login` would clear that sign-in and need a second code.
-        `hermes mcp add aide --url ${url} --auth oauth --connect-timeout 315`,
+        `hermes mcp add diffy --url ${url} --auth oauth --connect-timeout 315`,
       ],
     },
     steps: [
-      msg("Add aide under mcp_servers in ~/.hermes/config.yaml, with the URL and auth: oauth."),
-      msg("Run hermes mcp login aide."),
+      msg("Add diffy under mcp_servers in ~/.hermes/config.yaml, with the URL and auth: oauth."),
+      msg("Run hermes mcp login diffy."),
     ],
     note: msg("On a remote host, paste the final URL back when asked."),
     docs: "https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp",

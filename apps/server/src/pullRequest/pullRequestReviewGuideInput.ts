@@ -2,9 +2,9 @@ import {
   pullRequestConversationThreads,
   type PullRequestActivity,
   type PullRequestDetail,
-} from "@aide/contracts/pullRequest";
-import type { ReviewGuideGenerationInput } from "@aide/provider-core/server/textGeneration";
-import { graphemePrefix } from "@aide/shared/graphemes";
+} from "@diffy/contracts/pullRequest";
+import type { ReviewGuideGenerationInput } from "@diffy/provider-core/server/textGeneration";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 
 const SETTLED_REMARK_CHARS = 200;
 

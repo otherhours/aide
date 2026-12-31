@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestListEntry } from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestListEntry } from "@diffy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 
 import {
   DEFAULT_PR_LIST_CONTROLS,
@@ -20,10 +20,10 @@ function entry(
     host: "github.com",
     projectId: ProjectId.make("project"),
     projectTitle: "code",
-    repository: "aide/code",
+    repository: "diffy/code",
     number,
     title: `PR ${number}`,
-    url: `https://github.com/aide/code/pull/${number}`,
+    url: `https://github.com/diffy/code/pull/${number}`,
     author: null,
     headBranch: "feature",
     baseBranch: "main",

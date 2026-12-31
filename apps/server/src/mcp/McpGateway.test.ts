@@ -4,7 +4,7 @@ import * as NodeHttp from "node:http";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { ResolvedMcpServer } from "@aide/contracts/agentTools";
+import type { ResolvedMcpServer } from "@diffy/contracts/agentTools";
 import {
   CommandId,
   EnvironmentId,
@@ -14,10 +14,10 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -265,7 +265,7 @@ const makeShared = () => {
     McpGateway.layer.pipe(
       Layer.provideMerge(McpClientOAuth.layer),
       Layer.provide(ServerSecretStore.layer),
-      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-mcp-gateway-test-" })),
+      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "diffy-mcp-gateway-test-" })),
       Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer)),
     ),
     layerEventSink,
@@ -440,7 +440,7 @@ const call = (
 ) =>
   Effect.promise(() =>
     handler(
-      new Request(`http://aide.local${path}`, {
+      new Request(`http://diffy.local${path}`, {
         method: "POST",
         body: init.body ?? rpc("initialize"),
         // A streamed body has no Content-Length, which is what the size cap must not rely on.
@@ -488,7 +488,7 @@ it.live("points every agent at the gateway while it is on", () =>
       for (const secret of ["first", "client-secret", upstream.base, "X-Team"]) {
         assert.notInclude(config, secret);
       }
-      // Servers aide holds no sign-in for keep their own; stdio servers stay direct.
+      // Servers diffy holds no sign-in for keep their own; stdio servers stay direct.
       const docs = tools.servers.find((server) => server.name === "docs")?.transport;
       assert.strictEqual(docs?.type === "http" ? docs.url : undefined, `${upstream.base}/mcp`);
       assert.strictEqual(
@@ -496,7 +496,7 @@ it.live("points every agent at the gateway while it is on", () =>
         "stdio",
       );
     }
-    // A server aide hasn't signed in to keeps its client, but never the secret from settings.
+    // A server diffy hasn't signed in to keeps its client, but never the secret from settings.
     const unrouted = yield* gateway.route({
       enabled: true,
       providerInstanceId: claude,
@@ -520,7 +520,7 @@ it.live("points every agent at the gateway while it is on", () =>
       ),
     });
     assert.notInclude(JSON.stringify(unrouted), "mail-secret");
-    // Nor one aide can't relay at all, such as plain HTTP off this machine.
+    // Nor one diffy can't relay at all, such as plain HTTP off this machine.
     const unrelayable = yield* gateway.route({
       enabled: true,
       providerInstanceId: claude,
@@ -549,7 +549,7 @@ it.live("points every agent at the gateway while it is on", () =>
   }).pipe(Effect.scoped),
 );
 
-it.live("relays a routed session to its upstream with aide's token added only there", () =>
+it.live("relays a routed session to its upstream with diffy's token added only there", () =>
   Effect.gen(function* () {
     const { route, services, upstream, servers } = yield* setup;
     yield* route();
@@ -557,7 +557,7 @@ it.live("relays a routed session to its upstream with aide's token added only th
 
     const initialized = yield* call(handler, "/mcp/up/logs", {
       bearer: "session-a",
-      headers: { cookie: "aide=session", "mcp-protocol-version": "2025-06-18" },
+      headers: { cookie: "diffy=session", "mcp-protocol-version": "2025-06-18" },
     });
     assert.strictEqual(initialized.status, 200);
     assert.strictEqual(initialized.headers.get("mcp-session-id"), "upstream-session");
@@ -854,7 +854,7 @@ it.live("asks for a sign-in when a routed grant is lost, and recovers without a 
       mcpSignIn: { server: "logs" },
     });
 
-    // Signing in again through aide serves the same routed session on its next request.
+    // Signing in again through diffy serves the same routed session on its next request.
     upstream.refused.clear();
     yield* signIn(logs).pipe(Effect.provide(services));
     const recovered = yield* call(handler, "/mcp/up/logs", { bearer: "session-a" });

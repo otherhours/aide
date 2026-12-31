@@ -1,8 +1,8 @@
 import { PlusIcon, XIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useState, type SetStateAction } from "react";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ServerProviderModel } from "@diffy/contracts/server";
 import {
   type CustomModelDraft,
   definitionFromDraft,
@@ -21,8 +21,8 @@ import {
   withOption,
   withOptionPreset,
   withoutOption,
-} from "@aide/client-runtime/custom-model-editor";
-import type { CustomModelDefinition } from "@aide/shared/model";
+} from "@diffy/client-runtime/custom-model-editor";
+import type { CustomModelDefinition } from "@diffy/shared/model";
 
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";

@@ -1,20 +1,20 @@
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import {
   HttpQuotaResponse,
   UsageLimitSourceError,
   type UsageLimitSourceConsumeResetCreditInput,
   type ProviderConsumeResetCreditResult,
   type UsageLimitSourceSnapshot,
-} from "@aide/contracts/providerUsageLimits";
+} from "@diffy/contracts/providerUsageLimits";
 import {
   DEFAULT_PROVIDER_HEALTH_REFRESH_INTERVAL,
   UsageLimitSourceConfig,
   type ServerSettings,
-} from "@aide/contracts/settings";
-import { settingsSecretLiteral } from "@aide/contracts/settingsSecretValue";
-import type { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
-import { resolveServerBackgroundActivitySettings } from "@aide/shared/backgroundActivitySettings";
-import { hubRoutes, windowLimitsModel } from "@aide/shared/usageLimits";
+} from "@diffy/contracts/settings";
+import { settingsSecretLiteral } from "@diffy/contracts/settingsSecretValue";
+import type { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
+import { resolveServerBackgroundActivitySettings } from "@diffy/shared/backgroundActivitySettings";
+import { hubRoutes, windowLimitsModel } from "@diffy/shared/usageLimits";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -33,7 +33,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
 import * as SecretResolverLayer from "../secrets/SecretResolver.ts";
 import { resolveSettingsSecrets } from "../secrets/settingsSecretValue.ts";
 import * as Settings from "../serverSettings.ts";
@@ -76,7 +76,7 @@ export class UsageLimitSources extends Context.Service<
       input: UsageLimitSourceConsumeResetCreditInput,
     ) => Effect.Effect<ProviderConsumeResetCreditResult, UsageLimitSourceError>;
   }
->()("aide/usage/UsageLimitSources") {}
+>()("diffy/usage/UsageLimitSources") {}
 
 function sourceLabel(id: string, config: UsageLimitSourceConfig): string {
   if (config.label) return config.label;
@@ -314,7 +314,7 @@ export const make = Effect.gen(function* () {
     input: UsageLimitSourceConsumeResetCreditInput,
   ) {
     const settings = yield* settingsService.getSettings.pipe(
-      // oxlint-disable-next-line aide/require-error-cause -- RPC wire error with no cause field; clients show only this detail
+      // oxlint-disable-next-line diffy/require-error-cause -- RPC wire error with no cause field; clients show only this detail
       Effect.mapError(() => new UsageLimitSourceError({ detail: "Could not read hub settings." })),
     );
     const config = settings.usageLimitSources[input.sourceId];
@@ -456,7 +456,7 @@ export class UsageLimitResetFallback extends Context.Reference<{
     endpoint: string,
     model: string | null,
   ) => Effect.Effect<string | null>;
-}>("aide/usage/UsageLimitResetFallback", {
+}>("diffy/usage/UsageLimitResetFallback", {
   defaultValue: () => ({ resetAt: () => Effect.succeed(null) }),
 }) {}
 

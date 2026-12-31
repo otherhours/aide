@@ -1,7 +1,7 @@
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EditorId } from "@diffy/contracts/editor";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@diffy/shared/keybindings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vite-plus/test";

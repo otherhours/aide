@@ -2,13 +2,13 @@
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
-  "Reopening the branch picker drops a branch deleted outside aide",
+  "Reopening the branch picker drops a branch deleted outside diffy",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
     await git("branch", "old-feature");
 
@@ -43,7 +43,7 @@ test(
       };
     });
 
-    await aide.open("/");
+    await diffy.open("/");
     const picker = browser
       .locator('[data-slot="combobox-trigger"][aria-label="Branch: main"]:visible')
       .first();

@@ -3,10 +3,10 @@ import {
   type ComposerContextReference,
   formatInlineContextReference,
   removeInlineContextReference,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
-import { isSameAttachmentFile } from "@aide/client-runtime/state/attachments";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import { replaceComposerContextReferences } from "@aide/shared/composerContextReferences";
+} from "@diffy/client-runtime/composer-editor/inline-context-references";
+import { isSameAttachmentFile } from "@diffy/client-runtime/state/attachments";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@diffy/contracts/chatAttachment";
+import { replaceComposerContextReferences } from "@diffy/shared/composerContextReferences";
 import { msg, type Msg, useMessages } from "gt-react";
 
 import {

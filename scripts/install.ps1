@@ -1,32 +1,32 @@
-# Installs the aide CLI from a GitHub Release archive on Windows. Needs
+# Installs the diffy CLI from a GitHub Release archive on Windows. Needs
 # only PowerShell 5.1+; no Node, npm, or compiler.
 #
-#   irm https://github.com/otherhours/aide | iex
+#   irm https://github.com/otherhours/diffy | iex
 #
 # Environment:
-#   AIDE_CHANNEL           release train to follow: stable, nightly, or preview
+#   DIFFY_CHANNEL           release train to follow: stable, nightly, or preview
 #                            (default: stable; preview is a maintainers' test train)
-#   AIDE_VERSION           exact version to install (overrides AIDE_CHANNEL)
-#   AIDE_HOME              aide home directory (default: ~\.aide)
-#   AIDE_INSTALL_BIN_DIR   where aide.exe is linked (default: ~\.local\bin)
-#   AIDE_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
+#   DIFFY_VERSION           exact version to install (overrides DIFFY_CHANNEL)
+#   DIFFY_HOME              diffy home directory (default: ~\.diffy)
+#   DIFFY_INSTALL_BIN_DIR   where diffy.exe is linked (default: ~\.local\bin)
+#   DIFFY_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
 #
-# The archive is unpacked into $AIDE_HOME\runtime\versions\<version>, the
-# same layout `aide service install` uses, so the service reuses this download.
+# The archive is unpacked into $DIFFY_HOME\runtime\versions\<version>, the
+# same layout `diffy service install` uses, so the service reuses this download.
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$repo = "otherhours/aide"
-$baseUrl = if ($env:AIDE_RELEASE_BASE_URL) { $env:AIDE_RELEASE_BASE_URL.TrimEnd("/") } else { "https://github.com/$repo/releases/download" }
-$aideHome = if ($env:AIDE_HOME) { $env:AIDE_HOME } else { Join-Path $HOME ".aide" }
-$binDir = if ($env:AIDE_INSTALL_BIN_DIR) { $env:AIDE_INSTALL_BIN_DIR } else { Join-Path $HOME ".local\bin" }
-# Expands `~` and makes the path absolute: .NET calls and aide.cmd take it literally, cmdlets do not.
-$aideHome = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($aideHome)
+$repo = "otherhours/diffy"
+$baseUrl = if ($env:DIFFY_RELEASE_BASE_URL) { $env:DIFFY_RELEASE_BASE_URL.TrimEnd("/") } else { "https://github.com/$repo/releases/download" }
+$diffyHome = if ($env:DIFFY_HOME) { $env:DIFFY_HOME } else { Join-Path $HOME ".diffy" }
+$binDir = if ($env:DIFFY_INSTALL_BIN_DIR) { $env:DIFFY_INSTALL_BIN_DIR } else { Join-Path $HOME ".local\bin" }
+# Expands `~` and makes the path absolute: .NET calls and diffy.cmd take it literally, cmdlets do not.
+$diffyHome = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($diffyHome)
 # Absolute, so PATH never gets a folder that changes with the working directory.
 $binDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($binDir)
 
 function Fail([string] $message) {
-  Write-Error "aide install: $message"
+  Write-Error "diffy install: $message"
   exit 1
 }
 
@@ -131,7 +131,7 @@ if ($interactive) {
   [Console]::Error.WriteLine()
   for ($i = 0; $i -lt $mark.Length; $i++) {
     $row = $mark[$i].Replace('#', [char]0x2588).Replace('^', [char]0x2580).Replace('_', [char]0x2584)
-    $label = if ($i -eq 1) { "     ${bold}aide$reset" } elseif ($i -eq 2) { "     ${muted}CLI installer$reset" } else { "" }
+    $label = if ($i -eq 1) { "     ${bold}diffy$reset" } elseif ($i -eq 2) { "     ${muted}CLI installer$reset" } else { "" }
     [Console]::Error.WriteLine("  $bold$row$reset$label")
   }
   [Console]::Error.WriteLine()
@@ -146,45 +146,45 @@ $arch = switch ($rawArch) {
   default { Fail "unsupported architecture $rawArch" }
 }
 
-$channel = if ($env:AIDE_CHANNEL) { $env:AIDE_CHANNEL } else { "stable" }
-$version = $env:AIDE_VERSION
+$channel = if ($env:DIFFY_CHANNEL) { $env:DIFFY_CHANNEL } else { "stable" }
+$version = $env:DIFFY_VERSION
 if (-not $version) {
   $tagPattern = switch ($channel) {
     "stable" { '^v\d+\.\d+\.\d+$' }
     "nightly" { '^v\d+\.\d+\.\d+-nightly\.\d+\.\d+$' }
     "preview" { '^v\d+\.\d+\.\d+-preview\.\d+\.\d+$' }
-    default { Fail "AIDE_CHANNEL must be stable, nightly, or preview" }
+    default { Fail "DIFFY_CHANNEL must be stable, nightly, or preview" }
   }
   if ($channel -eq "stable") {
     # release.yml marks only plain stable releases latest. This is a github.com
     # page, so it is not cut off by a page of newer nightlies or the API quota.
-    $release = Invoke-Retrying { Invoke-RestMethod -Uri "https://github.com/$repo/releases/latest" -Headers @{ "User-Agent" = "aide-install"; "Accept" = "application/json" } }
+    $release = Invoke-Retrying { Invoke-RestMethod -Uri "https://github.com/$repo/releases/latest" -Headers @{ "User-Agent" = "diffy-install"; "Accept" = "application/json" } }
     $tag = ($release | Where-Object { $_.tag_name -match $tagPattern }).tag_name
   } else {
     $tag = $null
     for ($page = 1; -not $tag -and $page -le 10; $page++) {
-      $releases = Invoke-Retrying { Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=100&page=$page" -Headers @{ "User-Agent" = "aide-install" } }
+      $releases = Invoke-Retrying { Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=100&page=$page" -Headers @{ "User-Agent" = "diffy-install" } }
       $tag = ($releases | Where-Object { -not $_.draft -and $_.tag_name -match $tagPattern } | Select-Object -First 1).tag_name
       if (-not $releases) { break }
     }
   }
-  if (-not $tag) { Fail "could not find a $channel release; set AIDE_VERSION" }
+  if (-not $tag) { Fail "could not find a $channel release; set DIFFY_VERSION" }
   $version = $tag.Substring(1)
 }
 if ($version -match '-preview\.') {
-  Write-Warning "aide $version is a preview build. Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, and are never offered as updates. Set AIDE_CHANNEL=stable (the default) for a supported build."
-  if ($channel -ne "preview" -and -not $env:AIDE_VERSION) {
+  Write-Warning "diffy $version is a preview build. Preview builds are cut by maintainers from unreleased branches to exercise the release pipeline. They can be broken, receive no fixes, and are never offered as updates. Set DIFFY_CHANNEL=stable (the default) for a supported build."
+  if ($channel -ne "preview" -and -not $env:DIFFY_VERSION) {
     Fail "refusing a preview build that was not explicitly requested"
   }
 }
 
-$stem = "aide-$version-win32-$arch"
+$stem = "diffy-$version-win32-$arch"
 $archive = "$stem.zip"
-$versionsDir = Join-Path $aideHome "runtime\versions"
+$versionsDir = Join-Path $diffyHome "runtime\versions"
 $targetDir = Join-Path $versionsDir $version
 $marker = Join-Path $targetDir ".install-complete"
 
-if ((Test-Path -LiteralPath (Join-Path $targetDir "aide.exe") -PathType Leaf) -and
+if ((Test-Path -LiteralPath (Join-Path $targetDir "diffy.exe") -PathType Leaf) -and
     (Test-Path -LiteralPath $marker -PathType Leaf) -and ((Get-Content -LiteralPath $marker -Raw).Trim() -eq $version)) {
   Step "Version $version is already downloaded."
 } else {
@@ -193,14 +193,14 @@ if ((Test-Path -LiteralPath (Join-Path $targetDir "aide.exe") -PathType Leaf) -a
   New-Item -ItemType Directory -Path $staging | Out-Null
   try {
     if ($interactive) { [Console]::Error.Write("`r$esc[2K") }
-    [Console]::Error.WriteLine("  ${muted}Installing$reset aide $bold$version$reset`n")
+    [Console]::Error.WriteLine("  ${muted}Installing$reset diffy $bold$version$reset`n")
     Step "Downloading..."
     try {
       Fetch "$baseUrl/v$version/SHA256SUMS" (Join-Path $staging "SHA256SUMS")
     } catch {
       $status = $_.Exception.Response.StatusCode.value__
       if ($status -eq 404) {
-        Fail "aide $version has no release archive for win32-$arch; releases before the self-contained CLI can only be installed with 'npm install -g aide@$version'"
+        Fail "diffy $version has no release archive for win32-$arch; releases before the self-contained CLI can only be installed with 'npm install -g diffy@$version'"
       }
       throw
     }
@@ -214,7 +214,7 @@ if ((Test-Path -LiteralPath (Join-Path $targetDir "aide.exe") -PathType Leaf) -a
     $actual = (Get-FileHash -Algorithm SHA256 (Join-Path $staging $archive)).Hash.ToLowerInvariant()
     if ($actual -ne $expected) { Fail "checksum mismatch for $archive" }
 
-    Step "Extracting aide..."
+    Step "Extracting diffy..."
     # The archive module reads the global preference, not the caller's local scope.
     $savedProgress = $global:ProgressPreference
     try {
@@ -224,7 +224,7 @@ if ((Test-Path -LiteralPath (Join-Path $targetDir "aide.exe") -PathType Leaf) -a
     Get-ChildItem (Join-Path $staging $stem) | Move-Item -Destination $staging
     Remove-Item (Join-Path $staging $stem), (Join-Path $staging $archive), (Join-Path $staging "SHA256SUMS") -Recurse -Force
 
-    & (Join-Path $staging "aide.exe") --version | Out-Null
+    & (Join-Path $staging "diffy.exe") --version | Out-Null
     if ($LASTEXITCODE -ne 0) { Fail "the downloaded executable does not run" }
     Set-Content -Path (Join-Path $staging ".install-complete") -Value $version -NoNewline
 
@@ -236,53 +236,53 @@ if ((Test-Path -LiteralPath (Join-Path $targetDir "aide.exe") -PathType Leaf) -a
   }
 }
 
-Step "Setting up the aide command..."
+Step "Setting up the diffy command..."
 New-Item -ItemType Directory -Force -Path $binDir | Out-Null
-$shim = Join-Path $binDir "aide.cmd"
-# Replace only a shim that runs a version in this home; never the desktop app's or another aide.
+$shim = Join-Path $binDir "diffy.cmd"
+# Replace only a shim that runs a version in this home; never the desktop app's or another diffy.
 if (Test-Path -LiteralPath $shim) {
   $existingTarget = ""
   # The shim is UTF-8 without a BOM; Windows PowerShell 5.1 reads files as ANSI by default.
-  # Only a shim exactly as written here counts; a user's wrapper that also runs aide.exe does not.
+  # Only a shim exactly as written here counts; a user's wrapper that also runs diffy.exe does not.
   $existing = [System.IO.File]::ReadAllText($shim, [System.Text.Encoding]::UTF8)
   if ($existing -match '^@echo off\r?\n"([^"]+)" %\*\s*$') { $existingTarget = $Matches[1] }
   # Full paths, so a target like versions\..\other cannot pass as ours.
   $ownedPrefix = [System.IO.Path]::GetFullPath($versionsDir).TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar
   if ($existingTarget) { $existingTarget = [System.IO.Path]::GetFullPath($existingTarget) }
-  # Exactly <version>\aide.exe, never another program inside a version.
+  # Exactly <version>\diffy.exe, never another program inside a version.
   $owned = $existingTarget.StartsWith($ownedPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and
-    ($existingTarget.Substring($ownedPrefix.Length) -match '^[^\\/]+\\aide\.exe$')
+    ($existingTarget.Substring($ownedPrefix.Length) -match '^[^\\/]+\\diffy\.exe$')
   if (-not $owned) {
-    Fail "another aide is already at $shim. Remove it and run this again, or run $(Join-Path $targetDir 'aide.exe') directly."
+    Fail "another diffy is already at $shim. Remove it and run this again, or run $(Join-Path $targetDir 'diffy.exe') directly."
   }
 }
 # UTF-8 without a BOM: cmd.exe reads the shim as-is, and ASCII would corrupt
 # non-ASCII characters in the user's home path.
-[System.IO.File]::WriteAllText($shim, "@echo off`r`n`"$(Join-Path $targetDir 'aide.exe')`" %*", (New-Object System.Text.UTF8Encoding $false))
+[System.IO.File]::WriteAllText($shim, "@echo off`r`n`"$(Join-Path $targetDir 'diffy.exe')`" %*", (New-Object System.Text.UTF8Encoding $false))
 # Pruning keeps what this shim points at; a background service cannot see $binDir otherwise.
-$launchers = Join-Path $aideHome "runtime\launchers"
+$launchers = Join-Path $diffyHome "runtime\launchers"
 $shimPath = (Resolve-Path -LiteralPath $shim).Path
 if (-not ((Test-Path $launchers) -and ((Get-Content $launchers) -contains $shimPath))) {
   [System.IO.File]::AppendAllText($launchers, "$shimPath`r`n", (New-Object System.Text.UTF8Encoding $false))
 }
 if ($interactive) { [Console]::Error.Write("`r$esc[2K") }
-[Console]::Error.WriteLine("  ${green}Installed aide $version$reset`n")
+[Console]::Error.WriteLine("  ${green}Installed diffy $version$reset`n")
 if ($binDir.Contains(";")) {
   # PATH would split the folder at the `;`, so name the command in full instead.
   Write-Host "  Run ${bold}& '$($shim.Replace("'", "''"))'$reset to get started.`n"
 } else {
   # Either side may end in a separator. Trim only here: a drive root keeps its `\` for Join-Path.
   $added = ($env:PATH -split ";" | ForEach-Object { $_.TrimEnd('\', '/') }) -notcontains $binDir.TrimEnd('\', '/')
-  # `irm | iex` runs in the user's own session, so aide works in this window right away.
-  # Last, so it never shadows another aide.
+  # `irm | iex` runs in the user's own session, so diffy works in this window right away.
+  # Last, so it never shadows another diffy.
   if ($added) { $env:Path = "$env:Path;$binDir" }
-  # A aide earlier on PATH runs instead, so name this one in full.
-  $first = Get-Command aide -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+  # A diffy earlier on PATH runs instead, so name this one in full.
+  $first = Get-Command diffy -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($first -and [System.IO.Path]::GetFullPath($first.Source) -ne [System.IO.Path]::GetFullPath($shimPath)) {
-    Write-Host "  Another aide at $($first.Source) runs first, so run ${bold}& '$($shim.Replace("'", "''"))'$reset to use this one.`n"
+    Write-Host "  Another diffy at $($first.Source) runs first, so run ${bold}& '$($shim.Replace("'", "''"))'$reset to use this one.`n"
   } elseif ($added) {
-    Write-Host "  Run ${bold}aide$reset to get started. For new windows, add $binDir to your PATH.`n"
+    Write-Host "  Run ${bold}diffy$reset to get started. For new windows, add $binDir to your PATH.`n"
   } else {
-    Write-Host "  Run ${bold}aide$reset to use aide here, or ${bold}aide up$reset to use it from your other devices.`n"
+    Write-Host "  Run ${bold}diffy$reset to use diffy here, or ${bold}diffy up$reset to use it from your other devices.`n"
   }
 }

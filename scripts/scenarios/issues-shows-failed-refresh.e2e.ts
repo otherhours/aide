@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
-import type { IssueDetail, IssueRef } from "@aide/contracts/issue";
+import type { IssueDetail, IssueRef } from "@diffy/contracts/issue";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A failed issue refresh tells the reader what went wrong",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo");
     await browser.addInitScript(() => {
       let rateLimited = false;
       Object.assign(window, {
@@ -102,7 +102,7 @@ test(
       };
     });
 
-    await aide.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
+    await diffy.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
     await screen.getByText("Issue before the rate limit", { exact: true }).waitFor();
     await browser.evaluate(() => {
       (window as unknown as { armIssueRefreshFailure: () => void }).armIssueRefreshFailure();

@@ -1,8 +1,8 @@
 import { assert, it } from "@effect/vitest";
-import { DeviceHostId } from "@aide/contracts/device";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import { DeviceHostId } from "@diffy/contracts/device";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
+import { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 
 import {

@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

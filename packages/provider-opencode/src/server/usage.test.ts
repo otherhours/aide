@@ -1,10 +1,10 @@
 import type * as NodeWorkerThreads from "node:worker_threads";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

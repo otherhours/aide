@@ -1,17 +1,17 @@
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
 import type {
   OrchestrationV2ThreadShell,
   OrchestrationV2TurnItemStatus,
   OrchestrationV2Subagent,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import {
   resolveSubagentMetadata,
   subagentCardPreview,
-} from "@aide/client-runtime/state/subagent-display";
-import { formatSelectedEffort } from "@aide/client-runtime/state/thread-execution";
-import { resolveSelectableModel } from "@aide/shared/model";
+} from "@diffy/client-runtime/state/subagent-display";
+import { formatSelectedEffort } from "@diffy/client-runtime/state/thread-execution";
+import { resolveSelectableModel } from "@diffy/shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import { useGT, useMessages } from "gt-react";
 import type { ReactNode } from "react";

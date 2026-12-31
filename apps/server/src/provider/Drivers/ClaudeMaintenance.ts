@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import {
   lookUpLatestVersion,
   makeCachedProviderMaintenanceResolution,
@@ -7,9 +7,9 @@ import {
   resolveProviderMaintenanceCapabilitiesEffect,
   type ProviderMaintenanceCapabilities,
   type ProviderMaintenanceResolverServices,
-} from "@aide/provider-core/server/maintenanceResolver";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { fromLenientJson } from "@aide/shared/schemaJson";
+} from "@diffy/provider-core/server/maintenanceResolver";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { fromLenientJson } from "@diffy/shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

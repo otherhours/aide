@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 
 // Keep the latest copy's files alive after source removal, including preview URL revocation.
 // Replacing the copy releases the previous files instead of accumulating draft attachments.

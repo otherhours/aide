@@ -1,4 +1,4 @@
-import { parseUrl } from "@aide/shared/url";
+import { parseUrl } from "@diffy/shared/url";
 
 import { sourceControlClients, type ReferenceAutolink } from "./sourceControlClients.ts";
 

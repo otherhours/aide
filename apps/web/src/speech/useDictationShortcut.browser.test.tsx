@@ -1,4 +1,4 @@
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@diffy/shared/keybindings";
 import { createRef, useRef, useState, type RefObject } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

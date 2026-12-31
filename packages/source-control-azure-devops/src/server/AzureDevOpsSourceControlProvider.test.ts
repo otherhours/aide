@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import type * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
-import { processOutput } from "@aide/source-control-testing/TestSourceControlHost";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
+import type * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
+import { processOutput } from "@diffy/source-control-testing/TestSourceControlHost";
 import { assert, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

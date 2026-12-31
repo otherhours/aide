@@ -1,10 +1,10 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { PreviewTabId } from "@aide/contracts/preview";
-import type { PreviewAutomationRequest } from "@aide/contracts/previewAutomation";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { PreviewTabId } from "@diffy/contracts/preview";
+import type { PreviewAutomationRequest } from "@diffy/contracts/previewAutomation";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -135,7 +135,7 @@ describe("claimPreviewRecording", () => {
       expect(wrongPath._tag).toBe("Failure");
     }).pipe(
       Effect.provide(
-        ServerConfig.layerTest(process.cwd(), { prefix: "aide-preview-recording-" }).pipe(
+        ServerConfig.layerTest(process.cwd(), { prefix: "diffy-preview-recording-" }).pipe(
           Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         ),
       ),
@@ -167,7 +167,7 @@ describe("claimPreviewRecording", () => {
       expect(yield* fileSystem.exists(pendingPath)).toBe(true);
     }).pipe(
       Effect.provide(
-        ServerConfig.layerTest(process.cwd(), { prefix: "aide-preview-recording-" }).pipe(
+        ServerConfig.layerTest(process.cwd(), { prefix: "diffy-preview-recording-" }).pipe(
           Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         ),
       ),

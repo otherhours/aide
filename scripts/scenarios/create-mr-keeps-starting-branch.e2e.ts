@@ -1,17 +1,17 @@
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Creating a merge request keeps the branch the action started on",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("demo");
     const remote = `${project}-remote.git`;
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
     const mergeRequest = {
@@ -25,7 +25,7 @@ test(
       web_url: "https://gitlab.scenario.invalid/example/demo/-/merge_requests/42",
     };
     writeFakeCli({
-      directory: `${AIDE_HOME}/bin`,
+      directory: `${DIFFY_HOME}/bin`,
       name: "glab",
       source: `
       const args = process.argv.slice(2);
@@ -62,10 +62,10 @@ test(
     await git("commit", "--allow-empty", "-m", "Feature work");
 
     const input = { project, title: "Feature work", messages: ["Start"] };
-    const thread = await aide.thread({ ...input, model: "default" }).catch((error: unknown) => {
+    const thread = await diffy.thread({ ...input, model: "default" }).catch((error: unknown) => {
       if (!String(error).includes("Model default is not advertised by provider devReplay."))
         throw error;
-      return aide.thread(input);
+      return diffy.thread(input);
     });
     // Apply the external checkout while Git is pushing, after it resolved the source ref.
     await runPromise(
@@ -78,7 +78,7 @@ test(
       ),
     );
 
-    await aide.open(thread, { threadDetailsItems: { gitActions: true } });
+    await diffy.open(thread, { threadDetailsItems: { gitActions: true } });
     await screen.getByRole("button", "Git action options").tap();
     await screen.getByRole("menuitem", "Create MR", { exact: true }).tap();
     await screen.getByText(/^Opened MR #42$|^Created MR$|^Action failed$/).waitFor();

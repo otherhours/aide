@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import type * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { VcsCheckpointStorageError } from "@aide/contracts/vcs";
+import { VcsCheckpointStorageError } from "@diffy/contracts/vcs";
 
 import { IN_PROCESS_INDEX_DIFF_MAX_BYTES, indexHasAdditionalEntries } from "./gitIndexStat.ts";
 import type * as VcsDriver from "./VcsDriver.ts";
@@ -17,7 +17,7 @@ import * as VcsProcess from "./VcsProcess.ts";
  * `git add` trusts the stat data of files it already hashed instead of rehashing every untracked
  * or modified file. The index lives in the common Git directory, never in the worktree.
  */
-const DIRECTORY = "aide-checkpoint-indexes";
+const DIRECTORY = "diffy-checkpoint-indexes";
 // Archived threads stop capturing; their indexes age out instead of waiting for a delete.
 const IDLE_MS = 14 * 24 * 60 * 60 * 1000;
 const MAX_INDEXES = 32;

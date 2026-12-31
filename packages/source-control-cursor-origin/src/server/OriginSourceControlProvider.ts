@@ -5,16 +5,16 @@ import * as Schema from "effect/Schema";
 import {
   SourceControlProviderError,
   SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import { CURSOR_ORIGIN_WEB_BASE_URL } from "../shared/definition.ts";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@diffy/source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
 import {
   probeSourceControlProvider,
   providerAuth,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@aide/source-control-core/server/discovery";
+} from "@diffy/source-control-core/server/discovery";
 
 import * as OriginCli from "./OriginCli.ts";
 import {

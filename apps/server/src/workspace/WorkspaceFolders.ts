@@ -1,8 +1,8 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@aide/contracts/project";
-import { AIDE_PROJECT_FILE_NAME } from "@aide/contracts/aideProjectFile";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@diffy/contracts/project";
+import { DIFFY_PROJECT_FILE_NAME } from "@diffy/contracts/diffyProjectFile";
 import {
   type TaskFolder,
   type WorkspaceFolder,
@@ -11,15 +11,15 @@ import {
   type WorkspaceScanFoldersInput,
   type WorkspaceScanFoldersResult,
   WorkspaceFoldersError,
-} from "@aide/contracts/workspaceFolders";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { isWindowsAbsolutePath } from "@aide/shared/path";
-import { fromLenientJson } from "@aide/shared/schemaJson";
-import { parseAideProjectFile } from "@aide/shared/aideProjectFile";
+} from "@diffy/contracts/workspaceFolders";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { isWindowsAbsolutePath } from "@diffy/shared/path";
+import { fromLenientJson } from "@diffy/shared/schemaJson";
+import { parseDiffyProjectFile } from "@diffy/shared/diffyProjectFile";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+import { directoryCandidateNames } from "@diffy/shared/directoryEntries";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -83,7 +83,7 @@ export class WorkspaceFolders extends Context.Service<
       input: WorkspaceScanFoldersInput,
     ) => Effect.Effect<WorkspaceScanFoldersResult, WorkspaceFoldersError>;
   }
->()("aide/workspace/WorkspaceFolders") {}
+>()("diffy/workspace/WorkspaceFolders") {}
 
 const DETECTION_CONCURRENCY = 8;
 // Every scan in the process shares Node's 4 libuv workers. A folder macOS privacy protection
@@ -220,7 +220,7 @@ const folderProbes = Effect.fnUntraced(function* (declaredSubmodules?: DeclaredS
   const stat = (target: string) =>
     probe(fileSystem.stat(target)).pipe(Effect.orElseSucceed(() => undefined));
   const gitEntry = (folder: string) => stat(path.join(folder, ".git"));
-  // A aide project can start below a Git root, where its own scan cannot see the .gitmodules file.
+  // A diffy project can start below a Git root, where its own scan cannot see the .gitmodules file.
   const isDeclaredSubmodule = Effect.fnUntraced(function* (folder: string) {
     for (let parent = path.dirname(folder); ; parent = path.dirname(parent)) {
       if ((yield* gitEntry(parent)) !== undefined) {
@@ -332,7 +332,7 @@ const scanFolders = Effect.fn("WorkspaceFolders.scan")(function* (
   );
   const entries = yield* readEntries(root).pipe(
     Effect.mapError(
-      // oxlint-disable-next-line aide/require-error-cause -- RPC wire error with no cause field; clients show only this detail
+      // oxlint-disable-next-line diffy/require-error-cause -- RPC wire error with no cause field; clients show only this detail
       () => new WorkspaceFoldersError({ operation: "scan", detail: `Could not read ${root}.` }),
     ),
   );
@@ -476,7 +476,7 @@ const scanFolders = Effect.fn("WorkspaceFolders.scan")(function* (
 
 /**
  * The repositories inside a project folder, read from disk: the ones a scan finds there, less
- * those the project's `aide.json` leaves out. A folder outside it is never found this way, since
+ * those the project's `diffy.json` leaves out. A folder outside it is never found this way, since
  * tracking one grants agents a place they could not reach before.
  */
 export const discoverFolders = Effect.fn("WorkspaceFolders.discover")(function* (
@@ -493,8 +493,8 @@ export const discoverFolders = Effect.fn("WorkspaceFolders.discover")(function* 
   const { realPath, ownsHistory } = yield* folderProbes(declaredSubmodules);
   const root = path.resolve(expandHomePath(workspaceRoot.trim(), yield* HostProcess.HomeDirectory));
   const ignored = (
-    parseAideProjectFile(
-      yield* readRegularFile(path.join(root, AIDE_PROJECT_FILE_NAME)).pipe(
+    parseDiffyProjectFile(
+      yield* readRegularFile(path.join(root, DIFFY_PROJECT_FILE_NAME)).pipe(
         Effect.orElseSucceed(() => ""),
       ),
     )?.ignoreRepositories ?? []
@@ -599,7 +599,7 @@ const make = Effect.gen(function* () {
   const readProject = Effect.fn("WorkspaceFolders.readProject")(function* (projectId: ProjectId) {
     const row = yield* projects.get(projectId).pipe(
       Effect.mapError(
-        // oxlint-disable-next-line aide/require-error-cause -- RPC wire error with no cause field; clients show only this detail
+        // oxlint-disable-next-line diffy/require-error-cause -- RPC wire error with no cause field; clients show only this detail
         () => new WorkspaceFoldersError({ operation: "list", detail: "Failed to read project." }),
       ),
     );

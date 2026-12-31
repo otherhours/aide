@@ -3,21 +3,21 @@ import {
   pullRequestLinkCommit,
   resolvePullRequestReviewAnchor,
   type PullRequestAnchor,
-} from "@aide/shared/pullRequestAnchor";
-import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@aide/client-runtime/state/pull-requests";
-import { normalizeThreadPullRequestKey } from "@aide/client-runtime/thread-pull-requests";
+} from "@diffy/shared/pullRequestAnchor";
+import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@diffy/client-runtime/state/pull-requests";
+import { normalizeThreadPullRequestKey } from "@diffy/client-runtime/thread-pull-requests";
 import { useAtomValue } from "@effect/atom-react";
 import { usePullRequestStack } from "~/state/usePullRequestStack";
-import { pullRequestReferenceHostTarget } from "@aide/client-runtime/change-request-links";
-import { scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
+import { pullRequestReferenceHostTarget } from "@diffy/client-runtime/change-request-links";
+import { scopeProjectRef, scopeThreadRef } from "@diffy/client-runtime/environment";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import type {
   PullRequestAction,
   PullRequestDetail,
@@ -26,9 +26,9 @@ import type {
   PullRequestUpdateMethod,
   PullRequestRef,
   PullRequestSummary,
-} from "@aide/contracts/pullRequest";
-import type { PullRequestReviewGuideStop } from "@aide/contracts/pullRequestReviewGuide";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+} from "@diffy/contracts/pullRequest";
+import type { PullRequestReviewGuideStop } from "@diffy/contracts/pullRequestReviewGuide";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
 import {
   ArrowDownUpIcon,
   ArrowLeftIcon,
@@ -49,7 +49,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var, select, plural, part, type Msg } from "gt-react";
 
 import { useFormattingLocale } from "~/i18n/I18nProvider";
@@ -88,7 +88,7 @@ import { PullRequestChangeBreakdownStat } from "./PullRequestChangeBreakdownStat
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@aide/client-runtime/source-control-clients";
+} from "@diffy/client-runtime/source-control-clients";
 import { PullRequestThreadLinks } from "./PullRequestThreadLinks";
 import { vcsEnvironment } from "~/state/vcs";
 import { RelativeTime } from "~/components/RelativeTime";
@@ -181,7 +181,7 @@ import {
 import {
   allowedPullRequestMergeMethods,
   canPerformPullRequestAction,
-} from "@aide/client-runtime/pull-request-actions";
+} from "@diffy/client-runtime/pull-request-actions";
 import { resolvePickableEnvironments } from "./pullRequestProjectAssignment.logic";
 import { PullRequestChecksPopover } from "./PullRequestChecksPopover";
 import {
@@ -614,7 +614,7 @@ export function PullRequestDetailPanel({
     if (target?.kind === "code" || target?.kind === "commits" || target?.kind === "artifacts")
       settleReveal(revealUrl);
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- a clicked link lives in the panel store and selects its tab even when the panel is already mounted
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- a clicked link lives in the panel store and selects its tab even when the panel is already mounted
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- link navigation selects the PR tab and commit scope
     followLink();
@@ -670,7 +670,7 @@ export function PullRequestDetailPanel({
     scroller: HTMLElement;
     target: number;
   } | null>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- restores the scroller's scrollTop before paint after the header condenses
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- restores the scroller's scrollTop before paint after the header condenses
   useLayoutEffect(() => {
     const compensation = compensationRef.current;
     if (compensation === null) return;
@@ -761,7 +761,7 @@ export function PullRequestDetailPanel({
         ),
       );
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- window keydown capture listener for the copy-number shortcut
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- window keydown capture listener for the copy-number shortcut
   useEffect(() => {
     if (!shortcutsEnabled || backgroundThread) return;
     const onKeyDown = (event: KeyboardEvent) => copyFromShortcut(event);
@@ -885,7 +885,7 @@ export function PullRequestDetailPanel({
   const revalidateActivity = useEffectEvent(() => {
     if (loadActivity) activityQuery.refresh();
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- refreshes the activity query after commit when render counts a new detail revision
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- refreshes the activity query after commit when render counts a new detail revision
   useEffect(() => {
     if (activityRevalidations > 0) revalidateActivity();
   }, [activityRevalidations]);
@@ -955,12 +955,12 @@ export function PullRequestDetailPanel({
       settleReveal(revealUrl);
     }
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- a linked comment missing from cached activity asks the host once before the link settles
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- a linked comment missing from cached activity asks the host once before the link settles
   useEffect(() => {
     readHostForReveal();
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- each load that misses the linked item is checked against the host read
   }, [revealMissedAt, revealReadFailed, revealUrl]);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- a host read outliving the panel must not settle a later link
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- a host read outliving the panel must not settle a later link
   useEffect(
     () => () => {
       revealHostRead.current = null;
@@ -969,7 +969,7 @@ export function PullRequestDetailPanel({
   );
   const refreshFromHostOnRequest = useEffectEvent(() => void refreshFromHost());
   const appliedForcedToken = useRef(forcedRefreshToken);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- a new forced refresh token invalidates the host cache and refetches
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- a new forced refresh token invalidates the host cache and refetches
   useEffect(() => {
     if (appliedForcedToken.current === forcedRefreshToken) return;
     appliedForcedToken.current = forcedRefreshToken;
@@ -1526,7 +1526,7 @@ export function PullRequestDetailPanel({
   };
 
   const findingsFetchAbortRef = useRef<AbortController | null>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- aborts an in-flight on-demand activity fetch when switching pull requests or unmounting
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- aborts an in-flight on-demand activity fetch when switching pull requests or unmounting
   useEffect(() => {
     return () => {
       findingsFetchAbortRef.current?.abort();

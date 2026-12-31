@@ -1,9 +1,9 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2GetNativeChildWorkResult,
   OrchestrationV2NativeChildStep,
   OrchestrationV2NativeChildWork,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import { T, useGT } from "gt-react";
 import { ListTreeIcon } from "lucide-react";
 import { useState } from "react";

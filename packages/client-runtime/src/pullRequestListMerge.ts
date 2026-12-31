@@ -1,5 +1,5 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
 import {
   PULL_REQUEST_LIST_PROJECT_LIMIT,
   type PullRequestListCursors,
@@ -7,8 +7,8 @@ import {
   type PullRequestListProjectError,
   type PullRequestListResult,
   type PullRequestProviderSummary,
-} from "@aide/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 import { toSortableTimestamp } from "./state/threadSort.ts";

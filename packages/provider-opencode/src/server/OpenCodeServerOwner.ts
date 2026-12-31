@@ -38,7 +38,7 @@ export class OpenCodeServerOwner extends Context.Service<
     /** Whether a borrow would reuse a server, borrowed or in its idle TTL; never starts one. */
     readonly isRunning: Effect.Effect<boolean>;
   }
->()("@aide/provider-opencode/server/OpenCodeServerOwner") {}
+>()("@diffy/provider-opencode/server/OpenCodeServerOwner") {}
 
 export const make = Effect.fn("OpenCodeServerOwner.make")(function* (input: {
   readonly binaryPath: string;

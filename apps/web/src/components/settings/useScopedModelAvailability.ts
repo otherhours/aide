@@ -1,10 +1,10 @@
-import { chooseSeparateModel } from "@aide/client-runtime/provider-instance-settings";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { chooseSeparateModel } from "@diffy/client-runtime/provider-instance-settings";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   isProviderCheckoutInvestigationCapable,
   type ServerProvider,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import {
   type ClientSettings,
   DEFAULT_SERVER_SETTINGS,
@@ -12,7 +12,7 @@ import {
   type ServerSettingsPatch,
   textGeneratorForSelection,
   type UnifiedSettings,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import * as Equal from "effect/Equal";
 import { useGT } from "gt-react";
 

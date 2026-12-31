@@ -1,5 +1,5 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 import {
   buildThreadFindInput,

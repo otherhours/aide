@@ -7,13 +7,13 @@ import {
   type ProjectId,
   type RunId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { canonicalJsonDigest } from "@aide/contracts/canonicalDigest";
-import { repositoryGroupingKeyOf } from "@aide/contracts/environment";
+} from "@diffy/contracts/baseSchemas";
+import { canonicalJsonDigest } from "@diffy/contracts/canonicalDigest";
+import { repositoryGroupingKeyOf } from "@diffy/contracts/environment";
 import type {
   OrchestrationV2RemoteTaskChild,
   OrchestrationV2Subagent,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   OrchestratorMcpCapabilitiesInput,
   OrchestratorMcpCapabilitiesResult,
@@ -24,8 +24,8 @@ import {
   type OrchestratorMcpThreadSendInput,
   type OrchestratorMcpThreadSendResult,
   type OrchestratorMcpThreadTimelineItem,
-} from "@aide/contracts/orchestratorMcp";
-import { type ProviderInstanceId, ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestratorMcp";
+import { type ProviderInstanceId, ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -38,9 +38,9 @@ import * as Schedule from "effect/Schedule";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as Tool from "effect/ai/Tool";
-import { withExecutedModelNote } from "@aide/provider-core/server/subagentProjection";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { projectsWithRepository } from "@aide/shared/repositoryProjects";
+import { withExecutedModelNote } from "@diffy/provider-core/server/subagentProjection";
+import * as KeyedLock from "@diffy/shared/KeyedLock";
+import { projectsWithRepository } from "@diffy/shared/repositoryProjects";
 
 import * as ToolFailures from "../mcp/ToolFailures.ts";
 import type * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
@@ -77,7 +77,7 @@ const FOLLOW_MAX_BACKOFF = Duration.minutes(5);
 const FOLLOW_MAX_DEFECTS = 3;
 /** How a follower retries; tests step it by hand. */
 export const FollowRetrySchedule = Context.Reference<Schedule.Schedule<unknown>>(
-  "aide/peer/RemoteDelegation/FollowRetrySchedule",
+  "diffy/peer/RemoteDelegation/FollowRetrySchedule",
   {
     defaultValue: () =>
       Schedule.exponential(Duration.seconds(2)).pipe(
@@ -156,7 +156,7 @@ export class RemoteDelegation extends Context.Service<
      */
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
   }
->()("aide/peer/RemoteDelegation") {}
+>()("diffy/peer/RemoteDelegation") {}
 
 /** The other side refused because the thread there runs above this caller's modes. */
 const isModeRefusal = (error: OrchestratorMcpFailure) =>
@@ -212,7 +212,7 @@ const make = Effect.gen(function* () {
       Effect.orElseSucceed(() => undefined),
     );
     // The project's own identity is a one-minute cache that reads blank when
-    // cold, so resolve it here, as the other side's aide_project_list does.
+    // cold, so resolve it here, as the other side's diffy_project_list does.
     const identity =
       here === undefined
         ? null
@@ -228,8 +228,8 @@ const make = Effect.gen(function* () {
     const rows: Array<ProjectListRow> = [];
     let cursor: number | null = 0;
     while (cursor !== null) {
-      const listed: Tool.Success<typeof ProjectToolkit.tools.aide_project_list> =
-        yield* forwarding.call(scope, ProjectToolkit.tools.aide_project_list, environmentId, {
+      const listed: Tool.Success<typeof ProjectToolkit.tools.diffy_project_list> =
+        yield* forwarding.call(scope, ProjectToolkit.tools.diffy_project_list, environmentId, {
           cursor,
           limit: 100,
         });
@@ -242,7 +242,7 @@ const make = Effect.gen(function* () {
       code: "invalid_request",
       message:
         matches.length === 0
-          ? `No project there has this repository (${repositoryGroupingKeyOf(identity)}). Pass target.projectId; aide_project_list with this environmentId lists them. To bring the repository there, use aide_project_clone and then aide_project_create with this environmentId.`
+          ? `No project there has this repository (${repositoryGroupingKeyOf(identity)}). Pass target.projectId; diffy_project_list with this environmentId lists them. To bring the repository there, use diffy_project_clone and then diffy_project_create with this environmentId.`
           : `Several projects there have this repository: ${matches.map((project) => `${project.title} (${project.id})`).join(", ")}. Pass target.projectId.`,
     });
   });
@@ -295,7 +295,7 @@ const make = Effect.gen(function* () {
         .pipe(
           Effect.mapError(
             () =>
-              // oxlint-disable-next-line aide/require-error-cause -- MCP wire failure with no cause field; any failed read is reported as thread not found
+              // oxlint-disable-next-line diffy/require-error-cause -- MCP wire failure with no cause field; any failed read is reported as thread not found
               new OrchestratorMcpFailure({
                 code: "thread_not_found",
                 message: "The calling thread was not found.",
@@ -384,7 +384,7 @@ const make = Effect.gen(function* () {
       const task = taskPrompt(input);
       const title = input.title ?? parent.thread.title;
       const launched = yield* forwarding
-        .call(scope, ProjectToolkit.tools.aide_thread_launch, target.environmentId, {
+        .call(scope, ProjectToolkit.tools.diffy_thread_launch, target.environmentId, {
           projectId,
           title,
           modelSelection: { instanceId, model, ...(options === undefined ? {} : { options }) },
@@ -415,7 +415,7 @@ const make = Effect.gen(function* () {
               new OrchestratorMcpFailure({
                 code: "invalid_request",
                 message:
-                  'This linked environment does not yet support isolation "worktree" on delegate_task. Update the peer, omit isolation, or use aide_thread_launch with environmentId and an explicit workspaceStrategy.baseRef.',
+                  'This linked environment does not yet support isolation "worktree" on delegate_task. Update the peer, omit isolation, or use diffy_thread_launch with environmentId and an explicit workspaceStrategy.baseRef.',
               }),
           ),
         );

@@ -1,12 +1,12 @@
-import { recordServerClock } from "@aide/client-runtime/clock";
-import { scopeProjectRef, scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
+import { recordServerClock } from "@diffy/client-runtime/clock";
+import { scopeProjectRef, scopeThreadRef, scopedThreadKey } from "@diffy/client-runtime/environment";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
   BearerConnectionRegistration,
   BearerConnectionTarget,
-} from "@aide/client-runtime/connection";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/connection";
+import { runAtomCommand } from "@diffy/client-runtime/state/runtime";
 import {
   EnvironmentId,
   EventId,
@@ -16,22 +16,22 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ThreadLaunchInput,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { WS_METHODS } from "@diffy/contracts/rpc";
+import { DEFAULT_CLIENT_SETTINGS } from "@diffy/contracts/settings";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
-} from "@aide/shared/composerContextClipboard";
-import { HTML_RENDER_SELECTION_SCRIPT, injectHtmlRenderBootstrap } from "@aide/shared/htmlRender";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
-import { formatComposerContextReference } from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextClipboard";
+import { HTML_RENDER_SELECTION_SCRIPT, injectHtmlRenderBootstrap } from "@diffy/shared/htmlRender";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@diffy/shared/keybindings";
+import { formatComposerContextReference } from "@diffy/shared/composerContextReferences";
 import type * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
@@ -380,7 +380,7 @@ it("a waiting send follows Auto balance to another machine, but not a project sw
 
   using _files = answerRpc(WS_METHODS.projectsReadFile, () =>
     Effect.succeed({
-      relativePath: "aide.json",
+      relativePath: "diffy.json",
       contents: "",
       byteLength: 0,
       truncated: false,
@@ -1251,7 +1251,7 @@ it("pastes oversized local files as path chips in full access and keeps the limi
   }
   await vi.waitFor(() =>
     expect(readComposerDraftPrompt(threadRef)).toMatch(
-      /^check this \[note\.txt\]\(aide-context:\/\/v1\/file\/[^)]+\) \[Fight Night Round 3 \(USA\)\.7z\]\(\/tmp\/Fight%20Night%20Round%203%20%28USA%29\.7z\) please$/,
+      /^check this \[note\.txt\]\(diffy-context:\/\/v1\/file\/[^)]+\) \[Fight Night Round 3 \(USA\)\.7z\]\(\/tmp\/Fight%20Night%20Round%203%20%28USA%29\.7z\) please$/,
     ),
   );
   await act(() => {
@@ -1345,7 +1345,7 @@ it("a delegated thread names its source by the environment's current name in bot
   // The source was renamed after it delegated, and this client is connected to it.
   const delegated = {
     ...threadWithHistory("thread-delegated", 1),
-    linkOrigin: { sessionId: "session-source", label: "aide · old-name", access: "full-access" },
+    linkOrigin: { sessionId: "session-source", label: "diffy · old-name", access: "full-access" },
     delegatedFrom: {
       environmentId: ENVIRONMENT_ID,
       threadId: ThreadId.make("parent"),
@@ -1735,7 +1735,7 @@ async function openBootstrapThread(codex: Record<string, unknown>) {
   return stack.move();
 }
 
-// `aide` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
+// `diffy` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
 it("the empty thread the server made on Codex uses the agent that is set up", async () => {
   await using _app = await openBootstrapThread({
     ...CODEX_PROVIDER,
@@ -1794,7 +1794,7 @@ it("folds large logs containing thread links in both focused and redirected past
     const clipboardData = new DataTransfer();
     clipboardData.setData(
       "text/plain",
-      `see https://aide.invalid/threads/${environment}/${thread.id}\n${log}`,
+      `see https://diffy.invalid/threads/${environment}/${thread.id}\n${log}`,
     );
     target.dispatchEvent(
       new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
@@ -1954,7 +1954,7 @@ it("the Cite shortcut quotes HTML preview text when the last input in the chat w
             completedAt: reply.completedAt,
             updatedAt: reply.updatedAt,
             type: "dynamic_tool",
-            toolName: "mcp__aide__html_render",
+            toolName: "mcp__diffy__html_render",
             input: { title: "Chart", height: 200 },
             output: {
               structuredContent: {

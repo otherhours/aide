@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ComposerContextId } from "@aide/contracts/composerContext";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ComposerContextId } from "@diffy/contracts/composerContext";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@aide/shared/composerContextClipboard";
+} from "@diffy/shared/composerContextClipboard";
 import { expect, it } from "vite-plus/test";
 
 import { copySnapshot } from "./copySnapshot";

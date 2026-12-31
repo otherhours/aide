@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PullRequestRef, PullRequestSummary } from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PullRequestRef, PullRequestSummary } from "@diffy/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import {
   sourceControlClients,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@aide/client-runtime/source-control-clients";
+} from "@diffy/client-runtime/source-control-clients";
 import {
   LINKED_PULL_REQUEST_SORTS,
   type LinkedPullRequestSort,
@@ -17,8 +17,8 @@ import {
   resolveThreadPullRequestChains,
   sortPullRequestListLines,
   visibleThreadPullRequests,
-} from "@aide/client-runtime/thread-pull-requests";
-import { canStartThreadPullRequestWatch } from "@aide/client-runtime/thread-pull-request-compatibility";
+} from "@diffy/client-runtime/thread-pull-requests";
+import { canStartThreadPullRequestWatch } from "@diffy/client-runtime/thread-pull-request-compatibility";
 import * as Schema from "effect/Schema";
 import {
   ArrowDownUpIcon,
@@ -98,7 +98,7 @@ const SOURCE_LABELS: Record<ThreadPullRequestLink["source"], string | Msg> = {
   "stack-dismissed": msg({ context: "pull request link source" })`Dismissed`,
 };
 
-const SORT_STORAGE_KEY = "aide.linkedPullRequestsSort";
+const SORT_STORAGE_KEY = "diffy.linkedPullRequestsSort";
 const SortSchema = Schema.Literals(LINKED_PULL_REQUEST_SORTS);
 const [readySort, blockedSort, updatedSort] = SORT_OPTIONS;
 const LINKED_SORT_OPTIONS = [

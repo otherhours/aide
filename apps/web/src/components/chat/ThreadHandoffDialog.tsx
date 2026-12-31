@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { defaultHandoffTarget } from "@aide/client-runtime/state/peerLinks";
+import { defaultHandoffTarget } from "@diffy/client-runtime/state/peerLinks";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import { Link } from "@tanstack/react-router";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";

@@ -1,13 +1,13 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import type { InteractionUpdate, RunResult, SteerAckOutcome } from "@cursor/sdk";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { ProviderSessionId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   ProviderReplayEntry,
   type ProviderReplayTranscript,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -15,19 +15,19 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { ProviderAdapterDriverCreateError } from "@aide/provider-core/server/adapterDriver";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import { ProviderAdapterDriverCreateError } from "@diffy/provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/ProviderReplayHarness.ts";
-import * as CursorAgentSdk from "@aide/provider-cursor/server/CursorAgentSdk";
+import * as CursorAgentSdk from "@diffy/provider-cursor/server/CursorAgentSdk";
 import {
   CURSOR_DEFAULT_INSTANCE_ID,
   cursorSdkModelSelection,
   makeCursorAgentOptions,
   makeCursorAdapter,
-} from "@aide/provider-cursor/testing";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@diffy/provider-cursor/testing";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import type { RuntimePolicyV2Override } from "../RuntimePolicy.ts";
 
 const CursorAgentSdkReplayTranscript = Schema.Struct({
@@ -551,7 +551,7 @@ export function layer(
     HostProcess.Environment,
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cursor-replay-home-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-cursor-replay-home-" });
       return { HOME: home };
     }).pipe(Effect.orDie),
   ).pipe(Layer.provide(NodeServices.layer));

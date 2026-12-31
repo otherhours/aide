@@ -1,7 +1,7 @@
 import type {
   ProviderApprovalDecision,
   ProviderApprovalOption,
-} from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/providerPolicy";
 import * as Schema from "effect/Schema";
 import type * as EffectCodexSchema from "effect-codex-app-server/schema";
 
@@ -315,7 +315,7 @@ export function toMcpElicitationResponse(
     return { action: decision };
   }
 
-  // aide cannot answer these itself. `decline` reads as the user's refusal, and Codex's browser
+  // diffy cannot answer these itself. `decline` reads as the user's refusal, and Codex's browser
   // plugin saves it as a thread-wide site denial; `cancel` leaves no saved decision.
   if (payload.mode === "url") {
     return { action: "cancel" };

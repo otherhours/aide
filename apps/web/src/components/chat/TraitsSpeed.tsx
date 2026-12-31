@@ -1,7 +1,7 @@
-import { serviceTierSpeed } from "@aide/client-runtime/model-traits";
-import type { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { getProviderOptionCurrentValue } from "@aide/shared/model";
+import { serviceTierSpeed } from "@diffy/client-runtime/model-traits";
+import type { ProviderOptionDescriptor } from "@diffy/contracts/model";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { getProviderOptionCurrentValue } from "@diffy/shared/model";
 import { mSource, msg, T } from "gt-react";
 import { ZapIcon } from "lucide-react";
 import type { MessageResolver } from "~/i18n/messages";

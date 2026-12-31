@@ -1,8 +1,8 @@
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PullRequestCheck } from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PullRequestCheck } from "@diffy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { DraftId } from "~/composerDraftStore";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
@@ -143,7 +143,7 @@ const scratchProject = {
   id: ProjectId.make("scratch"),
   environmentId: EnvironmentId.make("environment"),
   title: "No project",
-  workspaceRoot: "/home/user/.aide/scratch",
+  workspaceRoot: "/home/user/.diffy/scratch",
   scripts: [],
 };
 const repositoryProject = {

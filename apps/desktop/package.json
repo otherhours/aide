@@ -1,5 +1,5 @@
 {
-  "name": "@aide/desktop",
+  "name": "@diffy/desktop",
   "version": "0.1.18",
   "private": true,
   "type": "module",
@@ -10,11 +10,11 @@
     "i18n:generate": "gt generate"
   },
   "dependencies": {
-    "@aide/client-runtime": "workspace:*",
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/ssh": "workspace:*",
-    "@aide/tailscale": "workspace:*",
+    "@diffy/client-runtime": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/shared": "workspace:*",
+    "@diffy/ssh": "workspace:*",
+    "@diffy/tailscale": "workspace:*",
     "@clerk/electron": "catalog:",
     "@clerk/electron-passkeys": "catalog:",
     "@crowecawcaw/xa11y": "0.15.4",
@@ -44,5 +44,5 @@
     "tailwindcss": "^4.0.0",
     "vite-plus": "catalog:"
   },
-  "productName": "aide"
+  "productName": "diffy"
 }

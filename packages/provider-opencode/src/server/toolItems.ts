@@ -1,19 +1,19 @@
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import { parseGrepOutput } from "@aide/shared/grepOutput";
-import { HTML_RENDER_TOOL_NAME } from "@aide/shared/htmlRender";
+import type { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
+import { splitsSurrogatePair } from "@diffy/shared/assistantCitations";
+import { parseGrepOutput } from "@diffy/shared/grepOutput";
+import { HTML_RENDER_TOOL_NAME } from "@diffy/shared/htmlRender";
 import {
   commandDescription,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@aide/shared/toolActivity";
+} from "@diffy/shared/toolActivity";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   readToolOutputImage,
   SEND_TO_USER_TOOL_NAME,
   sentMessageFromToolItem,
   type ToolOutputImage,
-} from "@aide/shared/toolOutput";
+} from "@diffy/shared/toolOutput";
 
 export function openCodeToolOutput(
   output: string | undefined,

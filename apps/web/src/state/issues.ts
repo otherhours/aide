@@ -6,11 +6,11 @@ import {
   type IssueCandidatesTarget,
   type IssueListTarget,
   type MergedIssueList,
-} from "@aide/client-runtime/state/issues";
+} from "@diffy/client-runtime/state/issues";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { IssueState, ThreadIssueLink } from "@aide/contracts/issue";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { IssueState, ThreadIssueLink } from "@diffy/contracts/issue";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";

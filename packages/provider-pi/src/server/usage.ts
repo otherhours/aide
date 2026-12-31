@@ -4,7 +4,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
 import {
   parseTimestampMs,
   tokenCount,
@@ -12,8 +12,8 @@ import {
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@aide/provider-core/server/usage";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@diffy/provider-core/server/usage";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import type { PiSettings } from "../settings.ts";
 import { PI_ARGUMENTS_WITH_VALUES, resolvePiLaunchArgs } from "./mcpInjection.ts";
 
@@ -144,7 +144,7 @@ export const piUsageReader: ProviderUsageReader<PiSettings, PiUsageReaderEnv> = 
   kind: "transcripts",
   provider: "pi",
   format: piUsageFormat,
-  // aide stores a Pi thread by its file, which Pi names `<timestamp>_<session id>.jsonl`.
+  // diffy stores a Pi thread by its file, which Pi names `<timestamp>_<session id>.jsonl`.
   sessionIdOf: (file) => /(?:^|[\\/])[^\\/_]*_([^\\/]+)\.jsonl$/u.exec(file)?.[1],
   // Pi model IDs are `<provider>/<rate model>`.
   rateModel: (model) => model.slice(model.indexOf("/") + 1),
@@ -156,7 +156,7 @@ export const piUsageReader: ProviderUsageReader<PiSettings, PiUsageReaderEnv> = 
     const sessionDirArg = config === undefined ? undefined : piLaunchSessionDir(config.launchArgs);
     const launchDir =
       sessionDirArg === undefined ? undefined : expandHomePath(sessionDirArg, launchHome);
-    // --session-dir moves only aide-launched sessions; terminal sessions stay in Pi's own directory.
+    // --session-dir moves only diffy-launched sessions; terminal sessions stay in Pi's own directory.
     return [
       ...(launchDir !== undefined && path.isAbsolute(launchDir)
         ? [{ dir: path.resolve(launchDir) }]

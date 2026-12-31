@@ -1,5 +1,5 @@
-import type { VoiceInputState } from "@aide/client-runtime/voice-input";
-import { speechModelDownloadPercent } from "@aide/shared/speech";
+import type { VoiceInputState } from "@diffy/client-runtime/voice-input";
+import { speechModelDownloadPercent } from "@diffy/shared/speech";
 import { mSource, msg, useGT, useMessages } from "gt-react";
 import { MicIcon, XIcon } from "lucide-react";
 import { useEffect, useEffectEvent, type PointerEvent } from "react";
@@ -315,7 +315,7 @@ export function ComposerDictationLevelPill(props: { ownerKey: string; live: bool
 export function useQuietNoSpeech(state: VoiceInputState, onDismiss: () => void): boolean {
   const heardNothing = state.phase === "error" && state.errorCode === "no-speech";
   const dismiss = useEffectEvent(onDismiss);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- a timer clears the "no speech" note
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- a timer clears the "no speech" note
   useEffect(() => {
     if (!heardNothing) return;
     const timer = window.setTimeout(dismiss, 2_500);

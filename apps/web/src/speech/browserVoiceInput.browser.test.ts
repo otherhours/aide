@@ -1,11 +1,11 @@
-import { BearerConnectionTarget } from "@aide/client-runtime/connection";
-import { VoiceInputController } from "@aide/client-runtime/voice-input";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { BearerConnectionTarget } from "@diffy/client-runtime/connection";
+import { VoiceInputController } from "@diffy/client-runtime/voice-input";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   type EnvironmentSpeechStatus,
-} from "@aide/contracts/speech";
-import { decodeSpeechPcmRequest } from "@aide/shared/speech";
+} from "@diffy/contracts/speech";
+import { decodeSpeechPcmRequest } from "@diffy/shared/speech";
 import { expect, it, vi } from "vite-plus/test";
 
 import { stubGlobal } from "../../test/render";
@@ -15,7 +15,7 @@ import { createBrowserVoiceInputPlatform } from "./browserVoiceInput";
 vi.mock("../connection/runtime", async () => {
   const [{ Atom }, { layerRemoteHttpClient }] = await Promise.all([
     import("effect/reactivity"),
-    import("@aide/client-runtime/rpc"),
+    import("@diffy/client-runtime/rpc"),
   ]);
   return {
     connectionAtomRuntime: Atom.runtime(

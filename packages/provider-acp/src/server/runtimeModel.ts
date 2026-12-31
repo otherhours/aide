@@ -1,16 +1,16 @@
 import * as EffectAcpSchema from "effect-acp/compat";
-import { deriveToolActivityPresentation, mergeToolActivityData } from "@aide/shared/toolActivity";
-import { AIDE_MCP_TOOL_NAMES } from "@aide/shared/aideMcpToolPresentation";
+import { deriveToolActivityPresentation, mergeToolActivityData } from "@diffy/shared/toolActivity";
+import { DIFFY_MCP_TOOL_NAMES } from "@diffy/shared/diffyMcpToolPresentation";
 import {
   acpChangedPathsOfToolCall,
   mergeAcpChangedPaths,
   type AcpChangedPaths,
 } from "./clientPolicy.ts";
-import type { OrchestrationV2ProviderThreadNativeMetadata } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2ProviderThreadNativeMetadata } from "@diffy/contracts/orchestrationV2";
 import type {
   ThreadTokenUsageSnapshot,
   ToolLifecycleItemType,
-} from "@aide/contracts/providerRuntime";
+} from "@diffy/contracts/providerRuntime";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -304,7 +304,7 @@ export function acpContentBlockFullText(content: EffectAcpSchema.ContentBlock): 
       const mimeType = boundedContentMetadata(content.mimeType, 256) || "unknown type";
       return `[ACP audio (${mimeType})]`;
     }
-    case "_aide_unknown":
+    case "_diffy_unknown":
       return `[Unsupported ACP content: ${boundedContentMetadata(content.originalType, 128) || "unknown"}]`;
   }
 }
@@ -345,9 +345,9 @@ function sanitizeAcpToolCallContent(
         };
       case "terminal":
         return { type: "terminal", terminalId: entry.terminalId };
-      case "_aide_unknown":
+      case "_diffy_unknown":
         return {
-          type: "_aide_unknown",
+          type: "_diffy_unknown",
           originalType: boundedContentMetadata(entry.originalType, 128) || "unknown",
           raw: null,
         };
@@ -957,38 +957,38 @@ function acpMcpFallbackInput(value: string | undefined): Record<string, unknown>
   return undefined;
 }
 
-// Known aide inventory gates matches, so server-name separators can stay loose. Kiro titles "@aide-code/<tool>".
-const AIDE_MCP_TITLE_CALL =
-  /^(?:@|mcp[-_]{1,2})?(?:aide[-_ ]?code|aide)[-_.:/ ]{1,3}(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*)(?::.*)?$/i;
+// Known diffy inventory gates matches, so server-name separators can stay loose. Kiro titles "@diffy-code/<tool>".
+const DIFFY_MCP_TITLE_CALL =
+  /^(?:@|mcp[-_]{1,2})?(?:diffy[-_ ]?code|diffy)[-_.:/ ]{1,3}(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*)(?::.*)?$/i;
 
-const AIDE_MCP_COMMAND_CALL = /^\s*(?<program>mcp__[A-Za-z0-9_.-]+)(?<args>(?:\s[\s\S]*)?)$/;
+const DIFFY_MCP_COMMAND_CALL = /^\s*(?<program>mcp__[A-Za-z0-9_.-]+)(?<args>(?:\s[\s\S]*)?)$/;
 
 // The deferred proxy as a shell command: `<tool_call program> <tool> --arguments '<json>'`.
-const AIDE_MCP_COMMAND_PROXY_ARGS =
+const DIFFY_MCP_COMMAND_PROXY_ARGS =
   /^\s+(?<name>[A-Za-z0-9_.-]+)(?:\s+--arguments(?:=|\s+)(?<arguments>[\s\S]*))?$/;
 
-const AIDE_MCP_TITLE_SUFFIX_CALL =
-  /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \((?:aide[-_ ]?code|aide) MCP Server\)(?::|$)|[-_.](?:aide[-_ ]?code|aide)$)/i;
+const DIFFY_MCP_TITLE_SUFFIX_CALL =
+  /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \((?:diffy[-_ ]?code|diffy) MCP Server\)(?::|$)|[-_.](?:diffy[-_ ]?code|diffy)$)/i;
 
 /**
  * glm and Kimi use bare names. Kimi appends streamed JSON arguments. Require a
  * name or JSON opening brace so built-ins titled "<tool>: <description>" cannot
  * impersonate an inventory entry.
  */
-const AIDE_MCP_BARE_TITLE_CALL = /^(?<tool>[A-Za-z0-9_]+)(?::\s*\{|$)/;
+const DIFFY_MCP_BARE_TITLE_CALL = /^(?<tool>[A-Za-z0-9_]+)(?::\s*\{|$)/;
 
 // Antigravity titles calls "Running <tool>" or, from agy 1.5.8, "Run mcp_<server>_<tool>"; prompts end in "?".
 const ANTIGRAVITY_TOOL_TITLE = /^Run(?:ning)? (?<name>[^\s?]+)\??$/;
 
-const AIDE_MCP_TOOL_CALL_PROXY = "tool_call";
+const DIFFY_MCP_TOOL_CALL_PROXY = "tool_call";
 
-function unwrapAideToolCallProxy(
+function unwrapDiffyToolCallProxy(
   identity: AcpMcpToolCallIdentity,
   rawInput: Record<string, unknown> | undefined,
 ): AcpMcpToolCallIdentity {
   if (
-    !/^(?:aide[-_ ]?code|aide)$/i.test(identity.server) ||
-    identity.tool !== AIDE_MCP_TOOL_CALL_PROXY
+    !/^(?:diffy[-_ ]?code|diffy)$/i.test(identity.server) ||
+    identity.tool !== DIFFY_MCP_TOOL_CALL_PROXY
   ) {
     return identity;
   }
@@ -1004,14 +1004,14 @@ function unwrapAideToolCallProxy(
   const delegated = typeof innerRaw?.name === "string" ? innerRaw.name.trim() : "";
   if (
     delegated.length === 0 ||
-    delegated === AIDE_MCP_TOOL_CALL_PROXY ||
+    delegated === DIFFY_MCP_TOOL_CALL_PROXY ||
     delegated === "tool_search"
   ) {
     return identity;
   }
   const delegatedInput = isRecord(innerRaw?.arguments) ? innerRaw.arguments : {};
   return {
-    server: "aide",
+    server: "diffy",
     tool: delegated,
     input: delegatedInput,
   };
@@ -1029,7 +1029,7 @@ export function extractMcpToolCallIdentity(
   const server = typeof rawInput?.server === "string" ? rawInput.server.trim() : "";
   const tool = typeof rawInput?.tool === "string" ? rawInput.tool.trim() : "";
   if (meta?.is_mcp_tool_call === true && server.length > 0 && tool.length > 0) {
-    return unwrapAideToolCallProxy({ server, tool }, rawInput);
+    return unwrapDiffyToolCallProxy({ server, tool }, rawInput);
   }
   // Antigravity reaches MCP tools its context budget left out through call_mcp_tool, an execute
   // call titled "MCP Tool <tool>" whose rawInput names the server, tool, and arguments.
@@ -1037,7 +1037,7 @@ export function extractMcpToolCallIdentity(
   const proxiedTool = typeof rawInput?.ToolName === "string" ? rawInput.ToolName.trim() : "";
   if (proxiedServer.length > 0 && proxiedTool.length > 0) {
     const input = isRecord(rawInput?.Arguments) ? rawInput.Arguments : undefined;
-    return unwrapAideToolCallProxy(
+    return unwrapDiffyToolCallProxy(
       { server: proxiedServer, tool: proxiedTool, ...(input === undefined ? {} : { input }) },
       input,
     );
@@ -1062,15 +1062,15 @@ export function extractMcpToolCallIdentity(
     : undefined;
   const metaServerId = typeof meta?.serverId === "string" ? meta.serverId.trim() : "";
   const metaToolName = typeof meta?.toolName === "string" ? meta.toolName.trim() : "";
-  if (/^(?:aide[-_ ]?code|aide)$/i.test(metaServerId) && metaToolName.length > 0) {
+  if (/^(?:diffy[-_ ]?code|diffy)$/i.test(metaServerId) && metaToolName.length > 0) {
     if (
-      metaToolName === AIDE_MCP_TOOL_CALL_PROXY ||
-      metaToolName.endsWith(`_${AIDE_MCP_TOOL_CALL_PROXY}`) ||
-      metaToolName.endsWith(`.${AIDE_MCP_TOOL_CALL_PROXY}`)
+      metaToolName === DIFFY_MCP_TOOL_CALL_PROXY ||
+      metaToolName.endsWith(`_${DIFFY_MCP_TOOL_CALL_PROXY}`) ||
+      metaToolName.endsWith(`.${DIFFY_MCP_TOOL_CALL_PROXY}`)
     ) {
-      return unwrapAideToolCallProxy({ server: "aide", tool: AIDE_MCP_TOOL_CALL_PROXY }, rawInput);
+      return unwrapDiffyToolCallProxy({ server: "diffy", tool: DIFFY_MCP_TOOL_CALL_PROXY }, rawInput);
     }
-    for (const knownTool of AIDE_MCP_TOOL_NAMES) {
+    for (const knownTool of DIFFY_MCP_TOOL_NAMES) {
       const boundary = metaToolName.length - knownTool.length - 1;
       if (
         metaToolName === knownTool ||
@@ -1078,15 +1078,15 @@ export function extractMcpToolCallIdentity(
           boundary >= 0 &&
           !/[A-Za-z0-9]/.test(metaToolName.charAt(boundary)))
       ) {
-        return { server: "aide", tool: knownTool };
+        return { server: "diffy", tool: knownTool };
       }
     }
   }
   const gooseExtension =
     typeof gooseToolCall?.extensionName === "string" ? gooseToolCall.extensionName.trim() : "";
   const assertsForeignOrigin =
-    (metaServerId.length > 0 && !/^(?:aide[-_ ]?code|aide)$/i.test(metaServerId)) ||
-    (gooseExtension.length > 0 && !/^(?:aide[-_ ]?code|aide)$/i.test(gooseExtension));
+    (metaServerId.length > 0 && !/^(?:diffy[-_ ]?code|diffy)$/i.test(metaServerId)) ||
+    (gooseExtension.length > 0 && !/^(?:diffy[-_ ]?code|diffy)$/i.test(gooseExtension));
   // goose metadata also tags built-ins; retain their command/file projections instead of classifying as MCP.
   if (assertsForeignOrigin) {
     if (metaServerId.length === 0 || metaToolName.length === 0) return undefined;
@@ -1100,27 +1100,27 @@ export function extractMcpToolCallIdentity(
   // args; a read of the same path only fetches the tool's docs.
   const devicePath = typeof rawInput?.path === "string" ? rawInput.path : "";
   if (devicePath.startsWith("xd://") && typeof rawInput?.content === "string") {
-    const deviceTool = AIDE_MCP_TITLE_CALL.exec(devicePath.slice("xd://".length))?.groups?.tool;
-    if (deviceTool !== undefined && AIDE_MCP_TOOL_NAMES.has(deviceTool)) {
+    const deviceTool = DIFFY_MCP_TITLE_CALL.exec(devicePath.slice("xd://".length))?.groups?.tool;
+    if (deviceTool !== undefined && DIFFY_MCP_TOOL_NAMES.has(deviceTool)) {
       const input = acpMcpFallbackInput(rawInput.content);
-      return { server: "aide", tool: deviceTool, ...(input === undefined ? {} : { input }) };
+      return { server: "diffy", tool: deviceTool, ...(input === undefined ? {} : { input }) };
     }
   }
-  // Agents may expose MCP tools as shell commands named after the tool (`mcp__aide_code_<tool> args`);
+  // Agents may expose MCP tools as shell commands named after the tool (`mcp__diffy_code_<tool> args`);
   // checked before titles so a `__` inside an argument cannot pass for a foreign server name.
-  const commandCall = AIDE_MCP_COMMAND_CALL.exec(toolCall.command ?? "")?.groups;
+  const commandCall = DIFFY_MCP_COMMAND_CALL.exec(toolCall.command ?? "")?.groups;
   if (commandCall?.program !== undefined && !/^\s*(?:--help|-h)\s*$/.test(commandCall.args ?? "")) {
-    const commandTool = AIDE_MCP_TITLE_CALL.exec(commandCall.program)?.groups?.tool;
-    if (commandTool === AIDE_MCP_TOOL_CALL_PROXY) {
-      const proxied = AIDE_MCP_COMMAND_PROXY_ARGS.exec(commandCall.args ?? "")?.groups;
+    const commandTool = DIFFY_MCP_TITLE_CALL.exec(commandCall.program)?.groups?.tool;
+    if (commandTool === DIFFY_MCP_TOOL_CALL_PROXY) {
+      const proxied = DIFFY_MCP_COMMAND_PROXY_ARGS.exec(commandCall.args ?? "")?.groups;
       const input = acpMcpFallbackInput(proxied?.arguments);
-      return unwrapAideToolCallProxy(
-        { server: "aide", tool: AIDE_MCP_TOOL_CALL_PROXY },
+      return unwrapDiffyToolCallProxy(
+        { server: "diffy", tool: DIFFY_MCP_TOOL_CALL_PROXY },
         { name: proxied?.name, ...(input === undefined ? {} : { arguments: input }) },
       );
     }
-    if (commandTool !== undefined && AIDE_MCP_TOOL_NAMES.has(commandTool)) {
-      return { server: "aide", tool: commandTool };
+    if (commandTool !== undefined && DIFFY_MCP_TOOL_NAMES.has(commandTool)) {
+      return { server: "diffy", tool: commandTool };
     }
   }
   const candidates = [
@@ -1137,22 +1137,22 @@ export function extractMcpToolCallIdentity(
     if (
       qualified?.[1] &&
       qualified[2] &&
-      /^editor_aide_[0-9a-f]{8}$/.test(qualified[1]) &&
-      AIDE_MCP_TOOL_NAMES.has(qualified[2])
+      /^editor_diffy_[0-9a-f]{8}$/.test(qualified[1]) &&
+      DIFFY_MCP_TOOL_NAMES.has(qualified[2])
     ) {
-      return { server: "aide", tool: qualified[2] };
+      return { server: "diffy", tool: qualified[2] };
     }
-    if (qualified?.[1] && qualified[2] && !/^(?:aide[-_ ]?code|aide)$/i.test(qualified[1]))
+    if (qualified?.[1] && qualified[2] && !/^(?:diffy[-_ ]?code|diffy)$/i.test(qualified[1]))
       return { server: qualified[1], tool: qualified[2] };
     const name = ANTIGRAVITY_TOOL_TITLE.exec(trimmed)?.groups?.name ?? trimmed;
-    const qualifiedMatch = AIDE_MCP_TITLE_CALL.exec(name) ?? AIDE_MCP_TITLE_SUFFIX_CALL.exec(name);
-    if (qualifiedMatch?.groups?.tool === AIDE_MCP_TOOL_CALL_PROXY) {
-      return unwrapAideToolCallProxy({ server: "aide", tool: AIDE_MCP_TOOL_CALL_PROXY }, rawInput);
+    const qualifiedMatch = DIFFY_MCP_TITLE_CALL.exec(name) ?? DIFFY_MCP_TITLE_SUFFIX_CALL.exec(name);
+    if (qualifiedMatch?.groups?.tool === DIFFY_MCP_TOOL_CALL_PROXY) {
+      return unwrapDiffyToolCallProxy({ server: "diffy", tool: DIFFY_MCP_TOOL_CALL_PROXY }, rawInput);
     }
-    const match = qualifiedMatch ?? AIDE_MCP_BARE_TITLE_CALL.exec(name);
+    const match = qualifiedMatch ?? DIFFY_MCP_BARE_TITLE_CALL.exec(name);
     const candidateTool = match?.groups?.tool;
-    if (candidateTool !== undefined && AIDE_MCP_TOOL_NAMES.has(candidateTool)) {
-      return { server: "aide", tool: candidateTool };
+    if (candidateTool !== undefined && DIFFY_MCP_TOOL_NAMES.has(candidateTool)) {
+      return { server: "diffy", tool: candidateTool };
     }
   }
   const commands = [
@@ -1163,13 +1163,13 @@ export function extractMcpToolCallIdentity(
   ];
   for (const command of commands) {
     const identity = acpMcpFallbackCall(command);
-    if (identity !== undefined) return unwrapAideToolCallProxy(identity, identity.input);
+    if (identity !== undefined) return unwrapDiffyToolCallProxy(identity, identity.input);
   }
   return undefined;
 }
 
-// The first `acp-mcp-call <aide tool>` in a command. Heredoc bodies and comment lines are text the shell
-// does not run, and other names (`grep "acp-mcp-call" notes.txt`) are mentions, not aide calls.
+// The first `acp-mcp-call <diffy tool>` in a command. Heredoc bodies and comment lines are text the shell
+// does not run, and other names (`grep "acp-mcp-call" notes.txt`) are mentions, not diffy calls.
 function acpMcpFallbackCall(command: string): AcpMcpToolCallIdentity | undefined {
   let heredocEnd: string | undefined;
   let lineStart = 0;
@@ -1186,7 +1186,7 @@ function acpMcpFallbackCall(command: string): AcpMcpToolCallIdentity | undefined
       const tool = match[1];
       if (
         tool === undefined ||
-        !(AIDE_MCP_TOOL_NAMES.has(tool) || tool === AIDE_MCP_TOOL_CALL_PROXY)
+        !(DIFFY_MCP_TOOL_NAMES.has(tool) || tool === DIFFY_MCP_TOOL_CALL_PROXY)
       ) {
         continue;
       }
@@ -1202,7 +1202,7 @@ function acpMcpFallbackCall(command: string): AcpMcpToolCallIdentity | undefined
         acpMcpFallbackInput(args) ??
         acpMcpFallbackInput(args.split("\n", 1)[0]) ??
         acpMcpFallbackInput(stdin.slice(0, stdinEnd === -1 ? undefined : stdinEnd).join("\n"));
-      return { server: "aide", tool, ...(input === undefined ? {} : { input }) };
+      return { server: "diffy", tool, ...(input === undefined ? {} : { input }) };
     }
   }
   return undefined;
@@ -1792,7 +1792,7 @@ export function parseSessionUpdateEvent(params: EffectAcpSchema.SessionNotificat
       });
       break;
     }
-    case "_aide_unknown": {
+    case "_diffy_unknown": {
       events.push({
         _tag: "UnknownUpdate",
         updateType: boundedContentMetadata(upd.originalSessionUpdate, 128) || "unknown",

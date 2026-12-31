@@ -1,8 +1,8 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { isManagedDriverAllowed } from "@aide/contracts/managedPolicy";
-import { isProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerConfig, ServerProvider } from "@aide/contracts/server";
-import { resolveReportedProviderEnabled } from "@aide/contracts/settings";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@diffy/contracts/managedPolicy";
+import { isProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ServerConfig, ServerProvider } from "@diffy/contracts/server";
+import { resolveReportedProviderEnabled } from "@diffy/contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 import {

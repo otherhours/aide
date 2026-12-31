@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ContextMenuItem } from "@aide/contracts/ipc";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ContextMenuItem } from "@diffy/contracts/ipc";
 import {
   ArchiveIcon,
   CheckIcon,

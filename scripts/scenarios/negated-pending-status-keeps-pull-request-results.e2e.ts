@@ -1,9 +1,9 @@
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 const HOST = "forgejo.scenario.invalid";
 const REPOSITORY = "demo/release";
@@ -45,22 +45,22 @@ switch (url.pathname) {
 test(
   "Pasted -status:pending keeps matching pull requests on hosts with local search",
   WEB,
-  async ({ aide, app, screen }) => {
-    const seed = await aide.project("Search fixture");
+  async ({ diffy, app, screen }) => {
+    const seed = await diffy.project("Search fixture");
     const repository = `${seed}/../release`;
-    writeFakeCli({ directory: `${AIDE_HOME}/bin`, name: "gt", source: forgejoCli });
+    writeFakeCli({ directory: `${DIFFY_HOME}/bin`, name: "gt", source: forgejoCli });
     await runPromise(run("git", ["clone", "--quiet", seed, repository]));
     await runPromise(
       run("git", ["remote", "set-url", "origin", `https://${HOST}/${REPOSITORY}.git`], {
         cwd: repository,
       }),
     );
-    const added = await runPromise(makeState(AIDE_HOME).cli(["project", "add", repository]));
+    const added = await runPromise(makeState(DIFFY_HOME).cli(["project", "add", repository]));
     const id = /Added project (\S+) /.exec(added.stdout)?.[1];
     if (!id) throw new Error("The fixture project was not added.");
-    aide.trackProject(id);
+    diffy.trackProject(id);
 
-    await aide.open(`/pull-requests?host=${HOST}`);
+    await diffy.open(`/pull-requests?host=${HOST}`);
     const pull = screen.getByText("Document the release", { exact: true });
     const other = screen.getByText("Fix the parser", { exact: true });
     await pull.waitFor();

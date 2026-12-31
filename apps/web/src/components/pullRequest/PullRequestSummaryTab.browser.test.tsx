@@ -1,7 +1,7 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestDetailView } from "@aide/contracts/pullRequest";
-import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@aide/contracts/settings";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestDetailView } from "@diffy/contracts/pullRequest";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@diffy/contracts/settings";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

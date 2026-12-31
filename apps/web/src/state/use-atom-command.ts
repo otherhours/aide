@@ -4,7 +4,7 @@ import {
   type AtomCommandOptions,
   type AtomCommandResult,
   runAtomCommand,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { useContext } from "react";
 
 export function useAtomCommand<A, E, W>(

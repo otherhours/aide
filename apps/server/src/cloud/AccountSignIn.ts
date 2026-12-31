@@ -1,6 +1,6 @@
-// While remote relay is out, a device that renews its login shows a token from aide's account service
+// While remote relay is out, a device that renews its login shows a token from diffy's account service
 // (Clerk) to prove it is still signed in. See docs/internals/06_remote-relay.md.
-import { clerkFrontendApiUrlFromPublishableKey } from "@aide/shared/relayAuth";
+import { clerkFrontendApiUrlFromPublishableKey } from "@diffy/shared/relayAuth";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -40,7 +40,7 @@ export class AccountSignIn extends Context.Service<
     /** The sign-in this token proves is live. None if it doesn't, or can't be checked. */
     readonly verify: (token: string) => Effect.Effect<Option.Option<LiveSignIn>>;
   }
->()("aide/cloud/AccountSignIn") {}
+>()("diffy/cloud/AccountSignIn") {}
 
 const make = Effect.gen(function* () {
   const httpClient = yield* HttpClient.HttpClient;
@@ -86,7 +86,7 @@ const make = Effect.gen(function* () {
         return Option.some<LiveSignIn>({ accountId: claims.sub, signInId: claims.sid });
       },
       Effect.catchCause((cause) =>
-        Effect.logWarning("Could not confirm a aide account sign-in", { cause }).pipe(
+        Effect.logWarning("Could not confirm a diffy account sign-in", { cause }).pipe(
           Effect.as(Option.none<LiveSignIn>()),
         ),
       ),

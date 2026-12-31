@@ -1,11 +1,11 @@
 import {
   ENVIRONMENT_MACHINE_KIND_LABELS,
   environmentIconLock,
-} from "@aide/client-runtime/environment-identity";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ENVIRONMENT_MACHINE_KINDS, isEnvironmentMachineKind } from "@aide/contracts/environment";
-import { resolveEnvironmentMachineKind, type ServerConfig } from "@aide/contracts/server";
+} from "@diffy/client-runtime/environment-identity";
+import { AuthSettingsWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ENVIRONMENT_MACHINE_KINDS, isEnvironmentMachineKind } from "@diffy/contracts/environment";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@diffy/contracts/server";
 import { T, useGT, useMessages } from "gt-react";
 
 import { useUpdateEnvironmentSettings } from "../../hooks/useSettings";

@@ -1,15 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useAuth } from "@clerk/react";
-import { findErrorTraceId, thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { type CloudLinkDesiredState, reconcileCloudLink } from "@aide/client-runtime/cloud-link";
+import { findErrorTraceId, thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { type CloudLinkDesiredState, reconcileCloudLink } from "@diffy/client-runtime/cloud-link";
 import { useState } from "react";
 import { useMessages, msg } from "gt-react";
 
 import { toastManager } from "../components/ui/toast";
 
 import { stackedThreadToast } from "../components/ui/toastHelpers";
-import { relayFailureReason } from "@aide/client-runtime/relay";
+import { relayFailureReason } from "@diffy/client-runtime/relay";
 import { relayEnvironmentDiscovery } from "../state/relay";
 import {
   readEnvironmentCanConfigureRelay,
@@ -27,7 +27,7 @@ import { readCachedCloudLinkState, useCloudLinkState } from "./cloudLinkState";
 import {
   cloudChangeReplacesLink,
   isManagedTunnelActive,
-} from "@aide/client-runtime/remote-relay-state";
+} from "@diffy/client-runtime/remote-relay-state";
 import { resolveRelayClerkTokenOptions } from "./publicConfig";
 
 export function useCloudLinkController(environmentId: EnvironmentId | null) {

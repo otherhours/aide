@@ -1,4 +1,4 @@
-import { EnvironmentId, MessageId, RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, MessageId, RunId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2ShellStreamItem,
@@ -8,8 +8,8 @@ import {
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadShell,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import type { ServerConfigStreamEvent } from "@aide/contracts/server";
+} from "@diffy/contracts/orchestrationV2";
+import type { ServerConfigStreamEvent } from "@diffy/contracts/server";
 import { describe, expect, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import type { SecretProviderConfig } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { SecretProviderId } from "@diffy/contracts/secretReference";
+import type { SecretProviderConfig } from "@diffy/contracts/settings";
 import * as Result from "effect/Result";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

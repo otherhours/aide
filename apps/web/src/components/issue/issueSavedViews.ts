@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
-import { SavedViewIdentity } from "@aide/client-runtime/saved-views";
+import { SavedViewIdentity } from "@diffy/client-runtime/saved-views";
 
 import type { SavedView, SavedViewsKind } from "../SavedViewsMenu";
 import {
@@ -25,7 +25,7 @@ function issueViewMatches(
 }
 
 export const ISSUE_SAVED_VIEWS = {
-  storageKey: "aide.issues.savedViews",
+  storageKey: "diffy.issues.savedViews",
   schema: Schema.Array(
     Schema.Struct({ ...SavedViewIdentity.fields, preferences: IssueListPreferencesSchema }),
   ),

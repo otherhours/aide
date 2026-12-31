@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { type FileTabMode, useRightPanelStore } from "~/rightPanelStore";
 import {
   DownloadIcon,
@@ -16,13 +16,13 @@ import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { Button } from "~/components/ui/button";
 import { Spinner } from "~/components/ui/spinner";
-import type { AssetResource } from "@aide/contracts/assets";
-import { AuthPreviewOperateScope, AuthFilesystemWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import { filePreviewDelimiter } from "@aide/shared/delimitedPreview";
+import type { AssetResource } from "@diffy/contracts/assets";
+import { AuthPreviewOperateScope, AuthFilesystemWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { EditorId } from "@diffy/contracts/editor";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
+import { filePreviewDelimiter } from "@diffy/shared/delimitedPreview";
 import {
   isWorkspaceAudioPreviewPath,
   isWorkspaceImagePreviewPath,
@@ -30,7 +30,7 @@ import {
   isWorkspaceVideoPreviewPath,
   officePreviewKind,
   binaryPreviewKind,
-} from "@aide/shared/filePreview";
+} from "@diffy/shared/filePreview";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import {
@@ -54,8 +54,8 @@ import { useFilesystemReadAccess } from "~/state/filesystem";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { mediaFileReference } from "@aide/client-runtime/media-reference";
+} from "@diffy/client-runtime/state/runtime";
+import { mediaFileReference } from "@diffy/client-runtime/media-reference";
 import { FolderTree, Globe2, WrapTextIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import {
@@ -93,8 +93,8 @@ import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
 import { cn } from "~/lib/utils";
 import { requestWorkspaceFocus } from "~/lib/workspaceFocus";
 import type { ChatFileAttachment } from "~/types";
-import { isHostPath } from "@aide/shared/path";
-import { resolvePathLinkTarget } from "@aide/shared/fileLinks";
+import { isHostPath } from "@diffy/shared/path";
+import { resolvePathLinkTarget } from "@diffy/shared/fileLinks";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
 import { type DraftId, useComposerDraftStore } from "~/composerDraftStore";
@@ -173,14 +173,14 @@ import {
   shouldShowFileExplorer,
   workspaceAssetResource,
 } from "./filePreviewMode";
-import { setMarkdownTaskChecked } from "@aide/shared/markdownTaskEdits";
+import { setMarkdownTaskChecked } from "@diffy/shared/markdownTaskEdits";
 import {
   changeFileSaveSession,
   dropFileDraft,
   saveOverChangedFile,
   useFileSaveSession,
 } from "./fileSaveSessions";
-import { revisionedQuery } from "@aide/client-runtime/state/revisionedQuery";
+import { revisionedQuery } from "@diffy/client-runtime/state/revisionedQuery";
 import {
   getOptimisticProjectFileQueryData,
   getProjectFileContents,
@@ -227,9 +227,9 @@ const MermaidFilePreview = lazy(() =>
   import("./MermaidFilePreview").then((module) => ({ default: module.MermaidFilePreview })),
 );
 
-const FILE_EXPLORER_STORAGE_KEY = "aide.fileExplorerOpen";
-const RENDER_BROWSER_FILE_STORAGE_KEY = "aide.renderBrowserFile";
-const RENDER_TABLE_STORAGE_KEY = "aide.renderTable";
+const FILE_EXPLORER_STORAGE_KEY = "diffy.fileExplorerOpen";
+const RENDER_BROWSER_FILE_STORAGE_KEY = "diffy.renderBrowserFile";
+const RENDER_TABLE_STORAGE_KEY = "diffy.renderTable";
 type FilePostRender = <LAnnotation>(
   fileContainer: HTMLElement,
   instance: FileInstance<LAnnotation, undefined>,
@@ -408,7 +408,7 @@ export function WorkspaceBrowserPreview(props: {
       void refreshAssetUrl().catch(() => undefined);
     }
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- mints a fresh URL shortly before the loaded page's grant expires
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- mints a fresh URL shortly before the loaded page's grant expires
   useEffect(() => {
     if (frame === null) return;
     const timer = setTimeout(() => renewGrant(frame.url), frame.renewAt - Date.now());
@@ -1430,7 +1430,7 @@ function EditableFileSurface({
   const hasOpenCommentForm = lineAnnotations.some((annotation) =>
     annotation.metadata.entries.some((entry) => entry.kind === "draft"),
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- installs selection dismissal listeners on the editor surface DOM node
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- installs selection dismissal listeners on the editor surface DOM node
   useEffect(() => {
     const root = surfaceRef.current;
     if (!root) return;
@@ -1848,7 +1848,7 @@ function FilePreviewPanelContent({
   const isMarkdown = previewPath ? isMarkdownPreviewFile(previewPath) : false;
   const isMermaid = previewPath !== null && /\.(mmd|mermaid)$/i.test(previewPath);
   const [renderMermaidPreferred, setRenderMermaidPreferred] = useLocalStorage(
-    "aide.renderMermaid",
+    "diffy.renderMermaid",
     true,
     Schema.Boolean,
   );
@@ -2037,7 +2037,7 @@ function FilePreviewPanelContent({
       : NO_FILE_REVISION_ATOM,
   );
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- scrolls the breadcrumb DOM so the deepest and current crumbs are in view after commit and when it narrows
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- scrolls the breadcrumb DOM so the deepest and current crumbs are in view after commit and when it narrows
   useEffect(() => {
     const breadcrumbs = breadcrumbRef.current;
     if (!breadcrumbs) return;

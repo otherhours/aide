@@ -2,15 +2,15 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Confirming a push to main does not push a different checkout",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("demo");
     const remote = `${project}/../remote.git`;
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
     const commit = (subject: string) =>
@@ -38,7 +38,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl!);
+        const client = yield* rpcClient(DIFFY_HOME, app.baseUrl!);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -57,8 +57,8 @@ test(
         );
       }).pipe(Effect.scoped),
     );
-    const thread = await aide.thread({ project, title: "Push work", messages: ["Start"] });
-    await aide.open(thread, { threadDetailsItems: { gitActions: true } });
+    const thread = await diffy.thread({ project, title: "Push work", messages: ["Start"] });
+    await diffy.open(thread, { threadDetailsItems: { gitActions: true } });
     await screen.getByRole("button", "Git action options").tap();
     await screen.getByRole("menuitem", "Push", { exact: true }).tap();
     const confirm = screen.getByRole("button", "Push to main", { exact: true });

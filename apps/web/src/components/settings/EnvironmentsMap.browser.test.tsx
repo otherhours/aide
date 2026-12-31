@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PeerLinkSummary } from "@aide/contracts/peerLink";
-import { PrimaryConnectionTarget } from "@aide/client-runtime/connection";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@diffy/contracts/peerLink";
+import { PrimaryConnectionTarget } from "@diffy/client-runtime/connection";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -14,7 +14,7 @@ import {
   type FleetEnvironmentInput,
   fleetEnvironmentNodeId,
   fleetStacks,
-} from "@aide/client-runtime/environments-map";
+} from "@diffy/client-runtime/environments-map";
 
 vi.mock("../chat/GlobalVoiceInputIndicator", () => ({ GlobalVoiceInputIndicator: () => null }));
 // One linked machine on the map, so a search can reach a node that is not this browser.

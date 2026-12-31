@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as NetService from "@diffy/shared/Net";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -75,7 +75,7 @@ const connectUnavailableCommand = Command.make("connect", {
   Command.withHandler(() =>
     Effect.fail(
       new CliError.ShowHelp({
-        commandPath: ["aide", "connect"],
+        commandPath: ["diffy", "connect"],
         errors: [new ConnectPublicConfigMissingError({ cause: connectPublicConfigMissingMessage })],
       }),
     ),
@@ -85,7 +85,7 @@ const connectUnavailableCommand = Command.make("connect", {
 const helpCommand = Command.make("help").pipe(
   Command.withDescription("Show command help."),
   Command.withHandler(() =>
-    Effect.fail(new CliError.ShowHelp({ commandPath: ["aide"], errors: [] })),
+    Effect.fail(new CliError.ShowHelp({ commandPath: ["diffy"], errors: [] })),
   ),
 );
 
@@ -171,37 +171,37 @@ function makeSubcommandEntries(
     helpCommand,
     {
       name: "acp-mcp-bridge",
-      description: "Bridge aide's MCP endpoint to stdio for ACP agents.",
+      description: "Bridge diffy's MCP endpoint to stdio for ACP agents.",
       unlisted: true,
       load: () => import("./cli/acpMcpBridge.ts").then((m) => m.acpMcpBridgeCommand),
     },
     {
       name: "acp-mcp-call",
-      description: "Call one aide MCP tool from an ACP agent terminal.",
+      description: "Call one diffy MCP tool from an ACP agent terminal.",
       unlisted: true,
       load: () => import("./cli/acpMcpBridge.ts").then((m) => m.acpMcpCallCommand),
     },
     {
       name: "start",
-      description: "Same as `aide`.",
+      description: "Same as `diffy`.",
       unlisted: true,
       load: () => import("./cli/serverCommand.ts").then((m) => m.startCommand),
     },
     {
       name: "serve",
-      shortDescription: "Run aide in this terminal, with no browser.",
+      shortDescription: "Run diffy in this terminal, with no browser.",
       description:
-        "Run aide in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `aide pair`. To set up access from your other devices, run `aide up`.",
+        "Run diffy in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `diffy pair`. To set up access from your other devices, run `diffy up`.",
       load: () => import("./cli/serverCommand.ts").then((m) => m.serveCommand),
     },
     {
       name: "app",
-      description: "Open a project in the running aide desktop app.",
+      description: "Open a project in the running diffy desktop app.",
       load: () => import("./cli/app.ts").then((m) => m.appCommand),
     },
     {
       name: "pair",
-      description: "Mint a pairing token for a running aide server and print it as a QR code.",
+      description: "Mint a pairing token for a running diffy server and print it as a QR code.",
       load: () => import("./cli/pair.ts").then((m) => m.pairCommand),
     },
     {
@@ -212,7 +212,7 @@ function makeSubcommandEntries(
     {
       name: "environment",
       description:
-        "Name this environment, or link other aide environments so agents here can work there.",
+        "Name this environment, or link other diffy environments so agents here can work there.",
       load: () => import("./cli/environment.ts").then((m) => m.environmentCommand),
     },
     {
@@ -222,7 +222,7 @@ function makeSubcommandEntries(
     },
     {
       name: "browser",
-      description: "Open pages in aide's browser and set it up on this host.",
+      description: "Open pages in diffy's browser and set it up on this host.",
       load: () => import("./cli/browser.ts").then((m) => m.browserCommand),
     },
     {
@@ -243,7 +243,7 @@ function makeSubcommandEntries(
     {
       name: "feedback",
       description:
-        "Send feedback about aide to the aide team. Set Agent feedback to Automatic in Settings > Maintenance to send from the CLI. To review a report first, ask your agent in a thread.",
+        "Send feedback about diffy to the diffy team. Set Agent feedback to Automatic in Settings > Maintenance to send from the CLI. To review a report first, ask your agent in a thread.",
       load: () => import("./cli/feedback.ts").then((m) => m.feedbackCommand),
     },
     {
@@ -253,9 +253,9 @@ function makeSubcommandEntries(
     },
     {
       name: "up",
-      shortDescription: "Set up remote access and the aide background service.",
+      shortDescription: "Set up remote access and the diffy background service.",
       description:
-        "Set up remote access and the aide background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
+        "Set up remote access and the diffy background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
       load: () => import("./cli/up.ts").then((m) => m.upCommand),
     },
     {
@@ -265,24 +265,24 @@ function makeSubcommandEntries(
     },
     {
       name: "service",
-      description: "Manage the aide background service.",
+      description: "Manage the diffy background service.",
       load: () => import("./cli/service.ts").then((m) => m.serviceCommand),
     },
     {
       name: "update",
       description:
-        "Download a newer aide and switch this machine to it, including the background service when one is installed.",
+        "Download a newer diffy and switch this machine to it, including the background service when one is installed.",
       load: () => import("./cli/update.ts").then((m) => m.updateCommand),
     },
     {
       name: "install",
-      description: "Install this version as the `aide` command.",
+      description: "Install this version as the `diffy` command.",
       load: () => import("./cli/install.ts").then((m) => m.installCommand),
     },
     {
       name: "uninstall",
       description:
-        "Remove aide from this machine: the background service, the launcher, and every downloaded version. Your projects and threads are kept.",
+        "Remove diffy from this machine: the background service, the launcher, and every downloaded version. Your projects and threads are kept.",
       load: () => import("./cli/uninstall.ts").then((m) => m.uninstallCommand),
     },
     serviceLauncherCommand,
@@ -319,7 +319,7 @@ function makeSubcommandEntries(
     {
       name: "doctor",
       description:
-        "Inspect this aide data directory and repair it. Pauses and restarts the background service as needed.",
+        "Inspect this diffy data directory and repair it. Pauses and restarts the background service as needed.",
       load: () => import("./cli/doctor.ts").then((m) => m.doctorCommand),
     },
     {
@@ -330,14 +330,14 @@ function makeSubcommandEntries(
     {
       name: "triage",
       description:
-        "Investigate a aide problem on this machine with Claude Code, Codex, or Antigravity, and help file a good issue.",
+        "Investigate a diffy problem on this machine with Claude Code, Codex, or Antigravity, and help file a good issue.",
       load: () => import("./cli/triage.ts").then((m) => m.triageCommand),
     },
     cloudEnabled
       ? {
           name: "connect",
           description:
-            "Set up remote relay for this machine. Same as `aide up --connect`. With --for, ask a signed-in device to add it instead of signing in here.",
+            "Set up remote relay for this machine. Same as `diffy up --connect`. With --for, ask a signed-in device to add it instead of signing in here.",
           load: () => import("./cli/up.ts").then((m) => m.connectCommand),
         }
       : connectUnavailableCommand,
@@ -383,9 +383,9 @@ async function buildCli({
     }),
   );
 
-  return Command.make("aide", { ...sharedServerCommandFlags }).pipe(
+  return Command.make("diffy", { ...sharedServerCommandFlags }).pipe(
     Command.withDescription(
-      "Run aide in this terminal and open it in your browser. To use it from your other devices, run `aide up`.",
+      "Run diffy in this terminal and open it in your browser. To use it from your other devices, run `diffy up`.",
     ),
     Command.withHandler((flags) =>
       Effect.promise(() => import("./cli/serverCommand.ts")).pipe(

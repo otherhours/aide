@@ -5,12 +5,12 @@ import * as NodePath from "node:path";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
 import {
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   previewRecordingIdFromToolItem,
-} from "@aide/shared/toolOutput";
+} from "@diffy/shared/toolOutput";
 
 import {
   attachmentStoragePaths,

@@ -1,4 +1,4 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 import * as NodeOS from "node:os";
 import * as NodeSqlite from "node:sqlite";
 import * as NodeZlib from "node:zlib";
@@ -9,24 +9,24 @@ import {
   type AgentSessionProjectCandidate,
   type AgentSessionProjectGit,
   type AgentSessionScanResult,
-} from "@aide/contracts/agentSessions";
-import { trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/agentSessions";
+import { trimAsciiWhitespace } from "@diffy/contracts/baseSchemas";
 import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ProviderInstanceConfig,
-} from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/providerInstance";
 import {
   ClaudeSettings,
   CodexSettings,
   resolveProviderInstanceEnabled,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as NodeStream from "@effect/platform-node/NodeStream";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+import { directoryCandidateNames } from "@diffy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -37,10 +37,10 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@aide/shared/git";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { isAbsolutePath, normalizeProjectPathForComparison } from "@aide/shared/path";
-import { repositoryPathFromRemoteUrl } from "@aide/source-control-core/server/SourceControlProvider";
+import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@diffy/shared/git";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { isAbsolutePath, normalizeProjectPathForComparison } from "@diffy/shared/path";
+import { repositoryPathFromRemoteUrl } from "@diffy/source-control-core/server/SourceControlProvider";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
@@ -48,9 +48,9 @@ import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import { CLAUDE_COMPACTION_TITLE } from "../orchestration-v2/Adapters/claudePreparedCompaction.ts";
 import * as ProviderSessionRuntime from "../persistence/ProviderSessionRuntime.ts";
 import { resolveCodexHomeLayout } from "../provider/Drivers/CodexHomeLayout.ts";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { piHome, resolvePiSessionsDir } from "@aide/provider-pi/server/usage";
+import { mergeProviderInstanceEnvironment } from "@diffy/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import { piHome, resolvePiSessionsDir } from "@diffy/provider-pi/server/usage";
 import * as ServerSettings from "../serverSettings.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { parseGitfileTarget } from "./worktreeContainer.ts";
@@ -342,7 +342,7 @@ export class AgentSessionScanner extends Context.Service<
       completedSources?: ReadonlyArray<AgentSessionImportSource>,
     ) => Stream.Stream<AgentSessionRecentThread, AgentSessionScanError>;
   }
->()("aide/project/AgentSessionScanner") {}
+>()("diffy/project/AgentSessionScanner") {}
 
 type AgentSessionSource = AgentSessionProjectCandidate["sources"][number];
 
@@ -1056,7 +1056,7 @@ function normalizeForWorktreeMatch(value: string, caseFold: boolean): string {
   return caseFold ? normalized.toLowerCase() : normalized;
 }
 
-function isAideManagedWorktree(
+function isDiffyManagedWorktree(
   candidatePath: string,
   worktreesDir: string,
   caseFold: boolean,
@@ -1064,7 +1064,7 @@ function isAideManagedWorktree(
   const normalized = normalizeForWorktreeMatch(candidatePath, caseFold);
   return (
     normalized.startsWith(normalizeForWorktreeMatch(worktreesDir, caseFold)) ||
-    normalized.includes("/.aide/worktrees/")
+    normalized.includes("/.diffy/worktrees/")
   );
 }
 
@@ -1184,16 +1184,16 @@ export const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const projectStore = yield* ProjectStore.ProjectStoreV2;
   const runtimes = yield* ProviderSessionRuntime.ProviderSessionRuntimeRepository;
-  const configuredAideDirs = {
+  const configuredDiffyDirs = {
     baseDir: path.resolve(serverConfig.baseDir),
     worktreesDir: path.resolve(serverConfig.worktreesDir),
   };
-  // Resolved candidates are compared with aide's folders as resolved too, so a symlinked base still matches.
+  // Resolved candidates are compared with diffy's folders as resolved too, so a symlinked base still matches.
   const realPathOf = (directory: string) =>
     fileSystem.realPath(directory).pipe(Effect.orElseSucceed(() => directory));
-  const realAideDirs = {
-    baseDir: yield* realPathOf(configuredAideDirs.baseDir),
-    worktreesDir: yield* realPathOf(configuredAideDirs.worktreesDir),
+  const realDiffyDirs = {
+    baseDir: yield* realPathOf(configuredDiffyDirs.baseDir),
+    worktreesDir: yield* realPathOf(configuredDiffyDirs.worktreesDir),
   };
   const platform = yield* HostProcess.Platform;
   const isWindows = platform === "win32";
@@ -1218,19 +1218,19 @@ export const make = Effect.gen(function* () {
         normalizeForWorktreeMatch(ancestor, foldWorktreeCase),
       ),
     );
-  const isAideOwnedPath = (candidatePath: string, aideDirs = configuredAideDirs) =>
+  const isDiffyOwnedPath = (candidatePath: string, diffyDirs = configuredDiffyDirs) =>
     normalizeForWorktreeMatch(candidatePath, foldWorktreeCase).startsWith(
-      normalizeForWorktreeMatch(aideDirs.baseDir, foldWorktreeCase),
-    ) || isAideManagedWorktree(candidatePath, aideDirs.worktreesDir, foldWorktreeCase);
+      normalizeForWorktreeMatch(diffyDirs.baseDir, foldWorktreeCase),
+    ) || isDiffyManagedWorktree(candidatePath, diffyDirs.worktreesDir, foldWorktreeCase);
   // Scratch roots are never discovered, but one the user added as a project imports like any other.
   const isExcludedProjectPath = (
     candidatePath: string,
     explicitRoots: ReadonlySet<string>,
-    aideDirs = configuredAideDirs,
+    diffyDirs = configuredDiffyDirs,
   ) =>
     (isScratchPath(candidatePath) &&
       !explicitRoots.has(normalizeProjectPathForComparison(candidatePath))) ||
-    isAideOwnedPath(candidatePath, aideDirs);
+    isDiffyOwnedPath(candidatePath, diffyDirs);
 
   /** Reads the stored projects once per operation, with the comparison keys of their roots. */
   const listProjects = Effect.fn("AgentSessionScanner.listProjects")(function* () {
@@ -1323,7 +1323,7 @@ export const make = Effect.gen(function* () {
       .realPath(directory)
       .pipe(Effect.orElseSucceed(() => directory));
     // Symlinks can disguise excluded worktree paths; re-check their targets.
-    return isExcludedProjectPath(realPath, explicitRoots, realAideDirs) ? Option.none() : stats;
+    return isExcludedProjectPath(realPath, explicitRoots, realDiffyDirs) ? Option.none() : stats;
   });
 
   // Paths whose own read outlived the deadline, mapped to when they may be read
@@ -2068,9 +2068,9 @@ export const make = Effect.gen(function* () {
   });
 
   const isMovableScratchPath = (resolved: string) =>
-    isScratchPath(resolved) && !isAideOwnedPath(resolved);
+    isScratchPath(resolved) && !isDiffyOwnedPath(resolved);
 
-  // Only chats left in a scratch folder, such as Codex's, take their project's root; aide's own stay excluded.
+  // Only chats left in a scratch folder, such as Codex's, take their project's root; diffy's own stay excluded.
   const projectCwd = Effect.fnUntraced(function* (
     cwd: string,
     projectRoots: ReadonlyArray<string> | undefined,
@@ -2079,7 +2079,7 @@ export const make = Effect.gen(function* () {
     const resolved = path.resolve(expandHomePath(cwd, homeDir));
     if (!isMovableScratchPath(resolved)) return cwd;
     const realCwd = yield* realPathOf(resolved);
-    return isAideOwnedPath(realCwd, realAideDirs) ? cwd : projectRoots[0]!;
+    return isDiffyOwnedPath(realCwd, realDiffyDirs) ? cwd : projectRoots[0]!;
   });
 
   const discoverCodexTranscripts = Effect.fn("AgentSessionScanner.discoverCodexTranscripts")(
@@ -2607,7 +2607,7 @@ export const make = Effect.gen(function* () {
     const realRoot = yield* fileSystem.realPath(root).pipe(Effect.orElseSucceed(() => root));
     if (
       isExcludedProjectPath(root, explicitRoots) ||
-      isExcludedProjectPath(realRoot, explicitRoots, realAideDirs)
+      isExcludedProjectPath(realRoot, explicitRoots, realDiffyDirs)
     ) {
       return Stream.empty;
     }

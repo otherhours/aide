@@ -6,10 +6,10 @@ import {
   isTailscaleHttpsEndpoint,
   resolveCurrentOriginPairingUrl,
   selectPairingEndpoint,
-} from "@aide/client-runtime/environment-access";
-import { errorDisplayMessage, thrownErrorMessage } from "@aide/client-runtime/errors";
+} from "@diffy/client-runtime/environment-access";
+import { errorDisplayMessage, thrownErrorMessage } from "@diffy/client-runtime/errors";
 
-import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@diffy/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import { Navigate, useLocation, useNavigate } from "@tanstack/react-router";
 import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";
@@ -23,18 +23,18 @@ import {
   AuthRelayReadScope,
   AuthRelayWriteScope,
   type AuthPairingCredentialResult,
-} from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopServerExposureState, DesktopWslState } from "@aide/contracts/ipc";
-import { allowsPreviewTunnel, isManagedSettingPath } from "@aide/contracts/managedPolicy";
-import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
-import { orderPinnedEnvironmentsFirst } from "@aide/client-runtime/state/presentation";
+} from "@diffy/contracts/auth";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DesktopServerExposureState, DesktopWslState } from "@diffy/contracts/ipc";
+import { allowsPreviewTunnel, isManagedSettingPath } from "@diffy/contracts/managedPolicy";
+import type { AdvertisedEndpoint } from "@diffy/contracts/remoteAccess";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
+import { orderPinnedEnvironmentsFirst } from "@diffy/client-runtime/state/presentation";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 
 import { isPinnedSectionBoundary } from "../../hooks/useEnvironmentPin";
@@ -1006,7 +1006,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
         {desktopWslState.enabled ? (
           <SettingsRow
             title={gt`WSL only`}
-            description={gt`Run only the WSL backend. aide restarts when this changes.`}
+            description={gt`Run only the WSL backend. diffy restarts when this changes.`}
             className="bg-muted/20 pl-7 sm:pl-8"
             control={
               <Switch
@@ -1373,8 +1373,8 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   {pendingDesktopServerExposureMode === "network-accessible"
-                    ? gt`Let your other devices connect to aide over the network. Pair devices to give them access. aide will restart.`
-                    : gt`Devices connected over your local network will disconnect. Existing tunnels, such as remote relay or Tailscale HTTPS, keep working. aide will restart.`}
+                    ? gt`Let your other devices connect to diffy over the network. Pair devices to give them access. diffy will restart.`
+                    : gt`Devices connected over your local network will disconnect. Existing tunnels, such as remote relay or Tailscale HTTPS, keep working. diffy will restart.`}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -1432,15 +1432,15 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                 <AlertDialogDescription>
                   {pendingWslChange?.kind === "disable"
                     ? pendingWslChange.wasWslOnly
-                      ? gt`aide will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.`
-                      : gt`The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in aide until you re-enable WSL.`
+                      ? gt`diffy will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.`
+                      : gt`The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in diffy until you re-enable WSL.`
                     : pendingWslChange?.kind === "distro"
-                      ? gt`aide will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.`
+                      ? gt`diffy will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.`
                       : pendingWslChange?.kind === "enable"
                         ? gt`Run the WSL backend alongside the Windows one, or stop the Windows backend and use only WSL? You can change this later from Settings.`
                         : pendingWslChange?.nextValue
-                          ? gt`aide will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.`
-                          : gt`aide will restart and bring the Windows backend back up alongside WSL.`}
+                          ? gt`diffy will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.`
+                          : gt`diffy will restart and bring the Windows backend back up alongside WSL.`}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -1528,7 +1528,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                   <T>Disable Tailscale HTTPS?</T>
                 </AlertDialogTitle>
                 <AlertDialogDescription>
-                  <T>aide will restart the local backend without Tailscale Serve.</T>
+                  <T>diffy will restart the local backend without Tailscale Serve.</T>
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -1569,7 +1569,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                 </DialogTitle>
                 <DialogDescription>
                   <T>
-                    aide will restart the local backend with Tailscale Serve enabled and ask
+                    diffy will restart the local backend with Tailscale Serve enabled and ask
                     Tailscale to proxy HTTPS traffic to this backend.
                   </T>
                 </DialogDescription>

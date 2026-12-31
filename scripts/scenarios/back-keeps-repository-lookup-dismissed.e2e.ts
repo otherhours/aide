@@ -1,16 +1,16 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A repository lookup stays dismissed after going Back",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Current work", messages: ["Start"] });
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Current work", messages: ["Start"] });
 
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByText("Start", { exact: true }).waitFor({ timeout: 30_000 });
     await browser.evaluate(() => {
       const send = WebSocket.prototype.send;

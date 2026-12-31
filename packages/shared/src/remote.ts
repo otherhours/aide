@@ -6,7 +6,7 @@ const PAIRING_TOKEN_PARAM = "token";
 const HOSTED_PAIRING_HOST_PARAM = "host";
 const HOSTED_PAIRING_LABEL_PARAM = "label";
 const PAIRING_APP_LINK_PARAM = "pairingUrl";
-const APP_LINK_PROTOCOL = /^aide(?:-[a-z]+)?:$/;
+const APP_LINK_PROTOCOL = /^diffy(?:-[a-z]+)?:$/;
 const SUPPORTED_REMOTE_BACKEND_PROTOCOLS = new Set(["http:", "https:", "ws:", "wss:"]);
 
 export const readHashParams = (url: URL): URLSearchParams =>
@@ -189,11 +189,11 @@ const readHostedPairingRequest = (url: URL): HostedPairingRequest | null => {
   };
 };
 
-/** Wraps a pairing URL in the `aide://pair` link that desktop opens and mobile scans. */
+/** Wraps a pairing URL in the `diffy://pair` link that desktop opens and mobile scans. */
 export const buildPairingAppLink = (pairingUrl: string): string =>
-  `aide://pair?${new URLSearchParams([[PAIRING_APP_LINK_PARAM, pairingUrl]])}`;
+  `diffy://pair?${new URLSearchParams([[PAIRING_APP_LINK_PARAM, pairingUrl]])}`;
 
-/** Reads the pairing URL from a `aide://pair` link on any app channel scheme. */
+/** Reads the pairing URL from a `diffy://pair` link on any app channel scheme. */
 export const readPairingAppLink = (value: string): string | null => {
   const url = parseUrl(value);
   if (!url) return null;

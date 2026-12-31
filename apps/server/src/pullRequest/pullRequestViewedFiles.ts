@@ -8,13 +8,13 @@ import {
   type PullRequestFilesViewedResult,
   type PullRequestRef,
   type PullRequestSetFilesViewedInput,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 
 import type * as PullRequestFilesViewed from "../persistence/PullRequestFilesViewed.ts";
 import type {
   ProviderFileRevisions,
   PullRequestProviderError,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@diffy/source-control-core/server/PullRequestProvider";
 import type { PullRequestError, SupportedProject } from "./PullRequestService.ts";
 
 const FILE_REVISIONS_CACHE_TTL = Duration.seconds(60);

@@ -1,8 +1,8 @@
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

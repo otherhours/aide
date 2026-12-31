@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 
 import { resolveProviderCatalog, type ModelManifestData } from "./ModelManifest.ts";
 import {

@@ -1,7 +1,7 @@
 import "~/index.css";
 
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@diffy/shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

@@ -3,8 +3,8 @@ import {
   PREVIEW_VIEWPORT_MAX_DIMENSION,
   PREVIEW_VIEWPORT_MIN_DIMENSION,
   type PreviewViewportSetting,
-} from "@aide/contracts/preview";
-import { PREVIEW_VIEWPORT_PRESETS, resolvePreviewViewport } from "@aide/shared/previewViewport";
+} from "@diffy/contracts/preview";
+import { PREVIEW_VIEWPORT_PRESETS, resolvePreviewViewport } from "@diffy/shared/previewViewport";
 import { Link2, Unlink2, X } from "lucide-react";
 import { useState } from "react";
 import { msg, T, useGT, useMessages } from "gt-react";

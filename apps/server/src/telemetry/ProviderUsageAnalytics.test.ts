@@ -1,8 +1,8 @@
-import { NodeId, ProviderThreadId, ProviderTurnId, RunId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ProviderTurn } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { TurnTokenUsage } from "@aide/contracts/providerRuntime";
-import type { ServerProvider } from "@aide/contracts/server";
+import { NodeId, ProviderThreadId, ProviderTurnId, RunId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ProviderTurn } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { TurnTokenUsage } from "@diffy/contracts/providerRuntime";
+import type { ServerProvider } from "@diffy/contracts/server";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

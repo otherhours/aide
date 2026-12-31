@@ -2,7 +2,7 @@
 // The DOM lib types the function this scenario runs in the page.
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const MESSAGE = "Type \\*word\\* and \\[label](https://example.com) literally.";
 const SHOWN = "Type *word* and [label](https://example.com) literally.";
@@ -10,10 +10,10 @@ const SHOWN = "Type *word* and [label](https://example.com) literally.";
 test(
   "A copied message with literal Markdown characters sends as it was shown",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Literal", messages: [MESSAGE] });
-    await aide.open(thread);
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Literal", messages: [MESSAGE] });
+    await diffy.open(thread);
     // A message sent through the CLI shows collapsed under its sender.
     await screen.getByRole("button", /^Agent Type/).tap();
     await expect(screen.getByText(SHOWN)).toBeVisible();

@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const MATCH = "quartzneedle";
 const columns = Array.from({ length: 16 }, (_, index) => `DiagnosticsColumn${index + 1}`);
@@ -15,10 +15,10 @@ const TABLE = [
 test(
   "Find reveals a match in the last column of a wide table",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("wide-table");
-    const thread = await aide.thread({ project, title: "Diagnostics table", messages: [TABLE] });
-    await aide.open(thread);
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("wide-table");
+    const thread = await diffy.thread({ project, title: "Diagnostics table", messages: [TABLE] });
+    await diffy.open(thread);
     await screen.getByText("first fixture turn complete", { exact: false }).waitFor({
       timeout: 120_000,
     });
@@ -32,7 +32,7 @@ test(
         .poll(
           () =>
             browser.evaluate((query) => {
-              const active = CSS.highlights.get("aide-thread-find-active");
+              const active = CSS.highlights.get("diffy-thread-find-active");
               const match =
                 active &&
                 [...active].find((range) => range instanceof Range && range.toString() === query);

@@ -1,14 +1,14 @@
-import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@aide/contracts/server";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@diffy/contracts/managedPolicy";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@diffy/contracts/server";
 import type {
   ModelPreferences,
   ServerSettings,
   ServerSettingsPatch,
-} from "@aide/contracts/settings";
-import type { CustomModelDefinition } from "@aide/shared/model";
-import { foldSearchText } from "@aide/shared/path";
-import { modelFavoriteChanges } from "@aide/shared/serverSettings";
+} from "@diffy/contracts/settings";
+import type { CustomModelDefinition } from "@diffy/shared/model";
+import { foldSearchText } from "@diffy/shared/path";
+import { modelFavoriteChanges } from "@diffy/shared/serverSettings";
 import { type M, msg, part, plural } from "gt-i18n";
 
 import { sortModelsForProviderInstance } from "./modelOrdering.ts";

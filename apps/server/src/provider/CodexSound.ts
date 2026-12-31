@@ -1,4 +1,4 @@
-import type { ChatFileAttachment } from "@aide/contracts/chatAttachment";
+import type { ChatFileAttachment } from "@diffy/contracts/chatAttachment";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -50,8 +50,8 @@ export function codexSoundDeliveryFailure(item: McpItem, reason: "save" | "turn-
     error: {
       message:
         reason === "turn-ended"
-          ? "The turn ended before aide could deliver the audio."
-          : "aide could not save the generated audio.",
+          ? "The turn ended before diffy could deliver the audio."
+          : "diffy could not save the generated audio.",
     },
     result: null,
   };

@@ -1,5 +1,5 @@
-import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { managedCapabilityDenial } from "@diffy/client-runtime/contract-labels";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentPresentations } from "~/state/presentation";

@@ -1,10 +1,10 @@
-import { sameThreadGroup, type ThreadGroup } from "@aide/contracts/orchestrationV2";
+import { sameThreadGroup, type ThreadGroup } from "@diffy/contracts/orchestrationV2";
 import {
   ProjectMonogramText,
   type ProjectIconColor,
   type ProjectIconOverride,
-} from "@aide/contracts/project";
-import { countProjectMonogramGraphemes, projectMonogram } from "@aide/shared/projectMonogram";
+} from "@diffy/contracts/project";
+import { countProjectMonogramGraphemes, projectMonogram } from "@diffy/shared/projectMonogram";
 import * as Schema from "effect/Schema";
 import emojiRegex from "emoji-regex";
 import type { EnvironmentThreadShell } from "./state/models.ts";

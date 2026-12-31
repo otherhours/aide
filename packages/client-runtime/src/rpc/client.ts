@@ -1,4 +1,4 @@
-import { routineSpan } from "@aide/shared/routineSpan";
+import { routineSpan } from "@diffy/shared/routineSpan";
 import { msg } from "gt-i18n";
 import {
   MarkedText,
@@ -11,14 +11,14 @@ import {
   EnvironmentAuthorizationError,
   authScopeRequiredResponse,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   clientRpcRequiredScopes,
   type ClientGuardedRpcTag,
-} from "@aide/contracts/clientRpcPermissions";
-import { ORCHESTRATION_V2_WS_METHODS } from "@aide/contracts/orchestrationV2";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/contracts/clientRpcPermissions";
+import { ORCHESTRATION_V2_WS_METHODS } from "@diffy/contracts/orchestrationV2";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -53,7 +53,7 @@ class EnvironmentRpcRequestObserver extends Context.Reference<{
   readonly observe: (
     request: EnvironmentRpcRequestObservation,
   ) => Effect.Effect<Effect.Effect<void>>;
-}>("@aide/client-runtime/rpc/EnvironmentRpcRequestObserver", {
+}>("@diffy/client-runtime/rpc/EnvironmentRpcRequestObserver", {
   defaultValue: () => ({
     observe: () => Effect.succeed(Effect.void),
   }),
@@ -117,7 +117,7 @@ export class EnvironmentRpcSubscriptionObserver extends Context.Reference<{
   readonly observe: (
     subscription: EnvironmentRpcSubscriptionObservation,
   ) => Effect.Effect<Effect.Effect<void>>;
-}>("@aide/client-runtime/rpc/EnvironmentRpcSubscriptionObserver", {
+}>("@diffy/client-runtime/rpc/EnvironmentRpcSubscriptionObserver", {
   defaultValue: () => ({
     observe: () => Effect.succeed(Effect.void),
   }),
@@ -214,7 +214,7 @@ export class RpcPermissionGuard extends Context.Reference<{
     method: string,
     input: unknown,
   ) => Effect.Effect<void, EnvironmentAuthorizationError>;
-}>("@aide/client-runtime/rpc/RpcPermissionGuard", {
+}>("@diffy/client-runtime/rpc/RpcPermissionGuard", {
   defaultValue: () => ({
     authorize: (_environmentId, method, input) => {
       const scope = clientRpcRequiredScopes(method, input)[0];

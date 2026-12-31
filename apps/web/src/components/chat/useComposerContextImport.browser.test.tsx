@@ -1,22 +1,22 @@
 import {
   collectComposerContextReferences,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+} from "@diffy/shared/composerContextReferences";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
 import {
   makeThreadRequestsResolvedAnnouncer,
   type PendingThreadRequests,
-} from "@aide/client-runtime/state/thread-requests";
+} from "@diffy/client-runtime/state/thread-requests";
 import * as Atom from "effect/reactivity/Atom";
 import { useEffect } from "react";
-import { EnvironmentId, RuntimeRequestId, ThreadId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import { type ComposerContextRecord, ComposerContextId } from "@aide/contracts/composerContext";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@diffy/contracts/chatAttachment";
+import { type ComposerContextRecord, ComposerContextId } from "@diffy/contracts/composerContext";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render, stubGlobal } from "../../../test/render";
 import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@diffy/client-runtime/composer-editor/inline-context-references";
 import { rememberCopiedComposerAttachments } from "../../lib/copiedComposerAttachments";
 import {
   questionAttachmentDraftId,

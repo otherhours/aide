@@ -11,15 +11,15 @@ import {
   TurnItemId,
   ProjectId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2TurnItem,
   OrchestrationV2Run,
   OrchestrationV2RunAttempt,
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2DomainEvent,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -28,7 +28,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Layer from "effect/Layer";
 import * as PlatformError from "effect/PlatformError";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Statement from "effect/sql/Statement";
 import * as Tracer from "effect/Tracer";
 
@@ -413,7 +413,7 @@ describe("V2 thread find", () => {
         return {
           ...item(id, ordinal, ""),
           type: "dynamic_tool" as const,
-          toolName: "mcp__aide__html_render",
+          toolName: "mcp__diffy__html_render",
           input: { html: "hidden.example" },
           output: { htmlRender: { attachmentId, title: "Report", height: 140 } },
         };
@@ -454,7 +454,7 @@ describe("V2 thread find", () => {
     }).pipe(
       Effect.provide(
         layerTest.pipe(
-          Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "aide-find-" })),
+          Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "diffy-find-" })),
           Layer.provideMerge(NodeServices.layer),
         ),
       ),

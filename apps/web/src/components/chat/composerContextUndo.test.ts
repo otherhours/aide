@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
+import type { PreviewAnnotationPayload } from "@diffy/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { ComposerImageAttachment } from "../../composerDraftStore";

@@ -13,11 +13,11 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "aide (Dev)" : "aide";
+const APP_DISPLAY_NAME = isDevelopment ? "diffy (Dev)" : "diffy";
 const APP_BUNDLE_ID = isDevelopment
-  ? `io.github.otherhours.aide.dev.${devBundleIdSuffix || "local"}`
-  : "io.github.otherhours.aide";
-const APP_PROTOCOL_SCHEMES = isDevelopment ? ["aide-dev"] : ["aide"];
+  ? `io.github.otherhours.diffy.dev.${devBundleIdSuffix || "local"}`
+  : "io.github.otherhours.diffy";
+const APP_PROTOCOL_SCHEMES = isDevelopment ? ["diffy-dev"] : ["diffy"];
 const LAUNCHER_VERSION = 22;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
@@ -29,9 +29,9 @@ const productionMacIconPngPath = NodePath.join(
   repoRoot,
   "assets",
   "prod",
-  "aide-dark-macos-1024.png",
+  "diffy-dark-macos-1024.png",
 );
-// oxlint-disable-next-line aide/no-global-process-runtime -- Standalone launcher script has no Effect runtime.
+// oxlint-disable-next-line diffy/no-global-process-runtime -- Standalone launcher script has no Effect runtime.
 const hostPlatform = NodeOS.platform();
 
 function setPlistString(plistPath, key, value) {
@@ -114,15 +114,15 @@ function shellSingleQuote(value) {
 export function makeDevelopmentEnvironmentScript(environment) {
   const envEntries = [
     ["VITE_DEV_SERVER_URL", environment.VITE_DEV_SERVER_URL],
-    ["AIDE_PORT", environment.AIDE_PORT],
-    ["AIDE_HOME", environment.AIDE_HOME],
-    ["AIDE_DESKTOP_USER_DATA_DIR", environment.AIDE_DESKTOP_USER_DATA_DIR],
-    ["AIDE_COMMIT_HASH", environment.AIDE_COMMIT_HASH],
-    ["AIDE_OTLP_TRACES_URL", environment.AIDE_OTLP_TRACES_URL],
-    ["AIDE_OTLP_EXPORT_INTERVAL_MS", environment.AIDE_OTLP_EXPORT_INTERVAL_MS],
-    ["AIDE_OTLP_HEADERS", environment.AIDE_OTLP_HEADERS],
-    ["AIDE_OTLP_PROTOCOL", environment.AIDE_OTLP_PROTOCOL],
-    ["AIDE_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
+    ["DIFFY_PORT", environment.DIFFY_PORT],
+    ["DIFFY_HOME", environment.DIFFY_HOME],
+    ["DIFFY_DESKTOP_USER_DATA_DIR", environment.DIFFY_DESKTOP_USER_DATA_DIR],
+    ["DIFFY_COMMIT_HASH", environment.DIFFY_COMMIT_HASH],
+    ["DIFFY_OTLP_TRACES_URL", environment.DIFFY_OTLP_TRACES_URL],
+    ["DIFFY_OTLP_EXPORT_INTERVAL_MS", environment.DIFFY_OTLP_EXPORT_INTERVAL_MS],
+    ["DIFFY_OTLP_HEADERS", environment.DIFFY_OTLP_HEADERS],
+    ["DIFFY_OTLP_PROTOCOL", environment.DIFFY_OTLP_PROTOCOL],
+    ["DIFFY_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
   ].filter((entry) => typeof entry[1] === "string" && entry[1].trim().length > 0);
   return [
     ...envEntries.map(
@@ -142,7 +142,7 @@ function makeDevelopmentLauncherScript({
   return [
     "#!/bin/sh",
     `if [ -f ${shellSingleQuote(environmentFilePath)} ]; then . ${shellSingleQuote(environmentFilePath)}; fi`,
-    `exec ${shellSingleQuote(electronBinaryPath)} --aide-dev-root=${shellSingleQuote(desktopRoot)} ${shellSingleQuote(mainEntryPath)} "$@"`,
+    `exec ${shellSingleQuote(electronBinaryPath)} --diffy-dev-root=${shellSingleQuote(desktopRoot)} ${shellSingleQuote(mainEntryPath)} "$@"`,
     "",
   ].join("\n");
 }
@@ -273,8 +273,8 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "aide captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "aide reads project files you open in the desktop app.",
+      "diffy captures the active window when you use the snapshot shortcut.",
+    NSDocumentsFolderUsageDescription: "diffy reads project files you open in the desktop app.",
   };
 }
 

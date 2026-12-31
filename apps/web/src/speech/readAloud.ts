@@ -7,7 +7,7 @@ import {
   createSystemSpeech,
   isAppleWebKit,
   type SpeechPlayback,
-} from "@aide/client-runtime/read-aloud";
+} from "@diffy/client-runtime/read-aloud";
 import { readPreparedConnection } from "../state/session";
 import { canCapturePlayback, playbackLevels } from "./playbackLevels";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";

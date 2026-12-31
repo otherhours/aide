@@ -1,4 +1,4 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   type DeviceActionInput,
   type DeviceCloseInput,
@@ -31,11 +31,11 @@ import {
   DeviceSimlockIdentityError,
   LOCAL_DEVICE_HOST_ID,
   LOCAL_DEVICE_HOST_LABEL,
-} from "@aide/contracts/device";
-import { extractPng } from "@aide/shared/png";
-import { SshCommandError } from "@aide/ssh/errors";
+} from "@diffy/contracts/device";
+import { extractPng } from "@diffy/shared/png";
+import { SshCommandError } from "@diffy/ssh/errors";
 import * as FileSystem from "effect/FileSystem";
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@aide/shared/nodeRuntime";
+import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@diffy/shared/nodeRuntime";
 import * as Path from "effect/Path";
 import {
   DeviceToolchainInstallError,
@@ -73,14 +73,14 @@ import { isLocalSshDeviceHost, remoteSshDeviceHosts } from "./localSshDeviceHost
 
 import { readDeviceDetail, runDeviceAction } from "./DeviceActions.ts";
 import * as ProcessRunner from "../processRunner.ts";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
 import * as SecretResolverLayer from "../secrets/SecretResolver.ts";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
 import * as DeviceHost from "./DeviceHost.ts";
 import * as SshDeviceHost from "./SshDeviceHost.ts";
 import * as EasDeviceHost from "./EasDeviceHost.ts";
 import * as SimlockDeviceHost from "./SimlockDeviceHost.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { makeExpoApi } from "./ExpoApi.ts";
 import * as Exit from "effect/Exit";
 import * as LocalDeviceHost from "./LocalDeviceHost.ts";
@@ -300,7 +300,7 @@ export class DeviceService extends Context.Service<
       idle: Effect.Effect<boolean>,
     ) => Effect.Effect<boolean, DeviceError>;
   }
->()("aide/device/DeviceService") {}
+>()("diffy/device/DeviceService") {}
 
 // Opening one pool model or AVD twice gives two devices; then the opened-as id names neither.
 const sessionsOpenedBy = (sessions: ReadonlyArray<DeviceSession>, deviceId: DeviceId) => {

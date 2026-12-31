@@ -1,7 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ScheduledTaskId, type ThreadId } from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId, ChatFileAttachment } from "@aide/contracts/chatAttachment";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ScheduledTaskId, type ThreadId } from "@diffy/contracts/baseSchemas";
+import { ChatAttachmentId, ChatFileAttachment } from "@diffy/contracts/chatAttachment";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as ProviderRegistry from "../src/provider/ProviderRegistry.ts";
 import type { ProviderEventBuilder } from "../testkit/story/ProviderEvents.ts";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
@@ -1259,7 +1259,7 @@ describe("Regressions: Provider Switch & Fork Recovery", () => {
           claude: { driver: "claudeAgent", commands: ["git/hello"], scriptEnsureThread: true },
         },
       });
-      // `git/removed` is still in aide's cached list, but the provider no longer has it.
+      // `git/removed` is still in diffy's cached list, but the provider no longer has it.
       const cachedCommands = Effect.provideServiceEffect(
         ProviderRegistry.ProviderRegistry,
         Effect.map(ProviderRegistry.ProviderRegistry, (registry) => ({

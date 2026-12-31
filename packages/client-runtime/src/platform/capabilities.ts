@@ -1,9 +1,9 @@
-import type { AuthClientPresentationMetadata } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AuthClientPresentationMetadata } from "@diffy/contracts/auth";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
-} from "@aide/contracts/ipc";
+} from "@diffy/contracts/ipc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
@@ -45,14 +45,14 @@ export class CloudSession extends Context.Service<
     /** Without it, hosts can't renew this device's access while the relay is out. */
     readonly signIn?: Effect.Effect<Option.Option<AccountSignIn>>;
   }
->()("@aide/client-runtime/platform/capabilities/CloudSession") {}
+>()("@diffy/client-runtime/platform/capabilities/CloudSession") {}
 
 export class RelayDeviceIdentity extends Context.Service<
   RelayDeviceIdentity,
   {
     readonly deviceId: Effect.Effect<Option.Option<string>, ConnectionAttemptError>;
   }
->()("@aide/client-runtime/platform/capabilities/RelayDeviceIdentity") {}
+>()("@diffy/client-runtime/platform/capabilities/RelayDeviceIdentity") {}
 
 /**
  * A random id this client keeps across launches. Environments it connects to
@@ -65,7 +65,7 @@ export class AnalyticsDevice extends Context.Reference<{
   readonly id: Effect.Effect<Option.Option<string>>;
   /** Names of the Labs toggles that are on in this client. Empty unless the client is at Full. */
   readonly labs?: () => ReadonlyArray<string>;
-}>("@aide/client-runtime/platform/capabilities/AnalyticsDevice", {
+}>("@diffy/client-runtime/platform/capabilities/AnalyticsDevice", {
   defaultValue: () => ({ id: Effect.succeedNone }),
 }) {}
 
@@ -74,7 +74,7 @@ export class AnalyticsDevice extends Context.Reference<{
  * then opens with that turn's prompt, a gap, and its latest rows.
  */
 export class TimelineHistoryGaps extends Context.Reference<boolean>(
-  "@aide/client-runtime/platform/capabilities/TimelineHistoryGaps",
+  "@diffy/client-runtime/platform/capabilities/TimelineHistoryGaps",
   { defaultValue: () => false },
 ) {}
 
@@ -83,14 +83,14 @@ export class ClientPresentation extends Context.Service<
   {
     readonly metadata: AuthClientPresentationMetadata;
   }
->()("@aide/client-runtime/platform/capabilities/ClientPresentation") {}
+>()("@diffy/client-runtime/platform/capabilities/ClientPresentation") {}
 
 export class PrimaryEnvironmentAuth extends Context.Service<
   PrimaryEnvironmentAuth,
   {
     readonly bearerToken: Effect.Effect<Option.Option<string>, ConnectionAttemptError>;
   }
->()("@aide/client-runtime/platform/capabilities/PrimaryEnvironmentAuth") {}
+>()("@diffy/client-runtime/platform/capabilities/PrimaryEnvironmentAuth") {}
 
 export class SshEnvironmentGateway extends Context.Service<
   SshEnvironmentGateway,
@@ -119,4 +119,4 @@ export class SshEnvironmentGateway extends Context.Service<
       target: DesktopSshEnvironmentTarget,
     ) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@aide/client-runtime/platform/capabilities/SshEnvironmentGateway") {}
+>()("@diffy/client-runtime/platform/capabilities/SshEnvironmentGateway") {}

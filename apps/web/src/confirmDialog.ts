@@ -1,4 +1,4 @@
-import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@aide/contracts/ipc";
+import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@diffy/contracts/ipc";
 import type { ReactNode } from "react";
 
 import { useThreadPopoutStore } from "./threadPopoutStore";

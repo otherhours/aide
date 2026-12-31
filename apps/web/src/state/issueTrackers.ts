@@ -1,4 +1,4 @@
-import { createIssueTrackerEnvironmentAtoms } from "@aide/client-runtime/state/issue-trackers";
+import { createIssueTrackerEnvironmentAtoms } from "@diffy/client-runtime/state/issue-trackers";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

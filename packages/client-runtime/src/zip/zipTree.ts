@@ -1,4 +1,4 @@
-import { foldSearchText } from "@aide/shared/path";
+import { foldSearchText } from "@diffy/shared/path";
 
 export interface ZipEntry {
   readonly path: string;

@@ -1,26 +1,26 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { sourceControlInstallHintText } from "@aide/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { sourceControlInstallHintText } from "@diffy/client-runtime/contract-labels";
 import { mSource, msg, T, useGT, useMessages, Var, select } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
 import { useDiffTotalFormat } from "./chat/DiffStatLabel";
 import { ThreadDetailsControl } from "./chat/ThreadDetailsControl";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aide/contracts/auth";
-import type { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { GitStackedAction, VcsStatusResult } from "@aide/contracts/git";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@diffy/contracts/auth";
+import type { ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { GitStackedAction, VcsStatusResult } from "@diffy/contracts/git";
 import {
   SourceControlProviderKind,
   type SourceControlCloneProtocol,
   type SourceControlProviderDiscoveryItem,
   type SourceControlPublishRepositoryResult,
   type SourceControlRepositoryVisibility,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import { memo, useEffect, useEffectEvent, useId, useRef, useState } from "react";
@@ -106,7 +106,7 @@ import { reviewEnvironment } from "~/state/review";
 import {
   branchChangesStatusRevision,
   revisionedQuery,
-} from "@aide/client-runtime/state/revisionedQuery";
+} from "@diffy/client-runtime/state/revisionedQuery";
 import {
   selectThreadBranchBaseRef,
   useDiffPanelSessionStore,
@@ -132,9 +132,9 @@ import { getSourceControlPresentation, sourceControlIcon } from "~/sourceControl
 import {
   isSourceControlProviderOffered,
   type OfferedSourceControlProviders,
-} from "@aide/client-runtime/operations/projects";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+} from "@diffy/client-runtime/operations/projects";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { ChangeBreakdownGrid } from "./pullRequest/ChangeBreakdownGrid";
 import { useOpenLink } from "~/browser/useOpenLink";
@@ -2346,7 +2346,7 @@ export default function ThreadGitActionsControl({
   );
   const isProjectCloning = activeProjectClone !== null && activeProjectClone.phase !== "done";
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- persists the draft thread branch when the live git status subscription reports a different branch
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- persists the draft thread branch when the live git status subscription reports a different branch
   useEffect(() => {
     if (isGitActionRunning || isSelectingWorktreeBase || activeServerThread || isProjectCloning) {
       return;

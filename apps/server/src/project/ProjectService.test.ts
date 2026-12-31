@@ -6,11 +6,11 @@ import * as Tracer from "effect/Tracer";
 import { assert, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { CommandId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { Project, ProjectTrackedFolder } from "@aide/contracts/project";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ServerSettingsError } from "@aide/contracts/settings";
-import { resolveProjectScripts } from "@aide/shared/projectScripts";
+import { CommandId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { Project, ProjectTrackedFolder } from "@diffy/contracts/project";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { ServerSettingsError } from "@diffy/contracts/settings";
+import { resolveProjectScripts } from "@diffy/shared/projectScripts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -27,7 +27,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 
 import * as ServerConfig from "../config.ts";
 import * as EventSink from "../orchestration-v2/EventSink.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/LegacyV1ThreadImporter.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
@@ -51,7 +51,7 @@ const layerMetadata = Layer.merge(
   Layer.succeed(RepositoryIdentityResolver.RepositoryIdentityResolver, {
     resolve: (workspaceRoot) =>
       Effect.succeed({
-        canonicalKey: `github.com/aide/${workspaceRoot.split("/").at(-1)}`,
+        canonicalKey: `github.com/diffy/${workspaceRoot.split("/").at(-1)}`,
         locator: {
           source: "git-remote" as const,
           remoteName: "origin",
@@ -67,7 +67,7 @@ const layerMetadata = Layer.merge(
 );
 
 class EnrichmentCompletions extends Context.Service<EnrichmentCompletions, Queue.Queue<void>>()(
-  "aide/project/ProjectService.test/EnrichmentCompletions",
+  "diffy/project/ProjectService.test/EnrichmentCompletions",
 ) {}
 
 const layerEnrichmentCompletions = Layer.effectContext(
@@ -369,7 +369,7 @@ it.layer(layerTest)("ProjectService", (it) => {
         projectId,
         (project) => project.repositoryIdentity !== null && project.faviconPath !== null,
       );
-      assert.equal(hydratedCreated?.repositoryIdentity?.canonicalKey, "github.com/aide/project");
+      assert.equal(hydratedCreated?.repositoryIdentity?.canonicalKey, "github.com/diffy/project");
       assert.equal(hydratedCreated?.faviconPath, "/work/project/favicon.svg");
 
       const updated = yield* service.update({

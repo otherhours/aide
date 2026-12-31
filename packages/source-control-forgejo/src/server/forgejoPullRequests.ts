@@ -1,4 +1,4 @@
-import { SourceControlProviderKind, type ChangeRequest } from "@aide/contracts/sourceControl";
+import { SourceControlProviderKind, type ChangeRequest } from "@diffy/contracts/sourceControl";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";
 

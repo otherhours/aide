@@ -1,10 +1,10 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@aide/contracts/settings";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@diffy/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
-import { createModelSelection } from "@aide/shared/model";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+import { createModelSelection } from "@diffy/shared/model";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
 import { deriveEffectiveComposerModelState } from "./composerDraftStore";
 import { getComposerProviderState } from "./components/chat/composerProviderState";
 import { resolveComposerProviderSelection } from "./components/ChatView.logic";

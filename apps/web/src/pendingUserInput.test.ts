@@ -1,7 +1,7 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
-import { threadContextRecord } from "@aide/shared/composerContextReferences";
+import { formatInlineContextReference } from "@diffy/client-runtime/composer-editor/inline-context-references";
+import { threadContextRecord } from "@diffy/shared/composerContextReferences";
 
 import {
   answerContextRecords,

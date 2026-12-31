@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerConfig } from "@aide/contracts/server";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerConfig } from "@diffy/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

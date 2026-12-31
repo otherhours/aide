@@ -1,7 +1,7 @@
-import { AcpRegistryOperationError } from "@aide/contracts/acpRegistry";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { AcpRegistryOperationError } from "@diffy/contracts/acpRegistry";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";

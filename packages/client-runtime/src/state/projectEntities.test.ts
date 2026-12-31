@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ServerConfig } from "@aide/contracts/server";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ServerConfig } from "@diffy/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Option from "effect/Option";

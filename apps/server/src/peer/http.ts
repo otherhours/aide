@@ -2,8 +2,8 @@ import {
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@aide/contracts/environmentConnectHttp";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
+} from "@diffy/contracts/environmentConnectHttp";
+import { EnvironmentHttpApi } from "@diffy/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";

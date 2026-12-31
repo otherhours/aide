@@ -1,13 +1,13 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import * as TextGenerationOperations from "@diffy/provider-core/server/textGenerationOperations";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -40,7 +40,7 @@ import * as ProjectFaviconResolver from "../src/project/ProjectFaviconResolver.t
 import * as ProjectService from "../src/project/ProjectService.ts";
 import * as ProjectSetupScriptRunner from "../src/project/ProjectSetupScriptRunner.ts";
 import * as RepositoryIdentityResolver from "../src/project/RepositoryIdentityResolver.ts";
-import * as AideProjectFileLoader from "../src/project/AideProjectFileLoader.ts";
+import * as DiffyProjectFileLoader from "../src/project/DiffyProjectFileLoader.ts";
 import * as WorktreeSetupTracker from "../src/project/WorktreeSetupTracker.ts";
 import * as ProviderRegistry from "../src/provider/ProviderRegistry.ts";
 import * as ScheduledTaskService from "../src/scheduledTasks/ScheduledTaskService.ts";
@@ -99,7 +99,7 @@ export interface ScheduledTaskDepsOptions {
 function makeScheduledTaskDepsLayer(options: ScheduledTaskDepsOptions = {}) {
   const layerNode = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer);
   const layerConfig = ServerConfig.layerTest("/repo", {
-    prefix: "aide-sched-test-",
+    prefix: "diffy-sched-test-",
   }).pipe(Layer.provide(layerNode));
   const layerServerSettings = ServerSettings.layerTest();
   const layerWorkspacePaths = WorkspacePaths.layer.pipe(Layer.provide(NodeServices.layer));
@@ -157,7 +157,7 @@ function makeScheduledTaskDepsLayer(options: ScheduledTaskDepsOptions = {}) {
           Layer.provide(
             Layer.mergeAll(
               layerWorkspacePaths,
-              AideProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
+              DiffyProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
               NodeServices.layer,
             ),
           ),

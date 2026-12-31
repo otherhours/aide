@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Language changes update the same terminal input during and after setup",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Terminal work", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Terminal work", messages: ["Start"] });
+    await diffy.open(thread);
 
     await browser.evaluate(() => {
       const load = FontFace.prototype.load;
@@ -24,10 +24,10 @@ test(
     });
 
     await screen.getByRole("button", "Toggle terminal drawer").tap();
-    const input = browser.locator(".aide-ghostty-input:not([data-workspace-focus-default])");
+    const input = browser.locator(".diffy-ghostty-input:not([data-workspace-focus-default])");
     await expect(input).toHaveAttribute("aria-label", "Terminal input");
     await browser.evaluate(() => {
-      document.querySelector(".aide-ghostty-input")!.setAttribute("data-original-terminal", "");
+      document.querySelector(".diffy-ghostty-input")!.setAttribute("data-original-terminal", "");
       return null;
     });
 
@@ -37,14 +37,14 @@ test(
     await screen.getByLabel("言語", { exact: true }).waitFor();
 
     const originalInput = browser.locator(
-      ".aide-ghostty-input[data-original-terminal]:not([data-workspace-focus-default])",
+      ".diffy-ghostty-input[data-original-terminal]:not([data-workspace-focus-default])",
     );
     await app.screenshot("pending-terminal-input-after-language-change");
     await expect(originalInput).toHaveAttribute("aria-label", "ターミナルの入力");
     await browser.evaluate(() => window.dispatchEvent(new Event("release-terminal-font")));
 
     const readyInput = browser.locator(
-      ".aide-ghostty-input[data-original-terminal][data-workspace-focus-default]",
+      ".diffy-ghostty-input[data-original-terminal][data-workspace-focus-default]",
     );
     await expect(readyInput).toHaveAttribute("aria-label", "ターミナルの入力");
     await screen.getByLabel("言語", { exact: true }).tap();

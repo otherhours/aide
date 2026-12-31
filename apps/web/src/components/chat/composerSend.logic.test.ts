@@ -1,8 +1,8 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
 import { describe, expect, it } from "vite-plus/test";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";
-import { threadContextRecord } from "@aide/shared/composerContextReferences";
+import { threadContextRecord } from "@diffy/shared/composerContextReferences";
 import {
   composerDraftContentChanged,
   environmentsReadingEveryThread,

@@ -2,9 +2,9 @@ import type {
   ProviderUsageLimitsUpdate,
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
-import { planUsageWindows } from "@aide/shared/usageLimits";
+} from "@diffy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { planUsageWindows } from "@diffy/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

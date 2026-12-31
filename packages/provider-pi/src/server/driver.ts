@@ -1,6 +1,6 @@
 // User-wide ~/.pi/agent state makes continuation identity use default instance grouping.
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import { PiSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -10,43 +10,43 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@diffy/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@aide/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+} from "@diffy/provider-core/server/lazyAdapter";
+import { turnScopedSelectionTransition } from "@diffy/provider-core/server/selectionTransition";
 import { piUsageReader, type PiUsageReaderEnv } from "./usage.ts";
 import { PiMaintenanceResolver } from "./maintenance.ts";
 import type { PiAdapterDriverEnv, PiExtensionFreeModels } from "./adapter.ts";
 import { PiProviderCapabilities } from "./capabilities.ts";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
+import { ProviderDriverError } from "@diffy/provider-core/server/errors";
 import {
   buildInitialPiProviderSnapshot,
   checkPiProviderStatus,
   discoverPiCommandsForCwd,
   enrichPiSnapshot,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@diffy/provider-core/server/managedProvider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import type { ServerProviderDraft } from "@aide/provider-core/server/snapshotProbe";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@diffy/provider-core/server/driver";
+import type { ServerProviderDraft } from "@diffy/provider-core/server/snapshotProbe";
+import { mergeProviderInstanceEnvironment } from "@diffy/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@aide/provider-core/server/maintenanceResolver";
+} from "@diffy/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
+} from "@diffy/provider-core/server/snapshotSettings";
 
 const decodePiSettings = Schema.decodeSync(PiSettings);
 

@@ -4,8 +4,8 @@ import {
   type ConnectionCatalogEntry,
   type ConnectionRoute,
   mergeLearnedRoutes,
-} from "@aide/client-runtime/connection";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/connection";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 

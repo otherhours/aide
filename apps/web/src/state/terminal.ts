@@ -1,4 +1,4 @@
-import { createTerminalEnvironmentAtoms } from "@aide/client-runtime/state/terminal";
+import { createTerminalEnvironmentAtoms } from "@diffy/client-runtime/state/terminal";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

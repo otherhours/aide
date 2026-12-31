@@ -6,7 +6,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as Effect from "effect/Effect";
 
-import { resolveGitWorktreePath, resolveWorktreeAideHome } from "./devHome.ts";
+import { resolveGitWorktreePath, resolveWorktreeDiffyHome } from "./devHome.ts";
 
 const makeRepo = (
   kind:
@@ -20,7 +20,7 @@ const makeRepo = (
 ) =>
   Effect.acquireRelease(
     Effect.sync(() => {
-      const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-devhome-"));
+      const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "diffy-devhome-"));
       if (kind === "worktree") {
         NodeFS.writeFileSync(NodePath.join(root, ".git"), "gitdir: /elsewhere/.git/worktrees/x\n");
       } else if (kind === "bare-repo-worktree") {
@@ -57,12 +57,12 @@ describe("resolveGitWorktreePath", () => {
   );
 });
 
-describe("resolveWorktreeAideHome", () => {
-  it.effect("answers with .aide before the dev runner creates it", () =>
+describe("resolveWorktreeDiffyHome", () => {
+  it.effect("answers with .diffy before the dev runner creates it", () =>
     Effect.gen(function* () {
       const { root, nested } = yield* makeRepo("worktree");
-      const home = yield* resolveWorktreeAideHome(nested);
-      assert.equal(home, NodePath.join(NodePath.resolve(root), ".aide"));
+      const home = yield* resolveWorktreeDiffyHome(nested);
+      assert.equal(home, NodePath.join(NodePath.resolve(root), ".diffy"));
       assert.isFalse(NodeFS.existsSync(home ?? ""));
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );

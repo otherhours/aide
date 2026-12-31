@@ -5,8 +5,8 @@ import {
   type KeybindingWhenNode,
   type ResolvedKeybindingRule,
   type ResolvedKeybindingsConfig,
-} from "@aide/contracts/keybindings";
-import type { ClientSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/keybindings";
+import type { ClientSettings } from "@diffy/contracts/settings";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   createKeybindingShortcutMatcher,
@@ -16,8 +16,8 @@ import {
   parseKeybindingShortcut,
   parseKeybindingWhenExpression,
   US_SHIFTED_TO_UNSHIFTED_KEYS,
-} from "@aide/shared/keybindings";
-import { foldSearchText } from "@aide/shared/path";
+} from "@diffy/shared/keybindings";
+import { foldSearchText } from "@diffy/shared/path";
 import { mSource, msg, type Msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
@@ -28,7 +28,7 @@ import {
   shortcutForContext,
   shortcutKeyFromEvent,
 } from "../../keybindings";
-import { getKeyboardLayoutMap } from "@aide/shared/keyboardLayout";
+import { getKeyboardLayoutMap } from "@diffy/shared/keyboardLayout";
 import { isMacPlatform } from "../../lib/utils";
 import { METRIC_OPTIONS, WINDOW_OPTIONS } from "../usage/usageShortcuts";
 

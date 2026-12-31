@@ -7,16 +7,16 @@ import {
   otherClientsRevocationFailure,
   revokeDevice,
   revokeOnEnvironments,
-} from "@aide/client-runtime/access-matrix";
-import { revokedOtherClientsMessage } from "@aide/client-runtime/environment-access";
+} from "@diffy/client-runtime/access-matrix";
+import { revokedOtherClientsMessage } from "@diffy/client-runtime/environment-access";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthAccessWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/runtime";
+import { AuthAccessWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { type M, msg, T, useGT } from "gt-react";
 import { useState } from "react";
 

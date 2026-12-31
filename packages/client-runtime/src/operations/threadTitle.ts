@@ -1,11 +1,11 @@
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import { assistantCitationsToPlainText } from "@aide/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@aide/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@aide/shared/composerInlineTokens";
-import { voiceMessageDuration } from "@aide/shared/speech";
-import { truncate } from "@aide/shared/String";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
+import { assistantCitationsToPlainText } from "@diffy/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@diffy/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@diffy/shared/composerInlineTokens";
+import { voiceMessageDuration } from "@diffy/shared/speech";
+import { truncate } from "@diffy/shared/String";
 
 import { composerModelMentionsToPlainText } from "../composerModelMentions.ts";
 

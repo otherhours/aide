@@ -7,13 +7,13 @@ import {
   MAX_KEYBINDINGS_COUNT,
   ResolvedKeybindingRule,
   ResolvedKeybindingsConfig,
-} from "@aide/contracts/keybindings";
+} from "@diffy/contracts/keybindings";
 import {
   type KeybindingsInvalidEntryIssue,
   type ServerRemoveKeybindingInput,
   type ServerUpsertKeybindingInput,
   ServerConfigIssue,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import * as Array from "effect/Array";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
@@ -39,9 +39,9 @@ import * as Stream from "effect/Stream";
 import * as Semaphore from "effect/Semaphore";
 import * as ServerConfig from "./config.ts";
 import { watchDirectoryReplacements } from "./watchDirectoryReplacements.ts";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import { resolveSymlinkTarget } from "@aide/shared/symlink";
-import { fromJsonStringPretty, fromLenientJson } from "@aide/shared/schemaJson";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
+import { resolveSymlinkTarget } from "@diffy/shared/symlink";
+import { fromJsonStringPretty, fromLenientJson } from "@diffy/shared/schemaJson";
 import {
   DEFAULT_KEYBINDINGS,
   mergeWithDefaultKeybindings,
@@ -49,7 +49,7 @@ import {
   compileResolvedKeybindingsConfig,
   parseKeybindingShortcut,
   parseKeybindingWhenExpression,
-} from "@aide/shared/keybindings";
+} from "@diffy/shared/keybindings";
 
 export const ResolvedKeybindingFromConfig = KeybindingRule.pipe(
   Schema.decodeTo(
@@ -344,7 +344,7 @@ export class Keybindings extends Context.Service<
       input: ServerRemoveKeybindingInput,
     ) => Effect.Effect<KeybindingsConfigState, KeybindingsConfigError>;
   }
->()("aide/keybindings") {}
+>()("diffy/keybindings") {}
 
 const make = Effect.gen(function* () {
   const { keybindingsConfigPath } = yield* ServerConfig.ServerConfig;

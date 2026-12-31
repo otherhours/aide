@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test diffy Mobile"
+  short_description: "Test iOS and Android in diffy's Device panel"
+  default_prompt: "Use $test-diffy-mobile to verify the affected native mobile flow through diffy's Device panel and AgentDevice."

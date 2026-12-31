@@ -1,4 +1,4 @@
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

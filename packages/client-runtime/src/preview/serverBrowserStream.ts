@@ -5,7 +5,7 @@ import {
   PREVIEW_STREAM_UNAVAILABLE_CLOSE_CODE,
   type PreviewStreamHostSetup,
   type PreviewViewportSetting,
-} from "@aide/contracts/preview";
+} from "@diffy/contracts/preview";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -611,7 +611,7 @@ const decodeHostSetup = (reason: string): PreviewStreamHostSetup => {
       return { need: value.need, command: value.command };
     }
   } catch {}
-  return { need: "sandbox", command: "sudo npx aide browser setup" };
+  return { need: "sandbox", command: "sudo npx diffy browser setup" };
 };
 
 export const previewStreamHostSetupMessage = (

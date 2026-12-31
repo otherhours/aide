@@ -1,7 +1,7 @@
 import * as NodeModule from "node:module";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import { windowsPowerShellPath } from "@aide/shared/windowsSystem";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { windowsPowerShellPath } from "@diffy/shared/windowsSystem";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -10,8 +10,8 @@ import type * as ProcessRunner from "../processRunner.ts";
 
 const QUERY_TIMEOUT = Duration.seconds(10);
 const QUERY_MAX_OUTPUT_BYTES = 8 * 1024 * 1024;
-const KERNEL32 = "aide-peb-kernel32";
-const NTDLL = "aide-peb-ntdll";
+const KERNEL32 = "diffy-peb-kernel32";
+const NTDLL = "diffy-peb-ntdll";
 const PROCESS_QUERY_INFORMATION_VM_READ = 0x0410;
 const PROCESS_BASIC_INFORMATION_BYTES = 48;
 const PROCESS_PARAMETERS_BYTES = 0x3f8;
@@ -31,7 +31,7 @@ export interface WindowsProcessEnvironment {
 
 /** Lazily loads `ffi-rs` and opens kernel32/ntdll on first use; returns null if unavailable. */
 export const NativeBinding = Context.Reference<typeof import("ffi-rs") | null>(
-  "aide/process/windowsProcessEnvironment/NativeBinding",
+  "diffy/process/windowsProcessEnvironment/NativeBinding",
   {
     defaultValue: () => {
       try {
@@ -170,7 +170,7 @@ Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
 using System.Text;
-public static class AideProcessEnvironment {
+public static class DiffyProcessEnvironment {
   [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
   [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
   [DllImport("kernel32.dll")] static extern bool ReadProcessMemory(IntPtr handle, IntPtr address, byte[] buffer, IntPtr size, out IntPtr read);
@@ -216,7 +216,7 @@ public static class AideProcessEnvironment {
 }
 '@
 foreach ($id in ([Console]::In.ReadToEnd() -split ',')) {
-  $row = [AideProcessEnvironment]::Describe([int]$id, '${variable}', '${secondVariable}')
+  $row = [DiffyProcessEnvironment]::Describe([int]$id, '${variable}', '${secondVariable}')
   if ($row) { Write-Output $row }
 }
 `;

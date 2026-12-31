@@ -12,7 +12,7 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2PlanArtifact,
   OrchestrationV2ProjectedTurnItem,
@@ -20,9 +20,9 @@ import type {
   OrchestrationV2Run,
   OrchestrationV2RunAttempt,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ThreadRuntimeSummary } from "@aide/client-runtime/state/shell";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ThreadRuntimeSummary } from "@diffy/client-runtime/state/shell";
 import { deriveMessagesTimelineRows } from "./components/chat/MessagesTimeline.logic";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
@@ -40,7 +40,7 @@ import {
   workEntryDisplayIndicatesToolFailure,
   workEntryIndicatesToolSuccess,
 } from "./session-logic";
-import { findRevertCheckpoint } from "@aide/client-runtime/state/thread-checkpoints";
+import { findRevertCheckpoint } from "@diffy/client-runtime/state/thread-checkpoints";
 import {
   makeStreamingTimelineFixture,
   makeStreamingWorkTimelineFixture,
@@ -402,7 +402,7 @@ describe("V2 session presentation", () => {
         parentCheckpointId: null,
         ordinalWithinScope: ordinal,
         appRunOrdinal,
-        ref: CheckpointRef.make(`refs/aide/${id}`),
+        ref: CheckpointRef.make(`refs/diffy/${id}`),
         status: "ready" as const,
         files: [],
         capturedAt: now,
@@ -1193,7 +1193,7 @@ describe("HTML renders in the timeline", () => {
     ...base("render", 2),
     status,
     type: "dynamic_tool",
-    toolName: "mcp__aide__html_render",
+    toolName: "mcp__diffy__html_render",
     input: { title: "Chart", height: 420 },
     ...(output === undefined ? {} : { output }),
   });
@@ -1275,7 +1275,7 @@ describe("HTML renders in the timeline", () => {
       ...base("render", 2),
       status,
       type: "dynamic_tool",
-      toolName: "mcp__aide__send_to_user",
+      toolName: "mcp__diffy__send_to_user",
       input: { message: sentMessage },
       ...(output === undefined ? {} : { output }),
     });
@@ -1296,7 +1296,7 @@ describe("HTML renders in the timeline", () => {
       tool: "get_weather",
       resourceUri: "ui://weather/dashboard",
     };
-    const call = renderCall("completed", { aideMcpApp: mcpApp, result: { content: [] } });
+    const call = renderCall("completed", { diffyMcpApp: mcpApp, result: { content: [] } });
     const entries = turn(
       call.type === "dynamic_tool" ? { ...call, toolName: "weather.get_weather" } : call,
     );

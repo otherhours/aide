@@ -1,10 +1,10 @@
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+} from "@diffy/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import { useDebouncedValue } from "@tanstack/react-pacer";
 import { useRef, useState } from "react";
@@ -18,12 +18,12 @@ import {
 } from "~/state/sourceControlActions";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
-import { parsePullRequestReference } from "@aide/client-runtime/pull-request-link-input";
+import { parsePullRequestReference } from "@diffy/client-runtime/pull-request-link-input";
 import {
   getSourceControlPresentation,
   getSourceControlPresentationForKind,
 } from "~/sourceControlPresentation";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import { useEnvironmentQuery } from "~/state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
 import { vcsEnvironment } from "~/state/vcs";

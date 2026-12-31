@@ -4,11 +4,11 @@ import {
   isReasoningControl,
   selectableProviderOptionChoices,
   serviceTierSpeed,
-} from "@aide/client-runtime/model-traits";
-import type { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { EffortDisplay } from "@aide/contracts/settings";
-import { getProviderOptionCurrentLabel } from "@aide/shared/model";
+} from "@diffy/client-runtime/model-traits";
+import type { ProviderOptionDescriptor } from "@diffy/contracts/model";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
+import type { EffortDisplay } from "@diffy/contracts/settings";
+import { getProviderOptionCurrentLabel } from "@diffy/shared/model";
 import { mSource, msg, T, useGT, useMessages } from "gt-react";
 import { CheckIcon, ChevronRightIcon, ChevronUpIcon, WorkflowIcon } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, use, useRef, useState } from "react";

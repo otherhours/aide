@@ -2,10 +2,10 @@ import {
   suggestMcpServerName,
   type AgentMcpServer,
   type McpServerConfig,
-} from "@aide/contracts/agentTools";
+} from "@diffy/contracts/agentTools";
 import { describe, expect, it } from "vite-plus/test";
 
-import { isAgentMcpServerInAide } from "./toolsSettings.ts";
+import { isAgentMcpServerInDiffy } from "./toolsSettings.ts";
 
 const transport = { type: "http", url: "https://tracker.example/mcp", headers: [] } as const;
 const agentServer = (
@@ -20,17 +20,17 @@ const agentServer = (
 });
 const saved: McpServerConfig = { enabled: true, transport };
 
-describe("isAgentMcpServerInAide", () => {
+describe("isAgentMcpServerInDiffy", () => {
   it("recognizes the numbered name an import picks for a long or reserved name", () => {
     for (const [name, taken] of [
       ["a".repeat(60), new Set(["a".repeat(48)])],
-      ["aide", new Set(["aide-code-2"])],
+      ["diffy", new Set(["diffy-code-2"])],
     ] as const) {
       const server = agentServer(name);
       const imported = suggestMcpServerName(name, taken);
-      expect(isAgentMcpServerInAide(server, { [imported]: saved })).toBe(true);
+      expect(isAgentMcpServerInDiffy(server, { [imported]: saved })).toBe(true);
       expect(
-        isAgentMcpServerInAide(server, {
+        isAgentMcpServerInDiffy(server, {
           [imported]: { ...saved, transport: { ...transport, url: "https://other.example/mcp" } },
         }),
       ).toBe(false);
@@ -64,7 +64,7 @@ describe("isAgentMcpServerInAide", () => {
     ] as const;
     for (const [found, own, expected] of cases) {
       expect(
-        isAgentMcpServerInAide(agentServer("s", found), { s: { enabled: true, transport: own } }),
+        isAgentMcpServerInDiffy(agentServer("s", found), { s: { enabled: true, transport: own } }),
       ).toBe(expected);
     }
   });

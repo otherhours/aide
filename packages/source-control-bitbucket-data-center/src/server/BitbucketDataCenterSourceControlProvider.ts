@@ -1,16 +1,16 @@
-import { type ChangeRequest, SourceControlProviderError } from "@aide/contracts/sourceControl";
+import { type ChangeRequest, SourceControlProviderError } from "@diffy/contracts/sourceControl";
 import {
   providerAuth,
   type SourceControlApiDiscoverySpec,
-} from "@aide/source-control-core/server/discovery";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
+} from "@diffy/source-control-core/server/discovery";
+import * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@diffy/source-control-core/server/SourceControlProvider";
 import {
   parseGitRemoteHost,
   unknownRemoteProvider,
-} from "@aide/source-control-core/shared/definition";
-import { isSshRemoteUrl } from "@aide/shared/sourceControl";
-import { sanitizeBranchFragment } from "@aide/shared/git";
+} from "@diffy/source-control-core/shared/definition";
+import { isSshRemoteUrl } from "@diffy/shared/sourceControl";
+import { sanitizeBranchFragment } from "@diffy/shared/git";
 import * as Cache from "effect/Cache";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -497,7 +497,7 @@ export const make = Effect.gen(function* () {
                 url: originUrl !== null && isSshRemoteUrl(originUrl) ? urls.sshUrl : urls.url,
               });
         const localBranch = crossRepository
-          ? `aide/pr-${pullRequest.id}/${sanitizeBranchFragment(head.displayId)}`
+          ? `diffy/pr-${pullRequest.id}/${sanitizeBranchFragment(head.displayId)}`
           : head.displayId;
         const remote = { cwd: input.cwd, remoteName, remoteBranch: head.displayId };
         const exists = (yield* git.listLocalBranchNames(input.cwd)).includes(localBranch);

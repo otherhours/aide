@@ -1,9 +1,9 @@
-import { EnvironmentId, ForwardCompatibleArray } from "@aide/contracts/baseSchemas";
-import { ComposerContextRecord } from "@aide/contracts/composerContext";
+import { EnvironmentId, ForwardCompatibleArray } from "@diffy/contracts/baseSchemas";
+import { ComposerContextRecord } from "@diffy/contracts/composerContext";
 import {
   collectComposerContextReferences,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextReferences";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
 
@@ -11,11 +11,11 @@ import {
   PersistedComposerFileAttachment,
   PersistedComposerImageAttachment,
 } from "./composerDraftStore";
-import { removeInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { removeInlineContextReference } from "@diffy/client-runtime/composer-editor/inline-context-references";
 import { createMemoryStorage, type StateStorage } from "./lib/storage";
 
-export const PROMPT_STASH_STORAGE_KEY = "aide:prompt-stash:v2";
-const LEGACY_PROMPT_STASH_STORAGE_KEY = "aide:prompt-stash:v1";
+export const PROMPT_STASH_STORAGE_KEY = "diffy:prompt-stash:v2";
+const LEGACY_PROMPT_STASH_STORAGE_KEY = "diffy:prompt-stash:v1";
 const PROMPT_STASH_STORAGE_VERSION = 2;
 
 // A sanity bound; storage quota is the real limit and reports its own failure.

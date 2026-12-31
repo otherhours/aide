@@ -1,7 +1,7 @@
 import { LoaderCircleIcon, PauseIcon, PlayIcon, XIcon, TriangleAlertIcon } from "lucide-react";
 import { useGT } from "gt-react";
 import { createContext, useContext, useRef, useState } from "react";
-import { audioMimeTypeFromExtension } from "@aide/shared/mediaPreview";
+import { audioMimeTypeFromExtension } from "@diffy/shared/mediaPreview";
 
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { ContextChip, ContextChipAction, ContextChipLabel } from "../ContextChip";

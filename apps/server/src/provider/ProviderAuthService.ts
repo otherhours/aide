@@ -1,5 +1,5 @@
-import type { ProviderSessionId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ProviderSessionId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   ProviderSetupError,
   type ChatGptReconnectProfile,
@@ -7,7 +7,7 @@ import {
   type ProviderAuthRespondInput,
   type ProviderAuthStartInput,
   type ProviderAuthState,
-} from "@aide/contracts/providerSetup";
+} from "@diffy/contracts/providerSetup";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Function from "effect/Function";
@@ -19,10 +19,10 @@ import * as ProviderSessionManager from "../orchestration-v2/ProviderSessionMana
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import { refreshWindowsPath } from "../os-jank.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
-import type { ProviderAuthController } from "@aide/provider-core/server/auth";
-import type { ProviderInstance } from "@aide/provider-core/server/driver";
+import type { ProviderAuthController } from "@diffy/provider-core/server/auth";
+import type { ProviderInstance } from "@diffy/provider-core/server/driver";
 
-export type { ProviderAuthController } from "@aide/provider-core/server/auth";
+export type { ProviderAuthController } from "@diffy/provider-core/server/auth";
 
 interface ProviderAuthTarget {
   readonly instanceId: ProviderInstanceId;
@@ -72,7 +72,7 @@ export class ProviderAuthService extends Context.Service<
       },
     ) => Effect.Effect<boolean, ProviderSetupError>;
   }
->()("aide/provider/ProviderAuthService") {}
+>()("diffy/provider/ProviderAuthService") {}
 
 export const makeWithRelease = Effect.fn("ProviderAuthService.makeWithRelease")(function* (
   release: ProviderSessionManager.ProviderSessionManagerV2Shape["release"],
@@ -95,7 +95,7 @@ export const makeWithRelease = Effect.fn("ProviderAuthService.makeWithRelease")(
         instanceId,
         operation,
         detail: instance
-          ? "This provider does not support sign-in in aide."
+          ? "This provider does not support sign-in in diffy."
           : "This provider instance is no longer available.",
       });
     }

@@ -5,9 +5,9 @@ import {
   NodeId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import {
@@ -346,7 +346,7 @@ describe("tool text output formatting", () => {
     const payload = { projects: [{ id: "project-1", title: "Example" }], nextCursor: 20 };
     const output = {
       content: JSON.stringify(payload),
-      _meta: { "io.modelcontextprotocol/serverInfo": { name: "aide", version: "0.1.14" } },
+      _meta: { "io.modelcontextprotocol/serverInfo": { name: "diffy", version: "0.1.14" } },
       structuredContent: payload,
     };
     expect(turnItemOutputText(toolItem(output))).toBe(JSON.stringify(payload, null, 2));
@@ -395,7 +395,7 @@ describe("MCP app tool output", () => {
   it("shows the tool result, not the app wrapper", () => {
     const text = "Notice\nview\tcount\n/home\t42";
     const item = toolItem({
-      aideMcpApp: {
+      diffyMcpApp: {
         attachmentId: "app-html",
         server: "repro",
         tool: "aggregate_rum_events",

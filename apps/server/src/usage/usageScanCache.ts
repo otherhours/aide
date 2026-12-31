@@ -1,10 +1,10 @@
-import type { UsageProviderKind } from "@aide/contracts/usage";
+import type { UsageProviderKind } from "@diffy/contracts/usage";
 import type {
   TranscriptUsageFormat,
   UsageRecord,
   UsageSpeed,
-} from "@aide/provider-core/server/usage";
-import { PI_FAUX_PROVIDER } from "@aide/provider-pi/server/usage";
+} from "@diffy/provider-core/server/usage";
+import { PI_FAUX_PROVIDER } from "@diffy/provider-pi/server/usage";
 import * as Schema from "effect/Schema";
 
 import { CLAUDE_SYNTHETIC_MODEL } from "../provider/Drivers/claudeUsage.ts";

@@ -4,20 +4,20 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { TextGenerationError } from "@aide/contracts/git";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { getModelSelectionStringOptionValue } from "@aide/shared/model";
+import { TextGenerationError } from "@diffy/contracts/git";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { getModelSelectionStringOptionValue } from "@diffy/shared/model";
 import {
   brokenVersionDetail,
   noCompatibilityPolicy,
   type ProviderCompatibilityLookup,
-} from "@aide/provider-core/server/compatibility";
-import { parseGenericCliVersion } from "@aide/provider-core/server/snapshotProbe";
+} from "@diffy/provider-core/server/compatibility";
+import { parseGenericCliVersion } from "@diffy/provider-core/server/snapshotProbe";
 import type { PiSettings } from "../settings.ts";
 
 import { makePiRpcConnection, piRecordField, piRecordString, resolvePiModelSlug } from "./rpc.ts";
 import { buildPiRpcLaunch, resolvePiLaunchArgs } from "./mcpInjection.ts";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@diffy/provider-core/server/textGenerationOperations";
 import { isPiThinkingLevel } from "./modelCapabilities.ts";
 import { runPiVersionCommand } from "./status.ts";
 
@@ -56,7 +56,7 @@ export const makePiTextGeneration = Effect.fn("makePiTextGeneration")(function* 
             : null;
         const broken =
           version === null
-            ? "aide could not determine the Pi version. Update Pi and try again."
+            ? "diffy could not determine the Pi version. Update Pi and try again."
             : brokenVersionDetail({
                 name: "Pi",
                 version,

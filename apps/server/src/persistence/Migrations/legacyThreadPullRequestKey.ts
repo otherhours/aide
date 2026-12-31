@@ -1,7 +1,7 @@
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestKey,
-} from "@aide/contracts/threadPullRequest";
+} from "@diffy/contracts/threadPullRequest";
 
 /**
  * Frozen for migrations 050 and 064: the change request URL parsing and key normalization they

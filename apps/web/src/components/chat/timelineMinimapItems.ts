@@ -2,15 +2,15 @@ import {
   assistantCitationsToPlainText,
   collectAssistantCitations,
   splitsSurrogatePair,
-} from "@aide/shared/assistantCitations";
-import { GITHUB_ALERT_MARKER } from "@aide/shared/markdownGithubAlerts";
-import { scriptNumber } from "@aide/shared/scriptNumber";
-import { parseThreadLinkHref } from "@aide/shared/threadLinks";
+} from "@diffy/shared/assistantCitations";
+import { GITHUB_ALERT_MARKER } from "@diffy/shared/markdownGithubAlerts";
+import { scriptNumber } from "@diffy/shared/scriptNumber";
+import { parseThreadLinkHref } from "@diffy/shared/threadLinks";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@aide/shared/composerContextReferences";
-import { composerModelMentionsToPlainText } from "@aide/client-runtime/composer-model-mentions";
+} from "@diffy/shared/composerContextReferences";
+import { composerModelMentionsToPlainText } from "@diffy/client-runtime/composer-model-mentions";
 import type { Nodes } from "hast";
 
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";

@@ -1,11 +1,11 @@
 import type { ConnectionRouteKind, EnvironmentConnectionPhase } from "./connection/index.ts";
 import { linkBackOffer } from "./linkBatch.ts";
 import { peerLinkHealth, type PeerLinkHealth } from "./state/peerLinks.ts";
-import { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import type { PeerLinkSummary } from "@aide/contracts/peerLink";
-import { normalizeSearchText } from "@aide/shared/searchRanking";
+import { AuthMcpClientAccess } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@diffy/contracts/environment";
+import type { PeerLinkSummary } from "@diffy/contracts/peerLink";
+import { normalizeSearchText } from "@diffy/shared/searchRanking";
 import type * as DateTime from "effect/DateTime";
 
 export const FLEET_CLIENT_NODE_ID = "client";

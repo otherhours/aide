@@ -11,9 +11,9 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2AppThread, OrchestrationV2Run } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2AppThread, OrchestrationV2Run } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -1,4 +1,4 @@
-import { resolveEventKeys } from "@aide/shared/keybindingMatching";
+import { resolveEventKeys } from "@diffy/shared/keybindingMatching";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { isElementOfAnyWindow } from "./ownerWindow";
 import { isMacPlatform } from "./utils";

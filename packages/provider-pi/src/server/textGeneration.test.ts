@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { createModelSelection } from "@aide/shared/model";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { createModelSelection } from "@diffy/shared/model";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";

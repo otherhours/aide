@@ -28,7 +28,7 @@ const withTempHome = <A, E>(
 ) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const home = yield* fs.makeTempDirectoryScoped({ prefix: "aide-desktop-home-owner-" });
+    const home = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-desktop-home-owner-" });
     yield* fs.makeDirectory(`${home}/userdata`, { recursive: true });
     return yield* run(`${home}/userdata`).pipe(
       Effect.provide(
@@ -44,7 +44,7 @@ const withTempHome = <A, E>(
           runningUnderArm64Translation: false,
         }).pipe(
           Layer.provide(
-            Layer.mergeAll(NodeServices.layer, DesktopConfig.layerTest({ AIDE_HOME: home })),
+            Layer.mergeAll(NodeServices.layer, DesktopConfig.layerTest({ DIFFY_HOME: home })),
           ),
         ),
       ),
@@ -197,19 +197,19 @@ describe("DesktopHomeOwner.awaitHomeAvailable", () => {
 });
 
 describe("DesktopHomeOwner.homeOwnedMessage", () => {
-  it("gives a background service owner a stop command that names the aide home", () => {
+  it("gives a background service owner a stop command that names the diffy home", () => {
     const message = DesktopHomeOwner.homeOwnedMessage(
       Option.some({ pid: 24684, port: 3773, serviceManaged: true, serverVersion: "0.1.16" }),
-      "C:\\Users\\me\\.aide",
+      "C:\\Users\\me\\.diffy",
     );
-    assert.match(message, /aide service uninstall --base-dir \S+/);
-    assert.include(message, 'aide service uninstall --base-dir "C:\\Users\\me\\.aide"');
+    assert.match(message, /diffy service uninstall --base-dir \S+/);
+    assert.include(message, 'diffy service uninstall --base-dir "C:\\Users\\me\\.diffy"');
   });
 
   it("names a known home when no owner is recorded, and stays generic when the home is unknown", () => {
     assert.include(
-      DesktopHomeOwner.unknownHomeOwnerMessage("/home/me/.aide"),
-      '`--base-dir "/home/me/.aide"`',
+      DesktopHomeOwner.unknownHomeOwnerMessage("/home/me/.diffy"),
+      '`--base-dir "/home/me/.diffy"`',
     );
     assert.notInclude(DesktopHomeOwner.unknownHomeOwnerMessage(null), '--base-dir "');
   });

@@ -1,4 +1,4 @@
-import { HomeWidgetId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { HomeWidgetId, type ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   HomeWidget,
   HomeWidgetContent,
@@ -7,8 +7,8 @@ import {
   type HomeWidgetApplyEditsResult,
   type HomeWidgetElement,
   type HomeWidgetListResult,
-} from "@aide/contracts/homeWidget";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+} from "@diffy/contracts/homeWidget";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -41,7 +41,7 @@ export class HomeWidgetService extends Context.Service<
       input: HomeWidgetApplyEditsInput,
     ) => Effect.Effect<HomeWidgetApplyEditsResult, HomeWidgetError>;
   }
->()("aide/homeWidgets/HomeWidgetService") {}
+>()("diffy/homeWidgets/HomeWidgetService") {}
 
 const Row = Schema.Struct({
   id: HomeWidgetId,
@@ -197,7 +197,7 @@ const make = Effect.gen(function* () {
             RETURNING ${columns}
           `;
         if (updated.length === 0) {
-          return yield* fail(`No Home Screen widget has id ${id}. Call aide_widget_list.`, {
+          return yield* fail(`No Home Screen widget has id ${id}. Call diffy_widget_list.`, {
             widgetId: id,
           });
         }

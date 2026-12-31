@@ -6,14 +6,14 @@ import {
   RunId,
   ProjectId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2Command,
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadFamily,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -852,15 +852,15 @@ describe("branch pull requests linked elsewhere", () => {
   const WORKTREE = ThreadId.make("worktree");
   const pr = (number: number) => ({
     projectId: PROJECT_ID,
-    repository: "otherhours/aide",
+    repository: "otherhours/diffy",
     number,
-    url: `https://github.com/otherhours/aide/pull/${number}`,
+    url: `https://github.com/otherhours/diffy/pull/${number}`,
   });
   const linkTo = (number: number) => ({
     host: "github.com",
-    repository: "otherhours/aide",
+    repository: "otherhours/diffy",
     number,
-    url: `https://github.com/otherhours/aide/pull/${number}`,
+    url: `https://github.com/otherhours/diffy/pull/${number}`,
     source: "manual" as const,
     linkedAt: "2026-01-01T00:00:00.000Z",
     snapshot: null,

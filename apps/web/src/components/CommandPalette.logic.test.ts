@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ProjectId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId, ProjectId, RunId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import type { Thread } from "../types";
 import { makeThreadFixture } from "../test-fixtures";
 import {
@@ -355,7 +355,7 @@ describe("buildThreadActionItems", () => {
   });
 });
 
-it.each(["#10839", "https://github.com/otherhours/aide/pull/10839"])(
+it.each(["#10839", "https://github.com/otherhours/diffy/pull/10839"])(
   "finds linked threads from PR query %s",
   (query) => {
     const items = buildThreadActionItems({
@@ -365,9 +365,9 @@ it.each(["#10839", "https://github.com/otherhours/aide/pull/10839"])(
           pullRequests: [
             {
               host: "github.com",
-              repository: "otherhours/aide",
+              repository: "otherhours/diffy",
               number: 10839,
-              url: "https://github.com/otherhours/aide/pull/10839",
+              url: "https://github.com/otherhours/diffy/pull/10839",
               source: "manual",
               linkedAt: "2026-09-08T00:00:00Z",
               snapshot: null,

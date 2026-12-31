@@ -1,5 +1,5 @@
 {
-  "name": "@aide/scripts",
+  "name": "@diffy/scripts",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,10 +7,10 @@
     "test": "vp test run"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-testing": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/tailscale": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/provider-testing": "workspace:*",
+    "@diffy/shared": "workspace:*",
+    "@diffy/tailscale": "workspace:*",
     "@e2e-dev/web": "0.15.5",
     "@effect/platform-node": "catalog:",
     "@electron/asar": "^4.3.0",

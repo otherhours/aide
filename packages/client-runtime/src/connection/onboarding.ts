@@ -1,9 +1,9 @@
 import { msg } from "gt-i18n";
 import { detailFromError, translatableDetail } from "../errors/translatable.ts";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
-import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
-import { resolveRemotePairingTarget } from "@aide/shared/remote";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@diffy/contracts/environment";
+import type { DesktopSshEnvironmentTarget } from "@diffy/contracts/ipc";
+import { resolveRemotePairingTarget } from "@diffy/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -116,7 +116,7 @@ export class ConnectionOnboarding extends Context.Service<
       readonly environmentId: EnvironmentId;
     }) => Effect.Effect<boolean>;
   }
->()("@aide/client-runtime/connection/onboarding/ConnectionOnboarding") {}
+>()("@diffy/client-runtime/connection/onboarding/ConnectionOnboarding") {}
 
 const resolvePairingTarget = Effect.fn("clientRuntime.connection.onboarding.resolvePairingTarget")(
   function* (input: PairingConnectionInput) {
@@ -302,7 +302,7 @@ const pairDirectlyConnection = Effect.fn("clientRuntime.connection.onboarding.pa
         );
       }
       if (!supportsDirectPairing(prepared.descriptor)) {
-        return yield* directPairingError(msg("Update aide on this environment to pair directly."));
+        return yield* directPairingError(msg("Update diffy on this environment to pair directly."));
       }
       return yield* executeConnectedEnvironmentHttpRequest({
         group: "auth",

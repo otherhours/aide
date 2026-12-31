@@ -11,17 +11,17 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import { msg } from "gt-i18n";
 
-import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@aide/shared/codexAuthHandoff";
+import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@diffy/shared/codexAuthHandoff";
 import { receiveCodexAuthCallback, CodexAuthCallbackError } from "./CodexAuthCallback.ts";
 import * as ElectronDialog from "../electron/ElectronDialog.ts";
 import * as ElectronShell from "../electron/ElectronShell.ts";
 import { m } from "../i18n/messages.ts";
-import { providerAuthReturnUrl } from "@aide/shared/providerAuthReturnUrl";
-import { promptLinkAppPath } from "@aide/shared/promptLinks";
-import { readPairingAppLink } from "@aide/shared/remote";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { isExecutableFileWithNode } from "@aide/shared/shell";
-import { clerkFrontendApiHostnameFromPublishableKey } from "@aide/shared/relayAuth";
+import { providerAuthReturnUrl } from "@diffy/shared/providerAuthReturnUrl";
+import { promptLinkAppPath } from "@diffy/shared/promptLinks";
+import { readPairingAppLink } from "@diffy/shared/remote";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { isExecutableFileWithNode } from "@diffy/shared/shell";
+import { clerkFrontendApiHostnameFromPublishableKey } from "@diffy/shared/relayAuth";
 import * as ElectronApp from "../electron/ElectronApp.ts";
 import * as ElectronProtocol from "../electron/ElectronProtocol.ts";
 import * as ElectronWindow from "../electron/ElectronWindow.ts";
@@ -31,7 +31,7 @@ import * as DesktopPreReadyPlatform from "./DesktopPreReadyPlatform.ts";
 import * as DesktopState from "./DesktopState.ts";
 import * as DesktopWebLinks from "./DesktopWebLinks.ts";
 
-declare const __AIDE_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
+declare const __DIFFY_BUILD_CLERK_PUBLISHABLE_KEY__: string | undefined;
 
 export class DesktopClerkBridgeInitializationError extends Schema.TaggedError<DesktopClerkBridgeInitializationError>()(
   "DesktopClerkBridgeInitializationError",
@@ -80,7 +80,7 @@ export class DesktopClerk extends Context.Service<
       | Scope.Scope
     >;
   }
->()("@aide/desktop/app/DesktopClerk") {}
+>()("@diffy/desktop/app/DesktopClerk") {}
 
 function resolveDesktopClerkFrontendApiHostname(
   publishableKey: string | undefined,
@@ -96,9 +96,9 @@ function resolveDesktopClerkFrontendApiHostname(
 }
 
 export const desktopClerkFrontendApiHostname = resolveDesktopClerkFrontendApiHostname(
-  typeof __AIDE_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
+  typeof __DIFFY_BUILD_CLERK_PUBLISHABLE_KEY__ === "undefined"
     ? undefined
-    : __AIDE_BUILD_CLERK_PUBLISHABLE_KEY__,
+    : __DIFFY_BUILD_CLERK_PUBLISHABLE_KEY__,
 );
 
 const decodeLaunchInstanceMetadata = Schema.decodeUnknownOption(
@@ -121,7 +121,7 @@ function createDesktopClerkBridge(tokenDirectory: string, isDevelopment: boolean
 }
 
 // Matches devSupervisedLaunchFlag in apps/desktop/scripts/dev-electron.mjs.
-const DEV_SUPERVISED_LAUNCH_FLAG = "--aide-dev-supervised";
+const DEV_SUPERVISED_LAUNCH_FLAG = "--diffy-dev-supervised";
 
 /** @public */
 export const make = Effect.gen(function* () {

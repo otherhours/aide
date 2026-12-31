@@ -2,14 +2,14 @@
 import { expect } from "e2e";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "An older autosave error clears when the editor saves the current draft",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { "notes.txt": "Original notes" });
-    const thread = await aide.thread({ project, title: "Edit notes", messages: ["Start"] });
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", { "notes.txt": "Original notes" });
+    const thread = await diffy.thread({ project, title: "Edit notes", messages: ["Start"] });
 
     const path = `${project}/notes.txt`;
     const chmod = (mode: number) =>
@@ -41,7 +41,7 @@ test(
       };
     });
 
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen
       .getByRole("button", "Fork from this response", { exact: true })
       .waitFor({ state: "attached" });

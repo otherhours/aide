@@ -1,6 +1,6 @@
-import { TextGenerationError } from "@aide/contracts/git";
-import { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import { TextGenerationError } from "@diffy/contracts/git";
+import { ProviderSetupError } from "@diffy/contracts/providerSetup";
+import type { ServerProviderModel } from "@diffy/contracts/server";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -22,8 +22,8 @@ import {
   ANTIGRAVITY_SIGN_IN_REQUIRED_MESSAGE,
   isAntigravitySignInRequiredError,
 } from "../provider/antigravityAuthSupport.ts";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
+import type * as AcpSessionRuntime from "@diffy/provider-acp/server/AcpSessionRuntime";
+import * as TextGenerationOperations from "@diffy/provider-core/server/textGenerationOperations";
 
 import { isAntigravityTextGenerationAvailable } from "../provider/acp/AntigravityConfig.ts";
 export { isAntigravityTextGenerationAvailable };
@@ -121,7 +121,7 @@ export const makeAntigravityTextGeneration = Effect.fn("makeAntigravityTextGener
           });
         }
 
-        const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-antigravity-text-" });
+        const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-antigravity-text-" });
         let sessionId: string | undefined;
         yield* Effect.addFinalizer(() =>
           removeAntigravitySessionFiles({

@@ -1,9 +1,9 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   SimlockDeviceHostConfig,
   type SimlockDeviceHostConfig as SimlockDeviceHostConfigType,
-} from "@aide/contracts/device";
-import type { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
+} from "@diffy/contracts/device";
+import type { SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { mSource, msg, plural, part } from "gt-react";

@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
@@ -140,7 +140,7 @@ const pullRequestView = {
 };
 
 const pairingUrl = "https://vps.example.com/pair#token=ABC123";
-const pairLink = `aide://pair?pairingUrl=${encodeURIComponent(pairingUrl)}`;
+const pairLink = `diffy://pair?pairingUrl=${encodeURIComponent(pairingUrl)}`;
 
 function setup() {
   vi.clearAllMocks();
@@ -271,7 +271,7 @@ it("does not spend the pairing token when the user declines", async () => {
   state.confirm.mockResolvedValueOnce(false);
   await using _coordinator = await mount(
     pairLink,
-    `aide://pair?pairingUrl=${encodeURIComponent(otherPairingUrl)}`,
+    `diffy://pair?pairingUrl=${encodeURIComponent(otherPairingUrl)}`,
   );
   await vi.waitFor(() => expect(state.connectPairing).toHaveBeenCalled());
   expect(state.confirm).toHaveBeenCalledTimes(2);

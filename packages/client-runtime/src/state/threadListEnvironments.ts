@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@diffy/contracts/environment";
 import {
   resolveEnvironmentMachineKind,
   type ServerConfig,
   type ServerProvider,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 
 export type ThreadListProvider = Pick<

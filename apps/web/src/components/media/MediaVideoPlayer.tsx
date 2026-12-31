@@ -1,5 +1,5 @@
-import { parseUrl } from "@aide/shared/url";
-import { settlePromise } from "@aide/client-runtime/state/runtime";
+import { parseUrl } from "@diffy/shared/url";
+import { settlePromise } from "@diffy/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { PlayIcon, RotateCwIcon, TriangleAlertIcon } from "lucide-react";
 import { useGT } from "gt-react";

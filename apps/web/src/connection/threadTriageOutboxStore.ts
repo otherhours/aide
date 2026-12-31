@@ -1,12 +1,12 @@
 import {
   makeThreadTriageOutboxStore,
   ThreadTriageOutboxStorageError,
-} from "@aide/client-runtime/platform";
+} from "@diffy/client-runtime/platform";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 
-const KEY = "aide:thread-triage-outbox";
+const KEY = "diffy:thread-triage-outbox";
 
 async function withOutboxLock(signal: AbortSignal, modify: () => void) {
   if (navigator.locks) return navigator.locks.request(KEY, { signal }, modify);

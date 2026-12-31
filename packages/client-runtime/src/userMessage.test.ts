@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { GuestMessageId } from "@aide/contracts/baseSchemas";
-import { ComposerContextId } from "@aide/contracts/composerContext";
+import { GuestMessageId } from "@diffy/contracts/baseSchemas";
+import { ComposerContextId } from "@diffy/contracts/composerContext";
 
 import { resolveUserMessageFileCards, resolveUserMessagePresentation } from "./userMessage.ts";
 
@@ -22,7 +22,7 @@ describe("resolveUserMessageFileCards", () => {
     attachmentId: file.id,
   };
   const context = { version: 1 as const, records: [record] };
-  const reference = "[report.pdf](aide-context://v1/file/report)";
+  const reference = "[report.pdf](diffy-context://v1/file/report)";
 
   it("shows file cards for bare attachments and bound file references", () => {
     for (const text of ["", " \n", reference]) {
@@ -40,8 +40,8 @@ describe("resolveUserMessageFileCards", () => {
   it("keeps words and unavailable or non-file references in the bubble", () => {
     for (const text of [
       `read ${reference}`,
-      "[missing.pdf](aide-context://v1/file/missing)",
-      "[report.pdf](aide-context://v1/mention/report)",
+      "[missing.pdf](diffy-context://v1/file/missing)",
+      "[report.pdf](diffy-context://v1/mention/report)",
     ]) {
       expect(resolveUserMessageFileCards({ text, attachments: [file], context })).toBeNull();
     }

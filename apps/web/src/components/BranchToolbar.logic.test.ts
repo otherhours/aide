@@ -1,8 +1,8 @@
-import { EnvironmentId, RunId } from "@aide/contracts/baseSchemas";
-import type { VcsRef } from "@aide/contracts/git";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId, RunId } from "@diffy/contracts/baseSchemas";
+import type { VcsRef } from "@diffy/contracts/git";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
-import { dedupeRemoteBranchesWithLocalMatches } from "@aide/shared/git";
+import { dedupeRemoteBranchesWithLocalMatches } from "@diffy/shared/git";
 import {
   isWorktreeChangeBlocked,
   resolveBranchSelectionTarget,
@@ -21,7 +21,7 @@ describe("resolveDraftEnvModeAfterBranchChange", () => {
     expect(
       resolveDraftEnvModeAfterBranchChange({
         nextWorktreePath: null,
-        currentWorktreePath: "/repo/.aide/worktrees/feature-a",
+        currentWorktreePath: "/repo/.diffy/worktrees/feature-a",
         effectiveEnvMode: "worktree",
       }),
     ).toBe("local");
@@ -30,7 +30,7 @@ describe("resolveDraftEnvModeAfterBranchChange", () => {
   it("uses worktree mode when selecting a ref already attached to a worktree", () => {
     expect(
       resolveDraftEnvModeAfterBranchChange({
-        nextWorktreePath: "/repo/.aide/worktrees/feature-a",
+        nextWorktreePath: "/repo/.diffy/worktrees/feature-a",
         currentWorktreePath: null,
         effectiveEnvMode: "local",
       }),
@@ -140,15 +140,15 @@ describe("resolveBranchSelectionTarget", () => {
     expect(
       resolveBranchSelectionTarget({
         activeProjectCwd: "/repo",
-        activeWorktreePath: "/repo/.aide/worktrees/feature-a",
+        activeWorktreePath: "/repo/.diffy/worktrees/feature-a",
         refName: {
           isDefault: false,
-          worktreePath: "/repo/.aide/worktrees/feature-b",
+          worktreePath: "/repo/.diffy/worktrees/feature-b",
         },
       }),
     ).toEqual({
-      checkoutCwd: "/repo/.aide/worktrees/feature-b",
-      nextWorktreePath: "/repo/.aide/worktrees/feature-b",
+      checkoutCwd: "/repo/.diffy/worktrees/feature-b",
+      nextWorktreePath: "/repo/.diffy/worktrees/feature-b",
       reuseExistingWorktree: true,
       staysInActiveCheckout: false,
     });
@@ -158,10 +158,10 @@ describe("resolveBranchSelectionTarget", () => {
     // A subdirectory project's own checkout is reported at the repository root.
     // The checkout root is undefined until the project's status loads.
     for (const [activeProjectCwd, activeWorktreePath, activeProjectCheckoutRoot] of [
-      ["/repo", "/repo/.aide/worktrees/feature-a", "/repo"],
-      ["/repo/packages/app", "/repo/.aide/worktrees/feature-a", "/repo"],
+      ["/repo", "/repo/.diffy/worktrees/feature-a", "/repo"],
+      ["/repo/packages/app", "/repo/.diffy/worktrees/feature-a", "/repo"],
       ["/repo/packages/app", null, "/repo"],
-      ["/repo/packages/app", "/repo/.aide/worktrees/feature-a", undefined],
+      ["/repo/packages/app", "/repo/.diffy/worktrees/feature-a", undefined],
       ["/repo/packages/app", null, undefined],
     ] as const) {
       expect(
@@ -188,15 +188,15 @@ describe("resolveBranchSelectionTarget", () => {
     expect(
       resolveBranchSelectionTarget({
         activeProjectCwd: "/repo",
-        activeWorktreePath: "/repo/.aide/worktrees/feature-a",
+        activeWorktreePath: "/repo/.diffy/worktrees/feature-a",
         refName: {
           isDefault: false,
           worktreePath: null,
         },
       }),
     ).toEqual({
-      checkoutCwd: "/repo/.aide/worktrees/feature-a",
-      nextWorktreePath: "/repo/.aide/worktrees/feature-a",
+      checkoutCwd: "/repo/.diffy/worktrees/feature-a",
+      nextWorktreePath: "/repo/.diffy/worktrees/feature-a",
       reuseExistingWorktree: false,
       staysInActiveCheckout: true,
     });

@@ -1,6 +1,6 @@
-import { searchIconNames } from "@aide/client-runtime/icon-search";
-import { ProjectMonogramText } from "@aide/contracts/project";
-import { countProjectMonogramGraphemes } from "@aide/shared/projectMonogram";
+import { searchIconNames } from "@diffy/client-runtime/icon-search";
+import { ProjectMonogramText } from "@diffy/contracts/project";
+import { countProjectMonogramGraphemes } from "@diffy/shared/projectMonogram";
 import * as Schema from "effect/Schema";
 import { msg, type Msg } from "gt-react";
 import { lucideIconNames } from "./lib/lucideIconByName";

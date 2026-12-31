@@ -14,13 +14,13 @@ import {
   selectPairingEndpoint,
   selectPairingShareOption,
   togglePairingScopeSelection,
-} from "@aide/client-runtime/environment-access";
-import { toServerClock } from "@aide/client-runtime/clock";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { formatExpiresInLabel } from "@aide/client-runtime/relative-time";
+} from "@diffy/client-runtime/environment-access";
+import { toServerClock } from "@diffy/client-runtime/clock";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { formatExpiresInLabel } from "@diffy/client-runtime/relative-time";
 
-import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
-import { AUTH_SCOPE_OPTIONS as PAIRING_SCOPE_OPTIONS } from "@aide/shared/authScopeOptions";
+import { managedCapabilityDenial } from "@diffy/client-runtime/contract-labels";
+import { AUTH_SCOPE_OPTIONS as PAIRING_SCOPE_OPTIONS } from "@diffy/shared/authScopeOptions";
 import { CheckIcon, PlusIcon, QrCodeIcon } from "lucide-react";
 import { type ReactNode, memo, useId, useRef, useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
@@ -30,13 +30,13 @@ import {
   type AuthEnvironmentScope,
   type AuthGrantScope,
   type AuthPairingCredentialResult,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { AdvertisedEndpoint } from "@diffy/contracts/remoteAccess";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { useClientSettings } from "../../hooks/useSettings";
@@ -305,7 +305,7 @@ export const PairingLinkListRow = memo(function PairingLinkListRow({
               {canEnableNetworkAccess ? (
                 <T>
                   Network access is off, so this link has no QR code. To pair over your local
-                  network, turn on Network access in Sharing &amp; access. After <Var>aide</Var>{" "}
+                  network, turn on Network access in Sharing &amp; access. After <Var>diffy</Var>{" "}
                   restarts, create a new link.
                 </T>
               ) : (

@@ -6,7 +6,7 @@ import {
 import {
   type ComposerContextReference,
   ensureInlineContextReferences,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@diffy/client-runtime/composer-editor/inline-context-references";
 
 export function insertAttachmentReferencesForDraft(input: {
   target: ComposerThreadTarget;

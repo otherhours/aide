@@ -1,8 +1,8 @@
 import {
   DesktopServerExposureModeSchema,
   DesktopServerExposureStateSchema,
-} from "@aide/contracts/ipc";
-import { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
+} from "@diffy/contracts/ipc";
+import { AdvertisedEndpoint } from "@diffy/contracts/remoteAccess";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

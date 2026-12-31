@@ -1,5 +1,5 @@
-import type { RelayClientDeviceRecord } from "@aide/contracts/relay";
-import type { TimestampFormat } from "@aide/contracts/settings";
+import type { RelayClientDeviceRecord } from "@diffy/contracts/relay";
+import type { TimestampFormat } from "@diffy/contracts/settings";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";
@@ -21,7 +21,7 @@ export function mobileClientPlatformLabel(device: RelayClientDeviceRecord): stri
       : device.iosMajorVersion === null
         ? "iOS"
         : `iOS ${device.iosMajorVersion}`;
-  return `${platform}${device.appVersion ? ` · aide ${device.appVersion}` : ""}`;
+  return `${platform}${device.appVersion ? ` · diffy ${device.appVersion}` : ""}`;
 }
 
 /** Components pass `useMessages()` so the detail follows a language switch. */

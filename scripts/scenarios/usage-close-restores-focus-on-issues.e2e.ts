@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Closing Usage by shortcut restores focus on Issues",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
-    await aide.open("/issues");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo");
+    await diffy.open("/issues");
 
     await browser.locator('button[aria-label^="Sort issues:"]').click();
     await browser.keyboard.press("ArrowDown");

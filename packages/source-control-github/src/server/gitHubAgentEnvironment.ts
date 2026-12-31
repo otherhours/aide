@@ -1,10 +1,10 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
 import {
   type HostAccountChoice,
   hostAccountsFor,
   readSourceControlHostSettings,
-} from "@aide/source-control-core/shared/definition";
+} from "@diffy/source-control-core/shared/definition";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";

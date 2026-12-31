@@ -3,13 +3,13 @@ import {
   resolveOfficialAcpRegistryIconUrl,
   AcpRegistryOperationError,
   type AcpRegistryProbeModel,
-} from "@aide/contracts/acpRegistry";
-import type { CustomModelSetting } from "@aide/contracts/model";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@aide/contracts/server";
+} from "@diffy/contracts/acpRegistry";
+import type { CustomModelSetting } from "@diffy/contracts/model";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@diffy/contracts/server";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { createModelCapabilities } from "@aide/shared/model";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { createModelCapabilities } from "@diffy/shared/model";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -25,31 +25,31 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@aide/provider-core/server/lazyAdapter";
-import { acpSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+} from "@diffy/provider-core/server/lazyAdapter";
+import { acpSelectionTransition } from "@diffy/provider-core/server/selectionTransition";
 import type { AcpRegistryAdapterDriverEnv } from "./adapter.ts";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
+import { ProviderDriverError } from "@diffy/provider-core/server/errors";
+import { makeManagedServerProvider } from "@diffy/provider-core/server/managedProvider";
+import { mergeProviderInstanceEnvironment } from "@diffy/provider-core/server/instanceEnvironment";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
+} from "@diffy/provider-core/server/driver";
 import {
   providerModelsFromSettings,
   providerProbeEnvironment,
-} from "@aide/provider-core/server/snapshotProbe";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
+} from "@diffy/provider-core/server/snapshotProbe";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@diffy/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
+} from "@diffy/provider-core/server/snapshotSettings";
 import type {
   AcpRegistryAvailableCommands,
   AcpRegistryConfigurationProbe,
@@ -478,7 +478,7 @@ const buildInitialAcpRegistrySnapshot = Effect.fn("AcpRegistryDriver.buildInitia
       auth: { status: "unknown" },
       message: input.settings.enabled
         ? "Checking ACP Registry agent readiness..."
-        : "ACP Registry is disabled in aide settings.",
+        : "ACP Registry is disabled in diffy settings.",
     });
   },
 );
@@ -507,7 +507,7 @@ export function buildCheckedAcpRegistrySnapshot(
       ? `Sign in in provider settings using "${advertisedAuthMethod.name}". The login terminal runs on this environment.`
       : advertisedAuthMethod.type === "env_var" &&
           (advertisedAuthMethod.envVarNames?.length ?? 0) > 0
-        ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. aide will detect it on the next provider refresh.`
+        ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. diffy will detect it on the next provider refresh.`
         : `Sign in in provider settings using "${advertisedAuthMethod.name}".`
     : undefined;
   return baseSnapshot({

@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -186,9 +186,9 @@ it.effect("reads each enabled provider instance's own home, not the default one"
       path.join(home, ".codex", "config.toml"),
       '[mcp_servers.codex-default]\ncommand = "echo"\n',
     );
-    yield* fs.makeDirectory(path.join(home, ".codex-aide-native"));
+    yield* fs.makeDirectory(path.join(home, ".codex-diffy-native"));
     yield* fs.writeFileString(
-      path.join(home, ".codex-aide-native", "config.toml"),
+      path.join(home, ".codex-diffy-native", "config.toml"),
       '[mcp_servers.codex-native]\ncommand = "echo"\n',
     );
     const agentServers = yield* AgentMcpServers.AgentMcpServers;
@@ -217,7 +217,7 @@ it.effect("reads each enabled provider instance's own home, not the default one"
               },
               [ProviderInstanceId.make("codex")]: {
                 driver: ProviderDriverKind.make("codex"),
-                config: { homePath: "~/.codex-aide-native" },
+                config: { homePath: "~/.codex-diffy-native" },
               },
             },
           }),

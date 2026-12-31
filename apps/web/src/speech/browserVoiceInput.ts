@@ -2,7 +2,7 @@ import {
   cloudSpeechLanguages,
   effectiveSpeechLanguage,
   encodeSpeechPcm16,
-} from "@aide/shared/speech";
+} from "@diffy/shared/speech";
 import {
   requireCloudSpeechKey,
   transcribeCloudPcm,
@@ -14,22 +14,22 @@ import {
   type VoiceInputFailure,
   VoiceTranscriptionError,
   type VoiceTranscriptionOptions,
-} from "@aide/client-runtime/voice-input";
-import type { PreparedConnection } from "@aide/client-runtime/connection";
+} from "@diffy/client-runtime/voice-input";
+import type { PreparedConnection } from "@diffy/client-runtime/connection";
 import type {
   SpeechTranscriptionOptions,
   SpeechStreamText,
   EnvironmentSpeechStatus,
   CloudSpeechModelId,
   CloudSpeechProvider,
-} from "@aide/contracts/speech";
+} from "@diffy/contracts/speech";
 import * as Schema from "effect/Schema";
 
 import { readAppleSpeechLocales, resolveAppleSpeechLocale } from "./appleSpeech";
 import { createBrowserPcmCapture } from "./browserPcmCapture";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
 import { msg } from "gt-react";
-import { messageFromError, translatableMessage } from "@aide/client-runtime/errors";
+import { messageFromError, translatableMessage } from "@diffy/client-runtime/errors";
 
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
 

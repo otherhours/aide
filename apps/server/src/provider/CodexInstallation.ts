@@ -1,12 +1,12 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Effect has no incremental digest.
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderInstallState } from "@aide/contracts/providerSetup";
-import type { ServerProviderCompatibilityAdvisory } from "@aide/contracts/server";
-import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
-import { cliArchiveTarCommand, parseChecksums } from "@aide/shared/cliRelease";
-import { compareSemverVersions } from "@aide/shared/semver";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@aide/shared/shell";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ProviderInstallState } from "@diffy/contracts/providerSetup";
+import type { ServerProviderCompatibilityAdvisory } from "@diffy/contracts/server";
+import { stripAppImageRuntimeEnv } from "@diffy/shared/appImageRuntimeEnv";
+import { cliArchiveTarCommand, parseChecksums } from "@diffy/shared/cliRelease";
+import { compareSemverVersions } from "@diffy/shared/semver";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@diffy/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -170,7 +170,7 @@ interface CodexInstallationService {
 export class CodexInstallation extends Context.Service<
   CodexInstallation,
   CodexInstallationService
->()("aide/provider/CodexInstallation") {
+>()("diffy/provider/CodexInstallation") {
   static readonly layer = Layer.effect(
     CodexInstallation,
     Effect.gen(function* () {
@@ -392,7 +392,7 @@ export const makeCodexInstallation = Effect.fn("makeCodexInstallation")(function
       return executable;
     },
     Effect.mapError(
-      wrapFailure("resolve", "Codex is not installed in aide. Install it to continue."),
+      wrapFailure("resolve", "Codex is not installed in diffy. Install it to continue."),
     ),
   );
   const acquire = Effect.fn("CodexInstallation.acquire")(function* () {

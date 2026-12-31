@@ -1,5 +1,5 @@
-import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import { describe, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";

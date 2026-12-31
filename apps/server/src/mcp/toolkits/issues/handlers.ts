@@ -1,11 +1,11 @@
-import type { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   IssueOperationError,
   threadIssueKeysEqual,
   type IssueDetail,
   type IssueRef,
-} from "@aide/contracts/issue";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/issue";
+import type { OrchestrationV2ThreadShell } from "@diffy/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

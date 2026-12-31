@@ -1,12 +1,12 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_TERMINAL_ID } from "@aide/contracts/terminal";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_TERMINAL_ID } from "@diffy/contracts/terminal";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const PROBE = String.raw`import { watchFile, writeFileSync } from "node:fs";
 const file = (name) => new URL(name, import.meta.url);
@@ -44,9 +44,9 @@ const LINE = `echo ${"x".repeat(5_000)}`;
 test(
   "A long paste stays intact after answering a startup prompt",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const cwd = await aide.project("demo", { "startup.mjs": PROBE });
-    const thread = await aide.thread({
+  async ({ diffy, app, browser, screen }) => {
+    const cwd = await diffy.project("demo", { "startup.mjs": PROBE });
+    const thread = await diffy.thread({
       project: cwd,
       title: "Slow shell startup",
       messages: ["hello"],
@@ -66,20 +66,20 @@ test(
         .pipe(Effect.andThen(fs.chmod(shell, 0o755))),
     );
     await runPromise(
-      rpcClient(AIDE_HOME, app.baseUrl ?? "").pipe(
+      rpcClient(DIFFY_HOME, app.baseUrl ?? "").pipe(
         Effect.flatMap((client) =>
           client["terminal.open"]({
             threadId,
             terminalId: DEFAULT_TERMINAL_ID,
             cwd,
-            env: { AIDE_TERMINAL_SHELL: shell },
+            env: { DIFFY_TERMINAL_SHELL: shell },
           }),
         ),
         Effect.scoped,
       ),
     );
     await expect.poll(() => read("ready")).toBe("ready");
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const input = screen.getByLabel("Terminal input");
     await expect
@@ -93,7 +93,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
         const target = { threadId, terminalId: DEFAULT_TERMINAL_ID };
         const long = yield* client["terminal.write"]({ ...target, data: `${LINE}\r` }).pipe(
           Effect.forkScoped({ startImmediately: true }),

@@ -1,7 +1,7 @@
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerSettings } from "@diffy/contracts/settings";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
 
 import { DraftId, type DraftThreadState, useComposerDraftStore } from "../composerDraftStore";
 import { appAtomRegistry } from "../rpc/atomRegistry";

@@ -1,8 +1,8 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ManagedPolicyDocument } from "@aide/contracts/managedPolicy";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { ProjectTrackedFolder } from "@aide/contracts/project";
-import type { TaskFolderError } from "@aide/contracts/workspaceFolders";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ManagedPolicyDocument } from "@diffy/contracts/managedPolicy";
+import type { OrchestrationV2ThreadShell } from "@diffy/contracts/orchestrationV2";
+import type { ProjectTrackedFolder } from "@diffy/contracts/project";
+import type { TaskFolderError } from "@diffy/contracts/workspaceFolders";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";

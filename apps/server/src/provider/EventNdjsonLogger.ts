@@ -4,10 +4,10 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { makeAsyncRotatingFileSink, rotationSidecarBase } from "@aide/shared/logging";
-import { errorTag } from "@aide/shared/observability";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import type * as ProviderEventLoggers from "@diffy/provider-core/server/ProviderEventLoggers";
+import { makeAsyncRotatingFileSink, rotationSidecarBase } from "@diffy/shared/logging";
+import { errorTag } from "@diffy/shared/observability";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

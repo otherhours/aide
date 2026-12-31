@@ -3,9 +3,9 @@ import { translatableDetail } from "../errors/translatable.ts";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
-} from "@aide/contracts/relay";
-import { decodeRelayJwt } from "@aide/shared/relayJwt";
-import { RelayEnvironmentConnectScope, RelayEnvironmentStatusScope } from "@aide/contracts/relay";
+} from "@diffy/contracts/relay";
+import { decodeRelayJwt } from "@diffy/shared/relayJwt";
+import { RelayEnvironmentConnectScope, RelayEnvironmentStatusScope } from "@diffy/contracts/relay";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -50,7 +50,7 @@ export class RelayEnvironmentDiscovery extends Context.Service<
     readonly state: SubscriptionRef.SubscriptionRef<RelayEnvironmentDiscoveryState>;
     readonly refresh: Effect.Effect<void>;
   }
->()("@aide/client-runtime/relay/discovery/RelayEnvironmentDiscovery") {}
+>()("@diffy/client-runtime/relay/discovery/RelayEnvironmentDiscovery") {}
 
 export const EMPTY_RELAY_ENVIRONMENT_DISCOVERY_STATE: RelayEnvironmentDiscoveryState = {
   environments: new Map(),

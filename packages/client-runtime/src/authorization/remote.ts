@@ -6,10 +6,10 @@ import {
   type AuthEnvironmentScope,
   type AuthWebSocketTicketResult,
   type AuthWebSocketTicketUse,
-} from "@aide/contracts/auth";
-import type { ClientConnectionMethod } from "@aide/contracts/baseSchemas";
-import { encodeOAuthScope } from "@aide/shared/oauthScope";
-import { hashTelemetryId } from "@aide/shared/telemetryId";
+} from "@diffy/contracts/auth";
+import type { ClientConnectionMethod } from "@diffy/contracts/baseSchemas";
+import { encodeOAuthScope } from "@diffy/shared/oauthScope";
+import { hashTelemetryId } from "@diffy/shared/telemetryId";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";

@@ -1,8 +1,8 @@
 // The MCP result of a failed tool call keeps the failure's message and drops its code. So the
 // code travels beside the result: the handler leaves it in the call's cell for analytics, and the
 // latest one per thread and tool stays in memory for a feedback report to name.
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
@@ -14,7 +14,7 @@ export interface ToolCallFailure {
   stage?: OrchestrationStage;
 }
 export const ToolCallFailure = Context.Reference<ToolCallFailure | undefined>(
-  "aide/mcp/ToolCallFailure",
+  "diffy/mcp/ToolCallFailure",
   { defaultValue: () => undefined },
 );
 
@@ -79,7 +79,7 @@ export function orchestrationStage(error: unknown): OrchestrationStage {
  * Where an error whose tag covers several causes declares a finer closed code. The getter must
  * pick from a fixed list in the source, never build the code from a value.
  */
-export const FailureCode: unique symbol = Symbol.for("aide/mcp/FailureCode");
+export const FailureCode: unique symbol = Symbol.for("diffy/mcp/FailureCode");
 
 /**
  * A declared failure's closed code: the code the error declares under `FailureCode`, else the
@@ -120,7 +120,7 @@ const makeToolFailures = () => {
 
 /** The latest failed call of each tool in each thread; remembers nothing without `layer`. */
 export const ToolFailures = Context.Reference<ReturnType<typeof makeToolFailures>>(
-  "aide/mcp/ToolFailures",
+  "diffy/mcp/ToolFailures",
   { defaultValue: () => ({ note: () => {}, latest: () => undefined }) },
 );
 

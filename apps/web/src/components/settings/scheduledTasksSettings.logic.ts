@@ -1,8 +1,8 @@
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { EnvironmentId, ScheduledTaskId, type ProjectId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { RuntimeMode, ProviderInteractionMode } from "@aide/contracts/providerPolicy";
+import { EnvironmentId, ScheduledTaskId, type ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { RuntimeMode, ProviderInteractionMode } from "@diffy/contracts/providerPolicy";
 import {
   isWebhookDedupeTemplate,
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
@@ -13,7 +13,7 @@ import {
   type ScheduledTaskThreadMode,
   type ScheduledTaskSendMode,
   type ScheduledTaskUpsertSchedule,
-} from "@aide/contracts/scheduledTask";
+} from "@diffy/contracts/scheduledTask";
 import {
   parseMaxDeliveryAge,
   parseWebhookFilterDrafts,
@@ -23,23 +23,23 @@ import {
   webhookFilterDraftsChanged,
   type WebhookDedupeDraft,
   type WebhookFilterDraft,
-} from "@aide/client-runtime/scheduled-task-webhook";
+} from "@diffy/client-runtime/scheduled-task-webhook";
 import {
   rebaseScheduledTaskFields,
   rebaseScheduledTaskSchedule,
   type RebasedDraft,
-} from "@aide/client-runtime/scheduled-task-draft-rebase";
+} from "@diffy/client-runtime/scheduled-task-draft-rebase";
 import {
   scheduledRunAtDraft,
   scheduleTimeZoneLabel,
   toDateTimeLocalValue,
-} from "@aide/client-runtime/scheduled-task-time-zone";
-import { weekdayShortLabel as sharedWeekdayShortLabel } from "@aide/client-runtime/weekday-label";
-import type { TimestampFormat } from "@aide/contracts/settings";
+} from "@diffy/client-runtime/scheduled-task-time-zone";
+import { weekdayShortLabel as sharedWeekdayShortLabel } from "@diffy/client-runtime/weekday-label";
+import type { TimestampFormat } from "@diffy/contracts/settings";
 import { type M, mSource, getLocale, msg, type Msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
-import { formatRelativeTimeLabel } from "@aide/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@diffy/client-runtime/relative-time";
 import { formatDateTimeTimestamp, formatTimeOfDay } from "../../timestampFormat";
 
 import type { ResolvedSettingsScope } from "./settingsScope";

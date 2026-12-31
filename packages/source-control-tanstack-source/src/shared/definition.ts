@@ -1,6 +1,6 @@
-import { makeProviderSettingsSchema } from "@aide/contracts/settings";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { canonicalRepositoryPath } from "@aide/shared/git";
+import { makeProviderSettingsSchema } from "@diffy/contracts/settings";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
+import { canonicalRepositoryPath } from "@diffy/shared/git";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -13,7 +13,7 @@ import {
   projectChangeRequestHost,
   repositoryUrlFromPagePath,
   type SourceControlMediaUrl,
-} from "@aide/source-control-core/shared/definition";
+} from "@diffy/source-control-core/shared/definition";
 
 import { icon } from "./icon.ts";
 

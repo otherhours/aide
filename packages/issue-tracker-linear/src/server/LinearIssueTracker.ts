@@ -18,13 +18,13 @@ import type {
   IssueTemplate,
   IssueViewerPermissions,
   StandaloneIssueTrackerDescriptor,
-} from "@aide/contracts/issue";
+} from "@diffy/contracts/issue";
 import {
   IssueTrackerError,
   type IssueInvolvementFilter,
   type StandaloneIssueTrackerApi,
   type TrackerIssueSummary,
-} from "@aide/source-control-core/server/IssueTracker";
+} from "@diffy/source-control-core/server/IssueTracker";
 
 import { LINEAR_HOST, parseLinearIssueUrl } from "../shared/issueUrl.ts";
 import * as LinearApi from "./LinearApi.ts";

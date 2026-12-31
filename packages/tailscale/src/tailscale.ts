@@ -1,7 +1,7 @@
-import { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
-import { isLocalLoopbackHost, normalizeHostname } from "@aide/shared/hostClassification";
+import { ExecutionEnvironmentDescriptor } from "@diffy/contracts/environment";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as NetService from "@diffy/shared/Net";
+import { isLocalLoopbackHost, normalizeHostname } from "@diffy/shared/hostClassification";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -17,7 +17,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 export const DEFAULT_TAILSCALE_SERVE_PORT = 443;
 /**
  * Bounds `tailscale status` and `tailscale debug prefs`. Allows the 1.8-2.6 s
- * `tailscale status` has been measured at when aide spawns it on Windows.
+ * `tailscale status` has been measured at when diffy spawns it on Windows.
  * A CLI that never answers takes longer than this to fail, because the kill
  * that follows the timeout also takes time (`taskkill` on Windows).
  */
@@ -980,13 +980,13 @@ export const probeTailscaleHttpsEndpoint = Effect.fn("tailscale.probeTailscaleHt
     readonly timeout?: Duration.Input;
   }): Effect.fn.Return<TailscaleHttpsProbeResult, never, HttpClient.HttpClient> {
     const client = yield* HttpClient.HttpClient;
-    const url = new URL("/.well-known/aide/environment", input.baseUrl);
+    const url = new URL("/.well-known/diffy/environment", input.baseUrl);
     let receivedResponse = false;
     // Any HTTP response over TLS proves Tailscale Serve is actively terminating HTTPS on this port.
     const matched = yield* Effect.gen(function* () {
       const response = yield* client.execute(HttpClientRequest.get(url.toString()));
       receivedResponse = true;
-      // Another app or another aide server can hold the Serve port; only our own descriptor counts.
+      // Another app or another diffy server can hold the Serve port; only our own descriptor counts.
       const ok = yield* HttpClientResponse.filterStatusOk(response);
       const descriptor = yield* HttpClientResponse.schemaBodyJson(ExecutionEnvironmentDescriptor)(
         ok,

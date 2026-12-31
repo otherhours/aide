@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   USAGE_CONTRACT_VERSION,
   USAGE_MERGE_COMPATIBLE_SINCE,
@@ -6,7 +6,7 @@ import {
   type UsageBucket,
   type UsageDay,
   type UsageProviderKind,
-} from "@aide/contracts/usage";
+} from "@diffy/contracts/usage";
 import { describe, expect, it } from "vite-plus/test";
 import * as Schema from "effect/Schema";
 

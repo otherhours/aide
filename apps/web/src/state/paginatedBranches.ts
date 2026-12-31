@@ -1,4 +1,4 @@
-import type { VcsListRefsResult } from "@aide/contracts/git";
+import type { VcsListRefsResult } from "@diffy/contracts/git";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 

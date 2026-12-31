@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestFilesViewedResult, PullRequestRef } from "@aide/contracts/pullRequest";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestFilesViewedResult, PullRequestRef } from "@diffy/contracts/pullRequest";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -12,7 +12,7 @@ import {
 
 const reference = (number: number): PullRequestRef => ({
   projectId: ProjectId.make("project"),
-  repository: "aide/code",
+  repository: "diffy/code",
   number,
 });
 

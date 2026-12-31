@@ -2,13 +2,13 @@ import {
   AuthProvidersManageScope,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import {
   isManagedDriverAllowed,
   isManagedSettingPath,
   type ManagedPolicySummary,
-} from "@aide/contracts/managedPolicy";
+} from "@diffy/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
@@ -16,9 +16,9 @@ import {
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   type ProviderInstanceMutation,
-} from "@aide/contracts/providerInstance";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerConfig, ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/providerInstance";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ServerConfig, ServerProvider } from "@diffy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   disallowedProviderMessage,
@@ -29,8 +29,8 @@ import {
   type ProjectSettingsOverrides,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
-import type { ProviderSignInKey } from "@aide/provider-core/client";
+} from "@diffy/contracts/settings";
+import type { ProviderSignInKey } from "@diffy/provider-core/client";
 import { mSource, msg, type M } from "gt-i18n";
 
 import {
@@ -543,7 +543,7 @@ export function settleProviderInstanceSave(
   return providerInstanceFieldsDropped(sent.instance, instance)
     ? {
         saved: false,
-        error: resolve(msg("This environment does not support this setting. Update aide on it.")),
+        error: resolve(msg("This environment does not support this setting. Update diffy on it.")),
       }
     : { saved: true, instance };
 }
@@ -680,7 +680,7 @@ export function describeProviderInstance(
             msg`The selected project has no checkout on ${{ environment: config.environment.label }}.`,
           )
         : enablement.projectDenial === "unsupported"
-          ? resolve(msg("This environment does not support this setting. Update aide on it."))
+          ? resolve(msg("This environment does not support this setting. Update diffy on it."))
           : enablement.mixed
             ? resolve(msg("On in some of this project's checkouts, off in others."))
             : enablement.overridden
@@ -696,7 +696,7 @@ export function describeProviderInstance(
       isManagedSettingPath(managedPolicy, `providerInstances.${instanceId}`)
         ? resolve(msg`Managed by ${{ organization: managedPolicy.organization }}.`)
         : undefined,
-    /** A managed Codex runtime takes its path and home from aide, so it has no fields. */
+    /** A managed Codex runtime takes its path and home from diffy, so it has no fields. */
     configFields:
       definition === undefined ||
       (driver === "codex" && readCodexSetupMode(instance.config) === "managed")

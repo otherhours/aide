@@ -1,4 +1,4 @@
-import { CheckpointScopeId, ProjectId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
+import { CheckpointScopeId, ProjectId, RunId, ThreadId } from "@diffy/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Fiber from "effect/Fiber";
@@ -46,7 +46,7 @@ export class RunFinalizationObserver extends Context.Reference<{
     readonly threadId: ThreadId;
     readonly cwds: ReadonlyArray<string>;
   }) => Effect.Effect<void>;
-}>("aide/orchestration-v2/RunFinalizationObserver", {
+}>("diffy/orchestration-v2/RunFinalizationObserver", {
   defaultValue: () => ({
     refresh: () => Effect.void,
     refreshAfterTurn: () => Effect.void,
@@ -63,7 +63,7 @@ export class RunFinalizationService extends Context.Service<
       readonly scopeId: CheckpointScopeId;
     }) => Effect.Effect<void, RunFinalizationError>;
   }
->()("aide/orchestration-v2/RunFinalizationService") {}
+>()("diffy/orchestration-v2/RunFinalizationService") {}
 
 const make = Effect.gen(function* () {
   const checkpointCapture = yield* CheckpointCapture.CheckpointCaptureServiceV2;

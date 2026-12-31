@@ -1,4 +1,4 @@
-import { resolveLocale } from "@aide/client-runtime/locales";
+import { resolveLocale } from "@diffy/client-runtime/locales";
 import * as Effect from "effect/Effect";
 import { initializeGT, setLocale } from "gt-i18n";
 

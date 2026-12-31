@@ -9,7 +9,7 @@ import {
   exitCodeBlockOnClosingFence,
   exitCodeBlockOnTrailingBlankLines,
   indentedNewlineInCodeBlock,
-} from "@aide/client-runtime/composer-editor/code-block";
+} from "@diffy/client-runtime/composer-editor/code-block";
 import StarterKit from "@tiptap/starter-kit";
 
 import {
@@ -17,7 +17,7 @@ import {
   ComposerCodeBlockExtension,
   ComposerListExtensions,
   serializeEditorDoc,
-} from "@aide/client-runtime/composer-editor/rich-text-doc";
+} from "@diffy/client-runtime/composer-editor/rich-text-doc";
 
 const extensions = [
   StarterKit.configure({ codeBlock: false, trailingNode: false }),

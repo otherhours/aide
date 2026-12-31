@@ -1,5 +1,5 @@
-import type { EnvironmentSpeechModel } from "@aide/contracts/speech";
-import { foldSearchText } from "@aide/shared/path";
+import type { EnvironmentSpeechModel } from "@diffy/contracts/speech";
+import { foldSearchText } from "@diffy/shared/path";
 
 const languageNames = new Map<string, Intl.DisplayNames>();
 

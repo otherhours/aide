@@ -2,13 +2,13 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Layer from "effect/Layer";
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   ProviderSetupError,
   type ProviderAuthInteraction,
   type ProviderAuthResponse,
   type ProviderAuthState,
-} from "@aide/contracts/providerSetup";
+} from "@diffy/contracts/providerSetup";
 import * as Fiber from "effect/Fiber";
 import * as Exit from "effect/Exit";
 import * as Scope from "effect/Scope";
@@ -169,7 +169,7 @@ it.effect.each([
       const received = yield* Deferred.make<ProviderAuthResponse>();
       const controller = yield* ProviderAuthFlow.make({
         instanceId,
-        credentialBinding: { owner: "aide", key: "binding" },
+        credentialBinding: { owner: "diffy", key: "binding" },
         methods: Effect.succeed([method]),
         authenticate: (_, context) =>
           Effect.gen(function* () {
@@ -264,7 +264,7 @@ it.effect.each([
   Effect.gen(function* () {
     const controller = yield* ProviderAuthFlow.make({
       instanceId,
-      credentialBinding: { owner: "aide", key: "failure" },
+      credentialBinding: { owner: "diffy", key: "failure" },
       methods: Effect.succeed([method]),
       authenticate: () => failure,
       logout: Effect.void,
@@ -318,7 +318,7 @@ const makeBlockingResponseHarness = Effect.gen(function* () {
   let responses = 0;
   const controller = yield* ProviderAuthFlow.make({
     instanceId,
-    credentialBinding: { owner: "aide", key: "blocked-response" },
+    credentialBinding: { owner: "diffy", key: "blocked-response" },
     methods: Effect.succeed([method]),
     authenticate: (_, context) =>
       Effect.gen(function* () {
@@ -421,7 +421,7 @@ it.effect("profile import stops owned sessions and gates access until credential
   Effect.gen(function* () {
     const controller = yield* ProviderAuthFlow.make({
       instanceId,
-      credentialBinding: { owner: "aide", key: "handoff-binding" },
+      credentialBinding: { owner: "diffy", key: "handoff-binding" },
       methods: Effect.succeed([method]),
       authenticate: () => Effect.void,
       logout: Effect.void,

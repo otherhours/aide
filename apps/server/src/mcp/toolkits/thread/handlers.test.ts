@@ -6,10 +6,10 @@ import {
   ProjectId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ComposerContextId } from "@aide/contracts/composerContext";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/baseSchemas";
+import { ComposerContextId } from "@diffy/contracts/composerContext";
+import type { OrchestrationV2ThreadProjection } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
@@ -62,7 +62,7 @@ it("normalizeAnswerKeys unwraps a quoted key only when it uniquely matches a que
   }
 });
 
-it.effect("aide_queue edit keeps the context a person attached to the waiting message", () => {
+it.effect("diffy_queue edit keeps the context a person attached to the waiting message", () => {
   const instanceId = ProviderInstanceId.make("codex");
   const model = "gpt-5";
   const adapter = McpToolkitSupport.makeScriptedProviderAdapter({
@@ -119,13 +119,13 @@ it.effect("aide_queue edit keeps the context a person attached to the waiting me
         text: `${id} failed`,
       }) as const;
     const [build, tests] = ["build", "tests"].map(
-      (id) => `[${id}](aide-context://v1/terminal/${id})`,
+      (id) => `[${id}](diffy-context://v1/terminal/${id})`,
     );
     for (const [id, text] of [
       ["active", "Work"],
       [
         "waiting",
-        `Fix ${build} and ${tests} on [vps](aide-context://v1/environment/vps), then ${build} again`,
+        `Fix ${build} and ${tests} on [vps](diffy-context://v1/environment/vps), then ${build} again`,
       ],
     ] as const) {
       yield* orchestrator.dispatch({
@@ -158,7 +158,7 @@ it.effect("aide_queue edit keeps the context a person attached to the waiting me
     const queuedRunId = runs.find((run) => run.userMessageId === "waiting")!.id;
     const edit = Effect.fnUntraced(function* (text: string) {
       yield* toolkit
-        .handle("aide_queue", { action: "edit", threadId, queuedRunId, text })
+        .handle("diffy_queue", { action: "edit", threadId, queuedRunId, text })
         .pipe(Stream.unwrap, Stream.runDrain);
       const { messages } = yield* orchestrator.getThreadProjection(threadId);
       return messages.find((message) => message.id === "waiting")!.text;

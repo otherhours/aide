@@ -1,17 +1,17 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 import type {
   OrchestrationV2Notification,
   OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import type {
   PullRequestCheck,
   PullRequestComment,
   PullRequestDetail,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 import type {
   ThreadPullRequestLink,
   ThreadPullRequestWatch,
-} from "@aide/contracts/threadPullRequest";
+} from "@diffy/contracts/threadPullRequest";
 import {
   threadPullRequestKeysEqual,
   threadPullRequestsOf,
@@ -740,13 +740,13 @@ const SUMMARY: Record<PullRequestWatchChange["kind"], string> = {
 };
 
 const WATCHING_CLOSING =
-  "Look into each item and act on it as your task requires. This PR stays linked and watched, so do not link, watch, or list it again. End your turn when you are done, and aide wakes you on the next change. When you hand the work back to the user, call unwatch_pull_request first so the thread returns to their inbox.";
+  "Look into each item and act on it as your task requires. This PR stays linked and watched, so do not link, watch, or list it again. End your turn when you are done, and diffy wakes you on the next change. When you hand the work back to the user, call unwatch_pull_request first so the thread returns to their inbox.";
 const WATCHING_CLOSING_PLURAL =
-  "Look into each item and act on it as your task requires. Each PR aide still watches stays linked and watched, so do not link, watch, or list them again. End your turn when you are done, and aide wakes you on the next change. When you hand the work back to the user, call unwatch_pull_request for each first so the thread returns to their inbox.";
+  "Look into each item and act on it as your task requires. Each PR diffy still watches stays linked and watched, so do not link, watch, or list them again. End your turn when you are done, and diffy wakes you on the next change. When you hand the work back to the user, call unwatch_pull_request for each first so the thread returns to their inbox.";
 
 /** Only the agent knows whether its reply leaves something open once the thread can settle. */
 export const PULL_REQUEST_ENDED_CLOSING =
-  "A merged or closed PR can settle this thread when your turn ends. If you leave work unfinished or need the user's answer, first call aide_thread_organize with action unsettle to keep it open. A later wake clears that, so call it again if that turn also leaves something open.";
+  "A merged or closed PR can settle this thread when your turn ends. If you leave work unfinished or need the user's answer, first call diffy_thread_organize with action unsettle to keep it open. A later wake clears that, so call it again if that turn also leaves something open.";
 
 export interface PullRequestWatchWake {
   readonly text: string;
@@ -801,7 +801,7 @@ export function pullRequestWatchEndMessage(input: {
     : "was closed without merging";
   return {
     text: `${[
-      `Pull request #${input.number} (${input.url}) ${how}, so aide stopped watching it.`,
+      `Pull request #${input.number} (${input.url}) ${how}, so diffy stopped watching it.`,
       ...(merged ? [] : ["If it is reopened, call watch_pull_request to watch it again."]),
     ].join(" ")}\n\n${PULL_REQUEST_ENDED_CLOSING}`,
     notification: {
@@ -814,11 +814,11 @@ export function pullRequestWatchEndMessage(input: {
 
 function watchText(number: number, url: string, lines: readonly string[], exhausted = false) {
   return [
-    `Update on pull request #${number} (${url}), which aide is watching for you:`,
+    `Update on pull request #${number} (${url}), which diffy is watching for you:`,
     ...lines,
     "",
     exhausted
-      ? `aide stopped watching after ${PULL_REQUEST_WATCH_WAKE_LIMIT} comment-only updates in a row. Call watch_pull_request to watch it again.`
+      ? `diffy stopped watching after ${PULL_REQUEST_WATCH_WAKE_LIMIT} comment-only updates in a row. Call watch_pull_request to watch it again.`
       : WATCHING_CLOSING,
   ].join("\n");
 }

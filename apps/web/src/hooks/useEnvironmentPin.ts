@@ -1,10 +1,10 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { errorDisplayMessage } from "@diffy/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
 import { useMessages, msg } from "gt-react";
 import type { KeyboardEvent } from "react";
 

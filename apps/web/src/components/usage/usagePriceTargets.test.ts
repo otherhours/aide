@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { writeUsagePrices, type UsagePriceTarget } from "./usagePriceTargets";

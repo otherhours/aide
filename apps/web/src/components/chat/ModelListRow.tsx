@@ -1,4 +1,4 @@
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
 import { CheckIcon, StarIcon } from "lucide-react";

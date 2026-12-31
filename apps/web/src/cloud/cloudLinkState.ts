@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthRelayReadScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
-import { type CloudLinkTarget, createCloudLinkStateAtom } from "@aide/client-runtime/cloud-link";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { AuthRelayReadScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@diffy/contracts/environmentHttp";
+import { type CloudLinkTarget, createCloudLinkStateAtom } from "@diffy/client-runtime/cloud-link";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

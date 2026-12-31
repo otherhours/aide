@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "An explicitly opened HTML report in a dot-prefixed folder renders its contents",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo", {
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("demo", {
       ".reports/report.html": "<!doctype html><html><body><h1>Quarterly report</h1></body></html>",
     });
-    const thread = await aide.thread({ project, title: "Review report", messages: ["Start"] });
-    await aide.open(thread);
+    const thread = await diffy.thread({ project, title: "Review report", messages: ["Start"] });
+    await diffy.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 
     await browser.keyboard.press("Control+p");

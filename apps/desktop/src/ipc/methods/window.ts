@@ -1,4 +1,4 @@
-import { EDITORS, EditorId, REMOTE_CAPABLE_EDITOR_IDS } from "@aide/contracts/editor";
+import { EDITORS, EditorId, REMOTE_CAPABLE_EDITOR_IDS } from "@diffy/contracts/editor";
 import {
   DesktopAppBrandingSchema,
   DesktopEnvironmentBootstrapSchema,
@@ -10,12 +10,12 @@ import {
   SystemSettingsPaneSchema,
   type DesktopEnvironmentBootstrap,
   type PickedThemeFile,
-} from "@aide/contracts/ipc";
-import { DatabaseMigrationProgress } from "@aide/contracts/server";
-import { PROJECT_FAVICON_EXTENSIONS } from "@aide/shared/projectFavicon";
-import { resolveEditorCommand } from "@aide/shared/editor";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { isRelayTracingEnabled } from "@aide/shared/otelEnvironment";
+} from "@diffy/contracts/ipc";
+import { DatabaseMigrationProgress } from "@diffy/contracts/server";
+import { PROJECT_FAVICON_EXTENSIONS } from "@diffy/shared/projectFavicon";
+import { resolveEditorCommand } from "@diffy/shared/editor";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { isRelayTracingEnabled } from "@diffy/shared/otelEnvironment";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";

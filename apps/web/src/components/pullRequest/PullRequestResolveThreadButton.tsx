@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestDetailView,
   PullRequestRef,
   PullRequestConversationThread,
-} from "@aide/contracts/pullRequest";
-import { canResolvePullRequestThread } from "@aide/client-runtime/pull-request-editing";
+} from "@diffy/contracts/pullRequest";
+import { canResolvePullRequestThread } from "@diffy/client-runtime/pull-request-editing";
 import { useMessages, msg, useGT } from "gt-react";
 import { useState } from "react";
 

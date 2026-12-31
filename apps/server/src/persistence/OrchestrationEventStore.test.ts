@@ -1,6 +1,6 @@
-import { EventId, NodeId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EventId, NodeId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

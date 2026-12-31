@@ -4,13 +4,13 @@ import {
   type OrchestrationV2CommandOutputFrame,
   type OrchestrationV2SubscribeCommandOutputInput,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   normalizeTerminalOutput,
   TERMINAL_OUTPUT_TAIL_CHARS,
   TerminalOutputBuffer,
-} from "@aide/shared/terminalOutput";
-import { commandItemOutput } from "@aide/shared/commandOutput";
+} from "@diffy/shared/terminalOutput";
+import { commandItemOutput } from "@diffy/shared/commandOutput";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -68,7 +68,7 @@ export interface CommandOutputHubShape {
 }
 
 export class CommandOutputHub extends Context.Service<CommandOutputHub, CommandOutputHubShape>()(
-  "aide/orchestration-v2/CommandOutputHub",
+  "diffy/orchestration-v2/CommandOutputHub",
 ) {}
 
 const isCommandOutputError = Schema.is(OrchestrationV2CommandOutputError);

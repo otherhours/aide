@@ -8,13 +8,13 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2Run,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

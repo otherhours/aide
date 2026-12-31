@@ -16,9 +16,9 @@ import type {
   IssueReaction,
   IssueReactionContent,
   IssueState,
-} from "@aide/contracts/issue";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
-import type { TrackerIssueSummary } from "@aide/source-control-core/server/IssueTracker";
+} from "@diffy/contracts/issue";
+import { decodeJsonResult } from "@diffy/shared/schemaJson";
+import type { TrackerIssueSummary } from "@diffy/source-control-core/server/IssueTracker";
 
 /** Lowercased names of the states a project treats as finished, read by `closedStateNames`. */
 export type ClosedStates = ReadonlySet<string>;

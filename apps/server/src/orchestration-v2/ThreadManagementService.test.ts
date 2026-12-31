@@ -15,24 +15,24 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2Command,
   OrchestrationV2Run,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as OpenCodeRuntime from "@aide/provider-opencode/server/OpenCodeRuntime";
-import * as OpenCode2Adapter from "@aide/provider-opencode/server/v2/adapter";
-import * as OpenCode2Client from "@aide/provider-opencode/server/v2/OpenCode2Client";
-import * as OpenCode2Server from "@aide/provider-opencode/server/v2/OpenCode2Server";
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
-import { AgentScope } from "@aide/shared/AgentScope";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
+import * as OpenCodeRuntime from "@diffy/provider-opencode/server/OpenCodeRuntime";
+import * as OpenCode2Adapter from "@diffy/provider-opencode/server/v2/adapter";
+import * as OpenCode2Client from "@diffy/provider-opencode/server/v2/OpenCode2Client";
+import * as OpenCode2Server from "@diffy/provider-opencode/server/v2/OpenCode2Server";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
+import { AgentScope } from "@diffy/shared/AgentScope";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -335,7 +335,7 @@ it.effect.each([
         Effect.fail(
           new WorktreeRecreateError({
             worktreePath: "/worktrees/gone",
-            branch: "aide/gone",
+            branch: "diffy/gone",
             cause: new Error("branch_checked_out_in_worktree"),
           }),
         ),
@@ -355,7 +355,7 @@ it.effect.each([
       modelSelection,
       runtimeMode: "full-access",
       interactionMode: "default",
-      branch: "aide/gone",
+      branch: "diffy/gone",
       worktreePath: "/worktrees/gone",
       createdBy: "user",
       creationSource: "web",

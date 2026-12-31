@@ -1,4 +1,4 @@
-import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
+import type { EnvironmentCloudLinkStateResult } from "@diffy/contracts/environmentHttp";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveMcpGate } from "./mcpGate";
@@ -17,12 +17,12 @@ const tunnel: EnvironmentCloudLinkStateResult = {
   relayIssuer: "https://relay.example.test",
   managedTunnelActive: true,
   publishAgentActivity: true,
-  tunnelHostname: "prod-a1.aiderelay.invalid",
+  tunnelHostname: "prod-a1.diffyrelay.invalid",
 };
 
 const savedTunnel = {
-  httpBaseUrl: "https://prod-b2.aiderelay.invalid",
-  wsBaseUrl: "wss://prod-b2.aiderelay.invalid",
+  httpBaseUrl: "https://prod-b2.diffyrelay.invalid",
+  wsBaseUrl: "wss://prod-b2.diffyrelay.invalid",
   providerKind: "cloudflare_tunnel",
 } as const;
 
@@ -48,12 +48,12 @@ describe("resolveMcpGate", () => {
   it("opens on a fresh reachable check, at the tunnel's MCP URL", () => {
     expect(resolveMcpGate(open)).toEqual({
       kind: "open",
-      mcpUrl: "https://prod-a1.aiderelay.invalid/mcp",
+      mcpUrl: "https://prod-a1.diffyrelay.invalid/mcp",
     });
     // A saved machine's address comes from remote relay, not from what it reports itself.
     expect(resolveMcpGate(saved)).toEqual({
       kind: "open",
-      mcpUrl: "https://prod-b2.aiderelay.invalid/mcp",
+      mcpUrl: "https://prod-b2.diffyrelay.invalid/mcp",
     });
     // A disconnected saved machine follows remote relay's list. Offline or an unreadable list keeps
     // a retry; only a list showing nothing wrong asks to reconnect.
@@ -104,7 +104,7 @@ describe("resolveMcpGate", () => {
           cause: "no_connector",
           reason: "Cloudflare has no live connection from this machine for the tunnel.",
           hint: null,
-          fix: "Restart aide.",
+          fix: "Restart diffy.",
         },
       },
       "offline",

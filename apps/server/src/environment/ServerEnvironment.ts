@@ -1,12 +1,12 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aide/contracts/chatAttachment";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@diffy/contracts/chatAttachment";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@aide/contracts/environment";
-import { findVoiceDecoder } from "@aide/shared/m4a";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { MAX_SOCKET_ACK_WINDOW } from "@aide/shared/socketFrameParts";
+} from "@diffy/contracts/environment";
+import { findVoiceDecoder } from "@diffy/shared/m4a";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { MAX_SOCKET_ACK_WINDOW } from "@diffy/shared/socketFrameParts";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -56,14 +56,14 @@ export class ServerEnvironment extends Context.Service<
     readonly getEnvironmentId: Effect.Effect<EnvironmentId>;
     readonly getDescriptor: Effect.Effect<ExecutionEnvironmentDescriptor>;
   }
->()("aide/environment/ServerEnvironment") {}
+>()("diffy/environment/ServerEnvironment") {}
 
 export class ServerEnvironmentIdentity extends Context.Service<
   ServerEnvironmentIdentity,
   {
     readonly getEnvironmentId: Effect.Effect<EnvironmentId>;
   }
->()("aide/environment/ServerEnvironment/ServerEnvironmentIdentity") {}
+>()("diffy/environment/ServerEnvironment/ServerEnvironmentIdentity") {}
 
 function platformOs(platform: NodeJS.Platform): ExecutionEnvironmentDescriptor["platform"]["os"] {
   switch (platform) {
@@ -347,7 +347,7 @@ export const make = Effect.gen(function* () {
     },
   };
 
-  // Publishing opt-in, relay links and uptime change at runtime (also from the `aide connect` CLI),
+  // Publishing opt-in, relay links and uptime change at runtime (also from the `diffy connect` CLI),
   // so they are read per request. The descriptor is the clients' liveness probe: when file I/O
   // stalls, answer with the last values read and keep one shared read in flight instead of hanging.
   const scope = yield* Effect.scope;

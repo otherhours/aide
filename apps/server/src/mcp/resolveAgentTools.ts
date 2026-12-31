@@ -5,20 +5,20 @@ import {
   type ResolvedMcpServer,
   type ThreadToolOverrides,
   mcpServerTransportSummary,
-} from "@aide/contracts/agentTools";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/agentTools";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import {
   applyThreadToolOverrides,
   isSkillDisabled,
-  isAideMcpServer,
+  isDiffyMcpServer,
   mcpServerStartsEagerly,
-} from "@aide/shared/agentTools";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@diffy/shared/agentTools";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
 
-import type { McpProviderSessionTools } from "@aide/provider-core/server/mcpSession";
+import type { McpProviderSessionTools } from "@diffy/provider-core/server/mcpSession";
 
 /**
  * A thread's tools from secret-materialized settings: project overrides, then
@@ -44,9 +44,9 @@ export function resolveAgentTools(
         : {}),
     }))
     .toSorted((left, right) => left.name.localeCompare(right.name));
-  // A server aide itself gives the agent has its own switch; the list only reaches the agent's own.
+  // A server diffy itself gives the agent has its own switch; the list only reaches the agent's own.
   const agentServersOff = settings.disabledAgentMcpServers.filter(
-    (name) => !isAideMcpServer(settings, name),
+    (name) => !isDiffyMcpServer(settings, name),
   );
   return agentTools(servers, effective.disabledSkills, agentServersOff);
 }
@@ -76,7 +76,7 @@ const byName = (left: { readonly name: string }, right: { readonly name: string 
 /**
  * What a thread's sessions get, for a client to show. Skills come from the
  * providers' own scans; one a provider's config already turns off is left out,
- * since aide can only add "off" rules.
+ * since diffy can only add "off" rules.
  */
 export function listAgentTools(input: {
   readonly settings: ServerSettings;

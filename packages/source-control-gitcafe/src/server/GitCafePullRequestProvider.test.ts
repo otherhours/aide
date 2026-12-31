@@ -7,8 +7,8 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeCredentials from "./GitCafeCredentials.ts";

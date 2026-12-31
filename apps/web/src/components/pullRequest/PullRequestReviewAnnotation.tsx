@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestDiffSide,
@@ -7,7 +7,7 @@ import type {
   PullRequestReviewThread,
   PullRequestThreadCommentsResult,
   PullRequestThreadComment,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 import {
   HammerIcon,
   MessageSquareIcon,
@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { type M, msg, T, useGT, plural, part } from "gt-react";
 import { type ReactNode, useRef, useState, useSyncExternalStore } from "react";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
 
 import { RelativeTime } from "~/components/RelativeTime";
 import { cn } from "~/lib/utils";

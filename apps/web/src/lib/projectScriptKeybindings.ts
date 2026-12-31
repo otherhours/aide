@@ -3,11 +3,11 @@ import {
   type KeybindingCommand,
   type KeybindingRule,
   type ResolvedKeybindingsConfig,
-} from "@aide/contracts/keybindings";
+} from "@diffy/contracts/keybindings";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 
-import { translatableError } from "@aide/client-runtime/errors";
+import { translatableError } from "@diffy/client-runtime/errors";
 
 const PROJECT_SCRIPT_KEYBINDING_INVALID_MESSAGE = msg("Invalid keybinding.");
 

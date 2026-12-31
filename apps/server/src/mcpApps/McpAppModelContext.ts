@@ -1,6 +1,6 @@
-import type { ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import type { ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -38,7 +38,7 @@ export class McpAppModelContext extends Context.Service<
       threadId: ThreadId,
     ) => Effect.Effect<ReadonlyArray<McpAppModelContextEntry>, McpAppModelContextError>;
   }
->()("aide/mcpApps/McpAppModelContext") {}
+>()("diffy/mcpApps/McpAppModelContext") {}
 
 /** The thread's notes as a provider turn or steer sends them; a failed read sends none. */
 export const forProvider = Effect.fn("McpAppModelContext.forProvider")(function* (

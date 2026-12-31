@@ -1,16 +1,16 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   OrchestrationV2ModelSwitch,
   OrchestrationV2Run,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@aide/contracts/server";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@diffy/contracts/server";
 import {
   DEFAULT_VARIANT_CHOICE_ID,
   getModelSelectionStringOptionValue,
   getProviderOptionCurrentValue,
-} from "@aide/shared/model";
+} from "@diffy/shared/model";
 
 import { isReasoningSelect } from "./modelTraits.ts";
 import { resolveModelShortName } from "./providerClients.ts";

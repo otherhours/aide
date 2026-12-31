@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import type { PullRequestReviewGuide } from "@aide/contracts/pullRequestReviewGuide";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
+import type { PullRequestReviewGuide } from "@diffy/contracts/pullRequestReviewGuide";
 import type { FileDiffMetadata } from "@pierre/diffs";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
@@ -14,7 +14,7 @@ vi.mock(import("./guide/useGuideDiffFiles"), () => ({
     retry: () => {},
   }),
 }));
-import { compileResolvedKeybindingsConfig } from "@aide/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@diffy/shared/keybindings";
 
 import { render } from "../../../test/render";
 import { appAtomRegistry } from "../../rpc/atomRegistry";

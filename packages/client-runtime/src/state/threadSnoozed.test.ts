@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/global-date -- Tests exercise local calendar snooze boundaries.
 import * as DateTime from "effect/DateTime";
-import { RunId, RuntimeRequestId, ThreadId, TurnId } from "@aide/contracts/baseSchemas";
-import type { SnoozePresetSetting } from "@aide/contracts/settings";
+import { RunId, RuntimeRequestId, ThreadId, TurnId } from "@diffy/contracts/baseSchemas";
+import type { SnoozePresetSetting } from "@diffy/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

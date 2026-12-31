@@ -54,7 +54,7 @@ static bool on_poll(ModifierPairState *state, uint64_t flags, uint32_t key_downs
     return pair && key_downs == state->idle_key_downs;
 }
 
-#ifndef AIDE_MODIFIER_PAIR_TEST
+#ifndef DIFFY_MODIFIER_PAIR_TEST
 
 enum {
     FALLBACK_POLL_INTERVAL_NS = 20 * NSEC_PER_MSEC,

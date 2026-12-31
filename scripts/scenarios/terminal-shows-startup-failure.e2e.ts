@@ -6,21 +6,21 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { APP_DIR, AIDE_HOME } from "../e2e.config.ts";
+import { APP_DIR, DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 const decodeRuntime = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Struct({ pid: Schema.Int })),
 );
 
-/** The scenario's own server: the pid its aide home records, running from the app checkout. */
+/** The scenario's own server: the pid its diffy home records, running from the app checkout. */
 const scenarioServerPid = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const runtime = yield* Effect.firstSuccessOf(
     ["userdata", "dev"].map((dir) =>
-      fs.readFileString(path.join(AIDE_HOME, dir, "server-runtime.json")),
+      fs.readFileString(path.join(DIFFY_HOME, dir, "server-runtime.json")),
     ),
   );
   const { pid } = yield* decodeRuntime(runtime);
@@ -53,10 +53,10 @@ const exhaustFileDescriptors = Effect.fn("scenario.exhaustFileDescriptors")(func
 test(
   "A terminal whose shell cannot start says why, also after its drawer reopens",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Shell", messages: ["hello"] });
-    await aide.open(thread);
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Shell", messages: ["hello"] });
+    await diffy.open(thread);
     const pid = await runPromise(scenarioServerPid);
 
     const toggle = screen.getByRole("button", "Toggle terminal drawer");

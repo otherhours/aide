@@ -1,17 +1,17 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SecretProviderId, type SecretReference } from "@aide/contracts/secretReference";
-import type { ServerProvider } from "@aide/contracts/server";
-import { SecretProviderKind } from "@aide/contracts/settings";
-import { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
-import type { AnyProviderDriver, ProviderInstance } from "@aide/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
-import { defineSecretProviderDriver } from "@aide/secret-provider-core/server/driver";
-import { defineSecretProvider } from "@aide/secret-provider-core/shared/definition";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { SecretProviderId, type SecretReference } from "@diffy/contracts/secretReference";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { SecretProviderKind } from "@diffy/contracts/settings";
+import { SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
+import type { AnyProviderDriver, ProviderInstance } from "@diffy/provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@diffy/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@diffy/provider-core/server/ProviderLatestVersions";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
+import { defineSecretProviderDriver } from "@diffy/secret-provider-core/server/driver";
+import { defineSecretProvider } from "@diffy/secret-provider-core/shared/definition";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
@@ -167,7 +167,7 @@ const setup = Effect.fn("SecretCheckTest.setup")(function* (
 });
 
 const layerTest = Layer.mergeAll(
-  ServerConfig.layerTest(process.cwd(), { prefix: "aide-secret-check-" }),
+  ServerConfig.layerTest(process.cwd(), { prefix: "diffy-secret-check-" }),
   ModelManifest.layerTest,
   ProviderLatestVersions.layer,
   ServerSettings.layerTest(),

@@ -1,6 +1,6 @@
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+import { TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
 import type {
   IssueActor,
   IssueComment,
@@ -10,10 +10,10 @@ import type {
   IssueState,
   IssueTemplate,
   IssueViewerPermissions,
-} from "@aide/contracts/issue";
-import type { PullRequestState } from "@aide/contracts/pullRequest";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
-import type { TrackerIssueSummary } from "@aide/source-control-core/server/IssueTracker";
+} from "@diffy/contracts/issue";
+import type { PullRequestState } from "@diffy/contracts/pullRequest";
+import { decodeJsonResult } from "@diffy/shared/schemaJson";
+import type { TrackerIssueSummary } from "@diffy/source-control-core/server/IssueTracker";
 
 import type * as Issues from "./issues.graphql.ts";
 import { toReactions } from "./gitHubPullRequestJson.ts";

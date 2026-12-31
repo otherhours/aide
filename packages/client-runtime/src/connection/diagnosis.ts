@@ -1,8 +1,8 @@
 import {
   remoteRelayTroubleshootingUrl,
   type RemoteRelayTroubleshootingSection,
-} from "@aide/contracts/environmentHttp";
-import type { RelayEnvironmentStatusResponse } from "@aide/contracts/relay";
+} from "@diffy/contracts/environmentHttp";
+import type { RelayEnvironmentStatusResponse } from "@diffy/contracts/relay";
 import * as DateTime from "effect/DateTime";
 
 import type {
@@ -116,7 +116,7 @@ function headline(
     case "approval_pending":
       return resolve(msg`${{ host }} is waiting for someone to approve this device`);
     case "outdated":
-      return resolve(msg`${{ host }} runs an older aide`);
+      return resolve(msg`${{ host }} runs an older diffy`);
     case "clock_skew":
       return resolve(msg("This device's clock is off"));
     case "session_expired":
@@ -124,17 +124,17 @@ function headline(
     case "session_revoked":
       return resolve(msg`This device's access to ${{ host }} was revoked`);
     case "missing_credential":
-      return resolve(msg`aide on ${{ host }} did not receive this device's sign-in`);
+      return resolve(msg`diffy on ${{ host }} did not receive this device's sign-in`);
     case "dpop_proof_rejected":
       return located.hop === "relay"
         ? resolve(msg("remote relay rejected this device's sign-in proof"))
-        : resolve(msg`aide on ${{ host }} rejected this device's sign-in proof`);
+        : resolve(msg`diffy on ${{ host }} rejected this device's sign-in proof`);
     case "not_linked":
       return resolve(msg`${{ host }} is not linked to your remote relay account`);
     case "relay_error":
       return resolve(msg("remote relay returned an error"));
     case "server_error":
-      return resolve(msg`aide on ${{ host }} returned an error`);
+      return resolve(msg`diffy on ${{ host }} returned an error`);
     case "tunnel_pending":
       return resolve(msg`${{ host }}'s tunnel is still being set up`);
     case "tunnel_not_enabled":
@@ -143,9 +143,9 @@ function headline(
     case "tunnel_down":
       return resolve(msg`${{ host }}'s tunnel is offline`);
     case "origin_unreachable":
-      return resolve(msg`Tunnel works, but aide on ${{ host }} did not answer`);
+      return resolve(msg`Tunnel works, but diffy on ${{ host }} did not answer`);
     case "invalid_response":
-      return resolve(msg`aide on ${{ host }} sent an unexpected answer`);
+      return resolve(msg`diffy on ${{ host }} sent an unexpected answer`);
     case "dns":
       return resolve(msg`${{ host }}'s tunnel address did not resolve`);
     case "tls":
@@ -180,8 +180,8 @@ function headline(
         return resolve(msg`This device does not have permission to access ${{ host }}`);
       }
       return failure?.reason === "authentication"
-        ? resolve(msg`aide on ${{ host }} did not accept this device`)
-        : resolve(msg`aide on ${{ host }} did not answer`);
+        ? resolve(msg`diffy on ${{ host }} did not accept this device`)
+        : resolve(msg`diffy on ${{ host }} did not answer`);
   }
 }
 
@@ -193,19 +193,19 @@ function steps(
   resolve: M,
 ): string[] {
   const checkHost = resolve(
-    msg`On ${{ host }}, check Settings > Sharing & access or run \`aide connect status\`.`,
+    msg`On ${{ host }}, check Settings > Sharing & access or run \`diffy connect status\`.`,
   );
   switch (located.cause) {
     case "offline":
-      return [resolve(msg("Connect this device to the internet. aide reconnects on its own."))];
+      return [resolve(msg("Connect this device to the internet. diffy reconnects on its own."))];
     case "session_pending":
       return [
-        resolve(msg("Wait a moment. aide retries on its own.")),
-        resolve(msg("If it keeps waiting, reload or restart aide on this device.")),
+        resolve(msg("Wait a moment. diffy retries on its own.")),
+        resolve(msg("If it keeps waiting, reload or restart diffy on this device.")),
       ];
     case "sign_in_missing":
       return [
-        resolve(msg("Reload or restart aide on this device.")),
+        resolve(msg("Reload or restart diffy on this device.")),
         resolve(msg("If it still does not load, sign in to remote relay again in Settings.")),
       ];
     case "approval_pending": {
@@ -220,12 +220,12 @@ function steps(
               msg`On a device already connected to ${{ host }}, open Settings > Sharing & access and approve this device.`,
             ),
         resolve(
-          msg`Or run \`aide auth connect-device approve ${{ code: code ?? "<code>" }}\` on ${{ host }}.`,
+          msg`Or run \`diffy auth connect-device approve ${{ code: code ?? "<code>" }}\` on ${{ host }}.`,
         ),
       ];
     }
     case "outdated":
-      return [resolve(msg`Update aide on ${{ host }}.`)];
+      return [resolve(msg`Update diffy on ${{ host }}.`)];
     case "clock_skew":
       return [
         resolve(
@@ -276,17 +276,17 @@ function steps(
         resolve(msg`On ${{ host }}, open Settings > Sharing & access and turn remote relay on.`),
       ];
     case "tunnel_pending":
-      return [resolve(msg("Wait a minute. aide retries on its own.")), checkHost];
+      return [resolve(msg("Wait a minute. diffy retries on its own.")), checkHost];
     case "relay_error":
       return [
-        resolve(msg("Wait a few minutes. aide retries on its own.")),
+        resolve(msg("Wait a few minutes. diffy retries on its own.")),
         resolve(msg("If it keeps failing, copy the diagnostics and report it.")),
       ];
     case "server_error":
       return [
-        resolve(msg`Retry. If it keeps failing, restart aide on ${{ host }}.`),
+        resolve(msg`Retry. If it keeps failing, restart diffy on ${{ host }}.`),
         resolve(
-          msg`If that doesn't help, copy the diagnostics and check aide's log on ${{ host }} for the trace ID.`,
+          msg`If that doesn't help, copy the diagnostics and check diffy's log on ${{ host }} for the trace ID.`,
         ),
       ];
     case "tunnel_not_enabled":
@@ -296,7 +296,7 @@ function steps(
     case "released":
     case "tunnel_down":
       return [
-        resolve(msg`Make sure ${{ host }} is awake and aide is running on it.`),
+        resolve(msg`Make sure ${{ host }} is awake and diffy is running on it.`),
         checkHost,
         resolve(
           msg`A VPN or Tailscale exit node on ${{ host }} can block the tunnel (port 7844). Turn it off or allow the tunnel.`,
@@ -304,7 +304,7 @@ function steps(
       ];
     case "origin_unreachable":
     case "invalid_response":
-      return [resolve(msg`Open or restart aide on ${{ host }}.`), checkHost];
+      return [resolve(msg`Open or restart diffy on ${{ host }}.`), checkHost];
     // The relay saw these on its way to the host, so the fix is on the host.
     case "dns":
     case "tls":
@@ -318,13 +318,13 @@ function steps(
   switch (located.hop) {
     case "device":
       return [
-        resolve(msg("Restart aide on this device.")),
+        resolve(msg("Restart diffy on this device.")),
         resolve(msg`If it keeps failing, remove ${{ host }} from this device and add it again.`),
       ];
     case "relay":
       if (failure?.reason === "timeout") {
         return [
-          resolve(msg("Wait a few minutes. aide retries on its own.")),
+          resolve(msg("Wait a few minutes. diffy retries on its own.")),
           resolve(msg("A VPN, firewall, or ad blocker on this device can block remote relay.")),
           resolve(msg("Try another network, or add a direct route such as a Tailscale address.")),
         ];
@@ -360,14 +360,14 @@ function steps(
         ? [
             relayPath
               ? resolve(
-                  msg`aide on ${{ host }} did not accept this device's sign-in. Retry, or sign out of remote relay and sign in again.`,
+                  msg`diffy on ${{ host }} did not accept this device's sign-in. Retry, or sign out of remote relay and sign in again.`,
                 )
               : resolve(
                   msg`This device's sign-in to ${{ host }} expired or was revoked. Pair it again with a new pairing link from ${{ host }}.`,
                 ),
           ]
         : [
-            resolve(msg`Make sure aide is running on ${{ host }}.`),
+            resolve(msg`Make sure diffy is running on ${{ host }}.`),
             resolve(msg("Retry. If it keeps failing, copy the diagnostics.")),
           ];
   }
@@ -381,7 +381,7 @@ function helpSection(
     case "offline":
       return "this-device-cant-reach-remote-relay";
     case "outdated":
-      return "the-host-runs-an-older-aide-code";
+      return "the-host-runs-an-older-diffy-code";
     case "clock_skew":
       return "the-clock-is-off";
     case "session_pending":
@@ -401,10 +401,10 @@ function helpSection(
     case "tunnel_pending":
       return "the-hosts-tunnel-is-offline";
     case "server_error":
-      return "aide-code-on-the-host-returned-an-error";
+      return "diffy-code-on-the-host-returned-an-error";
     case "origin_unreachable":
     case "invalid_response":
-      return "the-tunnel-works-but-aide-code-does-not-answer";
+      return "the-tunnel-works-but-diffy-code-does-not-answer";
     case "dns":
     case "tls":
     case "refused":
@@ -430,7 +430,7 @@ function helpSection(
     case "server":
       return failure?.reason === "authentication" || failure?.reason === "permission"
         ? "sign-in-account-or-link-problems"
-        : "the-tunnel-works-but-aide-code-does-not-answer";
+        : "the-tunnel-works-but-diffy-code-does-not-answer";
   }
 }
 
@@ -450,7 +450,7 @@ function hopLabel(hop: ConnectionHop, host: string, resolve: M): string {
     case "tunnel":
       return resolve(msg`${{ host }} tunnel`);
     case "server":
-      return resolve(msg`aide on ${{ host }}`);
+      return resolve(msg`diffy on ${{ host }}`);
   }
 }
 
@@ -533,7 +533,7 @@ const HOP_MARK = { ok: "ok", failed: "FAILED", unchecked: "not checked" } as con
 /** One plain-text block for bug reports. */
 export function connectionDiagnosisText(hostLabel: string, diagnosis: ConnectionDiagnosis): string {
   return [
-    `aide connection to ${hostLabel}: ${diagnosis.headline}`,
+    `diffy connection to ${hostLabel}: ${diagnosis.headline}`,
     "",
     ...diagnosis.hops.map((hop) => `${hop.label}: ${HOP_MARK[hop.result]}`),
     "",

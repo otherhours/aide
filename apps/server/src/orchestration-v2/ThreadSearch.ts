@@ -1,20 +1,20 @@
-import { graphemeBounds } from "@aide/shared/graphemes";
+import { graphemeBounds } from "@diffy/shared/graphemes";
 
-import { IsoDateTime, MessageId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ThreadIssueLink } from "@aide/contracts/issue";
+import { IsoDateTime, MessageId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ThreadIssueLink } from "@diffy/contracts/issue";
 import {
   OrchestrationV2AppThreadJson,
   OrchestrationV2ThreadOpens,
   type OrchestrationV2SearchThreadsInput,
   type OrchestrationV2SearchThreadsResult,
   type OrchestrationV2ThreadShellSnapshot,
-} from "@aide/contracts/orchestrationV2";
-import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@diffy/contracts/orchestrationV2";
+import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import {
   OrchestrationThreadSearchSource,
   type OrchestrationSearchThreadsInput,
   type OrchestrationSearchThreadsResult,
-} from "@aide/contracts/threadSearch";
+} from "@diffy/contracts/threadSearch";
 import * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -23,9 +23,9 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
-import { CHAT_MARKDOWN_SANITIZE_SCHEMA } from "@aide/shared/markdownHast";
-import { visitMarkdownLines } from "@aide/shared/markdownLinks";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import { CHAT_MARKDOWN_SANITIZE_SCHEMA } from "@diffy/shared/markdownHast";
+import { visitMarkdownLines } from "@diffy/shared/markdownLinks";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import {
   EXACT_PHRASE_GAP,
   PHRASE_WORD_ACCENTS,
@@ -36,9 +36,9 @@ import {
   messageMatcher,
   scoreThreadSearch,
   type ThreadSearchSubject,
-} from "@aide/shared/paletteSearch";
-import { scriptNumber } from "@aide/shared/scriptNumber";
-import { threadSearchPullRequests } from "@aide/shared/threadPullRequests";
+} from "@diffy/shared/paletteSearch";
+import { scriptNumber } from "@diffy/shared/scriptNumber";
+import { threadSearchPullRequests } from "@diffy/shared/threadPullRequests";
 import {
   unaccentedMessageSearchText,
   indexedMessageCondition,
@@ -708,7 +708,7 @@ export class ThreadSearch extends Context.Service<
       readonly messageThreadIds: ReadonlyArray<ThreadId>;
     }) => Effect.Effect<ReadonlyArray<ThreadId>, ThreadSearchError>;
   }
->()("aide/orchestration-v2/ThreadSearch") {}
+>()("diffy/orchestration-v2/ThreadSearch") {}
 
 // Title rows a client gets per search: the best ones, since a common word can match every thread.
 // Each message hit gets its row: lists show every hit, and the search already caps the hits.

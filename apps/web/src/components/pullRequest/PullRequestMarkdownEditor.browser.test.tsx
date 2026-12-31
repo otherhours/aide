@@ -1,6 +1,6 @@
 import { act, render, type Screen } from "../../../test/render";
-import { AuthSourceControlWriteScope } from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { AuthSourceControlWriteScope } from "@diffy/contracts/auth";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

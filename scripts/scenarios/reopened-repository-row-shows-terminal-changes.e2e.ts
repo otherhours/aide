@@ -3,14 +3,14 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Reopening a repository row picks up changes made while it was closed",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const project = await runPromise(
       FileSystem.FileSystem.pipe(
         Effect.flatMap((fs) => fs.makeTempDirectory({ prefix: "scenario-vcs-repositories-" })),
@@ -42,7 +42,7 @@ test(
       );
 
       const added = await runPromise(
-        makeState(AIDE_HOME).cli([
+        makeState(DIFFY_HOME).cli([
           "project",
           "add",
           project,
@@ -54,7 +54,7 @@ test(
       );
       const projectId = /Added project (\S+) /.exec(added.stdout)?.[1];
       if (!projectId) throw new Error("The fixture project was not added.");
-      aide.trackProject(projectId);
+      diffy.trackProject(projectId);
       await browser.addInitScript(() => {
         const send = WebSocket.prototype.send;
         const watched = new WeakSet<WebSocket>();
@@ -89,7 +89,7 @@ test(
           return send.call(this, data);
         };
       });
-      await aide.open();
+      await diffy.open();
       await screen.getByRole("button", "New thread in demo", { exact: true }).first().tap();
       const details = screen.getByRole("button", "Toggle thread details panel", { exact: true });
       const repositories = screen.getByRole("button", "Other repositories...", { exact: true });

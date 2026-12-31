@@ -1,8 +1,8 @@
 import { useMessages } from "gt-react";
 import { useAtomMount, useAtomSet, useAtomValue } from "@effect/atom-react";
-import type { DeviceHubAccess } from "@aide/client-runtime/state/deviceHubAccess";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DeviceActionInput, DeviceSummary } from "@aide/contracts/device";
+import type { DeviceHubAccess } from "@diffy/client-runtime/state/deviceHubAccess";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DeviceActionInput, DeviceSummary } from "@diffy/contracts/device";
 import { useRef, useState } from "react";
 import { deviceDetailAtom, deviceDetailReadAtom, deviceEnvironment } from "~/state/device";
 import { formatEnvironmentQueryError } from "~/state/query";

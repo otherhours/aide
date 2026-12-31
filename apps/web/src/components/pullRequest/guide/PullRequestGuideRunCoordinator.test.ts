@@ -1,8 +1,8 @@
 import { mSource } from "gt-react";
 import type { AnyRouter } from "@tanstack/react-router";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import type { PullRequestReviewGuideResult } from "@aide/contracts/pullRequestReviewGuide";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
+import type { PullRequestReviewGuideResult } from "@diffy/contracts/pullRequestReviewGuide";
 import * as Effect from "effect/Effect";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

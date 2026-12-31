@@ -1,19 +1,19 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { FxSettings } from "@aide/provider-fx/settings";
-import { FX_ACP_CANCEL_BEHAVIOR, FX_DRIVER_KIND, makeFxAdapter } from "@aide/provider-fx/testing";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { FxSettings } from "@diffy/provider-fx/settings";
+import { FX_ACP_CANCEL_BEHAVIOR, FX_DRIVER_KIND, makeFxAdapter } from "@diffy/provider-fx/testing";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+import { resolveSelfInvocation } from "@diffy/shared/nodeRuntime";
 
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
-import type { ProviderReplayGate } from "@aide/provider-testing/replayGate";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
+import type { ProviderReplayGate } from "@diffy/provider-testing/replayGate";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/ProviderReplayHarness.ts";
 import {
@@ -43,7 +43,7 @@ function layerFxProviderAdapterRegistryReplay(
       const replayGate = options.replayGate;
       const replayDir = yield* fileSystem
         .makeTempDirectoryScoped({
-          prefix: `aide-orchestration-v2-fx-replay-${transcript.scenario}-`,
+          prefix: `diffy-orchestration-v2-fx-replay-${transcript.scenario}-`,
         })
         .pipe(Effect.orDie);
       const statusPath = path.join(replayDir, "status.json");

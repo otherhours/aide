@@ -1,5 +1,5 @@
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -13,7 +13,7 @@ import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
+import * as FeatureFlags from "@diffy/shared/FeatureFlags";
 import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
@@ -32,13 +32,13 @@ import * as HttpBody from "effect/http/HttpBody";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
-import { AuthSessionId, ThreadId, type ProjectId, type RunId } from "@aide/contracts/baseSchemas";
-import { DeviceToolError } from "@aide/contracts/device";
-import { managedCapabilityDenial } from "@aide/contracts/managedPolicy";
-import { OrchestrationV2LinkedSender } from "@aide/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
-import { PreviewAutomationError } from "@aide/contracts/previewAutomation";
-import { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
+import { AuthSessionId, ThreadId, type ProjectId, type RunId } from "@diffy/contracts/baseSchemas";
+import { DeviceToolError } from "@diffy/contracts/device";
+import { managedCapabilityDenial } from "@diffy/contracts/managedPolicy";
+import { OrchestrationV2LinkedSender } from "@diffy/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
+import { PreviewAutomationError } from "@diffy/contracts/previewAutomation";
+import { ProviderInteractionMode, RuntimeMode } from "@diffy/contracts/providerPolicy";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as PendingUploadOwners from "../assets/PendingUploadOwners.ts";
@@ -71,20 +71,20 @@ import * as McpToolAccess from "./McpToolAccess.ts";
 import * as McpToolExposure from "./McpToolExposure.ts";
 import * as ToolFailures from "./ToolFailures.ts";
 import * as McpWebhookTransport from "./McpWebhookTransport.ts";
-import { HTML_RENDER_TOOL_NAME } from "@aide/shared/htmlRender";
+import { HTML_RENDER_TOOL_NAME } from "@diffy/shared/htmlRender";
 import {
-  compactAideMcpToolOutput,
+  compactDiffyMcpToolOutput,
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
-} from "@aide/shared/toolOutput";
-import { resolveAideMcpToolId, type AideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+} from "@diffy/shared/toolOutput";
+import { resolveDiffyMcpToolId, type DiffyMcpToolId } from "@diffy/shared/diffyMcpToolPresentation";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
 import {
-  CODEX_DIRECT_ONLY_AIDE_TOOL_SET,
+  CODEX_DIRECT_ONLY_DIFFY_TOOL_SET,
   MCP_DIRECT_TOOLS_HEADER,
   MCP_TOOL_EXPOSURE_HEADER,
   parseMcpToolExposureMode,
-} from "@aide/provider-core/server/mcpSession";
+} from "@diffy/provider-core/server/mcpSession";
 import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
 import { PreviewControlsToolkit } from "./toolkits/previewControls/tools.ts";
 import * as PreviewControlsHandlers from "./toolkits/previewControls/handlers.ts";
@@ -137,7 +137,7 @@ import * as MessageHandlers from "./toolkits/message/handlers.ts";
 import { HtmlPreviewTool, HtmlPreviewToolkit, HtmlRenderToolkit } from "./toolkits/html/tools.ts";
 import { MCP_HTTP_PATH } from "../httpCors.ts";
 import { requestUrl } from "../requestUrl.ts";
-import { routineSpan } from "@aide/shared/observability";
+import { routineSpan } from "@diffy/shared/observability";
 
 const mcpResourceMetadataUrl = (request: HttpServerRequest.HttpServerRequest) =>
   requestUrl(request).pipe(
@@ -165,7 +165,7 @@ const unauthorized = (input: {
   return HttpServerResponse.jsonUnsafe(
     {
       error: "invalid_mcp_credential",
-      message: "A valid aide MCP credential is required.",
+      message: "A valid diffy MCP credential is required.",
     },
     {
       status: 401,
@@ -184,7 +184,7 @@ export class McpClientAuthenticator extends Context.Service<
       request: HttpServerRequest.HttpServerRequest,
     ) => Effect.Effect<McpInvocationContext.McpInvocationScope | undefined>;
   }
->()("aide/mcp/McpHttpServer/McpClientAuthenticator") {}
+>()("diffy/mcp/McpHttpServer/McpClientAuthenticator") {}
 
 type AuthenticatedHttpEffect = Effect.Effect<
   HttpServerResponse.HttpServerResponse,
@@ -297,7 +297,7 @@ const parseModeLimit = (value: string) => {
 const invalidModeLimit = HttpServerResponse.jsonUnsafe(
   {
     error: "invalid_mode_limit",
-    message: "aide-Mode-Limit must be <runtimeMode>/<interactionMode>, e.g. auto/default.",
+    message: "diffy-Mode-Limit must be <runtimeMode>/<interactionMode>, e.g. auto/default.",
   },
   { status: 400, headers: { "cache-control": "no-store" } },
 );
@@ -1264,22 +1264,22 @@ const registerHtmlPreview = Effect.fn("McpHttpServer.registerHtmlPreview")(funct
 const HANDOFF_TOOLS: ReadonlySet<string> = new Set([
   "delegate_task",
   "create_threads",
-  "aide_thread_launch",
-  "aide_thread_send",
-  "aide_thread_send_attachments",
+  "diffy_thread_launch",
+  "diffy_thread_send",
+  "diffy_thread_send_attachments",
   "schedule_task",
   "run_scheduled_task_now",
 ]);
 
 /** Tool actions that hand work over with a result that names no thread; the input does. */
 const INPUT_TARGET_ACTIONS: Readonly<Record<string, ReadonlySet<string>>> = {
-  aide_queue: new Set(["edit", "promote_to_steer"]),
-  aide_pending_request: new Set(["respond"]),
+  diffy_queue: new Set(["edit", "promote_to_steer"]),
+  diffy_pending_request: new Set(["respond"]),
 };
 
 /** Tool actions that hand work over and name the receiving thread in their result. */
 const RESULT_TARGET_ACTIONS: Readonly<Record<string, ReadonlySet<string>>> = {
-  aide_thread_transfer: new Set(["fork", "merge_back"]),
+  diffy_thread_transfer: new Set(["fork", "merge_back"]),
 };
 
 const hasAction = (
@@ -1566,13 +1566,13 @@ const withToolResultCapture = Effect.fn("McpHttpServer.withToolResultCapture")(f
                 }
                 const screenshot =
                   exit._tag === "Success" &&
-                  SCREENSHOT_TOOLS.has(resolveAideMcpToolId(toolName) ?? toolName) &&
+                  SCREENSHOT_TOOLS.has(resolveDiffyMcpToolId(toolName) ?? toolName) &&
                   (yield* mcpSessions.value.areToolResultImagesRecovered(thread.providerInstanceId))
                     ? screenshotToolOutput(exit.value)
                     : undefined;
                 const output =
                   exit._tag === "Success"
-                    ? (screenshot ?? compactAideMcpToolOutput(toolName, exit.value))
+                    ? (screenshot ?? compactDiffyMcpToolOutput(toolName, exit.value))
                     : { isError: true };
                 if (output === undefined) return;
                 yield* mcpSessions.value.recordToolResult(
@@ -1724,12 +1724,12 @@ export const toolkitRegistration = <Tools extends Record<string, Tool.Any>, EX, 
     Layer.provide(McpToolAccess.HandlersLayer.layer(handlers)),
   );
 
-/** A served tool without work-log copy in `AIDE_MCP_TOOLS` fails to compile here. */
-type RequirePresentation<Tools> = [Exclude<keyof Tools & string, AideMcpToolId>] extends [never]
+/** A served tool without work-log copy in `DIFFY_MCP_TOOLS` fails to compile here. */
+type RequirePresentation<Tools> = [Exclude<keyof Tools & string, DiffyMcpToolId>] extends [never]
   ? unknown
-  : { readonly missingAideMcpToolPresentation: Exclude<keyof Tools & string, AideMcpToolId> };
+  : { readonly missingDiffyMcpToolPresentation: Exclude<keyof Tools & string, DiffyMcpToolId> };
 
-/** Registers one of aide's own toolkits. */
+/** Registers one of diffy's own toolkits. */
 const servedToolkitRegistration = <Tools extends Record<string, Tool.Any>, EX, RX>(
   toolkit: Toolkit.Toolkit<Tools>,
   handlers: McpToolAccess.HandlersLayer<Tools, EX, RX> & RequirePresentation<Tools>,
@@ -1868,7 +1868,7 @@ export const layerInProcessMcpServer = McpServer.middleware<{
 
 export const layerMcpTransport = <RA, RE, RR>(registrations: Layer.Layer<RA, RE, RR>) =>
   McpServer.layerHttp({
-    name: "aide",
+    name: "diffy",
     version: packageJson.version,
     path: MCP_HTTP_PATH,
     protocols: mcpProtocols,
@@ -1876,7 +1876,7 @@ export const layerMcpTransport = <RA, RE, RR>(registrations: Layer.Layer<RA, RE,
     registrations,
   }).pipe(Layer.provide(layerMcpAuthMiddleware));
 
-/** Every tool the aide MCP server advertises. AgentContextBudget.test.ts measures this set. */
+/** Every tool the diffy MCP server advertises. AgentContextBudget.test.ts measures this set. */
 export const layerTools = Layer.mergeAll(
   layerPreviewToolkit,
   layerOrchestratorToolkit,
@@ -1900,7 +1900,7 @@ export const layerTools = Layer.mergeAll(
 const enabledWhenFallbackClient = {
   protocolVersion: "2025-06-18",
   capabilities: {},
-  clientInfo: { name: "aide", version: packageJson.version },
+  clientInfo: { name: "diffy", version: packageJson.version },
 } as const;
 
 const isToolRegistrationEnabled = (
@@ -1954,7 +1954,7 @@ const withoutUndeclaredToolSummary = (
 };
 
 /**
- * Runs a deferred aide MCP tool by name for ACP harnesses that freeze their tool list
+ * Runs a deferred diffy MCP tool by name for ACP harnesses that freeze their tool list
  * per turn. Registered directly on `McpServer` so image results pass through intact.
  */
 const registerToolCall = Effect.fn("McpHttpServer.registerToolCall")(function* () {
@@ -1966,11 +1966,11 @@ const registerToolCall = Effect.fn("McpHttpServer.registerToolCall")(function* (
   yield* server.addTool({
     tool: new McpSchema.Tool({
       name: McpToolExposure.TOOL_CALL,
-      description: "Invoke any aide MCP tool by exact name (find schemas with tool_search first).",
+      description: "Invoke any diffy MCP tool by exact name (find schemas with tool_search first).",
       inputSchema: {
         type: "object",
         properties: {
-          name: { type: "string", description: "Exact aide MCP tool name." },
+          name: { type: "string", description: "Exact diffy MCP tool name." },
           arguments: { type: "object", description: "Arguments object for that tool." },
         },
         required: ["name"],
@@ -1990,7 +1990,7 @@ const registerToolCall = Effect.fn("McpHttpServer.registerToolCall")(function* (
         if (invocation?.thread === undefined) {
           return Effect.fail(
             new McpSchema.InvalidParams({
-              message: "tool_call requires an active aide thread session.",
+              message: "tool_call requires an active diffy thread session.",
             }),
           );
         }
@@ -2110,7 +2110,7 @@ const layerDeferredListing = McpServer.visibility(
       if (
         providerSessionId !== undefined &&
         headers[MCP_DIRECT_TOOLS_HEADER]?.trim() === "1" &&
-        !CODEX_DIRECT_ONLY_AIDE_TOOL_SET.has(target)
+        !CODEX_DIRECT_ONLY_DIFFY_TOOL_SET.has(target)
       ) {
         return false;
       }

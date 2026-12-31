@@ -1,9 +1,9 @@
-import type { AtomCommandResult } from "@aide/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@diffy/client-runtime/state/runtime";
 import {
   chunkTerminalWrite,
   terminalWritePhase,
   type TerminalWriteInput,
-} from "@aide/contracts/terminal";
+} from "@diffy/contracts/terminal";
 
 // v0.1.12 ignores plainWrite, so it holds no paste. Its RPC decoder rejects empty
 // data with this exact string defect before the terminal handler runs.

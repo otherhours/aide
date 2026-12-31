@@ -7,11 +7,11 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import { checkpointWorkspace } from "@aide/provider-testing/replayWorkspace";
+} from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import { checkpointWorkspace } from "@diffy/provider-testing/replayWorkspace";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -231,7 +231,7 @@ describe("limitRecoveryCommand arming", () => {
         });
         const sweeps = new Map<string, Effect.Effect<void>>();
         const base = McpToolkitSupport.makeMcpTestBaseLayer({
-          prefix: "aide-task-cancel-usage-limit-",
+          prefix: "diffy-task-cancel-usage-limit-",
           name: "task-cancel-usage-limit",
           adapterRegistry: ProviderAdapterRegistry.layerSingle(adapter),
           settings: { autoResumeLimitedThreads: true },

@@ -5,7 +5,7 @@ import {
   terminalSequenceEnd,
   terminalSequenceStateAfter,
   type TerminalSessionSnapshot,
-} from "@aide/contracts/terminal";
+} from "@diffy/contracts/terminal";
 
 export interface TerminalOutputChunk {
   readonly startOffset: number;

@@ -1,7 +1,7 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import { createModelSelection, normalizeSelectionOptions } from "@aide/shared/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
+import { createModelSelection, normalizeSelectionOptions } from "@diffy/shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, memo, use, useId, useRef, useState } from "react";
 

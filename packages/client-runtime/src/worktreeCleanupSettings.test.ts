@@ -1,7 +1,7 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
-import { resolveWorktreeCleanup } from "@aide/shared/projectSettings";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@diffy/contracts/settings";
+import { applyServerSettingsPatch } from "@diffy/shared/serverSettings";
+import { resolveWorktreeCleanup } from "@diffy/shared/projectSettings";
 import { expect, it } from "vite-plus/test";
 
 import {

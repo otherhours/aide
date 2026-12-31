@@ -3,7 +3,7 @@ import * as NodeHttp from "node:http";
 
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 // Each click opens an alert whose 4,000-character cap falls inside the emoji, then the flag.
 const PAGE = `<!doctype html>
@@ -19,7 +19,7 @@ const PAGE = `<!doctype html>
 test(
   "A long Browser dialog message does not end in a broken character",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const server = NodeHttp.createServer((_request, response) => {
       response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       response.end(PAGE);
@@ -28,9 +28,9 @@ test(
     try {
       const address = server.address();
       if (address === null || typeof address === "string") throw new Error("No page port.");
-      const project = await aide.project("demo");
-      const thread = await aide.thread({ project, title: "Dialog check", messages: ["first"] });
-      await aide.open(thread);
+      const project = await diffy.project("demo");
+      const thread = await diffy.thread({ project, title: "Dialog check", messages: ["first"] });
+      await diffy.open(thread);
 
       await screen.getByRole("button", "Toggle right panel").tap();
       await screen.getByRole("button", "Browser B").tap();

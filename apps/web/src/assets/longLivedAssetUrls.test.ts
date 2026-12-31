@@ -1,5 +1,5 @@
-import type { AssetResource } from "@aide/contracts/assets";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AssetResource } from "@diffy/contracts/assets";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

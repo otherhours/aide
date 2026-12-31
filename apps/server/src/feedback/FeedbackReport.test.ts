@@ -18,22 +18,22 @@ const listedPaths = (command: Command.Command.Any, prefix: string): ReadonlyArra
 };
 
 describe("resolveFeedbackSubject", () => {
-  it.effect("keeps every listed aide command as the subject", () =>
+  it.effect("keeps every listed diffy command as the subject", () =>
     Effect.gen(function* () {
       const paths = listedPaths(yield* makeCli({ cloudEnabled: true }), "");
-      expect(paths).toContain("aide thread send");
+      expect(paths).toContain("diffy thread send");
       expect(paths.filter((path) => resolveFeedbackSubject(path, []) !== path)).toEqual([]);
     }),
   );
 
-  it("resolves an unlisted aide tool under single- or double-underscore prefixes", () => {
-    const tools = ["aide_feedback", "tool_search", "tool_call"];
+  it("resolves an unlisted diffy tool under single- or double-underscore prefixes", () => {
+    const tools = ["diffy_feedback", "tool_search", "tool_call"];
     for (const [name, subject] of [
-      ["mcp_aide_tool_search", "tool_search"],
-      ["aide_feedback", "aide_feedback"],
-      ["aide-code-direct.tool_call", "tool_call"],
-      ["mcp_aide_not_a_tool", "general"],
-      ["aide-code-thread_1_not_a_tool", "general"],
+      ["mcp_diffy_tool_search", "tool_search"],
+      ["diffy_feedback", "diffy_feedback"],
+      ["diffy-code-direct.tool_call", "tool_call"],
+      ["mcp_diffy_not_a_tool", "general"],
+      ["diffy-code-thread_1_not_a_tool", "general"],
     ] as const) {
       expect(resolveFeedbackSubject(name, tools), name).toBe(subject);
     }

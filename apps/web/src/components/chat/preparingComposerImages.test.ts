@@ -1,6 +1,6 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import { expect, it } from "vite-plus/test";
 
 import { composerTargetKey, useComposerDraftStore } from "../../composerDraftStore";

@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 
 import type * as Electron from "electron";
 
@@ -268,16 +268,16 @@ describe("DesktopLifecycle", () => {
         return yield* Deferred.await(relaunched);
       }).pipe(
         Effect.provide(layer),
-        Effect.provideService(HostProcess.ExecutablePath, "/opt/aide/aide"),
+        Effect.provideService(HostProcess.ExecutablePath, "/opt/diffy/diffy"),
         Effect.provideService(HostProcess.Arguments, [
-          "/opt/aide/aide",
+          "/opt/diffy/diffy",
           "--no-sandbox",
-          "AIDE://pair?token=spent",
-          "aide://new?prompt=hello",
+          "DIFFY://pair?token=spent",
+          "diffy://new?prompt=hello",
         ]),
       );
 
-      assert.deepEqual(options, { execPath: "/opt/aide/aide", args: ["--no-sandbox"] });
+      assert.deepEqual(options, { execPath: "/opt/diffy/diffy", args: ["--no-sandbox"] });
     }),
   );
 

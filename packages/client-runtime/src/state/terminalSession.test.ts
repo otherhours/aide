@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   retainTerminalSnapshotHistory,
   terminalSequenceStateAfter,
   TerminalSessionSnapshot,
-} from "@aide/contracts/terminal";
+} from "@diffy/contracts/terminal";
 
 import {
   applyTerminalAttachStreamEvent,

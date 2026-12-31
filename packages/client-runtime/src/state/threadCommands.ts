@@ -3,10 +3,10 @@ import {
   type RunId,
   type ThreadId,
   type EnvironmentId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2ShellSnapshot } from "@aide/contracts/orchestrationV2";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { OrchestrationV2ShellSnapshot } from "@diffy/contracts/orchestrationV2";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

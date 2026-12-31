@@ -1,10 +1,10 @@
 import type {
   OrchestrationV2FileChangeDetail,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { turnItemHasDetail } from "@aide/client-runtime/work-log/item-detail";
-import { isHostPath, resolveWorkspaceFilePath } from "@aide/shared/path";
-import { collectToolFilePaths } from "@aide/shared/toolActivity";
+} from "@diffy/contracts/orchestrationV2";
+import { turnItemHasDetail } from "@diffy/client-runtime/work-log/item-detail";
+import { isHostPath, resolveWorkspaceFilePath } from "@diffy/shared/path";
+import { collectToolFilePaths } from "@diffy/shared/toolActivity";
 
 export function fileReadNotFoundText(
   item: OrchestrationV2TurnItem,

@@ -1,12 +1,12 @@
 /// <reference lib="dom" />
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import { SecretProviderKind } from "@aide/contracts/settings";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
+import { SecretProviderKind } from "@diffy/contracts/settings";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { environmentId, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { environmentId, rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const PROVIDER = SecretProviderId.make("scenario");
 const REFERENCE_A = "op://Scenario/GitHub/first";
@@ -24,16 +24,16 @@ declare global {
 test(
   "An earlier check of the same reference leaves the new check pending",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const origin = app.baseUrl ?? "";
     const environment = await runPromise(environmentId(origin));
-    await aide.project("demo");
+    await diffy.project("demo");
     await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        yield* fs.writeFileString(`${AIDE_HOME}/bin/op`, "#!/bin/sh\nexit 1\n");
-        yield* fs.chmod(`${AIDE_HOME}/bin/op`, 0o755);
-        const client = yield* rpcClient(AIDE_HOME, origin);
+        yield* fs.writeFileString(`${DIFFY_HOME}/bin/op`, "#!/bin/sh\nexit 1\n");
+        yield* fs.chmod(`${DIFFY_HOME}/bin/op`, 0o755);
+        const client = yield* rpcClient(DIFFY_HOME, origin);
         yield* client["server.updateSettings"]({
           patch: {
             secretProviders: {
@@ -102,7 +102,7 @@ test(
       };
     });
 
-    await aide.open(`/settings/source-control?machine=${encodeURIComponent(environment)}`);
+    await diffy.open(`/settings/source-control?machine=${encodeURIComponent(environment)}`);
     await screen.getByRole("button", "Toggle GitHub details", { exact: true }).tap();
     const input = screen.getByRole("textbox", "GitHub token reference", { exact: true });
     const check = screen.getByRole("button", "Check GitHub token", { exact: true });

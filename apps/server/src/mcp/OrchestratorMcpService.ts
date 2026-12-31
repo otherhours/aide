@@ -1,4 +1,4 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 
 import {
   CommandId,
@@ -8,9 +8,9 @@ import {
   ThreadId,
   type RunId,
   type ProjectId,
-} from "@aide/contracts/baseSchemas";
-import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/baseSchemas";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   isMovedThreadId,
   sideChatContextThreadId,
@@ -25,7 +25,7 @@ import {
   type OrchestrationV2ThreadShell,
   type OrchestrationV2ThreadLaunchWorkspaceStrategy,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   ORCHESTRATOR_MCP_RUNNING_TASK_NEXT,
   OrchestratorMcpFailure,
@@ -71,46 +71,46 @@ import {
   type OrchestratorMcpThreadWaitInput,
   type OrchestratorMcpThreadWaitResult,
   orchestratorMcpQueueSendNext,
-} from "@aide/contracts/orchestratorMcp";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestratorMcp";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import {
   type ProviderInteractionMode,
   type RuntimeMode,
   ProviderRequestKind,
-} from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/providerPolicy";
 import {
   type ScheduledTask,
   type ScheduledTaskUpsertInput,
   scheduledTaskEffectiveSendMode,
   scheduledTaskThreadMode,
-} from "@aide/contracts/scheduledTask";
-import { SECRET_FILE_NOTE, SECRET_REQUEST_UNSAVED_NOTE } from "@aide/contracts/secretRequest";
+} from "@diffy/contracts/scheduledTask";
+import { SECRET_FILE_NOTE, SECRET_REQUEST_UNSAVED_NOTE } from "@diffy/contracts/secretRequest";
 import {
   isProviderAvailable,
   type ServerProvider,
   type ServerProviderModel,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import {
   resolveProjectProviderInstanceEnabled,
   type ServerSettings as ServerSettingsValues,
-} from "@aide/contracts/settings";
-import { expandAssistantCitationsForProvider } from "@aide/shared/assistantCitations";
+} from "@diffy/contracts/settings";
+import { expandAssistantCitationsForProvider } from "@diffy/shared/assistantCitations";
 import {
   getProviderOptionCurrentValue,
   selectableProviderOptionChoices,
   serviceTierSpeed,
   withLegacyUltracodeEffort,
-} from "@aide/shared/model";
-import { foldSearchText } from "@aide/shared/path";
-import { backgroundWorkHoldsCompletion } from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
-import { runRanAfter } from "@aide/shared/orchestrationV2ThreadError";
-import { replaceHiddenModel } from "@aide/shared/listedModels";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { resolveModelFavoriteSlug } from "@aide/shared/serverSettings";
-import { bareThreadLinkHref, formatThreadLink } from "@aide/shared/threadLinks";
-import { threadPullRequestUpdatedAtMs } from "@aide/shared/threadPullRequests";
-import { fileChangeOperation } from "@aide/shared/toolActivity";
+} from "@diffy/shared/model";
+import { foldSearchText } from "@diffy/shared/path";
+import { backgroundWorkHoldsCompletion } from "@diffy/shared/orchestrationV2PendingBackgroundWork";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
+import { runRanAfter } from "@diffy/shared/orchestrationV2ThreadError";
+import { replaceHiddenModel } from "@diffy/shared/listedModels";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
+import { resolveModelFavoriteSlug } from "@diffy/shared/serverSettings";
+import { bareThreadLinkHref, formatThreadLink } from "@diffy/shared/threadLinks";
+import { threadPullRequestUpdatedAtMs } from "@diffy/shared/threadPullRequests";
+import { fileChangeOperation } from "@diffy/shared/toolActivity";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
@@ -140,7 +140,7 @@ import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
   monitorUpdateRunIds,
-} from "@aide/provider-core/server/subagentProjection";
+} from "@diffy/provider-core/server/subagentProjection";
 import {
   DispatchModeLimit,
   type DispatchModeRefusal,
@@ -317,7 +317,7 @@ export interface OrchestratorMcpServiceShape {
 export class OrchestratorMcpService extends Context.Service<
   OrchestratorMcpService,
   OrchestratorMcpServiceShape
->()("aide/mcp/OrchestratorMcpService") {}
+>()("diffy/mcp/OrchestratorMcpService") {}
 
 export const isThreadManagementError = Schema.is(ThreadManagementService.ThreadManagementError);
 
@@ -1671,7 +1671,7 @@ function turnItemText(item: OrchestrationV2TurnItem): string | null {
     case "secret_request":
       return `Asked the user for ${item.label}: ${item.secretStatus}.`;
     case "feedback_request":
-      return `Asked the user to approve a ${item.preview.kind} report about ${item.preview.subject} for the aide team: ${item.feedbackStatus}.`;
+      return `Asked the user to approve a ${item.preview.kind} report about ${item.preview.subject} for the diffy team: ${item.feedbackStatus}.`;
     case "handoff_request":
       return `Asked the user to move this thread${item.label === undefined ? "" : ` to ${item.label}`}: ${
         item.failure === undefined
@@ -2533,7 +2533,7 @@ const make = Effect.gen(function* () {
     );
   });
 
-  type TaskRead = "task_status" | "delegate_task" | "aide_thread_read";
+  type TaskRead = "task_status" | "delegate_task" | "diffy_thread_read";
 
   const acknowledgeTask = Effect.fn("OrchestratorMcpService.acknowledgeTask")(function* (
     scope: McpThreadInvocationScope,
@@ -2552,7 +2552,7 @@ const make = Effect.gen(function* () {
         scope,
         requestKey: yield* requestKey(undefined),
         operation:
-          source === "aide_thread_read" ? "thread-read-acknowledge" : "task-status-acknowledge",
+          source === "diffy_thread_read" ? "thread-read-acknowledge" : "task-status-acknowledge",
       }),
       parentThreadId: scope.thread.threadId,
       taskId,
@@ -3140,7 +3140,7 @@ const make = Effect.gen(function* () {
         return yield* failure(
           "invalid_request",
           parent === undefined
-            ? "bindToCurrentThread needs an agent running inside a aide thread."
+            ? "bindToCurrentThread needs an agent running inside a diffy thread."
             : "bindToCurrentThread binds to this thread, which belongs to a different project.",
         );
       }
@@ -3253,7 +3253,7 @@ const make = Effect.gen(function* () {
           return yield* failure(
             "invalid_request",
             parent === undefined
-              ? "bindToCurrentThread needs an agent running inside a aide thread."
+              ? "bindToCurrentThread needs an agent running inside a diffy thread."
               : "bindToCurrentThread binds to this thread, which belongs to a different project.",
           );
         }
@@ -4435,7 +4435,7 @@ const make = Effect.gen(function* () {
               "target_required",
               scope.client?.linked === true
                 ? "Pass projectId, or allProjects: true for every project, explicitly for calls to a linked environment."
-                : "Pass projectId, or allProjects: true for every project. This MCP client is not running inside a aide thread.",
+                : "Pass projectId, or allProjects: true for every project. This MCP client is not running inside a diffy thread.",
             ),
           );
       if (!input.allProjects && input.projectId !== undefined) {
@@ -4763,7 +4763,7 @@ const make = Effect.gen(function* () {
               target: { ...target, ...resultRecords },
             })
           ) {
-            yield* readTask(scope as McpThreadInvocationScope, task.id, "aide_thread_read").pipe(
+            yield* readTask(scope as McpThreadInvocationScope, task.id, "diffy_thread_read").pipe(
               Effect.mapError((error) => ToolFailures.atStage(error, "acknowledge")),
             );
           }

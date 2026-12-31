@@ -1,18 +1,18 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A thread started with only a terminal excerpt gets a title in the app's language",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
-    await aide.open("/settings/general");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo");
+    await diffy.open("/settings/general");
     await screen.getByLabel("Language", { exact: true }).tap();
     await screen.getByText("日本語", { exact: true }).tap();
     await screen.getByLabel("言語", { exact: true }).waitFor();
 
-    await aide.open();
+    await diffy.open();
     const toggle = screen.getByRole("button", "ターミナルドロワーの切り替え");
     await toggle.tap();
     const input = browser.locator('[aria-label="ターミナルの入力"][data-workspace-focus-default]');

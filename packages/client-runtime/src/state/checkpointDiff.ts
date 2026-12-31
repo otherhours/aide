@@ -1,8 +1,8 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationGetFullThreadDiffResult,
   OrchestrationGetTurnDiffResult,
-} from "@aide/contracts/checkpointDiff";
+} from "@diffy/contracts/checkpointDiff";
 
 export type CheckpointDiffResult =
   | OrchestrationGetTurnDiffResult

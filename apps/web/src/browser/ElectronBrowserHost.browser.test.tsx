@@ -1,8 +1,8 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DesktopPreviewBridge } from "@aide/contracts/ipc";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
-import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@aide/contracts/settings";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { DesktopPreviewBridge } from "@diffy/contracts/ipc";
+import type { PreviewSessionSnapshot } from "@diffy/contracts/preview";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@diffy/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { act, fakeTimers, render } from "../../test/render";
@@ -78,7 +78,7 @@ function setup(): Disposable {
   mocks.closeTab.mockReset().mockResolvedValue(undefined);
   mocks.registerWebview.mockReset().mockResolvedValue(undefined);
   mocks.getPreviewConfig.mockReset().mockResolvedValue({
-    partition: "persist:aide-preview-default",
+    partition: "persist:diffy-preview-default",
     webPreferences: "contextIsolation=yes",
     preloadUrl: null,
   });

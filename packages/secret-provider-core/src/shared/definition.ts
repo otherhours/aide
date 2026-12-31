@@ -1,4 +1,4 @@
-import type { SecretProviderKind } from "@aide/contracts/settings";
+import type { SecretProviderKind } from "@diffy/contracts/settings";
 import type * as Schema from "effect/Schema";
 
 /** What clients and the server both need to know about one kind of secret provider. */

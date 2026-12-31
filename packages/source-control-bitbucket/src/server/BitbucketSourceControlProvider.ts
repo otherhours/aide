@@ -2,15 +2,15 @@ import {
   SourceControlProviderKind,
   SourceControlProviderError,
   type ChangeRequest,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import type { NormalizedBitbucketPullRequestRecord } from "./bitbucketPullRequests.ts";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
-import type { SourceControlApiDiscoverySpec } from "@aide/source-control-core/server/discovery";
+import * as SourceControlProvider from "@diffy/source-control-core/server/SourceControlProvider";
+import type { SourceControlApiDiscoverySpec } from "@diffy/source-control-core/server/discovery";
 
 const isRepositoryLocatorError = Schema.is(BitbucketApi.BitbucketRepositoryLocatorError);
 

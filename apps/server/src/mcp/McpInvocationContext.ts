@@ -1,23 +1,23 @@
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { AuthMcpClientAccess } from "@diffy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2LinkedSender,
   OrchestrationV2ThreadReference,
-} from "@aide/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+} from "@diffy/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
 import {
   McpCapabilityUnavailableError,
   PreviewAutomationUnavailableError,
-} from "@aide/contracts/previewAutomation";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { AgentFeedbackMode } from "@aide/contracts/settings";
+} from "@diffy/contracts/previewAutomation";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@diffy/contracts/providerPolicy";
+import type { AgentFeedbackMode } from "@diffy/contracts/settings";
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import type { McpToolExposureMode } from "@aide/provider-core/server/mcpSession";
-import { formatThreadLink, hostedThreadLink } from "@aide/shared/threadLinks";
+import type { McpToolExposureMode } from "@diffy/provider-core/server/mcpSession";
+import { formatThreadLink, hostedThreadLink } from "@diffy/shared/threadLinks";
 
 const ALL_MCP_CAPABILITIES = [
   "preview",
@@ -43,53 +43,53 @@ export interface McpClientCaller {
   readonly label: string;
   readonly access: AuthMcpClientAccess;
   /**
-   * Another aide environment's peer link. What it starts here carries its
+   * Another diffy environment's peer link. What it starts here carries its
    * session as `linkOrigin`, and it changes only that work (`linkOrigin.ts`).
    */
   readonly linked?: boolean | undefined;
-  /** When a peer link's session ends unless it is used again, answered as `aide-Link-Expires-At`. */
+  /** When a peer link's session ends unless it is used again, answered as `diffy-Link-Expires-At`. */
   readonly linkExpiresAt?: DateTime.Utc | undefined;
   /**
-   * Narrower modes the client asked for on this request (`aide-Mode-Limit`):
+   * Narrower modes the client asked for on this request (`diffy-Mode-Limit`):
    * another environment passing on the limits of the agent it calls for.
    */
   readonly narrowedTo?: ClientModes | undefined;
-  /** A linked environment's thread this request is made for (`aide-Sender-Thread`). */
+  /** A linked environment's thread this request is made for (`diffy-Sender-Thread`). */
   readonly senderThread?: OrchestrationV2LinkedSender | undefined;
   /** An outside client's thread links go through this hosted app, as Copy thread's do. */
   readonly hostedAppUrl?: string | undefined;
 }
 
 /**
- * `aide-Mode-Limit: <runtimeMode>/<interactionMode>` lets an OAuth client cap
+ * `diffy-Mode-Limit: <runtimeMode>/<interactionMode>` lets an OAuth client cap
  * a request below what it was approved with: another environment passes on
  * the limits of the agent it calls for. It can only narrow (see
  * `clientModeCeiling`), so a client gains nothing by sending a broad one.
  */
-export const MODE_LIMIT_HEADER = "aide-mode-limit";
+export const MODE_LIMIT_HEADER = "diffy-mode-limit";
 
 /**
- * `aide-Link-Expires-At: <ISO time>` answers a peer link's request with when its
+ * `diffy-Link-Expires-At: <ISO time>` answers a peer link's request with when its
  * session now ends. Using a link renews it, so the linking side keeps this.
  */
-export const LINK_EXPIRES_AT_HEADER = "aide-link-expires-at";
+export const LINK_EXPIRES_AT_HEADER = "diffy-link-expires-at";
 
 /**
- * `aide-Sender-Thread: <environmentId>/<threadId>/<title>`, each URI-encoded: the
+ * `diffy-Sender-Thread: <environmentId>/<threadId>/<title>`, each URI-encoded: the
  * thread another environment makes a request for, so what it sends here can name
  * it. Read only from a linked client.
  */
-export const SENDER_THREAD_HEADER = "aide-sender-thread";
+export const SENDER_THREAD_HEADER = "diffy-sender-thread";
 
 /** A header because older peers reject unknown tool arguments. */
-export const QUESTION_CURSOR_HEADER = "aide-question-cursor";
+export const QUESTION_CURSOR_HEADER = "diffy-question-cursor";
 
 /**
- * `aide-Link-Label: <URI-encoded name>`: a linked environment's current name. The
+ * `diffy-Link-Label: <URI-encoded name>`: a linked environment's current name. The
  * session keeps the name it had when it paired, so a rename reaches here this way.
  * Read only from a linked client.
  */
-export const LINK_LABEL_HEADER = "aide-link-label";
+export const LINK_LABEL_HEADER = "diffy-link-label";
 
 export interface ClientModes {
   readonly runtimeMode: RuntimeMode;
@@ -183,9 +183,9 @@ export interface McpInvocationScope {
    * see the URL they were configured with, so links they must fetch carry it. Unset in-process.
    */
   readonly origin?: string | undefined;
-  /** False when the calling thread's project is on no forge aide reads; `/mcp` reads it per request. */
+  /** False when the calling thread's project is on no forge diffy reads; `/mcp` reads it per request. */
   readonly forge?: boolean;
-  /** Set from `aide-tool-exposure` when an ACP client defers optional aide MCP tools. */
+  /** Set from `diffy-tool-exposure` when an ACP client defers optional diffy MCP tools. */
   readonly toolExposure?: McpToolExposureMode | undefined;
 }
 
@@ -196,7 +196,7 @@ export const callerThread = (
   scope.thread === undefined ? scope.client?.senderThread : { threadId: scope.thread.threadId };
 
 /**
- * aide renders `aide-thread://` links as thread chips. Other MCP clients cannot open them, so
+ * diffy renders `diffy-thread://` links as thread chips. Other MCP clients cannot open them, so
  * they get the hosted link Copy thread copies, which opens the thread in either app or a browser.
  * A known `title` labels the chip for clients that cannot load this environment's threads.
  */
@@ -215,14 +215,14 @@ export const threadLinkFor = (
 export class McpInvocationContext extends Context.Service<
   McpInvocationContext,
   McpInvocationScope
->()("aide/mcp/McpInvocationContext") {}
+>()("diffy/mcp/McpInvocationContext") {}
 
 export const pendingUploadOwner = (scope: McpInvocationScope): string =>
   scope.thread?.threadId ?? scope.requestNamespace;
 
 /**
  * `McpSchema.EnabledWhen` for tools a delegated child must not see or call.
- * EnabledWhen only receives the MCP client profile, so read the aide caller from the request fiber.
+ * EnabledWhen only receives the MCP client profile, so read the diffy caller from the request fiber.
  */
 export const hiddenFromSubagents = (): boolean => {
   const fiber = Fiber.getCurrent();
@@ -281,7 +281,7 @@ export const hiddenWhileThreadGroupsOff = (): boolean => {
   return scope?.threadGroups === true;
 };
 
-/** `McpSchema.EnabledWhen` for agent feedback tools, for every client including `aide feedback`. */
+/** `McpSchema.EnabledWhen` for agent feedback tools, for every client including `diffy feedback`. */
 export const hiddenWhileFeedbackOff = (): boolean => {
   const fiber = Fiber.getCurrent();
   const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
@@ -351,7 +351,7 @@ export const requireThreadMcpCapability = <const C extends "preview" | "device">
 const threadCallerRequired = (operation: string) =>
   new OrchestratorMcpFailure({
     code: "thread_credential_required",
-    message: `${operation} acts as the calling aide thread, so it needs an agent running inside aide. This MCP client signed in from outside a thread.`,
+    message: `${operation} acts as the calling diffy thread, so it needs an agent running inside diffy. This MCP client signed in from outside a thread.`,
   });
 
 export type McpThreadInvocationScope = McpInvocationScope & { readonly thread: McpThreadCaller };

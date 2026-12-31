@@ -1,4 +1,4 @@
-import type { HostPowerSnapshot } from "@aide/contracts/background";
+import type { HostPowerSnapshot } from "@diffy/contracts/background";
 import {
   DesktopHostTelemetryMessage,
   type DesktopHostTelemetrySnapshot,
@@ -7,7 +7,7 @@ import {
   type DesktopTelemetryCommitDesktopUpdate,
   type DesktopTelemetryRequestDesktopUpdate,
   type DesktopUpdateStatusReport,
-} from "@aide/contracts/resourceTelemetry";
+} from "@diffy/contracts/resourceTelemetry";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -79,7 +79,7 @@ export class DesktopTelemetryPublisher extends Context.Service<
     readonly updateCommits: Stream.Stream<DesktopTelemetryCommitDesktopUpdate>;
     readonly updateCancellations: Stream.Stream<DesktopTelemetryCancelDesktopUpdate>;
   }
->()("@aide/desktop/telemetry/DesktopTelemetryPublisher") {}
+>()("@diffy/desktop/telemetry/DesktopTelemetryPublisher") {}
 
 function booleanState(value: boolean): HostPowerSnapshot["onBattery"] {
   return value ? "true" : "false";

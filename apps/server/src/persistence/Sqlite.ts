@@ -9,7 +9,7 @@ import * as Schema from "effect/Schema";
 import * as CliError from "effect/cli/CliError";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlError from "effect/sql/SqlError";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 
 import {
   BUILD_MIGRATION_HEAD,
@@ -26,7 +26,7 @@ import * as ServerOwnership from "../serverOwnership.ts";
 export const WAL_SIZE_LIMIT_BYTES = 128 * 1024 * 1024;
 
 export const SqliteClientLayer = Context.Reference<typeof NodeSqliteClient.layer>(
-  "aide/persistence/Sqlite/SqliteClientLayer",
+  "diffy/persistence/Sqlite/SqliteClientLayer",
   { defaultValue: () => NodeSqliteClient.layer },
 );
 
@@ -35,7 +35,7 @@ export class ServerOwnsDatabaseError extends Schema.TaggedError<ServerOwnsDataba
   { stateDir: Schema.String },
 ) {
   override get message(): string {
-    return `Another aide process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`aide\` that matches the running server, or stop that server, then retry. The database was not changed.`;
+    return `Another diffy process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`diffy\` that matches the running server, or stop that server, then retry. The database was not changed.`;
   }
 
   override get [CliError.userMessage]() {
@@ -65,7 +65,7 @@ const damagedDatabaseError = (dbPath: string, cause: SqlError.SqlError) =>
     reason: new SqlError.UnknownError({
       cause,
       operation: "open",
-      message: `The aide database at ${dbPath} is damaged or is not a SQLite database, so aide cannot start. To recover, quit aide, then move that file and any -wal and -shm files next to it out of the folder, or replace them with a backup. aide creates a new database on the next start.`,
+      message: `The diffy database at ${dbPath} is damaged or is not a SQLite database, so diffy cannot start. To recover, quit diffy, then move that file and any -wal and -shm files next to it out of the folder, or replace them with a backup. diffy creates a new database on the next start.`,
     }),
   });
 
@@ -201,7 +201,7 @@ const makeLayerFromPath = <E, R>(
           : {}),
         spanAttributes: {
           "db.name": path.basename(dbPath),
-          "service.name": "aide-server",
+          "service.name": "diffy-server",
         },
       }),
     ).pipe(
@@ -228,7 +228,7 @@ const makeLayerConfig = <E, R>(
 
 export const layerConfig = makeLayerConfig(layerFromPath);
 
-/** For CLI commands: pending migrations run only while no server owns the aide home. */
+/** For CLI commands: pending migrations run only while no server owns the diffy home. */
 export const layerCliConfig = makeLayerConfig(
   makeLayerFromPath(() => makeLayerSetup(runMigrationsAsOwner(), { cli: true }), {
     workers: false,

@@ -1,5 +1,5 @@
-import { Discovery } from "@aide/client-runtime/relay";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { Discovery } from "@diffy/client-runtime/relay";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 

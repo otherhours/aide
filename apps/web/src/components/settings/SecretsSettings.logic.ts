@@ -1,13 +1,13 @@
-import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@aide/contracts/device";
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@diffy/contracts/device";
 import {
   type ServerSettings,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-} from "@aide/contracts/settings";
-import { isSecretReference, secretReferencesInSettings } from "@aide/contracts/settingsSecretValue";
-import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@aide/contracts/speech";
-import { getProviderClient } from "@aide/client-runtime/provider-clients";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+} from "@diffy/contracts/settings";
+import { isSecretReference, secretReferencesInSettings } from "@diffy/contracts/settingsSecretValue";
+import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@diffy/contracts/speech";
+import { getProviderClient } from "@diffy/client-runtime/provider-clients";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
@@ -15,7 +15,7 @@ import type { MessageResolver } from "../../i18n/messages";
 import {
   deriveProviderSettingsFields,
   type SettingsFormDefinition,
-} from "@aide/client-runtime/provider-settings-form";
+} from "@diffy/client-runtime/provider-settings-form";
 
 type SecretUseSettings = Pick<
   ServerSettings,

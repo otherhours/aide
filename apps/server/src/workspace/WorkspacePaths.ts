@@ -10,9 +10,9 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as CliError from "effect/cli/CliError";
 
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { routineSpan } from "@aide/shared/observability";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { routineSpan } from "@diffy/shared/observability";
 
 /**
  * A `stat` failure that leaves nothing to work in: the folder is gone, or its drive is. Windows
@@ -125,7 +125,7 @@ export class WorkspacePaths extends Context.Service<
       WorkspacePathOutsideRootError
     >;
   }
->()("aide/workspace/WorkspacePaths") {}
+>()("diffy/workspace/WorkspacePaths") {}
 
 const PROJECT_FILE_TIMEOUT_MS = 10_000;
 // A started file call can't be cancelled: in a folder macOS blocks it holds one of libuv's 4 threads.

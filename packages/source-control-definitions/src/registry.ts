@@ -1,15 +1,15 @@
-import * as AzureDevOps from "@aide/source-control-azure-devops/shared/definition";
-import * as Bitbucket from "@aide/source-control-bitbucket/shared/definition";
-import * as BitbucketDataCenter from "@aide/source-control-bitbucket-data-center/shared/definition";
-import { makeSourceControlDefinitionRegistry } from "@aide/source-control-core/shared/definition";
-import * as CursorOrigin from "@aide/source-control-cursor-origin/shared/definition";
-import * as Forgejo from "@aide/source-control-forgejo/shared/definition";
-import * as GitCafe from "@aide/source-control-gitcafe/shared/definition";
-import * as GitHub from "@aide/source-control-github/shared/definition";
-import * as GitLab from "@aide/source-control-gitlab/shared/definition";
-import * as TanStackSource from "@aide/source-control-tanstack-source/shared/definition";
+import * as AzureDevOps from "@diffy/source-control-azure-devops/shared/definition";
+import * as Bitbucket from "@diffy/source-control-bitbucket/shared/definition";
+import * as BitbucketDataCenter from "@diffy/source-control-bitbucket-data-center/shared/definition";
+import { makeSourceControlDefinitionRegistry } from "@diffy/source-control-core/shared/definition";
+import * as CursorOrigin from "@diffy/source-control-cursor-origin/shared/definition";
+import * as Forgejo from "@diffy/source-control-forgejo/shared/definition";
+import * as GitCafe from "@diffy/source-control-gitcafe/shared/definition";
+import * as GitHub from "@diffy/source-control-github/shared/definition";
+import * as GitLab from "@diffy/source-control-gitlab/shared/definition";
+import * as TanStackSource from "@diffy/source-control-tanstack-source/shared/definition";
 
-export { canonicalizePullRequestUrl as canonicalizeGitCafePullRequestUrl } from "@aide/source-control-gitcafe/shared/definition";
+export { canonicalizePullRequestUrl as canonicalizeGitCafePullRequestUrl } from "@diffy/source-control-gitcafe/shared/definition";
 
 /**
  * GitHub comes first as the client default for unknown hosts. GitCafe, TanStack Source and Origin

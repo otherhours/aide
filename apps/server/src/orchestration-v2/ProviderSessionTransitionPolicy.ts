@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import { modelSelectionsEqual } from "@aide/shared/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@diffy/contracts/providerPolicy";
+import { modelSelectionsEqual } from "@diffy/shared/model";
 
-import type { ProviderContinuationIdentity } from "@aide/provider-core/server/driver";
-import type { ProviderSelectionTransitionPlan } from "@aide/provider-core/server/selectionTransition";
+import type { ProviderContinuationIdentity } from "@diffy/provider-core/server/driver";
+import type { ProviderSelectionTransitionPlan } from "@diffy/provider-core/server/selectionTransition";
 
 export type ProviderSessionTransition =
   | { readonly type: "reuse" }

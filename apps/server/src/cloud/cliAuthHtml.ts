@@ -2,18 +2,18 @@ import { rawAsset } from "../rawAsset.ts";
 
 export type LoopbackAuthorizationStage = "dev" | "nightly" | "latest";
 
-declare const __AIDE_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
+declare const __DIFFY_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
 
 function resolveLoopbackAuthorizationStage(): LoopbackAuthorizationStage {
-  return typeof __AIDE_BUILD_CHANNEL__ === "undefined" ? "dev" : __AIDE_BUILD_CHANNEL__;
+  return typeof __DIFFY_BUILD_CHANNEL__ === "undefined" ? "dev" : __DIFFY_BUILD_CHANNEL__;
 }
 
 const template = rawAsset("cloud/cliAuth.raw.html");
 
 const stageBrands = {
-  dev: "aide (Dev)",
-  nightly: "aide (Nightly)",
-  latest: "aide",
+  dev: "diffy (Dev)",
+  nightly: "diffy (Nightly)",
+  latest: "diffy",
 } as const satisfies Record<LoopbackAuthorizationStage, string>;
 
 export function renderLoopbackAuthorizationCompleteHtml(

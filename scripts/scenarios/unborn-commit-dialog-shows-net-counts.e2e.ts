@@ -3,13 +3,13 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "The commit dialog before the first commit counts a file staged then edited once",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("demo");
     const git = (...args: ReadonlyArray<string>) => runPromise(run("git", args, { cwd: project }));
     const write = (text: string) =>
       runPromise(
@@ -23,9 +23,9 @@ test(
     await write("staged");
     await git("add", "new.txt");
     await write("actual");
-    const thread = await aide.thread({ project, title: "First commit", messages: ["first"] });
+    const thread = await diffy.thread({ project, title: "First commit", messages: ["first"] });
 
-    await aide.open(thread, { threadDetailsItems: { gitActions: true } });
+    await diffy.open(thread, { threadDetailsItems: { gitActions: true } });
     await screen.getByRole("button", "Git action options").tap();
     await screen.getByRole("menuitem", "Commit").tap();
     const row = screen.getByRole("button", "Open new.txt in editor");

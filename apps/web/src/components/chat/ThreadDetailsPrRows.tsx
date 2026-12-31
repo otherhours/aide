@@ -1,22 +1,22 @@
 import { ThreadDetailsMoreButton } from "./ThreadDetailsControl";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { VcsStatusResult } from "@aide/contracts/git";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { VcsStatusResult } from "@diffy/contracts/git";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
 import {
   pullRequestListLines,
   resolveThreadPullRequestChains,
   threadPullRequestKeyOf,
-} from "@aide/client-runtime/thread-pull-requests";
+} from "@diffy/client-runtime/thread-pull-requests";
 import { useMessages } from "gt-react";
 import type { ComponentProps, MouseEvent as ReactMouseEvent } from "react";
 
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import {
   findProjectForChangeRequest,
   findProjectOnChangeRequestHost,
-} from "@aide/client-runtime/change-request-links";
+} from "@diffy/client-runtime/change-request-links";
 
 import type { ComposerThreadTarget } from "~/composerDraftStore";
 import { useProjects, useQuietThreadShell } from "~/state/entities";

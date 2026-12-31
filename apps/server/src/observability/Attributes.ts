@@ -1,4 +1,4 @@
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@diffy/contracts/model";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 

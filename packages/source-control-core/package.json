@@ -1,5 +1,5 @@
 {
-  "name": "@aide/source-control-core",
+  "name": "@diffy/source-control-core",
   "private": true,
   "type": "module",
   "exports": {
@@ -19,8 +19,8 @@
     "./server/SourceControlRateLimit": "./src/server/SourceControlRateLimit.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -1,9 +1,9 @@
-import { managedRuntimeModeDenial } from "@aide/client-runtime/contract-labels";
-import type { WorktreeSubmodules } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import { createModelSelection, pickModelSelection } from "@aide/shared/model";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+import { managedRuntimeModeDenial } from "@diffy/client-runtime/contract-labels";
+import type { WorktreeSubmodules } from "@diffy/contracts/environment";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
+import { createModelSelection, pickModelSelection } from "@diffy/shared/model";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 
@@ -246,7 +246,7 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
       description={
         isProjectScope
           ? gt`Where new threads in this project start.`
-          : gt`Where new threads start. Projects and their aide.json can override it.`
+          : gt`Where new threads start. Projects and their diffy.json can override it.`
       }
       resetAction={
         !isProjectScope && settings.defaultThreadEnvMode !== null ? (
@@ -605,7 +605,7 @@ export function WorktreeSubmodulesRow() {
       description={
         isProjectScope
           ? gt`How new worktrees in this project populate git submodules.`
-          : gt`How new worktrees populate git submodules. Projects and their aide.json can override it.`
+          : gt`How new worktrees populate git submodules. Projects and their diffy.json can override it.`
       }
       resetAction={
         !isProjectScope && settings.worktreeSubmodules !== null ? (

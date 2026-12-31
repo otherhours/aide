@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { SecretProviderId } from "@aide/contracts/secretReference";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
 
 import {
   newSimlockDeviceHost,

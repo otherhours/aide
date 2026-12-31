@@ -1,10 +1,10 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestProviderSummary } from "@aide/contracts/pullRequest";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestProviderSummary } from "@diffy/contracts/pullRequest";
 import {
   assignProjectsToEnvironments,
   rememberPullRequestHosts,
   type AssignableProject,
-} from "@aide/client-runtime/pull-request-list-merge";
+} from "@diffy/client-runtime/pull-request-list-merge";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolvePickableEnvironments } from "./pullRequestProjectAssignment.logic";

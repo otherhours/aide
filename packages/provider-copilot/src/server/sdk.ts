@@ -2,13 +2,13 @@ import type * as CopilotSdkModule from "@microsoft/copilot-sdk";
 import {
   ProviderDriverKind,
   type ProviderInstanceEnvironment,
-} from "@aide/contracts/providerInstance";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { parseCliVersionResult, spawnAndCollect } from "@aide/provider-core/server/snapshotProbe";
-import { AgentScope, createScopeStopper, trackAgentProcess } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveCommandPath } from "@aide/shared/shell";
-import { windowsSystem32Path } from "@aide/shared/windowsSystem";
+} from "@diffy/contracts/providerInstance";
+import { mergeProviderInstanceEnvironment } from "@diffy/provider-core/server/instanceEnvironment";
+import { parseCliVersionResult, spawnAndCollect } from "@diffy/provider-core/server/snapshotProbe";
+import { AgentScope, createScopeStopper, trackAgentProcess } from "@diffy/shared/AgentScope";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveCommandPath } from "@diffy/shared/shell";
+import { windowsSystem32Path } from "@diffy/shared/windowsSystem";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -307,7 +307,7 @@ export interface CopilotSessionHandle {
   readonly compact: (instructions?: string) => Promise<boolean>;
   /** `abort` leaves a running `compact` alone. */
   readonly abortCompaction: () => Promise<void>;
-  /** The skills, and those of Copilot's own commands that aide offers. */
+  /** The skills, and those of Copilot's own commands that diffy offers. */
   readonly commandNames: () => Promise<ReadonlyArray<string>>;
   /** The prompt a skill or command stands for, as when it is invoked in Copilot's own CLI. */
   readonly commandPrompt: (name: string, input: string) => Promise<string>;
@@ -408,7 +408,7 @@ export function copilotFailureMessage({ reason, operation, version }: CopilotSdk
     case "not_installed":
       return "GitHub Copilot CLI (`copilot`) was not found. Install it, or set its Command in Settings > Providers.";
     case "unsupported_version":
-      return `${version === undefined ? "This GitHub Copilot CLI version" : `GitHub Copilot CLI ${version}`} is not compatible with aide. Update it in Settings > Providers or run \`copilot ${COPILOT_UPDATE_ARGS.join(" ")}\`, then try again.`;
+      return `${version === undefined ? "This GitHub Copilot CLI version" : `GitHub Copilot CLI ${version}`} is not compatible with diffy. Update it in Settings > Providers or run \`copilot ${COPILOT_UPDATE_ARGS.join(" ")}\`, then try again.`;
     case "not_signed_in":
       return "GitHub Copilot is not signed in. Sign in from Settings > Providers, then try again.";
     case "session_missing":
@@ -633,7 +633,7 @@ function sessionHandle(
         ({ name, status }) => name === server && status === "connected",
       ),
     signInToMcp: async (server) =>
-      (await session.rpc.mcp.oauth.login({ serverName: server, clientName: "aide" }))
+      (await session.rpc.mcp.oauth.login({ serverName: server, clientName: "diffy" }))
         .authorizationUrl,
     events: () => session.getEvents(),
     disconnect: () => session.disconnect(),
@@ -1116,6 +1116,6 @@ export class CopilotSdk extends Context.Reference<{
     CopilotSdkError,
     ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem | Path.Path | Scope.Scope
   >;
-}>("@aide/provider-copilot/server/CopilotSdk", {
+}>("@diffy/provider-copilot/server/CopilotSdk", {
   defaultValue: () => ({ open: openClient }),
 }) {}

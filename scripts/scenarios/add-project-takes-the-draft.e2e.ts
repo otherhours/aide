@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A project added from the draft's project picker takes the draft's prompt with it",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const workspace = await aide.project("demo", { "next/README.md": "" });
-    await aide.open();
+  async ({ diffy, app, screen, browser }) => {
+    const workspace = await diffy.project("demo", { "next/README.md": "" });
+    await diffy.open();
 
     const composer = screen.getByRole("textbox");
     await composer.fill("Plan the next project");

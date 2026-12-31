@@ -1,4 +1,4 @@
-import type { DesktopPreviewPointerEvent } from "@aide/contracts/ipc";
+import type { DesktopPreviewPointerEvent } from "@diffy/contracts/ipc";
 import { MousePointer2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -66,7 +66,7 @@ export function AgentCursorMark(props: {
   const [inactiveSequence, setInactiveSequence] = useState<number | null>(null);
   const active = inactiveSequence !== sequence;
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- timer fades the agent cursor after each move or click
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- timer fades the agent cursor after each move or click
   useEffect(() => {
     const timeout = window.setTimeout(() => setInactiveSequence(sequence), CURSOR_ACTIVE_MS);
     return () => window.clearTimeout(timeout);

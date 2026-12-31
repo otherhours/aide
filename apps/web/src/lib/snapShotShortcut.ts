@@ -1,13 +1,13 @@
-import { canWhenClauseMatch } from "@aide/client-runtime/keybinding-when";
-import type { KeybindingShortcut, KeybindingWhenNode } from "@aide/contracts/keybindings";
+import { canWhenClauseMatch } from "@diffy/client-runtime/keybinding-when";
+import type { KeybindingShortcut, KeybindingWhenNode } from "@diffy/contracts/keybindings";
 import {
   isModifierPairShortcut,
   snapShotModifierPairLabel,
   snapShotShortcutModifierPair,
   type SnapShotModifier,
   type SnapShotShortcut,
-} from "@aide/contracts/settings";
-import { parseKeybindingShortcut } from "@aide/shared/keybindings";
+} from "@diffy/contracts/settings";
+import { parseKeybindingShortcut } from "@diffy/shared/keybindings";
 
 import { formatShortcutKeyLabel, formatShortcutLabel, shortcutConflictKey } from "../keybindings";
 import { isMacPlatform, isWindowsPlatform } from "./utils";
@@ -75,7 +75,7 @@ function modifierKeyLabel(modifier: SnapShotModifier, platform: string): string 
     if (modifier === "control") return "⌃";
     return "⌥";
   }
-  // oxlint-disable-next-line aide/no-untranslated-copy -- key names stay English
+  // oxlint-disable-next-line diffy/no-untranslated-copy -- key names stay English
   if (modifier === "meta") return isWindowsPlatform(platform) ? "⊞" : "Super";
   return modifier === "control" ? "Ctrl" : "Alt";
 }

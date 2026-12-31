@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const text = Array.from(
   { length: 70 },
@@ -12,16 +12,16 @@ const text = Array.from(
 test(
   "Opening a side panel preserves the visible text in the conversation and draft",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({
       project,
       title: "Reading position",
       messages: ["Start"],
       model: "multi-turn",
     });
     await browser.setViewport({ width: 1440, height: 1000 });
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", "Toggle thread details panel").tap();
     await screen.getByRole("textbox").fill(text);
     await screen.getByRole("textbox").press("Enter");

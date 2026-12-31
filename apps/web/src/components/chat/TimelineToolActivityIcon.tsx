@@ -1,10 +1,10 @@
-import type { WorkEntryIconName } from "@aide/client-runtime/work-log/entry-icon";
+import type { WorkEntryIconName } from "@diffy/client-runtime/work-log/entry-icon";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import type { ToolActivityIcon } from "@aide/contracts/providerRuntime";
-import { toolActivityFaviconUrl } from "@aide/shared/favicon";
-import { getProjectFaviconCacheKey } from "@aide/shared/projectFavicon";
+import type { ToolActivityIcon } from "@diffy/contracts/providerRuntime";
+import { toolActivityFaviconUrl } from "@diffy/shared/favicon";
+import { getProjectFaviconCacheKey } from "@diffy/shared/projectFavicon";
 import { use, useState } from "react";
-import { AideWordmark } from "../AideWordmark";
+import { DiffyWordmark } from "../DiffyWordmark";
 import {
   BotIcon,
   BrainIcon,
@@ -223,8 +223,8 @@ function WorkEntryIcon({ name, className }: { name: WorkEntryIconName; className
       return <Code2Icon className={className} aria-hidden />;
     case "device":
       return <SmartphoneIcon className={className} aria-hidden />;
-    case "aide":
-      return <AideWordmark className={className} aria-hidden />;
+    case "diffy":
+      return <DiffyWordmark className={className} aria-hidden />;
     case "check":
       return <CheckIcon className={className} aria-hidden />;
     case "list-todo":

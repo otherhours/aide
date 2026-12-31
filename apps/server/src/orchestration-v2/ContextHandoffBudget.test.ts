@@ -1,4 +1,4 @@
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import { assert, describe, it } from "@effect/vitest";
 import {
   ContextHandoffId,
@@ -8,14 +8,14 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+} from "@diffy/contracts/baseSchemas";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
 import {
   OrchestrationV2ContextHandoff,
   type OrchestrationV2HistoricalMessage,
   type OrchestrationV2ProviderThread,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -32,7 +32,7 @@ import {
   limitCommandOutput,
   selectHistory,
   historicalMessage,
-} from "@aide/provider-core/server/handoffBudget";
+} from "@diffy/provider-core/server/handoffBudget";
 import { projectContextHandoffForWire } from "./WireProjection.ts";
 import { deliverContextHandoffs } from "./ContextHandoffDelivery.ts";
 
@@ -93,7 +93,7 @@ const handoff: OrchestrationV2ContextHandoff = {
   summaryText: "",
   history: {
     messages,
-    coverage: "Historical context; retrieve thread:handoff with aide_thread_read.",
+    coverage: "Historical context; retrieve thread:handoff with diffy_thread_read.",
     omittedItems: 0,
   },
   createdByProviderInstanceId: null,
@@ -1099,7 +1099,7 @@ describe("handoff delivery", () => {
     }),
   );
 
-  // https://github.com/otherhours/aide/issues/48600
+  // https://github.com/otherhours/diffy/issues/48600
   it.effect("fits a short retry handoff into a large window that has not reached compaction", () =>
     Effect.gen(function* () {
       const resumed: OrchestrationV2ProviderThread = {

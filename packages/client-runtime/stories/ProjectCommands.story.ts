@@ -1,5 +1,5 @@
-import { AuthFilesystemWriteScope } from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { AuthFilesystemWriteScope } from "@diffy/contracts/auth";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import { describe, it } from "@effect/vitest";
 
 import type { EnvironmentProject } from "../src/state/models.ts";

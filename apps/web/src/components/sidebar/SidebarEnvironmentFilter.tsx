@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@diffy/contracts/environment";
 import { useGT } from "gt-react";
 import { ChevronDownIcon, ChevronUpIcon, ServerIcon } from "lucide-react";
 import { useId, useState } from "react";

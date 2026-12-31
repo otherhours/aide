@@ -1,12 +1,12 @@
 import { useMessages, msg, plural, part } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { settlePromise, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
 import { useNavigate } from "@tanstack/react-router";
 import { newMessageId } from "~/lib/utils";
 import { collapseExpandedComposerCursor } from "../../composer-logic";

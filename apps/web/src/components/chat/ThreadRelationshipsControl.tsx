@@ -1,18 +1,18 @@
 import { useAtomValue } from "@effect/atom-react";
-import { threadKey } from "@aide/client-runtime/state/entities";
+import { threadKey } from "@diffy/client-runtime/state/entities";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { ThreadDetailsSection } from "./ThreadDetailsSection";
 import { SectionHeaderStatus } from "../ui/collapsible-section-header";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@diffy/client-runtime/environment";
 import {
   deriveWorkflowGroups,
   projectedSubagentsToRuntime,
-} from "@aide/client-runtime/state/subagentRuntime";
-import { formatSubagentDisplayTitle } from "@aide/client-runtime/state/subagent-display";
-import { deriveProviderSubagentStatus } from "@aide/client-runtime/state/thread-execution";
+} from "@diffy/client-runtime/state/subagentRuntime";
+import { formatSubagentDisplayTitle } from "@diffy/client-runtime/state/subagent-display";
+import { deriveProviderSubagentStatus } from "@diffy/client-runtime/state/thread-execution";
 import {
   deriveThreadRelationshipGraph,
   immediateThreadRelationships,
@@ -23,14 +23,14 @@ import {
   selectLatestSubagentsByChildThread,
   type ThreadRelationshipEdge,
   type ThreadRelationshipWalkRow,
-} from "@aide/client-runtime/state/thread-relationships";
-import { isPreferredRemoteSubagent } from "@aide/client-runtime/state/thread-subagents";
+} from "@diffy/client-runtime/state/thread-relationships";
+import { isPreferredRemoteSubagent } from "@diffy/client-runtime/state/thread-subagents";
 import {
   canDetachThreadProviderSession,
   resolveLatestMergeBackRun,
-} from "@aide/client-runtime/state/thread-workflows";
-import { NodeId, type EnvironmentId, type ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/state/thread-workflows";
+import { NodeId, type EnvironmentId, type ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import {
   canStopNativeSubagent,
   isProviderNativeSubagentThread,
@@ -38,9 +38,9 @@ import {
   type OrchestrationV2RemoteTaskChild,
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { ServerProvider } from "@aide/contracts/server";
-import { deriveSubagentElapsedMs } from "@aide/shared/orchestrationTiming";
+} from "@diffy/contracts/orchestrationV2";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { deriveSubagentElapsedMs } from "@diffy/shared/orchestrationTiming";
 import * as Arr from "effect/Array";
 import * as DateTime from "effect/DateTime";
 import { useNavigate, useRouter } from "@tanstack/react-router";
@@ -63,7 +63,7 @@ import type { MessageResolver } from "~/i18n/messages";
 
 import { useArchivedThreadSnapshots } from "../../lib/archivedThreadsState";
 import { buildThreadRouteParams } from "../../threadRoutes";
-import type { SideThreadOpenIntent } from "@aide/client-runtime/side-thread";
+import type { SideThreadOpenIntent } from "@diffy/client-runtime/side-thread";
 import { readLinkedThreadOpen, useLinkedThreadOpener } from "../../state/linkedThreadView";
 import {
   useProjects,

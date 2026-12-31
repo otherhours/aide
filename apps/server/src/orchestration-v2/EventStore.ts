@@ -1,12 +1,12 @@
 import type {
   ApplicationProjectEvent,
   ApplicationStoredEvent,
-} from "@aide/contracts/applicationEvent";
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/applicationEvent";
+import { CommandId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   OrchestrationV2DomainEvent,
   OrchestrationV2StoredEvent,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -77,7 +77,7 @@ export interface EventStoreV2Shape {
 }
 
 export class EventStoreV2 extends Context.Service<EventStoreV2, EventStoreV2Shape>()(
-  "aide/orchestration-v2/EventStore/EventStoreV2",
+  "diffy/orchestration-v2/EventStore/EventStoreV2",
 ) {}
 
 const layerBase: Layer.Layer<EventStoreV2, never, OrchestrationEventStore.OrchestrationEventStore> =

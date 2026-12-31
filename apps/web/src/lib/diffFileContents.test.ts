@@ -1,5 +1,5 @@
 import type { FileDiffMetadata } from "@pierre/diffs";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it } from "vite-plus/test";
 

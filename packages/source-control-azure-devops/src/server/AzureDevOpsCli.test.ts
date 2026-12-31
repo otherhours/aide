@@ -5,10 +5,10 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import type * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@diffy/shared/shell";
 import { AzureCliInstallLocation, type AzureCliInstall } from "./azureCliLauncher.ts";
 import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
 import { primaryRemoteUrl, scopeAzureCliArgs } from "./AzureDevOpsCli.ts";
@@ -519,7 +519,7 @@ describe("primaryRemoteUrl", () => {
   const azure = (name: string) => [name, `https://dev.azure.com/${name}/P/_git/R`] as const;
 
   it.each([
-    // Where aide publishes the branch and creates its pull requests.
+    // Where diffy publishes the branch and creates its pull requests.
     [remotes(azure("upstream"), azure("origin")), azure("origin")[1]],
     [
       remotes(["github", "https://github.com/acme/repo"], azure("zebra"), azure("alpha")),

@@ -15,7 +15,7 @@ import { DEVELOPMENT_ICON_OVERRIDES } from "../../../scripts/lib/brand-assets.ts
 import { cliAssets } from "../../../scripts/lib/cli-assets.ts";
 import { findEsmImportsOfExternalPackages } from "../../../scripts/lib/cli-executable-imports.ts";
 import rootPackageJson from "../../../package.json" with { type: "json" };
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import { resolveSpawnCommand } from "@diffy/shared/shell";
 import {
   ServerCliBootstrapTooLargeError,
   ServerCliBuildAssetMissingError,
@@ -124,16 +124,16 @@ const buildExeCmd = Command.make(
       yield* Effect.log("[cli] Building single-executable...");
       const target = Option.getOrUndefined(config.target);
       const spawnCommand = yield* resolveSpawnCommand("vp", ["pack"]);
-      const cliAssetDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cli-asset-" });
+      const cliAssetDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-cli-asset-" });
       const pack = (packMode: "bundle" | "1") =>
         runCommand(
           ChildProcess.make(spawnCommand.command, spawnCommand.args, {
             cwd: serverDir,
             env: {
               ...process.env,
-              AIDE_PACK_EXE: packMode,
-              AIDE_CLI_ASSET_DIR: cliAssetDir,
-              AIDE_PACK_EXE_TARGET: target ?? "",
+              DIFFY_PACK_EXE: packMode,
+              DIFFY_CLI_ASSET_DIR: cliAssetDir,
+              DIFFY_PACK_EXE_TARGET: target ?? "",
             },
             stdout: config.verbose ? "inherit" : "ignore",
             stderr: "inherit",
@@ -162,7 +162,7 @@ const buildExeCmd = Command.make(
         });
       }
       yield* Effect.log(
-        "[cli] Built dist-exe/aide (expects client/, resource-monitor/, and the runtime-external node_modules beside it; scripts/build-cli-archive.ts assembles that tree)",
+        "[cli] Built dist-exe/diffy (expects client/, resource-monitor/, and the runtime-external node_modules beside it; scripts/build-cli-archive.ts assembles that tree)",
       );
     }),
 ).pipe(
@@ -189,7 +189,7 @@ const publishCmd = Command.make(
       const path = yield* Path.Path;
       const fs = yield* FileSystem.FileSystem;
       const packagesDir = path.resolve(config.packagesDir);
-      const launcherTarball = path.join(packagesDir, "aide.tgz");
+      const launcherTarball = path.join(packagesDir, "diffy.tgz");
       if (!(yield* fs.exists(launcherTarball))) {
         return yield* new ServerCliBuildAssetMissingError({ assetPath: launcherTarball });
       }
@@ -198,7 +198,7 @@ const publishCmd = Command.make(
       if (config.provenance) args.push("--provenance");
       if (config.dryRun) args.push("--dry-run");
       const spawnCommand = yield* resolveSpawnCommand("npm", [...args, launcherTarball]);
-      yield* Effect.log(`[cli] npm ${args.join(" ")} aide.tgz`);
+      yield* Effect.log(`[cli] npm ${args.join(" ")} diffy.tgz`);
       yield* runCommand(
         ChildProcess.make(spawnCommand.command, spawnCommand.args, {
           cwd: packagesDir,
@@ -208,10 +208,10 @@ const publishCmd = Command.make(
         }),
       );
     }),
-).pipe(Command.withDescription("Publish the aide launcher to npm."));
+).pipe(Command.withDescription("Publish the diffy launcher to npm."));
 
 const cli = Command.make("cli").pipe(
-  Command.withDescription("aide server build & publish CLI."),
+  Command.withDescription("diffy server build & publish CLI."),
   Command.withSubcommands([buildCmd, buildExeCmd, publishCmd]),
 );
 

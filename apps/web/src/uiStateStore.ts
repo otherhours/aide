@@ -1,20 +1,20 @@
 import { Debouncer } from "@tanstack/react-pacer";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { PullRequestMergeMethod } from "@aide/contracts/pullRequest";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { PullRequestMergeMethod } from "@diffy/contracts/pullRequest";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
-import { normalizeProjectPathForComparison } from "@aide/client-runtime/state/projects";
+import { normalizeProjectPathForComparison } from "@diffy/client-runtime/state/projects";
 
-export const PERSISTED_STATE_KEY = "aide:ui-state:v1";
-const TAB_PROJECT_SCOPE_KEY = "aide:sidebar-project-scope:v1";
+export const PERSISTED_STATE_KEY = "diffy:ui-state:v1";
+const TAB_PROJECT_SCOPE_KEY = "diffy:sidebar-project-scope:v1";
 const isEnvironmentId = Schema.is(EnvironmentId);
 const LEGACY_PERSISTED_STATE_KEYS = [
-  "aide:renderer-state:v8",
-  "aide:renderer-state:v7",
-  "aide:renderer-state:v6",
-  "aide:renderer-state:v5",
-  "aide:renderer-state:v4",
-  "aide:renderer-state:v3",
+  "diffy:renderer-state:v8",
+  "diffy:renderer-state:v7",
+  "diffy:renderer-state:v6",
+  "diffy:renderer-state:v5",
+  "diffy:renderer-state:v4",
+  "diffy:renderer-state:v3",
   "codething:renderer-state:v4",
   "codething:renderer-state:v3",
   "codething:renderer-state:v2",

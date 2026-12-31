@@ -11,22 +11,22 @@ import * as NodeZlib from "node:zlib";
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { mergeUsage } from "@aide/shared/usageMerge";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { mergeUsage } from "@diffy/shared/usageMerge";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ProviderInstanceConfig,
-} from "@aide/contracts/providerInstance";
-import { SecretProviderId } from "@aide/contracts/secretReference";
+} from "@diffy/contracts/providerInstance";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
 import {
   UsageDay,
   UsageReadError,
   type UsageSource,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@aide/contracts/usage";
+} from "@diffy/contracts/usage";
 import * as Duration from "effect/Duration";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -52,17 +52,17 @@ import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as Sqlite from "../persistence/Sqlite.ts";
 import * as CodexUsageHistory from "./CodexUsageHistory.ts";
-import * as CursorAccountReader from "@aide/provider-cursor/server/CursorAccountReader";
-import * as CursorUsageAccounts from "@aide/provider-cursor/server/CursorUsageAccounts";
+import * as CursorAccountReader from "@diffy/provider-cursor/server/CursorAccountReader";
+import * as CursorUsageAccounts from "@diffy/provider-cursor/server/CursorUsageAccounts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as HostPowerMonitor from "../background/HostPowerMonitor.ts";
 import * as AntigravityUsage from "../provider/Drivers/AntigravityUsage.ts";
 import * as ProviderHostLive from "../provider/ProviderHostLive.ts";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { totalTokens, type UsageRecord } from "@aide/provider-core/server/usage";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
+import { totalTokens, type UsageRecord } from "@diffy/provider-core/server/usage";
 import * as UsageService from "./UsageService.ts";
-import { MuseUsageHome } from "@aide/provider-muse/server";
+import { MuseUsageHome } from "@diffy/provider-muse/server";
 import { SCAN_CACHE_FILE_NAME } from "./usageScanCache.ts";
 
 const encodeUnknownJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
@@ -1591,7 +1591,7 @@ describe("UsageService", () => {
       }),
   );
 
-  it.effect("reads the Cursor account of an API key or aide sign-in instead of a CLI login", () =>
+  it.effect("reads the Cursor account of an API key or diffy sign-in instead of a CLI login", () =>
     Effect.gen(function* () {
       const { settings, home } = yield* setup;
       const signIn = new TextEncoder().encode(
@@ -1776,7 +1776,7 @@ describe("UsageService", () => {
       }),
   );
 
-  it.effect("reads Antigravity history from the default instance's aide-managed profile", () =>
+  it.effect("reads Antigravity history from the default instance's diffy-managed profile", () =>
     Effect.gen(function* () {
       const { settings, home } = yield* setup;
       const prefix = "usage-service-antigravity-default-profile-test";
@@ -1817,7 +1817,7 @@ describe("UsageService", () => {
   );
 
   it.effect(
-    "does not count a denied Antigravity instance's aide-managed profile beside an allowed one",
+    "does not count a denied Antigravity instance's diffy-managed profile beside an allowed one",
     () =>
       Effect.gen(function* () {
         const { settings, home } = yield* setup;
@@ -2720,7 +2720,7 @@ describe("UsageService", () => {
             await NodeFSP.mkdir(`${cachePath}.stale`);
             await NodeFSP.utimes(`${cachePath}.stale`, 0, 0);
             await NodeFSP.mkdir(`${cachePath}.active`);
-            const abandonedWrite = NodePath.join(stateDir, "aide-write-abandoned");
+            const abandonedWrite = NodePath.join(stateDir, "diffy-write-abandoned");
             await NodeFSP.mkdir(abandonedWrite);
             await NodeFSP.writeFile(NodePath.join(abandonedWrite, "contents.tmp"), "partial");
             await NodeFSP.utimes(abandonedWrite, 0, 0);
@@ -2742,7 +2742,7 @@ describe("UsageService", () => {
           );
           assert.deepStrictEqual(
             (yield* Effect.promise(() => NodeFSP.readdir(stateDir))).filter((name) =>
-              name.startsWith("aide-write-"),
+              name.startsWith("diffy-write-"),
             ),
             [],
           );
@@ -2990,7 +2990,7 @@ describe("UsageService", () => {
       );
 
       let orphanedAt: number | undefined;
-      // oxlint-disable-next-line aide/no-polling-loop-in-tests -- Fixed-count scheduler interruption matrix; each iteration exercises a different interruption point.
+      // oxlint-disable-next-line diffy/no-polling-loop-in-tests -- Fixed-count scheduler interruption matrix; each iteration exercises a different interruption point.
       for (let interruptAt = 1; interruptAt <= 31; interruptAt += 1) {
         const tasks: Array<() => void> = [];
         const dispatcher: Scheduler.SchedulerDispatcher = {
@@ -4253,15 +4253,15 @@ describe("UsageService", () => {
       }),
   );
 
-  it.effect("counts a Pi session as aide's by its stored file, for Pi's records only", () =>
+  it.effect("counts a Pi session as diffy's by its stored file, for Pi's records only", () =>
     Effect.gen(function* () {
       const { home, settings, transcript } = yield* setup;
       const dir = NodePath.join(home, "pi", "sessions", "project");
       const file = (id: string) => NodePath.join(dir, `2026-08-01T09-00-00-000Z_${id}.jsonl`);
       yield* Effect.promise(async () => {
         await NodeFSP.mkdir(dir, { recursive: true });
-        await NodeFSP.writeFile(transcript, claudeLine(1, 5, "claude-fable-5", "ran-by-aide"));
-        for (const id of ["ran-by-aide", "left-by-aide", "ran-in-terminal"]) {
+        await NodeFSP.writeFile(transcript, claudeLine(1, 5, "claude-fable-5", "ran-by-diffy"));
+        for (const id of ["ran-by-diffy", "left-by-diffy", "ran-in-terminal"]) {
           await NodeFSP.writeFile(
             file(id),
             [
@@ -4291,7 +4291,7 @@ describe("UsageService", () => {
           INSERT INTO orchestration_v2_projection_provider_threads
             (provider_thread_id, thread_id, provider, driver, status, updated_at, payload_json)
           VALUES
-            ('pi-thread', 'thread', 'my-pi', 'pi', 'idle', '2026-08-01T10:00:00Z', ${thread("ran-by-aide")}),
+            ('pi-thread', 'thread', 'my-pi', 'pi', 'idle', '2026-08-01T10:00:00Z', ${thread("ran-by-diffy")}),
             ('claude-thread', 'thread', 'claudeAgent', 'claudeAgent', 'idle', '2026-08-01T10:00:00Z', ${thread("ran-in-terminal")})
         `;
         yield* sql`INSERT INTO orchestration_v2_projection_run_attempts ${sql.insert({
@@ -4303,22 +4303,22 @@ describe("UsageService", () => {
           provider: "my-pi",
           provider_thread_id: "pi-thread",
           status: "completed",
-          payload_json: encodeUnknownJsonString({ nativeThreadId: file("left-by-aide") }),
+          payload_json: encodeUnknownJsonString({ nativeThreadId: file("left-by-diffy") }),
         })}`;
         const service = yield* UsageService.make;
         const { buckets } = yield* service.readSummary(WINDOW);
         assert.deepStrictEqual(
-          buckets.map(({ provider, costUsd, aideCostUsd }) => ({ provider, costUsd, aideCostUsd })),
+          buckets.map(({ provider, costUsd, diffyCostUsd }) => ({ provider, costUsd, diffyCostUsd })),
           [
-            { provider: "claude", costUsd: 5, aideCostUsd: undefined },
-            { provider: "pi", costUsd: 4.5, aideCostUsd: 3 },
+            { provider: "claude", costUsd: 5, diffyCostUsd: undefined },
+            { provider: "pi", costUsd: 4.5, diffyCostUsd: 3 },
           ],
         );
       }).pipe(
         Effect.scoped,
         Effect.provide(
           layerService({
-            prefix: "usage-service-pi-aide-sessions-test",
+            prefix: "usage-service-pi-diffy-sessions-test",
             home,
             settings: withDefaultInstances(settings, "pi"),
             ratesDocument: {

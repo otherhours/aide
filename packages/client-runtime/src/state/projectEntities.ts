@@ -1,8 +1,8 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import type { OrchestrationV2ShellSnapshot } from "@aide/contracts/orchestrationV2";
-import type { ServerConfig } from "@aide/contracts/server";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
+import type { OrchestrationV2ShellSnapshot } from "@diffy/contracts/orchestrationV2";
+import type { ServerConfig } from "@diffy/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentProject } from "./models.ts";

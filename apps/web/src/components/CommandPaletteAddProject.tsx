@@ -1,12 +1,12 @@
 import {
   type AddProjectRemoteSource,
   type NewProjectPublishTarget,
-} from "@aide/client-runtime/operations/projects";
+} from "@diffy/client-runtime/operations/projects";
 import {
   sourceControlClients,
   sourceControlProviderName,
-} from "@aide/client-runtime/source-control-clients";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/client-runtime/source-control-clients";
+import type { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { FolderGit2Icon, LinkIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { T, useGT } from "gt-react";

@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import { createContext, type MouseEvent } from "react";
 
 export interface ComposerContextActions {

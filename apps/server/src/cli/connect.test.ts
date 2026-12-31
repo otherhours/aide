@@ -3,8 +3,8 @@ import * as NodeHttp from "node:http";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@aide/shared/Net";
-import * as RelayClient from "@aide/shared/relayClient";
+import * as NetService from "@diffy/shared/Net";
+import * as RelayClient from "@diffy/shared/relayClient";
 import { assert, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Console from "effect/Console";
@@ -61,7 +61,7 @@ it.effect("does not install the relay client when the user declines the managed 
 );
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))(
-  "aide connect unlink and status",
+  "diffy connect unlink and status",
   (it) => {
     const runConnect = (recordedPid: number, command: "unlink" | "status" = "unlink") =>
       Effect.gen(function* () {

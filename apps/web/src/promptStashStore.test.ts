@@ -111,9 +111,9 @@ describe("promptStashStore", () => {
 
   it("takeEntry returns images and drop metadata finalized after a menu snapshot", () => {
     const store = usePromptStashStore.getState();
-    const kept = "![shot.png](aide-context://v1/image/image_img-finalized)";
-    const dropped = "![shot.png](aide-context://v1/image/image_img-dropped)";
-    const unreadable = "![unreadable.png](aide-context://v1/image/image_img-unreadable)";
+    const kept = "![shot.png](diffy-context://v1/image/image_img-finalized)";
+    const dropped = "![shot.png](diffy-context://v1/image/image_img-dropped)";
+    const unreadable = "![unreadable.png](diffy-context://v1/image/image_img-unreadable)";
     store.stashEntry({
       ...makeEntry({
         id: "pending-restore",
@@ -317,7 +317,7 @@ describe("promptStashStore", () => {
         let asked = nextAskAbout("encoding-image");
         stashPendingInA(
           "encoding-image",
-          "Check this screenshot ![shot.png](aide-context://v1/image/image_encoding-image-img)",
+          "Check this screenshot ![shot.png](diffy-context://v1/image/image_encoding-image-img)",
         );
         await asked;
         asked = nextAskAbout("encoding-image");
@@ -413,7 +413,7 @@ describe("promptStashStore", () => {
         ...makeEntry({
           id: "pending-image",
           prompt:
-            "Compare ![shot.png](aide-context://v1/image/image_img-1) with [Terminal 1](aide-context://v1/terminal/ctx-1) here",
+            "Compare ![shot.png](diffy-context://v1/image/image_img-1) with [Terminal 1](diffy-context://v1/terminal/ctx-1) here",
         }),
         pendingImageCount: 1,
       });
@@ -425,7 +425,7 @@ describe("promptStashStore", () => {
       const { entry } = afterReload.usePromptStashStore.getState().takeEntry("pending-image");
       expect(entry?.pendingImageCount).toBe(0);
       expect(entry?.prompt).toBe(
-        "Compare with [Terminal 1](aide-context://v1/terminal/ctx-1) here",
+        "Compare with [Terminal 1](diffy-context://v1/terminal/ctx-1) here",
       );
     } finally {
       vi.useRealTimers();
@@ -458,7 +458,7 @@ describe("prompt stash context records", () => {
             {
               id: "entry-records",
               createdAt: "2026-01-01T00:00:00.000Z",
-              prompt: "see [Terminal 1 line 4](aide-context://v1/terminal/ctx-1)",
+              prompt: "see [Terminal 1 line 4](diffy-context://v1/terminal/ctx-1)",
               attachments: [],
               droppedImageNames: [],
               records,

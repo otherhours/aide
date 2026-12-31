@@ -9,7 +9,7 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2ConversationMessage,
   OrchestrationV2DomainEvent,
@@ -19,9 +19,9 @@ import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import * as DateTime from "effect/DateTime";
 
 import {
@@ -121,9 +121,9 @@ describe("applyOrchestrationV2ProjectionEvent", () => {
   it("applies a compact PR sync without replacing other links or thread metadata", () => {
     const link = (number: number): ThreadPullRequestLink => ({
       host: "github.com",
-      repository: "otherhours/aide",
+      repository: "otherhours/diffy",
       number,
-      url: `https://github.com/otherhours/aide/pull/${number}`,
+      url: `https://github.com/otherhours/diffy/pull/${number}`,
       source: "manual",
       linkedAt: DateTime.formatIso(now),
       snapshot: null,

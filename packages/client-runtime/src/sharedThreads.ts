@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { GuestShareListResult } from "@aide/contracts/guestShare";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { GuestShareListResult } from "@diffy/contracts/guestShare";
 import { mSource, msg, type M } from "gt-i18n";
 
 import { toServerClock } from "./clock.ts";

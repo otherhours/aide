@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { type ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

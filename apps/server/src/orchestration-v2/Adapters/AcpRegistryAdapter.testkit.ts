@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { AcpRegistrySettings } from "@aide/provider-acp-registry/settings";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+import { AcpRegistrySettings } from "@diffy/provider-acp-registry/settings";
+import { resolveSelfInvocation } from "@diffy/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -10,10 +10,10 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import type { ProviderReplayGate } from "@aide/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@diffy/provider-testing/replayGate";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/ProviderReplayHarness.ts";
 import {
   type AcpReplayTranscript,
@@ -26,8 +26,8 @@ import {
   ACP_REGISTRY_DEFAULT_INSTANCE_ID,
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapter,
-} from "@aide/provider-acp-registry/testing";
-import * as AcpRegistrySupport from "@aide/provider-acp-registry/server/AcpRegistrySupport";
+} from "@diffy/provider-acp-registry/testing";
+import * as AcpRegistrySupport from "@diffy/provider-acp-registry/server/AcpRegistrySupport";
 
 const REPLAY_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({
   agentId: "replay-agent",
@@ -56,7 +56,7 @@ export function layerAcpRegistryProviderAdapterRegistryReplay(
       const replayGate = options.replayGate;
       const replayDir = yield* fileSystem
         .makeTempDirectoryScoped({
-          prefix: `aide-orchestration-v2-acp-registry-replay-${transcript.scenario}-`,
+          prefix: `diffy-orchestration-v2-acp-registry-replay-${transcript.scenario}-`,
         })
         .pipe(Effect.orDie);
       const statusPath = path.join(replayDir, "status.json");

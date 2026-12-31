@@ -1,4 +1,4 @@
-import { htmlRenderCitation } from "@aide/client-runtime/html-render-citation";
+import { htmlRenderCitation } from "@diffy/client-runtime/html-render-citation";
 import { ReadAloudButton, toastReadAloudError } from "./ReadAloudButton";
 import {
   clearReadAloudHover,
@@ -6,14 +6,14 @@ import {
   jumpReadAloudOnClick,
   readAloudHighlightRoot,
 } from "../../speech/readAloudHighlight";
-import { shouldPreserveAssistantLineBreaks } from "@aide/shared/assistantInsights";
-import { MessageId, type TurnItemId } from "@aide/contracts/baseSchemas";
-import { canForkProjectedAssistantItem } from "@aide/client-runtime/state/thread-workflows";
+import { shouldPreserveAssistantLineBreaks } from "@diffy/shared/assistantInsights";
+import { MessageId, type TurnItemId } from "@diffy/contracts/baseSchemas";
+import { canForkProjectedAssistantItem } from "@diffy/client-runtime/state/thread-workflows";
 import {
   agentDelegateWorktrees,
   agentGitDirectories,
   agentWorkingDirectories,
-} from "@aide/client-runtime/workspace-basename-lookup";
+} from "@diffy/client-runtime/workspace-basename-lookup";
 import { T, useGT, useMessages } from "gt-react";
 import { use, useState } from "react";
 import { type ChatMessage } from "../../types";
@@ -57,7 +57,7 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
   return (
     <>
       <div className="relative min-w-0 px-1 py-0.5">
-        <MessageAuthorHeading>aide</MessageAuthorHeading>
+        <MessageAuthorHeading>diffy</MessageAuthorHeading>
         <div
           data-thread-find-text="true"
           ref={readAloudHighlightRoot(readAloudId)}
@@ -152,7 +152,7 @@ export function HomeWidgetTimelineRow() {
         </p>
         <p className="text-muted-foreground text-xs">
           <T>
-            Home Screen widgets aren't supported on this platform. The next version of the aide
+            Home Screen widgets aren't supported on this platform. The next version of the diffy
             phone app can add this widget.
           </T>
         </p>
@@ -171,7 +171,7 @@ export function SentMessageTimelineRow({
 
   return (
     <div className="min-w-0 px-1 py-0.5">
-      <MessageAuthorHeading>aide</MessageAuthorHeading>
+      <MessageAuthorHeading>diffy</MessageAuthorHeading>
       {/* Sent messages have no message id; citations name their turn item instead. */}
       <AssistantCitationSource
         messageId={MessageId.make(row.id)}

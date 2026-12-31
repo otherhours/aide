@@ -10,13 +10,13 @@ import * as Schema from "effect/Schema";
 import {
   SourceControlProviderKind as SourceControlProviderKindSchema,
   type SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 
 const FALLBACK_COOLDOWN = Duration.seconds(30);
 const MAX_FALLBACK_COOLDOWN = Duration.minutes(15);
 
 export const CredentialScope = Context.Reference<string>(
-  "@aide/source-control-core/server/SourceControlRateLimit/CredentialScope",
+  "@diffy/source-control-core/server/SourceControlRateLimit/CredentialScope",
   {
     defaultValue: () => "",
   },
@@ -24,7 +24,7 @@ export const CredentialScope = Context.Reference<string>(
 
 /** Interactive requests may use reserved quota and bypass pauses caused by background reads. */
 export const Interactive = Context.Reference<boolean>(
-  "@aide/source-control-core/server/SourceControlRateLimit/Interactive",
+  "@diffy/source-control-core/server/SourceControlRateLimit/Interactive",
   { defaultValue: () => false },
 );
 
@@ -82,7 +82,7 @@ export class SourceControlRateLimit extends Context.Service<
     ) => Effect.Effect<number | undefined>;
     readonly recordSuccess: (input: RateLimitLease) => Effect.Effect<void>;
   }
->()("@aide/source-control-core/server/SourceControlRateLimit") {}
+>()("@diffy/source-control-core/server/SourceControlRateLimit") {}
 
 function normalizedKey(key: RateLimitKey, scope: string): string {
   return `${key.provider}\0${key.host.trim().toLowerCase()}\0${scope}`;

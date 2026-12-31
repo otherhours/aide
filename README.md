@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="./assets/prod/aide-dark-web-icon-192x192.png" width="80" height="80" alt="aide logo" />
+  <img src="./assets/prod/diffy-dark-web-icon-192x192.png" width="80" height="80" alt="diffy logo" />
 </p>
 
-<h1 align="center">aide</h1>
+<h1 align="center">Diffy</h1>
 
-<p align="center">The middle ground between an IDE and an autonomous agent runner.</p>
+<p align="center">Close your eyes to the noise. Focus on the diff.</p>
 
 <p align="center">
-  <strong>Unofficial fork:</strong> aide is an independent, MIT-licensed fork of
+  <strong>Unofficial fork:</strong> Diffy is an independent, MIT-licensed fork of
   <a href="https://github.com/pingdotgg/t3code">T3 Code</a>. It is not affiliated
   with, endorsed by, or maintained by T3 Tools, Inc.
 </p>
@@ -16,18 +16,22 @@
   <a href="./docs/README.md">Docs</a> ·
   <a href="./FORK.md">Fork rules</a> ·
   <a href="./UPSTREAM_NOTES.md">Upstream notes</a> ·
-  <a href="https://github.com/otherhours/aide/issues">Issues</a>
+  <a href="https://github.com/otherhours/diffy/issues">Issues</a>
 </p>
 
-## Why aide
+## Why Diffy
 
-Traditional IDEs were built around a human typing every line. Modern agentic
-environments swing to the other extreme: spawn more agents, chase throughput,
-and ship diffs nobody really read.
+Underwater, a platypus closes its eyes and ears and trusts its bill to sense tiny
+electric differences in the dark.
 
-`aide` takes the middle path. Agents handle the heavy lifting, and the tool
-stays focused on helping you understand, verify, and curate every change before
-it lands.
+**Diffy** works the same way for coding agents. Traditional IDEs were built
+around a human typing every line, while modern agentic environments swing to the
+other extreme: spawn more agents, chase throughput, and ship diffs nobody really
+read.
+
+`Diffy` takes the middle path. Let agents run freely in parallel across
+desktop and web, tune out the chatter, and pause on the diff to understand,
+verify, and curate every change before it lands.
 
 ## Design principles
 
@@ -41,7 +45,7 @@ it lands.
 - **A sharp, focused surface.** Desktop and web first, centered on a tight set
   of local coding agents (Antigravity, Claude Code, Codex, and OpenCode).
 
-## What aide is not
+## What diffy is not
 
 - Not an IDE clone or a swarm orchestrator
 - Not a cloud platform, telemetry sink, or account ecosystem
@@ -71,4 +75,4 @@ For fork conventions, verification commands, and cherry-pick tracking, see [FORK
 
 The source code in this repository is licensed under the [MIT License](./LICENSE), Copyright (c) 2026 T3 Tools Inc.
 
-aide is an unofficial fork based on the T3 Code source code (`pingdotgg/t3code`). It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The MIT License covers only the source code and does not grant rights to T3 Tools, Inc.'s trademarks, logos, or brand assets; see [TRADEMARK.md](./TRADEMARK.md) for the upstream trademark policy.
+diffy is an unofficial fork based on the T3 Code source code (`pingdotgg/t3code`). It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The MIT License covers only the source code and does not grant rights to T3 Tools, Inc.'s trademarks, logos, or brand assets; see [TRADEMARK.md](./TRADEMARK.md) for the upstream trademark policy.

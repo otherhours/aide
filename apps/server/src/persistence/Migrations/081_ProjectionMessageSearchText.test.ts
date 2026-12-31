@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { serializeAssistantCitation } from "@aide/shared/assistantCitations";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import { EnvironmentId, MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { serializeAssistantCitation } from "@diffy/shared/assistantCitations";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
@@ -48,7 +48,7 @@ it.layer(NodeSqliteClient.layer({ filename: ":memory:" }))(
         `;
         yield* insertMessage("quoted", `${quote} quiet silver lantern`);
         yield* insertMessage("plain", "quiet silver lantern");
-        yield* insertMessage("invalid", "[Assistant quote](aide-citation://v1/not-a-citation)");
+        yield* insertMessage("invalid", "[Assistant quote](diffy-citation://v1/not-a-citation)");
         yield* insertMessage("unreadable", 20261001);
         yield* insertMessage(
           "accented",

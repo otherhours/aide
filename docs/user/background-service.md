@@ -1,54 +1,54 @@
-# Running aide in the background
+# Running diffy in the background
 
-Run aide as a background user service on Linux, macOS, or Windows so your host stays reachable without keeping a terminal open.
+Run diffy as a background user service on Linux, macOS, or Windows so your host stays reachable without keeping a terminal open.
 
 ## Manage the service
 
-Install the `aide` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
+Install the `diffy` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
 
 | Task                                    | Command                                                       |
 | --------------------------------------- | ------------------------------------------------------------- |
-| Set up access from other devices        | `aide up`                                                     |
-| Check how other devices reach it        | `aide status`                                                 |
-| Install and start (or repair)           | `aide service install`                                        |
-| Check status and log path               | `aide service status`                                         |
-| Update to a newer release               | `aide update`                                                 |
-| Restart                                 | `aide service restart`                                        |
-| Stop and remove from startup            | `aide service uninstall`                                      |
-| Remove service, launcher, and downloads | `aide uninstall` (keeps `~/.aide/userdata` and `service.env`) |
+| Set up access from other devices        | `diffy up`                                                     |
+| Check how other devices reach it        | `diffy status`                                                 |
+| Install and start (or repair)           | `diffy service install`                                        |
+| Check status and log path               | `diffy service status`                                         |
+| Update to a newer release               | `diffy update`                                                 |
+| Restart                                 | `diffy service restart`                                        |
+| Stop and remove from startup            | `diffy service uninstall`                                      |
+| Remove service, launcher, and downloads | `diffy uninstall` (keeps `~/.diffy/userdata` and `service.env`) |
 
-- Pairing codes are never written to logs; run `aide pair` or `aide up` on the host to connect a device.
-- `aide update` asks before restarting (pass `--yes` in scripts). Pin a version with `aide update 0.0.42`, switch tracks with `--channel nightly`, or downgrade with `--allow-downgrade`.
+- Pairing codes are never written to logs; run `diffy pair` or `diffy up` on the host to connect a device.
+- `diffy update` asks before restarting (pass `--yes` in scripts). Pin a version with `diffy update 0.0.42`, switch tracks with `--channel nightly`, or downgrade with `--allow-downgrade`.
 
 ## Use the desktop app on the same computer
 
-Only one server can use a aide home at a time. If the service is already running when you open the desktop app, choose **Turn off and open**. This turns off **Settings → Environments → Local environment** and leaves the service running.
+Only one server can use a diffy home at a time. If the service is already running when you open the desktop app, choose **Turn off and open**. This turns off **Settings → Environments → Local environment** and leaves the service running.
 
-If your projects don't appear, sign in to remote relay, or run `aide pair` and add the link in **Settings → Environments**. To go back to the app's own server, run `aide service uninstall`, then turn **Local environment** back on.
+If your projects don't appear, sign in to remote relay, or run `diffy pair` and add the link in **Settings → Environments**. To go back to the app's own server, run `diffy service uninstall`, then turn **Local environment** back on.
 
 ## Local network access
 
-With remote relay on, your signed-in desktop and mobile apps connect directly over your LAN or Tailscale when they can reach the host there, and through remote relay otherwise. There is nothing to turn on. A Linux virtual machine opens only Tailscale by itself, because its other network can belong to a hosting provider. If it is on your own LAN, run `aide up --lan`. Direct connections use plain HTTP, so on a network you don't trust, add `AIDE_HOST=127.0.0.1` to `service.env` to keep every connection inside remote relay. Hosted `aide.invalid` always uses remote relay.
+With remote relay on, your signed-in desktop and mobile apps connect directly over your LAN or Tailscale when they can reach the host there, and through remote relay otherwise. There is nothing to turn on. A Linux virtual machine opens only Tailscale by itself, because its other network can belong to a hosting provider. If it is on your own LAN, run `diffy up --lan`. Direct connections use plain HTTP, so on a network you don't trust, add `DIFFY_HOST=127.0.0.1` to `service.env` to keep every connection inside remote relay. Hosted `diffy.invalid` always uses remote relay.
 
-To pair devices over your LAN or tailnet without remote relay, run `aide up --lan` (sets `AIDE_LAN=true` in `service.env`), or `aide up --no-lan` to stop. `AIDE_HOST` overrides `AIDE_LAN`.
+To pair devices over your LAN or tailnet without remote relay, run `diffy up --lan` (sets `DIFFY_LAN=true` in `service.env`), or `diffy up --no-lan` to stop. `DIFFY_HOST` overrides `DIFFY_LAN`.
 
 ## Configure the service environment
 
-Add `KEY=VALUE` entries to `service.env` in your aide home directory (`~/.aide/service.env` by default). Values are literal (quote spaces or `#`; no shell expansion) and survive installs and updates.
+Add `KEY=VALUE` entries to `service.env` in your diffy home directory (`~/.diffy/service.env` by default). Values are literal (quote spaces or `#`; no shell expansion) and survive installs and updates.
 
 ```dotenv
-AIDE_PORT=3773
-AIDE_HOST=127.0.0.1
+DIFFY_PORT=3773
+DIFFY_HOST=127.0.0.1
 ```
 
-- `PATH`, `AIDE_HOME`, `AIDE_BOOT_SERVICE_UNIT`, and `AIDE_SERVICE_LAUNCHER_CONTEXT` cannot be overridden here.
-- Run `aide service restart` after editing (and `chmod 600 ~/.aide/service.env` if it holds secrets).
+- `PATH`, `DIFFY_HOME`, `DIFFY_BOOT_SERVICE_UNIT`, and `DIFFY_SERVICE_LAUNCHER_CONTEXT` cannot be overridden here.
+- Run `diffy service restart` after editing (and `chmod 600 ~/.diffy/service.env` if it holds secrets).
 
 ## Platform support
 
-- **Linux**: Requires systemd user services with lingering enabled so aide starts at boot and survives logout.
-- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `aide` path in `~/Library/LaunchAgents/io.github.otherhours.aide.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
-- **Windows**: Runs windowless via Task Scheduler (`aide-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
+- **Linux**: Requires systemd user services with lingering enabled so diffy starts at boot and survives logout.
+- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `diffy` path in `~/Library/LaunchAgents/io.github.otherhours.diffy.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
+- **Windows**: Runs windowless via Task Scheduler (`diffy-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
 
 > Note: Signing out of remote relay does not stop or uninstall the background service.
 
@@ -57,14 +57,14 @@ AIDE_HOST=127.0.0.1
 On Linux, agents run at lower priority than the server, but heavy memory use can still trigger the OOM killer. Run as your normal user:
 
 ```sh
-aide service protect
+diffy service protect
 ```
 
-It previews system changes, asks for confirmation and `sudo`, and optionally protects Tailscale and SSH too. Run `aide service restart` for OOM-killer protection to take effect, or `aide service protect --undo` to remove it.
+It previews system changes, asks for confirmation and `sudo`, and optionally protects Tailscale and SSH too. Run `diffy service restart` for OOM-killer protection to take effect, or `diffy service protect --undo` to remove it.
 
 When the host is in trouble, the sidebar (or a pill at the bottom of the thread
 list on mobile) says so: **Low on memory** (this can happen before
-memory runs out), **Almost out of disk space** (where aide keeps its data and
+memory runs out), **Almost out of disk space** (where diffy keeps its data and
 worktrees), **Machine overloaded** (work waiting for a CPU), or **Disk I/O waits**
 (some tasks are waiting for disk reads or writes).
 A machine that is merely busy shows nothing. With several machines in trouble,
@@ -77,27 +77,27 @@ You can hide the notice until the problem clears, for an hour, or until tomorrow
 lasts only on that device, and a different problem always shows. A notice hidden
 until the problem clears also shows again if the problem comes back later, or if
 no device was connected to that machine for a while. The thread warning icons
-stay. A machine running an older aide
+stay. A machine running an older diffy
 Code can't tell when a problem clears, so there only the timed choices are
 offered and a swipe hides the pill for an hour.
 
 ## Troubleshooting
 
-Run `aide service status` on the host to see the log path and health checks:
+Run `diffy service status` on the host to see the log path and health checks:
 
 | Status                                 | Fix                                                                                                                                          |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run aide as root. |
+| `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run diffy as root. |
 | `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                        |
 | `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                             |
-| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status aide.service`, then run `aide service install`.                                                   |
-| `restart-pending`                      | Run `aide service restart` to switch to the newly installed version.                                                                         |
+| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status diffy.service`, then run `diffy service install`.                                                   |
+| `restart-pending`                      | Run `diffy service restart` to switch to the newly installed version.                                                                         |
 
 For remote relay issues, see [remote relay troubleshooting](./remote-relay-troubleshooting.md).
 
 ## Reclaim database space
 
-aide automatically prunes old internal history while keeping conversations. To keep large databases small, turn on **Settings → Labs → Delete old tool calls** on each machine. Once its database passes 1 GiB, aide then permanently deletes tool calls, their output and reasoning that nobody has needed for a while:
+diffy automatically prunes old internal history while keeping conversations. To keep large databases small, turn on **Settings → Labs → Delete old tool calls** on each machine. Once its database passes 1 GiB, diffy then permanently deletes tool calls, their output and reasoning that nobody has needed for a while:
 
 - **Subagents:** after 2 days without activity. The parent thread keeps the prompt and the answer.
 - **Other threads:** after 30 days without activity.
@@ -107,15 +107,15 @@ Messages, answers, plans, failed steps, checkpoints, rendered pages, side chats 
 
 With or without it, very long tool input and output is shortened when it is saved.
 
-aide returns freed space to the disk in the background while you keep working. With 1 GiB or more to return, that takes minutes to a few hours. To get it back at once, use **Reclaim** in **Settings → Maintenance** on any client. aide on that machine goes offline for a few minutes, and running agents stop. Databases from older versions never shrink on their own until you do this once.
+diffy returns freed space to the disk in the background while you keep working. With 1 GiB or more to return, that takes minutes to a few hours. To get it back at once, use **Reclaim** in **Settings → Maintenance** on any client. diffy on that machine goes offline for a few minutes, and running agents stop. Databases from older versions never shrink on their own until you do this once.
 
 For manually started servers (or CLI use), stop any hand-started server or desktop app and run:
 
 ```sh
-aide doctor          # Interactive repair (auto-stops/restarts a background service)
-aide doctor --dry-run
-aide doctor --fix    # Non-interactive recommended repairs
+diffy doctor          # Interactive repair (auto-stops/restarts a background service)
+diffy doctor --dry-run
+diffy doctor --fix    # Non-interactive recommended repairs
 ```
 
 - Needs free disk space of ~2× active data size (in `TMPDIR`/`/var/tmp` and beside the database). Large databases can take over an hour.
-- `aide doctor` optionally offers to remove the legacy pre-0.1.0 `state.sqlite` backup only when all active projects and threads exist in the current database (`--fix` never deletes it automatically).
+- `diffy doctor` optionally offers to remove the legacy pre-0.1.0 `state.sqlite` backup only when all active projects and threads exist in the current database (`--fix` never deletes it automatically).

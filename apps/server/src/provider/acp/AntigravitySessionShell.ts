@@ -1,4 +1,4 @@
-import { resolveCommandPath } from "@aide/shared/shell";
+import { resolveCommandPath } from "@diffy/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -17,20 +17,20 @@ const quote = (value: string) => `'${value.replaceAll("'", `'\\''`)}'`;
 
 // Only names no user variable has: a shell keeps exporting a variable it inherited and reassigned.
 const shimScript = (directory: string, shell: string) => `#!/bin/sh
-aide_shim_dir=${quote(directory)}
-aide_shim_path=":$PATH:"
-case "$aide_shim_path" in
-  *":$aide_shim_dir/bin:"*)
-    aide_shim_path="\${aide_shim_path%%":$aide_shim_dir/bin:"*}:\${aide_shim_path#*":$aide_shim_dir/bin:"}"
-    aide_shim_path="\${aide_shim_path#:}"
-    PATH="\${aide_shim_path%:}"
+diffy_shim_dir=${quote(directory)}
+diffy_shim_path=":$PATH:"
+case "$diffy_shim_path" in
+  *":$diffy_shim_dir/bin:"*)
+    diffy_shim_path="\${diffy_shim_path%%":$diffy_shim_dir/bin:"*}:\${diffy_shim_path#*":$diffy_shim_dir/bin:"}"
+    diffy_shim_path="\${diffy_shim_path#:}"
+    PATH="\${diffy_shim_path%:}"
     ;;
 esac
 if [ -n "$ANTIGRAVITY_ROOT_CONVERSATION_ID" ] &&
-  [ -r "$aide_shim_dir/sessions/$ANTIGRAVITY_ROOT_CONVERSATION_ID" ]; then
-  . "$aide_shim_dir/sessions/$ANTIGRAVITY_ROOT_CONVERSATION_ID"
+  [ -r "$diffy_shim_dir/sessions/$ANTIGRAVITY_ROOT_CONVERSATION_ID" ]; then
+  . "$diffy_shim_dir/sessions/$ANTIGRAVITY_ROOT_CONVERSATION_ID"
 fi
-unset aide_shim_dir aide_shim_path
+unset diffy_shim_dir diffy_shim_path
 exec ${quote(shell)} "$@"
 `;
 

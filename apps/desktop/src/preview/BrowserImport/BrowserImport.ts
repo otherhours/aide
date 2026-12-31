@@ -4,11 +4,11 @@ import {
   type BrowserImportSource,
   type BrowserImportUnavailableReason,
   BrowserImportFailureReason,
-} from "@aide/contracts/browserImport";
+} from "@diffy/contracts/browserImport";
 import {
   type ManagedPolicyDocument,
   managedPolicyDeniedMessage,
-} from "@aide/contracts/managedPolicy";
+} from "@diffy/contracts/managedPolicy";
 import * as Context from "effect/Context";
 import type { Session } from "electron";
 import * as Effect from "effect/Effect";
@@ -19,8 +19,8 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import type { ManagedPolicyFileError } from "@aide/shared/managedPolicyFile";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import type { ManagedPolicyFileError } from "@diffy/shared/managedPolicyFile";
 
 import * as DesktopManagedPolicy from "../../app/DesktopManagedPolicy.ts";
 import * as BrowserSession from "../BrowserSession.ts";
@@ -125,7 +125,7 @@ export class BrowserImport extends Context.Service<
       readonly namespace?: BrowserSession.BrowserSessionPartitionNamespace;
     }) => Effect.Effect<BrowserImportResult, BrowserImportFailedError | BrowserImportPolicyError>;
   }
->()("@aide/desktop/preview/BrowserImport/BrowserImport") {}
+>()("@diffy/desktop/preview/BrowserImport/BrowserImport") {}
 
 const unavailableReason = Effect.fn("BrowserImport.unavailableReason")(function* (
   definition: BrowserImportSourceDefinition,

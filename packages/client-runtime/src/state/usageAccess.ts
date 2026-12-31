@@ -2,16 +2,16 @@ import {
   AuthDiagnosticsReadScope,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   type ProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceId,
   withProviderUsageAccess,
-} from "@aide/contracts/providerInstance";
-import type { ServerConfig } from "@aide/contracts/server";
-import type { UsageAccessRequest, UsageSummary } from "@aide/contracts/usage";
+} from "@diffy/contracts/providerInstance";
+import type { ServerConfig } from "@diffy/contracts/server";
+import type { UsageAccessRequest, UsageSummary } from "@diffy/contracts/usage";
 
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
 import { mSource, msg } from "gt-i18n";
@@ -83,7 +83,7 @@ export function unansweredUsageAccessRequests(input: {
   );
 }
 
-/** What usage access lets aide read for an agent, as the short note beside its switch. */
+/** What usage access lets diffy read for an agent, as the short note beside its switch. */
 export function usageAccessReadsLabel(driver: string, resolve: M = mSource): string {
   switch (driver) {
     case "claudeAgent":

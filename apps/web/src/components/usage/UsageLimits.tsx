@@ -1,16 +1,16 @@
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthProvidersManageScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   type ProviderConsumeResetCreditOutcome,
   ProviderConsumeResetCreditInput,
   ServerProviderResetCredits,
   ServerProviderUsageWindow,
-} from "@aide/contracts/providerUsageLimits";
-import { ServerProvider } from "@aide/contracts/server";
-import { UsageProviderKind } from "@aide/contracts/usage";
+} from "@diffy/contracts/providerUsageLimits";
+import { ServerProvider } from "@diffy/contracts/server";
+import { UsageProviderKind } from "@diffy/contracts/usage";
 import { useAtomValue } from "@effect/atom-react";
-import { normalizeProviderAccentColor } from "@aide/client-runtime/state/provider-instance-display";
-import { resetCreditFailureText } from "@aide/client-runtime/state/usage";
+import { normalizeProviderAccentColor } from "@diffy/client-runtime/state/provider-instance-display";
+import { resetCreditFailureText } from "@diffy/client-runtime/state/usage";
 import {
   type LimitPace,
   paceOf,
@@ -18,7 +18,7 @@ import {
   remainingPercent,
   usageLimitDisplayPercent,
   type ResetCreditChoice,
-} from "@aide/shared/usageLimits";
+} from "@diffy/shared/usageLimits";
 import { GaugeIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { Fragment, useLayoutEffect, useState } from "react";
@@ -41,7 +41,7 @@ import {
 } from "../ui/alert-dialog";
 import { Button } from "../ui/button";
 import { UsageLimitsPooled } from "./UsageLimitsPooled";
-import { formatResetsIn, resetCreditChoices } from "@aide/shared/usageLimitsCopy";
+import { formatResetsIn, resetCreditChoices } from "@diffy/shared/usageLimitsCopy";
 import { PROVIDER_PRESENTATION } from "./usageProviders";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
@@ -111,7 +111,7 @@ function paceMarkStyles(timeLeft: number | null) {
 export function usePaceMark(timeLeft: number | null) {
   const [bar, setBar] = useState<HTMLElement | null>(null);
   const [roomy, setRoomy] = useState(false);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- measures the bar DOM width before paint and remeasures through a ResizeObserver
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- measures the bar DOM width before paint and remeasures through a ResizeObserver
   useLayoutEffect(() => {
     if (!bar) return;
     const measure = () => setRoomy(bar.getBoundingClientRect().width >= 6);

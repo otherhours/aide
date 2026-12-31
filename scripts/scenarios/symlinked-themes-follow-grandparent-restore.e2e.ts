@@ -2,16 +2,16 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Appearance follows edits after restoring a symlinked theme tree",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("symlinked-theme-tree");
-    const fixture = `${AIDE_HOME}/symlinked-theme-tree`;
-    const themes = `${AIDE_HOME}/userdata/themes`;
+  async ({ diffy, app, screen }) => {
+    await diffy.project("symlinked-theme-tree");
+    const fixture = `${DIFFY_HOME}/symlinked-theme-tree`;
+    const themes = `${DIFFY_HOME}/userdata/themes`;
     const file = "restore-theme-tree.json";
     const active = `${fixture}/active`;
     const restored = `${fixture}/restored`;
@@ -41,7 +41,7 @@ test(
     );
 
     try {
-      await aide.open("/settings/appearance");
+      await diffy.open("/settings/appearance");
       await theme("Original Tree Palette").waitFor();
       await runPromise(
         Effect.gen(function* () {

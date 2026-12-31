@@ -1,9 +1,9 @@
-import { resolveEventKeys } from "@aide/shared/keybindingMatching";
-import { isMacPlatform } from "@aide/shared/keybindings";
+import { resolveEventKeys } from "@diffy/shared/keybindingMatching";
+import { isMacPlatform } from "@diffy/shared/keybindings";
 import {
   countThreadSearchOccurrences,
   findThreadSearchOccurrences,
-} from "@aide/shared/threadSearch";
+} from "@diffy/shared/threadSearch";
 import { defaultGhosttyHost, type GhosttyHost, resolveGhosttyHost } from "./host";
 import {
   collectWrappedTerminalLinkLine,
@@ -856,7 +856,7 @@ export class GhosttyTerminalSurface {
     canvas.setAttribute("aria-hidden", "true");
 
     const input = document.createElement("textarea");
-    input.className = "aide-ghostty-input";
+    input.className = "diffy-ghostty-input";
     input.autocapitalize = "off";
     input.autocomplete = "off";
     input.spellcheck = false;
@@ -887,7 +887,7 @@ export class GhosttyTerminalSurface {
     // The input's description: the cursor's line while the input itself has to stay empty.
     // Hidden, so browse mode reads the line once, in the output above.
     const accessibleLine = document.createElement("div");
-    accessibleLine.id = `aide-ghostty-line-${++accessibleLineIds}`;
+    accessibleLine.id = `diffy-ghostty-line-${++accessibleLineIds}`;
     accessibleLine.hidden = true;
     input.setAttribute("aria-describedby", accessibleLine.id);
     // Speaks a recalled command: the shell redraws the line after the screen reader has

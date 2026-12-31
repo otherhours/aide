@@ -2,16 +2,16 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@aide/client-runtime/environment";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { INCOGNITO_BROWSER_PROFILE_ID } from "@aide/contracts/browserProfile";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
+} from "@diffy/client-runtime/environment";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@diffy/contracts/browserProfile";
+import type { ScopedProjectRef, ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewSessionSnapshot } from "@diffy/contracts/preview";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 
-import { isWildcardHost } from "@aide/shared/hostClassification";
-import { normalizePreviewUrl } from "@aide/shared/preview";
+import { isWildcardHost } from "@diffy/shared/hostClassification";
+import { normalizePreviewUrl } from "@diffy/shared/preview";
 import {
   previewStateAtom,
   previewThreadRefsAtom,
@@ -42,7 +42,7 @@ import {
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@diffy/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "./sidebarProjectGrouping";
 import type { Project } from "./types";
 
@@ -174,7 +174,7 @@ export function migratePersistedBrowserHistoryState(persistedState: unknown): {
   return { byProjectKey: evictExcessProjects(byProjectKey) };
 }
 
-const BROWSER_HISTORY_STORAGE_KEY = "aide:browser-history:v1";
+const BROWSER_HISTORY_STORAGE_KEY = "diffy:browser-history:v1";
 
 const MAX_PERSISTED_THREAD_MAPPINGS = 100;
 const PENDING_MAX_PER_THREAD = 10;

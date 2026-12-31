@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 
 import {
@@ -11,7 +11,7 @@ import * as McpToolAccess from "../../McpToolAccess.ts";
 import { FeedbackToolkit } from "./tools.ts";
 
 export const layer = McpToolAccess.toLayer(FeedbackToolkit, {
-  aide_feedback: McpToolAccess.writes(
+  diffy_feedback: McpToolAccess.writes(
     (input) =>
       Effect.gen(function* () {
         const scope = yield* McpInvocationContext.McpInvocationContext;

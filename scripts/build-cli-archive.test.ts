@@ -13,7 +13,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { awaitCliNotarization, signMacArchiveContents } from "./build-cli-archive.ts";
 
 const signedEnv = {
-  AIDE_CLI_MAC_SIGN_IDENTITY: "Developer ID Application: Test (TEAM)",
+  DIFFY_CLI_MAC_SIGN_IDENTITY: "Developer ID Application: Test (TEAM)",
   APPLE_API_KEY: "/tmp/AuthKey_TEST.p8",
   APPLE_API_KEY_ID: "TEST",
   APPLE_API_ISSUER: "issuer",
@@ -66,11 +66,11 @@ const withStubs = <A, E, R>(
 const makeContent = Effect.fn("test.makeContent")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cli-notary-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-cli-notary-" });
   const contentDir = path.join(root, "content");
   yield* fs.makeDirectory(contentDir);
-  const executablePath = path.join(contentDir, "aide");
-  yield* fs.writeFileString(executablePath, "aide");
+  const executablePath = path.join(contentDir, "diffy");
+  yield* fs.writeFileString(executablePath, "diffy");
   return { root, contentDir, executablePath, submissionFile: path.join(root, "submission") };
 });
 
@@ -83,7 +83,7 @@ it.layer(NodeServices.layer)("build-cli-archive notarization", (it) => {
       const fs = yield* FileSystem.FileSystem;
       // Apple documents id and path for an unwaited submit; a pending status must not fail it.
       for (const submitted of [
-        '{"id":"new-id","message":"Successfully uploaded file","path":"aide.zip"}',
+        '{"id":"new-id","message":"Successfully uploaded file","path":"diffy.zip"}',
         '{"id":"new-id","status":"In Progress"}',
       ]) {
         const content = yield* makeContent();
@@ -171,7 +171,7 @@ it.layer(NodeServices.layer)("build-cli-archive notarization", (it) => {
         {
           name: "submission without credentials",
           wait: { exitCode: 0, stdout: '{"id":"sub","status":"Accepted"}' },
-          env: { AIDE_CLI_MAC_SIGN_IDENTITY: signedEnv.AIDE_CLI_MAC_SIGN_IDENTITY },
+          env: { DIFFY_CLI_MAC_SIGN_IDENTITY: signedEnv.DIFFY_CLI_MAC_SIGN_IDENTITY },
           error: "CliArchiveInputMissingError",
         },
         {

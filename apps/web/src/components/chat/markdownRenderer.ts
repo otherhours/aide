@@ -1,4 +1,4 @@
-import { sameDataIgnoring } from "@aide/client-runtime/state/same-data";
+import { sameDataIgnoring } from "@diffy/client-runtime/state/same-data";
 import type { Element, Nodes, Root } from "hast";
 import { toJsxRuntime, type Components } from "hast-util-to-jsx-runtime";
 import { urlAttributes } from "html-url-attributes";

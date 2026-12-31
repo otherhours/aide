@@ -1,9 +1,9 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestDetailView,
   PullRequestRef,
   PullRequestReferenceCandidate,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 import {
   debouncedPullRequestCompletionSearch,
   detectPullRequestComposerTrigger,
@@ -13,7 +13,7 @@ import {
   type PullRequestCompletion,
   type PullRequestCompletionSupport,
   type PullRequestComposerTrigger,
-} from "@aide/shared/pullRequestComposerTrigger";
+} from "@diffy/shared/pullRequestComposerTrigger";
 import { msg, useMessages } from "gt-react";
 import { CircleCheckIcon, CircleDotIcon } from "lucide-react";
 import { useId, useState, type Ref } from "react";

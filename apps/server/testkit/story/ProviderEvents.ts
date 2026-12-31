@@ -7,8 +7,8 @@ import {
   RuntimeRequestId,
   TurnItemId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2PendingBackgroundTask,
@@ -18,10 +18,10 @@ import type {
   OrchestrationV2RuntimeRequest,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
@@ -684,14 +684,14 @@ export const ProviderEvents = {
   streamEnded: (threadId: ThreadId) =>
     builder(threadId, "event stream ended", () => Effect.succeed({ events: [], end: "eof" })),
 
-  /** The event stream fails; `raisedByAide` marks a release aide started, not a dead process. */
+  /** The event stream fails; `raisedByDiffy` marks a release diffy started, not a dead process. */
   streamFailed: (
     threadId: ThreadId,
-    input: { readonly cause: string; readonly raisedByAide?: boolean },
+    input: { readonly cause: string; readonly raisedByDiffy?: boolean },
   ) =>
     builder(
       threadId,
-      `event stream failed (${input.raisedByAide === true ? "released by aide" : input.cause})`,
+      `event stream failed (${input.raisedByDiffy === true ? "released by diffy" : input.cause})`,
       (turn) =>
         Effect.succeed({
           events: [],
@@ -699,7 +699,7 @@ export const ProviderEvents = {
             driver: turn.driver,
             providerSessionId: turn.providerSessionId,
             cause: input.cause,
-            ...(input.raisedByAide === undefined ? {} : { raisedByAide: input.raisedByAide }),
+            ...(input.raisedByDiffy === undefined ? {} : { raisedByDiffy: input.raisedByDiffy }),
           }),
         }),
     ),

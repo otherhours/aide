@@ -5,20 +5,20 @@ import {
   providerInstanceName,
   readProviderConfigText,
   withProviderEnabled,
-} from "@aide/client-runtime/provider-instance-settings";
+} from "@diffy/client-runtime/provider-instance-settings";
 import {
   getProviderInstanceSummary,
   installedProviderVersion,
   providerStatusTone,
-} from "@aide/client-runtime/provider-status";
+} from "@diffy/client-runtime/provider-status";
 import {
   hasProviderCompatibilityWarning,
   providerVersionState,
-} from "@aide/client-runtime/provider-update";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceConfig } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { resolveProviderInstanceEnabled } from "@aide/contracts/settings";
+} from "@diffy/client-runtime/provider-update";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceConfig } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { resolveProviderInstanceEnabled } from "@diffy/contracts/settings";
 import { T, useGT } from "gt-react";
 import { CheckIcon, DownloadIcon, LayersIcon } from "lucide-react";
 

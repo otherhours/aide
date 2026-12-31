@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { SecretProviderId } from "@aide/contracts/secretReference";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
 
 import {
   editProviderEnvironmentVariable,

@@ -10,8 +10,8 @@ import type {
   PullRequestOverviewThread,
   PullRequestState,
   PullRequestThreadComment,
-} from "@aide/contracts/pullRequest";
-import type { ProviderCheck } from "@aide/source-control-core/server/PullRequestProvider";
+} from "@diffy/contracts/pullRequest";
+import type { ProviderCheck } from "@diffy/source-control-core/server/PullRequestProvider";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -390,7 +390,7 @@ export const toCommit = (commit: typeof Commit.Type, baseUrl: string): PullReque
   ],
 });
 
-/** Bitbucket's emoticon shortcuts for the reactions aide offers. */
+/** Bitbucket's emoticon shortcuts for the reactions diffy offers. */
 export const REACTION_EMOTICON: Readonly<Record<PullRequestReactionContent, string>> = {
   "thumbs-up": "thumbsup",
   "thumbs-down": "thumbsdown",

@@ -1,14 +1,14 @@
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { SourceControlProviderError } from "@aide/contracts/sourceControl";
-import { parseGitRemoteHost } from "@aide/source-control-core/shared/definition";
-import { repositoryPathFromRemoteUrl } from "@aide/source-control-core/server/SourceControlProvider";
-import { isScpLikeCloneUrl, withoutRemoteUrlCredentials } from "@aide/shared/cloneUrl";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
+import type { SourceControlProviderError } from "@diffy/contracts/sourceControl";
+import { parseGitRemoteHost } from "@diffy/source-control-core/shared/definition";
+import { repositoryPathFromRemoteUrl } from "@diffy/source-control-core/server/SourceControlProvider";
+import { isScpLikeCloneUrl, withoutRemoteUrlCredentials } from "@diffy/shared/cloneUrl";
 import {
   canonicalRepositoryPath,
   canonicalScpRepositoryPath,
   normalizeGitRemoteUrl,
-} from "@aide/shared/git";
-import { isSshRemoteUrl } from "@aide/shared/sourceControl";
+} from "@diffy/shared/git";
+import { isSshRemoteUrl } from "@diffy/shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -26,7 +26,7 @@ import * as ProcessRunner from "../processRunner.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { gitVersionAtLeast } from "../vcs/GitVcsDriverCore.ts";
 import { explicitBareRepositoryEnv, unsetInheritedRepositoryEnv } from "../vcs/VcsProcess.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 
 const DEFAULT_REPOSITORY_IDENTITY_CACHE_CAPACITY = 512;
 // Minute-by-minute sweeps need cached hits; clone, publish and PR discovery force refresh.
@@ -73,7 +73,7 @@ export class RepositoryIdentityResolver extends Context.Service<
       options?: { readonly refresh?: boolean },
     ) => Effect.Effect<RepositoryIdentity | null, RepositoryIdentityUnavailableError>;
   }
->()("aide/project/RepositoryIdentityResolver") {}
+>()("diffy/project/RepositoryIdentityResolver") {}
 
 // Local paths such as GitButler's gb-local=. would give unrelated repos the same identity.
 function isLocalRemoteUrl(url: string): boolean {

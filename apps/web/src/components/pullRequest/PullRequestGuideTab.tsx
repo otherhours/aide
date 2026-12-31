@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import type { PullRequestReviewGuideStop } from "@aide/contracts/pullRequestReviewGuide";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
+import type { PullRequestReviewGuideStop } from "@diffy/contracts/pullRequestReviewGuide";
 import { Link } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { ScrollTextIcon, TriangleAlertIcon } from "lucide-react";
@@ -89,7 +89,7 @@ export function PullRequestGuideTab({
   if (guide !== lastGuide) setLastGuide(guide);
   const tourShown = active && guide !== null;
   const reportTourShown = useEffectEvent(() => onTourShown?.());
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- tells the parent once the loaded guide tour is on screen, which data arrival can cause
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- tells the parent once the loaded guide tour is on screen, which data arrival can cause
   useEffect(() => {
     if (tourShown) reportTourShown();
   }, [tourShown]);

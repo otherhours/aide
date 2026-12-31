@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "holding the stash shortcut keeps the prompt saved",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
-    await aide.open();
+  async ({ diffy, app, screen, browser }) => {
+    await diffy.project("demo");
+    await diffy.open();
 
     const composer = screen.getByRole("textbox");
     await composer.fill("Save for later");

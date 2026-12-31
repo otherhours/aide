@@ -6,11 +6,11 @@ import {
   GuestMessageId,
   ProjectId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ComposerContextId } from "@aide/contracts/composerContext";
-import { OrchestratorMcpFailure, threadMoveMessageId } from "@aide/contracts/orchestratorMcp";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@diffy/contracts/baseSchemas";
+import { ComposerContextId } from "@diffy/contracts/composerContext";
+import { OrchestratorMcpFailure, threadMoveMessageId } from "@diffy/contracts/orchestratorMcp";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -95,7 +95,7 @@ const request = {
   modelSelection,
   runtimeMode: "full-access" as const,
   interactionMode: "default" as const,
-  linkOrigin: { sessionId: "session-laptop", label: "aide · Laptop" },
+  linkOrigin: { sessionId: "session-laptop", label: "diffy · Laptop" },
   messages: history,
   continuationPrompt: "Carry on from where you stopped on the laptop.",
 };
@@ -211,7 +211,7 @@ it.effect("an import writes the conversation as imported history, once", () =>
       const foreign = yield* imports
         .importThread({
           ...request,
-          linkOrigin: { sessionId: "session-other", label: "aide · Other" },
+          linkOrigin: { sessionId: "session-other", label: "diffy · Other" },
         })
         .pipe(Effect.flip);
       assert.equal(foreign._tag, "ThreadImportOtherLinkError");

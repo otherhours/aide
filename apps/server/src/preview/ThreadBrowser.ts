@@ -1,10 +1,10 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { PreviewError } from "@aide/contracts/preview";
-import { type BrowserLinkTarget, DEFAULT_BROWSER_LINK_TARGET } from "@aide/contracts/settings";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { PreviewError } from "@diffy/contracts/preview";
+import { type BrowserLinkTarget, DEFAULT_BROWSER_LINK_TARGET } from "@diffy/contracts/settings";
 import {
   CLIENT_SETTINGS_FILE_NAME,
   decodeClientSettingsJson,
-} from "@aide/shared/clientSettingsFile";
+} from "@diffy/shared/clientSettingsFile";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -28,7 +28,7 @@ export class ThreadBrowser extends Context.Service<
       readonly url: string;
     }) => Effect.Effect<BrowserLinkTarget, PreviewError>;
   }
->()("aide/preview/ThreadBrowser") {}
+>()("diffy/preview/ThreadBrowser") {}
 
 const make = Effect.gen(function* () {
   const previews = yield* PreviewManager.PreviewManager;

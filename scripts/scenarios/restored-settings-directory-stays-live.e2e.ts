@@ -3,8 +3,8 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 const decodeSettings = Schema.decodeSync(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
@@ -13,12 +13,12 @@ const decodeSettings = Schema.decodeSync(
 test(
   "Maintenance reflects edits to a symlinked settings file after restoring its directory",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("settings-restore");
-    const settingsPath = `${AIDE_HOME}/userdata/settings.json`;
-    const active = `${AIDE_HOME}/active-settings`;
-    const previous = `${AIDE_HOME}/old-settings`;
-    const restored = `${AIDE_HOME}/restored-settings`;
+  async ({ diffy, app, screen }) => {
+    await diffy.project("settings-restore");
+    const settingsPath = `${DIFFY_HOME}/userdata/settings.json`;
+    const active = `${DIFFY_HOME}/active-settings`;
+    const previous = `${DIFFY_HOME}/old-settings`;
+    const restored = `${DIFFY_HOME}/restored-settings`;
     const original = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -44,7 +44,7 @@ test(
       }),
     );
     try {
-      await aide.open("/settings/maintenance");
+      await diffy.open("/settings/maintenance");
       const days = screen.getByLabel("Delete old rotated logs in days");
       await days.scrollIntoView();
       await expect(days).toHaveValue("5");

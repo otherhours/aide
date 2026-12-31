@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@aide/contracts/orchestrationV2";
+import type { ProviderReplayTranscript } from "@diffy/contracts/orchestrationV2";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {
@@ -99,7 +99,7 @@ export function assertKiroSupervisedWriteOutput(
 
 /**
  * Full access keeps Kiro's Autopilot on, so Kiro skips its review of changes.
- * It still asks the client before the write, and aide answers that by policy
+ * It still asks the client before the write, and diffy answers that by policy
  * without involving the user.
  */
 export function assertKiroFullAccessWriteOutput(

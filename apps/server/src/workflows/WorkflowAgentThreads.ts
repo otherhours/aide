@@ -1,17 +1,17 @@
 // Agent steps as threads: a step's turn is an ordinary thread turn that was asked for a result.
-import { CommandId, MessageId, ProjectId, ThreadId, type RunId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings as ServerSettingsValues } from "@aide/contracts/settings";
+import { CommandId, MessageId, ProjectId, ThreadId, type RunId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { ServerSettings as ServerSettingsValues } from "@diffy/contracts/settings";
 import {
   SUBAGENT_RESULT_TURN_ITEM_TYPES,
   subagentResultForRun,
-} from "@aide/provider-core/server/subagentProjection";
-import { latestRootProviderFailure } from "@aide/shared/orchestrationV2ThreadError";
-import { replaceHiddenModel } from "@aide/shared/listedModels";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@aide/shared/usageLimits";
+} from "@diffy/provider-core/server/subagentProjection";
+import { latestRootProviderFailure } from "@diffy/shared/orchestrationV2ThreadError";
+import { replaceHiddenModel } from "@diffy/shared/listedModels";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@diffy/shared/usageLimits";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -41,7 +41,7 @@ import {
 } from "./WorkflowAgents.ts";
 import { noteReference } from "./runReferences.ts";
 import { type IssueAddress, linkedPullRequestReferences, WorkflowForge } from "./WorkflowForge.ts";
-import { withoutRoutineSpans } from "@aide/shared/observability";
+import { withoutRoutineSpans } from "@diffy/shared/observability";
 
 // A turn can run for hours. Each look is bounded so a wait that lost its event is asked again.
 const WAIT_SLICE = Duration.minutes(10);

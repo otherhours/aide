@@ -1,5 +1,5 @@
 import * as DateTime from "effect/DateTime";
-import type { EnvironmentId, NodeId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, NodeId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   canStopNativeSubagent,
   isOrchestrationV2WorkActive,
@@ -7,8 +7,8 @@ import {
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadShell,
   type OrchestrationV2TurnItemStatus,
-} from "@aide/contracts/orchestrationV2";
-import { copySorted } from "@aide/shared/Array";
+} from "@diffy/contracts/orchestrationV2";
+import { copySorted } from "@diffy/shared/Array";
 
 import { sideThreadKindOf } from "../sideThread.ts";
 import {

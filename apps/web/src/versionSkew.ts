@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerInstallation, ServerSelfUpdateCapability } from "@aide/contracts/environment";
-import type { ServerConfig } from "@aide/contracts/server";
-import type { ServerUpdateState } from "@aide/client-runtime/state/server";
-import { compareSemverVersions, parseSemver } from "@aide/shared/semver";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerInstallation, ServerSelfUpdateCapability } from "@diffy/contracts/environment";
+import type { ServerConfig } from "@diffy/contracts/server";
+import type { ServerUpdateState } from "@diffy/client-runtime/state/server";
+import { compareSemverVersions, parseSemver } from "@diffy/shared/semver";
 import * as Schema from "effect/Schema";
 import { mSource, msg } from "gt-react";
 
@@ -16,7 +16,7 @@ export interface VersionMismatch {
   readonly hint: string;
 }
 
-const VERSION_MISMATCH_DISMISSALS_STORAGE_KEY = "aide:version-mismatch-dismissals:v1";
+const VERSION_MISMATCH_DISMISSALS_STORAGE_KEY = "diffy:version-mismatch-dismissals:v1";
 
 const dismissedServerUpdateFailures = new WeakSet<ServerUpdateState>();
 
@@ -74,7 +74,7 @@ export function resolveVersionMismatch(
     clientVersion: normalizedClientVersion,
     serverVersion: normalizedServerVersion,
     hint: resolve(
-      msg("Version mismatch. Try syncing the client and server to the same aide version."),
+      msg("Version mismatch. Try syncing the client and server to the same diffy version."),
     ),
   };
 }
@@ -104,15 +104,15 @@ export function manualServerUpdateCommand(
 ): string {
   const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
   if (installation?.kind === "npm-global") {
-    return `npm install --global --prefix ${quote(installation.prefix)} aide@${targetVersion}`;
+    return `npm install --global --prefix ${quote(installation.prefix)} diffy@${targetVersion}`;
   }
-  if (installation?.kind === "aide-launcher") {
-    // An inherited AIDE_HOME would otherwise send the update to a home the launcher is not in.
+  if (installation?.kind === "diffy-launcher") {
+    // An inherited DIFFY_HOME would otherwise send the update to a home the launcher is not in.
     return `${quote(installation.launcher)} update --base-dir ${quote(installation.baseDir)} ${targetVersion}`;
   }
   const runner =
     installation?.kind === "pnpm-dlx" ? "pnpm dlx" : installation?.kind === "bunx" ? "bunx" : "npx";
-  return `${runner} aide@${targetVersion}`;
+  return `${runner} diffy@${targetVersion}`;
 }
 
 export function buildVersionMismatchDismissalKey(

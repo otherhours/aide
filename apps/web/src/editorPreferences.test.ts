@@ -1,5 +1,5 @@
-import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@diffy/contracts/auth";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { assert, beforeEach, expect, it, vi } from "vite-plus/test";

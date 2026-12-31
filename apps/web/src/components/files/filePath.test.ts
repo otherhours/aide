@@ -4,17 +4,17 @@ import { fileBreadcrumbChildren, fileBreadcrumbs, joinHostPath } from "./filePat
 
 describe("fileBreadcrumbs", () => {
   it("starts host paths outside the workspace at the filesystem root", () => {
-    expect(fileBreadcrumbs("aide", "/tmp/aide-cleanup/report.md")).toEqual([
+    expect(fileBreadcrumbs("diffy", "/tmp/diffy-cleanup/report.md")).toEqual([
       { label: "tmp", path: "/tmp", kind: "directory" },
-      { label: "aide-cleanup", path: "/tmp/aide-cleanup", kind: "directory" },
-      { label: "report.md", path: "/tmp/aide-cleanup/report.md", kind: "file" },
+      { label: "diffy-cleanup", path: "/tmp/diffy-cleanup", kind: "directory" },
+      { label: "report.md", path: "/tmp/diffy-cleanup/report.md", kind: "file" },
     ]);
-    expect(fileBreadcrumbs("aide", "C:\\Temp\\report.md")).toEqual([
+    expect(fileBreadcrumbs("diffy", "C:\\Temp\\report.md")).toEqual([
       { label: "C:", path: "C:\\", kind: "directory" },
       { label: "Temp", path: "C:\\Temp", kind: "directory" },
       { label: "report.md", path: "C:\\Temp\\report.md", kind: "file" },
     ]);
-    expect(fileBreadcrumbs("aide", "\\\\server\\share\\report.md").map((c) => c.path)).toEqual([
+    expect(fileBreadcrumbs("diffy", "\\\\server\\share\\report.md").map((c) => c.path)).toEqual([
       "\\\\server",
       "\\\\server\\share",
       "\\\\server\\share\\report.md",

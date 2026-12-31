@@ -3,23 +3,23 @@ import type {
   ReviewCommentContextRecord,
   TerminalContextRecord,
   ThreadContextRecord,
-} from "@aide/contracts/composerContext";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import type { UserInputQuestion } from "@aide/contracts/providerRuntime";
+} from "@diffy/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@diffy/contracts/ipc";
+import type { UserInputQuestion } from "@diffy/contracts/providerRuntime";
 import {
   projectComposerContextForProvider,
   replaceComposerContextReferences,
-} from "@aide/shared/composerContextReferences";
-import { formatThreadLink } from "@aide/shared/threadLinks";
+} from "@diffy/shared/composerContextReferences";
+import { formatThreadLink } from "@diffy/shared/threadLinks";
 import {
   buildPendingUserInputAnswers,
   normalizeSelectedOptionValues,
   resolvePendingUserInputAnswer,
   type PendingUserInputAnswer,
   type PendingUserInputDraftAnswer,
-} from "@aide/client-runtime/state/pending-user-input";
+} from "@diffy/client-runtime/state/pending-user-input";
 
-import { collectInlineContextIds } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@diffy/client-runtime/composer-editor/inline-context-references";
 import {
   previewAnnotationContextRecord,
   reviewCommentContextRecord,

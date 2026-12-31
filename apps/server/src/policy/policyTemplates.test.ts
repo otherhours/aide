@@ -3,7 +3,7 @@ import {
   WINDOWS_POLICY_GROUPS,
   WINDOWS_POLICY_LISTS,
   WINDOWS_POLICY_VALUES,
-} from "@aide/shared/managedPolicyFile";
+} from "@diffy/shared/managedPolicyFile";
 
 import { windowsAdmx } from "./policyTemplates.ts";
 
@@ -13,7 +13,7 @@ it("gives every registry value the Windows reader accepts a Group Policy control
     assert.include(admx, `valueName="${name}"`);
   }
   for (const key of Object.keys(WINDOWS_POLICY_LISTS)) {
-    assert.include(admx, `key="SOFTWARE\\Policies\\AideTools\\AideCode\\${key}"`);
+    assert.include(admx, `key="SOFTWARE\\Policies\\DiffyTools\\DiffyCode\\${key}"`);
   }
   for (const name of Object.keys(WINDOWS_POLICY_GROUPS)) {
     assert.include(admx, `valueName="${name}"`);

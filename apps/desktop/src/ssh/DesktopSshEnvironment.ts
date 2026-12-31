@@ -3,12 +3,12 @@ import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
   DesktopSshEnvironmentEnsureOptions,
-} from "@aide/contracts/ipc";
-import { CLI_RELEASE_BASE_URL_ENV } from "@aide/shared/cliRelease";
-import * as NetService from "@aide/shared/Net";
-import * as SshAuth from "@aide/ssh/auth";
-import { resolveSshTarget } from "@aide/ssh/command";
-import { discoverSshHosts } from "@aide/ssh/config";
+} from "@diffy/contracts/ipc";
+import { CLI_RELEASE_BASE_URL_ENV } from "@diffy/shared/cliRelease";
+import * as NetService from "@diffy/shared/Net";
+import * as SshAuth from "@diffy/ssh/auth";
+import { resolveSshTarget } from "@diffy/ssh/command";
+import { discoverSshHosts } from "@diffy/ssh/config";
 import {
   SshCommandError,
   SshHostDiscoveryError,
@@ -17,8 +17,8 @@ import {
   SshPairingError,
   SshPasswordPromptError,
   SshReadinessError,
-} from "@aide/ssh/errors";
-import * as SshTunnel from "@aide/ssh/tunnel";
+} from "@diffy/ssh/errors";
+import * as SshTunnel from "@diffy/ssh/tunnel";
 import * as Context from "effect/Context";
 import type * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -76,18 +76,18 @@ export class DesktopSshEnvironment extends Context.Service<
     ) => Effect.Effect<void, DesktopSshEnvironmentOperationError>;
     readonly closeAllTunnels: Effect.Effect<void>;
   }
->()("@aide/desktop/ssh/DesktopSshEnvironment") {}
+>()("@diffy/desktop/ssh/DesktopSshEnvironment") {}
 
 export interface DesktopSshEnvironmentLayerOptions {
-  readonly resolveCliRunner?: Effect.Effect<SshTunnel.RemoteAideRunnerOptions>;
+  readonly resolveCliRunner?: Effect.Effect<SshTunnel.RemoteDiffyRunnerOptions>;
   readonly resolveLauncherId?: Effect.Effect<string | null>;
 }
 
 export const resolveDesktopSshCliRunner = (
   environment: DesktopEnvironment.DesktopEnvironment["Service"],
   env: NodeJS.ProcessEnv,
-): SshTunnel.RemoteAideRunnerOptions => {
-  const devRemoteEntryPath = Option.getOrUndefined(environment.devRemoteAideServerEntryPath);
+): SshTunnel.RemoteDiffyRunnerOptions => {
+  const devRemoteEntryPath = Option.getOrUndefined(environment.devRemoteDiffyServerEntryPath);
   if (environment.isDevelopment && devRemoteEntryPath !== undefined) {
     return {
       nodeScriptPath: devRemoteEntryPath,
@@ -151,7 +151,7 @@ function toSshPasswordPromptError(
       break;
     case "DesktopSshPromptWindowUnavailableError":
     case "DesktopSshPromptPresentationError":
-      message = "aide window is not available for SSH authentication.";
+      message = "diffy window is not available for SSH authentication.";
       break;
     case "DesktopSshPromptTimedOutError":
       message = `SSH authentication timed out for ${cause.destination}.`;

@@ -1,10 +1,10 @@
-import { managedCapabilityDenial, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
+import { managedCapabilityDenial, type ManagedPolicySummary } from "@diffy/contracts/managedPolicy";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@diffy/contracts/server";
 import {
   resolveProjectProviderInstanceEnabled,
   type ServerSettings,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 
 import { getOnboardingProviderState } from "./providerReadiness.logic";
 
@@ -117,7 +117,7 @@ export function groupWelcomeAgents(
   };
 }
 
-/** A CLI the server knows is too old or otherwise broken for aide; Settings updates it. */
+/** A CLI the server knows is too old or otherwise broken for diffy; Settings updates it. */
 export function isBrokenVersion(provider: ServerProvider) {
   return provider.installed && provider.compatibilityAdvisory?.status === "broken";
 }

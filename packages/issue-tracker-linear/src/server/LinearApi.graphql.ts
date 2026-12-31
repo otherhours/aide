@@ -190,7 +190,7 @@ export const Organization = Schema.Struct({
 export interface Organization extends Schema.Struct.Type<typeof Organization.fields> {}
 
 /** A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent. */
-export const AideViewerTeamsNodesTeam = Schema.Struct({
+export const DiffyViewerTeamsNodesTeam = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs. */
@@ -198,15 +198,15 @@ export const AideViewerTeamsNodesTeam = Schema.Struct({
   /** The team's name. */
   name: Schema.String
 })
-export interface AideViewerTeamsNodesTeam extends Schema.Struct.Type<typeof AideViewerTeamsNodesTeam.fields> {}
+export interface DiffyViewerTeamsNodesTeam extends Schema.Struct.Type<typeof DiffyViewerTeamsNodesTeam.fields> {}
 
-export const AideViewerTeamsTeamConnection = Schema.Struct({
-  nodes: Schema.Array(AideViewerTeamsNodesTeam)
+export const DiffyViewerTeamsTeamConnection = Schema.Struct({
+  nodes: Schema.Array(DiffyViewerTeamsNodesTeam)
 })
-export interface AideViewerTeamsTeamConnection extends Schema.Struct.Type<typeof AideViewerTeamsTeamConnection.fields> {}
+export interface DiffyViewerTeamsTeamConnection extends Schema.Struct.Type<typeof DiffyViewerTeamsTeamConnection.fields> {}
 
-/** `query AideViewer` */
-export const AideViewer = GraphQL.query("AideViewer", {
+/** `query DiffyViewer` */
+export const DiffyViewer = GraphQL.query("DiffyViewer", {
   document: {
     variables: [],
     selections: [
@@ -224,12 +224,12 @@ export const AideViewer = GraphQL.query("AideViewer", {
     /** The authenticated user's workspace. */
     organization: Organization,
     /** All teams whose issues the user can access. This includes public teams and private teams the user is a member of. This may differ from `administrableTeams`, which returns teams whose settings the user can change but whose issues they don't necessarily have access to. */
-    teams: AideViewerTeamsTeamConnection
+    teams: DiffyViewerTeamsTeamConnection
   })
 })
-export declare namespace AideViewer {
-  export type Variables = typeof AideViewer.variables.Type
-  export type Result = typeof AideViewer.result.Type
+export declare namespace DiffyViewer {
+  export type Variables = typeof DiffyViewer.variables.Type
+  export type Result = typeof DiffyViewer.result.Type
 }
 
 export const IssueConnection = Schema.Struct({
@@ -238,8 +238,8 @@ export const IssueConnection = Schema.Struct({
 })
 export interface IssueConnection extends Schema.Struct.Type<typeof IssueConnection.fields> {}
 
-/** `query AideIssues` */
-export const AideIssues = GraphQL.query("AideIssues", {
+/** `query DiffyIssues` */
+export const DiffyIssues = GraphQL.query("DiffyIssues", {
   document: {
     variables: [
       { name: "first", body: "Int!" },
@@ -270,9 +270,9 @@ export const AideIssues = GraphQL.query("AideIssues", {
     issues: IssueConnection
   })
 })
-export declare namespace AideIssues {
-  export type Variables = typeof AideIssues.variables.Type
-  export type Result = typeof AideIssues.result.Type
+export declare namespace DiffyIssues {
+  export type Variables = typeof DiffyIssues.variables.Type
+  export type Result = typeof DiffyIssues.result.Type
 }
 
 export const TeamStatesWorkflowStateConnection = Schema.Struct({
@@ -348,7 +348,7 @@ export const IssueHistoryConnection = Schema.Struct({
 export interface IssueHistoryConnection extends Schema.Struct.Type<typeof IssueHistoryConnection.fields> {}
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const AideIssueIssueIssue = Schema.Struct({
+export const DiffyIssueIssueIssue = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** Issue's human readable identifier (e.g. ENG-123). */
@@ -395,10 +395,10 @@ export const AideIssueIssueIssue = Schema.Struct({
   /** History entries associated with the issue. */
   history: IssueHistoryConnection
 })
-export interface AideIssueIssueIssue extends Schema.Struct.Type<typeof AideIssueIssueIssue.fields> {}
+export interface DiffyIssueIssueIssue extends Schema.Struct.Type<typeof DiffyIssueIssueIssue.fields> {}
 
-/** `query AideIssue` */
-export const AideIssue = GraphQL.query("AideIssue", {
+/** `query DiffyIssue` */
+export const DiffyIssue = GraphQL.query("DiffyIssue", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -424,23 +424,23 @@ export const AideIssue = GraphQL.query("AideIssue", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: AideIssueIssueIssue
+    issue: DiffyIssueIssueIssue
   })
 })
-export declare namespace AideIssue {
-  export type Variables = typeof AideIssue.variables.Type
-  export type Result = typeof AideIssue.result.Type
+export declare namespace DiffyIssue {
+  export type Variables = typeof DiffyIssue.variables.Type
+  export type Result = typeof DiffyIssue.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const AideCommentsIssueIssue = Schema.Struct({
+export const DiffyCommentsIssueIssue = Schema.Struct({
   /** Comments associated with the issue, including inline comments on the issue's description. */
   comments: CommentConnection
 })
-export interface AideCommentsIssueIssue extends Schema.Struct.Type<typeof AideCommentsIssueIssue.fields> {}
+export interface DiffyCommentsIssueIssue extends Schema.Struct.Type<typeof DiffyCommentsIssueIssue.fields> {}
 
-/** `query AideComments` */
-export const AideComments = GraphQL.query("AideComments", {
+/** `query DiffyComments` */
+export const DiffyComments = GraphQL.query("DiffyComments", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -465,12 +465,12 @@ export const AideComments = GraphQL.query("AideComments", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: AideCommentsIssueIssue
+    issue: DiffyCommentsIssueIssue
   })
 })
-export declare namespace AideComments {
-  export type Variables = typeof AideComments.variables.Type
-  export type Result = typeof AideComments.result.Type
+export declare namespace DiffyComments {
+  export type Variables = typeof DiffyComments.variables.Type
+  export type Result = typeof DiffyComments.result.Type
 }
 
 export const NodesStatesWorkflowStateConnection = Schema.Struct({
@@ -516,7 +516,7 @@ export const TemplateConnection = Schema.Struct({
 export interface TemplateConnection extends Schema.Struct.Type<typeof TemplateConnection.fields> {}
 
 /** A team is the primary organizational unit in Linear. Issues belong to teams, and each team has its own workflow states, cycles, labels, and settings. Teams can be public (visible to all workspace members), private (visible only to team members), or restricted (visible only within an enclosing private-team boundary). Teams can also have sub-teams that inherit settings from their parent. */
-export const AideTeamTeamsNodesTeam = Schema.Struct({
+export const DiffyTeamTeamsNodesTeam = Schema.Struct({
   /** The unique identifier of the entity. */
   id: Shared.ID,
   /** The team's unique key, used as a prefix in issue identifiers (e.g., 'ENG' in 'ENG-123') and in URLs. */
@@ -532,15 +532,15 @@ export const AideTeamTeamsNodesTeam = Schema.Struct({
   /** Templates associated with the team. */
   templates: TemplateConnection
 })
-export interface AideTeamTeamsNodesTeam extends Schema.Struct.Type<typeof AideTeamTeamsNodesTeam.fields> {}
+export interface DiffyTeamTeamsNodesTeam extends Schema.Struct.Type<typeof DiffyTeamTeamsNodesTeam.fields> {}
 
-export const AideTeamTeamsTeamConnection = Schema.Struct({
-  nodes: Schema.Array(AideTeamTeamsNodesTeam)
+export const DiffyTeamTeamsTeamConnection = Schema.Struct({
+  nodes: Schema.Array(DiffyTeamTeamsNodesTeam)
 })
-export interface AideTeamTeamsTeamConnection extends Schema.Struct.Type<typeof AideTeamTeamsTeamConnection.fields> {}
+export interface DiffyTeamTeamsTeamConnection extends Schema.Struct.Type<typeof DiffyTeamTeamsTeamConnection.fields> {}
 
-/** `query AideTeam` */
-export const AideTeam = GraphQL.query("AideTeam", {
+/** `query DiffyTeam` */
+export const DiffyTeam = GraphQL.query("DiffyTeam", {
   document: {
     variables: [
       { name: "key", body: "String!" }
@@ -562,14 +562,14 @@ export const AideTeam = GraphQL.query("AideTeam", {
   },
   result: Schema.Struct({
     /** All teams whose issues the user can access. This includes public teams and private teams the user is a member of. This may differ from `administrableTeams`, which returns teams whose settings the user can change but whose issues they don't necessarily have access to. */
-    teams: AideTeamTeamsTeamConnection,
+    teams: DiffyTeamTeamsTeamConnection,
     /** All issue labels. Returns a paginated list of labels visible to the authenticated user, including both workspace-level and team-scoped labels. */
     issueLabels: NodesLabelsIssueLabelConnection
   })
 })
-export declare namespace AideTeam {
-  export type Variables = typeof AideTeam.variables.Type
-  export type Result = typeof AideTeam.result.Type
+export declare namespace DiffyTeam {
+  export type Variables = typeof DiffyTeam.variables.Type
+  export type Result = typeof DiffyTeam.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
@@ -590,8 +590,8 @@ export const IssueCreateIssuePayload = Schema.Struct({
 })
 export interface IssueCreateIssuePayload extends Schema.Struct.Type<typeof IssueCreateIssuePayload.fields> {}
 
-/** `mutation AideIssueCreate` */
-export const AideIssueCreate = GraphQL.mutation("AideIssueCreate", {
+/** `mutation DiffyIssueCreate` */
+export const DiffyIssueCreate = GraphQL.mutation("DiffyIssueCreate", {
   document: {
     variables: [
       { name: "input", body: "IssueCreateInput!" }
@@ -609,9 +609,9 @@ export const AideIssueCreate = GraphQL.mutation("AideIssueCreate", {
     issueCreate: IssueCreateIssuePayload
   })
 })
-export declare namespace AideIssueCreate {
-  export type Variables = typeof AideIssueCreate.variables.Type
-  export type Result = typeof AideIssueCreate.result.Type
+export declare namespace DiffyIssueCreate {
+  export type Variables = typeof DiffyIssueCreate.variables.Type
+  export type Result = typeof DiffyIssueCreate.result.Type
 }
 
 /** The result of an issue mutation, containing the created or updated issue and a success indicator. */
@@ -621,8 +621,8 @@ export const IssueUpdateIssuePayload = Schema.Struct({
 })
 export interface IssueUpdateIssuePayload extends Schema.Struct.Type<typeof IssueUpdateIssuePayload.fields> {}
 
-/** `mutation AideIssueUpdate` */
-export const AideIssueUpdate = GraphQL.mutation("AideIssueUpdate", {
+/** `mutation DiffyIssueUpdate` */
+export const DiffyIssueUpdate = GraphQL.mutation("DiffyIssueUpdate", {
   document: {
     variables: [
       { name: "id", body: "String!" },
@@ -642,9 +642,9 @@ export const AideIssueUpdate = GraphQL.mutation("AideIssueUpdate", {
     issueUpdate: IssueUpdateIssuePayload
   })
 })
-export declare namespace AideIssueUpdate {
-  export type Variables = typeof AideIssueUpdate.variables.Type
-  export type Result = typeof AideIssueUpdate.result.Type
+export declare namespace DiffyIssueUpdate {
+  export type Variables = typeof DiffyIssueUpdate.variables.Type
+  export type Result = typeof DiffyIssueUpdate.result.Type
 }
 
 /** The result of a comment mutation. */
@@ -654,8 +654,8 @@ export const CommentPayload = Schema.Struct({
 })
 export interface CommentPayload extends Schema.Struct.Type<typeof CommentPayload.fields> {}
 
-/** `mutation AideCommentCreate` */
-export const AideCommentCreate = GraphQL.mutation("AideCommentCreate", {
+/** `mutation DiffyCommentCreate` */
+export const DiffyCommentCreate = GraphQL.mutation("DiffyCommentCreate", {
   document: {
     variables: [
       { name: "input", body: "CommentCreateInput!" }
@@ -673,9 +673,9 @@ export const AideCommentCreate = GraphQL.mutation("AideCommentCreate", {
     commentCreate: CommentPayload
   })
 })
-export declare namespace AideCommentCreate {
-  export type Variables = typeof AideCommentCreate.variables.Type
-  export type Result = typeof AideCommentCreate.result.Type
+export declare namespace DiffyCommentCreate {
+  export type Variables = typeof DiffyCommentCreate.variables.Type
+  export type Result = typeof DiffyCommentCreate.result.Type
 }
 
 /** The result of a reaction mutation. */
@@ -685,8 +685,8 @@ export const ReactionPayload = Schema.Struct({
 })
 export interface ReactionPayload extends Schema.Struct.Type<typeof ReactionPayload.fields> {}
 
-/** `mutation AideReactionCreate` */
-export const AideReactionCreate = GraphQL.mutation("AideReactionCreate", {
+/** `mutation DiffyReactionCreate` */
+export const DiffyReactionCreate = GraphQL.mutation("DiffyReactionCreate", {
   document: {
     variables: [
       { name: "input", body: "ReactionCreateInput!" }
@@ -704,9 +704,9 @@ export const AideReactionCreate = GraphQL.mutation("AideReactionCreate", {
     reactionCreate: ReactionPayload
   })
 })
-export declare namespace AideReactionCreate {
-  export type Variables = typeof AideReactionCreate.variables.Type
-  export type Result = typeof AideReactionCreate.result.Type
+export declare namespace DiffyReactionCreate {
+  export type Variables = typeof DiffyReactionCreate.variables.Type
+  export type Result = typeof DiffyReactionCreate.result.Type
 }
 
 /** A generic payload return from entity deletion mutations. */
@@ -716,8 +716,8 @@ export const DeletePayload = Schema.Struct({
 })
 export interface DeletePayload extends Schema.Struct.Type<typeof DeletePayload.fields> {}
 
-/** `mutation AideReactionDelete` */
-export const AideReactionDelete = GraphQL.mutation("AideReactionDelete", {
+/** `mutation DiffyReactionDelete` */
+export const DiffyReactionDelete = GraphQL.mutation("DiffyReactionDelete", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -735,20 +735,20 @@ export const AideReactionDelete = GraphQL.mutation("AideReactionDelete", {
     reactionDelete: DeletePayload
   })
 })
-export declare namespace AideReactionDelete {
-  export type Variables = typeof AideReactionDelete.variables.Type
-  export type Result = typeof AideReactionDelete.result.Type
+export declare namespace DiffyReactionDelete {
+  export type Variables = typeof DiffyReactionDelete.variables.Type
+  export type Result = typeof DiffyReactionDelete.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
-export const AideIssueReactionsIssueIssue = Schema.Struct({
+export const DiffyIssueReactionsIssueIssue = Schema.Struct({
   /** Reactions associated with the issue. */
   reactions: Schema.Array(LinearReaction)
 })
-export interface AideIssueReactionsIssueIssue extends Schema.Struct.Type<typeof AideIssueReactionsIssueIssue.fields> {}
+export interface DiffyIssueReactionsIssueIssue extends Schema.Struct.Type<typeof DiffyIssueReactionsIssueIssue.fields> {}
 
-/** `query AideIssueReactions` */
-export const AideIssueReactions = GraphQL.query("AideIssueReactions", {
+/** `query DiffyIssueReactions` */
+export const DiffyIssueReactions = GraphQL.query("DiffyIssueReactions", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -766,12 +766,12 @@ export const AideIssueReactions = GraphQL.query("AideIssueReactions", {
   },
   result: Schema.Struct({
     /** One specific issue, looked up by its unique identifier. */
-    issue: AideIssueReactionsIssueIssue
+    issue: DiffyIssueReactionsIssueIssue
   })
 })
-export declare namespace AideIssueReactions {
-  export type Variables = typeof AideIssueReactions.variables.Type
-  export type Result = typeof AideIssueReactions.result.Type
+export declare namespace DiffyIssueReactions {
+  export type Variables = typeof DiffyIssueReactions.variables.Type
+  export type Result = typeof DiffyIssueReactions.result.Type
 }
 
 /** An issue is the core work item in Linear. Issues belong to a team, have a workflow status, can be assigned to users, carry a priority level, and can be organized into projects and cycles. Issues support sub-issues (parent-child hierarchy up to 10 levels deep), labels, due dates, estimates, and SLA tracking. They can also be linked to other issues via relations, attached to releases, and tracked through their full history of changes. */
@@ -790,8 +790,8 @@ export const Comment = Schema.Struct({
 })
 export interface Comment extends Schema.Struct.Type<typeof Comment.fields> {}
 
-/** `query AideCommentReactions` */
-export const AideCommentReactions = GraphQL.query("AideCommentReactions", {
+/** `query DiffyCommentReactions` */
+export const DiffyCommentReactions = GraphQL.query("DiffyCommentReactions", {
   document: {
     variables: [
       { name: "id", body: "String!" }
@@ -812,10 +812,10 @@ export const AideCommentReactions = GraphQL.query("AideCommentReactions", {
     comment: Comment
   })
 })
-export declare namespace AideCommentReactions {
-  export type Variables = typeof AideCommentReactions.variables.Type
-  export type Result = typeof AideCommentReactions.result.Type
+export declare namespace DiffyCommentReactions {
+  export type Variables = typeof DiffyCommentReactions.variables.Type
+  export type Result = typeof DiffyCommentReactions.result.Type
 }
 
 /** Every operation in LinearApi.graphql. */
-export const LinearApiGraphQLGroup = GraphQLGroup.make(AideViewer, AideIssues, AideIssue, AideComments, AideTeam, AideIssueCreate, AideIssueUpdate, AideCommentCreate, AideReactionCreate, AideReactionDelete, AideIssueReactions, AideCommentReactions)
+export const LinearApiGraphQLGroup = GraphQLGroup.make(DiffyViewer, DiffyIssues, DiffyIssue, DiffyComments, DiffyTeam, DiffyIssueCreate, DiffyIssueUpdate, DiffyCommentCreate, DiffyReactionCreate, DiffyReactionDelete, DiffyIssueReactions, DiffyCommentReactions)

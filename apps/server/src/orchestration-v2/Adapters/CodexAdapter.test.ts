@@ -2,7 +2,7 @@ import * as Path from "effect/Path";
 import * as CodexSampleUsage from "../../usage/CodexSampleUsage.ts";
 import { ServerConfig } from "../../config.ts";
 import * as ServerSettings from "../../serverSettings.ts";
-import { historyResponseItems } from "@aide/provider-core/server/handoffBudget";
+import { historyResponseItems } from "@diffy/provider-core/server/handoffBudget";
 import { recordCodexSteers } from "./CodexSteerReceipts.ts";
 import {
   makeProviderTextDeltaCoalescer,
@@ -21,18 +21,18 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderTurn,
   OrchestrationV2RuntimeRequest,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderApprovalDecision } from "@aide/contracts/providerPolicy";
-import { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ServerProviderModel } from "@aide/contracts/server";
-import { CodexSettings, ServerSettingsError } from "@aide/contracts/settings";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ProviderApprovalDecision } from "@diffy/contracts/providerPolicy";
+import { ProviderSetupError } from "@diffy/contracts/providerSetup";
+import type { ServerProviderModel } from "@diffy/contracts/server";
+import { CodexSettings, ServerSettingsError } from "@diffy/contracts/settings";
 import { assert, describe, it } from "@effect/vitest";
 import * as CodexError from "effect-codex-app-server/errors";
 import * as CodexSchema from "effect-codex-app-server/schema";
@@ -54,19 +54,19 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { PROMPT_SUGGESTION_INSTRUCTION } from "@aide/provider-core/server/promptSuggestion";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as AdapterHarness from "@diffy/provider-testing/adapterHarness";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderEventLoggers from "@diffy/provider-core/server/ProviderEventLoggers";
+import { PROMPT_SUGGESTION_INSTRUCTION } from "@diffy/provider-core/server/promptSuggestion";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import {
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@aide/shared/assistantCitations";
-import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@aide/shared/mcpApp";
+} from "@diffy/shared/assistantCitations";
+import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@diffy/shared/mcpApp";
 
 import { resolveAttachmentPath, resolveAttachmentPathById } from "../../attachmentStore.ts";
 import { agentTools } from "../../mcp/resolveAgentTools.ts";
@@ -238,8 +238,8 @@ describe("CodexAdapter assistant message streaming", () => {
 
 describe("CodexAdapter runtime policy", () => {
   it.effect.each([false, true])(
-    "selects native collaboration modes without prompt overrides with hasAideMcp=%s",
-    (hasAideMcp) =>
+    "selects native collaboration modes without prompt overrides with hasDiffyMcp=%s",
+    (hasDiffyMcp) =>
       Effect.gen(function* () {
         for (const interactionMode of ["plan", "default"] as const) {
           for (const reasoningEffort of [undefined, "high"] as const) {
@@ -254,7 +254,7 @@ describe("CodexAdapter runtime policy", () => {
                   ? {}
                   : { options: [{ id: "reasoningEffort", value: reasoningEffort }] }),
               },
-              ...(hasAideMcp === undefined ? {} : { hasAideMcp }),
+              ...(hasDiffyMcp === undefined ? {} : { hasDiffyMcp }),
             });
 
             assert.deepEqual(params.collaborationMode, {
@@ -267,13 +267,13 @@ describe("CodexAdapter runtime policy", () => {
             assert.equal(params.effort, reasoningEffort);
             // Some Responses providers reject `detailed`; `auto` is the most detailed a model supports.
             assert.equal(params.summary, "auto");
-            assert.equal(params.additionalContext !== undefined, hasAideMcp === true);
+            assert.equal(params.additionalContext !== undefined, hasDiffyMcp === true);
           }
         }
       }),
   );
 
-  it.effect("derives concrete Codex turn policies from every aide runtime mode", () =>
+  it.effect("derives concrete Codex turn policies from every diffy runtime mode", () =>
     Effect.gen(function* () {
       const build = (
         runtimeMode: "approval-required" | "auto-accept-edits" | "auto" | "full-access",
@@ -332,7 +332,7 @@ describe("CodexAdapter runtime policy", () => {
           codexInput: [{ type: "text", text: "test" }],
           runtimePolicy: { runtimeMode, interactionMode: "default", cwd: "/work/app", workspace },
           modelSelection: { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5.4" },
-          hasAideMcp: false,
+          hasDiffyMcp: false,
         });
 
       const autoAcceptEdits = yield* build("auto-accept-edits");
@@ -342,12 +342,12 @@ describe("CodexAdapter runtime policy", () => {
       });
       assert.deepEqual((yield* build("approval-required")).sandboxPolicy, { type: "readOnly" });
       assert.deepEqual((yield* build("full-access")).sandboxPolicy, { type: "dangerFullAccess" });
-      // The folder list reaches the model without aide's MCP tools.
+      // The folder list reaches the model without diffy's MCP tools.
       assert.deepEqual(Object.keys(autoAcceptEdits.additionalContext ?? {}), [
-        "aide_code_workspace",
+        "diffy_code_workspace",
       ]);
       assert.include(
-        autoAcceptEdits.additionalContext?.["aide_code_workspace"]?.value,
+        autoAcceptEdits.additionalContext?.["diffy_code_workspace"]?.value,
         "- api (Git repository): /work/api",
       );
     }),
@@ -368,19 +368,19 @@ describe("CodexAdapter runtime policy", () => {
       assert.deepEqual(alone.additionalContext, {
         "mcp_app_todos_list_todos_item-1": { kind: "untrusted", value: "Filtered to overdue" },
       });
-      const withAide = yield* CodexAdapter.buildCodexTurnStartParams({
+      const withDiffy = yield* CodexAdapter.buildCodexTurnStartParams({
         nativeThreadId: "native-app-context",
         codexInput: [{ type: "text", text: "what's on my list?" }],
         runtimePolicy: policy,
         modelSelection,
-        hasAideMcp: true,
+        hasDiffyMcp: true,
         appContext,
       });
-      assert.deepEqual(withAide.additionalContext?.["mcp_app_todos_list_todos_item-1"], {
+      assert.deepEqual(withDiffy.additionalContext?.["mcp_app_todos_list_todos_item-1"], {
         kind: "untrusted",
         value: "Filtered to overdue",
       });
-      assert.isDefined(withAide.additionalContext?.["aide_code_runtime"]);
+      assert.isDefined(withDiffy.additionalContext?.["diffy_code_runtime"]);
     }),
   );
 });
@@ -420,7 +420,7 @@ describe("CodexAdapter native protocol logging", () => {
             payload: {
               id: requestId,
               method: "thread/start",
-              params: { config: { "shell_environment_policy.set.AIDE_THREAD_ID": appThreadId } },
+              params: { config: { "shell_environment_policy.set.DIFFY_THREAD_ID": appThreadId } },
             },
           });
           yield* protocolLogger({
@@ -667,11 +667,11 @@ const CODEX_TEST_RUNTIME_POLICY = ProviderAdapter.ProviderAdapterRuntimePolicy.m
   interactionMode: "default",
   cwd: "/workspace",
 });
-const AIDE_THREAD_ENV_KEY = "shell_environment_policy.set.AIDE_THREAD_ID";
+const DIFFY_THREAD_ENV_KEY = "shell_environment_policy.set.DIFFY_THREAD_ID";
 const threadEnvOf = (params: unknown) =>
   Predicate.hasProperty(params, "config") &&
-  Predicate.hasProperty(params.config, AIDE_THREAD_ENV_KEY)
-    ? params.config[AIDE_THREAD_ENV_KEY]
+  Predicate.hasProperty(params.config, DIFFY_THREAD_ENV_KEY)
+    ? params.config[DIFFY_THREAD_ENV_KEY]
     : undefined;
 
 const makeSourceTurn = (input: {
@@ -885,7 +885,7 @@ describe("CodexAdapter session lifecycle & initialize", () => {
         scenario: "broken-version",
         ensureThread: false,
         client: {
-          userAgent: "aide/0.144.3 (Mac OS 15.5.0; x86_64) unknown (aide; 0.1.5)",
+          userAgent: "diffy/0.144.3 (Mac OS 15.5.0; x86_64) unknown (diffy; 0.1.5)",
         },
         compatibility: (version) =>
           Effect.succeed(
@@ -901,7 +901,7 @@ describe("CodexAdapter session lifecycle & initialize", () => {
       assert.instanceOf(failure.cause, ProviderSetupError);
       assert.equal(
         failure.cause.message,
-        "Codex 0.144.3 does not work with this aide release. Update Codex to >=0.159.0, then retry.",
+        "Codex 0.144.3 does not work with this diffy release. Update Codex to >=0.159.0, then retry.",
       );
     }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
   );
@@ -999,7 +999,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
   it.effect("runs a sandboxed macOS turn in the physical folder of a symlinked workspace", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-codex-symlink-" });
+      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-codex-symlink-" });
       yield* fileSystem.makeDirectory(`${root}/physical`);
       yield* fileSystem.symlink(`${root}/physical`, `${root}/alias`);
       yield* fileSystem.makeDirectory(`${root}/extra`);
@@ -1035,7 +1035,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-codex-symlink-" });
+        const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-codex-symlink-" });
         const alias = `${root}/alias`;
         yield* fileSystem.makeDirectory(`${root}/physical`);
         yield* fileSystem.symlink(`${root}/physical`, alias);
@@ -1106,14 +1106,14 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
 
   it.effect.each([
     {
-      serverName: "aide",
+      serverName: "diffy",
       asked: true,
       runtimeMode: "auto-accept-edits" as const,
       decision: "accept" as const,
       expectedOwn: true,
     },
     {
-      serverName: "aide",
+      serverName: "diffy",
       asked: true,
       runtimeMode: "full-access" as const,
       decision: "decline" as const,
@@ -1127,14 +1127,14 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       expectedOwn: false,
     },
     {
-      serverName: "aide",
+      serverName: "diffy",
       asked: false,
       runtimeMode: "auto-accept-edits" as const,
       decision: "accept" as const,
       expectedOwn: false,
     },
   ])(
-    "shows approval from $serverName (asked=$asked, mode=$runtimeMode) as aide's own: $expectedOwn",
+    "shows approval from $serverName (asked=$asked, mode=$runtimeMode) as diffy's own: $expectedOwn",
     ({ serverName, asked, runtimeMode, decision, expectedOwn }) =>
       Effect.gen(function* () {
         const message = "Push tools and run this repository's hook file .husky/pre-push?";
@@ -1161,7 +1161,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
         const ownAsked = asked
           ? yield* sessions.recordApprovalRequest(harness.defaultThreadId, { message, pushHooks })
           : undefined;
-        // Another call's request answered while this one waits leaves this one aide's own.
+        // Another call's request answered while this one waits leaves this one diffy's own.
         const unrelated = yield* sessions.recordApprovalRequest(harness.defaultThreadId, {
           message: "Push docs and run this repository's hook file .husky/pre-push?",
         });
@@ -1201,7 +1201,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
   );
 
   it.effect.each([
-    { serverName: "aide-code-direct", offersAlways: false },
+    { serverName: "diffy-code-direct", offersAlways: false },
     { serverName: "deploys", offersAlways: true },
   ])(
     "offers Always allow for $serverName tool approvals: $offersAlways",
@@ -1268,9 +1268,9 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
                   {
                     threadId,
                     turnId,
-                    serverName: "aide-code-direct",
+                    serverName: "diffy-code-direct",
                     mode: "form",
-                    message: `Allow the aide-code-direct MCP server to run tool "${toolName}"?`,
+                    message: `Allow the diffy-code-direct MCP server to run tool "${toolName}"?`,
                     _meta: {
                       codex_approval_kind: "mcp_tool_call",
                       tool_name: toolName,
@@ -1304,7 +1304,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       const saved = {
         projectId: first.thread.appThread.projectId,
         instanceId: CODEX_DEFAULT_INSTANCE_ID,
-        server: "aide-code-direct",
+        server: "diffy-code-direct",
         tool: "delegate_task",
       } as const;
       assert.deepEqual((yield* serverSettings.getSettings).codexMcpToolApprovals, [saved]);
@@ -1316,7 +1316,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
         { action: "accept", content: {} },
       ]);
 
-      toolName = "aide_thread_wait";
+      toolName = "diffy_thread_wait";
       const otherTool = yield* second.thread.startTurn("Wait for a thread.");
       const waitRequest = yield* otherTool.awaitRequest();
       yield* otherTool.respond({ requestId: waitRequest.id, decision: "cancel" });
@@ -1497,7 +1497,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
   );
 
   // Pull request watch updates and delegated task results wake the parent this way.
-  it.effect("marks a aide notification wake as not typed by the user", () =>
+  it.effect("marks a diffy notification wake as not typed by the user", () =>
     Effect.gen(function* () {
       const { thread, controller } = yield* openCodexHarness();
       const turn = yield* thread.startTurn("Update on pull request #1", {
@@ -2049,7 +2049,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
                 args: ["shared.js"],
                 env: [
                   { name: "SOURCE", value: "pilot", sensitive: false },
-                  { name: "AIDE_THREAD_ID", value: "stale", sensitive: false },
+                  { name: "DIFFY_THREAD_ID", value: "stale", sensitive: false },
                 ],
               },
             },
@@ -2133,23 +2133,23 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       const startParams = controller.requests().find((request) => request.method === "thread/start")
         ?.params as { readonly config?: Record<string, unknown> };
       const config = startParams?.config ?? {};
-      assert.equal(config[AIDE_THREAD_ENV_KEY], `thread-${scenario}`);
+      assert.equal(config[DIFFY_THREAD_ENV_KEY], `thread-${scenario}`);
       // Codex finds a server's saved tools by its env, so one that changes per load loses them.
-      assert.notProperty(config, "mcp_servers.envprobe.env.AIDE_LISTENER_OWNER");
+      assert.notProperty(config, "mcp_servers.envprobe.env.DIFFY_LISTENER_OWNER");
       // A gateway that only gets a browser server's package as an argument is another server.
       for (const name of ["envprobe", "gateway", "wrapped"])
-        assert.equal(config[`mcp_servers.${name}.env.AIDE_THREAD_ID`], `thread-${scenario}`);
-      assert.equal(config["mcp_servers.envprobe.env.AIDE_MCP_SERVER"], "1");
+        assert.equal(config[`mcp_servers.${name}.env.DIFFY_THREAD_ID`], `thread-${scenario}`);
+      assert.equal(config["mcp_servers.envprobe.env.DIFFY_MCP_SERVER"], "1");
       // Codex finds a server's saved tools by its env, so a browser server's is the same in every
       // thread. The start limit is what differs, or Codex could share the browser.
-      assert.notProperty(config, "mcp_servers.playwright.env.AIDE_THREAD_ID");
+      assert.notProperty(config, "mcp_servers.playwright.env.DIFFY_THREAD_ID");
       const playwrightLimit = Number(config["mcp_servers.playwright.startup_timeout_sec"]);
       assert.isTrue(playwrightLimit > 60 && playwrightLimit < 61);
       const devtools = config["mcp_servers.devtools"] as {
         readonly env: unknown;
         readonly startup_timeout_sec: number;
       };
-      assert.deepEqual(devtools.env, { AIDE_MCP_SERVER: "1" });
+      assert.deepEqual(devtools.env, { DIFFY_MCP_SERVER: "1" });
       assert.isTrue(devtools.startup_timeout_sec > 30 && devtools.startup_timeout_sec < 31);
       // Threads with the same limit could share a browser. A string hash gave these two the same.
       for (const id of [
@@ -2168,12 +2168,12 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       assert.deepEqual(config["mcp_servers.shared"], {
         command: "node",
         args: ["shared.js"],
-        env: { SOURCE: "pilot", AIDE_THREAD_ID: `thread-${scenario}`, AIDE_MCP_SERVER: "1" },
+        env: { SOURCE: "pilot", DIFFY_THREAD_ID: `thread-${scenario}`, DIFFY_MCP_SERVER: "1" },
       });
       assert.deepEqual(config["mcp_servers.managed"], {
         command: "node",
         args: [],
-        env: { AIDE_THREAD_ID: `thread-${scenario}`, AIDE_MCP_SERVER: "1" },
+        env: { DIFFY_THREAD_ID: `thread-${scenario}`, DIFFY_MCP_SERVER: "1" },
       });
       // Codex merges entries of one name and refuses a command with a URL, so its own one stays.
       assert.notProperty(config, "mcp_servers.switched");
@@ -2192,20 +2192,20 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       });
       assert.isUndefined(config.mcp_servers);
       assert.deepEqual(config.skills, { config: [{ name: "grill-me", enabled: false }] });
-      assert.deepEqual(config["mcp_servers.aide"], {
+      assert.deepEqual(config["mcp_servers.diffy"], {
         url: "http://127.0.0.1:43123/mcp",
         tool_timeout_sec: 3_900,
         http_headers: { Authorization: "Bearer secret-codex-token" },
-        disabled_tools: ["aide_thread_wait", "delegate_task"],
+        disabled_tools: ["diffy_thread_wait", "delegate_task"],
       });
-      assert.deepEqual(config["mcp_servers.aide-code-direct"], {
+      assert.deepEqual(config["mcp_servers.diffy-code-direct"], {
         url: "http://127.0.0.1:43123/mcp",
         tool_timeout_sec: 3_900,
         http_headers: {
           Authorization: "Bearer secret-codex-token",
-          "aide-direct-tools": "1",
+          "diffy-direct-tools": "1",
         },
-        enabled_tools: ["aide_thread_wait", "delegate_task"],
+        enabled_tools: ["diffy_thread_wait", "delegate_task"],
         omit_tools_from: ["code_mode", "deferred"],
       });
     }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
@@ -2981,12 +2981,12 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       yield* t2.awaitTerminal();
 
       // Leaving full-access back to approval-required resets session grants.
-      const aide = yield* thread.startTurn("Review round 3.", {
+      const diffy = yield* thread.startTurn("Review round 3.", {
         runtimePolicy: { runtimeMode: "approval-required" },
       });
       yield* answerNext(3, "command", "accept");
       yield* answerNext(4, "file-change", "accept");
-      yield* aide.awaitTerminal();
+      yield* diffy.awaitTerminal();
 
       assert.lengthOf(harness.requests(), 4);
       assert.deepInclude(decisions, ["second-command", { decision: "acceptForSession" }]);
@@ -2996,10 +2996,10 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
 
 describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => {
   it.effect.each([
-    { userAgent: "aide/0.156.1", restores: true },
-    { userAgent: "aide/0.171.0", restores: false },
+    { userAgent: "diffy/0.156.1", restores: true },
+    { userAgent: "diffy/0.171.0", restores: false },
   ])(
-    "handles aide context restoration after compaction on $userAgent (restores=$restores)",
+    "handles diffy context restoration after compaction on $userAgent (restores=$restores)",
     ({ userAgent, restores }) =>
       Effect.gen(function* () {
         const wireOrder: Array<string> = [];
@@ -3169,7 +3169,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
                 const mk = (id: string) => ({
                   type: itemType,
                   id,
-                  ...(itemType === "webSearch" ? { query: "aide", action: null } : {}),
+                  ...(itemType === "webSearch" ? { query: "diffy", action: null } : {}),
                 });
                 yield* controller.emitItem({
                   phase: "started",
@@ -3755,7 +3755,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
         const older = yield* openCodexHarness({
           scenario: "codex-bg-compaction-flag-older",
           backgroundCompaction: Effect.succeed(true),
-          client: { userAgent: "aide/0.163.0-alpha.1" },
+          client: { userAgent: "diffy/0.163.0-alpha.1" },
         });
         const olderStart = older.controller.requests().find((r) => r.method === "thread/start")
           ?.params as {
@@ -3824,7 +3824,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
       assert.isString(load);
       const resumed = yield* thread.resume();
       assert.equal(harness.session.listenerLoadId?.(resumed), load);
-      const ownerKey = "shell_environment_policy.set.AIDE_LISTENER_OWNER";
+      const ownerKey = "shell_environment_policy.set.DIFFY_LISTENER_OWNER";
       const owner = `${encodeURIComponent(harness.session.providerSessionId)}/${load}`;
       for (const request of controller.requests()) {
         if (request.method === "thread/start" || request.method === "thread/resume") {
@@ -5677,7 +5677,7 @@ describe("CodexAdapter retries, failure classification, reasoning & media", () =
                     id: `image-${index}`,
                     status: "completed",
                     result: secretBytes,
-                    revisedPrompt: "A tree shaped like aide",
+                    revisedPrompt: "A tree shaped like diffy",
                     transparentBackground: true,
                     ...image,
                   },
@@ -6589,7 +6589,7 @@ describe("CodexAdapter background commands, Stop containment & MCP apps", () => 
       const item = harness.turnItems().findLast((entry) => entry.type === "dynamic_tool");
       assert.equal(item?.status, "failed");
       assert.deepEqual(item?.output, {
-        error: "The turn ended before aide could deliver the audio.",
+        error: "The turn ended before diffy could deliver the audio.",
       });
       assert.isEmpty(harness.eventsOf("message.updated"));
       assert.isFalse(yield* hasPendingBackgroundWork);
@@ -6647,7 +6647,7 @@ describe("CodexAdapter background commands, Stop containment & MCP apps", () => 
         .flatMap((item) =>
           item.type === "dynamic_tool" && item.status === "failed" ? [item.output] : [],
         );
-      const notice = { error: "aide could not save the generated audio." };
+      const notice = { error: "diffy could not save the generated audio." };
       assert.deepEqual(failures, [[{ type: "text", text: "Quota exceeded" }], notice, notice]);
       assert.isEmpty(harness.eventsOf("message.updated"));
     }).pipe(
@@ -6762,8 +6762,8 @@ describe("CodexAdapter background commands, Stop containment & MCP apps", () => 
                   item: {
                     type: "mcpToolCall",
                     id: "completed-wait",
-                    server: "aide",
-                    tool: "aide_thread_wait",
+                    server: "diffy",
+                    tool: "diffy_thread_wait",
                     status: "inProgress",
                     arguments: { threadId: "t-done" },
                   },
@@ -6775,8 +6775,8 @@ describe("CodexAdapter background commands, Stop containment & MCP apps", () => 
                   item: {
                     type: "mcpToolCall",
                     id: "completed-wait",
-                    server: "aide",
-                    tool: "aide_thread_wait",
+                    server: "diffy",
+                    tool: "diffy_thread_wait",
                     status: "completed",
                     arguments: { threadId: "t-done" },
                     result: { content: [{ type: "text", text: "idle" }] },
@@ -6789,8 +6789,8 @@ describe("CodexAdapter background commands, Stop containment & MCP apps", () => 
                   item: {
                     type: "mcpToolCall",
                     id: "orphan-wait",
-                    server: "aide",
-                    tool: "aide_thread_wait",
+                    server: "diffy",
+                    tool: "diffy_thread_wait",
                     status: "inProgress",
                     arguments: { threadId: "t-orphan" },
                   },
@@ -7753,9 +7753,9 @@ describe("CodexAdapter subagents, rollback, fork & unconfirmed Stop", () => {
   it.effect.each([
     {
       name: "to thread start keeps imported history",
-      initialNativeTurns: ["imported-turn", "first-aide-turn"],
+      initialNativeTurns: ["imported-turn", "first-diffy-turn"],
       target: "thread_start" as const,
-      turns: [{ id: "first-aide", ordinal: 1, nativeId: "first-aide-turn" }],
+      turns: [{ id: "first-diffy", ordinal: 1, nativeId: "first-diffy-turn" }],
       expected: ["imported-turn"],
     },
     {
@@ -7995,7 +7995,7 @@ describe("CodexAdapter native goals", () => {
             ),
         );
 
-        // If Codex blocks the goal while the first turn starts, aide must not overwrite it back to active.
+        // If Codex blocks the goal while the first turn starts, diffy must not overwrite it back to active.
         const blocked = yield* openCodexHarness({
           scenario: "goal-blocked-during-start",
           client: {

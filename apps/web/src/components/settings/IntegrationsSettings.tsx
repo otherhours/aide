@@ -1,15 +1,15 @@
-import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@diffy/client-runtime/contract-labels";
 import { DeviceHostUpdates } from "../device/DeviceHostUpdates";
 import { DeviceToolVersions } from "../device/DeviceToolVersions";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
 import { ScopedSwitch } from "./ScopedSwitch";
 import { DeviceSourcesSettings } from "./DeviceSourcesSettings";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthSettingsWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   BrowserImportFailureReason,
   type BrowserImportSource,
-} from "@aide/contracts/browserImport";
+} from "@diffy/contracts/browserImport";
 import {
   BROWSER_PROFILE_MAX_COUNT,
   BROWSER_PROFILE_NAME_MAX_LENGTH,
@@ -18,7 +18,7 @@ import {
   isBuiltInBrowserProfileId,
   resolveBrowserProfiles,
   type BrowserProfile,
-} from "@aide/contracts/browserProfile";
+} from "@diffy/contracts/browserProfile";
 import {
   BROWSER_RECORDING_FRAME_RATES,
   DEFAULT_BROWSER_RECORDING_FRAME_RATE,
@@ -31,7 +31,7 @@ import {
   PREVIEW_ZOOM_LEVELS,
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
-} from "@aide/contracts/preview";
+} from "@diffy/contracts/preview";
 import {
   type BrowserLinkTarget,
   BrowserSearchEngine,
@@ -41,10 +41,10 @@ import {
   DEFAULT_BROWSER_SEARCH_ENGINE,
   DEFAULT_BROWSER_VIEWPORT,
   DEFAULT_SERVER_SETTINGS,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import { usePrimaryManagedPolicy } from "~/state/managedPolicy";
-import { isValidSearchUrlTemplate } from "@aide/shared/preview";
-import { PREVIEW_VIEWPORT_PRESETS } from "@aide/shared/previewViewport";
+import { isValidSearchUrlTemplate } from "@diffy/shared/preview";
+import { PREVIEW_VIEWPORT_PRESETS } from "@diffy/shared/previewViewport";
 import { MoreVertical, Plus as PlusIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import { useRef, useState } from "react";
@@ -62,7 +62,7 @@ import { useAtomCommand } from "~/state/use-atom-command";
 import { formatEnvironmentQueryError } from "~/state/query";
 import { previewEnvironment } from "~/state/preview";
 import { useServerConfigs } from "~/state/entities";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
 import {
   AgentDeviceSetupStatus,
   DeviceHubSetupStatus,
@@ -697,7 +697,7 @@ function BrowserRecordingFrameRateSetting({ disabled }: { readonly disabled: boo
 
 const LINK_TARGET_LABELS: Readonly<Record<BrowserLinkTarget, string>> = {
   system: msg("Your default browser"),
-  app: "aide",
+  app: "diffy",
 };
 
 function BrowserLinkTargetSetting({ disabled }: { readonly disabled: boolean }) {
@@ -849,11 +849,11 @@ export function PullRequestLinksOpenInAppSetting() {
   return (
     <SettingsRow
       {...searchableSetting("pull-request-links-open-in-app")}
-      description={gt`Clicking a pull request link opens it in aide. Turn off to open pull request links like any other link, on your git host.`}
+      description={gt`Clicking a pull request link opens it in diffy. Turn off to open pull request links like any other link, on your git host.`}
       resetAction={
         openInApp ? null : (
           <SettingResetButton
-            ariaLabel={gt`Reset open pull requests in aide to default`}
+            ariaLabel={gt`Reset open pull requests in diffy to default`}
             onClick={() => updateSettings({ pullRequestLinksOpenInApp: true })}
           />
         )
@@ -864,7 +864,7 @@ export function PullRequestLinksOpenInAppSetting() {
           onCheckedChange={(checked) =>
             updateSettings({ pullRequestLinksOpenInApp: Boolean(checked) })
           }
-          aria-label={gt`Open pull requests in aide`}
+          aria-label={gt`Open pull requests in diffy`}
         />
       }
     />

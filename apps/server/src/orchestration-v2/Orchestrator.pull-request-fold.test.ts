@@ -2,7 +2,7 @@ import { assert, it } from "@effect/vitest";
 import type {
   ThreadPullRequestLink,
   ThreadPullRequestWatch,
-} from "@aide/contracts/threadPullRequest";
+} from "@diffy/contracts/threadPullRequest";
 
 import { foldDuplicatesInto } from "./Orchestrator.ts";
 
@@ -34,8 +34,8 @@ const link = (
 });
 
 it("keeps a visible, watched companion duplicate over a dismissed first link", () => {
-  const dismissed = link("otherhours/aide.private", { source: "stack-dismissed" });
-  const visible = link("otherhours/aide", { watch });
+  const dismissed = link("otherhours/diffy.private", { source: "stack-dismissed" });
+  const visible = link("otherhours/diffy", { watch });
   const other = link("otherhours/other");
 
   const folded = foldDuplicatesInto(dismissed, [dismissed, other, visible]);
@@ -45,8 +45,8 @@ it("keeps a visible, watched companion duplicate over a dismissed first link", (
 });
 
 it("moves a duplicate's watch onto the first visible link", () => {
-  const first = link("otherhours/aide.private");
-  const watched = link("otherhours/aide", { watch });
+  const first = link("otherhours/diffy.private");
+  const watched = link("otherhours/diffy", { watch });
 
   const folded = foldDuplicatesInto(first, [first, watched]);
 

@@ -1,22 +1,22 @@
-import * as AcpRegistryRuntimeCoordinator from "@aide/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistryRuntimeCoordinator from "@diffy/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
 import {
   defaultProviderContinuationIdentity,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
-import { fromRunner } from "@aide/provider-core/server/textGenerationOperations";
+} from "@diffy/provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@diffy/provider-core/server/maintenanceResolver";
+import { fromRunner } from "@diffy/provider-core/server/textGenerationOperations";
 import { assert, it } from "@effect/vitest";
-import { AcpRegistryOperationError } from "@aide/contracts/acpRegistry";
+import { AcpRegistryOperationError } from "@diffy/contracts/acpRegistry";
 import {
   MessageId,
   ProjectId,
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -217,7 +217,7 @@ it.effect(
         disableProvider: unsupported,
       });
 
-      const baseLayer = makeMcpTestBaseLayer({ prefix: "aide-acp-sessions-" });
+      const baseLayer = makeMcpTestBaseLayer({ prefix: "diffy-acp-sessions-" });
       const depsLayer = Layer.mergeAll(
         AcpRegistryRuntimeCoordinator.layer,
         Layer.succeed(
@@ -278,7 +278,7 @@ it.effect(
           ran: false,
           archived: true,
         });
-        const owned = yield* seedAcpThread("existing-aide-thread", {
+        const owned = yield* seedAcpThread("existing-diffy-thread", {
           imported: false,
           ran: true,
           nativeId: "owned-session",
@@ -340,7 +340,7 @@ it.effect(
           })
           .pipe(Effect.flip);
         assert.strictEqual(ownershipRefusal._tag, "AcpRegistryOperationError");
-        assert.include(ownershipRefusal.message, "Delete the imported aide thread");
+        assert.include(ownershipRefusal.message, "Delete the imported diffy thread");
         assert.deepEqual(deleted, []);
 
         const unownedDeletion = yield* acpSessions.deleteSession({

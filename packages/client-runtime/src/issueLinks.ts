@@ -1,15 +1,15 @@
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
 import {
   IssueTrackerKind,
   issueTrackerBindingScopes,
   type IssueRef,
   type IssueTrackerConnectionList,
-} from "@aide/contracts/issue";
+} from "@diffy/contracts/issue";
 import {
   LINEAR_HOST,
   LINEAR_KIND,
   parseLinearIssueUrl,
-} from "@aide/issue-tracker-linear/shared/issueUrl";
+} from "@diffy/issue-tracker-linear/shared/issueUrl";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 import type { EnvironmentProject } from "./state/shell.ts";

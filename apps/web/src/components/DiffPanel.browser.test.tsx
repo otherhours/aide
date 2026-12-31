@@ -1,6 +1,6 @@
 import { RegistryContext } from "@effect/atom-react";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { AssetResource } from "@aide/contracts/assets";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import type { AssetResource } from "@diffy/contracts/assets";
 import {
   CheckpointRef,
   EnvironmentId,
@@ -8,16 +8,16 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationGetTurnDiffResult } from "@aide/contracts/checkpointDiff";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { VcsListRefsResult, VcsStatusResult } from "@aide/contracts/git";
+} from "@diffy/contracts/baseSchemas";
+import type { OrchestrationGetTurnDiffResult } from "@diffy/contracts/checkpointDiff";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { VcsListRefsResult, VcsStatusResult } from "@diffy/contracts/git";
 import type {
   ReviewBranchCommitsResult,
   ReviewDiffPreviewResult,
   ReviewDiffPreviewSource,
-} from "@aide/contracts/review";
-import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/review";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@diffy/contracts/settings";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -716,7 +716,7 @@ it("skips diff, patch, status, checkpoint, and ref queries while hidden and load
     {
       runId: RunId.make("run-1"),
       checkpointTurnCount: 1,
-      checkpointRef: CheckpointRef.make("refs/aide/root-1"),
+      checkpointRef: CheckpointRef.make("refs/diffy/root-1"),
       status: "ready",
       files: [],
       assistantMessageId: null,
@@ -1000,7 +1000,7 @@ it("hides Latest turn in the diff scope menu until a turn completes", async () =
     {
       runId: RunId.make("run-1"),
       checkpointTurnCount: 1,
-      checkpointRef: CheckpointRef.make("refs/aide/root-1"),
+      checkpointRef: CheckpointRef.make("refs/diffy/root-1"),
       status: "ready",
       files: [],
       assistantMessageId: null,

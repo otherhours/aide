@@ -1,18 +1,18 @@
 import { mSource, useMessages, T, msg, useGT } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import type { MessageResolver } from "~/i18n/messages";
-import type { RunId } from "@aide/contracts/baseSchemas";
+import type { RunId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2LimitRecovery,
   OrchestrationV2LimitRecoveryUpdate,
-} from "@aide/contracts/orchestrationV2";
-import { type TimestampFormat } from "@aide/contracts/settings";
-import { deadlineStore } from "@aide/client-runtime/clock";
-import { limitRecoveryOwnsSnooze } from "@aide/client-runtime/state/thread-execution";
+} from "@diffy/contracts/orchestrationV2";
+import { type TimestampFormat } from "@diffy/contracts/settings";
+import { deadlineStore } from "@diffy/client-runtime/clock";
+import { limitRecoveryOwnsSnooze } from "@diffy/client-runtime/state/thread-execution";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@aide/shared/usageLimits";
+} from "@diffy/shared/usageLimits";
 import { GaugeIcon } from "lucide-react";
 import { useState } from "react";
 import { useDeadlinePassed } from "../../hooks/useDeadline";

@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -26,7 +26,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as RelayClient from "@aide/shared/relayClient";
+import * as RelayClient from "@diffy/shared/relayClient";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../config.ts";
@@ -41,7 +41,7 @@ const layerRelayClientAvailable = Layer.unwrap(
     const path = yield* Path.Path;
     const platform = yield* HostProcess.Platform;
     const arch = yield* HostProcess.Architecture;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-relay-client-available-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-relay-client-available-" });
     const executablePath = path.join(
       baseDir,
       "tools",
@@ -88,7 +88,7 @@ const decodeLogEntry = Schema.decodeUnknownSync(
 
 const emptySecretStoreLayer = ServerSecretStore.layer.pipe(
   Layer.provide(
-    ServerConfig.layerTest(process.cwd(), { prefix: "aide-managed-endpoint-secrets-" }),
+    ServerConfig.layerTest(process.cwd(), { prefix: "diffy-managed-endpoint-secrets-" }),
   ),
   Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
   Layer.orDie,
@@ -107,7 +107,7 @@ const runtimeDependencies = <E = never>(
     relayClientLayer,
     secretStoreLayer,
     RelayClientLedger.layerTest,
-    ServerConfig.layerTest(process.cwd(), { prefix: "aide-managed-endpoint-" }),
+    ServerConfig.layerTest(process.cwd(), { prefix: "diffy-managed-endpoint-" }),
   ).pipe(Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)));
 
 const buildCloudManagedEndpointRuntime = <E = never>(
@@ -210,7 +210,7 @@ describe("CloudManagedEndpointRuntime", () => {
   it.effect("reads the public hostname and its origin from cloudflared's remote config", () =>
     Effect.gen(function* () {
       let ingress: unknown = [
-        { hostname: "env.example.aide.invalid", service: "http://127.0.0.1:3773" },
+        { hostname: "env.example.diffy.invalid", service: "http://127.0.0.1:3773" },
         { service: "http_status:404" },
       ];
       const httpClient = HttpClient.make((request) =>
@@ -258,7 +258,7 @@ describe("CloudManagedEndpointRuntime", () => {
 
       expect(yield* runtime.inspectConnector).toMatchObject({
         readyConnections: 4,
-        hostname: "env.example.aide.invalid",
+        hostname: "env.example.diffy.invalid",
         origin: "http://127.0.0.1:3773",
       });
       // Before the edge pushes a config, the origin is unknown rather than wrong.
@@ -499,7 +499,7 @@ describe("CloudManagedEndpointRuntime", () => {
         const context = yield* Layer.build(
           ServerSecretStore.layer.pipe(
             Layer.provide(
-              ServerConfig.layerTest(process.cwd(), { prefix: "aide-transport-test-" }),
+              ServerConfig.layerTest(process.cwd(), { prefix: "diffy-transport-test-" }),
             ),
             Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
           ),
@@ -732,7 +732,7 @@ describe("CloudManagedEndpointRuntime", () => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       for (const rotationBlocked of [false, true]) {
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-relay-client-log-" });
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-relay-client-log-" });
         const logPath = path.join(baseDir, "userdata", "logs", "relay-client.ndjson");
         const existingLog = "x".repeat(1024 * 1024);
         if (rotationBlocked) {
@@ -999,19 +999,19 @@ describe("CloudManagedEndpointRuntime", () => {
         providerKind: "cloudflare_tunnel",
         connectorToken: "token-1",
         tunnelId: "tunnel-1",
-        tunnelName: "aide-code-env-1",
+        tunnelName: "diffy-code-env-1",
       });
       yield* runtime.applyConfig({
         providerKind: "cloudflare_tunnel",
         connectorToken: "token-1",
         tunnelId: "tunnel-1",
-        tunnelName: "aide-code-env-1",
+        tunnelName: "diffy-code-env-1",
       });
       yield* runtime.applyConfig({
         providerKind: "cloudflare_tunnel",
         connectorToken: "token-2",
         tunnelId: "tunnel-1",
-        tunnelName: "aide-code-env-1",
+        tunnelName: "diffy-code-env-1",
       });
       const stopped = yield* runtime.applyConfig(null);
 

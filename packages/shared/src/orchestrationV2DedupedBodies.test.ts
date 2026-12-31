@@ -5,12 +5,12 @@ import {
   NodeId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

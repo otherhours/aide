@@ -1,9 +1,9 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   OrchestrationV2ShellSnapshotJson,
   OrchestrationV2ThreadDetailSnapshot,
   OrchestrationV2ThreadProjectionJson,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

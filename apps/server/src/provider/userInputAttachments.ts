@@ -1,7 +1,7 @@
 import type {
   ProviderUserInputAnswers,
   UserInputAttachments,
-} from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/providerPolicy";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

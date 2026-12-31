@@ -2,9 +2,9 @@ import type {
   AtomCommand,
   AtomCommandOptions,
   AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";

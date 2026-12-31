@@ -1,7 +1,7 @@
 import type {
   OrchestrationV2ExecutionNode,
   OrchestrationV2ProjectedTurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 
 /**
  * Whether `rows` belong to the same attempts under `next` as under `previous`. Each tool updates

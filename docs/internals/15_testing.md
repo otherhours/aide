@@ -94,9 +94,9 @@ scenario job per checkout. If `ghdrop` fails, upload the local captures before p
 Exit codes are 0 for failure on base and success on head, 1 for inconclusive, 2 for setup
 or app failure and 3 for failure before the assertion.
 
-- One test per file. Use `WEB` from `./aide.ts`. Seed with `aide.project`
-  and `aide.thread` before opening to bypass first-run setup. On web open the thread or settings path
+- One test per file. Use `WEB` from `./diffy.ts`. Seed with `diffy.project`
+  and `diffy.thread` before opening to bypass first-run setup. On web open the thread or settings path
   directly unless testing navigation.
 - Assert only the broken behavior with `expect`. Capture it with `app.screenshot("label")` for
   matching base/head images. No model runs, so never call `agent.act` or `agent.assert`.
-- The app gets a minimal environment. Pass extras via `AIDE_SCENARIO_INHERIT_ENV='VAR,PREFIX_*'`.
+- The app gets a minimal environment. Pass extras via `DIFFY_SCENARIO_INHERIT_ENV='VAR,PREFIX_*'`.

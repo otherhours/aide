@@ -1,6 +1,6 @@
 import { msg } from "gt-react";
 import type { AnyRouter } from "@tanstack/react-router";
-import type { PullRequestReviewGuideResult } from "@aide/contracts/pullRequestReviewGuide";
+import type { PullRequestReviewGuideResult } from "@diffy/contracts/pullRequestReviewGuide";
 import { CircleAlertIcon, CircleCheckIcon } from "lucide-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

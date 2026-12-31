@@ -5,9 +5,9 @@ import {
   type ProviderOptionSelection,
   MODEL_SLUG_ALIASES_BY_PROVIDER,
   ModelCapabilities,
-} from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { copySorted } from "./Array.ts";
@@ -126,7 +126,7 @@ export function draftModelPickMatchesThread(pick: ModelSelection, thread: ModelS
   return modelSelectionsEqual(withoutFastModeOff(pick), withoutFastModeOff(thread));
 }
 
-/** Cursor ACP can default Fast to true; aide requires a user selection. */
+/** Cursor ACP can default Fast to true; diffy requires a user selection. */
 export function withImplicitFastModeDefault(
   caps: ModelCapabilities,
   modelOptions: ReadonlyArray<ProviderOptionSelection> | null | undefined,
@@ -291,7 +291,7 @@ export function getProviderOptionStatedValue(
 }
 
 /** The variant choice that sends no variant; distinct from any variant name a provider defines. */
-export const DEFAULT_VARIANT_CHOICE_ID = "aide:default";
+export const DEFAULT_VARIANT_CHOICE_ID = "diffy:default";
 
 export function getProviderOptionCurrentValue(
   descriptor: ProviderOptionDescriptor | null | undefined,

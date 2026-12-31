@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as NetService from "@diffy/shared/Net";
 import * as Cause from "effect/Cause";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -61,8 +61,8 @@ const SERVICE = {
   supported: true,
   installed: true,
   current: true,
-  unitPath: "/home/me/.config/systemd/user/aide.service",
-  logPath: "/home/me/.aide/userdata/logs/boot-service.log",
+  unitPath: "/home/me/.config/systemd/user/diffy.service",
+  logPath: "/home/me/.diffy/userdata/logs/boot-service.log",
 } as const;
 
 it.each([
@@ -139,7 +139,7 @@ const answering = (text: string) =>
 
 it.layer(
   Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer, FetchHttpClient.layer),
-)("aide up", (it) => {
+)("diffy up", (it) => {
   it.effect.each<{
     readonly label: string;
     readonly installed: boolean;
@@ -163,21 +163,21 @@ it.layer(
     {
       label: "nothing changed",
       installed: true,
-      env: "AIDE_LAN=false\n",
+      env: "DIFFY_LAN=false\n",
       args: ["--no-lan"],
       installs: 0,
       restarts: 0,
-      envAfter: "AIDE_LAN=false\n",
+      envAfter: "DIFFY_LAN=false\n",
     },
     {
       label: "the local network opens",
-      prints: ["Run `aide pair --base-dir <baseDir>`."],
+      prints: ["Run `diffy pair --base-dir <baseDir>`."],
       installed: true,
-      env: "AIDE_LAN=false\n",
+      env: "DIFFY_LAN=false\n",
       args: ["--lan"],
       installs: 0,
       restarts: 1,
-      envAfter: "AIDE_LAN=true\n",
+      envAfter: "DIFFY_LAN=true\n",
     },
     {
       label: "a new service starts with its settings",
@@ -186,22 +186,22 @@ it.layer(
       args: ["--lan"],
       installs: 1,
       restarts: 0,
-      envAfter: "AIDE_LAN=true\n",
+      envAfter: "DIFFY_LAN=true\n",
     },
     {
       label: "preserves multiline values under keys with punctuation",
       installed: false,
-      env: 'build.profile="local\nAIDE_LAN=false\n"\napp:mode="dev\nAIDE_LAN=false\n"\n',
+      env: 'build.profile="local\nDIFFY_LAN=false\n"\napp:mode="dev\nDIFFY_LAN=false\n"\n',
       args: ["--lan"],
       installs: 1,
       restarts: 0,
       envAfter:
-        'build.profile="local\nAIDE_LAN=false\n"\napp:mode="dev\nAIDE_LAN=false\n"\nAIDE_LAN=true\n',
+        'build.profile="local\nDIFFY_LAN=false\n"\napp:mode="dev\nDIFFY_LAN=false\n"\nDIFFY_LAN=true\n',
     },
     {
       label: "a failed update keeps service.env matching the old service",
       // The old service still runs, so no foreground server is offered.
-      prints: ["Fix that, then run `aide up --base-dir <baseDir>` again."],
+      prints: ["Fix that, then run `diffy up --base-dir <baseDir>` again."],
       installed: true,
       status: { current: false },
       installFails: true,
@@ -215,22 +215,22 @@ it.layer(
       label: "a failed restart puts service.env back and restarts on it",
       installed: true,
       restartFails: true,
-      env: "AIDE_LAN=false\n",
+      env: "DIFFY_LAN=false\n",
       args: ["--lan"],
       installs: 0,
       restarts: 2,
-      envAfter: "AIDE_LAN=false\n",
+      envAfter: "DIFFY_LAN=false\n",
     },
     {
       label: "declining an update changes nothing",
       installed: true,
       status: { current: false },
       answer: "n",
-      env: "AIDE_LAN=false\n",
+      env: "DIFFY_LAN=false\n",
       args: ["--lan"],
       installs: 0,
       restarts: 0,
-      envAfter: "AIDE_LAN=false\n",
+      envAfter: "DIFFY_LAN=false\n",
     },
     {
       label: "no service manager still records the choice",
@@ -240,7 +240,7 @@ it.layer(
       args: ["--lan"],
       installs: 0,
       restarts: 0,
-      envAfter: "AIDE_LAN=true\n",
+      envAfter: "DIFFY_LAN=true\n",
     },
     {
       label: "the old default is kept",
@@ -249,12 +249,12 @@ it.layer(
       args: ["--yes"],
       installs: 0,
       restarts: 0,
-      envAfter: "AIDE_LAN=true\n",
+      envAfter: "DIFFY_LAN=true\n",
     },
   ])("keeps service changes and access settings consistent: $label", (input) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-up-test-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-up-test-" });
       yield* fs.writeFileString(`${baseDir}/service.env`, input.env);
       let installs = 0;
       let restarts = 0;
@@ -289,7 +289,7 @@ it.layer(
               : Effect.sync(() => {
                   installs++;
                   return {
-                    program: ["aide"],
+                    program: ["diffy"],
                     baseDir,
                     unitPath: status.unitPath,
                     logPath: status.logPath,
@@ -342,23 +342,23 @@ it.layer(
 });
 
 it("rewrites only the named service.env keys and keeps the user's lines", () => {
-  const before = ["# my settings", "AIDE_PORT=4000", "export AIDE_LAN=0", "AIDE_LAN=1", ""];
-  expect(upsertServiceEnv(before.join("\n"), { AIDE_LAN: "true", AIDE_HOST: undefined })).toBe(
-    ["# my settings", "AIDE_PORT=4000", "AIDE_LAN=true", ""].join("\n"),
+  const before = ["# my settings", "DIFFY_PORT=4000", "export DIFFY_LAN=0", "DIFFY_LAN=1", ""];
+  expect(upsertServiceEnv(before.join("\n"), { DIFFY_LAN: "true", DIFFY_HOST: undefined })).toBe(
+    ["# my settings", "DIFFY_PORT=4000", "DIFFY_LAN=true", ""].join("\n"),
   );
-  expect(upsertServiceEnv("", { AIDE_LAN: "false" })).toBe("AIDE_LAN=false\n");
+  expect(upsertServiceEnv("", { DIFFY_LAN: "false" })).toBe("DIFFY_LAN=false\n");
   expect(
-    upsertServiceEnv('AIDE_LAN="a\nb"\nCUSTOM="x\nAIDE_LAN=y"\nAIDE_LAN=true\n', {
-      AIDE_LAN: "false",
+    upsertServiceEnv('DIFFY_LAN="a\nb"\nCUSTOM="x\nDIFFY_LAN=y"\nDIFFY_LAN=true\n', {
+      DIFFY_LAN: "false",
     }),
-  ).toBe('AIDE_LAN=false\nCUSTOM="x\nAIDE_LAN=y"\n');
+  ).toBe('DIFFY_LAN=false\nCUSTOM="x\nDIFFY_LAN=y"\n');
   expect(
-    upsertServiceEnv('AIDE_LAN=\u00a0"unused\nCUSTOM=keep\nEND="\nAIDE_LAN=true\n', {
-      AIDE_LAN: "false",
+    upsertServiceEnv('DIFFY_LAN=\u00a0"unused\nCUSTOM=keep\nEND="\nDIFFY_LAN=true\n', {
+      DIFFY_LAN: "false",
     }),
-  ).toBe('AIDE_LAN=false\nCUSTOM=keep\nEND="\n');
+  ).toBe('DIFFY_LAN=false\nCUSTOM=keep\nEND="\n');
   const long = `CUSTOM="${"\n".repeat(130_000)}"\n`;
-  expect(upsertServiceEnv(`${long}AIDE_LAN=true\n`, { AIDE_LAN: "false" })).toBe(
-    `${long}AIDE_LAN=false\n`,
+  expect(upsertServiceEnv(`${long}DIFFY_LAN=true\n`, { DIFFY_LAN: "false" })).toBe(
+    `${long}DIFFY_LAN=false\n`,
   );
 });

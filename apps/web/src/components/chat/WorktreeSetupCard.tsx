@@ -1,9 +1,9 @@
 import { T, msg, useGT, useMessages } from "gt-react";
 import { type MessageResolver } from "~/i18n/messages";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { WorktreeSetupSnapshot, WorktreeSetupStage } from "@aide/contracts/worktreeSetup";
-import { worktreeSetupStageLabel } from "@aide/client-runtime/contract-labels";
-import { formatDuration } from "@aide/shared/orchestrationTimingCopy";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { WorktreeSetupSnapshot, WorktreeSetupStage } from "@diffy/contracts/worktreeSetup";
+import { worktreeSetupStageLabel } from "@diffy/client-runtime/contract-labels";
+import { formatDuration } from "@diffy/shared/orchestrationTimingCopy";
 import {
   CheckIcon,
   CircleAlertIcon,

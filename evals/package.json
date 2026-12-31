@@ -1,5 +1,5 @@
 {
-  "name": "@aide/evals",
+  "name": "@diffy/evals",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,9 +16,9 @@
     "workflow-authoring": "node --env-file-if-exists=../.env workflow-authoring/run.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/provider-core": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "@effect/platform-node": "catalog:",
     "effect": "catalog:"
   },

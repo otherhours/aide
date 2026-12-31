@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 

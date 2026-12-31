@@ -4,13 +4,13 @@ import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
-import { IssueTrackerKind } from "@aide/contracts/issue";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { IssueTrackerKind } from "@diffy/contracts/issue";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import {
   isStandaloneIssueTracker,
   type IssueTrackerApi,
   type StandaloneIssueTrackerApi,
-} from "@aide/source-control-core/server/IssueTracker";
+} from "@diffy/source-control-core/server/IssueTracker";
 
 import * as BuiltInDrivers from "../sourceControl/builtInDrivers.ts";
 import * as IssueTrackerHostLive from "./IssueTrackerHostLive.ts";
@@ -24,7 +24,7 @@ export class IssueTrackerRegistry extends Context.Service<
     readonly standalone: Effect.Effect<ReadonlyArray<StandaloneIssueTrackerApi>>;
     readonly standaloneKinds: ReadonlyArray<IssueTrackerKind>;
   }
->()("aide/issue/IssueTrackerRegistry") {}
+>()("diffy/issue/IssueTrackerRegistry") {}
 
 /** Exported for tests, which stand a registry up from trackers they supply themselves. */
 export function fromTrackers(
@@ -40,8 +40,8 @@ export function fromTrackers(
 
 /** Trackers that are not a git host's own. Each signs requests with a credential from Settings. */
 const STANDALONE_TRACKERS = new Map([
-  [IssueTrackerKind.make("linear"), () => import("@aide/issue-tracker-linear/server/driver")],
-  [IssueTrackerKind.make("jira"), () => import("@aide/issue-tracker-jira/server/driver")],
+  [IssueTrackerKind.make("linear"), () => import("@diffy/issue-tracker-linear/server/driver")],
+  [IssueTrackerKind.make("jira"), () => import("@diffy/issue-tracker-jira/server/driver")],
 ]);
 
 const make = Effect.gen(function* () {

@@ -10,8 +10,8 @@ const FORMS = [
 
 /**
  * Text with each opened file's `/api/assets/<token>/` address shortened to `/api/assets/`. Only
- * aide's own addresses change: root-relative paths, and absolute or scheme-relative URLs on
- * `origin`, the aide server that serves the previewed file. Annotations persist in the thread, so they record the file's path
+ * diffy's own addresses change: root-relative paths, and absolute or scheme-relative URLs on
+ * `origin`, the diffy server that serves the previewed file. Annotations persist in the thread, so they record the file's path
  * rather than its short-lived access URL.
  */
 export function withoutPreviewAssetToken(text: string, origin: string): string {

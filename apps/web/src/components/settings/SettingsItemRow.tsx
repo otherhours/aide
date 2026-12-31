@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { isManagedSettingPath } from "@diffy/contracts/managedPolicy";
 import { T, useGT, Var } from "gt-react";
 import { MoreVertical } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";

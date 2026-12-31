@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 
 import { pasteWideScreenshot } from "./image-compression-hold.ts";
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 declare global {
   interface Window {
@@ -17,10 +17,10 @@ declare global {
 test(
   "A pasted screenshot finishes attaching after switching away from its draft",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const source = await aide.thread({ project, title: "Screenshot work", messages: ["first"] });
-    await aide.thread({ project, title: "Other work", messages: ["Other thread prompt"] });
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const source = await diffy.thread({ project, title: "Screenshot work", messages: ["first"] });
+    await diffy.thread({ project, title: "Other work", messages: ["Other thread prompt"] });
 
     await browser.addInitScript(() => {
       const copied = Promise.withResolvers<ClipboardItem>();
@@ -60,7 +60,7 @@ test(
       };
     });
 
-    await aide.open(source);
+    await diffy.open(source);
     await screen.getByText("first fixture turn complete").waitFor();
     const editor = screen.getByRole("textbox");
     await editor.tap();

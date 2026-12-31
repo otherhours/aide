@@ -46,7 +46,7 @@ export interface SqliteClientConfig {
 
 // SqlClient masks transaction acquisition, so readOnly carries the caller's interruption policy.
 const ReadOnly = Context.Reference<typeof Effect.interruptible | undefined>(
-  "@aide/shared/nodeSqliteClient/ReadOnly",
+  "@diffy/shared/nodeSqliteClient/ReadOnly",
   { defaultValue: () => undefined },
 );
 
@@ -108,7 +108,7 @@ const TransactionAcquire = Context.Reference<
       restore: typeof Effect.interruptible | undefined;
     }
   | undefined
->("@aide/shared/nodeSqliteClient/TransactionAcquire", { defaultValue: () => undefined });
+>("@diffy/shared/nodeSqliteClient/TransactionAcquire", { defaultValue: () => undefined });
 
 export class UnsupportedNodeSqliteOperationError extends Schema.TaggedError<UnsupportedNodeSqliteOperationError>()(
   "UnsupportedNodeSqliteOperationError",
@@ -373,7 +373,7 @@ parentPort.on("message", (request) => {
 `;
 
 const workerClients = new WeakSet<Client.SqlClient>();
-const AtomicWrite = Context.Reference<boolean>("@aide/shared/nodeSqliteClient/AtomicWrite", {
+const AtomicWrite = Context.Reference<boolean>("@diffy/shared/nodeSqliteClient/AtomicWrite", {
   defaultValue: () => false,
 });
 

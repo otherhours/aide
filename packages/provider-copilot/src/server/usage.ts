@@ -1,5 +1,5 @@
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
 import {
   parseTimestampMs,
   tokenCount,
@@ -7,8 +7,8 @@ import {
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@aide/provider-core/server/usage";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@diffy/provider-core/server/usage";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";

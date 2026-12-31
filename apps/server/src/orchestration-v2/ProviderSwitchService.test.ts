@@ -1,15 +1,15 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderSessionId, ProviderThreadId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderSessionId, ProviderThreadId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
-import { acpSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+import { acpSelectionTransition } from "@diffy/provider-core/server/selectionTransition";
 import * as ProviderSwitch from "./ProviderSwitchService.ts";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import { CodexProviderCapabilities } from "./Adapters/CodexAdapterSupport.ts";
 
 const driver = ProviderDriverKind.make("codex");

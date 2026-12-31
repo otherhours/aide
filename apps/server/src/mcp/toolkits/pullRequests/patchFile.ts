@@ -1,7 +1,7 @@
-import type { PullRequestOmittedFileStat } from "@aide/contracts/pullRequest";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
-import { parseDiffFilePaths } from "@aide/source-control-core/server/diffFileRevisions";
+import type { PullRequestOmittedFileStat } from "@diffy/contracts/pullRequest";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
+import { quoteGitPatchPath } from "@diffy/shared/gitPatchPath";
+import { parseDiffFilePaths } from "@diffy/source-control-core/server/diffFileRevisions";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -104,7 +104,7 @@ const removeOldPatches = Effect.fn("PullRequestsToolkit.removeOldPatches")(funct
 
 /**
  * Saves a patch where the agent's own tools can read it. The folder is inside `attachmentsDir`
- * because that is the folder outside the workspace that aide already lets Claude and Antigravity read
+ * because that is the folder outside the workspace that diffy already lets Claude and Antigravity read
  * without an approval; attachment URLs only resolve files directly in it, so none reaches a patch.
  */
 export const savePatch = Effect.fn("PullRequestsToolkit.savePatch")(function* (

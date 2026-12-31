@@ -1,10 +1,10 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { errorDisplayMessage } from "@diffy/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages, msg } from "gt-react";
 import {
   type CheckpointDiffTarget,
   type ComposerPathSearchTarget,
-} from "@aide/client-runtime/state/threads";
+} from "@diffy/client-runtime/state/threads";
 import {
   createThreadSearchResultsAtomFamily,
   makeThreadSearchKey,
@@ -14,25 +14,25 @@ import {
   type SettledThreadSearch,
   type ThreadSearchResultsState,
   type ThreadSearchScope,
-} from "@aide/client-runtime/state/thread-search";
+} from "@diffy/client-runtime/state/thread-search";
 import {
   trimAsciiWhitespace,
   type EnvironmentId,
   type ThreadId,
   type TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { VcsListRefsResult, VcsRef } from "@aide/contracts/git";
-import type { OrchestrationV2GetTurnItemResult } from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/baseSchemas";
+import type { VcsListRefsResult, VcsRef } from "@diffy/contracts/git";
+import type { OrchestrationV2GetTurnItemResult } from "@diffy/contracts/orchestrationV2";
 import {
   ProjectSearchContentsError,
   PROJECT_SEARCH_CONTENTS_QUERY_MAX_LENGTH,
   type ProjectContentMatch,
   type ProjectEntry,
   type ProjectEntryKind,
-} from "@aide/contracts/project";
-import { messageSearchTokens } from "@aide/shared/paletteSearch";
-import { normalizeThreadSearchQuery } from "@aide/shared/String";
-import { mergeBranchRefPages, type VcsRefTarget } from "@aide/client-runtime/state/vcs";
+} from "@diffy/contracts/project";
+import { messageSearchTokens } from "@diffy/shared/paletteSearch";
+import { normalizeThreadSearchQuery } from "@diffy/shared/String";
+import { mergeBranchRefPages, type VcsRefTarget } from "@diffy/client-runtime/state/vcs";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
@@ -103,7 +103,7 @@ export function useDebouncedValue<A>(
   const [debounced, setDebounced] = useState(value);
   if (isCleared?.(value) && !isCleared(debounced)) setDebounced(value);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- debounce timer that publishes the value after delayMs
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- debounce timer that publishes the value after delayMs
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebounced(value);
@@ -188,7 +188,7 @@ export function useThreadSearch(
   if (settledKey !== null && settledKey !== shownKey) {
     setSettledKey(null);
   }
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- mounts the shown search results' rows into the thread family registry until newer results replace them
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- mounts the shown search results' rows into the thread family registry until newer results replace them
   useEffect(() => {
     if (shownKey === null) return;
     const environments = (JSON.parse(shownKey) as [ReadonlyArray<EnvironmentId>])[0];
@@ -215,7 +215,7 @@ export function useThreadSearch(
       : result.isLoading
         ? THREAD_SEARCH_SETTLE_MS
         : 0;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- locks multi-environment result order after the final response renders or the settle window expires
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- locks multi-environment result order after the final response renders or the settle window expires
   useEffect(() => {
     if (settleDelayMs === null || shownKey === null) return;
     const timer = window.setTimeout(() => {
@@ -565,7 +565,7 @@ export function useProjectContentSearch(
       ? result.failure
       : null;
   const { refresh } = result;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- retry timer: nothing tells the client when the server's first scan ends
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- retry timer: nothing tells the client when the server's first scan ends
   useEffect(() => {
     if (settledScanTimeout === null) return;
     const timer = window.setTimeout(refresh, PROJECT_CONTENT_SEARCH_SCAN_RETRY_MS);

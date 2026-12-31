@@ -1,5 +1,5 @@
 {
-  "name": "@aide/shared",
+  "name": "@diffy/shared",
   "private": true,
   "type": "module",
   "exports": {
@@ -76,7 +76,7 @@
     "./projectSettings": "./src/projectSettings.ts",
     "./repositoryProjects": "./src/repositoryProjects.ts",
     "./listedModels": "./src/listedModels.ts",
-    "./aideProjectFile": "./src/aideProjectFile.ts",
+    "./diffyProjectFile": "./src/diffyProjectFile.ts",
     "./orchestrationTiming": "./src/orchestrationTiming.ts",
     "./remote": "./src/remote.ts",
     "./relaySigning": "./src/relaySigning.ts",
@@ -153,8 +153,8 @@
     "./orchestrationV2BoundedSnapshot": "./src/orchestrationV2BoundedSnapshot.ts",
     "./orchestrationV2DedupedBodies": "./src/orchestrationV2DedupedBodies.ts",
     "./orchestrationV2Timeline": "./src/orchestrationV2Timeline.ts",
-    "./aideMcpToolPresentation": "./src/aideMcpToolPresentation.ts",
-    "./aideMcpToolPresentationCopy": "./src/aideMcpToolPresentationCopy.ts",
+    "./diffyMcpToolPresentation": "./src/diffyMcpToolPresentation.ts",
+    "./diffyMcpToolPresentationCopy": "./src/diffyMcpToolPresentationCopy.ts",
     "./Array": "./src/Array.ts",
     "./orchestrationV2PendingBackgroundWork": "./src/orchestrationV2PendingBackgroundWork.ts",
     "./orchestrationV2ManualContinuation": "./src/orchestrationV2ManualContinuation.ts",
@@ -221,7 +221,7 @@
     "./turnFoldReplies": "./src/turnFoldReplies.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
+    "@diffy/contracts": "workspace:*",
     "@lezer/markdown": "1.8.3",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",

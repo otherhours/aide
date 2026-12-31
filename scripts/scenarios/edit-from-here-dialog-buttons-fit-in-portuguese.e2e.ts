@@ -1,21 +1,21 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Edit from here keeps every dialog button inside the dialog in Portuguese (Brazil)",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Review work", messages: ["Start"] });
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Review work", messages: ["Start"] });
 
-    await aide.open("/settings/general");
+    await diffy.open("/settings/general");
     await screen.getByLabel("Language", { exact: true }).tap();
     await screen.getByText("Português (Brasil)", { exact: true }).tap();
     await screen.getByLabel("Idioma", { exact: true }).waitFor();
 
-    await aide.open(thread);
+    await diffy.open(thread);
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review the changes");
     await browser.keyboard.press("Enter");

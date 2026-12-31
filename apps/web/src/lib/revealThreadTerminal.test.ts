@@ -1,5 +1,5 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { scopedThreadKey, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { beforeEach, expect, it } from "vite-plus/test";
 
 import { selectThreadRightPanelState, useRightPanelStore } from "../rightPanelStore";

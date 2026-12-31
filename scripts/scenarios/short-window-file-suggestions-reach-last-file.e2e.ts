@@ -7,14 +7,14 @@ import {
   openThreadWithManyFiles,
   wheelSuggestions,
 } from "./composer-menu.ts";
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "In a short window, file suggestions wheel down to a last file the pointer can pick",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     await browser.setViewport({ width: 375, height: 500 });
-    await openThreadWithManyFiles(aide);
+    await openThreadWithManyFiles(diffy);
     await openFileSuggestionsUnderTallDraft(browser, screen);
 
     await wheelSuggestions(browser, "down");

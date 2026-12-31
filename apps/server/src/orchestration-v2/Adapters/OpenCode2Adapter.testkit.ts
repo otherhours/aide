@@ -3,8 +3,8 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   ProviderReplayEntry,
   type ProviderReplayTranscript,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -15,21 +15,21 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as UrlParams from "effect/http/UrlParams";
 
-import * as OpenCode2Client from "@aide/provider-opencode/server/v2/OpenCode2Client";
-import * as OpenCode2Server from "@aide/provider-opencode/server/v2/OpenCode2Server";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as OpenCode2Client from "@diffy/provider-opencode/server/v2/OpenCode2Client";
+import * as OpenCode2Server from "@diffy/provider-opencode/server/v2/OpenCode2Server";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 import { canReadThreadAttachment, resolveAttachmentPath } from "../../attachmentStore.ts";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import type { ProviderReplayGate } from "@aide/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@diffy/provider-testing/replayGate";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/ProviderReplayHarness.ts";
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
-import { OPENCODE_PROVIDER } from "@aide/provider-opencode/testing";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
+import { OPENCODE_PROVIDER } from "@diffy/provider-opencode/testing";
 import {
   OpenCodeReplayController,
   OpenCodeReplayTranscriptDecodeError,
 } from "./OpenCodeAdapter.testkit.ts";
-import * as OpenCode2Adapter from "@aide/provider-opencode/server/v2/adapter";
+import * as OpenCode2Adapter from "@diffy/provider-opencode/server/v2/adapter";
 
 export const OPENCODE2_HTTP_PROTOCOL = "opencode2-http.sse" as const;
 const BASE_URL = "http://opencode2.replay";

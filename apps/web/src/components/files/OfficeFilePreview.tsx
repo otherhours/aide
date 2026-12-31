@@ -1,4 +1,4 @@
-import type { OfficePreviewKind } from "@aide/shared/filePreview";
+import type { OfficePreviewKind } from "@diffy/shared/filePreview";
 import { useState } from "react";
 
 import { lazyPanel } from "~/lib/lazyPanel";

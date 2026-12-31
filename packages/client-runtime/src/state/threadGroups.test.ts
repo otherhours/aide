@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { createThreadGroupDestinationsCache, threadGroupDestinations } from "./threadGroups.ts";

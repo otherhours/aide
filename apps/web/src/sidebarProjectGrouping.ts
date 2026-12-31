@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { SidebarProjectGroupingMode } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
+import type { SidebarProjectGroupingMode } from "@diffy/contracts/settings";
 import {
   buildProjectGroups,
   derivePhysicalProjectKey,
@@ -9,8 +9,8 @@ import {
   resolveScratchProjectScopeKey,
   selectGroupDefaultProject,
   type ProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import { selectProjectWithProvider } from "@aide/client-runtime/state/new-thread-project";
+} from "@diffy/client-runtime/state/project-grouping";
+import { selectProjectWithProvider } from "@diffy/client-runtime/state/new-thread-project";
 import { msg, mSource, type Msg } from "gt-react";
 
 import type { MessageResolver } from "./i18n/messages";

@@ -15,12 +15,12 @@ import {
   type IssueInvolvement,
   type IssueLinkedPullRequest,
   type IssueViewerPermissions,
-} from "@aide/contracts/issue";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
+} from "@diffy/contracts/issue";
+import { decodeJsonResult } from "@diffy/shared/schemaJson";
 import {
   IssueTrackerError,
   type IssueTrackerApi,
-} from "@aide/source-control-core/server/IssueTracker";
+} from "@diffy/source-control-core/server/IssueTracker";
 
 import * as ForgejoCli from "./ForgejoCli.ts";
 import { isForgejoWipTitle } from "./forgejoPullRequests.ts";

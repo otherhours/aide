@@ -1,9 +1,9 @@
 import {
   pullRequestRepositoryKey,
   type AssignableProject,
-} from "@aide/client-runtime/pull-request-list-merge";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/pull-request-list-merge";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@diffy/contracts/environment";
 
 export interface PickableEnvironment {
   readonly environmentId: EnvironmentId;

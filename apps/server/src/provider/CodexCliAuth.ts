@@ -1,6 +1,6 @@
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderSetupError, type ProviderAuthMethod } from "@aide/contracts/providerSetup";
-import * as ProviderAuthFlow from "@aide/provider-core/server/providerAuthFlow";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthMethod } from "@diffy/contracts/providerSetup";
+import * as ProviderAuthFlow from "@diffy/provider-core/server/providerAuthFlow";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";

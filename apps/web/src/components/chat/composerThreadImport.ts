@@ -2,8 +2,8 @@ import {
   type AttachmentAddition,
   beginAttachmentAddition,
   endAttachmentAddition,
-} from "@aide/client-runtime/state/attachments";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
+} from "@diffy/client-runtime/state/attachments";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@diffy/contracts/chatAttachment";
 
 export function remainingComposerAttachmentSlots(
   attachmentCount: number,

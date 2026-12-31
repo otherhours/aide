@@ -1,16 +1,16 @@
 import {
   applyCommandOutputFrame,
   EMPTY_COMMAND_OUTPUT,
-} from "@aide/client-runtime/state/command-output";
+} from "@diffy/client-runtime/state/command-output";
 import {
   GUEST_COMMAND_OUTPUT_ROUTE,
   GUEST_ITEM_ROUTE,
   GUEST_SHARE_PARAM,
-} from "@aide/contracts/guestShare";
+} from "@diffy/contracts/guestShare";
 import {
   OrchestrationV2CommandOutputFrame,
   OrchestrationV2GetTurnItemResult,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -20,7 +20,7 @@ import * as Stream from "effect/Stream";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-react";
 
-import { MarkedText, translatableMessage } from "@aide/client-runtime/errors";
+import { MarkedText, translatableMessage } from "@diffy/client-runtime/errors";
 
 import type { TurnItemSource } from "../chat/timelineRowContext";
 

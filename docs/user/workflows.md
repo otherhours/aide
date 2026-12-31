@@ -6,19 +6,19 @@ Use a **scheduled task** for a single prompt on a timer or webhook; use a **work
 
 ## Enable workflows
 
-Turn on **Settings → Labs → Workflows** on the server that will run them (or set `"workflowsEnabled": true` in `~/.aide/userdata/settings.json` on headless servers). Existing runs pause while disabled and resume when re-enabled.
+Turn on **Settings → Labs → Workflows** on the server that will run them (or set `"workflowsEnabled": true` in `~/.diffy/userdata/settings.json` on headless servers). Existing runs pause while disabled and resume when re-enabled.
 
 ## Create a workflow
 
-Place `.ts` files in `~/.aide/workflows/` (or the path in `AIDE_WORKFLOWS`). The server watches the folder and hot-reloads valid edits.
+Place `.ts` files in `~/.diffy/workflows/` (or the path in `DIFFY_WORKFLOWS`). The server watches the folder and hot-reloads valid edits.
 
-- **With an agent (recommended)**: Copy the [`aide-workflows` skill](https://github.com/otherhours/aide/blob/main/skills/aide-workflows/SKILL.md) into your agent's skills folder (e.g. `~/.claude/skills/` or `~/.agents/skills/`) and describe what you want.
-- **Directly**: Edit files in `~/.aide/workflows/` or use **Definitions** on the Workflows page (**Open workflows** in the command palette; saving/deleting in the app requires terminal access).
+- **With an agent (recommended)**: Copy the [`diffy-workflows` skill](https://github.com/otherhours/diffy/blob/main/skills/diffy-workflows/SKILL.md) into your agent's skills folder (e.g. `~/.claude/skills/` or `~/.agents/skills/`) and describe what you want.
+- **Directly**: Edit files in `~/.diffy/workflows/` or use **Definitions** on the Workflows page (**Open workflows** in the command palette; saving/deleting in the app requires terminal access).
 
-Example (`~/.aide/workflows/release.ts`):
+Example (`~/.diffy/workflows/release.ts`):
 
 ```ts
-const { workflow, step, ask, stop, title } = aide;
+const { workflow, step, ask, stop, title } = diffy;
 
 export default workflow(
   "release",
@@ -36,33 +36,33 @@ export default workflow(
 );
 ```
 
-- `aide`, `Effect`, `Schema`, and `Option` are globals—no imports needed.
+- `diffy`, `Effect`, `Schema`, and `Option` are globals—no imports needed.
 - Filenames may use letters, digits, `-`, `_`, and `.`. Dot-files and subfolders are ignored (put shared helpers in a subfolder; edits to them reload the workflows that import them).
 - **Versioning**: Keep older workflow versions defined while they have unfinished runs; bump `version` to deploy new steps alongside active runs.
 
 ## Wait for delegated work
 
-If a later step needs the result of delegated work, give `aide.agent` a `returns` schema. In the `brief`, tell the agent to end its turn while it waits and call `aide_submit_output` when the result arrives.
+If a later step needs the result of delegated work, give `diffy.agent` a `returns` schema. In the `brief`, tell the agent to end its turn while it waits and call `diffy_submit_output` when the result arrives.
 
 Choose a `quiet` period longer than the expected wait. With `quiet: "20 minutes"`, the workflow can prompt the agent for a missing result after its thread has been idle for 20 minutes, even if a delegated task is still running. The `timeout: "45 minutes"` timer starts after the first turn launches and includes the wait for the result and any corrections.
 
-Without `quiet`, the workflow asks for a missing result as soon as the turn ends. Without `returns`, the step ignores `quiet` and returns the agent's last message when the first turn completes. If the agent sends no text, aide supplies `Child task completed without an assistant result.` on the workflow server or an empty string in a linked environment.
+Without `quiet`, the workflow asks for a missing result as soon as the turn ends. Without `returns`, the step ignores `quiet` and returns the agent's last message when the first turn completes. If the agent sends no text, diffy supplies `Child task completed without an assistant result.` on the workflow server or an empty string in a linked environment.
 
 ## CLI commands
 
 ```sh
-aide workflow start <name> --input '<json>' --key <key>
-aide workflow list [--status paused] [--tag <tag>] [--subject <url or id>]
-aide workflow show <run>
-aide workflow resume <run>
-aide workflow cancel <run> [--reason '<why>']
-aide workflow questions [--kind <kind>]
-aide workflow signal '{"choice":"yes"}' --run <run> --wait <name>
-aide workflow signal '<json>' --workflow <name> --channel <channel>
-aide workflow withdraw --run <run> --wait <name> [--reason '<why>']
-aide workflow hooks
-aide workflow store list
-aide workflow store set <key> '<json>'
+diffy workflow start <name> --input '<json>' --key <key>
+diffy workflow list [--status paused] [--tag <tag>] [--subject <url or id>]
+diffy workflow show <run>
+diffy workflow resume <run>
+diffy workflow cancel <run> [--reason '<why>']
+diffy workflow questions [--kind <kind>]
+diffy workflow signal '{"choice":"yes"}' --run <run> --wait <name>
+diffy workflow signal '<json>' --workflow <name> --channel <channel>
+diffy workflow withdraw --run <run> --wait <name> [--reason '<why>']
+diffy workflow hooks
+diffy workflow store list
+diffy workflow store set <key> '<json>'
 ```
 
 - `--key` deduplicates starts across retries and version bumps.
@@ -72,9 +72,9 @@ aide workflow store set <key> '<json>'
 
 ## Questions, tags, and subjects
 
-- **Question kinds & tags**: Declare `asks: { kindKey: "Label" }` in workflow options and pass `kind` to `ask(...)` to filter open questions under **Needs you** (and `aide workflow questions --kind <kind>`). Use `tags([...])` to label runs for filtering.
+- **Question kinds & tags**: Declare `asks: { kindKey: "Label" }` in workflow options and pass `kind` to `ask(...)` to filter open questions under **Needs you** (and `diffy workflow questions --kind <kind>`). Use `tags([...])` to label runs for filtering.
 - **Rich choices & links**: Pass `links: [{ label, url }]` and choice objects `{ value, description, requireReason }` to require an explanation before answering. Answers record `answeredAt` and `answeredBy`.
-- **Subjects**: Call `subject(issueOrPrOrThreadOrUrl)` (or pass `{ subject }` to `start(...)`) to display and link the target item in run lists, issue/PR views, and `aide workflow list --subject <url>`. An issue or pull request view, and `--subject`, also show the runs that opened or touched that item, not only the run it is the subject of.
+- **Subjects**: Call `subject(issueOrPrOrThreadOrUrl)` (or pass `{ subject }` to `start(...)`) to display and link the target item in run lists, issue/PR views, and `diffy workflow list --subject <url>`. An issue or pull request view, and `--subject`, also show the runs that opened or touched that item, not only the run it is the subject of.
 
 ## Concurrency limits
 
@@ -85,7 +85,7 @@ aide workflow store set <key> '<json>'
 ## Triggers
 
 - **Schedules**: `every` runs on an interval; `daily` runs at a local time of day (skipped if missed by >10 minutes while offline).
-- **Webhooks**: Run `aide workflow hooks` to get each hook's secret path (prepend your server URL). Deduplicates retries by delivery header (e.g. `X-GitHub-Delivery`), rejects bodies >1 MiB, and rate-limits to 60 runs/min (`429`). Blocked if managed policy disables webhooks.
+- **Webhooks**: Run `diffy workflow hooks` to get each hook's secret path (prepend your server URL). Deduplicates retries by delivery header (e.g. `X-GitHub-Delivery`), rejects bodies >1 MiB, and rate-limits to 60 runs/min (`429`). Blocked if managed policy disables webhooks.
 - **Issues & PRs**: Triggers automatically on new issues or PRs via **Settings → Source control & issues** (polled ~every minute; only items opened after the workflow first loads).
 
 ## Follow runs, agent threads, and failures

@@ -1,8 +1,8 @@
-import type { OrchestrationV2ProjectedTurnItem } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2ProjectedTurnItem } from "@diffy/contracts/orchestrationV2";
 import type {
   ThreadStructure,
   ThreadStructureVisibleTurnItem,
-} from "@aide/client-runtime/state/shell";
+} from "@diffy/client-runtime/state/shell";
 import {
   deriveLatestThreadRun,
   deriveProviderSubagentStatus,
@@ -12,11 +12,11 @@ import {
   deriveThreadPendingBackgroundTasks,
   deriveThreadStructureRuntime,
   type ProviderDrivers,
-} from "@aide/client-runtime/state/thread-execution";
-import { derivePendingThreadRequests } from "@aide/client-runtime/state/thread-requests";
-import { stopRequestedRunIds } from "@aide/client-runtime/state/thread-workflows";
-import { isCompleteTurnItemRow } from "@aide/client-runtime/state/threads";
-import { workspacePreparationRetryRunIds } from "@aide/client-runtime/state/turn-item-presentation";
+} from "@diffy/client-runtime/state/thread-execution";
+import { derivePendingThreadRequests } from "@diffy/client-runtime/state/thread-requests";
+import { stopRequestedRunIds } from "@diffy/client-runtime/state/thread-workflows";
+import { isCompleteTurnItemRow } from "@diffy/client-runtime/state/threads";
+import { workspacePreparationRetryRunIds } from "@diffy/client-runtime/state/turn-item-presentation";
 import { hasThreadStartCheckpoint } from "../ChatView.logic";
 
 // ChatView reads these through useThreadStructureValue and useQuietThreadVisibleTurnItemsValue,

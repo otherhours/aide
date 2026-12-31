@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A project creation reply leaves a newly opened command palette open",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Current work", messages: ["Start"] });
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Current work", messages: ["Start"] });
     await browser.addInitScript(() => {
       const starts = new WeakMap<WebSocket, string>();
       const send = WebSocket.prototype.send;
@@ -63,7 +63,7 @@ test(
       } as typeof WebSocket.prototype.addEventListener;
     });
 
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByText("Start", { exact: true }).waitFor({ timeout: 30_000 });
     const palette = screen.getByRole("dialog", "Command palette");
     await browser.keyboard.press("Control+k");

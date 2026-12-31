@@ -1,19 +1,19 @@
 import * as Function from "effect/Function";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_MODEL_BY_PROVIDER } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_MODEL_BY_PROVIDER } from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   defaultInstanceIdForDriver,
   ProviderInstanceId,
   type ProviderDriverKind,
-} from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/providerInstance";
 import type {
   ServerProvider,
   ServerProviderModel,
   ServerProviderState,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import { isPersonalDriverAllowed } from "./lib/personalAllowlist";
-import { resolveReportedProviderEnabled, type ServerSettings } from "@aide/contracts/settings";
+import { resolveReportedProviderEnabled, type ServerSettings } from "@diffy/contracts/settings";
 import {
   isProviderSnapshotHealthy,
   isProviderSnapshotPickerReady,
@@ -21,13 +21,13 @@ import {
   resolveProviderInstanceDisplayName,
   resolveProviderInstanceInitials,
   shouldShowInstanceBadge,
-} from "@aide/client-runtime/state/provider-instance-display";
+} from "@diffy/client-runtime/state/provider-instance-display";
 
 export { normalizeProviderAccentColor, resolveProviderInstanceInitials, shouldShowInstanceBadge };
 
 /** Placeholder for untargetable drafts. Never persist or dispatch it; disable send until replaced. */
 export const NO_PROVIDER_MODEL_SELECTION: ModelSelection = {
-  instanceId: ProviderInstanceId.make("aide_no_provider"),
+  instanceId: ProviderInstanceId.make("diffy_no_provider"),
   model: "",
 };
 

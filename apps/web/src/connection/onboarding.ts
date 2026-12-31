@@ -1,10 +1,10 @@
-import { ConnectionOnboarding } from "@aide/client-runtime/connection";
+import { ConnectionOnboarding } from "@diffy/client-runtime/connection";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DesktopSshEnvironmentTarget } from "@diffy/contracts/ipc";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "./runtime";

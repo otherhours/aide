@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import type {
   SourceControlDiscoveryResult,
   SourceControlProviderDiscoveryItem,
   SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type M, msg, type Msg } from "gt-i18n";

@@ -1,18 +1,18 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Quoted thread search excludes longer words after an accent",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    await aide.open("/");
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    await diffy.open("/");
     await screen.getByRole("button", "New thread in demo", { exact: true }).first().waitFor();
-    const match = await aide.thread({ project, title: "Open Cafe today", messages: ["Start"] });
+    const match = await diffy.thread({ project, title: "Open Cafe today", messages: ["Start"] });
     const longer = "Open Cafe\u0301teria";
-    await aide.thread({ project, title: longer, messages: ["Start"] });
-    await aide.open(match);
+    await diffy.thread({ project, title: longer, messages: ["Start"] });
+    await diffy.open(match);
     await screen.getByText("first fixture turn complete").waitFor();
 
     await browser.keyboard.press("Control+k");

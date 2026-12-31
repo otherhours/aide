@@ -1,5 +1,5 @@
-import { mediaKindFromPath } from "@aide/shared/mediaPreview";
-import { mediaUrlReference } from "@aide/client-runtime/media-reference";
+import { mediaKindFromPath } from "@diffy/shared/mediaPreview";
+import { mediaUrlReference } from "@diffy/client-runtime/media-reference";
 import type { ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

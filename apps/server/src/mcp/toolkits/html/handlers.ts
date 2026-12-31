@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 
 import * as HtmlRender from "../../../htmlRender/HtmlRender.ts";
@@ -72,7 +72,7 @@ const pageSource = Effect.fn("HtmlToolkit.pageSource")(function* (input: {
 });
 
 const handlers = {
-  // Local-file access limits this host browser to aide-launched agents.
+  // Local-file access limits this host browser to diffy-launched agents.
   html_preview: McpToolAccess.readsAsCaller((input) =>
     Effect.gen(function* () {
       const scope = yield* McpInvocationContext.McpInvocationContext;

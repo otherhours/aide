@@ -4,8 +4,8 @@ import {
   ungrouped,
   useSetThreadGroups,
 } from "../components/ThreadGroupDialog";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import { requestCustomSnooze } from "../components/customSnoozeDialogStore";
 import { openGuestShareDialog } from "../components/chat/guestShareDialogState";
 import {
@@ -13,12 +13,12 @@ import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { canSnooze, effectiveSnoozed } from "@aide/client-runtime/state/thread-settled";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ContextMenuSource } from "@aide/contracts/ipc";
+} from "@diffy/client-runtime/state/runtime";
+import { canSnooze, effectiveSnoozed } from "@diffy/client-runtime/state/thread-settled";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ContextMenuSource } from "@diffy/contracts/ipc";
 import { useRouter } from "@tanstack/react-router";
 import { type M, useMessages, msg } from "gt-react";
 
@@ -37,8 +37,8 @@ import { copyThreadReference } from "../lib/copyThreadReference";
 import { popOutThread } from "../threadPopoutActions";
 import { closeThreadPopout, isThreadPoppedOut, threadPopoutsSupported } from "../threadPopoutStore";
 import { buildThreadRouteParams } from "../threadRoutes";
-import { threadChipCopyTarget } from "@aide/client-runtime/thread-reference";
-import { threadCanStartHandoff } from "@aide/client-runtime/state/peerLinks";
+import { threadChipCopyTarget } from "@diffy/client-runtime/thread-reference";
+import { threadCanStartHandoff } from "@diffy/client-runtime/state/peerLinks";
 import { canMoveThreadWorkspace, openThreadWorkspaceDialog } from "../state/threadWorkspace";
 import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
 import { threadEnvironment } from "../state/threads";
@@ -58,10 +58,10 @@ import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@diffy/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "../sidebarProjectGrouping";
-import { threadRuntimeCanArchive } from "@aide/client-runtime/state/models";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import { threadRuntimeCanArchive } from "@diffy/client-runtime/state/models";
+import type { EnvironmentThreadShell } from "@diffy/client-runtime/state/shell";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { type NewThreadHandler, useNewThreadHandler } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";

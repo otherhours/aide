@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
 import { useAtomValue } from "@effect/atom-react";
 import { use } from "react";
 import { T, useGT, useMessages } from "gt-react";

@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { DesktopSnapShotState } from "@aide/contracts/ipc";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { DesktopSnapShotState } from "@diffy/contracts/ipc";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

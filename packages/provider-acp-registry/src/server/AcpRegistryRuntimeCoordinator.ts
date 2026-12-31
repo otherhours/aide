@@ -1,8 +1,8 @@
 import type {
   AcpRegistryAcceptUrlAuthInput,
   AcpRegistryUrlAuthAction,
-} from "@aide/contracts/acpRegistry";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/acpRegistry";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as DateTime from "effect/DateTime";
@@ -106,7 +106,7 @@ export class AcpRegistryRuntimeCoordinator extends Context.Service<
       onUpdate: (action: AcpRegistryUrlAuthAction | null) => Effect.Effect<void>,
     ) => Effect.Effect<void>;
   }
->()("@aide/provider-acp-registry/server/AcpRegistryRuntimeCoordinator") {}
+>()("@diffy/provider-acp-registry/server/AcpRegistryRuntimeCoordinator") {}
 
 const withoutEntry = <K, V>(entries: ReadonlyMap<K, V>, key: K): ReadonlyMap<K, V> => {
   const next = new Map(entries);

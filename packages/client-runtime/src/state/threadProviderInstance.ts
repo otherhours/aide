@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 
 /** The provider instance a thread row shows: its driver, custom name, accent and icon. */
 export interface ThreadRowProviderInstance {

@@ -1,5 +1,5 @@
-import type { DpopFailureReason } from "@aide/contracts/baseSchemas";
-import type { RelayEnvironmentStatusResponse, RelayProtectedError } from "@aide/contracts/relay";
+import type { DpopFailureReason } from "@diffy/contracts/baseSchemas";
+import type { RelayEnvironmentStatusResponse, RelayProtectedError } from "@diffy/contracts/relay";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -143,7 +143,7 @@ export function relayOfflineReasonMessage(
     case "tunnel_released":
       return resolve(
         msg(
-          "Offline for a while, so its remote relay tunnel was removed. Start aide on that computer and update it to the latest version to reconnect.",
+          "Offline for a while, so its remote relay tunnel was removed. Start diffy on that computer and update it to the latest version to reconnect.",
         ),
       );
     case undefined:

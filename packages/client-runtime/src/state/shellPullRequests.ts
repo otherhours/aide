@@ -1,9 +1,9 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   OrchestrationV2ShellHttpSnapshot,
   type OrchestrationV2ShellSnapshot,
-} from "@aide/contracts/orchestrationV2";
-import { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@diffy/contracts/orchestrationV2";
+import { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";

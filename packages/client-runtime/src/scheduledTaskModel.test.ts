@@ -1,9 +1,9 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerConfig } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@diffy/contracts/model";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerConfig } from "@diffy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
 
 import { scheduledTaskDefaultModel } from "./scheduledTaskModel.ts";
 

@@ -1,6 +1,6 @@
-import { TextGenerationError } from "@aide/contracts/git";
+import { TextGenerationError } from "@diffy/contracts/git";
 import { FxSettings } from "../settings.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,39 +9,39 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import { makeLazyProviderAdapter } from "@aide/provider-core/server/lazyAdapter";
-import { acpSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@diffy/provider-core/server/ProviderLatestVersions";
+import { makeLazyProviderAdapter } from "@diffy/provider-core/server/lazyAdapter";
+import { acpSelectionTransition } from "@diffy/provider-core/server/selectionTransition";
 import type { FxAdapterDriverEnv } from "./adapter.ts";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
+import { ProviderDriverError } from "@diffy/provider-core/server/errors";
 import {
   buildInitialFxProviderSnapshot,
   checkFxProviderStatus,
   readFxDefaultChoice,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@diffy/provider-core/server/managedProvider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+} from "@diffy/provider-core/server/driver";
+import { withInstanceIdentity } from "@diffy/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@diffy/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
 import { discoverFxSkills } from "./skills.ts";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@aide/provider-core/server/maintenanceResolver";
+} from "@diffy/provider-core/server/maintenanceResolver";
 import { fetchLatestFxVersion, makeFxMaintenance } from "./maintenance.ts";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@aide/provider-core/server/textGeneration";
+} from "@diffy/provider-core/server/snapshotSettings";
+import type { ProviderTextGeneration } from "@diffy/provider-core/server/textGeneration";
 import { FX_DRIVER_KIND, FxProviderCapabilities } from "./constants.ts";
 
 const decodeFxSettings = Schema.decodeSync(FxSettings);

@@ -5,30 +5,30 @@ vi.mock("./branding", () => branding);
 import { manualServerUpdateCommand, resolveVersionMismatch } from "./versionSkew";
 
 const MISMATCH_HINT =
-  "Version mismatch. Try syncing the client and server to the same aide version.";
+  "Version mismatch. Try syncing the client and server to the same diffy version.";
 
 describe("versionSkew", () => {
   it("updates only the proven install and safely quotes its paths", () => {
     expect(manualServerUpdateCommand("0.0.45", { kind: "npm-global", prefix: "/opt/node" })).toBe(
-      "npm install --global --prefix '/opt/node' aide@0.0.45",
+      "npm install --global --prefix '/opt/node' diffy@0.0.45",
     );
     expect(
       manualServerUpdateCommand("0.0.45", { kind: "npm-global", prefix: "/opt/maria's node" }),
-    ).toBe("npm install --global --prefix '/opt/maria'\\''s node' aide@0.0.45");
+    ).toBe("npm install --global --prefix '/opt/maria'\\''s node' diffy@0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
-        kind: "aide-launcher",
-        launcher: "aide",
-        baseDir: "/home/u/.aide",
+        kind: "diffy-launcher",
+        launcher: "diffy",
+        baseDir: "/home/u/.diffy",
       }),
-    ).toBe("'aide' update --base-dir '/home/u/.aide' 0.0.45");
+    ).toBe("'diffy' update --base-dir '/home/u/.diffy' 0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
-        kind: "aide-launcher",
-        launcher: "/opt/maria's bin/aide",
-        baseDir: "/data/aide home",
+        kind: "diffy-launcher",
+        launcher: "/opt/maria's bin/diffy",
+        baseDir: "/data/diffy home",
       }),
-    ).toBe("'/opt/maria'\\''s bin/aide' update --base-dir '/data/aide home' 0.0.45");
+    ).toBe("'/opt/maria'\\''s bin/diffy' update --base-dir '/data/diffy home' 0.0.45");
   });
   beforeEach(() => {
     branding.APP_VERSION = "0.0.34";

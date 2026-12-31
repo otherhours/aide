@@ -1,4 +1,4 @@
-import { createPreviewEnvironmentAtoms } from "@aide/client-runtime/state/preview";
+import { createPreviewEnvironmentAtoms } from "@diffy/client-runtime/state/preview";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

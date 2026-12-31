@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import * as Schema from "effect/Schema";
-import type { DeviceHubAccess } from "@aide/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@diffy/client-runtime/state/deviceHubAccess";
 import { useAtomMount, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { useMessages, T, useGT } from "gt-react";
 import { useRef, useState } from "react";

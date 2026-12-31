@@ -1,10 +1,10 @@
 import {
   composerRequiresModifier,
   composerShortcutEmpty,
-} from "@aide/client-runtime/composer-shortcut-context";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+} from "@diffy/client-runtime/composer-shortcut-context";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { msg, useGT, useMessages, plural, part as gtPart } from "gt-react";
-import { resolveThreadOrigin } from "@aide/client-runtime/thread-origin";
+import { resolveThreadOrigin } from "@diffy/client-runtime/thread-origin";
 import { useThreadTitle } from "../state/threadTitles";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
 import {
@@ -12,17 +12,17 @@ import {
   draftSupportedRuntimeModes,
 } from "./chat/runtimeModeConfig";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { resolveNewThreadModelSelection } from "@aide/shared/usageLimits";
-import { serializeCodeBlockToMarkdown } from "@aide/shared/markdownClipboard";
-import { queuedRunEditBlockedReason } from "@aide/client-runtime/queued-run-edit";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
+import { resolveNewThreadModelSelection } from "@diffy/shared/usageLimits";
+import { serializeCodeBlockToMarkdown } from "@diffy/shared/markdownClipboard";
+import { queuedRunEditBlockedReason } from "@diffy/client-runtime/queued-run-edit";
 import { ScrollToEndButton, WorkspaceFileDropOverlay } from "./chat/TimelineOverlays";
 import { usePasteToFocusComposer } from "./chat/usePasteToFocusComposer";
 import { useFocusComposerOnThreadOpen } from "./chat/useFocusComposerOnThreadOpen";
 import {
   announcedRun,
   isDetailBehindShell,
-} from "@aide/client-runtime/state/thread-activity-announcement";
+} from "@diffy/client-runtime/state/thread-activity-announcement";
 import {
   deriveAvailableRevertTurnCounts,
   presentThreadShellFromProjection,
@@ -70,44 +70,44 @@ import {
   filterNonRolledBackSubagentShells,
   hasAnyThreadSubagents,
   partitionProjectionSubagents,
-} from "@aide/client-runtime/state/thread-subagents";
+} from "@diffy/client-runtime/state/thread-subagents";
 import {
   deriveProactiveSubagentsKey,
   hasActiveFamilySubagents,
 } from "./chat/threadSubagentsPanel.logic";
-import { subagentRequest } from "@aide/client-runtime/state/threads";
+import { subagentRequest } from "@diffy/client-runtime/state/threads";
 import { usePendingThreadRequests } from "./chat/usePendingThreadRequests";
-import { createWorktreeWhileTyping } from "@aide/client-runtime/state/vcs";
-import { isScratchProject } from "@aide/client-runtime/state/projects";
-import { resolveWorktreeRepositorySelection } from "@aide/client-runtime/state/thread-repositories";
-import { visibleThreadPullRequests } from "@aide/shared/threadPullRequests";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
+import { createWorktreeWhileTyping } from "@diffy/client-runtime/state/vcs";
+import { isScratchProject } from "@diffy/client-runtime/state/projects";
+import { resolveWorktreeRepositorySelection } from "@diffy/client-runtime/state/thread-repositories";
+import { visibleThreadPullRequests } from "@diffy/shared/threadPullRequests";
+import type { AssistantCitation } from "@diffy/contracts/assistantCitations";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   AuthPreviewOperateScope,
   AuthTerminalOperateScope,
-} from "@aide/contracts/auth";
+} from "@diffy/contracts/auth";
 import {
   CommandId,
   type EnvironmentId,
   type MessageId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ChatFileAttachment } from "@aide/contracts/chatAttachment";
-import type { ResponseContextRecord, ThreadContextRecord } from "@aide/contracts/composerContext";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/baseSchemas";
+import type { ChatFileAttachment } from "@diffy/contracts/chatAttachment";
+import type { ResponseContextRecord, ThreadContextRecord } from "@diffy/contracts/composerContext";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewAnnotationPayload } from "@diffy/contracts/ipc";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   missingWorkspacePath,
   WORKSPACE_MISSING_ERROR_CODE,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { UsageLimitSourceSnapshots } from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
-import { resolveIdleCompaction } from "@aide/contracts/settings";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { ProviderInteractionMode, RuntimeMode } from "@diffy/contracts/providerPolicy";
+import type { UsageLimitSourceSnapshots } from "@diffy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { resolveIdleCompaction } from "@diffy/contracts/settings";
 import { feedbackBannerItem } from "./chat/ComposerFeedback";
 import { freshSessionBannerItem } from "./chat/ComposerFreshSession";
 import { heldComposerSendBannerItem } from "./chat/ComposerHeldSendBanner";
@@ -139,7 +139,7 @@ import {
   selectThreadStartCheckpointInPagedHistory,
 } from "./chat/threadSelections";
 import { useChatShortcuts } from "./chat/useChatShortcuts";
-import { threadCanStartHandoff } from "@aide/client-runtime/state/peerLinks";
+import { threadCanStartHandoff } from "@diffy/client-runtime/state/peerLinks";
 import { canMoveThreadWorkspaceAtom } from "../state/threadWorkspace";
 import { MissingWorkspaceWarning } from "./chat/ThreadWorkspaceDialog";
 import { ChatBannerLane } from "./chat/ChatBannerLane";
@@ -156,18 +156,18 @@ import {
   shellPendingBackgroundTasks,
   limitRecoveryOwnsSnooze,
   threadLimitNoticeResetAt,
-} from "@aide/client-runtime/state/thread-execution";
+} from "@diffy/client-runtime/state/thread-execution";
 import {
   resolveWorkflowOpening,
   workflowOpeningParentThreadId,
-} from "@aide/client-runtime/state/subagentRuntime";
+} from "@diffy/client-runtime/state/subagentRuntime";
 import {
   getUserQueuedThreadRuns,
   hasPendingMergeBack,
   threadCanSteer,
   threadSupportsProviderHandoff,
-} from "@aide/client-runtime/state/thread-workflows";
-import { canContinueConversation, resolvePendingHandoff } from "@aide/client-runtime/handoff";
+} from "@diffy/client-runtime/state/thread-workflows";
+import { canContinueConversation, resolvePendingHandoff } from "@diffy/client-runtime/handoff";
 import { PendingMergeBackRow } from "./chat/V2LifecycleRow";
 import {
   codexFeedbackMessage,
@@ -176,19 +176,19 @@ import {
   shouldShowLoadEarlierControl,
   type CodexFeedbackSubmission,
   resolveLatestForkTarget,
-} from "@aide/client-runtime/state/threads";
+} from "@diffy/client-runtime/state/threads";
 import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import { formatModelSlugName, resolveSelectableModel } from "@aide/shared/model";
-import { projectScriptCwd, resolveProjectScripts } from "@aide/shared/projectScripts";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { backgroundWorkHoldsCompletion } from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { orchestrationV2WorktreePending } from "@aide/shared/orchestrationV2ThreadError";
-import { resolveTerminalSessionLabel } from "@aide/shared/terminalLabelsCopy";
+} from "@diffy/client-runtime/environment";
+import { formatModelSlugName, resolveSelectableModel } from "@diffy/shared/model";
+import { projectScriptCwd, resolveProjectScripts } from "@diffy/shared/projectScripts";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
+import { backgroundWorkHoldsCompletion } from "@diffy/shared/orchestrationV2PendingBackgroundWork";
+import { orchestrationV2WorktreePending } from "@diffy/shared/orchestrationV2ThreadError";
+import { resolveTerminalSessionLabel } from "@diffy/shared/terminalLabelsCopy";
 import { useAtomValue } from "@effect/atom-react";
 import {
   type CSSProperties,
@@ -220,7 +220,7 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { isElectron } from "../env";
 import { useActiveThreadRef } from "../hooks/useActiveThreadRef";
@@ -279,7 +279,7 @@ import { ComposerContextPermissions } from "./ComposerContextPermissions";
 import { makeWorkspaceFileDropHandlers } from "./chat/workspaceFileDrop";
 import { isEditableFocused } from "../lib/editableFocus";
 import { backgroundVoiceInput, hasPresentedActiveVoiceInput } from "../speech/voiceInputSession";
-import { DEFAULT_RESOLVED_KEYBINDINGS, isMacPlatform } from "@aide/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS, isMacPlatform } from "@diffy/shared/keybindings";
 import { effectiveShortcutsForCommand, shortcutLabelForCommand } from "../keybindings";
 import { cn } from "~/lib/utils";
 import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "~/workspaceTitlebar";
@@ -317,7 +317,7 @@ import { readNewThreadProjectRef } from "../lib/newThreadProject";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@diffy/client-runtime/state/project-grouping";
 import {
   isSameFileDropTarget,
   useSidebarPendingFileDropStore,
@@ -332,7 +332,7 @@ import {
   DraftId,
 } from "../composerDraftStore";
 import { type TerminalContextDraft } from "../lib/terminalContext";
-import { collectInlineContextIds } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@diffy/client-runtime/composer-editor/inline-context-references";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
 import { terminalEnvironment } from "../state/terminal";
 import { useKnownTerminalSessions, useThreadRunningTerminalIds } from "../state/terminalSessions";
@@ -351,12 +351,12 @@ import {
   resolveComposerDispatchMode,
   shellCommandUnconfirmed,
   type ComposerDispatchMode,
-} from "@aide/client-runtime/state/composer-dispatch";
+} from "@diffy/client-runtime/state/composer-dispatch";
 import { environmentThreadDetails, threadEnvironment } from "../state/threads";
 import {
   resolveProviderMentionSkillsForCwd,
   resolveProvidersForCwd,
-} from "@aide/client-runtime/providerSkills";
+} from "@diffy/client-runtime/providerSkills";
 import { vcsEnvironment } from "../state/vcs";
 import {
   type EnvironmentPresentation,
@@ -414,7 +414,7 @@ import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
 import { useSideChat } from "./chat/useSideChat";
-import { sideThreadComposer, sideThreadKindOf } from "@aide/client-runtime/side-thread";
+import { sideThreadComposer, sideThreadKindOf } from "@diffy/client-runtime/side-thread";
 import { useOpenSurfaceInMainView } from "../hooks/useOpenSurfaceInMainView";
 import { useRemoteOpenState } from "~/remoteOpen";
 import { shouldShowOpenInPicker } from "./chat/OpenInPicker.logic";
@@ -460,7 +460,7 @@ import {
   keptProviderTurns,
   latestProviderTurnTokenUsage,
   resumeCompactionAvailableAtMs,
-} from "@aide/client-runtime/state/context-window";
+} from "@diffy/client-runtime/state/context-window";
 import { MOBILE_DRAFT_HEADLINE_VIEW_TRANSITION_NAME } from "./chat/draftHeroTransition";
 import {
   buildLocalDraftThread,
@@ -495,12 +495,12 @@ import { ChatTerminalDrawers } from "./chat/ChatTerminalDrawers";
 import { RightPanelTerminalReconciler } from "./PersistentThreadTerminals";
 import { ChatRightPanel } from "./chat/ChatRightPanel";
 import type { RightPanelTabsHandle } from "./RightPanelTabs";
-import { pastedSecretReferenceFiles } from "@aide/client-runtime/secret-request";
+import { pastedSecretReferenceFiles } from "@diffy/client-runtime/secret-request";
 import { useDraftEnvironmentRouting } from "./chat/useDraftEnvironmentRouting";
 import { branchMismatchBannerItem, extensionStatusBannerItem } from "./chat/ThreadActivityBanners";
 import { ThreadNow, ThreadSyncStatus } from "./chat/ThreadNow";
-import { threadRuntimeIsActive, type ThreadStructure } from "@aide/client-runtime/state/shell";
-import { resolveUnstartedThreadModelSelection } from "@aide/client-runtime/state/unstarted-thread-model";
+import { threadRuntimeIsActive, type ThreadStructure } from "@diffy/client-runtime/state/shell";
+import { resolveUnstartedThreadModelSelection } from "@diffy/client-runtime/state/unstarted-thread-model";
 import { useDelayedStatus } from "../hooks/useDelayedStatus";
 import { useTimelineFollow } from "./chat/useTimelineFollow";
 import { useCodexCliNotice } from "./chat/useCodexCliNotice";
@@ -530,7 +530,7 @@ const EMPTY_USAGE_LIMIT_SOURCES: UsageLimitSourceSnapshots = [];
 import {
   codexArtifactTemplatePromptToAppend,
   type CodexArtifactTemplate,
-} from "@aide/shared/codexArtifactTemplates";
+} from "@diffy/shared/codexArtifactTemplates";
 
 const EMPTY_FEEDBACK_SUBMISSIONS: ReadonlyArray<CodexFeedbackSubmission> = [];
 const EMPTY_PROVIDER_SKILLS: ServerProvider["skills"] = [];
@@ -656,7 +656,7 @@ export default function ChatView(props: ChatViewProps) {
   const routeThreadRef = scopeThreadRef(environmentId, threadId);
   const routeThreadKey = scopedThreadKey(routeThreadRef);
   const currentRouteThreadKeyRef = useRef<string | null>(routeThreadKey);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- publishes the committed route thread key to a ref that async handlers check before applying results
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- publishes the committed route thread key to a ref that async handlers check before applying results
   useLayoutEffect(() => {
     currentRouteThreadKeyRef.current = routeThreadKey;
     return () => {
@@ -769,7 +769,7 @@ export default function ChatView(props: ChatViewProps) {
     environmentId === primaryEnvironment?.environmentId &&
     threadSyncError === null &&
     (threadSyncPhase === "loading" || threadSyncPhase === "syncing");
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Keep telemetry off the link while this view catches up.
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- Keep telemetry off the link while this view catches up.
   useEffect(
     () => (syncingPrimaryThread ? holdBrowserTraceUploads() : undefined),
     [syncingPrimaryThread],
@@ -981,7 +981,7 @@ export default function ChatView(props: ChatViewProps) {
     setIsWorkspaceFileDragActive(false);
   }
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- window dragend listener that clears the workspace file drag state
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- window dragend listener that clears the workspace file drag state
   useEffect(() => {
     if (!isWorkspaceFileDragActive) return;
     const clearWorkspaceFileDrag = () => setIsWorkspaceFileDragActive(false);
@@ -1487,7 +1487,7 @@ export default function ChatView(props: ChatViewProps) {
   };
   const handleFilePendingChangeStable = useStableCallback(handleFilePendingChange);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- drops file surfaces from the right panel store once bootstrap shows the thread has no workspace
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- drops file surfaces from the right panel store once bootstrap shows the thread has no workspace
   useEffect(() => {
     if (!activeThreadRef || !activeEnvironmentBootstrapComplete) return;
     useRightPanelStore.getState().reconcileFileSurfaces(activeThreadRef, activeProject !== null);
@@ -2106,7 +2106,7 @@ export default function ChatView(props: ChatViewProps) {
   });
   const [resumeCompactionPermanentlyDismissed, setResumeCompactionPermanentlyDismissed] =
     useLocalStorage(
-      `aide:resume-compaction-dismissed:${environmentId}:${activeProviderInstanceId ?? "claudeAgent"}`,
+      `diffy:resume-compaction-dismissed:${environmentId}:${activeProviderInstanceId ?? "claudeAgent"}`,
       false,
       Schema.Boolean,
     );
@@ -2118,7 +2118,7 @@ export default function ChatView(props: ChatViewProps) {
         payload: { answers: request.answers },
       })),
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- persists the server-reported resume compaction dismissal to localStorage
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- persists the server-reported resume compaction dismissal to localStorage
   useEffect(() => {
     if (nativeResumeCompactionDismissed && !resumeCompactionPermanentlyDismissed) {
       setResumeCompactionPermanentlyDismissed(true);
@@ -2129,7 +2129,7 @@ export default function ChatView(props: ChatViewProps) {
     setResumeCompactionPermanentlyDismissed,
   ]);
   const [dismissedFallbackWindow, setDismissedFallbackWindow] = useLocalStorage(
-    `aide:fallback-notice-dismissed:${environmentId}`,
+    `diffy:fallback-notice-dismissed:${environmentId}`,
     null,
     DismissedFallbackWindowSchema,
   );
@@ -2151,7 +2151,7 @@ export default function ChatView(props: ChatViewProps) {
   const activeTerminalLaunchContext =
     terminalUiLaunchContext?.threadId === activeThreadId ? terminalUiLaunchContext : null;
   const liveIsGitRepo = gitStatusQuery.data?.isRepo;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- records live git repo status in the session cache read while the status query is unavailable
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- records live git repo status in the session cache read while the status query is unavailable
   useEffect(() => {
     if (gitStatusCwd !== null && liveIsGitRepo !== undefined) {
       rememberCheckoutIsRepo(environmentId, gitStatusCwd, liveIsGitRepo);
@@ -2273,7 +2273,7 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const onInterruptStable = useStableCallback(onInterrupt);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- window listener for the desktop snapshot event that focuses the composer
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- window listener for the desktop snapshot event that focuses the composer
   useEffect(
     () => (embedded || poppedOut ? undefined : subscribeSnapShotComposerFocus(focusComposerStable)),
     [embedded, poppedOut, focusComposerStable],
@@ -2522,7 +2522,7 @@ export default function ChatView(props: ChatViewProps) {
     hasActiveSubagents,
     onDiffPanelOpen,
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- consumes a pending maximize request from the right panel store once the panel can maximize
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- consumes a pending maximize request from the right panel store once the panel can maximize
   useEffect(() => {
     if (!canMaximizeRightPanel) return;
     if (useRightPanelStore.getState().consumeMaximizeRequest(routeThreadRef)) {
@@ -2646,7 +2646,7 @@ export default function ChatView(props: ChatViewProps) {
     isCoarsePointer ? ignoreComposerFocus : focusComposerStable,
   );
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- window focus listener that refocuses the composer after the window regains focus on a fine pointer
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- window focus listener that refocuses the composer after the window regains focus on a fine pointer
   useEffect(() => {
     if (
       embedded ||
@@ -2848,7 +2848,7 @@ export default function ChatView(props: ChatViewProps) {
     setScrollToEndClearance(clearance);
   };
   const publishComposerOverlayHeightStable = useStableCallback(publishComposerOverlayHeight);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- measures the composer overlay element before paint for a new thread or composer mount
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- measures the composer overlay element before paint for a new thread or composer mount
   useLayoutEffect(() => {
     if (!composerOverlayElement) return;
     composerTimelineInsetRef.current = 0;
@@ -2863,7 +2863,7 @@ export default function ChatView(props: ChatViewProps) {
     publishComposerOverlayHeightStable,
   ]);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- observes the composer overlay element's size before paint and publishes its height
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- observes the composer overlay element's size before paint and publishes its height
   useLayoutEffect(() => {
     if (!composerOverlayElement) return;
 
@@ -3517,7 +3517,7 @@ export default function ChatView(props: ChatViewProps) {
 
   // A focused desktop browser page forwards these chords as menu actions. The page is in the
   // main window, so they are the main chat's.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to desktop bridge menu actions that toggle or close the right panel
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- subscribes to desktop bridge menu actions that toggle or close the right panel
   useEffect(() => {
     if (embedded || backgroundThread || poppedOut) return;
     return window.desktopBridge?.onMenuAction((action) => {
@@ -3570,7 +3570,7 @@ export default function ChatView(props: ChatViewProps) {
         : serverConfig === null
           ? gt`Side chats are not ready yet. Try again in a moment.`
           : serverConfig.environment.capabilities.sideChats !== true
-            ? gt`Update this environment's aide server to use side chats.`
+            ? gt`Update this environment's diffy server to use side chats.`
             : poppedOut
               ? gt`Return to the main window to start a side chat.`
               : sideChatsOffered && !isServerThread
@@ -3911,7 +3911,7 @@ export default function ChatView(props: ChatViewProps) {
     threadKey: routeThreadKey,
     key: pendingGuestMessageKey,
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- scrolls the timeline list to the end when a new pending guest message joins its footer
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- scrolls the timeline list to the end when a new pending guest message joins its footer
   useEffect(() => {
     const previous = previousPendingGuestMessagesRef.current;
     previousPendingGuestMessagesRef.current = {
@@ -4055,7 +4055,7 @@ export default function ChatView(props: ChatViewProps) {
     !activeEnvironmentUnavailable &&
     !activePendingUserInput &&
     !feedbackUploading;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- switches the draft to local mode, then resends the waiting message once sending is idle
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- switches the draft to local mode, then resends the waiting message once sending is idle
   useEffect(() => {
     if (
       !workLocallyResendReady ||
@@ -4154,7 +4154,7 @@ export default function ChatView(props: ChatViewProps) {
   const consumePendingFileDrop = useSidebarPendingFileDropStore(
     (state) => state.consumePendingFileDrop,
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- hands pending sidebar file drops to the composer's imperative API once it mounts
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- hands pending sidebar file drops to the composer's imperative API once it mounts
   useEffect(() => {
     if (pendingSidebarFileDrops.length === 0) return;
     if (
@@ -4626,7 +4626,7 @@ export default function ChatView(props: ChatViewProps) {
                       "relative z-10",
                       // Only while the transition runs: the name stops the glass inside from blurring.
                       forceExpandedMobileComposer &&
-                        "in-data-[mobile-composer-route-transition=true]:[view-transition-name:aide-mobile-composer]",
+                        "in-data-[mobile-composer-route-transition=true]:[view-transition-name:diffy-mobile-composer]",
                     )}
                   >
                     <ChildThreadApprovals
@@ -5076,7 +5076,7 @@ export default function ChatView(props: ChatViewProps) {
           workspaceLayoutElement={workspaceLayoutElement}
           // `undefined` selects the hook's single app-wide key.
           widthStorageKey={
-            settings.sharedPanelWidth ? undefined : `aide:preview-panel-width:${activeThreadKey}`
+            settings.sharedPanelWidth ? undefined : `diffy:preview-panel-width:${activeThreadKey}`
           }
           sheetAnimationDurationMs={panelAnimationsActive ? panelAnimationDurationMs : 0}
           onCloseSheet={closePreviewPanelStable}

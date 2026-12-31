@@ -1,20 +1,20 @@
-import { AuthFilesystemReadScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { FILESYSTEM_METADATA_PATH_MAX_LENGTH } from "@aide/contracts/filesystem";
+import { AuthFilesystemReadScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { FILESYSTEM_METADATA_PATH_MAX_LENGTH } from "@diffy/contracts/filesystem";
 import {
   joinPath,
   parseFileUrlHref,
   resolvePathLinkTarget,
   splitFilePathPosition,
-} from "@aide/shared/fileLinks";
+} from "@diffy/shared/fileLinks";
 import {
   isAbsolutePath,
   isNetworkPath,
   isWindowsAbsolutePath,
   normalizeFileMetadataPath,
-} from "@aide/shared/path";
-import { safeDecodeURIComponent } from "@aide/shared/markdownLinks";
+} from "@diffy/shared/path";
+import { safeDecodeURIComponent } from "@diffy/shared/markdownLinks";
 import { useContext } from "react";
 
 import { useEnvironmentScope } from "../state/session";

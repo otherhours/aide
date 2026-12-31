@@ -1,5 +1,5 @@
-import { markdownMathRanges } from "@aide/shared/markdownMath";
-import { speakTex, type SpeakMath } from "@aide/shared/read-aloud";
+import { markdownMathRanges } from "@diffy/shared/markdownMath";
+import { speakTex, type SpeakMath } from "@diffy/shared/read-aloud";
 import { getClientSettings } from "../hooks/useSettings";
 import { getLocale } from "gt-react";
 

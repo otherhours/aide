@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import {
   hostRequestObservedLabel,
   verifiedHostRequestCode,
   type HostRequestDecision,
   managedRelaySessionAtom,
-} from "@aide/client-runtime/relay";
+} from "@diffy/client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { RelayHostRequest } from "@aide/contracts/relay";
+} from "@diffy/client-runtime/state/runtime";
+import type { RelayHostRequest } from "@diffy/contracts/relay";
 import { MonitorSmartphoneIcon } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useEffect, useEffectEvent, useState } from "react";
@@ -20,11 +20,11 @@ import {
   useManagedRelayHostRequests,
   useHostRequestNotice,
 } from "../../cloud/managedRelayState";
-import { relayFailureReason } from "@aide/client-runtime/relay";
+import { relayFailureReason } from "@diffy/client-runtime/relay";
 import { useClientSettings, useClientSettingsHydrated } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { formatRelativeTimeLabel } from "@aide/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@diffy/client-runtime/relative-time";
 import { ClerkUserProfileRow } from "../clerk/ClerkUserProfilePage";
 import { DialogWindow } from "../DialogWindow";
 import {
@@ -69,7 +69,7 @@ function HostRequestDetails({ request }: { readonly request: RelayHostRequest })
     <>
       <p>
         <T>
-          Reported: <Var>{platform}</Var> <Var>{arch}</Var>, aide{" "}
+          Reported: <Var>{platform}</Var> <Var>{arch}</Var>, diffy{" "}
           <Var>{request.reported.version}</Var>
         </T>
       </p>
@@ -108,7 +108,7 @@ function HostRequestWatcher({ accountId }: { readonly accountId: string }) {
   })`Review`;
   const nameLabel = gt`Reported name`;
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- keep one toast until the request is reviewed, dismissed or withdrawn
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- keep one toast until the request is reviewed, dismissed or withdrawn
   useEffect(() => {
     if (!requestId) return;
     let active = true;
@@ -195,7 +195,7 @@ function HostRequestWatcher({ accountId }: { readonly accountId: string }) {
   );
 }
 
-/** Machines asking to join this account through `aide connect --for`. Hidden when there are none. */
+/** Machines asking to join this account through `diffy connect --for`. Hidden when there are none. */
 export function RemoteRelayHostRequests() {
   const m = useMessages();
   const now = Date.parse(`${useNowMinute()}:00.000Z`);

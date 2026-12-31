@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import type {
   IssueListCursors,
   IssueListEntry,
@@ -7,11 +7,11 @@ import type {
   IssueListSort,
   IssueScopeRef,
   IssueTrackerSummary,
-} from "@aide/contracts/issue";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/issue";
+import type { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import { foldSearchText } from "@aide/shared/path";
+import { splitsSurrogatePair } from "@diffy/shared/assistantCitations";
+import { foldSearchText } from "@diffy/shared/path";
 import { pullRequestFilterProjects } from "./pullRequestProjectFilter.ts";
 import { mergeIssueListPage } from "./state/issues.ts";
 import { sourceControlClients } from "./sourceControlClients.ts";

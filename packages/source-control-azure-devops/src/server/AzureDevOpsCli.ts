@@ -9,20 +9,20 @@ import {
   NonNegativeInt,
   TrimmedNonEmptyString,
   trimAsciiWhitespace,
-} from "@aide/contracts/baseSchemas";
-import type { SourceControlRepositoryVisibility } from "@aide/contracts/sourceControl";
-import type { VcsError, VcsProcessExitFailureKind } from "@aide/contracts/vcs";
+} from "@diffy/contracts/baseSchemas";
+import type { SourceControlRepositoryVisibility } from "@diffy/contracts/sourceControl";
+import type { VcsError, VcsProcessExitFailureKind } from "@diffy/contracts/vcs";
 
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@diffy/shared/shell";
 import { AzureCliInstallLocation } from "./azureCliLauncher.ts";
 import {
   decodeAzureDevOpsPullRequestJson,
   decodeAzureDevOpsPullRequestListJson,
   type NormalizedAzureDevOpsPullRequestRecord,
 } from "./azureDevOpsPullRequests.ts";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@diffy/source-control-core/server/SourceControlProvider";
 
 // Endpoint security that scans each of the ~800 files az opens can make it take a minute to start.
 export const AZ_TIMEOUT_MS = 120_000;
@@ -224,7 +224,7 @@ export class AzureDevOpsCli extends Context.Service<
       readonly args: ReadonlyArray<string>;
       readonly timeoutMs?: number;
       readonly maxOutputBytes?: number;
-      /** The remote aide selected; without one, the checkout's primary remote scopes the command. */
+      /** The remote diffy selected; without one, the checkout's primary remote scopes the command. */
       readonly remoteUrl?: string;
       readonly stdin?: string;
     }) => Effect.Effect<SourceControlHost.SourceControlProcessOutput, AzureDevOpsCliError>;
@@ -291,7 +291,7 @@ export class AzureDevOpsCli extends Context.Service<
       readonly remoteUrl?: string;
     }) => Effect.Effect<string | null, AzureDevOpsCliError>;
   }
->()("@aide/source-control-azure-devops/server/AzureDevOpsCli") {}
+>()("@diffy/source-control-azure-devops/server/AzureDevOpsCli") {}
 
 /** The pull request number in `42`, `#42` or a pull request URL. */
 function normalizeChangeRequestId(reference: string): string | null {
@@ -384,7 +384,7 @@ function decodeAzureDevOpsJson<S extends Schema.Top>(
   );
 }
 
-/** The remote that scopes `az` when aide selected none, from `git remote -v` output. */
+/** The remote that scopes `az` when diffy selected none, from `git remote -v` output. */
 export function primaryRemoteUrl(output: string) {
   if (!output.endsWith("\n")) return null;
   const remotes = new Map<string, string>();

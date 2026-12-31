@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolvePullRequestDetailChecks } from "@aide/client-runtime/pull-request-checks";
-import { pullRequestPendingEditsFor } from "@aide/client-runtime/state/pull-requests";
-import { AuthSourceControlWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { resolvePullRequestDetailChecks } from "@diffy/client-runtime/pull-request-checks";
+import { pullRequestPendingEditsFor } from "@diffy/client-runtime/state/pull-requests";
+import { AuthSourceControlWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestActivity,
   PullRequestListEntry,
   PullRequestRef,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 import { useState } from "react";
 
 import { usePullRequestChecksRefresh } from "~/hooks/usePullRequestChecksRefresh";

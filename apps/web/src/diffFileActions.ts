@@ -1,13 +1,13 @@
-import { projectPanelPath } from "@aide/client-runtime/project-entry-path";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { joinPath } from "@aide/shared/fileLinks";
+import { projectPanelPath } from "@diffy/client-runtime/project-entry-path";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { joinPath } from "@diffy/shared/fileLinks";
 import {
   isAbsolutePath,
   isPosixAbsolutePath,
   isWindowsAbsolutePath,
   normalizeFileMetadataPath,
   workspaceRelativeFilePath,
-} from "@aide/shared/path";
+} from "@diffy/shared/path";
 
 import { useRightPanelStore } from "./rightPanelStore";
 

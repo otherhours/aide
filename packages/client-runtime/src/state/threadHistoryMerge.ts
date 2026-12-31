@@ -6,8 +6,8 @@ import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { isOrchestrationV2TurnItemVisible } from "@aide/shared/orchestrationV2Timeline";
+} from "@diffy/contracts/orchestrationV2";
+import { isOrchestrationV2TurnItemVisible } from "@diffy/shared/orchestrationV2Timeline";
 import * as DateTime from "effect/DateTime";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Result from "effect/Result";

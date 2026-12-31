@@ -1,7 +1,7 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Spinner } from "~/components/ui/spinner";
-import { selectProjectGroupingSettings } from "@aide/client-runtime/state/project-grouping";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { selectProjectGroupingSettings } from "@diffy/client-runtime/state/project-grouping";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestFilterOptionsInput,
@@ -9,8 +9,8 @@ import type {
   PullRequestLabel,
   PullRequestListFilters,
   PullRequestListState,
-} from "@aide/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

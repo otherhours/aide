@@ -12,8 +12,8 @@ import {
   type DeviceHostSummary,
   type DevicePlatform,
   type EasDeviceHostConfig,
-} from "@aide/contracts/device";
-import type { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
+} from "@diffy/contracts/device";
+import type { SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
@@ -32,11 +32,11 @@ import * as Semaphore from "effect/Semaphore";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
+import * as HostProcess from "@diffy/shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
 import { releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";
 import * as DeviceHost from "./DeviceHost.ts";
@@ -495,7 +495,7 @@ export const make = Effect.fn("EasDeviceHost.make")(function* (config: EasDevice
     context: DeviceHost.DeviceOpenContext | undefined,
     startedIn: number,
   ) {
-    const name = `aide · ${config.label} · ${(yield* Random.nextIntBetween(0, 0xffffff)).toString(16).padStart(6, "0")}`;
+    const name = `diffy · ${config.label} · ${(yield* Random.nextIntBetween(0, 0xffffff)).toString(16).padStart(6, "0")}`;
     // The credential comes first: without one, the answer is how to sign in,
     // not that the limit is reached.
     const expo = yield* api;

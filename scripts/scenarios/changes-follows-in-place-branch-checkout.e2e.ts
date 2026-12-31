@@ -3,14 +3,14 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run, ScenarioError } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Changes follows a branch checkout in the same folder",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    await aide.open("/settings/appearance");
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    await diffy.open("/settings/appearance");
     await screen.getByRole("button", /^Thread details: \d+ of \d+ on$/).tap();
     const changesSummary = screen.getByRole("menuitemcheckbox", "Changes", { exact: true });
     await changesSummary.tap();
@@ -36,9 +36,9 @@ test(
         yield* git("switch", "first-topic");
       }),
     );
-    const thread = await aide.thread({ project, title: "Switch branches", messages: ["first"] });
+    const thread = await diffy.thread({ project, title: "Switch branches", messages: ["first"] });
 
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByText("Diff", { exact: true }).tap();
     await screen.getByRole("combobox", /^Change comparison target/).tap();

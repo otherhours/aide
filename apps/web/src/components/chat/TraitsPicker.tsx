@@ -5,19 +5,19 @@ import {
   replaceDescriptorCurrentValue,
   selectableProviderOptionChoices,
   isReasoningSelect,
-} from "@aide/client-runtime/model-traits";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+} from "@diffy/client-runtime/model-traits";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProviderModel } from "@diffy/contracts/server";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,
   getProviderOptionDescriptors,
   isClaudeUltrathinkPrompt,
   resolveSelectableModel,
-} from "@aide/shared/model";
+} from "@diffy/shared/model";
 import { type M, mSource, msg, T, useMessages, type Msg } from "gt-react";
 import { memo } from "react";
 import { GaugeIcon } from "lucide-react";

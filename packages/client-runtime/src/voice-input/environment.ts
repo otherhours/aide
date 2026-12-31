@@ -1,14 +1,14 @@
 import {
   EnvironmentInternalError,
   EnvironmentRequestInvalidError,
-} from "@aide/contracts/environmentHttp";
+} from "@diffy/contracts/environmentHttp";
 import {
   type SpeechSynthesisProvider,
   type SpeechSynthesisRequest,
   SPEECH_SYNTHESIS_AUDIO_PATH,
   SpeechSynthesisError,
-} from "@aide/contracts/readAloud";
-import type { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
+} from "@diffy/contracts/readAloud";
+import type { SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
 import {
   CloudSpeechError,
   OpenRouterSignInError,
@@ -20,12 +20,12 @@ import {
   type SpeechModelUnloadTimeout,
   type SpeechTranscriptionOptions,
   type SpeechPostProcessingOptions,
-} from "@aide/contracts/speech";
+} from "@diffy/contracts/speech";
 import {
   encodeSpeechPcmRequest,
   speechPcm16ToFloat32,
   type SpeechUpload,
-} from "@aide/shared/speech";
+} from "@diffy/shared/speech";
 import { msg } from "gt-i18n";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";

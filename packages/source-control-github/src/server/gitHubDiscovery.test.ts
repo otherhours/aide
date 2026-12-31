@@ -1,6 +1,6 @@
-import { ServerSettings } from "@aide/contracts/settings";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ServerSettings } from "@diffy/contracts/settings";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,8 +9,8 @@ import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
+import * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
 
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";

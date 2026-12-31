@@ -1,6 +1,6 @@
-import { DEFAULT_HOSTED_APP_URL } from "@aide/shared/connectAuth";
+import { DEFAULT_HOSTED_APP_URL } from "@diffy/shared/connectAuth";
 
-import { getPairingTokenFromUrl } from "@aide/shared/remote";
+import { getPairingTokenFromUrl } from "@diffy/shared/remote";
 
 export interface HostedPairingRequest {
   readonly host: string;
@@ -71,7 +71,7 @@ export function hasHostedPairingRequest(url: URL = new URL(window.location.href)
 export function buildHostedChannelSelectionUrl(input: {
   readonly channel: HostedAppChannel;
 }): string {
-  const url = new URL("/__aide/channel", configuredHostedAppUrl());
+  const url = new URL("/__diffy/channel", configuredHostedAppUrl());
   url.searchParams.set("channel", input.channel);
   return url.toString();
 }

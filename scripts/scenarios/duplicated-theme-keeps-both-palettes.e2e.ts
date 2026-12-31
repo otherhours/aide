@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Duplicating a theme keeps its light and dark palettes",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
-    await aide.open("/settings/appearance");
+  async ({ diffy, app, screen, browser }) => {
+    await diffy.project("demo");
+    await diffy.open("/settings/appearance");
 
     // The standard theme has no stored definition, so its copy takes its palettes another way.
-    for (const name of ["Grove", "aide"]) {
+    for (const name of ["Grove", "diffy"]) {
       await screen.getByRole("button", `Duplicate ${name}`, { exact: true }).tap();
       await browser
         .locator("[data-theme-editor-panel]")

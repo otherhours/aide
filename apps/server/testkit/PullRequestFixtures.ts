@@ -1,11 +1,11 @@
-import type { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { OrchestrationV2ThreadShell } from "@diffy/contracts/orchestrationV2";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
+} from "@diffy/contracts/threadPullRequest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

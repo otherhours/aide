@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@aide/contracts/ipc";
-import { acceptsTrackSwitchRelease } from "@aide/shared/cliRelease";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@diffy/contracts/ipc";
+import { acceptsTrackSwitchRelease } from "@diffy/shared/cliRelease";
 import { mSource, getMessages, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

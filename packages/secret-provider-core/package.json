@@ -1,5 +1,5 @@
 {
-  "name": "@aide/secret-provider-core",
+  "name": "@diffy/secret-provider-core",
   "private": true,
   "type": "module",
   "exports": {
@@ -8,7 +8,7 @@
     "./server/SecretResolver": "./src/server/SecretResolver.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
+    "@diffy/contracts": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

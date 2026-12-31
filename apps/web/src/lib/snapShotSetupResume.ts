@@ -1,4 +1,4 @@
-const STORAGE_KEY = "aide:snap-shot-setup-resume:v1";
+const STORAGE_KEY = "diffy:snap-shot-setup-resume:v1";
 let startupChecked = false;
 
 export function readSnapShotSetupResume(): { wasEnabled: boolean } | null {

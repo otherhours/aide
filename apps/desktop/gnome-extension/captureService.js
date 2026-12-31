@@ -1,6 +1,6 @@
 export const CLIENT_NAMES = [
-  "io.github.otherhours.aide.SnapShot",
-  "io.github.otherhours.aide.Development.SnapShot",
+  "io.github.otherhours.diffy.SnapShot",
+  "io.github.otherhours.diffy.Development.SnapShot",
 ];
 
 export function isWaylandSession(meta) {
@@ -42,7 +42,7 @@ export class CaptureService {
           break;
         }
       }
-      if (!allowed) throw new Error("Only aide may request a snapshot.");
+      if (!allowed) throw new Error("Only diffy may request a snapshot.");
       const pid = options ? await this._getProcessId(sender) : undefined;
       this._checkSession();
       const snapshot = await this._takeSnapshot(options?.animate ?? false);

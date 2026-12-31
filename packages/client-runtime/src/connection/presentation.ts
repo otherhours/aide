@@ -1,5 +1,5 @@
-import type { ServerConfig } from "@aide/contracts/server";
-import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
+import type { ServerConfig } from "@diffy/contracts/server";
+import { isLocalLoopbackHost } from "@diffy/shared/hostClassification";
 import * as Option from "effect/Option";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";

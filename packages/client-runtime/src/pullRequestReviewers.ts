@@ -4,8 +4,8 @@ import type {
   PullRequestComment,
   PullRequestReviewerCandidate,
   PullRequestReviewerCandidateList,
-} from "@aide/contracts/pullRequest";
-import { foldPullRequestCompletionSearch } from "@aide/shared/pullRequestComposerTrigger";
+} from "@diffy/contracts/pullRequest";
+import { foldPullRequestCompletionSearch } from "@diffy/shared/pullRequestComposerTrigger";
 
 /** A host's current approver list takes precedence over commit dates in reviewer summaries. */
 export function pullRequestReviewFreshness(review: PullRequestComment, newestCommitTime: number) {

@@ -3,14 +3,14 @@ import {
   compileResolvedKeybindingsConfig,
   DEFAULT_RESOLVED_KEYBINDINGS,
   mergeWithDefaultKeybindings,
-} from "@aide/shared/keybindings";
+} from "@diffy/shared/keybindings";
 
 import type {
   KeybindingCommand,
   KeybindingShortcut,
   KeybindingWhenNode,
   ResolvedKeybindingsConfig,
-} from "@aide/contracts/keybindings";
+} from "@diffy/contracts/keybindings";
 import {
   findStepFromShortcut,
   formatShortcutLabel,

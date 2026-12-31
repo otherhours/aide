@@ -1,7 +1,7 @@
-import type { AtomCommandResult } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewCloseInput, PreviewSessionSnapshot } from "@aide/contracts/preview";
+import type { AtomCommandResult } from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewCloseInput, PreviewSessionSnapshot } from "@diffy/contracts/preview";
 
 import { rendersServerTabNatively } from "~/browser/previewRuntime";
 import { useClosedViewStore } from "~/closedViewStore";

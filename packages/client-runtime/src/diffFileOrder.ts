@@ -1,4 +1,4 @@
-import { classifyChangedFile } from "@aide/shared/changedFileKind";
+import { classifyChangedFile } from "@diffy/shared/changedFileKind";
 
 /** Source files, then tests, then generated files. */
 function reviewTier(path: string): number {

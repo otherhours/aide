@@ -1,6 +1,6 @@
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import { MessageId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { AssistantCitation } from "@diffy/contracts/assistantCitations";
+import { MessageId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 
 export function htmlRenderCitation(
   thread: ScopedThreadRef,

@@ -1,12 +1,12 @@
-import { AuthRelayReadScope, AuthRelayWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { managedCapabilityDenial } from "@aide/contracts/managedPolicy";
+import { AuthRelayReadScope, AuthRelayWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { managedCapabilityDenial } from "@diffy/contracts/managedPolicy";
 
 import { useManagedPolicy } from "../state/managedPolicy";
 import { useEnvironmentCanConfigureRelay, useEnvironmentScope } from "../state/session";
 import { useCloudLinkState } from "./cloudLinkState";
 import { hasCloudPublicConfig } from "./publicConfig";
-import { resolveRemoteRelayTurnOn } from "@aide/client-runtime/remote-relay-state";
+import { resolveRemoteRelayTurnOn } from "@diffy/client-runtime/remote-relay-state";
 
 /** Whether this client can turn on remote relay for `environmentId`, and if not, why. */
 export function useRemoteRelayTurnOn(environmentId: EnvironmentId | null) {

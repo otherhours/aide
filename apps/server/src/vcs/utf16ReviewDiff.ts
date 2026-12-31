@@ -1,6 +1,6 @@
-import type { ReviewDiffFileStat } from "@aide/contracts/review";
-import { filePreviewEncoding } from "@aide/shared/filePreview";
-import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
+import type { ReviewDiffFileStat } from "@diffy/contracts/review";
+import { filePreviewEncoding } from "@diffy/shared/filePreview";
+import { quoteGitPatchPath } from "@diffy/shared/gitPatchPath";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 
 export function decodeUtf16(bytes: Uint8Array) {

@@ -1,10 +1,10 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@aide/contracts/orchestrationV2";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@diffy/contracts/orchestrationV2";
 import {
   isRuntimeModeAbove,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import type * as Ref from "effect/Ref";
 
@@ -24,7 +24,7 @@ export interface DispatchModeLimitValue extends DispatchModes {
 }
 
 export const DispatchModeLimit = Context.Reference<DispatchModeLimitValue | undefined>(
-  "aide/orchestration-v2/DispatchModeLimit",
+  "diffy/orchestration-v2/DispatchModeLimit",
   { defaultValue: () => undefined },
 );
 

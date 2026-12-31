@@ -1,16 +1,16 @@
 import { useGT } from "gt-react";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import type { IssueTrackerKind } from "@aide/contracts/issue";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { EditorId } from "@diffy/contracts/editor";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewAnnotationPayload } from "@diffy/contracts/ipc";
+import type { IssueTrackerKind } from "@diffy/contracts/issue";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
+import type { ProjectScript } from "@diffy/contracts/project";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+} from "@diffy/contracts/threadPullRequest";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
 import { lazy, Suspense, useState } from "react";
 import { LinkedThreadPane } from "./LinkedThreadPane";
 import SideThreadPane from "./SideThreadPane";
@@ -295,7 +295,7 @@ function SelectedSurface(props: RightPanelSurfaceContentProps) {
         return (
           <PullRequestsUnavailableState
             title={gt`Pull requests unavailable`}
-            error={gt`Update this environment's aide server to browse pull requests.`}
+            error={gt`Update this environment's diffy server to browse pull requests.`}
           />
         );
       }
@@ -358,7 +358,7 @@ function SelectedSurface(props: RightPanelSurfaceContentProps) {
           <PullRequestsUnavailableState
             icon={<IssueGlyph.issue />}
             title={gt`Issues unavailable`}
-            error={gt`Update this environment's aide server to browse issues.`}
+            error={gt`Update this environment's diffy server to browse issues.`}
           />
         );
       }

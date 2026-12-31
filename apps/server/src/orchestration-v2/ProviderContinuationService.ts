@@ -1,20 +1,20 @@
-import { CommandId, type MessageId, type ThreadId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@aide/contracts/chatAttachment";
+import { CommandId, type MessageId, type ThreadId } from "@diffy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@diffy/contracts/chatAttachment";
 import type {
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import { expandAssistantCitationsForProvider } from "@aide/shared/assistantCitations";
-import { graphemePrefix } from "@aide/shared/graphemes";
-import * as KeyedLock from "@aide/shared/KeyedLock";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
+import { expandAssistantCitationsForProvider } from "@diffy/shared/assistantCitations";
+import { graphemePrefix } from "@diffy/shared/graphemes";
+import * as KeyedLock from "@diffy/shared/KeyedLock";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import type * as Orchestrator from "./Orchestrator.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";

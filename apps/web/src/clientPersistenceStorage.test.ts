@@ -41,17 +41,17 @@ describe("clientPersistenceStorage", () => {
     "does not treat malformed saved settings as absent: %s",
     async (value) => {
       const testWindow = getTestWindow();
-      testWindow.localStorage.setItem("aide:client-settings:v1", value);
+      testWindow.localStorage.setItem("diffy:client-settings:v1", value);
       const { readBrowserClientSettings } = await import("./clientPersistenceStorage");
 
       expect(() => readBrowserClientSettings()).toThrow(
         expect.objectContaining({
           _tag: "LocalStorageOperationError",
           operation: "decode",
-          storageKey: "aide:client-settings:v1",
+          storageKey: "diffy:client-settings:v1",
         }),
       );
-      expect(testWindow.localStorage.getItem("aide:client-settings:v1")).toBe(value);
+      expect(testWindow.localStorage.getItem("diffy:client-settings:v1")).toBe(value);
     },
   );
 });

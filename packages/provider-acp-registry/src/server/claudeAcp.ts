@@ -1,7 +1,7 @@
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { AcpToolCallState } from "@aide/provider-acp/server/runtimeModel";
-import type { AcpAdapterSubagentUpdate } from "@aide/provider-acp/server/adapter";
+import type { AcpToolCallState } from "@diffy/provider-acp/server/runtimeModel";
+import type { AcpAdapterSubagentUpdate } from "@diffy/provider-acp/server/adapter";
 
 const decodeAgentInput = Schema.decodeUnknownOption(
   Schema.Struct({

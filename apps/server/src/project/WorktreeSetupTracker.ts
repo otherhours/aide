@@ -1,5 +1,5 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import { graphemePrefix } from "@diffy/shared/graphemes";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   type WorktreeSetupSnapshot,
   type WorktreeSetupStage,
@@ -11,7 +11,7 @@ import {
   WORKTREE_SETUP_ERROR_MAX_LENGTH,
   WORKTREE_SETUP_STAGE_ORDER,
   WORKTREE_SETUP_TAIL_LINE_MAX_LENGTH,
-} from "@aide/contracts/worktreeSetup";
+} from "@diffy/contracts/worktreeSetup";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -26,7 +26,7 @@ import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
 export class WorkspaceRetryStopped extends Context.Reference<Effect.Effect<boolean>>(
-  "aide/project/WorktreeSetupTracker/WorkspaceRetryStopped",
+  "diffy/project/WorktreeSetupTracker/WorkspaceRetryStopped",
   { defaultValue: () => Effect.succeed(false) },
 ) {}
 
@@ -90,7 +90,7 @@ export class WorktreeSetupTracker extends Context.Service<
       input: WorktreeSetupSubscribeInput,
     ) => Stream.Stream<WorktreeSetupSnapshot | null>;
   }
->()("aide/project/WorktreeSetupTracker") {}
+>()("diffy/project/WorktreeSetupTracker") {}
 
 const TAIL_LINE_LIMIT = 4;
 

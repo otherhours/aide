@@ -1,7 +1,7 @@
 import {
   type ApprovalTextPart,
   approvalTextParts,
-} from "@aide/client-runtime/state/thread-requests";
+} from "@diffy/client-runtime/state/thread-requests";
 import { T, useGT, plural, part as gtPart } from "gt-react";
 import { useState } from "react";
 import { useFormattingLocale } from "~/i18n/I18nProvider";

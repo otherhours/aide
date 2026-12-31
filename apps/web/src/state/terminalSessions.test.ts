@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { TerminalSummary } from "@aide/contracts/terminal";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { TerminalSummary } from "@diffy/contracts/terminal";
 import {
   applyTerminalMetadataStreamEvent,
   selectRunningSubprocessTerminalIds,
-} from "@aide/client-runtime/state/terminal";
+} from "@diffy/client-runtime/state/terminal";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 

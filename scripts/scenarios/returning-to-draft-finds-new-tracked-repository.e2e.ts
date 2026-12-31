@@ -3,14 +3,14 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Returning to a draft offers a new worktree after a tracked folder becomes a Git repository",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const root = await runPromise(
       FileSystem.FileSystem.use((fs) => fs.makeTempDirectory({ prefix: "tracked-git-" })),
     );
@@ -28,7 +28,7 @@ test(
       ),
     );
     const added = await runPromise(
-      makeState(AIDE_HOME).cli([
+      makeState(DIFFY_HOME).cli([
         "project",
         "add",
         workspace,
@@ -40,9 +40,9 @@ test(
     );
     const projectId = /Added project (\S+) /.exec(added.stdout)?.[1];
     if (!projectId) throw new Error("The scenario project was not added");
-    aide.trackProject(projectId);
+    diffy.trackProject(projectId);
 
-    await aide.open("/");
+    await diffy.open("/");
     const workspacePicker = browser
       .locator('[data-composer-shortcut~="composer.workspace"]:visible')
       .first();

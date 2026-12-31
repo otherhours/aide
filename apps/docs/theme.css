@@ -1,4 +1,4 @@
-/* aide documentation theme. */
+/* diffy documentation theme. */
 :root,
 :root[data-theme="dark"] {
   --blume-background: #000;
@@ -15,41 +15,41 @@
     -apple-system, BlinkMacSystemFont, var(--blume-font-body-src, "Segoe UI", system-ui, sans-serif);
   --blume-font-mono:
     ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  --aide-border-strong: rgba(255, 255, 255, 0.14);
-  /* The aide.invalid container (1240px) widened to fit the docs' three columns. */
-  --aide-frame: 82rem;
-  --aide-frame-inset: max(1.125rem, calc((100% - var(--aide-frame)) / 2 + 1.125rem));
+  --diffy-border-strong: rgba(255, 255, 255, 0.14);
+  /* The diffy.invalid container (1240px) widened to fit the docs' three columns. */
+  --diffy-frame: 82rem;
+  --diffy-frame-inset: max(1.125rem, calc((100% - var(--diffy-frame)) / 2 + 1.125rem));
 }
 
 /* Header: lined up with the sidebar text below it. */
 [data-blume-header] {
   border-bottom: 1px solid var(--blume-border);
 }
-[data-blume-header] a[href="https://github.com/otherhours/aide"] {
+[data-blume-header] a[href="https://github.com/otherhours/diffy"] {
   align-items: baseline;
   gap: 4px;
   font-weight: 500;
   letter-spacing: -0.025em;
 }
-[data-blume-header] a[href="https://github.com/otherhours/aide"] > span:first-child {
+[data-blume-header] a[href="https://github.com/otherhours/diffy"] > span:first-child {
   height: auto;
   align-self: baseline;
 }
-[data-blume-header] a[href="https://github.com/otherhours/aide"] svg {
+[data-blume-header] a[href="https://github.com/otherhours/diffy"] svg {
   height: 1cap;
 }
-[data-blume-header] a[href="https://github.com/otherhours/aide"] > span:last-child {
+[data-blume-header] a[href="https://github.com/otherhours/diffy"] > span:last-child {
   color: var(--blume-muted-foreground);
 }
 
 /* One centered frame for header, columns, and footer. */
 [data-blume-doc-grid] {
-  max-width: var(--aide-frame);
+  max-width: var(--diffy-frame);
 }
 @media (min-width: 64rem) {
   [data-blume-header],
   [data-blume-footer] {
-    padding-inline: var(--aide-frame-inset);
+    padding-inline: var(--diffy-frame-inset);
   }
   #blume-nav-drawer {
     padding-inline: 0.5rem;
@@ -87,10 +87,10 @@
 
 /* "Show more" (Sidebar.astro): a collapsed group keeps its first five links
    and the current page. */
-[data-aide-collapsed] > ul > li:nth-child(n + 6):not(:has([aria-current="page"])) {
+[data-diffy-collapsed] > ul > li:nth-child(n + 6):not(:has([aria-current="page"])) {
   display: none;
 }
-.aide-nav-more {
+.diffy-nav-more {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -104,17 +104,17 @@
   cursor: pointer;
 }
 @media (hover: hover) {
-  .aide-nav-more:hover {
+  .diffy-nav-more:hover {
     background: var(--blume-muted);
     color: var(--blume-foreground);
   }
 }
-.aide-nav-more svg {
+.diffy-nav-more svg {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
 }
-.aide-nav-more[aria-expanded="true"] svg {
+.diffy-nav-more[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 
@@ -128,7 +128,7 @@
   display: none;
 }
 
-/* Prose: the aide.invalid legal-page type scale (LegalPage.astro). */
+/* Prose: the diffy.invalid legal-page type scale (LegalPage.astro). */
 .prose {
   font-size: 0.98rem;
   line-height: 1.75;
@@ -179,7 +179,7 @@ h6 {
   quotes: none;
 }
 
-/* Prev/next: the aide.invalid ghost button hover instead of a white outline. */
+/* Prev/next: the diffy.invalid ghost button hover instead of a white outline. */
 nav[aria-label="Pagination"] a span {
   display: block;
   overflow: visible;
@@ -188,11 +188,11 @@ nav[aria-label="Pagination"] a span {
   -webkit-line-clamp: unset;
 }
 nav[aria-label="Pagination"] a:hover {
-  border-color: var(--aide-border-strong);
+  border-color: var(--diffy-border-strong);
   background: rgba(255, 255, 255, 0.02);
 }
 
-/* 404: sentence-case label and the aide.invalid primary button. */
+/* 404: sentence-case label and the diffy.invalid primary button. */
 [data-nf="suggestions"] {
   font-size: 0.875rem;
   text-transform: none;
@@ -208,7 +208,7 @@ nav[aria-label="Pagination"] a:hover {
   opacity: 1;
 }
 
-/* Footer: copyright left, links right, like aide.invalid. */
+/* Footer: copyright left, links right, like diffy.invalid. */
 @media (max-width: 63.99rem) {
   /* Lines up with the article's 1.5rem gutter. */
   [data-blume-footer] {

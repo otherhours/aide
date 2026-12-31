@@ -1,5 +1,5 @@
 {
-  "name": "@aide/issue-tracker-linear",
+  "name": "@diffy/issue-tracker-linear",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,8 +10,8 @@
     "generate": "graphqlgen"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { formatFilePathForClipboard, type MediaActionId } from "@aide/client-runtime/media-actions";
-import { mediaReferenceFileName, type MediaReference } from "@aide/client-runtime/media-reference";
-import { resolveAssetUrl } from "@aide/client-runtime/state/assets";
-import { previewFileMimeType } from "@aide/client-runtime/state/attachments";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { AssetResource } from "@aide/contracts/assets";
+import { formatFilePathForClipboard, type MediaActionId } from "@diffy/client-runtime/media-actions";
+import { mediaReferenceFileName, type MediaReference } from "@diffy/client-runtime/media-reference";
+import { resolveAssetUrl } from "@diffy/client-runtime/state/assets";
+import { previewFileMimeType } from "@diffy/client-runtime/state/attachments";
+import { settlePromise, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { AssetResource } from "@diffy/contracts/assets";
 import {
   AuthFilesystemReadScope,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ContextMenuItem, ContextMenuSource } from "@aide/contracts/ipc";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ContextMenuItem, ContextMenuSource } from "@diffy/contracts/ipc";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";
 import { useRef, useState, type ReactElement } from "react";

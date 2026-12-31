@@ -1,6 +1,6 @@
-import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@aide/contracts/ipc";
+import type { DesktopUpdateChannel, DesktopUpdateReleaseNote } from "@diffy/contracts/ipc";
 
-import { desktopUpdateChannelOf } from "@aide/shared/cliRelease";
+import { desktopUpdateChannelOf } from "@diffy/shared/cliRelease";
 
 interface ElectronReleaseNoteInfo {
   readonly version: string;

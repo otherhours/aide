@@ -4,14 +4,14 @@ import {
   ProviderThreadId,
   ThreadId,
   type CommandId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import {
   isIntermediateCheckpointBaseline,
   latestProviderTurnForAttempt,
   repositoryRewindCheckpoint,
   type OrchestrationV2DomainEvent,
-} from "@aide/contracts/orchestrationV2";
-import { VcsProcessExitError } from "@aide/contracts/vcs";
+} from "@diffy/contracts/orchestrationV2";
+import { VcsProcessExitError } from "@diffy/contracts/vcs";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -37,11 +37,11 @@ import {
 } from "./CheckpointRestoreSafety.ts";
 import { CheckpointRestoreError, CheckpointServiceV2 } from "./CheckpointService.ts";
 import { EventSinkV2 } from "./EventSink.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import { ProjectionStoreV2 } from "./ProjectionStore.ts";
 import { GIT_INDEX_LOCKED_DETAIL } from "../vcs/VcsProcess.ts";
 import * as ProjectStore from "./ProjectStore.ts";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import { ProviderSessionManagerV2 } from "./ProviderSessionManager.ts";
 import { RuntimePolicyAboveCeilingError, RuntimePolicyV2 } from "./RuntimePolicy.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
@@ -116,7 +116,7 @@ export interface CheckpointRollbackServiceV2Shape {
 export class CheckpointRollbackServiceV2 extends Context.Service<
   CheckpointRollbackServiceV2,
   CheckpointRollbackServiceV2Shape
->()("aide/orchestration-v2/CheckpointRollbackService/CheckpointRollbackServiceV2") {}
+>()("diffy/orchestration-v2/CheckpointRollbackService/CheckpointRollbackServiceV2") {}
 
 export const layer: Layer.Layer<
   CheckpointRollbackServiceV2,
@@ -375,7 +375,7 @@ export const layer: Layer.Layer<
                 Effect.gen(function* () {
                   const aside = yield* fileSystem.makeTempDirectory({
                     directory: path.dirname(worktreePath),
-                    prefix: ".aide-replaced-",
+                    prefix: ".diffy-replaced-",
                   });
                   yield* fileSystem.rename(worktreePath, path.join(aside, "folder"));
                   setAside = { worktreePath, aside };

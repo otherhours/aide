@@ -1,8 +1,8 @@
 import {
   PULL_REQUEST_CHANGE_BATCH_LIMIT,
   type PullRequestLabelCandidate,
-} from "@aide/contracts/pullRequest";
-import { foldPullRequestCompletionSearch } from "@aide/shared/pullRequestComposerTrigger";
+} from "@diffy/contracts/pullRequest";
+import { foldPullRequestCompletionSearch } from "@diffy/shared/pullRequestComposerTrigger";
 
 /** Picks that differ from the host, keyed by candidate. Nothing is sent until the picker closes. */
 export type SelectionDraft<T> = ReadonlyMap<

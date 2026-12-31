@@ -1,16 +1,16 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Effect has no incremental digest or free-space query.
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { collectUint8StreamText } from "@diffy/provider-core/server/collectStreamText";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
 import * as ModelManifest from "./ModelManifest.ts";
-import { cliArchiveTarCommand } from "@aide/shared/cliRelease";
-import { compareSemverVersions } from "@aide/shared/semver";
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderInstallState } from "@aide/contracts/providerSetup";
-import type { ServerProviderCompatibilityAdvisory } from "@aide/contracts/server";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@aide/shared/nodeRuntime";
-import { resolveCommandPath, resolveSpawnCommand } from "@aide/shared/shell";
+import { cliArchiveTarCommand } from "@diffy/shared/cliRelease";
+import { compareSemverVersions } from "@diffy/shared/semver";
+import { TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ProviderInstallState } from "@diffy/contracts/providerSetup";
+import type { ServerProviderCompatibilityAdvisory } from "@diffy/contracts/server";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@diffy/shared/nodeRuntime";
+import { resolveCommandPath, resolveSpawnCommand } from "@diffy/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -50,7 +50,7 @@ import {
   parseAntigravityCliRelease,
   type AntigravityCliReleaseAsset,
 } from "./antigravityCliRelease.ts";
-import { antigravityServesAideCode } from "./acp/AntigravityConfig.ts";
+import { antigravityServesDiffyCode } from "./acp/AntigravityConfig.ts";
 import {
   buildAntigravityAcpSpawnInput,
   prepareAntigravityProfile,
@@ -152,7 +152,7 @@ interface AntigravityInstallationService {
 export class AntigravityInstallation extends Context.Service<
   AntigravityInstallation,
   AntigravityInstallationService
->()("aide/provider/AntigravityInstallation") {
+>()("diffy/provider/AntigravityInstallation") {
   static readonly layer = Layer.effect(
     AntigravityInstallation,
     Effect.gen(function* () {
@@ -709,7 +709,7 @@ export const makeAntigravityInstallation = Effect.fn("AntigravityInstallation.ma
         legacyVersion: Option.getOrUndefined(decodeInstallVersion(record.version)),
         error: installationError(
           "resolve",
-          `Antigravity ${record.version} predates the Antigravity CLI and no longer works with this aide release. Update it in Antigravity setup.`,
+          `Antigravity ${record.version} predates the Antigravity CLI and no longer works with this diffy release. Update it in Antigravity setup.`,
         ),
       };
     }
@@ -887,7 +887,7 @@ export const makeAntigravityInstallation = Effect.fn("AntigravityInstallation.ma
 
   const isCompatiblePathVersion = Effect.fn("AntigravityInstallation.isCompatiblePathVersion")(
     function* (version: string) {
-      return !(yield* isWithdrawn(version)) && antigravityServesAideCode(version);
+      return !(yield* isWithdrawn(version)) && antigravityServesDiffyCode(version);
     },
   );
 
@@ -951,7 +951,7 @@ export const makeAntigravityInstallation = Effect.fn("AntigravityInstallation.ma
       if (yield* isWithdrawn(installed.version))
         return yield* installationError(
           "resolve",
-          `Antigravity ${installed.version} no longer works with this aide release. Update it in Antigravity setup.`,
+          `Antigravity ${installed.version} no longer works with this diffy release. Update it in Antigravity setup.`,
         );
       return installed;
     },
@@ -1141,7 +1141,7 @@ export const makeAntigravityInstallation = Effect.fn("AntigravityInstallation.ma
       function* (executable: AntigravityExecutable, expectedVersion: string) {
         const validationScope = yield* Effect.scope;
         const profileDirectory = yield* Effect.acquireRelease(
-          fs.makeTempDirectory({ prefix: "aide-antigravity-validate-" }),
+          fs.makeTempDirectory({ prefix: "diffy-antigravity-validate-" }),
           (directory) =>
             fs
               .remove(directory, { recursive: true, force: true })

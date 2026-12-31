@@ -1,9 +1,9 @@
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2RunStatus } from "@aide/contracts/orchestrationV2";
+import type { RunId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@diffy/contracts/orchestrationV2";
 import {
   backgroundWorkHoldsCompletion,
   monitorHoldsWakeCompletion,
-} from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@diffy/shared/orchestrationV2PendingBackgroundWork";
 
 import { mSource, msg } from "gt-react";
 
@@ -12,7 +12,7 @@ import type { SidebarThreadSummary } from "../types";
 import {
   runOutcomeText,
   THREAD_STATUS_TEXT,
-} from "@aide/client-runtime/state/thread-activity-announcement";
+} from "@diffy/client-runtime/state/thread-activity-announcement";
 
 export interface BackgroundThreadSnapshot {
   readonly key: string;

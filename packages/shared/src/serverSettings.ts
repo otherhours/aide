@@ -1,22 +1,22 @@
-import type { McpServerName, McpServerProjectOverride } from "@aide/contracts/agentTools";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
+import type { McpServerName, McpServerProjectOverride } from "@diffy/contracts/agentTools";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
 import {
   DEFAULT_MODEL_BY_PROVIDER,
   DEFAULT_TEXT_GENERATION_MODEL,
   DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER,
-} from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/providerInstance";
 import {
   isProviderAvailable,
   isProviderCheckoutInvestigationCapable,
   isProviderTextGenerationCapable,
   type ServerProvider,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import {
   type ModelPreferences,
   type IdleCompactionMode,
@@ -30,7 +30,7 @@ import {
   ProjectSettingsOverrides,
   ServerSettings,
   withIdleCompaction,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";

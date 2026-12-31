@@ -1,4 +1,4 @@
-import type { ServerEventLoopStall } from "@aide/contracts/server";
+import type { ServerEventLoopStall } from "@diffy/contracts/server";
 import { mSource, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -33,6 +33,6 @@ export function hostFreezeNotice(
               },
             )}).`,
           )
-        : resolve(msg`aide on ${{ host: hostLabel }} was too busy to answer.`),
+        : resolve(msg`diffy on ${{ host: hostLabel }} was too busy to answer.`),
   };
 }

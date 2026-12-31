@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { errorDisplayMessage } from "@diffy/client-runtime/errors";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import { useMessages, T, useGT } from "gt-react";
 import { FolderXIcon } from "lucide-react";
 import { useState } from "react";

@@ -1,4 +1,4 @@
-import type { OrchestrationV2ProviderCapabilities } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2ProviderCapabilities } from "@diffy/contracts/orchestrationV2";
 
 export const CopilotProviderCapabilities = {
   sessions: {

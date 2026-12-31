@@ -1,14 +1,14 @@
-import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
-import { pastedSecretReference } from "@aide/client-runtime/secret-request";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { pastedSecretReference } from "@diffy/client-runtime/secret-request";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
-import { createModelSelection } from "@aide/shared/model";
+} from "@diffy/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@diffy/contracts/settings";
+import { createModelSelection } from "@diffy/shared/model";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { draftFanoutSelectionsAtom } from "../components/chat/chatViewSend";

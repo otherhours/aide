@@ -4,9 +4,9 @@ import {
   type OrchestrationV2Run,
   type OrchestrationV2TurnItem,
   RUN_STOPPED_BY_PROVIDER_REASON,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import type * as DateTime from "effect/DateTime";
-import type * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import type * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 
 export function makeInterruptResultTurnItem(input: {
   readonly idAllocator: IdAllocator.IdAllocatorV2["Service"];

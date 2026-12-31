@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A saved notebook stream keeps a combining mark written at the start of a redraw",
   WEB,
-  async ({ aide, app, screen }) => {
+  async ({ diffy, app, screen }) => {
     const notebook = {
       nbformat: 4,
       nbformat_minor: 5,
@@ -21,13 +21,13 @@ test(
         },
       ],
     };
-    const project = await aide.project("demo", { "results.ipynb": JSON.stringify(notebook) });
-    const thread = await aide.thread({
+    const project = await diffy.project("demo", { "results.ipynb": JSON.stringify(notebook) });
+    const thread = await diffy.thread({
       project,
       title: "Review results",
       messages: ['See :codex-file-citation{path="results.ipynb"}'],
     });
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^results\.ipynb/).tap();
 

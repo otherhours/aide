@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { messageMatcher } from "@aide/shared/paletteSearch";
-import { countThreadSearchOccurrences } from "@aide/shared/threadSearch";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { EnvironmentId, MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { messageMatcher } from "@diffy/shared/paletteSearch";
+import { countThreadSearchOccurrences } from "@diffy/shared/threadSearch";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

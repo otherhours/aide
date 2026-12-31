@@ -1,17 +1,17 @@
 import { ANTIGRAVITY_BUILTIN_SKILL_SCOPE } from "./Drivers/AntigravitySkills.ts";
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ServerProviderUsageLimits } from "@aide/contracts/providerUsageLimits";
+import { resolveProviderProbeTimeoutMs } from "@diffy/provider-core/server/snapshotProbe";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@diffy/contracts/model";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
+import type { ProviderSetupError } from "@diffy/contracts/providerSetup";
+import type { ServerProviderUsageLimits } from "@diffy/contracts/providerUsageLimits";
 import type {
   ServerProvider,
   ServerProviderModel,
   ServerProviderSlashCommand,
-} from "@aide/contracts/server";
-import type { AntigravitySettings } from "@aide/contracts/settings";
-import { createModelCapabilities } from "@aide/shared/model";
+} from "@diffy/contracts/server";
+import type { AntigravitySettings } from "@diffy/contracts/settings";
+import { createModelCapabilities } from "@diffy/shared/model";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -28,29 +28,29 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@diffy/provider-acp/server/AcpSessionRuntime";
 import {
   acpProviderOptionDescriptors,
   parseSessionModeState,
-} from "@aide/provider-acp/server/sessionConfig";
+} from "@diffy/provider-acp/server/sessionConfig";
 import {
   DeferringFailedCheck,
   makeManagedServerProvider,
-} from "@aide/provider-core/server/managedProvider";
+} from "@diffy/provider-core/server/managedProvider";
 import {
   makeManualOnlyProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilities,
-} from "@aide/provider-core/server/maintenanceResolver";
+} from "@diffy/provider-core/server/maintenanceResolver";
 import {
   buildServerProvider,
   isCommandMissingCause,
   type ServerProviderDraft,
-} from "@aide/provider-core/server/snapshotProbe";
-import type { ManagedServerProvider } from "@aide/provider-core/server/snapshot";
+} from "@diffy/provider-core/server/snapshotProbe";
+import type { ManagedServerProvider } from "@diffy/provider-core/server/snapshot";
 import {
   resolveUsageLimitsAfterProbe,
   withUsageAccess,
-} from "@aide/provider-core/server/usageLimits";
+} from "@diffy/provider-core/server/usageLimits";
 
 import { antigravityThinkingConfig } from "./acp/AntigravityConfig.ts";
 
@@ -67,7 +67,7 @@ const isOtherAccount = (draft: ServerProviderDraft, email: string | undefined) =
   draft.auth.email?.toLowerCase() !== email?.toLowerCase() &&
   (draft.auth.email !== undefined || !!draft.usageLimits?.windows.length);
 
-const PublishingUsage = Context.Reference<boolean>("aide/provider/AntigravityPublishingUsage", {
+const PublishingUsage = Context.Reference<boolean>("diffy/provider/AntigravityPublishingUsage", {
   defaultValue: () => false,
 });
 
@@ -348,7 +348,7 @@ export const makeAntigravityProvider = Effect.fn("makeAntigravityProvider")(func
         auth: { status: "unknown", ...(options.auth ? { type: options.auth.type } : {}) },
         message: settings.enabled
           ? "Checking Antigravity availability."
-          : "Antigravity is disabled in aide settings.",
+          : "Antigravity is disabled in diffy settings.",
       },
     }),
     setup: { canAuthenticate: true, canInstall: options.canInstall ?? true },

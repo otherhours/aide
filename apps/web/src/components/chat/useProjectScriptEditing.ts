@@ -1,19 +1,19 @@
 import { useMessages, msg } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import type { ProjectId, EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { KeybindingCommand } from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
-import type { ServerSettings, UnifiedSettings } from "@aide/contracts/settings";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@diffy/contracts/auth";
+import type { ProjectId, EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { KeybindingCommand } from "@diffy/contracts/keybindings";
+import type { ProjectScript } from "@diffy/contracts/project";
+import type { ServerSettings, UnifiedSettings } from "@diffy/contracts/settings";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { resolveProjectScripts } from "@aide/shared/projectScripts";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import { resolveProjectScripts } from "@diffy/shared/projectScripts";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useRef } from "react";

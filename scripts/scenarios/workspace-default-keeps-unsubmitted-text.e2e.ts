@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 declare global {
   interface Window {
@@ -15,9 +15,9 @@ declare global {
 test(
   "A pending send does not submit text typed while workspace defaults load",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { "aide.json": '{"defaultThreadEnvMode":"local"}' });
-    await aide.thread({ project, title: "Earlier work", messages: ["first"] });
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", { "diffy.json": '{"defaultThreadEnvMode":"local"}' });
+    await diffy.thread({ project, title: "Earlier work", messages: ["first"] });
 
     await browser.addInitScript(() => {
       const requested = Promise.withResolvers<void>();
@@ -25,13 +25,13 @@ test(
       let sendHeld = () => {};
       const send = WebSocket.prototype.send;
       WebSocket.prototype.send = function (data) {
-        if (typeof data !== "string" || !data.includes('"relativePath":"aide.json"')) {
+        if (typeof data !== "string" || !data.includes('"relativePath":"diffy.json"')) {
           return send.call(this, data);
         }
         const parsed = JSON.parse(data);
         const messages = [parsed].flat();
         const isProjectFile = (frame: { tag?: string; payload?: { relativePath?: string } }) =>
-          frame.tag === "projects.readFile" && frame.payload?.relativePath === "aide.json";
+          frame.tag === "projects.readFile" && frame.payload?.relativePath === "diffy.json";
         const held = messages.filter(isProjectFile);
         if (held.length === 0) return send.call(this, data);
         const others = messages.filter((frame) => !isProjectFile(frame));
@@ -58,7 +58,7 @@ test(
         },
       };
     });
-    await aide.open();
+    await diffy.open();
 
     await browser.evaluate(async () => {
       await window.workspaceDefaultHold.requested;

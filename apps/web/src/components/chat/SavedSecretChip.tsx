@@ -1,4 +1,4 @@
-import { secretRequestPrivacyNote } from "@aide/client-runtime/secret-request";
+import { secretRequestPrivacyNote } from "@diffy/client-runtime/secret-request";
 import { useMessages } from "gt-react";
 import { LockIcon } from "lucide-react";
 import { ContextChip, ContextChipLabel } from "../ContextChip";

@@ -1,8 +1,8 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
-} from "@aide/shared/model";
+} from "@diffy/shared/model";
 
 export function getCodexServiceTierOptionValue(
   modelSelection: ModelSelection | null | undefined,

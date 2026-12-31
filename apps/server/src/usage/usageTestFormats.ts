@@ -1,8 +1,8 @@
-import type { UsageProviderKind } from "@aide/contracts/usage";
-import type { TranscriptUsageFormat } from "@aide/provider-core/server/usage";
-import { piUsageFormat } from "@aide/provider-pi/server/usage";
+import type { UsageProviderKind } from "@diffy/contracts/usage";
+import type { TranscriptUsageFormat } from "@diffy/provider-core/server/usage";
+import { piUsageFormat } from "@diffy/provider-pi/server/usage";
 import { grokUsageFormat } from "./grokTranscriptUsage.ts";
-import { museUsageFormat } from "@aide/provider-muse/server/usage";
+import { museUsageFormat } from "@diffy/provider-muse/server/usage";
 
 import { claudeUsageFormat } from "../provider/Drivers/claudeUsage.ts";
 import { codexUsageFormat } from "../provider/Drivers/codexUsage.ts";

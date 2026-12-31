@@ -29,7 +29,7 @@ interface RecoveredMarkdown {
   readonly source: string;
 }
 
-const INLINE_PARSE_PREFIX = "aide-markdown-inline-prefix ";
+const INLINE_PARSE_PREFIX = "diffy-markdown-inline-prefix ";
 export const recoveredListItemBlocks = new WeakMap<object, ReadonlySet<object>>();
 
 function isSameLineOverIndentedCode(

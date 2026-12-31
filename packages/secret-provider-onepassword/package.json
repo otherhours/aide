@@ -1,5 +1,5 @@
 {
-  "name": "@aide/secret-provider-onepassword",
+  "name": "@diffy/secret-provider-onepassword",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,10 +7,10 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/secret-provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/provider-core": "workspace:*",
+    "@diffy/secret-provider-core": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

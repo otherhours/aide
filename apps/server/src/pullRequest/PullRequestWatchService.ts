@@ -1,10 +1,10 @@
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestChecksState,
   PullRequestUnavailableError,
-} from "@aide/contracts/pullRequest";
-import type { PullRequestWatchUntil } from "@aide/contracts/threadPullRequest";
-import * as KeyedLock from "@aide/shared/KeyedLock";
+} from "@diffy/contracts/pullRequest";
+import type { PullRequestWatchUntil } from "@diffy/contracts/threadPullRequest";
+import * as KeyedLock from "@diffy/shared/KeyedLock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -86,7 +86,7 @@ export class PullRequestWatchService extends Context.Service<
       | PullRequestUnavailableError
     >;
   }
->()("aide/pullRequest/PullRequestWatchService") {}
+>()("diffy/pullRequest/PullRequestWatchService") {}
 
 const make = Effect.gen(function* () {
   const engine = yield* Orchestrator.OrchestratorV2;

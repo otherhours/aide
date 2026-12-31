@@ -10,8 +10,8 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import * as HostProcess from "@aide/shared/HostProcess";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { extractedTextPath, hasVersionedText } from "../attachmentPaths.ts";
 import { attachmentFileExtension, resolveAttachmentPath } from "../attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
@@ -44,7 +44,7 @@ export class DocumentText extends Context.Service<
   {
     readonly ensure: (path: string) => Effect.Effect<string | undefined>;
   }
->()("aide/provider/DocumentText") {}
+>()("diffy/provider/DocumentText") {}
 
 export const makeAttachmentTextPreparer = Effect.fn("DocumentText.makeAttachmentTextPreparer")(
   function* () {

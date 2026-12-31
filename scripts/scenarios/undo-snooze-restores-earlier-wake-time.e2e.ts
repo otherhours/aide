@@ -1,28 +1,28 @@
 /// <reference lib="dom" />
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { expect } from "e2e";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Undoing a snooze returns an already snoozed thread to its earlier wake time",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const snoozed = await aide.thread({
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const snoozed = await diffy.thread({
       project,
       title: "Snoozed for a week",
       messages: ["Start"],
     });
-    const awake = await aide.thread({ project, title: "Awake", messages: ["Start"] });
+    const awake = await diffy.thread({ project, title: "Awake", messages: ["Start"] });
 
     const withClient = <A, E>(
       use: (client: Effect.Success<ReturnType<typeof rpcClient>>) => Effect.Effect<A, E>,
     ) =>
-      runPromise(rpcClient(AIDE_HOME, app.baseUrl ?? "").pipe(Effect.flatMap(use), Effect.scoped));
+      runPromise(rpcClient(DIFFY_HOME, app.baseUrl ?? "").pipe(Effect.flatMap(use), Effect.scoped));
     const nextWeek = await withClient((client) =>
       Effect.gen(function* () {
         const snoozedUntil = DateTime.formatIso(DateTime.add(yield* DateTime.now, { days: 7 }));
@@ -37,9 +37,9 @@ test(
     );
 
     await browser.addInitScript(() => {
-      localStorage.setItem("aide:sidebar:snoozed-expanded", "true");
+      localStorage.setItem("diffy:sidebar:snoozed-expanded", "true");
     });
-    await aide.open(awake);
+    await diffy.open(awake);
     const rowSelector = `[data-sidebar-row$=":${snoozed.threadId}"]`;
     const row = browser.locator(rowSelector);
     await row.waitFor();

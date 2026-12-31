@@ -1,4 +1,4 @@
-import type { KeybindingWhenNode } from "@aide/contracts/keybindings";
+import type { KeybindingWhenNode } from "@diffy/contracts/keybindings";
 import { describe, expect, it } from "vite-plus/test";
 import { omitUnsetWhenConditions, unsetWhenCondition } from "./keybindingWhen.ts";
 

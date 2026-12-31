@@ -1,6 +1,6 @@
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@aide/shared/usageLimits";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@diffy/shared/usageLimits";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@aide/contracts/auth";
+import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@diffy/contracts/auth";
 
 import {
   createBrowseNavigationCoordinator,
@@ -60,10 +60,10 @@ describe("filesystem read access", () => {
 
 describe("filesystem browse model", () => {
   it("derives the browse target and navigation state", () => {
-    expect(getFilesystemBrowsePath("~/projects/aide")).toEqual({
+    expect(getFilesystemBrowsePath("~/projects/diffy")).toEqual({
       isBrowsing: true,
       directoryPath: "~/projects/",
-      filterQuery: "aide",
+      filterQuery: "diffy",
       parentPath: "~/",
       canBrowseUp: true,
     });
@@ -104,8 +104,8 @@ describe("filesystem browse model", () => {
     });
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
-    expect(getFilesystemBrowseTabCompletion([entry("aide"), entry("my-aide")], "aide")).toEqual({
-      name: "aide",
+    expect(getFilesystemBrowseTabCompletion([entry("diffy"), entry("my-diffy")], "diffy")).toEqual({
+      name: "diffy",
       isComplete: true,
     });
     expect(
@@ -114,7 +114,7 @@ describe("filesystem browse model", () => {
         "op",
       ),
     ).toEqual({ name: "Open", isComplete: false });
-    expect(getFilesystemBrowseTabCompletion([entry("aide")], "tcd")).toBeNull();
+    expect(getFilesystemBrowseTabCompletion([entry("diffy")], "tcd")).toBeNull();
     // A decomposed and a composed name share their composed prefix.
     expect(
       getFilesystemBrowseTabCompletion([entry("e\u0301clair"), entry("\u00e9cole")], "\u00e9"),
@@ -201,7 +201,7 @@ describe("browse navigation", () => {
 });
 
 describe("browse entry filtering", () => {
-  const entries = ["my-aide", "aide", "cotton", "AideCode-old", ".aide", "docs"].map((name) => ({
+  const entries = ["my-diffy", "diffy", "cotton", "DiffyCode-old", ".diffy", "docs"].map((name) => ({
     name,
     fullPath: `~/code/${name}`,
   }));
@@ -209,9 +209,9 @@ describe("browse entry filtering", () => {
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 
   it("matches substrings and subsequences, best match first", () => {
-    expect(names("ide")).toEqual(["aide", "AideCode-old", "my-aide"]);
-    expect(names("aid")).toEqual(["aide", "AideCode-old", "my-aide"]);
-    expect(names("ade")).toEqual(["aide", "AideCode-old", "my-aide"]);
+    expect(names("ide")).toEqual(["diffy", "DiffyCode-old", "my-diffy"]);
+    expect(names("aid")).toEqual(["diffy", "DiffyCode-old", "my-diffy"]);
+    expect(names("ade")).toEqual(["diffy", "DiffyCode-old", "my-diffy"]);
     expect(names("xyz")).toEqual([]);
   });
 

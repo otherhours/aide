@@ -1,12 +1,12 @@
 import {
   pullRequestAuthorPriority,
   pullRequestMergeReadinessTier,
-} from "@aide/client-runtime/thread-pull-requests";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+} from "@diffy/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
 import {
   resolvePullRequestAuthorFilter,
   type PullRequestListEntry,
@@ -21,19 +21,19 @@ import {
   type PullRequestListState,
   type PullRequestState,
   type PullRequestSummary,
-} from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestSnapshot } from "@aide/contracts/threadPullRequest";
+} from "@diffy/contracts/pullRequest";
+import type { ThreadPullRequestSnapshot } from "@diffy/contracts/threadPullRequest";
 
-import { isStalePullRequestReply } from "@aide/client-runtime/pull-request-reply";
+import { isStalePullRequestReply } from "@diffy/client-runtime/pull-request-reply";
 import {
   compareUpdateTimestamps,
   sortPullRequestsByRecency,
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
-} from "@aide/client-runtime/pull-request-list-merge";
-import { toSortableTimestamp } from "@aide/client-runtime/state/thread-sort";
-import { resolveEventKeys, type ShortcutEventLike } from "@aide/shared/keybindingMatching";
-import { foldPullRequestCompletionSearch } from "@aide/shared/pullRequestComposerTrigger";
+} from "@diffy/client-runtime/pull-request-list-merge";
+import { toSortableTimestamp } from "@diffy/client-runtime/state/thread-sort";
+import { resolveEventKeys, type ShortcutEventLike } from "@diffy/shared/keybindingMatching";
+import { foldPullRequestCompletionSearch } from "@diffy/shared/pullRequestComposerTrigger";
 import type { PullRequestListSort } from "./pullRequestListPreferences";
 
 export interface EnvironmentPullRequestStat extends PullRequestDiffStat {

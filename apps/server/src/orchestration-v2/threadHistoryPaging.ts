@@ -1,17 +1,17 @@
-import { NonNegativeInt, type ThreadId, type TurnItemId } from "@aide/contracts/baseSchemas";
+import { NonNegativeInt, type ThreadId, type TurnItemId } from "@diffy/contracts/baseSchemas";
 import {
   isProviderNativeSubagentThread,
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   findTerminalTurnFoldAssistantIndex,
   selectRetainedTurnFoldAssistantIds,
   selectTurnFoldSteerAnswerIds,
   turnItemFoldReplyEntry,
   type TurnFoldReplyEntry,
-} from "@aide/shared/turnFoldReplies";
+} from "@diffy/shared/turnFoldReplies";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 

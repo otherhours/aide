@@ -4,20 +4,20 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "A failed commit message stays in the repository it was written for",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const first = await aide.project("first-repository");
-    const second = await aide.project("second-repository");
-    const firstThread = await aide.thread({
+  async ({ diffy, app, browser, screen }) => {
+    const first = await diffy.project("first-repository");
+    const second = await diffy.project("second-repository");
+    const firstThread = await diffy.thread({
       project: first,
       title: "First checkout",
       messages: ["First"],
     });
-    await aide.thread({ project: second, title: "Second checkout", messages: ["Second"] });
+    await diffy.thread({ project: second, title: "Second checkout", messages: ["Second"] });
 
     await runPromise(
       Effect.gen(function* () {
@@ -40,7 +40,7 @@ test(
     );
 
     await browser.setViewport({ width: 1920, height: 1000 });
-    await aide.open(firstThread, { threadDetailsItems: { gitActions: true } });
+    await diffy.open(firstThread, { threadDetailsItems: { gitActions: true } });
     const openCommit = async (file: string) => {
       await screen.getByRole("button", "Git action options").tap();
       await screen.getByRole("menuitem", "Commit", { exact: true }).tap();

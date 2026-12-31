@@ -1,11 +1,11 @@
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
 import {
   DEFAULT_STORED_SIDEBAR_ROW_LAYOUT,
   SIDEBAR_ROW_LAYOUT_GUIDE,
   sidebarRowLayoutProblem,
-} from "@aide/shared/sidebarRowLayout";
-import { THEME_GUIDE } from "@aide/shared/themeCss";
-import { MOBILE_THEME_IDS } from "@aide/shared/themePalettes";
+} from "@diffy/shared/sidebarRowLayout";
+import { THEME_GUIDE } from "@diffy/shared/themeCss";
+import { MOBILE_THEME_IDS } from "@diffy/shared/themePalettes";
 import * as Effect from "effect/Effect";
 import * as Struct from "effect/Struct";
 import * as EnvironmentTheme from "../../../environmentTheme.ts";
@@ -16,7 +16,7 @@ import { unavailable } from "../../threadAccess.ts";
 import { ThemeToolkit } from "./tools.ts";
 
 export const layer = McpToolAccess.toLayer(ThemeToolkit, {
-  aide_theme_read: McpToolAccess.reads(({ themeId }) =>
+  diffy_theme_read: McpToolAccess.reads(({ themeId }) =>
     Effect.gen(function* () {
       const themes = yield* EnvironmentTheme.EnvironmentThemeService;
       const {
@@ -54,7 +54,7 @@ export const layer = McpToolAccess.toLayer(ThemeToolkit, {
       };
     }),
   ),
-  aide_theme_set: McpToolAccess.writesEnvironment(
+  diffy_theme_set: McpToolAccess.writesEnvironment(
     ({ themeId, theme, appearance, sidebarRowLayout }, check) =>
       Effect.gen(function* () {
         if (

@@ -1,8 +1,8 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import { type EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DeviceServiceState } from "@aide/contracts/device";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
-import type { ServerConfig } from "@aide/contracts/server";
+import { scopedThreadKey, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { type EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { DeviceServiceState } from "@diffy/contracts/device";
+import type { PreviewSessionSnapshot } from "@diffy/contracts/preview";
+import type { ServerConfig } from "@diffy/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it, vi } from "vite-plus/test";

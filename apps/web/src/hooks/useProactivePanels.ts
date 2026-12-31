@@ -1,8 +1,8 @@
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadLinkedPullRequest } from "@aide/contracts/threadPullRequest";
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import { sideThreadComposer, sideThreadKindOf } from "@aide/client-runtime/side-thread";
+import type { RunId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ThreadLinkedPullRequest } from "@diffy/contracts/threadPullRequest";
+import { scopedThreadKey, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { sideThreadComposer, sideThreadKindOf } from "@diffy/client-runtime/side-thread";
 import { useEffect, useRef } from "react";
 import { useDiffPanelStore } from "../diffPanelStore";
 import {
@@ -89,7 +89,7 @@ export function useProactivePanels(input: {
   > | null>(null);
   const threadKey = threadRef ? scopedThreadKey(threadRef) : null;
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- opens proactive surfaces in the right panel store as runs, subagents, and linked PRs change
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- opens proactive surfaces in the right panel store as runs, subagents, and linked PRs change
   useEffect(() => {
     if (threadKey === null || threadRef === null) {
       proactivePanelObservationRef.current = null;

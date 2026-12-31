@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopedProjectKey, scopeProjectRef } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import { filterSearchableThreads } from "@aide/client-runtime/state/thread-search";
+import { scopedProjectKey, scopeProjectRef } from "@diffy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@diffy/client-runtime/state/shell";
+import { filterSearchableThreads } from "@diffy/client-runtime/state/thread-search";
 import {
   threadLinkCandidates,
   threadLinkMatcher,
   threadLinkPickerNotice,
-} from "@aide/client-runtime/thread-link-picker";
+} from "@diffy/client-runtime/thread-link-picker";
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@aide/client-runtime/thread-pull-requests";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { type ThreadIssueLink, threadIssueKeysEqual } from "@aide/contracts/issue";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@diffy/client-runtime/thread-pull-requests";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { type ThreadIssueLink, threadIssueKeysEqual } from "@diffy/contracts/issue";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import * as Atom from "effect/reactivity/Atom";
 import { CheckIcon, MessageSquareIcon } from "lucide-react";
 import { T, useGT, Var } from "gt-react";

@@ -1,8 +1,8 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ManagedPolicyLimits } from "@aide/contracts/managedPolicy";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { ManagedPolicyFileError } from "@aide/shared/managedPolicyFile";
+import type { ManagedPolicyLimits } from "@diffy/contracts/managedPolicy";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { ManagedPolicyFileError } from "@diffy/shared/managedPolicyFile";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";
@@ -310,7 +310,7 @@ describe("installRelayTelemetryEnabled", () => {
 
   it.effect("reads the desktop host opt-out before returning the renderer policy", () =>
     Effect.gen(function* () {
-      assert.deepEqual(yield* relayTelemetryEnabled({ AIDE_TELEMETRY_ENABLED: "false" }), {
+      assert.deepEqual(yield* relayTelemetryEnabled({ DIFFY_TELEMETRY_ENABLED: "false" }), {
         beforeDiscovery: false,
         afterDiscovery: false,
       });
@@ -320,7 +320,7 @@ describe("installRelayTelemetryEnabled", () => {
         afterDiscovery: false,
       });
       assert.deepEqual(
-        yield* relayTelemetryEnabled({}, undefined, { AIDE_TELEMETRY_ENABLED: "false" }),
+        yield* relayTelemetryEnabled({}, undefined, { DIFFY_TELEMETRY_ENABLED: "false" }),
         { beforeDiscovery: false, afterDiscovery: false },
       );
     }),
@@ -495,7 +495,7 @@ it.effect.skipIf(HostProcess.Platform.defaultValue() === "win32")(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aide-remote-editors-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-remote-editors-" });
       for (const app of ["Cursor", "Visual Studio Code", "WebStorm"]) {
         const executable = path.join(
           home,

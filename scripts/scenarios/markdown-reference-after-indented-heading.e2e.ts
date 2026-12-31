@@ -1,22 +1,22 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A long Markdown preview resolves a reference defined after an indented heading",
   WEB,
-  async ({ aide, app, screen }) => {
+  async ({ diffy, app, screen }) => {
     const markdown =
       "[Release notes][release]\n\n" +
       "Background for this release. ".repeat(180) +
       "\n\n## Appendix\n\n  ### References\n[release]: https://example.com/releases\n";
-    const project = await aide.project("documentation", { "release.md": markdown });
-    const thread = await aide.thread({
+    const project = await diffy.project("documentation", { "release.md": markdown });
+    const thread = await diffy.thread({
       project,
       title: "Release",
       messages: ['See :codex-file-citation{path="release.md"}'],
     });
-    await aide.open(thread);
+    await diffy.open(thread);
 
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^release\.md/).tap();

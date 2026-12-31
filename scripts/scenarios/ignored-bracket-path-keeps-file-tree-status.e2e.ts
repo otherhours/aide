@@ -1,24 +1,24 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "The Files tree dims an ignored file under a bracketed folder",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", {
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", {
       ".gitignore": "/\\[id\\]/page.tsx\nignored.txt\n",
       "i/page.tsx": "export const tracked = true;\n",
       "[id]/page.tsx": "export const ignored = true;\n",
       "[id]/ignored.txt": "also ignored\n",
     });
-    const thread = await aide.thread({
+    const thread = await diffy.thread({
       project,
       title: "Routes",
       messages: ["Inspect the routes"],
     });
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByText("Files", { exact: true }).tap();
 

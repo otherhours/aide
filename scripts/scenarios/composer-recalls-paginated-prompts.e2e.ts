@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Composer arrow keys recall prompts across timeline pages",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("prompt-history");
-    const thread = await aide.thread({ project, title: "Prompt history", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("prompt-history");
+    const thread = await diffy.thread({ project, title: "Prompt history", messages: ["Start"] });
+    await diffy.open(thread);
 
     const composer = screen.getByTestId("composer-editor");
     const submit = screen.getByRole("button", { name: "Submit message", exact: true });
@@ -20,7 +20,7 @@ test(
       await expect(submit).toBeDisabled();
     }
 
-    await aide.open(thread);
+    await diffy.open(thread);
     try {
       for (const prompt of prompts.toReversed()) {
         await composer.press("ArrowUp");

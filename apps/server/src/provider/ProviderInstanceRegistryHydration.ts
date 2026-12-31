@@ -4,15 +4,15 @@ import {
   ProviderInstanceId,
   type ProviderInstanceConfig,
   type ProviderInstanceConfigMap,
-} from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/providerInstance";
 import {
   providerInstanceConfigEnabledFlag,
   resolveProviderInstanceEnabled,
   ServerSettings,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import * as NodeUtil from "node:util";
 
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -28,9 +28,9 @@ import { BUILT_IN_DRIVERS, type BuiltInDriversEnv } from "./builtInDrivers.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import * as ProviderInstanceRegistryMutator from "./ProviderInstanceRegistryMutator.ts";
 import * as ProviderOrchestrationAdapterInfrastructure from "./ProviderOrchestrationAdapterInfrastructure.ts";
-import * as AcpRegistrySupport from "@aide/provider-acp-registry/server/AcpRegistrySupport";
+import * as AcpRegistrySupport from "@diffy/provider-acp-registry/server/AcpRegistrySupport";
 import * as ProviderHostLive from "./ProviderHostLive.ts";
-import type * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import type * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 import type * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as ServerConfig from "../config.ts";
 import type * as PortScanner from "../preview/PortScanner.ts";

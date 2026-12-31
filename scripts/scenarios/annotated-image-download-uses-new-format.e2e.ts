@@ -3,7 +3,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 // A complete 120×80 single-frame GIF, large enough for the drawing gesture.
 const GIF =
@@ -12,10 +12,10 @@ const GIF =
 test(
   "Saving an annotated GIF from its open preview downloads a .png file",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Image work", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Image work", messages: ["Start"] });
+    await diffy.open(thread);
 
     const input = '[data-chat-composer-form] input[type="file"]';
     await browser.locator(input).waitFor({ state: "attached" });

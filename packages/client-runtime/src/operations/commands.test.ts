@@ -12,17 +12,17 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2Command,
   type OrchestrationV2GetThreadProjectionInput,
   type OrchestrationV2ThreadLaunchInput,
   type OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
-import type { ProjectMutation } from "@aide/contracts/project";
-import { ProviderInstanceId, ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProjectMutation } from "@diffy/contracts/project";
+import { ProviderInstanceId, ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -214,7 +214,7 @@ describe("V2 environment commands", () => {
             parentCheckpointId: null,
             ordinalWithinScope: 0,
             appRunOrdinal: null,
-            ref: CheckpointRef.make("refs/aide/thread-start"),
+            ref: CheckpointRef.make("refs/diffy/thread-start"),
             status: "ready",
             files: [],
             capturedAt: v2Now,
@@ -229,7 +229,7 @@ describe("V2 environment commands", () => {
             parentCheckpointId: null,
             ordinalWithinScope: 0,
             appRunOrdinal: null,
-            ref: CheckpointRef.make("refs/aide/repository-start"),
+            ref: CheckpointRef.make("refs/diffy/repository-start"),
             status: "ready",
             files: [],
             capturedAt: v2Now,
@@ -990,8 +990,8 @@ describe("V2 environment commands", () => {
     Effect.gen(function* () {
       const link = {
         host: "github.com",
-        repository: "otherhours/aide",
-        url: "https://github.com/otherhours/aide/pull/7",
+        repository: "otherhours/diffy",
+        url: "https://github.com/otherhours/diffy/pull/7",
         source: "agent" as const,
         linkedAt: "2026-10-05T00:00:00.000Z",
         snapshot: null,
@@ -1032,7 +1032,7 @@ describe("V2 environment commands", () => {
           commandId: expect.any(String),
           threadId: v2ThreadId,
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/diffy",
           number: 7,
           watching: false,
         },
@@ -1400,7 +1400,7 @@ describe("V2 environment commands", () => {
               parentCheckpointId: null,
               ordinalWithinScope: 0,
               appRunOrdinal: null,
-              ref: CheckpointRef.make("refs/aide/start"),
+              ref: CheckpointRef.make("refs/diffy/start"),
               status: "ready",
               files: [],
               capturedAt: v2Now,

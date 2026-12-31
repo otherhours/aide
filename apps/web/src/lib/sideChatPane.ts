@@ -1,14 +1,14 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
 import {
   resolveSideThreadOpenTarget,
   type SideThreadOpenIntent,
-} from "@aide/client-runtime/side-thread";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { SideThreadOpenTarget } from "@aide/contracts/settings";
+} from "@diffy/client-runtime/side-thread";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { OrchestrationV2ThreadShell } from "@diffy/contracts/orchestrationV2";
+import type { SideThreadOpenTarget } from "@diffy/contracts/settings";
 
 import type { ToolCallDiffTarget } from "../diffPanelStore";
-import type { LinkedThreadTarget } from "@aide/client-runtime/linked-thread";
+import type { LinkedThreadTarget } from "@diffy/client-runtime/linked-thread";
 import type { useNavigate } from "@tanstack/react-router";
 
 import { getClientSettings } from "../hooks/useSettings";

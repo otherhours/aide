@@ -1,26 +1,26 @@
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { CommandId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { stubIssueDetail } from "./issue-link-picker-fixture.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { environmentId, makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { environmentId, makeState, rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const olderTitle = "Older deployment notes";
 
 test(
   "The issue link picker explains why an older thread on another environment cannot be linked",
   WEB,
-  async ({ aide, app, screen, browser }) => {
+  async ({ diffy, app, screen, browser }) => {
     const primary = app.baseUrl ?? "";
-    const localProject = await aide.project("demo");
+    const localProject = await diffy.project("demo");
     const localProjectId = await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, primary);
+        const client = yield* rpcClient(DIFFY_HOME, primary);
         const { projects } = yield* client["orchestration.getArchivedShellSnapshot"]({});
         const id = projects.find((project) => project.workspaceRoot === localProject)?.id;
         if (id === undefined) throw new Error("The issue project was not found.");
@@ -83,7 +83,7 @@ test(
       );
 
       await stubIssueDetail(browser);
-      await aide.open("/settings/connections");
+      await diffy.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();
       await screen.getByRole("button", "Add environment").tap();
       const pairing = screen.getByRole("dialog");
@@ -92,7 +92,7 @@ test(
       await pairing.getByRole("button", "Add environment").tap();
       await screen.getByRole("button", "More actions for Scenario").waitFor({ timeout: 60_000 });
 
-      await aide.open(
+      await diffy.open(
         `/issues?selectedEnvironmentId=${localEnvironmentId}&selectedProjectId=${localProjectId}&tracker=github&scope=example/demo&key=42`,
       );
       await screen.getByText("Publish the release notes", { exact: true }).waitFor();

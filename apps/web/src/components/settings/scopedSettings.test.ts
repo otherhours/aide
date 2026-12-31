@@ -1,16 +1,16 @@
-import { scopedSettingsAreMixed } from "@aide/client-runtime/scoped-settings";
-import { EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { scopedSettingsAreMixed } from "@diffy/client-runtime/scoped-settings";
+import { EnvironmentAuthorizationError } from "@diffy/contracts/auth";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+import { applyServerSettingsPatch } from "@diffy/shared/serverSettings";
 import * as Cause from "effect/Cause";
-import { resolveWorktreeCleanup } from "@aide/shared/projectSettings";
+import { resolveWorktreeCleanup } from "@diffy/shared/projectSettings";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -274,7 +274,7 @@ describe("scoped settings writes", () => {
     const unsupported = [
       {
         label: server.label,
-        message: "This environment does not support this setting. Update aide on it.",
+        message: "This environment does not support this setting. Update diffy on it.",
       },
     ];
 
@@ -301,7 +301,7 @@ describe("scoped settings writes", () => {
         upgradedLaptop({ reviewGuidesEnabled: true }),
       );
       expect(result.failed).toHaveLength(1);
-      expect(result.failed[0]!.message).not.toContain("Update aide on it");
+      expect(result.failed[0]!.message).not.toContain("Update diffy on it");
     });
 
     it("accepts a write that matches what the environment already had", async () => {

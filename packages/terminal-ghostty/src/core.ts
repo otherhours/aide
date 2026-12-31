@@ -1,5 +1,5 @@
 import { ghosttyConsumedMods, ghosttyKeyForEvent, ghosttyUnshiftedCodepoint } from "./keyCodes";
-import { getKeyboardLayoutMap } from "@aide/shared/keyboardLayout";
+import { getKeyboardLayoutMap } from "@diffy/shared/keyboardLayout";
 import { GhosttyRuntime } from "./runtime";
 
 const GHOSTTY_SUCCESS = 0;

@@ -4,7 +4,7 @@ import {
   type SpeechCustomWords,
   type SpeechAudioEncoding,
   type SpeechBenchmarkTier,
-} from "@aide/contracts/speech";
+} from "@diffy/contracts/speech";
 import * as Schema from "effect/Schema";
 import recommendationPolicy from "./speechRecommendationPolicy.json" with { type: "json" };
 

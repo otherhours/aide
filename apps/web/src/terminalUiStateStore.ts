@@ -1,5 +1,5 @@
-import { parseScopedThreadKey, scopedThreadKey } from "@aide/client-runtime/environment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { parseScopedThreadKey, scopedThreadKey } from "@diffy/client-runtime/environment";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { createTabMergedStorage } from "./lib/storage";
@@ -19,7 +19,7 @@ interface ThreadTerminalUiState {
   activeTerminalGroupId: string;
 }
 
-const TERMINAL_UI_STATE_STORAGE_KEY = "aide:terminal-state:v1";
+const TERMINAL_UI_STATE_STORAGE_KEY = "diffy:terminal-state:v1";
 
 interface PersistedTerminalUiStateStoreState {
   terminalUiStateByThreadKey?: Record<string, ThreadTerminalUiState>;

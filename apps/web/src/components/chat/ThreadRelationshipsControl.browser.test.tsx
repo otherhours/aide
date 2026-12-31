@@ -1,7 +1,7 @@
 import "~/index.css";
-import { EnvironmentId, NodeId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadFamily } from "@aide/contracts/orchestrationV2";
-import type { ServerProvider } from "@aide/contracts/server";
+import { EnvironmentId, NodeId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadFamily } from "@diffy/contracts/orchestrationV2";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -110,7 +110,7 @@ vi.mock(import("../../state/use-atom-command"), () => ({
       : AsyncResult.failure(Cause.fail(new Error("Connection lost")))) as never,
 }));
 
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
 
 import { render } from "../../../test/render";
 import { isMacPlatform } from "../../lib/utils";

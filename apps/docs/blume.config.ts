@@ -30,26 +30,26 @@ function sidebarFromReadme() {
 }
 
 export default defineConfig({
-  title: "aide Docs",
-  description: "Documentation for aide, an unofficial fork based on the aide source code.",
-  logo: { image: "/logo.svg", text: "aide", href: "https://github.com/otherhours/aide" },
-  github: { owner: "otherhours", repo: "aide", dir: "apps/docs" },
+  title: "diffy Docs",
+  description: "Documentation for diffy, an unofficial fork based on the T3 Code source code.",
+  logo: { image: "/logo.svg", text: "diffy", href: "https://github.com/otherhours/diffy" },
+  github: { owner: "otherhours", repo: "diffy", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },
   content: { root: DOCS_ROOT },
   navigation: {
     sidebar: sidebarFromReadme(),
-    actions: [{ href: "https://github.com/otherhours/aide", label: "GitHub" }],
+    actions: [{ href: "https://github.com/otherhours/diffy", label: "GitHub" }],
     repo: false,
   },
   footer: {
-    copyright: `Unofficial fork based on the aide source code · MIT licensed`,
+    copyright: `Unofficial fork based on the T3 Code source code · MIT licensed`,
     links: [
-      { label: "GitHub", href: "https://github.com/otherhours/aide" },
-      { label: "Releases", href: "https://github.com/otherhours/aide/releases" },
+      { label: "GitHub", href: "https://github.com/otherhours/diffy" },
+      { label: "Releases", href: "https://github.com/otherhours/diffy/releases" },
     ],
   },
   ai: { openInChat: false },
   feedback: false,
   seo: { robots: false },
-  deployment: { site: "https://otherhours.github.io", base: "/aide" },
+  deployment: { site: "https://otherhours.github.io", base: "/diffy" },
 });

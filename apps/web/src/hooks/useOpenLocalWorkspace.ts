@@ -1,7 +1,7 @@
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { findProjectByPath, inferProjectTitleFromPath } from "@aide/client-runtime/state/projects";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import { findProjectByPath, inferProjectTitleFromPath } from "@diffy/client-runtime/state/projects";
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopAppActivationRequest } from "@aide/contracts/desktopAppActivation";
+import type { DesktopAppActivationRequest } from "@diffy/contracts/desktopAppActivation";
 import { useMessages, msg } from "gt-react";
 
 import { handleDesktopAppActivationRequest } from "../desktopAppActivation";
@@ -19,7 +19,7 @@ import { useNewThreadHandler } from "./useHandleNewThread";
 
 /**
  * Opens a folder on this computer as a project in this computer's environment: an
- * existing project opens (and unarchives), a new one is added. Used by `aide <dir>`
+ * existing project opens (and unarchives), a new one is added. Used by `diffy <dir>`
  * activations and folders dropped on the sidebar. `ready` is false until that
  * environment's projects have loaded, so a known folder is not added twice.
  */
@@ -72,7 +72,7 @@ export function useOpenLocalWorkspace() {
           const error = squashAtomCommandFailure(result);
           throw error instanceof Error
             ? error
-            : new Error(m(msg("aide could not add the project.")));
+            : new Error(m(msg("diffy could not add the project.")));
         }
         return projectId;
       },

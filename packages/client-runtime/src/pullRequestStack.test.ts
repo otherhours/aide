@@ -1,6 +1,6 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestStack } from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestStack } from "@diffy/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

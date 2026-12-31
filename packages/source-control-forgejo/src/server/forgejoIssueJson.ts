@@ -7,8 +7,8 @@
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { IssueComment, IssueEvent, IssueState, IssueTemplate } from "@aide/contracts/issue";
-import type { TrackerIssueSummary } from "@aide/source-control-core/server/IssueTracker";
+import type { IssueComment, IssueEvent, IssueState, IssueTemplate } from "@diffy/contracts/issue";
+import type { TrackerIssueSummary } from "@diffy/source-control-core/server/IssueTracker";
 
 import {
   ForgejoComment,

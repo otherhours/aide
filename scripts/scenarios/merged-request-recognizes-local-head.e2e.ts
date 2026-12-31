@@ -1,17 +1,17 @@
 /// <reference lib="dom" />
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "A merged request recognizes a local branch already at its recorded head",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", {
-      "aide.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", {
+      "diffy.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const upstream = `${project}-upstream.git`;
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
@@ -58,7 +58,7 @@ test(
       target_branch: "main",
     };
     writeFakeCli({
-      directory: `${AIDE_HOME}/bin`,
+      directory: `${DIFFY_HOME}/bin`,
       name: "glab",
       source: `
         const [command, subcommand] = process.argv.slice(2);
@@ -66,7 +66,7 @@ test(
           ? JSON.stringify(${JSON.stringify(mergeRequest)}) : "[]");
       `,
     });
-    await aide.open("/");
+    await diffy.open("/");
     await browser
       .locator('[data-slot="combobox-trigger"][aria-label^="Branch:"]:visible')
       .first()

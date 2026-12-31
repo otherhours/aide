@@ -6,8 +6,8 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
-import { desktopDownloadPage } from "@aide/shared/cliRelease";
-import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
+import { desktopDownloadPage } from "@diffy/shared/cliRelease";
+import type { DesktopUpdateChannel } from "@diffy/contracts/ipc";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
 
@@ -45,7 +45,7 @@ export class DesktopApplicationMenu extends Context.Service<
     readonly applySavedLanguage: Effect.Effect<void>;
     readonly configure: Effect.Effect<void>;
   }
->()("@aide/desktop/window/DesktopApplicationMenu") {}
+>()("@diffy/desktop/window/DesktopApplicationMenu") {}
 
 type DesktopApplicationMenuRuntimeServices =
   | DesktopUpdates.DesktopUpdates
@@ -113,9 +113,9 @@ const checkForUpdatesFromMenu = Effect.fn("desktop.menu.checkForUpdates")(functi
       title: m(msg("Update ready")),
       message:
         version === null
-          ? m(msg("A new version of aide is ready to install."))
-          : m(msg`aide ${{ version }} is ready to install.`),
-      detail: m(msg("aide will restart to install it. Any running tasks will be interrupted.")),
+          ? m(msg("A new version of diffy is ready to install."))
+          : m(msg`diffy ${{ version }} is ready to install.`),
+      detail: m(msg("diffy will restart to install it. Any running tasks will be interrupted.")),
       buttons: [m(msg({ context: "button, restarts the app" })`Restart`), m(msg("Later"))],
       defaultId: 0,
       cancelId: 1,
@@ -132,7 +132,7 @@ const checkForUpdatesFromMenu = Effect.fn("desktop.menu.checkForUpdates")(functi
       type: "info",
       title: m(msg("You're up to date!")),
       message: m(
-        msg`aide ${{ version: updateState.currentVersion }} is currently the newest version available.`,
+        msg`diffy ${{ version: updateState.currentVersion }} is currently the newest version available.`,
       ),
       buttons: [m(msg("OK"))],
     });
@@ -140,7 +140,7 @@ const checkForUpdatesFromMenu = Effect.fn("desktop.menu.checkForUpdates")(functi
     const { response } = yield* electronDialog.showMessageBox({
       type: "info",
       title: m(msg("Manual update required")),
-      message: m(msg`aide ${{ version: updateState.availableVersion }} is available.`),
+      message: m(msg`diffy ${{ version: updateState.availableVersion }} is available.`),
       detail: m(
         msg(
           "This copy can’t install updates. Run the AppImage directly or install the .deb on Ubuntu or Debian.",
@@ -160,9 +160,9 @@ const checkForUpdatesFromMenu = Effect.fn("desktop.menu.checkForUpdates")(functi
       title: m(msg("Update available")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of aide is available."))
-          : m(msg`aide ${{ version: updateState.availableVersion }} is available.`),
-      detail: m(msg`You're running aide ${{ version: updateState.currentVersion }}.`),
+          ? m(msg("A new version of diffy is available."))
+          : m(msg`diffy ${{ version: updateState.availableVersion }} is available.`),
+      detail: m(msg`You're running diffy ${{ version: updateState.currentVersion }}.`),
       buttons: [m(msg({ context: "button, downloads an app update" })`Download`), m(msg("Later"))],
       defaultId: 0,
       cancelId: 1,
@@ -174,8 +174,8 @@ const checkForUpdatesFromMenu = Effect.fn("desktop.menu.checkForUpdates")(functi
       title: m(msg("Update downloading")),
       message:
         updateState.availableVersion === null
-          ? m(msg("A new version of aide is already downloading."))
-          : m(msg`aide ${{ version: updateState.availableVersion }} is already downloading.`),
+          ? m(msg("A new version of diffy is already downloading."))
+          : m(msg`diffy ${{ version: updateState.availableVersion }} is already downloading.`),
       buttons: [m(msg("OK"))],
     });
   } else if (updateState.status === "error") {

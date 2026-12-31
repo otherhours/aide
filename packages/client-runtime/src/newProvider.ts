@@ -1,6 +1,6 @@
-import type { AcpRegistrySearchAgent } from "@aide/contracts/acpRegistry";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
+import type { AcpRegistrySearchAgent } from "@diffy/contracts/acpRegistry";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@diffy/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
@@ -8,11 +8,11 @@ import {
   type ProviderInstanceEnvironmentVariable,
   ProviderInstanceId,
   type ProviderInstanceMutation,
-} from "@aide/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { containsSecretReference } from "@aide/contracts/settingsSecretValue";
-import type { ProviderClientDefinition } from "@aide/provider-core/client";
+} from "@diffy/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@diffy/contracts/server";
+import type { ServerSettings } from "@diffy/contracts/settings";
+import { containsSecretReference } from "@diffy/contracts/settingsSecretValue";
+import type { ProviderClientDefinition } from "@diffy/provider-core/client";
 import { type M, mSource, msg, type Msg } from "gt-i18n";
 
 import {
@@ -87,7 +87,7 @@ export interface NewProviderOption extends Pick<
 
 const CHATGPT_KEY = "chatgpt";
 
-/** Codex on a ChatGPT account, with a runtime aide installs and signs in itself. */
+/** Codex on a ChatGPT account, with a runtime diffy installs and signs in itself. */
 const CHATGPT_OPTION: NewProviderOption = {
   key: CHATGPT_KEY,
   driverKind: CODEX_DRIVER,
@@ -556,7 +556,7 @@ function missingProviderProgramsNote(
       ? msg`${{ provider }} isn't installed on ${{ environments: labels }}. You can install it there when you sign in.`
       : msg`${{ provider }} isn't installed on ${{ environments: labels }}. You can add it now, and it works there once it is.`;
   }
-  return unchecked ? msg`aide checks whether ${{ provider }} is installed once you add it.` : null;
+  return unchecked ? msg`diffy checks whether ${{ provider }} is installed once you add it.` : null;
 }
 
 /**
@@ -599,7 +599,7 @@ function describeNewProvider(
 }
 
 export const MULTIPLE_ACCOUNTS_FAQ_URL =
-  "https://github.com/otherhours/aide/blob/main/docs/user/faq.md#can-i-add-a-bunch-of-accounts-for-one-provider";
+  "https://github.com/otherhours/diffy/blob/main/docs/user/faq.md#can-i-add-a-bunch-of-accounts-for-one-provider";
 
 /** Whether an environment already has a signed-in account of a provider that discourages several. */
 export const hasSignedInAccount = (
@@ -851,7 +851,7 @@ export function newProviderNameProblem(
   return resolveProviderInstanceDisplayName({ instanceId, driver, displayName: name }) === name
     ? null
     : resolve(
-        msg`aide uses the name ${{ name }} for the provider itself. Choose another one for this account.`,
+        msg`diffy uses the name ${{ name }} for the provider itself. Choose another one for this account.`,
       );
 }
 
@@ -1054,7 +1054,7 @@ export type NewProviderView = NonNullable<ReturnType<typeof newProviderView>>;
 
 /**
  * What the sign-in step shows for an environment the provider was just added to: its account, if
- * aide can sign it in, and how it is doing, if it can't or an agent failed its checks.
+ * diffy can sign it in, and how it is doing, if it can't or an agent failed its checks.
  */
 export function newProviderSignIn(
   { providers }: Pick<ProvidersEnvironment, "providers">,

@@ -1,5 +1,5 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { defineProviderClient } from "@aide/provider-core/client";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { defineProviderClient } from "@diffy/provider-core/client";
 
 import { OpenCodeSettings } from "./settings.ts";
 

@@ -1,4 +1,4 @@
-import type { KeybindingWhenNode } from "@aide/contracts/keybindings";
+import type { KeybindingWhenNode } from "@diffy/contracts/keybindings";
 
 type KnownWhenContext = Readonly<Record<string, boolean>>;
 

@@ -1,22 +1,22 @@
 import * as NodeWS from "@effect/platform-node/NodeWS";
-import { AuthOrchestrationReadScope, AuthDiagnosticsReadScope } from "@aide/contracts/auth";
+import { AuthOrchestrationReadScope, AuthDiagnosticsReadScope } from "@diffy/contracts/auth";
 import {
   CLIENT_CAPABILITIES_QUERY_PARAM,
   HTTP_USAGE_LIMIT_SOURCES_CAPABILITY,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@aide/contracts/environment";
-import type { ServerProviderUsageWindow } from "@aide/contracts/providerUsageLimits";
-import { WS_METHODS, WsRpcGroup } from "@aide/contracts/rpc";
-import type { ServerConfig as ServerConfigSnapshot } from "@aide/contracts/server";
-import { UsageDay, type UsageSummary } from "@aide/contracts/usage";
+} from "@diffy/contracts/environment";
+import type { ServerProviderUsageWindow } from "@diffy/contracts/providerUsageLimits";
+import { WS_METHODS, WsRpcGroup } from "@diffy/contracts/rpc";
+import type { ServerConfig as ServerConfigSnapshot } from "@diffy/contracts/server";
+import { UsageDay, type UsageSummary } from "@diffy/contracts/usage";
 import {
   collectHttpQuotaSources,
   collectLimitAccounts,
   collectLimitNotices,
   remainingPercent,
-} from "@aide/shared/usageLimits";
-import { CacheSavings } from "@aide/shared/usageMerge";
+} from "@diffy/shared/usageLimits";
+import { CacheSavings } from "@diffy/shared/usageMerge";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -168,7 +168,7 @@ const runUsage = Effect.fn("cli.usage")(
     const state = yield* readLiveServerRuntimeState(config.serverRuntimeStatePath);
     if (Option.isNone(state)) {
       return yield* new UsageCommandError({
-        message: "Usage requires a running aide server. Start aide or select its --base-dir.",
+        message: "Usage requires a running diffy server. Start diffy or select its --base-dir.",
       });
     }
     const url = new URL("/ws", state.value.origin);
@@ -185,7 +185,7 @@ const runUsage = Effect.fn("cli.usage")(
         auth.issueSession({
           scopes: [name === "limits" ? AuthOrchestrationReadScope : AuthDiagnosticsReadScope],
           subject: "cli",
-          label: "aide usage cli",
+          label: "diffy usage cli",
           ttl: Duration.minutes(1),
         }),
         (session) =>
@@ -255,7 +255,7 @@ const runUsage = Effect.fn("cli.usage")(
                   : new UsageCommandError({
                       cause,
                       message:
-                        "Could not read usage from the running aide server. Check that it is running and up to date.",
+                        "Could not read usage from the running diffy server. Check that it is running and up to date.",
                     }),
               ),
             );

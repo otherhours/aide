@@ -1,7 +1,7 @@
-import { bootstrapRemoteBearerSession } from "@aide/client-runtime/authorization";
-import type { RemoteEnvironmentRequestError } from "@aide/client-runtime/rpc";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aide/contracts/ipc";
-import { currentDesktopBootstrapToken } from "@aide/shared/desktopBootstrapToken";
+import { bootstrapRemoteBearerSession } from "@diffy/client-runtime/authorization";
+import type { RemoteEnvironmentRequestError } from "@diffy/client-runtime/rpc";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@diffy/contracts/ipc";
+import { currentDesktopBootstrapToken } from "@diffy/shared/desktopBootstrapToken";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -66,7 +66,7 @@ export class DesktopLocalEnvironmentAuth extends Context.Service<
     /** Drops a token the server refused, so the next `getBearerToken` signs in again. */
     readonly forgetBearerToken: (token: string) => Effect.Effect<void>;
   }
->()("@aide/desktop/backend/DesktopLocalEnvironmentAuth") {}
+>()("@diffy/desktop/backend/DesktopLocalEnvironmentAuth") {}
 
 /** @public */
 export const make = Effect.gen(function* () {
@@ -116,7 +116,7 @@ export const make = Effect.gen(function* () {
             httpBaseUrl: config.httpBaseUrl.href,
             credential,
             clientMetadata: {
-              label: "aide Desktop",
+              label: "diffy Desktop",
               deviceType: "desktop",
             },
           }).pipe(Effect.provideService(HttpClient.HttpClient, httpClient));

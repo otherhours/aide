@@ -1,15 +1,15 @@
-import { graphemeSegmenter } from "@aide/shared/graphemes";
+import { graphemeSegmenter } from "@diffy/shared/graphemes";
 
-import { type CommandId, type EventId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ThreadEnvMode } from "@aide/contracts/environment";
-import { MAX_SCRIPT_ID_LENGTH, SCRIPT_RUN_COMMAND_PATTERN } from "@aide/contracts/keybindings";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { type CommandId, type EventId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ThreadEnvMode } from "@diffy/contracts/environment";
+import { MAX_SCRIPT_ID_LENGTH, SCRIPT_RUN_COMMAND_PATTERN } from "@diffy/contracts/keybindings";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   ProjectIconOverride,
   ProjectScript,
   ProjectTrackedFolder,
-} from "@aide/contracts/project";
-import { countProjectMonogramGraphemes } from "@aide/shared/projectMonogram";
+} from "@diffy/contracts/project";
+import { countProjectMonogramGraphemes } from "@diffy/shared/projectMonogram";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";

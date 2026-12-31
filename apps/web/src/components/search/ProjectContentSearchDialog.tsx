@@ -1,6 +1,6 @@
 import { Spinner } from "~/components/ui/spinner";
-import { AuthFilesystemReadScope } from "@aide/contracts/auth";
-import type { ProjectContentMatch } from "@aide/contracts/project";
+import { AuthFilesystemReadScope } from "@diffy/contracts/auth";
+import type { ProjectContentMatch } from "@diffy/contracts/project";
 
 import { plural, T, useGT, useMessages } from "gt-react";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
@@ -15,8 +15,8 @@ import { useProjectContentSearch } from "~/state/queries";
 import {
   contentSearchFileCount,
   groupContentMatches,
-} from "@aide/client-runtime/project-content-search";
-import { projectPanelPath } from "@aide/client-runtime/project-entry-path";
+} from "@diffy/client-runtime/project-content-search";
+import { projectPanelPath } from "@diffy/client-runtime/project-entry-path";
 import { readEnvironmentScope } from "~/state/session";
 
 import { PierreEntryIcon } from "../chat/PierreEntryIcon";
@@ -252,7 +252,7 @@ function OpenContentSearchDialog(props: {
             label={gt`Match case`}
             onClick={() => setCaseSensitive((current) => !current)}
           >
-            {/* oxlint-disable-next-line aide/no-untranslated-copy -- match-case glyph; the label carries the meaning */}
+            {/* oxlint-disable-next-line diffy/no-untranslated-copy -- match-case glyph; the label carries the meaning */}
             {"Aa"}
           </SearchOptionButton>
           <SearchOptionButton

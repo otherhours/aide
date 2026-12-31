@@ -1,16 +1,16 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
 import {
   defaultProviderContinuationIdentity,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
-import { fromRunner } from "@aide/provider-core/server/textGenerationOperations";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
-import { AuthEnvironmentScope } from "@aide/contracts/auth";
+} from "@diffy/provider-core/server/driver";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@diffy/provider-core/server/maintenanceResolver";
+import { fromRunner } from "@diffy/provider-core/server/textGenerationOperations";
+import * as FeatureFlags from "@diffy/shared/FeatureFlags";
+import * as SourceControlRateLimit from "@diffy/source-control-core/server/SourceControlRateLimit";
+import { AuthEnvironmentScope } from "@diffy/contracts/auth";
 import {
   AuthSessionId,
   EventId,
@@ -18,19 +18,19 @@ import {
   RunId,
   TurnItemId,
   type EnvironmentId,
-} from "@aide/contracts/baseSchemas";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@aide/contracts/environment";
-import type { VcsStatusLocalResult, VcsStatusRemoteResult } from "@aide/contracts/git";
-import type { ProjectEntry } from "@aide/contracts/project";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { PullRequestDiffResult } from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/baseSchemas";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@diffy/contracts/environment";
+import type { VcsStatusLocalResult, VcsStatusRemoteResult } from "@diffy/contracts/git";
+import type { ProjectEntry } from "@diffy/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { PullRequestDiffResult } from "@diffy/contracts/pullRequest";
 import {
   CALM_HOST_PRESSURE,
   type ResourceMonitorSnapshotEvent,
-} from "@aide/contracts/resourceTelemetry";
-import type { ReviewDiffPreviewResult } from "@aide/contracts/review";
-import type { ServerProvider } from "@aide/contracts/server";
-import { VcsProcessSpawnError } from "@aide/contracts/vcs";
+} from "@diffy/contracts/resourceTelemetry";
+import type { ReviewDiffPreviewResult } from "@diffy/contracts/review";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { VcsProcessSpawnError } from "@diffy/contracts/vcs";
 import * as Clock from "effect/Clock";
 import type * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -83,7 +83,7 @@ import * as ProjectFaviconResolver from "../src/project/ProjectFaviconResolver.t
 import * as ProjectService from "../src/project/ProjectService.ts";
 import * as ProjectSetupScriptRunner from "../src/project/ProjectSetupScriptRunner.ts";
 import * as RepositoryIdentityResolver from "../src/project/RepositoryIdentityResolver.ts";
-import * as AideProjectFileLoader from "../src/project/AideProjectFileLoader.ts";
+import * as DiffyProjectFileLoader from "../src/project/DiffyProjectFileLoader.ts";
 import * as WorktreeSetupTracker from "../src/project/WorktreeSetupTracker.ts";
 import * as DocumentText from "../src/provider/DocumentText.ts";
 import * as ProviderInstallationGate from "../src/provider/ProviderInstallationGate.ts";
@@ -212,7 +212,7 @@ export function makeWireBenchmarkServicesLayer(input: WireBenchmarkServicesInput
     FetchHttpClient.layer,
     SqlitePersistence.layerMemory,
     ServerConfigModule.layerTest(input.terminalCwd, {
-      prefix: `aide-wire-bench-cfg-${input.mode}-`,
+      prefix: `diffy-wire-bench-cfg-${input.mode}-`,
     }),
     ManagedPolicy.layerTest(),
     FeatureFlags.layer,
@@ -231,7 +231,7 @@ export function makeWireBenchmarkServicesLayer(input: WireBenchmarkServicesInput
     DesktopTelemetryReceiver.layerTest(),
     ProcessRunner.layer,
     WorkspacePaths.layer,
-    AideProjectFileLoader.layer,
+    DiffyProjectFileLoader.layer,
     McpProviderSessions.layer,
     EventLoopMonitor.layer,
     ServerLifecycleEvents.layer,

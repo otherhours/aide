@@ -7,13 +7,13 @@ import {
   type DeviceHostSummary,
   type DevicePlatform,
   type DevicePlatformAvailability,
-} from "@aide/contracts/device";
-// The hub runs at origin root; aide strips its prefix and the Device panel derives stream URLs from it.
-import { waitForHttpReady } from "@aide/shared/httpReadiness";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveNodeExecutable, type NodeRuntimeUnavailableError } from "@aide/shared/nodeRuntime";
-import * as NetService from "@aide/shared/Net";
-import { isCommandAvailable } from "@aide/shared/shell";
+} from "@diffy/contracts/device";
+// The hub runs at origin root; diffy strips its prefix and the Device panel derives stream URLs from it.
+import { waitForHttpReady } from "@diffy/shared/httpReadiness";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveNodeExecutable, type NodeRuntimeUnavailableError } from "@diffy/shared/nodeRuntime";
+import * as NetService from "@diffy/shared/Net";
+import { isCommandAvailable } from "@diffy/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -32,7 +32,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import { releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";

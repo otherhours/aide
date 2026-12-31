@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { VcsStatusResult } from "@aide/contracts/git";
-import type { ThreadLinkedPullRequest } from "@aide/contracts/threadPullRequest";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { VcsStatusResult } from "@diffy/contracts/git";
+import type { ThreadLinkedPullRequest } from "@diffy/contracts/threadPullRequest";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { useMessages, msg } from "gt-react";
 import { useEffectEvent, useEffect, useRef } from "react";
 
@@ -57,7 +57,7 @@ export function useThreadLinkedPullRequest(input: {
 
   const relinkKeysRef = useRef(new Map<string, string>());
   const relinkWriteRef = useRef(Promise.resolve());
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- persists the detected PR to the server thread once per change and retargets the open right panel store
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- persists the detected PR to the server thread once per change and retargets the open right panel store
   useEffect(() => {
     if (serverThreadRef === null) return;
     const threadKey = scopedThreadKey(serverThreadRef);

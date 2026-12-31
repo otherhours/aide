@@ -1,13 +1,13 @@
 {
-  "name": "@aide/tailscale",
+  "name": "@diffy/tailscale",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

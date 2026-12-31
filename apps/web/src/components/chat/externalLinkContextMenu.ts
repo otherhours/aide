@@ -1,4 +1,4 @@
-import type { ContextMenuItem } from "@aide/contracts/ipc";
+import type { ContextMenuItem } from "@diffy/contracts/ipc";
 import { type M, getMessages, msg } from "gt-react";
 
 type ExternalLinkContextMenuAction =

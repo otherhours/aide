@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_CLIENT_SETTINGS } from "@diffy/contracts/settings";
 import type { AnyRouter } from "@tanstack/react-router";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -14,7 +14,7 @@ import { useUiStateStore } from "../uiStateStore";
 import * as Atom from "effect/reactivity/Atom";
 import type { Project } from "../types";
 import { buildSidebarProjectSnapshots } from "../sidebarProjectGrouping";
-import { selectProjectGroupingSettings } from "@aide/client-runtime/state/project-grouping";
+import { selectProjectGroupingSettings } from "@diffy/client-runtime/state/project-grouping";
 import { installChatRouteCommands } from "./chatRouteCommands";
 import * as dispatcher from "./dispatcher";
 

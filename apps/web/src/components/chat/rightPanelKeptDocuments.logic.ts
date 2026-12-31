@@ -1,4 +1,4 @@
-import { officePreviewKind } from "@aide/shared/filePreview";
+import { officePreviewKind } from "@diffy/shared/filePreview";
 
 import type { RightPanelSurface } from "../../rightPanelStore";
 

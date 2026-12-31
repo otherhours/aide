@@ -1,15 +1,15 @@
 import type {
   PullRequestReviewCapabilities,
   PullRequestReviewerCapabilities,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,
-} from "@aide/source-control-core/server/discovery";
-import type { SourceControlDriverInstance } from "@aide/source-control-core/server/driver";
-import type { PullRequestProviderApi } from "@aide/source-control-core/server/PullRequestProvider";
-import type * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
+} from "@diffy/source-control-core/server/discovery";
+import type { SourceControlDriverInstance } from "@diffy/source-control-core/server/driver";
+import type { PullRequestProviderApi } from "@diffy/source-control-core/server/PullRequestProvider";
+import type * as SourceControlProvider from "@diffy/source-control-core/server/SourceControlProvider";
 import * as Effect from "effect/Effect";
 
 const FULL_REVIEW: PullRequestReviewCapabilities = {

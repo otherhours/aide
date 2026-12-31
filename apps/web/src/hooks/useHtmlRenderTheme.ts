@@ -1,7 +1,7 @@
-import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@aide/shared/htmlRender";
+import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@diffy/shared/htmlRender";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 import { useSyncExternalStore } from "react";
 

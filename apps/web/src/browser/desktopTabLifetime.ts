@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 
 import { previewBridge } from "~/components/preview/previewBridge";

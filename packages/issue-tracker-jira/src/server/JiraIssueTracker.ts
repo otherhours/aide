@@ -15,12 +15,12 @@ import type {
   IssueState,
   IssueViewerPermissions,
   StandaloneIssueTrackerDescriptor,
-} from "@aide/contracts/issue";
+} from "@diffy/contracts/issue";
 import type {
   IssueTrackerError,
   StandaloneIssueTrackerApi,
   TrackerIssueSummary,
-} from "@aide/source-control-core/server/IssueTracker";
+} from "@diffy/source-control-core/server/IssueTracker";
 
 import { adfToMarkdown, hasUnwritableContent, markdownToAdf } from "./adf.ts";
 import * as JiraApi from "./JiraApi.ts";

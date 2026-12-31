@@ -3,8 +3,8 @@
  *
  * @module DelegatedTaskAnalytics
  */
-import type { OrchestrationV2DomainEvent } from "@aide/contracts/orchestrationV2";
-import { scrubModelId } from "@aide/shared/telemetryScrub";
+import type { OrchestrationV2DomainEvent } from "@diffy/contracts/orchestrationV2";
+import { scrubModelId } from "@diffy/shared/telemetryScrub";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

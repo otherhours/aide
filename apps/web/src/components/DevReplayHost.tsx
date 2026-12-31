@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, useState } from "react";
 import { useMessages, T, useGT, Var } from "gt-react";
@@ -24,7 +24,7 @@ const DEV_REPLAY_INSTANCE_ID = ProviderInstanceId.make("devReplay");
 
 /**
  * Starts free replay threads on the primary environment in dev builds. Ctrl+Alt+Shift+R
- * opens a picker, and `window.aidedev.replay(scenario)` does the same from the console.
+ * opens a picker, and `window.diffydev.replay(scenario)` does the same from the console.
  */
 export function DevReplayHost() {
   const m = useMessages();
@@ -93,9 +93,9 @@ export function DevReplayHost() {
   const replayFromConsole = useEffectEvent(replay);
   const listScenarios = useEffectEvent(() => scenarios.map((scenario) => scenario.slug));
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- exposes the console API on window and listens for the hidden window hotkey
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- exposes the console API on window and listens for the hidden window hotkey
   useEffect(() => {
-    window.aidedev = {
+    window.diffydev = {
       replayScenarios: () => listScenarios(),
       replay: (scenario) => replayFromConsole(scenario),
     };
@@ -108,7 +108,7 @@ export function DevReplayHost() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      delete window.aidedev;
+      delete window.diffydev;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);

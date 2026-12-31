@@ -1,6 +1,6 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@aide/contracts/speech";
-import { speechModelMatchesSearch } from "@aide/client-runtime/speech-model-search";
-import { recommendSpeechModels } from "@aide/shared/speech";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@diffy/contracts/speech";
+import { speechModelMatchesSearch } from "@diffy/client-runtime/speech-model-search";
+import { recommendSpeechModels } from "@diffy/shared/speech";
 
 export type SpeechModelSort = "recommended" | "size" | "accuracy" | "speed";
 

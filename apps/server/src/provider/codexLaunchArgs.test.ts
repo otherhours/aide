@@ -1,6 +1,6 @@
 import * as NodeAssert from "node:assert/strict";
 
-import { CodexSettings } from "@aide/contracts/settings";
+import { CodexSettings } from "@diffy/contracts/settings";
 import * as Schema from "effect/Schema";
 import { describe, it } from "vite-plus/test";
 
@@ -39,13 +39,13 @@ describe("codexAppServerArgs", () => {
     {
       name: "preserves an escaped trailing space in the environment override",
       launchArgs: "--strict-config",
-      environment: { AIDE_CODEX_LAUNCH_ARGS: "--cloud-skills-snapshot skills.json\\ " },
+      environment: { DIFFY_CODEX_LAUNCH_ARGS: "--cloud-skills-snapshot skills.json\\ " },
       expected: ["--cloud-skills-snapshot", "skills.json "],
     },
     {
       name: "uses configured arguments when the environment override is blank",
       launchArgs: "--strict-config",
-      environment: { AIDE_CODEX_LAUNCH_ARGS: " \t " },
+      environment: { DIFFY_CODEX_LAUNCH_ARGS: " \t " },
       version: "0.167.0",
       expected: ["--strict-config"],
     },

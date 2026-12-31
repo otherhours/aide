@@ -1,7 +1,7 @@
 import * as NodeV8 from "node:v8";
 import * as NodeVM from "node:vm";
 
-import type { BackgroundScope } from "@aide/contracts/background";
+import type { BackgroundScope } from "@diffy/contracts/background";
 import {
   type VcsStatusLocalResult,
   type VcsStatusRemoteResult,
@@ -9,8 +9,8 @@ import {
   type VcsStatusStreamEvent,
   GitCommandError,
   GitManagerError,
-} from "@aide/contracts/git";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/git";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { assert, it, describe } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -29,7 +29,7 @@ import * as Scope from "effect/Scope";
 import * as References from "effect/References";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
-import { applyGitStatusStreamEvent } from "@aide/shared/git";
+import { applyGitStatusStreamEvent } from "@diffy/shared/git";
 
 import * as VcsAutomaticFetchInterval from "./VcsAutomaticFetchInterval.ts";
 import * as VcsStatusBroadcaster from "./VcsStatusBroadcaster.ts";
@@ -40,7 +40,7 @@ import * as GitVcsDriver from "./GitVcsDriver.ts";
 import * as VcsDriverRegistry from "./VcsDriverRegistry.ts";
 import * as VcsProcess from "./VcsProcess.ts";
 import * as ServerConfig from "../config.ts";
-import { symlinksSupported } from "@aide/shared/testing/symlinks";
+import { symlinksSupported } from "@diffy/shared/testing/symlinks";
 
 const TEST_EPOCH = DateTime.makeUnsafe("1970-01-01T00:00:00.000Z");
 
@@ -70,7 +70,7 @@ const remoteStatusWithPr: VcsStatusRemoteResult = {
   pr: {
     number: 2978,
     title: "[codex] Rewrite client connection architecture",
-    url: "https://github.com/otherhours/aide/pull/2978",
+    url: "https://github.com/otherhours/diffy/pull/2978",
     baseRef: "main",
     headRef: "upstream-topic",
     state: "open",
@@ -864,10 +864,10 @@ describe("VcsStatusBroadcaster", () => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const realDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-vcs-auto-pull-real-",
+          prefix: "diffy-vcs-auto-pull-real-",
         });
         const linkParent = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-vcs-auto-pull-link-",
+          prefix: "diffy-vcs-auto-pull-link-",
         });
         configuredWorkspaceRoot = path.join(linkParent, "repo-link");
         yield* fileSystem.symlink(realDir, configuredWorkspaceRoot);
@@ -884,7 +884,7 @@ describe("VcsStatusBroadcaster", () => {
   it.effect("waits for an automatic pull before pulling manually in the same checkout", () => {
     const driverLayer = GitVcsDriver.layer.pipe(
       Layer.provide(VcsProcess.layer),
-      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-overlapping-pull-" })),
+      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "diffy-overlapping-pull-" })),
       Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
     );
 
@@ -1244,7 +1244,7 @@ describe("VcsStatusBroadcaster", () => {
       remoteInvalidationCalls: 0,
       beforeRemoteStatus: Effect.flatMap(References.TracerSpanAnnotations, (annotations) =>
         Effect.sync(() => {
-          routineReads.push(annotations["aide.trace.routine"] === true);
+          routineReads.push(annotations["diffy.trace.routine"] === true);
         }),
       ),
     };
@@ -2121,7 +2121,7 @@ NodeV8.setFlagsFromString("--expose-gc");
 const collectGarbage = NodeVM.runInNewContext("gc") as () => void;
 // WeakRefs created in a job keep their targets alive until it ends.
 const eventLoopTurn = Effect.promise(
-  // oxlint-disable-next-line aide/no-real-time-wait-in-tests -- a zero-delay macrotask boundary that ends the job holding the WeakRef targets, not a wait for time
+  // oxlint-disable-next-line diffy/no-real-time-wait-in-tests -- a zero-delay macrotask boundary that ends the job holding the WeakRef targets, not a wait for time
   () => new Promise<void>((resolve) => setImmediate(resolve)),
 );
 

@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 
 const MODEL_KEY_PREFIX = "model:";
 const LEGACY_SECTION_KEY_PREFIX = "legacy-models:";

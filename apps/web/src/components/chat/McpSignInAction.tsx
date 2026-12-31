@@ -1,9 +1,9 @@
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProviderThreadId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { McpStartupFailure } from "@aide/contracts/server";
+import { AuthSettingsWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ProviderThreadId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { McpStartupFailure } from "@diffy/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
-import { writeAgentMcpServerOff } from "@aide/client-runtime/state/server";
-import { isAgentMcpServerOff, isAideMcpServer } from "@aide/shared/agentTools";
+import { writeAgentMcpServerOff } from "@diffy/client-runtime/state/server";
+import { isAgentMcpServerOff, isDiffyMcpServer } from "@diffy/shared/agentTools";
 import { getMessages, T, useGT } from "gt-react";
 import { type KeyboardEvent } from "react";
 
@@ -19,7 +19,7 @@ const stopRowToggle = (event: KeyboardEvent<HTMLElement>) => event.stopPropagati
 
 /**
  * Signs an MCP server in from the notice that says it needs one. "Turn off" keeps the agent's
- * own server out of aide's sessions on this environment without editing its config; a server aide
+ * own server out of diffy's sessions on this environment without editing its config; a server diffy
  * gives agents offers "Don't ask again", which stops the notice until it is signed in.
  */
 export function McpSignInAction({
@@ -44,9 +44,9 @@ export function McpSignInAction({
   const canDismiss = useEnvironmentScope(environmentId, AuthSettingsWriteScope);
   const settings = useAtomValue(serverEnvironment.settingsValueAtom(environmentId));
   const dismissedServers = settings?.dismissedMcpSignIns;
-  // A server aide gives agents is switched in Settings → Tools; the agent's own one is turned off.
+  // A server diffy gives agents is switched in Settings → Tools; the agent's own one is turned off.
   // Codex config overrides split keys on every dot, so a dotted name cannot be turned off there.
-  const ownServer = settings != null && !isAideMcpServer(settings, server) && !server.includes(".");
+  const ownServer = settings != null && !isDiffyMcpServer(settings, server) && !server.includes(".");
   const turnedOff = settings != null && isAgentMcpServerOff(settings, server);
   const updateSettings = useAtomCommand(serverEnvironment.updateSettings);
   if (!allowed) return null;
@@ -70,7 +70,7 @@ export function McpSignInAction({
           />
           {canDismiss && settings != null && ownServer ? (
             <InlineButton
-              aria-label={gt`Turn off ${{ server }} for agents in aide`}
+              aria-label={gt`Turn off ${{ server }} for agents in diffy`}
               onClick={(event) => {
                 event.stopPropagation();
                 void writeAgentMcpServerOff(

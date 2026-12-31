@@ -2,13 +2,13 @@ import {
   AuthFilesystemReadScope,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@aide/contracts/auth";
-import type { FilesystemBrowseEntry } from "@aide/contracts/filesystem";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/contracts/auth";
+import type { FilesystemBrowseEntry } from "@diffy/contracts/filesystem";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import { request } from "../rpc/client.ts";
-import { foldSearchText } from "@aide/shared/path";
-import { scoreQueryMatch } from "@aide/shared/searchRanking";
-import { graphemeCutIndex } from "@aide/shared/String";
+import { foldSearchText } from "@diffy/shared/path";
+import { scoreQueryMatch } from "@diffy/shared/searchRanking";
+import { graphemeCutIndex } from "@diffy/shared/String";
 import * as Atom from "effect/reactivity/Atom";
 
 import { mSource, msg } from "gt-i18n";
@@ -315,7 +315,7 @@ export function createFilesystemEnvironmentAtoms<R, E>(
       label: "environment-data:workspace:add-task-folder-repository",
       tag: WS_METHODS.workspaceAddTaskFolderRepository,
     }),
-    /** A project's `worktreeLayout` commands as its `aide.json` holds them now, and whether each is approved. */
+    /** A project's `worktreeLayout` commands as its `diffy.json` holds them now, and whether each is approved. */
     layoutCommands: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:workspace:layout-commands",
       tag: WS_METHODS.workspaceLayoutCommands,

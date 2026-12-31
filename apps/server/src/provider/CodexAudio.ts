@@ -1,4 +1,4 @@
-import { hasWavHeader } from "@aide/provider-core/server/attachmentPrompt";
+import { hasWavHeader } from "@diffy/provider-core/server/attachmentPrompt";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

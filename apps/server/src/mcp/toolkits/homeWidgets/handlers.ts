@@ -1,5 +1,5 @@
-import type { HomeWidgetError } from "@aide/contracts/homeWidget";
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+import type { HomeWidgetError } from "@diffy/contracts/homeWidget";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 import * as HomeWidgets from "../../../homeWidgets.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
@@ -7,7 +7,7 @@ import * as McpToolAccess from "../../McpToolAccess.ts";
 import { HomeWidgetToolkit } from "./tools.ts";
 
 const PLACEMENT =
-  "Saved. On their phone, the user long-presses the Home Screen, adds the aide widget, and picks this one by title. It updates when the aide app syncs.";
+  "Saved. On their phone, the user long-presses the Home Screen, adds the diffy widget, and picks this one by title. It updates when the diffy app syncs.";
 
 const toFailure = (error: HomeWidgetError) =>
   new OrchestratorMcpFailure({ code: "invalid_request", message: error.message });
@@ -15,7 +15,7 @@ const toFailure = (error: HomeWidgetError) =>
 const linkedCallers = { refused: "change this environment's Home Screen widgets" } as const;
 
 export const layer = McpToolAccess.toLayer(HomeWidgetToolkit, {
-  aide_widget_set: McpToolAccess.writes(
+  diffy_widget_set: McpToolAccess.writes(
     ({ id, title, elements }) =>
       Effect.gen(function* () {
         const scope = yield* McpInvocationContext.McpInvocationContext;
@@ -27,13 +27,13 @@ export const layer = McpToolAccess.toLayer(HomeWidgetToolkit, {
       }),
     { linkedCallers },
   ),
-  aide_widget_list: McpToolAccess.reads(() =>
+  diffy_widget_list: McpToolAccess.reads(() =>
     HomeWidgets.HomeWidgetService.pipe(
       Effect.flatMap((widgets) => widgets.list()),
       Effect.mapError(toFailure),
     ),
   ),
-  aide_widget_delete: McpToolAccess.writes(
+  diffy_widget_delete: McpToolAccess.writes(
     ({ id }) =>
       HomeWidgets.HomeWidgetService.pipe(
         Effect.flatMap((widgets) => widgets.delete(id)),

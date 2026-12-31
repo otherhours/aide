@@ -7,22 +7,22 @@ import {
   readTerminalOutputUpdate,
   terminalOutputText,
   type TerminalBufferState,
-} from "@aide/client-runtime/state/terminal";
+} from "@diffy/client-runtime/state/terminal";
 
 import {
   terminalPromptNavigationData,
   writeTerminalOutputUpdate,
 } from "../../components/ThreadTerminalDrawer";
-import { GHOSTTY_CELL_WIDE, GhosttyTerminalCore } from "@aide/terminal-ghostty/core";
-import { GhosttyRuntime } from "@aide/terminal-ghostty/runtime";
+import { GHOSTTY_CELL_WIDE, GhosttyTerminalCore } from "@diffy/terminal-ghostty/core";
+import { GhosttyRuntime } from "@diffy/terminal-ghostty/runtime";
 import { terminalNavigationShortcutData } from "../../keybindings";
-import { trackKeyboardLayout } from "@aide/shared/keyboardLayout";
+import { trackKeyboardLayout } from "@diffy/shared/keyboardLayout";
 
-vi.mock("@aide/terminal-ghostty/vendor/ghostty-vt.wasm?url", async () => ({
-  default: (await import("@aide/terminal-ghostty/vendor/ghostty-vt.wasm?inline")).default,
+vi.mock("@diffy/terminal-ghostty/vendor/ghostty-vt.wasm?url", async () => ({
+  default: (await import("@diffy/terminal-ghostty/vendor/ghostty-vt.wasm?inline")).default,
 }));
-vi.mock("@aide/terminal-ghostty/vendor/ghostty-write-pty.wasm?url&no-inline", async () => ({
-  default: (await import("@aide/terminal-ghostty/vendor/ghostty-write-pty.wasm?inline")).default,
+vi.mock("@diffy/terminal-ghostty/vendor/ghostty-write-pty.wasm?url&no-inline", async () => ({
+  default: (await import("@diffy/terminal-ghostty/vendor/ghostty-write-pty.wasm?inline")).default,
 }));
 
 describe("GhosttyTerminalCore snapshots", () => {
@@ -592,7 +592,7 @@ describe("GhosttyTerminalCore snapshots", () => {
       "\u0301界🙂",
       "\x1b[0",
       "m\r\n",
-      "\x1b]8;;https://github.com/otherhours/aide\x1b",
+      "\x1b]8;;https://github.com/otherhours/diffy\x1b",
       "\\link",
       "\x1b]8;;\x1b",
       "\\\x1b[?1049h",

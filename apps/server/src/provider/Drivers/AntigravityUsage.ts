@@ -1,20 +1,20 @@
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { AntigravitySettings } from "@aide/contracts/settings";
-import { UsageReadError } from "@aide/contracts/usage";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { AntigravitySettings } from "@diffy/contracts/settings";
+import { UsageReadError } from "@diffy/contracts/usage";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 import type {
   ProviderUsageInstance,
   ProviderUsageReader,
   ProviderUsageScan,
-} from "@aide/provider-core/server/usage";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@diffy/provider-core/server/usage";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+import { directoryCandidateNames } from "@diffy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
@@ -44,7 +44,7 @@ export class AntigravityUsage extends Context.Service<
   {
     readonly scan: (input: {
       readonly instances: ReadonlyArray<ProviderUsageInstance<AntigravitySettings>>;
-      /** Configured instances that are off or not allowed; their aide-managed profiles stay unread. */
+      /** Configured instances that are off or not allowed; their diffy-managed profiles stay unread. */
       readonly unreadInstanceIds: ReadonlyArray<ProviderInstanceId>;
       readonly windowStartMs: number;
       readonly retentionCutoffMs: number;
@@ -53,7 +53,7 @@ export class AntigravityUsage extends Context.Service<
     }) => Effect.Effect<ReadonlyArray<ProviderUsageScan>, UsageReadError>;
     readonly awaitPersisted: Effect.Effect<void>;
   }
->()("aide/provider/Drivers/AntigravityUsage") {}
+>()("diffy/provider/Drivers/AntigravityUsage") {}
 
 const make = Effect.gen(function* () {
   const digest = yield* Digest.Digest;
@@ -183,7 +183,7 @@ const make = Effect.gen(function* () {
       readonly files: readonly {
         readonly root: string;
         readonly path: string;
-        readonly records: readonly import("@aide/provider-core/server/usage").UsageRecord[];
+        readonly records: readonly import("@diffy/provider-core/server/usage").UsageRecord[];
       }[];
       readonly errors: readonly string[];
       readonly existingDirs: ReadonlySet<string>;
@@ -219,7 +219,7 @@ const make = Effect.gen(function* () {
     fromMemory = false,
     maxStaleMs,
   }) {
-    // No allowed instance means nothing to count, not even aide's own Antigravity profiles.
+    // No allowed instance means nothing to count, not even diffy's own Antigravity profiles.
     if (instances.length === 0) return [];
     yield* ensureLoaded;
     const roots: Array<string> = [];

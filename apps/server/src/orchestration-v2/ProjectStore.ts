@@ -1,12 +1,12 @@
-import type { ApplicationProjectEvent } from "@aide/contracts/applicationEvent";
-import { IsoDateTime, NonNegativeInt, ProjectId } from "@aide/contracts/baseSchemas";
-import { ThreadEnvMode } from "@aide/contracts/environment";
-import { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import { StoredProjectIcon, ProjectScript, ProjectTrackedFolders } from "@aide/contracts/project";
+import type { ApplicationProjectEvent } from "@diffy/contracts/applicationEvent";
+import { IsoDateTime, NonNegativeInt, ProjectId } from "@diffy/contracts/baseSchemas";
+import { ThreadEnvMode } from "@diffy/contracts/environment";
+import { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
+import { StoredProjectIcon, ProjectScript, ProjectTrackedFolders } from "@diffy/contracts/project";
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
-import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "@aide/shared/path";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
+import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "@diffy/shared/path";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -106,7 +106,7 @@ export class ProjectStoreV2 extends Context.Service<
       readonly workspaceRoots?: ReadonlyArray<string>;
     }) => Effect.Effect<ReadonlyArray<OrchestrationProjectShell>, ProjectStoreV2Error>;
   }
->()("aide/orchestration-v2/ProjectStore/ProjectStoreV2") {}
+>()("diffy/orchestration-v2/ProjectStore/ProjectStoreV2") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

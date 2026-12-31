@@ -687,7 +687,7 @@ describe("withMessageSenderNote", () => {
     senderThreadId: ThreadId.make("t"),
   } as const;
   it.each([
-    [thread, "Hi", '[aide: the agent in aide thread "t" sent this message, not the user.]\n\nHi'],
+    [thread, "Hi", '[diffy: the agent in diffy thread "t" sent this message, not the user.]\n\nHi'],
     [thread, " /git/review staged", " /git/review staged"],
     [thread, "$deploy ship it", "$deploy ship it"],
     [
@@ -702,17 +702,17 @@ describe("withMessageSenderNote", () => {
         },
       },
       "Hi",
-      '[aide: the agent in aide thread "r" on linked environment "e" sent this message, not the user. You are running on "Box", not on that environment.]\n\nHi',
+      '[diffy: the agent in diffy thread "r" on linked environment "e" sent this message, not the user. You are running on "Box", not on that environment.]\n\nHi',
     ],
     [
       { createdBy: "user", creationSource: "web", scheduledTaskId: ScheduledTaskId.make("s") },
       "Hi",
-      '[aide: scheduled task "s" sent this prompt, not the user typing in this chat.]\n\nHi',
+      '[diffy: scheduled task "s" sent this prompt, not the user typing in this chat.]\n\nHi',
     ],
     [
       { createdBy: "agent", creationSource: "mcp" },
       "Hi",
-      "[aide: this message came through aide's tools, not from the user typing in this chat.]\n\nHi",
+      "[diffy: this message came through diffy's tools, not from the user typing in this chat.]\n\nHi",
     ],
     [{ createdBy: "user", creationSource: "web" }, "Hi", "Hi"],
   ] as const)("labels %j's message %j for the provider", (message, text, expected) => {

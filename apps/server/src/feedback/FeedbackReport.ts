@@ -1,5 +1,5 @@
-import { AgentFeedbackKind, AgentFeedbackTrace } from "@aide/contracts/agentFeedback";
-import { resolveAideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
+import { AgentFeedbackKind, AgentFeedbackTrace } from "@diffy/contracts/agentFeedback";
+import { resolveDiffyMcpToolId } from "@diffy/shared/diffyMcpToolPresentation";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
@@ -12,7 +12,7 @@ export const FEEDBACK_TRACE_TURNS = 5;
 
 const reportFields = {
   kind: AgentFeedbackKind,
-  subject: Schema.String.annotate({ description: "aide tool name, `aide` command, or `general`." }),
+  subject: Schema.String.annotate({ description: "diffy tool name, `diffy` command, or `general`." }),
   expected: FeedbackText,
   actual: FeedbackText,
   workaround: FeedbackText.annotate({ description: "What you did instead, or empty." }),
@@ -64,7 +64,7 @@ export const FeedbackSubmitResult = Schema.Struct({
 export const FEEDBACK_AWAITING_APPROVAL_NOTE =
   "The user sees this report in a card and chooses there whether to send it and whether to include the conversation. Nothing is sent until they do, and you will not learn their choice. Do not wait for it or send it another way. Call again only if the user asks to change it; that shows a new card.";
 
-/** What `aide_feedback` answers for a requested report: shown to the user, not yet sent. */
+/** What `diffy_feedback` answers for a requested report: shown to the user, not yet sent. */
 export const FeedbackAwaitingApproval = Schema.Struct({
   status: Schema.Literal("awaiting_approval"),
   note: Schema.String,
@@ -72,7 +72,7 @@ export const FeedbackAwaitingApproval = Schema.Struct({
 export type FeedbackAwaitingApproval = typeof FeedbackAwaitingApproval.Type;
 
 export const FEEDBACK_OFF_MESSAGE =
-  "Agent feedback is off. Turn it on in aide under Settings > Maintenance, then try again.";
+  "Agent feedback is off. Turn it on in diffy under Settings > Maintenance, then try again.";
 
 export class FeedbackOffError extends Schema.TaggedError<FeedbackOffError>()(
   "FeedbackOffError",
@@ -87,7 +87,7 @@ export type FeedbackSource = "mcp" | "cli";
 
 // Requested reports count when their card is shown, unprompted ones when stored.
 export const MAX_REPORTS_PER_TURN = 3;
-// Reports from no turn, such as `aide feedback`, have no turn to count in.
+// Reports from no turn, such as `diffy feedback`, have no turn to count in.
 export const MAX_REPORTS_OUTSIDE_TURNS_PER_HOUR = 10;
 
 // One machine sends a problem (a subject and the failed call it follows) once in this long, so a
@@ -130,133 +130,133 @@ export class FeedbackStorageError extends Schema.TaggedError<FeedbackStorageErro
   }
 }
 
-/** The MCP client label `aide feedback` signs in with, so its reports count as `cli`. */
-export const FEEDBACK_CLI_CLIENT_LABEL = "aide feedback cli";
+/** The MCP client label `diffy feedback` signs in with, so its reports count as `cli`. */
+export const FEEDBACK_CLI_CLIENT_LABEL = "diffy feedback cli";
 
-/** Listed `aide` command paths a report may name. */
-const AIDE_CLI_COMMANDS: ReadonlyArray<string> = [
-  "aide",
-  "aide help",
-  "aide serve",
-  "aide app",
-  "aide pair",
-  "aide auth",
-  "aide auth connect-device",
-  "aide auth connect-device approve",
-  "aide auth connect-device list",
-  "aide auth connect-device revoke",
-  "aide auth pairing",
-  "aide auth pairing create",
-  "aide auth pairing list",
-  "aide auth pairing revoke",
-  "aide auth session",
-  "aide auth session issue",
-  "aide auth session list",
-  "aide auth session revoke",
-  "aide environment",
-  "aide environment name",
-  "aide environment link",
-  "aide environment list",
-  "aide environment unlink",
-  "aide mcp",
-  "aide mcp url",
-  "aide browser",
-  "aide browser open",
-  "aide browser setup",
-  "aide project",
-  "aide project add",
-  "aide project remove",
-  "aide project rename",
-  "aide thread",
-  "aide thread list",
-  "aide thread start",
-  "aide thread send",
-  "aide thread show",
-  "aide thread configure",
-  "aide thread settle",
-  "aide thread unsettle",
-  "aide usage",
-  "aide usage limits",
-  "aide usage tokens",
-  "aide usage cost",
-  "aide feedback",
-  "aide feedback list",
-  "aide workflow",
-  "aide workflow start",
-  "aide workflow list",
-  "aide workflow show",
-  "aide workflow resume",
-  "aide workflow cancel",
-  "aide workflow signal",
-  "aide workflow withdraw",
-  "aide workflow questions",
-  "aide workflow hooks",
-  "aide workflow store",
-  "aide workflow store list",
-  "aide workflow store set",
-  "aide workflow store delete",
-  "aide up",
-  "aide status",
-  "aide service",
-  "aide service install",
-  "aide service restart",
-  "aide service uninstall",
-  "aide service status",
-  "aide service protect",
-  "aide update",
-  "aide install",
-  "aide uninstall",
-  "aide theme",
-  "aide theme set",
-  "aide theme clear",
-  "aide theme show",
-  "aide trace",
-  "aide trace summary",
-  "aide doctor",
-  "aide policy",
-  "aide policy show",
-  "aide policy check",
-  "aide policy templates",
-  "aide policy settings",
-  "aide policy sign",
-  "aide triage",
-  "aide connect",
-  "aide connect link",
-  "aide connect login",
-  "aide connect logout",
-  "aide connect publish",
-  "aide connect request",
-  "aide connect request status",
-  "aide connect request cancel",
-  "aide connect status",
-  "aide connect unlink",
+/** Listed `diffy` command paths a report may name. */
+const DIFFY_CLI_COMMANDS: ReadonlyArray<string> = [
+  "diffy",
+  "diffy help",
+  "diffy serve",
+  "diffy app",
+  "diffy pair",
+  "diffy auth",
+  "diffy auth connect-device",
+  "diffy auth connect-device approve",
+  "diffy auth connect-device list",
+  "diffy auth connect-device revoke",
+  "diffy auth pairing",
+  "diffy auth pairing create",
+  "diffy auth pairing list",
+  "diffy auth pairing revoke",
+  "diffy auth session",
+  "diffy auth session issue",
+  "diffy auth session list",
+  "diffy auth session revoke",
+  "diffy environment",
+  "diffy environment name",
+  "diffy environment link",
+  "diffy environment list",
+  "diffy environment unlink",
+  "diffy mcp",
+  "diffy mcp url",
+  "diffy browser",
+  "diffy browser open",
+  "diffy browser setup",
+  "diffy project",
+  "diffy project add",
+  "diffy project remove",
+  "diffy project rename",
+  "diffy thread",
+  "diffy thread list",
+  "diffy thread start",
+  "diffy thread send",
+  "diffy thread show",
+  "diffy thread configure",
+  "diffy thread settle",
+  "diffy thread unsettle",
+  "diffy usage",
+  "diffy usage limits",
+  "diffy usage tokens",
+  "diffy usage cost",
+  "diffy feedback",
+  "diffy feedback list",
+  "diffy workflow",
+  "diffy workflow start",
+  "diffy workflow list",
+  "diffy workflow show",
+  "diffy workflow resume",
+  "diffy workflow cancel",
+  "diffy workflow signal",
+  "diffy workflow withdraw",
+  "diffy workflow questions",
+  "diffy workflow hooks",
+  "diffy workflow store",
+  "diffy workflow store list",
+  "diffy workflow store set",
+  "diffy workflow store delete",
+  "diffy up",
+  "diffy status",
+  "diffy service",
+  "diffy service install",
+  "diffy service restart",
+  "diffy service uninstall",
+  "diffy service status",
+  "diffy service protect",
+  "diffy update",
+  "diffy install",
+  "diffy uninstall",
+  "diffy theme",
+  "diffy theme set",
+  "diffy theme clear",
+  "diffy theme show",
+  "diffy trace",
+  "diffy trace summary",
+  "diffy doctor",
+  "diffy policy",
+  "diffy policy show",
+  "diffy policy check",
+  "diffy policy templates",
+  "diffy policy settings",
+  "diffy policy sign",
+  "diffy triage",
+  "diffy connect",
+  "diffy connect link",
+  "diffy connect login",
+  "diffy connect logout",
+  "diffy connect publish",
+  "diffy connect request",
+  "diffy connect request status",
+  "diffy connect request cancel",
+  "diffy connect status",
+  "diffy connect unlink",
 ];
 
 export type FeedbackInput = typeof FeedbackInput.Type;
 export type FeedbackReport = typeof FeedbackReport.Type;
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
-// Codex also registers `aide-code-direct` for aide tools it keeps out of Code Mode.
-const AIDE_PREFIX = /^(?:mcp[-_]{1,2})?aide[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
+// Codex also registers `diffy-code-direct` for diffy tools it keeps out of Code Mode.
+const DIFFY_PREFIX = /^(?:mcp[-_]{1,2})?diffy[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
 
-/** The bare name of a registered aide tool however a provider prefixed it, else undefined. */
-export const resolveAideToolName = (name: string, toolNames: ReadonlyArray<string>) => {
-  const tool = resolveAideMcpToolId(name) ?? name.replace(AIDE_PREFIX, "");
+/** The bare name of a registered diffy tool however a provider prefixed it, else undefined. */
+export const resolveDiffyToolName = (name: string, toolNames: ReadonlyArray<string>) => {
+  const tool = resolveDiffyMcpToolId(name) ?? name.replace(DIFFY_PREFIX, "");
   if (toolNames.includes(tool)) return tool;
-  // OpenCode 2 prefixes tools with `aide-code-<thread>_`, underscores and all: the longest name wins.
-  if (!/^aide-code-/iu.test(name)) return undefined;
+  // OpenCode 2 prefixes tools with `diffy-code-<thread>_`, underscores and all: the longest name wins.
+  if (!/^diffy-code-/iu.test(name)) return undefined;
   return toolNames
     .filter((candidate) => name.endsWith(`_${candidate}`))
     .toSorted((a, b) => b.length - a.length)[0];
 };
 
 /**
- * The stored subject: a aide tool, a `aide` command, or `general` for anything else. An agent names
+ * The stored subject: a diffy tool, a `diffy` command, or `general` for anything else. An agent names
  * what it had trouble with, such as a bundled CLI; refusing that loses the report, and storing it
  * would send its free text.
  */
 export const resolveFeedbackSubject = (value: string, toolNames: ReadonlyArray<string>) => {
   const subject = value.trim();
-  if (AIDE_CLI_COMMANDS.includes(subject)) return subject;
-  return resolveAideToolName(subject, toolNames) ?? "general";
+  if (DIFFY_CLI_COMMANDS.includes(subject)) return subject;
+  return resolveDiffyToolName(subject, toolNames) ?? "general";
 };

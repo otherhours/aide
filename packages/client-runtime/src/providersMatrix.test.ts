@@ -1,7 +1,7 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceConfig } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceConfig } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

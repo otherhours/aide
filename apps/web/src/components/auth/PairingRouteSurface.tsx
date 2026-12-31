@@ -1,7 +1,7 @@
 import { Alert, AlertDescription } from "../ui/alert";
-import type { AuthSessionState } from "@aide/contracts/auth";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import type { AuthSessionState } from "@diffy/contracts/auth";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@diffy/client-runtime/errors";
 import { type M, msg, T, useGT, useMessages, Var } from "gt-react";
 import React, { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -12,7 +12,7 @@ import {
   submitServerAuthCredential,
 } from "../../environments/primary";
 import { readHostedPairingRequest } from "../../hostedPairing";
-import { resolveRemotePairingTarget } from "@aide/shared/remote";
+import { resolveRemotePairingTarget } from "@diffy/shared/remote";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { StandalonePage, StandalonePageHeader } from "../ui/standalone-page";
@@ -78,7 +78,7 @@ export function PairingRouteSurface({
     void submitCredential(token);
   });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- strips the pairing token from the URL and submits it once when the route carries one
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- strips the pairing token from the URL and submits it once when the route carries one
   useEffect(() => {
     if (!autoPairToken || autoSubmitAttemptedRef.current) {
       return;

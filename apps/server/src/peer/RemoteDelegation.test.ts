@@ -2,7 +2,7 @@ import * as DocumentText from "../provider/DocumentText.ts";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
+import type { AuthMcpClientAccess } from "@diffy/contracts/auth";
 import {
   CommandId,
   EventId,
@@ -17,18 +17,18 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   OrchestrationV2ProviderTurn,
   OrchestrationV2Run,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import type { OrchestratorMcpThreadReadInput } from "@aide/contracts/orchestratorMcp";
-import type { Project } from "@aide/contracts/project";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/orchestrationV2";
+import type { OrchestratorMcpThreadReadInput } from "@diffy/contracts/orchestratorMcp";
+import type { Project } from "@diffy/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import { expect, it, vi } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -66,9 +66,9 @@ import * as EventSink from "../orchestration-v2/EventSink.ts";
 import * as EventStore from "../orchestration-v2/EventStore.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import * as ProviderAdapterRegistry from "../orchestration-v2/ProviderAdapterRegistry.ts";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
 import * as ThreadLaunch from "../orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadManagement from "../orchestration-v2/ThreadManagementService.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
@@ -676,7 +676,7 @@ const boxToolkitLayer = (thread: BoxThread, options?: BoxOptions) => {
       },
     );
     const layerConfig = ServerConfig.layerTest(process.cwd(), {
-      prefix: "aide-remote-delegation-box-",
+      prefix: "diffy-remote-delegation-box-",
     }).pipe(Layer.provide(NodeServices.layer));
     const layerBoxSecrets = ServerSecretStore.layer.pipe(
       Layer.provideMerge(layerConfig),
@@ -996,7 +996,7 @@ const makeLaptop = (
       Layer.provide(NodeCrypto.layer),
       Layer.provideMerge(layerThreads),
       Layer.provide(
-        ServerConfig.layerTest(process.cwd(), { prefix: "aide-remote-delegation-laptop-" }).pipe(
+        ServerConfig.layerTest(process.cwd(), { prefix: "diffy-remote-delegation-laptop-" }).pipe(
           Layer.provide(NodeServices.layer),
         ),
       ),
@@ -1215,7 +1215,7 @@ const captureThreadReads = (
       } = JSON.parse(body);
       if (
         rpc.method === "tools/call" &&
-        rpc.params?.name === "aide_thread_read" &&
+        rpc.params?.name === "diffy_thread_read" &&
         rpc.params.arguments !== undefined
       ) {
         reads.push(rpc.params.arguments);
@@ -1269,7 +1269,7 @@ it.effect("a task delegated to the box wakes the laptop's parent when it ends th
       expect(yield* Ref.get(thread.launched)).toBe(delegated.remoteChild.threadId);
       // Its link opens the thread there, so the parent can mention it like any other.
       expect(delegated.link).toBe(
-        `[Laptop parent](aide-thread://v2/${box.environmentId}/${delegated.remoteChild.threadId})`,
+        `[Laptop parent](diffy-thread://v2/${box.environmentId}/${delegated.remoteChild.threadId})`,
       );
       // ...naming the parent here, so the thread there links back to it.
       expect(yield* Ref.get(thread.delegatedFrom)).toEqual({
@@ -1499,7 +1499,7 @@ it.effect.each([
     Effect.scoped(
       Effect.gen(function* () {
         const effort = { id: "reasoningEffort", value: "high" };
-        const mode = { id: "_aide/session-mode", value: "yolo" };
+        const mode = { id: "_diffy/session-mode", value: "yolo" };
         const { thread, a } = yield* setupDelegation({
           access,
           parentModelSelection: { ...modelSelection, options: [effort, mode] },
@@ -1838,9 +1838,9 @@ it.effect.each(["tail-error", "middle-error", "reply-fallback", "cancel-refill"]
 
 const refusals = {
   "older-peer":
-    "Invalid parameters for tool 'aide_thread_read': Unknown argument \"beforePosition\". Accepted arguments: threadId, afterPosition.",
+    "Invalid parameters for tool 'diffy_thread_read': Unknown argument \"beforePosition\". Accepted arguments: threadId, afterPosition.",
   "oldest-peer":
-    "Invalid parameters for tool 'aide_thread_read': Expected no excess property\n  at [\"beforePosition\"]",
+    "Invalid parameters for tool 'diffy_thread_read': Expected no excess property\n  at [\"beforePosition\"]",
 };
 
 it.effect.each([
@@ -2149,7 +2149,7 @@ it.effect("stopping the parent stops follow-up work on a task there that has its
       });
 
       // The parent sends the thread there a follow-up, which starts a run there as a new task.
-      const sent = yield* a.call("aide_thread_send", {
+      const sent = yield* a.call("diffy_thread_send", {
         environmentId: box.environmentId,
         threadId: delegated.remoteChild.threadId,
         message: "Now run the slow suite too.",
@@ -2230,7 +2230,7 @@ it.effect("a follow-up sent after the parent's own run ended is still a task", (
         ],
       });
 
-      const sent = yield* a.call("aide_thread_send", {
+      const sent = yield* a.call("diffy_thread_send", {
         environmentId: box.environmentId,
         threadId: delegated.remoteChild.threadId,
         message: "Now run the slow suite too.",
@@ -2302,7 +2302,7 @@ it.effect("a follow-up is still a task when an old run of its parent cannot be r
       yield* sql`UPDATE orchestration_v2_projection_runs SET payload_json = '{}'
         WHERE run_id = ${oldRunId}`;
 
-      const sent = yield* a.call("aide_thread_send", {
+      const sent = yield* a.call("diffy_thread_send", {
         environmentId: box.environmentId,
         threadId: delegated.remoteChild.threadId,
         message: "Now run the slow suite too.",
@@ -2344,7 +2344,7 @@ const followUpsBehindEachOther = Effect.fnUntraced(function* (
   }
   const send = (message: string, mode?: "queue") =>
     a
-      .call("aide_thread_send", {
+      .call("diffy_thread_send", {
         environmentId: box.environmentId,
         threadId: remoteThreadId,
         message,
@@ -2469,7 +2469,7 @@ const noticeRun = (
     );
 
 const answerThere = (laptopEnv: Laptop, threadId: ThreadId, requestId: RuntimeRequestId) =>
-  laptopEnv.call("aide_pending_request", {
+  laptopEnv.call("diffy_pending_request", {
     action: "respond",
     environmentId: box.environmentId,
     threadId,
@@ -2994,7 +2994,7 @@ it.effect("delegations stay in the peer project root unless worktree isolation i
       const fileSystem = yield* FileSystem.FileSystem;
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const repo = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-remote-delegation-repo-",
+        prefix: "diffy-remote-delegation-repo-",
       });
       const runGit = (args: ReadonlyArray<string>) =>
         spawner

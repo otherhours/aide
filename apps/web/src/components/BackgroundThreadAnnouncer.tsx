@@ -1,6 +1,6 @@
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
-import { effectiveSnoozed } from "@aide/client-runtime/state/thread-settled";
-import { isListedThreadLineage } from "@aide/contracts/orchestrationV2";
+import { scopeThreadRef, scopedThreadKey } from "@diffy/client-runtime/environment";
+import { effectiveSnoozed } from "@diffy/client-runtime/state/thread-settled";
+import { isListedThreadLineage } from "@diffy/contracts/orchestrationV2";
 import type { AnyRouter } from "@tanstack/react-router";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 

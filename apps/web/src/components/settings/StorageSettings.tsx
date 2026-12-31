@@ -1,20 +1,20 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   StorageCleanupReport,
   StorageCleanupSettings,
   WorktreeCleanupRules,
-} from "@aide/contracts/settings";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { resolvePastedPath } from "@aide/shared/path";
-import { resolveWorktreeCleanup } from "@aide/shared/projectSettings";
+} from "@diffy/contracts/settings";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { resolvePastedPath } from "@diffy/shared/path";
+import { resolveWorktreeCleanup } from "@diffy/shared/projectSettings";
 import { useRef, useState } from "react";
 import { useAtomValue } from "@effect/atom-react";
 import { Link } from "@tanstack/react-router";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
-} from "@aide/client-runtime/state/runtime";
-import { visibleLinkedThreads } from "@aide/client-runtime/state/threads";
+} from "@diffy/client-runtime/state/runtime";
+import { visibleLinkedThreads } from "@diffy/client-runtime/state/threads";
 import { formatBytes } from "../../lib/formatBytes";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
 import { useAnyEnvironmentHiding, useEnvironmentThreadRefs } from "../../state/entities";
@@ -25,8 +25,8 @@ import { environmentThreadShells } from "../../state/threads";
 import { useThreadTitle } from "../../state/threadTitles";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { WORKTREE_KEEP_WHEN } from "@aide/client-runtime/worktree-cleanup-settings";
-import { formatRelativeTimeLabel } from "@aide/client-runtime/relative-time";
+import { WORKTREE_KEEP_WHEN } from "@diffy/client-runtime/worktree-cleanup-settings";
+import { formatRelativeTimeLabel } from "@diffy/client-runtime/relative-time";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useDebouncedValue } from "../../state/queries";
 import { AnimatedHeight } from "../AnimatedHeight";
@@ -85,7 +85,7 @@ export function WorktreesDirectoryRow() {
   return (
     <SettingsRow
       {...setting("storage-worktrees-location")}
-      description={gt`Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the aide home folder.`}
+      description={gt`Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the diffy home folder.`}
       serverScoped
       settingKeys={["worktreesDirectory"]}
       resetAction={

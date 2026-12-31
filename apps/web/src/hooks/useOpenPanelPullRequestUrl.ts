@@ -1,7 +1,7 @@
-import { pullRequestReferenceHostTarget } from "@aide/client-runtime/change-request-links";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { pullRequestReferenceHostTarget } from "@diffy/client-runtime/change-request-links";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 

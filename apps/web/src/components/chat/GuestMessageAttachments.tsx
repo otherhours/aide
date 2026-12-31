@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
 import { useGT, useMessages } from "gt-react";
-import { formatAttachmentSize } from "@aide/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@diffy/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 
 import { useTheme } from "~/hooks/useTheme";

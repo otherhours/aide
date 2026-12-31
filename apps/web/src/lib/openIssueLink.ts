@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { IssueTrackerConnectionList } from "@aide/contracts/issue";
-import { resolveIssueLinkTarget } from "@aide/client-runtime/issue-links";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { IssueTrackerConnectionList } from "@diffy/contracts/issue";
+import { resolveIssueLinkTarget } from "@diffy/client-runtime/issue-links";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 

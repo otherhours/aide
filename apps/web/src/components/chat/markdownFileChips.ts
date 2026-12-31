@@ -1,8 +1,8 @@
-import { classifyMarkdownImageSource } from "@aide/client-runtime/markdown-images";
-import { chatMarkdownImageSource } from "@aide/shared/markdownHast";
-import { shouldRenderMarkdownImageAsFileLink } from "@aide/shared/markdownLinks";
-import { mediaKindFromPath } from "@aide/shared/mediaPreview";
-import { isWindowsDrivePath } from "@aide/shared/path";
+import { classifyMarkdownImageSource } from "@diffy/client-runtime/markdown-images";
+import { chatMarkdownImageSource } from "@diffy/shared/markdownHast";
+import { shouldRenderMarkdownImageAsFileLink } from "@diffy/shared/markdownLinks";
+import { mediaKindFromPath } from "@diffy/shared/mediaPreview";
+import { isWindowsDrivePath } from "@diffy/shared/path";
 import type { Element, Nodes } from "hast";
 
 import {

@@ -1,9 +1,9 @@
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 const HOST = "forgejo.scenario.invalid";
 
@@ -61,12 +61,12 @@ switch (url.pathname) {
 test(
   "A partially successful label removal shows the labels still on the pull request",
   WEB,
-  async ({ aide, app, screen }) => {
-    const seed = await aide.project("Label fixture");
+  async ({ diffy, app, screen }) => {
+    const seed = await diffy.project("Label fixture");
     // The server and its home outlive one attempt, so this attempt's files sit by its seed.
     const repository = `${seed}/../labels`;
     writeFakeCli({
-      directory: `${AIDE_HOME}/bin`,
+      directory: `${DIFFY_HOME}/bin`,
       name: "gt",
       source: forgejoCli,
       env: { FIRST_LABEL_REMOVED: `${seed}/../first-label-removed` },
@@ -77,11 +77,11 @@ test(
         cwd: repository,
       }),
     );
-    const added = await runPromise(makeState(AIDE_HOME).cli(["project", "add", repository]));
+    const added = await runPromise(makeState(DIFFY_HOME).cli(["project", "add", repository]));
     const id = /Added project (\S+) /.exec(added.stdout)?.[1];
     if (!id) throw new Error("The fixture project was not added.");
-    aide.trackProject(id);
-    await aide.open("/pull-requests");
+    diffy.trackProject(id);
+    await diffy.open("/pull-requests");
     await screen.getByText("Document the release", { exact: true }).tap();
     const picker = screen.getByRole("combobox", "Change labels");
     await picker.tap();

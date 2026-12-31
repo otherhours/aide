@@ -1,5 +1,5 @@
 {
-  "name": "@aide/source-control-bitbucket-data-center",
+  "name": "@diffy/source-control-bitbucket-data-center",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,15 +7,15 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/source-control-bitbucket": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/provider-core": "workspace:*",
+    "@diffy/shared": "workspace:*",
+    "@diffy/source-control-bitbucket": "workspace:*",
+    "@diffy/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@aide/source-control-testing": "workspace:*",
+    "@diffy/source-control-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@types/node": "catalog:",

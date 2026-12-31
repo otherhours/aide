@@ -5,22 +5,22 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Opening a diff file from its context menu keeps its leading space",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const file = " notes.txt";
-    const editorArgs = `${AIDE_HOME}/editor-args.txt`;
-    const project = await aide.project("demo", {
+    const editorArgs = `${DIFFY_HOME}/editor-args.txt`;
+    const project = await diffy.project("demo", {
       [file]: "Notes being edited\n",
       "notes.txt": "A different file\n",
     });
-    await aide.open("/");
+    await diffy.open("/");
     await screen.getByRole("textbox").waitFor();
-    const thread = await aide.thread({
+    const thread = await diffy.thread({
       project,
       title: "Open the changed notes",
       messages: ["first"],
@@ -33,7 +33,7 @@ test(
       }),
     );
 
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByText("Diff", { exact: true }).tap();
     const title = browser.locator("[data-title]").filter({ hasText: "notes.txt" });
@@ -64,7 +64,7 @@ test(
     const openedPath = runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        return yield* fs.watch(AIDE_HOME, { onReady: watching.resolve }).pipe(
+        return yield* fs.watch(DIFFY_HOME, { onReady: watching.resolve }).pipe(
           Stream.filter((event) => event._tag === "Create" && event.path === "editor-args.txt"),
           Stream.mapEffect(() => fs.readFileString(editorArgs)),
           Stream.map((args) => args.split("\n").at(-2)),

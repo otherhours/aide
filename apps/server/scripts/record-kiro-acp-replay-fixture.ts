@@ -1,15 +1,15 @@
 /**
  * Records a Kiro ACP replay transcript through the real orchestrator and
  * KiroAdapter, teeing only the protocol logger. Run from apps/server, signed in
- * with `kiro-cli login`, with `kiro-cli` on PATH (or AIDE_KIRO_BIN):
+ * with `kiro-cli login`, with `kiro-cli` on PATH (or DIFFY_KIRO_BIN):
  *   node scripts/record-kiro-acp-replay-fixture.ts --scenario simple
  */
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ProviderReplayEntry } from "@aide/contracts/orchestrationV2";
-import { KiroSettings } from "@aide/provider-kiro/settings";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+import type { ProviderReplayEntry } from "@diffy/contracts/orchestrationV2";
+import { KiroSettings } from "@diffy/provider-kiro/settings";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveSelfInvocation } from "@diffy/shared/nodeRuntime";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Config from "effect/Config";
@@ -21,25 +21,25 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
-import { KIRO_PROVIDER, makeKiroAdapter } from "@aide/provider-kiro/testing";
-import { ACP_PROTOCOL } from "@aide/provider-acp/server/adapter";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
+import { KIRO_PROVIDER, makeKiroAdapter } from "@diffy/provider-kiro/testing";
+import { ACP_PROTOCOL } from "@diffy/provider-acp/server/adapter";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import * as ProviderAdapterRegistry from "../src/orchestration-v2/ProviderAdapterRegistry.ts";
 import { provideDeterministicTestRuntime } from "../testkit/DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "../testkit/fixtures/index.ts";
 import { materializeFixtureInput } from "../testkit/fixtures/shared.ts";
 import { runOrchestratorV2Scenario } from "../testkit/OrchestratorScenario.ts";
 import * as ProviderReplayHarness from "../testkit/ProviderReplayHarness.ts";
-import { checkpointWorkspace } from "@aide/provider-testing/replayWorkspace";
-import { makeKiroAcpRuntime } from "@aide/provider-kiro/testing";
+import { checkpointWorkspace } from "@diffy/provider-testing/replayWorkspace";
+import { makeKiroAcpRuntime } from "@diffy/provider-kiro/testing";
 
 const wallClock = Clock.Clock.defaultValue();
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 
-// Kiro broadcasts aide never reads. They carry the account's governance flags,
+// Kiro broadcasts diffy never reads. They carry the account's governance flags,
 // the full text of Kiro's bundled steering documents, its powers, the user's
 // hooks, the session roster and memory sync state; the client ignores every
 // one of them (no handler is registered).
@@ -121,7 +121,7 @@ function makeWireTee() {
     };
   };
   // Kiro settles every turn through the session/prompt response, so it is
-  // done once each prompt aide sent has been answered.
+  // done once each prompt diffy sent has been answered.
   const kiroHasPendingWork = () => {
     const pending = new Set<string>();
     for (const wireMessage of wire) {
@@ -153,13 +153,13 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   readonly droppedFrames: number;
 } {
   const entries: Array<ProviderReplayEntry> = [];
-  const aideRequests = new Map<string, string>();
+  const diffyRequests = new Map<string, string>();
   const agentRequests = new Map<string, string>();
   let droppedFrames = 0;
   for (const wireMessage of wire) {
     if (wireMessage.direction === "respawn") {
       // JSON-RPC ids restart with the process.
-      aideRequests.clear();
+      diffyRequests.clear();
       agentRequests.clear();
       entries.push({ type: "runtime_exit", status: "success" });
       continue;
@@ -173,7 +173,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
       }
       const isRequest = message.id !== undefined && message.id !== null;
       if (isRequest) {
-        (direction === "outgoing" ? aideRequests : agentRequests).set(
+        (direction === "outgoing" ? diffyRequests : agentRequests).set(
           String(message.id),
           message.method,
         );
@@ -190,10 +190,10 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
       });
       continue;
     }
-    const pending = direction === "outgoing" ? agentRequests : aideRequests;
+    const pending = direction === "outgoing" ? agentRequests : diffyRequests;
     const method = pending.get(String(message.id));
     if (method === undefined) {
-      // A response to a request aide never saw; aide's protocol drops it, so replay
+      // A response to a request diffy never saw; diffy's protocol drops it, so replay
       // never sees it either.
       droppedFrames += 1;
       continue;
@@ -213,19 +213,19 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   return { entries, droppedFrames };
 }
 
-const AIDE_INSTRUCTIONS_BODY = /<aide_code_instructions>\n[\s\S]*?\n<\/aide_code_instructions>/u;
+const DIFFY_INSTRUCTIONS_BODY = /<diffy_code_instructions>\n[\s\S]*?\n<\/diffy_code_instructions>/u;
 // A turn on another model sends its own runtime info, which the filter below
 // keeps; its model stays pinned and the linking guidance does not.
 const PULL_REQUEST_LINKING_BODY = /<pull_request_linking>\n[\s\S]*?\n<\/pull_request_linking>/u;
 
-/** Replaces aide-owned request content so prompt wording changes do not invalidate recordings. */
+/** Replaces diffy-owned request content so prompt wording changes do not invalidate recordings. */
 function normalizeOutboundFrame(frame: Record<string, unknown>) {
   const params = isRecord(frame.params) ? frame.params : undefined;
   if (params === undefined) return frame;
   switch (frame.method) {
     case "initialize":
-      // Pin what aide advertises (fs and terminal capabilities decide whether
-      // Kiro routes file and shell work through aide); the rest is <any>.
+      // Pin what diffy advertises (fs and terminal capabilities decide whether
+      // Kiro routes file and shell work through diffy); the rest is <any>.
       return {
         ...frame,
         params: Object.fromEntries(
@@ -263,8 +263,8 @@ function normalizeOutboundFrame(frame: Record<string, unknown>) {
                   ...part,
                   text: part.text
                     .replace(
-                      AIDE_INSTRUCTIONS_BODY,
-                      "<aide_code_instructions>\n<any>\n</aide_code_instructions>",
+                      DIFFY_INSTRUCTIONS_BODY,
+                      "<diffy_code_instructions>\n<any>\n</diffy_code_instructions>",
                     )
                     .replace(
                       PULL_REQUEST_LINKING_BODY,
@@ -411,11 +411,11 @@ function normalizeEntries(input: {
 
 const KIRO_RECORDING_SETTINGS = Schema.decodeSync(KiroSettings)({
   enabled: true,
-  binaryPath: process.env.AIDE_KIRO_BIN ?? "kiro-cli",
+  binaryPath: process.env.DIFFY_KIRO_BIN ?? "kiro-cli",
 });
 
 const RecorderEnv = Config.all({
-  AIDE_KIRO_VERSION: Config.String("AIDE_KIRO_VERSION").pipe(
+  DIFFY_KIRO_VERSION: Config.String("DIFFY_KIRO_VERSION").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),
   ),
@@ -554,9 +554,9 @@ const recordScenario = Effect.fn("recordKiroScenario")(function* (fixtureName: s
     scenario: fixtureName,
     metadata: {
       generatedBy: "live-kiro-recorder",
-      kiroVersion: recorderEnv.AIDE_KIRO_VERSION ?? "unknown",
+      kiroVersion: recorderEnv.DIFFY_KIRO_VERSION ?? "unknown",
       normalization:
-        "Session ids are fixed sess_ UUIDs and other UUIDs (message and request ids) are numbered in first-seen order, the workspace is <workspace>, HOME is /home/kiro-replay and the recording user is kiro-replay. aide-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. Kiro's log directory, user-scoped commands and agents, and the _kiro/* broadcasts aide ignores (governance, steering documents, powers, tools, hooks, MCP status, session roster, memory sync) are removed. Timestamps are kept as recorded.",
+        "Session ids are fixed sess_ UUIDs and other UUIDs (message and request ids) are numbered in first-seen order, the workspace is <workspace>, HOME is /home/kiro-replay and the recording user is kiro-replay. diffy-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. Kiro's log directory, user-scoped commands and agents, and the _kiro/* broadcasts diffy ignores (governance, steering documents, powers, tools, hooks, MCP status, session roster, memory sync) are removed. Timestamps are kept as recorded.",
       droppedFrames,
     },
     entries: [

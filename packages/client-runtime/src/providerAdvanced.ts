@@ -3,11 +3,11 @@ import {
   globalIdleCompaction,
   readsIdleCompactionModes,
   type ServerSettings,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import {
   getBackgroundActivityBaseProfile,
   resolveServerBackgroundActivitySettings,
-} from "@aide/shared/backgroundActivitySettings";
+} from "@diffy/shared/backgroundActivitySettings";
 
 type BackgroundActivityOverridePatch = Partial<{
   [K in keyof BackgroundActivitySettings["overrides"]]:

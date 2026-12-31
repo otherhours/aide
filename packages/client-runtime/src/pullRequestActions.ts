@@ -1,4 +1,4 @@
-import type { PullRequestAction, PullRequestDetail } from "@aide/contracts/pullRequest";
+import type { PullRequestAction, PullRequestDetail } from "@diffy/contracts/pullRequest";
 
 export type PullRequestActionSubject = Pick<
   PullRequestDetail,

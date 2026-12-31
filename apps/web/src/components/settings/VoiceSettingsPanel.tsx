@@ -1,6 +1,6 @@
-import { speechLanguageLabel } from "@aide/client-runtime/speech-model-search";
+import { speechLanguageLabel } from "@diffy/client-runtime/speech-model-search";
 import { ReadAloudSettingsSection } from "./ReadAloudSettingsSection";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import {
   cancelEnvironmentSpeechModelDownload,
@@ -15,11 +15,11 @@ import {
   unloadEnvironmentSpeechModel,
   updateEnvironmentSpeechAcceleration,
   updateEnvironmentSpeechModelUnloadTimeout,
-} from "@aide/client-runtime/voice-input";
-import type { PreparedConnection } from "@aide/client-runtime/connection";
-import { AuthFilesystemReadScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { VoiceShortcutMode } from "@aide/contracts/settings";
+} from "@diffy/client-runtime/voice-input";
+import type { PreparedConnection } from "@diffy/client-runtime/connection";
+import { AuthFilesystemReadScope, AuthSettingsWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { VoiceShortcutMode } from "@diffy/contracts/settings";
 import {
   CLOUD_SPEECH_LABELS,
   CloudSpeechProvider,
@@ -31,17 +31,17 @@ import {
   type SpeechBenchmarkTier,
   type SpeechCustomWords,
   type SpeechModelUnloadTimeout,
-} from "@aide/contracts/speech";
+} from "@diffy/contracts/speech";
 import * as Option from "effect/Option";
-import { createModelSelection, pickModelSelection } from "@aide/shared/model";
-import { resolveSpeechPostProcessingModelSelection } from "@aide/shared/serverSettings";
+import { createModelSelection, pickModelSelection } from "@diffy/shared/model";
+import { resolveSpeechPostProcessingModelSelection } from "@diffy/shared/serverSettings";
 import {
   cloudSpeechLanguages,
   chooseSetupSpeechModel,
   recommendSpeechModels,
   speechModelDownloadPercent,
   type SpeechRecommendationRole,
-} from "@aide/shared/speech";
+} from "@diffy/shared/speech";
 import {
   AudioLinesIcon,
   CheckIcon,
@@ -762,7 +762,7 @@ function useVoiceModels(prepared: PreparedConnection | null) {
       }
     },
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- loads the environment's model catalog when its connection becomes available
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- loads the environment's model catalog when its connection becomes available
   useEffect(() => {
     epoch.current += 1;
     if (prepared) void refresh(prepared, "foreground");
@@ -773,7 +773,7 @@ function useVoiceModels(prepared: PreparedConnection | null) {
   const downloading =
     requestedDownload !== null ||
     models.some((model) => model.state === "downloading" || model.state === "verifying");
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- polls progress while a local request or the environment reports an active download
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- polls progress while a local request or the environment reports an active download
   useEffect(() => {
     if (!prepared || !downloading) return;
     let cancelled = false;
@@ -841,7 +841,7 @@ function SpeechModelMemoryRow({
     Extract<EnvironmentSpeechStatus, { supported: true }>["modelLoadState"] | null
   >();
   const advancedOpen = useAdvancedSettingsOpen();
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- model memory changes on the environment while Advanced is open
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- model memory changes on the environment while Advanced is open
   useEffect(() => {
     if (controlsDisabled || !advancedOpen) return;
     const controller = new AbortController();
@@ -1322,7 +1322,7 @@ function TranscriptionTest(props: {
   const draft = transcript ?? "";
   const [showTranscript, setShowTranscript] = useState(false);
   const draftRef = useRef(draft);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- publishes the committed draft to the asynchronous transcription controller
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- publishes the committed draft to the asynchronous transcription controller
   useEffect(() => {
     draftRef.current = draft;
   }, [draft]);
@@ -1489,7 +1489,7 @@ export function VoiceSettingsPanel() {
     setMicrophones(devices);
     updateMicrophoneOrder((order) => rememberMicrophones(order, devices));
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to microphone device changes while settings are open
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- subscribes to microphone device changes while settings are open
   useEffect(() => {
     queueMicrotask(() => void refreshMicrophones());
     const mediaDevices = navigator.mediaDevices;

@@ -5,7 +5,7 @@ import {
   isThemeColor,
   themeColorToHex,
   updateThemeColorFamily,
-} from "@aide/shared/themeColors";
+} from "@diffy/shared/themeColors";
 import {
   getThemeModes,
   isReservedThemeId,
@@ -14,20 +14,20 @@ import {
   THEME_FILE_VERSION,
   themeIdFromName,
   withInstalledThemeId,
-} from "@aide/shared/themeFile";
+} from "@diffy/shared/themeFile";
 import {
   getThemeColorsForAppearance,
   type ThemeAppearance,
   type ThemeColorRole,
   type ThemeColors,
   type ThemeDefinition,
-} from "@aide/shared/themePalettes";
+} from "@diffy/shared/themePalettes";
 import {
   humanizeThemeName,
   numberedThemeName,
   parseThemeImport,
   truncateThemeName,
-} from "@aide/shared/vscodeThemeImport";
+} from "@diffy/shared/vscodeThemeImport";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 import { translatableError } from "./errors/translatable.ts";
@@ -308,7 +308,7 @@ function mobileTheme(theme: ThemeDefinition): ThemeDefinition {
   };
 }
 
-/** Reads a aide or VS Code theme file. `replaces` is set when that theme is already installed. */
+/** Reads a diffy or VS Code theme file. `replaces` is set when that theme is already installed. */
 export function readMobileThemeImport(
   source: string,
   installed: ReadonlyArray<ThemeDefinition>,

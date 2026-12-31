@@ -1,6 +1,6 @@
 import {
-  AIDE_CODE_LIGHT_THEME_COLORS,
-  AIDE_CODE_DARK_THEME_COLORS,
+  DIFFY_CODE_LIGHT_THEME_COLORS,
+  DIFFY_CODE_DARK_THEME_COLORS,
   RESERVED_THEME_IDS,
   THEME_COLOR_ROLES,
   type MobileThemeId as SharedMobileThemeId,
@@ -8,9 +8,9 @@ import {
   type ThemeColorRole,
   type ThemeColors,
   type ThemeDefinition,
-} from "@aide/shared/themePalettes";
+} from "@diffy/shared/themePalettes";
 
-/** A theme the user added. The prefix keeps it apart from "aide" and "material-you". */
+/** A theme the user added. The prefix keeps it apart from "diffy" and "material-you". */
 export type CustomMobileThemeId = `custom:${string}`;
 export type MobileThemeId = SharedMobileThemeId | "material-you" | CustomMobileThemeId;
 export type MobileThemeAppearance = ThemeAppearance;
@@ -30,7 +30,7 @@ function readSavedThemeColors(
   if (typeof value !== "object" || value === null) return null;
   const saved = value as Partial<Record<ThemeColorRole, unknown>>;
   const fallback =
-    appearance === "dark" ? AIDE_CODE_DARK_THEME_COLORS : AIDE_CODE_LIGHT_THEME_COLORS;
+    appearance === "dark" ? DIFFY_CODE_DARK_THEME_COLORS : DIFFY_CODE_LIGHT_THEME_COLORS;
   return Object.fromEntries(
     THEME_COLOR_ROLES.map((role) => {
       const color = saved[role];

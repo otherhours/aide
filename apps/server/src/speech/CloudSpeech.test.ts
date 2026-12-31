@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS } from "@aide/contracts/speech";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
+import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS } from "@diffy/contracts/speech";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
@@ -65,8 +65,8 @@ it.effect.each(["openai", "xai", "elevenlabs"] as const)(
           .transcribe(provider, pcm, {
             ...DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
             speechLanguage: "en",
-            speechCustomWords: ["aide", ...words].map((term) => ({ term, aliases: [] })),
-            speechHints: ["Server", "aide", rejected],
+            speechCustomWords: ["diffy", ...words].map((term) => ({ term, aliases: [] })),
+            speechHints: ["Server", "diffy", rejected],
           })
           .pipe(Effect.provideService(FetchHttpClient.Fetch, upstream));
       yield* service.setKey(provider === "openai" ? "xai" : "openai", Redacted.make("other"));
@@ -106,8 +106,8 @@ it.effect.each(["openai", "xai", "elevenlabs"] as const)(
       );
       expect(form.getAll(fields.keyterms)).toEqual(
         provider === "xai"
-          ? ["Server", "aide", rejected, ...words.slice(0, 97)]
-          : ["Server", "aide", ...words.slice(0, 98)],
+          ? ["Server", "diffy", rejected, ...words.slice(0, 97)]
+          : ["Server", "diffy", ...words.slice(0, 98)],
       );
       expect(form.get(fields.language)).toBe("en");
       expect([...form.keys()].at(-1)).toBe("file");

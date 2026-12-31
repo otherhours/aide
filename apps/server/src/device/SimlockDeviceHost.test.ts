@@ -1,11 +1,11 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { DeviceId, type SimlockDeviceHostConfig } from "@aide/contracts/device";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
+import { DeviceId, type SimlockDeviceHostConfig } from "@diffy/contracts/device";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as Exit from "effect/Exit";
@@ -53,7 +53,7 @@ const CATALOG = {
   ],
 };
 
-/** The gateway's HTTP API and aide's agent-device CLI, recording what was asked of them. */
+/** The gateway's HTTP API and diffy's agent-device CLI, recording what was asked of them. */
 const fakePool = (
   options: {
     /** What the agent-device CLI prints before exiting 1 from `open`. */
@@ -161,7 +161,7 @@ const makeSecretResolver = (values: Record<string, string> = {}) =>
 
 const layerWith = (secrets: Layer.Layer<SecretResolver.SecretResolver>) =>
   Layer.mergeAll(
-    ServerConfig.layerTest(process.cwd(), { prefix: "aide-simlock-host-" }),
+    ServerConfig.layerTest(process.cwd(), { prefix: "diffy-simlock-host-" }),
     secrets,
   ).pipe(Layer.provideMerge(NodeServices.layer));
 

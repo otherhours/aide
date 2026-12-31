@@ -6,7 +6,7 @@ import {
   wordsOf,
   type EmbeddedScript,
   type SyntaxToken,
-} from "@aide/client-runtime/work-log/embedded-scripts";
+} from "@diffy/client-runtime/work-log/embedded-scripts";
 
 import { useDiffThemeName } from "../../lib/diffRendering";
 import { getSyntaxHighlighterPromise } from "../../lib/syntaxHighlighting";

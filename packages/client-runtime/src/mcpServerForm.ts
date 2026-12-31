@@ -4,11 +4,11 @@ import {
   type McpServerConfig,
   type McpServerTransport,
   type McpServerVariable,
-} from "@aide/contracts/agentTools";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { mcpServerStartsEagerly } from "@aide/shared/agentTools";
-import { isWebUrl } from "@aide/shared/url";
+} from "@diffy/contracts/agentTools";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ServerSettings } from "@diffy/contracts/settings";
+import { mcpServerStartsEagerly } from "@diffy/shared/agentTools";
+import { isWebUrl } from "@diffy/shared/url";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-i18n";
 
@@ -62,7 +62,7 @@ export interface McpServerDraft {
 }
 
 export interface McpOAuthDraft {
-  /** Manual registration: the user's own client. Off, aide registers one itself. */
+  /** Manual registration: the user's own client. Off, diffy registers one itself. */
   readonly manual: boolean;
   readonly clientId: string;
   /** Typed here; empty keeps a saved one. */
@@ -195,7 +195,7 @@ export function draftProblemCopy(problem: McpServerDraftProblem): string {
   switch (problem.field) {
     case "name":
       return problem.reason === "taken"
-        ? msg("aide already has a server with this name.")
+        ? msg("diffy already has a server with this name.")
         : msg("Use lowercase letters, digits, - and _, starting with a letter.");
     case "command":
       return msg("Enter the command that starts the server.");
@@ -294,7 +294,7 @@ function variableOf(serverName: string, variable: McpVariableDraft): McpServerVa
   };
 }
 
-/** The registered client, or none: aide then registers one itself when the server allows it. */
+/** The registered client, or none: diffy then registers one itself when the server allows it. */
 function oauthOf(oauth: McpOAuthDraft): Extract<McpServerTransport, { type: "http" }>["oauth"] {
   const clientId = oauth.clientId.trim();
   if (!oauth.manual || clientId.length === 0) return undefined;
@@ -350,7 +350,7 @@ export function draftConfig(
 }
 
 /**
- * Saves a draft that `draftProblem` accepts. aide's sign-in belongs to the server's address: a new one
+ * Saves a draft that `draftProblem` accepts. diffy's sign-in belongs to the server's address: a new one
  * would strand the old grant, out of reach of Sign out and Remove, and moving back would revive it.
  * So it goes first. The result is null, with nothing saved, when the server is removed meanwhile:
  * saving would add it back.

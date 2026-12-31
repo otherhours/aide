@@ -1,5 +1,5 @@
 {
-  "name": "@aide/audio-cpp",
+  "name": "@diffy/audio-cpp",
   "private": true,
   "type": "module",
   "exports": {

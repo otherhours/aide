@@ -7,10 +7,10 @@ import {
   type SpeechAudioEncoding,
   type SpeechModelUnloadTimeout,
   type SpeechTranscriptionOptions,
-} from "@aide/contracts/speech";
-import { makeVoiceDecoder } from "@aide/shared/m4a";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { speechPcm16ToFloat32 } from "@aide/shared/speech";
+} from "@diffy/contracts/speech";
+import { makeVoiceDecoder } from "@diffy/shared/m4a";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { speechPcm16ToFloat32 } from "@diffy/shared/speech";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -173,7 +173,7 @@ const DEFAULT_STREAM_WIRE: SpeechStreamWire = { audioEncoding: "float32", partia
 export const NativeSpeechRuntime = Context.Reference<{
   readonly loadNativeSpeechModel: typeof loadNativeSpeechModel;
   readonly listNativeSpeechGpuDevices: typeof listNativeSpeechGpuDevices;
-}>("aide/speech/NativeSpeechRuntime", {
+}>("diffy/speech/NativeSpeechRuntime", {
   defaultValue: () => ({
     loadNativeSpeechModel,
     listNativeSpeechGpuDevices,
@@ -211,7 +211,7 @@ export class SpeechService extends Context.Service<
       timeout: SpeechModelUnloadTimeout,
     ) => Effect.Effect<EnvironmentSpeechStatus, SpeechError>;
   }
->()("aide/speech/SpeechService") {}
+>()("diffy/speech/SpeechService") {}
 
 const countCue = (text: string, cue: string) => {
   if (!cue) return 0;

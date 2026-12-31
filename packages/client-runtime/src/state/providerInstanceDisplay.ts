@@ -1,10 +1,10 @@
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
+import { PROVIDER_DISPLAY_NAMES } from "@diffy/contracts/model";
 import {
   defaultInstanceIdForDriver,
   type ProviderDriverKind,
-} from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { graphemeCutIndex } from "@aide/shared/String";
+} from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { graphemeCutIndex } from "@diffy/shared/String";
 
 function humanizeSlug(slug: string): string {
   return slug

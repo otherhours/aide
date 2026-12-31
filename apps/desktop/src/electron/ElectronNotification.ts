@@ -17,7 +17,7 @@ export class ElectronNotification extends Context.Service<
       listener: (details: Electron.ActivationArguments) => void,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@aide/desktop/electron/ElectronNotification") {}
+>()("@diffy/desktop/electron/ElectronNotification") {}
 
 export const layer = Layer.succeed(
   ElectronNotification,

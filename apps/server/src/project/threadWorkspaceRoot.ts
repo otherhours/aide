@@ -1,5 +1,5 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import { orchestrationV2WorktreePending } from "@aide/shared/orchestrationV2ThreadError";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import { orchestrationV2WorktreePending } from "@diffy/shared/orchestrationV2ThreadError";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

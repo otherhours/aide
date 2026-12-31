@@ -1,5 +1,5 @@
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
+import * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@aide/client-runtime/pull-request-link-input";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+} from "@diffy/client-runtime/pull-request-link-input";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useRef, useState } from "react";
 

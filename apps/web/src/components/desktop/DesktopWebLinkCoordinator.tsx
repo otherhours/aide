@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
-import { scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@diffy/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { promptLinkAppPath } from "@aide/shared/promptLinks";
-import { readPairingAppLink, resolveRemotePairingTarget } from "@aide/shared/remote";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
+import { promptLinkAppPath } from "@diffy/shared/promptLinks";
+import { readPairingAppLink, resolveRemotePairingTarget } from "@diffy/shared/remote";
 import { useRouter } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -266,7 +266,7 @@ export function DesktopWebLinkCoordinator() {
     });
   });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to desktop web link opens over the bridge and marks the renderer ready
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- subscribes to desktop web link opens over the bridge and marks the renderer ready
   useEffect(() => {
     if (!ready || webLinks === undefined) return;
     let subscribed = true;

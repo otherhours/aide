@@ -1,6 +1,6 @@
-import { AuthOrchestrationReadScope } from "@aide/contracts/auth";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
-import { requiredScopesForProjectMutation } from "@aide/contracts/settings";
+import { AuthOrchestrationReadScope } from "@diffy/contracts/auth";
+import { EnvironmentHttpApi } from "@diffy/contracts/environmentHttp";
+import { requiredScopesForProjectMutation } from "@diffy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 

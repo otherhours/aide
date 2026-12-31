@@ -1,5 +1,5 @@
-import { RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import { RunId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
+import { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -40,7 +40,7 @@ export interface TurnItemPositionStoreV2Shape {
 export class TurnItemPositionStoreV2 extends Context.Service<
   TurnItemPositionStoreV2,
   TurnItemPositionStoreV2Shape
->()("aide/orchestration-v2/TurnItemPositionStore/TurnItemPositionStoreV2") {}
+>()("diffy/orchestration-v2/TurnItemPositionStore/TurnItemPositionStoreV2") {}
 
 // Standalone allocations and complete provider mutations use the same SQL.
 // Keep the range lookup inside SQLite so no writer waits on Node to choose an ordinal.

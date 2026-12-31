@@ -3,9 +3,9 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@aide/client-runtime/environment";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
-import type { DesktopPreviewFavicon } from "@aide/contracts/ipc";
+} from "@diffy/client-runtime/environment";
+import type { ScopedProjectRef, ScopedThreadRef } from "@diffy/contracts/environment";
+import type { DesktopPreviewFavicon } from "@diffy/contracts/ipc";
 import * as Option from "effect/Option";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -29,7 +29,7 @@ import {
 import { useComposerDraftStore } from "./composerDraftStore";
 import { createMemoryStorage, type StateStorage } from "./lib/storage";
 
-const BROWSER_FAVICON_STORAGE_KEY = "aide:browser-favicons:v1";
+const BROWSER_FAVICON_STORAGE_KEY = "diffy:browser-favicons:v1";
 const MAX_PENDING_ORIGINS_PER_THREAD = 10;
 const MAX_PENDING_THREADS = 20;
 

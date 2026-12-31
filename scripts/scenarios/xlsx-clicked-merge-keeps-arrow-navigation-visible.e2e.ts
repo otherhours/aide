@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 async function workbook() {
   const ns = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
@@ -31,10 +31,10 @@ async function workbook() {
 test(
   "ArrowDown moves to C3 after clicking the visible side of a merged cell",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { "budget.xlsx": await workbook() });
-    const thread = await aide.thread({ project, title: "Review budget", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", { "budget.xlsx": await workbook() });
+    const thread = await diffy.thread({ project, title: "Review budget", messages: ["Start"] });
+    await diffy.open(thread);
     await screen.getByText("fixture turn complete", { exact: false }).waitFor();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("budget.xlsx");

@@ -1,20 +1,20 @@
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { runAtomCommand } from "@diffy/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
 import {
   createTextGeneratorModelAtoms,
   textGeneratorBrand,
   textGeneratorDisplayName,
   textGeneratorModelsKey,
-} from "@aide/client-runtime/text-generators";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@aide/contracts/server";
+} from "@diffy/client-runtime/text-generators";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@diffy/contracts/server";
 import type {
   ServerSettings,
   TextGeneratorConfig,
   TextGeneratorModel,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import { getMessages, useMessages } from "gt-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 

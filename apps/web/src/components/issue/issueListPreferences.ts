@@ -1,12 +1,12 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 import * as Schema from "effect/Schema";
 
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import {
   ISSUE_LIST_MAX_EXCLUDED_PROJECTS,
   IssueInvolvement,
   IssueListState,
-} from "@aide/contracts/issue";
+} from "@diffy/contracts/issue";
 
 /**
  * What the issues page remembers between visits; the selection in the URL is not part of it.
@@ -32,7 +32,7 @@ const DEFAULT_ISSUE_LIST_PREFERENCES = {
   status: "open",
 } as const satisfies IssueListPreferences;
 
-const STORAGE_KEY = "aide.issues.preferences";
+const STORAGE_KEY = "diffy.issues.preferences";
 
 const TEXT_MAX = 200;
 const LABELS_MAX = 20;

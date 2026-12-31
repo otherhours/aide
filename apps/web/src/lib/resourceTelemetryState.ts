@@ -1,9 +1,9 @@
-import { AuthDiagnosticsReadScope, AuthEnvironmentMaintainScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthDiagnosticsReadScope, AuthEnvironmentMaintainScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type {
   ResourceTelemetryHistoryInput,
   ResourceTelemetrySnapshot,
-} from "@aide/contracts/resourceTelemetry";
+} from "@diffy/contracts/resourceTelemetry";
 import * as Cause from "effect/Cause";
 import { msg, useMessages } from "gt-react";
 

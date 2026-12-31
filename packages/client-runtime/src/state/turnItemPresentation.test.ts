@@ -1,9 +1,9 @@
-import { RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { RunId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type OrchestrationV2Run,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

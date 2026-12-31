@@ -1,11 +1,11 @@
-import type { ProjectTrackedFolder } from "@aide/contracts/project";
+import type { ProjectTrackedFolder } from "@diffy/contracts/project";
 import {
   hasTrailingPathSeparator,
   hasUnrepresentableProjectPathWhitespace,
   resolveProjectPathForDispatch,
-} from "@aide/client-runtime/state/projects";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@aide/shared/path";
+} from "@diffy/client-runtime/state/projects";
+import { splitsSurrogatePair } from "@diffy/shared/assistantCitations";
+import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@diffy/shared/path";
 
 /** Relative to the project folder when inside it, absolute otherwise. */
 export function trackedFolderDisplayPath(path: string, workspaceRoot: string): string {

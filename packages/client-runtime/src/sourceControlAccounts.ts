@@ -1,10 +1,10 @@
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { ServerSettings, ServerSettingsPatch } from "@aide/contracts/settings";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
+import type { ServerSettings, ServerSettingsPatch } from "@diffy/contracts/settings";
 import type {
   SourceControlDiscoveryResult,
   SourceControlProviderAuth,
   SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 
 import {
   type AccountRuleLabels,

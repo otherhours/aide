@@ -1,12 +1,12 @@
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import { EnvironmentAuthorizationError } from "@aide/contracts/auth";
+import { EnvironmentAuthorizationError } from "@diffy/contracts/auth";
 import type {
   RunId,
   EnvironmentId as EnvironmentIdType,
   ThreadId as ThreadIdType,
-} from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import {
   isOrchestrationV2WorkActive,
   ORCHESTRATION_V2_WS_METHODS,
@@ -17,9 +17,9 @@ import {
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2ThreadTextDelta,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { boundedSnapshotProjection } from "@aide/shared/orchestrationV2BoundedSnapshot";
-import { pendingBackgroundTurnItems } from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@diffy/contracts/orchestrationV2";
+import { boundedSnapshotProjection } from "@diffy/shared/orchestrationV2BoundedSnapshot";
+import { pendingBackgroundTurnItems } from "@diffy/shared/orchestrationV2PendingBackgroundWork";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -2052,7 +2052,7 @@ export class EnvironmentThreads extends Context.Service<
      */
     readonly forget: (ref: ScopedThreadRef, deletedAt: number) => Effect.Effect<void>;
   }
->()("@aide/client-runtime/state/environmentThreads") {}
+>()("@diffy/client-runtime/state/environmentThreads") {}
 
 const make = Effect.gen(function* () {
   const registry = yield* EnvironmentRegistry.EnvironmentRegistry;

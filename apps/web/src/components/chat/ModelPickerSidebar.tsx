@@ -1,5 +1,5 @@
 import { Toolbar } from "@base-ui/react/toolbar";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { memo, type Dispatch, type SetStateAction, useLayoutEffect, useRef, useState } from "react";
 import { msg, T, useMessages } from "gt-react";
 import { PlusIcon, StarIcon } from "lucide-react";
@@ -158,7 +158,7 @@ export const ModelPickerSidebar = memo(function ModelPickerSidebar(props: {
   const [hoveredInstanceId, setHoveredInstanceId] = useState<ProviderInstanceId | null>(null);
   const sidebarContentRef = useRef<HTMLDivElement>(null);
   const [selectedIndicatorTop, setSelectedIndicatorTop] = useState<number | null>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- reads the selected provider item's DOM offset to position the selection indicator
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- reads the selected provider item's DOM offset to position the selection indicator
   useLayoutEffect(() => {
     const content = sidebarContentRef.current;
     if (!content) {

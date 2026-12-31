@@ -1,4 +1,4 @@
-import { minuteTick } from "@aide/client-runtime/clock";
+import { minuteTick } from "@diffy/client-runtime/clock";
 import { useSyncExternalStore } from "react";
 
 export function useNowMinute(): string {

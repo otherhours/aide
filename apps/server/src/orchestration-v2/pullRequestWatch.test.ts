@@ -1,8 +1,8 @@
-import { MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { type PullRequestCheck, PullRequestComment } from "@aide/contracts/pullRequest";
-import { ThreadPullRequestWatch } from "@aide/contracts/threadPullRequest";
+import { MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { type PullRequestCheck, PullRequestComment } from "@diffy/contracts/pullRequest";
+import { ThreadPullRequestWatch } from "@diffy/contracts/threadPullRequest";
 import { assert, describe, it } from "@effect/vitest";
-import { offerablePromptSuggestion } from "@aide/provider-core/server/promptSuggestion";
+import { offerablePromptSuggestion } from "@diffy/provider-core/server/promptSuggestion";
 
 import {
   PULL_REQUEST_WATCH_WAKE_LIMIT,

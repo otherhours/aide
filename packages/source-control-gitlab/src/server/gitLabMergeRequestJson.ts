@@ -1,9 +1,9 @@
-import { trimOptionalString as trimmed } from "@aide/source-control-core/server/pullRequestUtils";
+import { trimOptionalString as trimmed } from "@diffy/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+import { TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestCheck,
@@ -23,13 +23,13 @@ import type {
   PullRequestConversationThread,
   PullRequestReviewerCandidate,
   PullRequestState,
-} from "@aide/contracts/pullRequest";
-import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
+} from "@diffy/contracts/pullRequest";
+import { quoteGitPatchPath } from "@diffy/shared/gitPatchPath";
+import { decodeJsonResult } from "@diffy/shared/schemaJson";
 import type {
   ProviderCheck,
   ProviderChangeRequestWatchFingerprint,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@diffy/source-control-core/server/PullRequestProvider";
 
 /** Unknown pipeline or merge status values must not fail the whole payload. */
 const RawUserSchema = Schema.Struct({

@@ -9,7 +9,7 @@ import {
   managedUpdatesMessage,
   type ManagedPolicyDocument,
   type ManagedUpdatesMode,
-} from "@aide/contracts/managedPolicy";
+} from "@diffy/contracts/managedPolicy";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -26,7 +26,7 @@ export interface UpdatePolicy {
 }
 
 export class DesktopUpdatePolicy extends Context.Service<DesktopUpdatePolicy, UpdatePolicy>()(
-  "@aide/desktop/updates/DesktopUpdatePolicy",
+  "@diffy/desktop/updates/DesktopUpdatePolicy",
 ) {}
 
 export const unmanagedUpdatePolicy: UpdatePolicy = {
@@ -76,7 +76,7 @@ const make = Effect.gen(function* () {
             mode: "off",
             feedUrl: undefined,
             allowNightly: false,
-            message: `Updates are off because aide cannot use the managed policy at ${error.path}. Contact your administrator.`,
+            message: `Updates are off because diffy cannot use the managed policy at ${error.path}. Contact your administrator.`,
           }),
         ),
     }),

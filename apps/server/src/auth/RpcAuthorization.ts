@@ -1,4 +1,4 @@
-import { AssetCreateUrlInput } from "@aide/contracts/assets";
+import { AssetCreateUrlInput } from "@diffy/contracts/assets";
 import {
   authScopeRequiredResponse,
   AuthAccessReadScope,
@@ -18,27 +18,27 @@ import {
   AuthTerminalReadScope,
   EnvironmentAuthorizationError,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
+} from "@diffy/contracts/auth";
 import {
   CLIENT_GUARDED_RPC_SCOPES,
   clientRpcRequiredScopes,
-} from "@aide/contracts/clientRpcPermissions";
-import type { DeviceListInput } from "@aide/contracts/device";
+} from "@diffy/contracts/clientRpcPermissions";
+import type { DeviceListInput } from "@diffy/contracts/device";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2Command,
   type OrchestrationV2ThreadLaunchInput,
-} from "@aide/contracts/orchestrationV2";
-import { ProjectMutation } from "@aide/contracts/project";
-import { ProviderInstanceMutation } from "@aide/contracts/providerInstance";
-import { RpcScopeAuthorization, WS_METHODS, WsRpcGroup } from "@aide/contracts/rpc";
-import { SecretRequestAnswerInput, SecretStorePastedInput } from "@aide/contracts/secretRequest";
+} from "@diffy/contracts/orchestrationV2";
+import { ProjectMutation } from "@diffy/contracts/project";
+import { ProviderInstanceMutation } from "@diffy/contracts/providerInstance";
+import { RpcScopeAuthorization, WS_METHODS, WsRpcGroup } from "@diffy/contracts/rpc";
+import { SecretRequestAnswerInput, SecretStorePastedInput } from "@diffy/contracts/secretRequest";
 import {
   ServerSettingsPatch,
   requiredScopesForServerSettingsPatch,
   requiredScopesForProjectMutation,
-} from "@aide/contracts/settings";
-import { containsSecretReference } from "@aide/contracts/settingsSecretValue";
+} from "@diffy/contracts/settings";
+import { containsSecretReference } from "@diffy/contracts/settingsSecretValue";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Layer from "effect/Layer";

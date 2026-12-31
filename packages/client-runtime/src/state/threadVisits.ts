@@ -1,6 +1,6 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { latestResultCompletedAt } from "@aide/contracts/orchestrationV2";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { latestResultCompletedAt } from "@diffy/contracts/orchestrationV2";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -397,7 +397,7 @@ export class ThreadViewing extends Context.Service<
     /** The current value, then each change. */
     readonly changes: Stream.Stream<boolean>;
   }
->()("@aide/client-runtime/state/threadVisits/ThreadViewing") {}
+>()("@diffy/client-runtime/state/threadVisits/ThreadViewing") {}
 
 /** The visit tracker as a service, for clients that read client-runtime without atoms. */
 export class ThreadVisits extends Context.Service<
@@ -410,7 +410,7 @@ export class ThreadVisits extends Context.Service<
      */
     readonly track: (ref: ScopedThreadRef) => Effect.Effect<never>;
   }
->()("@aide/client-runtime/state/threadVisits") {}
+>()("@diffy/client-runtime/state/threadVisits") {}
 
 const sameValue = <A>(left: A, right: A) => left === right;
 

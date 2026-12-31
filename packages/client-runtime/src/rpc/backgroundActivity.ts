@@ -1,6 +1,6 @@
-import type { BackgroundScope, ClientActivityReportInput } from "@aide/contracts/background";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import type { BackgroundScope, ClientActivityReportInput } from "@diffy/contracts/background";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

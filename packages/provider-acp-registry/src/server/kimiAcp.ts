@@ -1,7 +1,7 @@
-import type { OrchestrationV2ProviderFailure } from "@aide/contracts/orchestrationV2";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+import type { OrchestrationV2ProviderFailure } from "@diffy/contracts/orchestrationV2";
+import { makeProviderFailure } from "@diffy/provider-core/server/failure";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { directoryCandidateNames } from "@diffy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

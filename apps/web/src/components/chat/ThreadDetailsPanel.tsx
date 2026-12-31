@@ -1,13 +1,13 @@
-import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
+import type { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { EditorId } from "@diffy/contracts/editor";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
+import type { ProjectScript } from "@diffy/contracts/project";
 
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { isScratchProject } from "@aide/client-runtime/state/projects";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
+import { isScratchProject } from "@diffy/client-runtime/state/projects";
 
 import type { ComposerThreadTarget, DraftId } from "../../composerDraftStore";
-import { useAideProjectFileState } from "../../hooks/useAideProjectFileScripts";
+import { useDiffyProjectFileState } from "../../hooks/useDiffyProjectFileScripts";
 import { type EnvMode, type EnvironmentOption } from "../BranchToolbar.logic";
 import { BranchToolbar } from "../BranchToolbar";
 import GitActionsControl from "../GitActionsControl";
@@ -114,7 +114,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
   const visible = useClientSettings(resolveThreadDetailsVisibility);
   const order = useClientSettings(resolveThreadDetailsOrder);
   const [menuPosition, setMenuPosition] = useState<{ x: number; y: number } | null>(null);
-  const aideFile = useAideProjectFileState(
+  const diffyFile = useDiffyProjectFileState(
     props.environmentId,
     props.activeProjectScripts && visible.scripts ? props.gitCwd : null,
   );
@@ -265,8 +265,8 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
                 environmentId={props.environmentId}
                 displayMode="panel"
                 scripts={props.activeProjectScripts}
-                fileScripts={aideFile.scripts}
-                onActionsMenuOpen={aideFile.refresh}
+                fileScripts={diffyFile.scripts}
+                onActionsMenuOpen={diffyFile.refresh}
                 preferredScriptId={props.preferredScriptId}
                 onRunScript={props.onRunProjectScript}
                 onAddScript={props.onAddProjectScript}

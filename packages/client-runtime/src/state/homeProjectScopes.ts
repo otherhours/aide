@@ -1,5 +1,5 @@
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { SidebarProjectSortOrder } from "@aide/contracts/settings";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
+import type { SidebarProjectSortOrder } from "@diffy/contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 

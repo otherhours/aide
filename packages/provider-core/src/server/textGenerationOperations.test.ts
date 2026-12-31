@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vite-plus/test";
 

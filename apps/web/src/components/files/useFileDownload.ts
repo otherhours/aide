@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { msg, part, plural, useGT, useMessages } from "gt-react";
 
 import { readHostEnvironmentId } from "~/state/primaryEnvironment";

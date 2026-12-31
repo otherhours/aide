@@ -1,9 +1,9 @@
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import type { ServerProviderUpdateRequiredModel } from "@aide/contracts/server";
-import * as ModelCatalog from "@aide/provider-core/server/ModelCatalog";
-import type { ServerProviderDraft } from "@aide/provider-core/server/snapshotProbe";
-import { codexModelFamily } from "@aide/shared/model";
-import { compareSemverVersions, parseSemver } from "@aide/shared/semver";
+import { TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
+import type { ServerProviderUpdateRequiredModel } from "@diffy/contracts/server";
+import * as ModelCatalog from "@diffy/provider-core/server/ModelCatalog";
+import type { ServerProviderDraft } from "@diffy/provider-core/server/snapshotProbe";
+import { codexModelFamily } from "@diffy/shared/model";
+import { compareSemverVersions, parseSemver } from "@diffy/shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

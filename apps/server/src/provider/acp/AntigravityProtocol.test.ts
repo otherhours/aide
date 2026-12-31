@@ -27,10 +27,10 @@ import {
   parsePermissionRequest,
   parseSessionUpdateEvent,
   withTrackedPermissionToolCall,
-} from "@aide/provider-acp/server/runtimeModel";
-import { acpToolCallDiffPatch } from "@aide/provider-acp/server/adapter";
-import { acpChangedPathsOfToolCall } from "@aide/provider-acp/server/clientPolicy";
-import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@aide/shared/toolOutput";
+} from "@diffy/provider-acp/server/runtimeModel";
+import { acpToolCallDiffPatch } from "@diffy/provider-acp/server/adapter";
+import { acpChangedPathsOfToolCall } from "@diffy/provider-acp/server/clientPolicy";
+import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@diffy/shared/toolOutput";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 
@@ -884,7 +884,7 @@ describe("Antigravity tool results", () => {
     );
   });
 
-  it("keeps bounded screenshot bytes from aide MCP tool results", () => {
+  it("keeps bounded screenshot bytes from diffy MCP tool results", () => {
     const png =
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
     const tooLarge = "A".repeat(MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH + 4);
@@ -1023,7 +1023,7 @@ describe("Antigravity served reads", () => {
       },
     }).update;
 
-  it("credits a read aide served before the agent announced it", () => {
+  it("credits a read diffy served before the agent announced it", () => {
     const reads = makeAntigravityReadRepair();
     reads.attempted("/repo/a.ts", true);
     const announced = reads.repair({
@@ -1045,15 +1045,15 @@ describe("Antigravity served reads", () => {
     });
   });
 
-  it("drops agy's toolSummary from aide MCP call arguments only", () => {
-    const aideCall = normalizeAntigravityToolCall(
+  it("drops agy's toolSummary from diffy MCP call arguments only", () => {
+    const diffyCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_aide_send",
-            title: "Run mcp_aide_send_to_user",
+            toolCallId: "call_diffy_send",
+            title: "Run mcp_diffy_send_to_user",
             kind: "other",
             status: "in_progress",
             rawInput: { message: "Hello", toolSummary: "Send greeting" },
@@ -1061,16 +1061,16 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(aideCall.data.rawInput).toEqual({ message: "Hello" });
+    expect(diffyCall.data.rawInput).toEqual({ message: "Hello" });
 
-    const proxiedAideCall = normalizeAntigravityToolCall(
+    const proxiedDiffyCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_aide_proxy_send",
-            title: "Run mcp_aide_tool_call",
+            toolCallId: "call_diffy_proxy_send",
+            title: "Run mcp_diffy_tool_call",
             kind: "other",
             status: "in_progress",
             rawInput: {
@@ -1082,23 +1082,23 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(proxiedAideCall.data.rawInput).toEqual({
+    expect(proxiedDiffyCall.data.rawInput).toEqual({
       name: "send_to_user",
       arguments: { message: "Hello" },
     });
 
-    const callMcpProxiedAideCall = normalizeAntigravityToolCall(
+    const callMcpProxiedDiffyCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_aide_call_mcp_proxy_send",
+            toolCallId: "call_diffy_call_mcp_proxy_send",
             title: "MCP Tool tool_call",
             kind: "execute",
             status: "in_progress",
             rawInput: {
-              ServerName: "aide",
+              ServerName: "diffy",
               ToolName: "tool_call",
               Arguments: {
                 name: "send_to_user",
@@ -1110,8 +1110,8 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(callMcpProxiedAideCall.data.rawInput).toEqual({
-      ServerName: "aide",
+    expect(callMcpProxiedDiffyCall.data.rawInput).toEqual({
+      ServerName: "diffy",
       ToolName: "tool_call",
       Arguments: {
         name: "send_to_user",

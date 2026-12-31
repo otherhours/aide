@@ -1,16 +1,16 @@
 import { mSource, msg, select, part } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@diffy/contracts/environment";
 import {
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadFamily,
   type OrchestrationV2ThreadShell,
   isListedThreadLineage,
   isProviderNativeSubagentThread,
-} from "@aide/contracts/orchestrationV2";
-import { requestOutlivesRun } from "@aide/shared/agentAwareness";
-import { backgroundWorkNeedsUserAction } from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@diffy/contracts/orchestrationV2";
+import { requestOutlivesRun } from "@diffy/shared/agentAwareness";
+import { backgroundWorkNeedsUserAction } from "@diffy/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

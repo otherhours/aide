@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestRef,
   PullRequestStack,
   PullRequestMergeMethod,
-} from "@aide/contracts/pullRequest";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+} from "@diffy/contracts/pullRequest";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
 import { ClockIcon, RefreshCwIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { useMessages, msg, T, useGT, Var, plural, part, select } from "gt-react";
 import { useState } from "react";

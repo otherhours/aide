@@ -1,5 +1,5 @@
-import { scopedIdleCompaction } from "@aide/client-runtime/provider-advanced";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { scopedIdleCompaction } from "@diffy/client-runtime/provider-advanced";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import { useAtomValue } from "@effect/atom-react";
 import { BoringSidebarRow } from "./BoringSidebarSettings";
@@ -16,8 +16,8 @@ import { CheckIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
-import { ProviderDriverKind, type ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { DesktopUpdateChannel } from "@diffy/contracts/ipc";
+import { ProviderDriverKind, type ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   AgentFeedbackMode,
   IDLE_COMPACTION_MODES,
@@ -33,11 +33,11 @@ import {
   type DiffLayout,
   type ResponseStreamingMode,
   type QuitConfirmationMode,
-} from "@aide/contracts/settings";
-import { managedUpdatesDenial, managedUpdatesMessage } from "@aide/client-runtime/contract-labels";
-import { desktopDownloadPage, desktopUpdateChannelOf } from "@aide/shared/cliRelease";
-import { createModelSelection, pickModelSelection } from "@aide/shared/model";
-import { resolvePastedPath } from "@aide/shared/path";
+} from "@diffy/contracts/settings";
+import { managedUpdatesDenial, managedUpdatesMessage } from "@diffy/client-runtime/contract-labels";
+import { desktopDownloadPage, desktopUpdateChannelOf } from "@diffy/shared/cliRelease";
+import { createModelSelection, pickModelSelection } from "@diffy/shared/model";
+import { resolvePastedPath } from "@diffy/shared/path";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
 import { HOSTED_APP_CHANNEL, HOSTED_APP_CHANNEL_LABEL } from "../../branding";
@@ -128,7 +128,7 @@ import {
   SettingsSection,
 } from "./settingsLayout";
 import { useSearchableSetting, useSettingsSubsection } from "./settingsSearch";
-import { nativeLanguageName, SYSTEM_LANGUAGE } from "@aide/client-runtime/locales";
+import { nativeLanguageName, SYSTEM_LANGUAGE } from "@diffy/client-runtime/locales";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { BackgroundActivitySettingsRow } from "./BackgroundActivitySettings";
 import { AdvancedSettings } from "./AdvancedSettings";
@@ -2609,12 +2609,12 @@ const AGENT_FEEDBACK_MODE_LABELS: Record<AgentFeedbackMode, string> = {
   auto: msg("Automatic"),
 };
 const AGENT_FEEDBACK_MODE_DESCRIPTIONS: Record<AgentFeedbackMode, string> = {
-  off: msg("Agents send no feedback to the aide team."),
+  off: msg("Agents send no feedback to the diffy team."),
   "on-request": msg(
-    "When you ask, agents show you a short report about aide and send it to the aide team if you approve.",
+    "When you ask, agents show you a short report about diffy and send it to the diffy team if you approve.",
   ),
   auto: msg(
-    "Agents also report aide problems they hit on their own, such as a aide tool that failed.",
+    "Agents also report diffy problems they hit on their own, such as a diffy tool that failed.",
   ),
 };
 
@@ -2883,7 +2883,7 @@ export function AboutSettingsPanel() {
           {...setting("privacy-policy")}
           description={
             telemetryOff === undefined
-              ? gt`How we handle your data, including the pseudonymous product usage data aide collects.`
+              ? gt`How we handle your data, including the pseudonymous product usage data diffy collects.`
               : gt`How we handle your data. ${{ telemetryOff }}`
           }
           control={
@@ -2898,7 +2898,7 @@ export function AboutSettingsPanel() {
         />
         <SettingsRow
           {...setting("open-source-licenses")}
-          description={gt`Notices for dependencies, assets, and optional tools used by aide.`}
+          description={gt`Notices for dependencies, assets, and optional tools used by diffy.`}
           control={
             <Button
               render={<Link to="/settings/open-source-licenses" />}

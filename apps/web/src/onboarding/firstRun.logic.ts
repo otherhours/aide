@@ -1,4 +1,4 @@
-import { normalizeProjectPathForComparison } from "@aide/shared/path";
+import { normalizeProjectPathForComparison } from "@diffy/shared/path";
 
 export type FirstRunDecision = "pending" | "app" | "wizard";
 

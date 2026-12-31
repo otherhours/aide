@@ -2,7 +2,7 @@
 
 import * as NodePath from "node:path";
 
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import type * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -136,7 +136,7 @@ export class ElectronWindow extends Context.Service<
       ) => Effect.Effect<void, E, R>,
     ) => Effect.Effect<void, E, R>;
   }
->()("@aide/desktop/electron/ElectronWindow") {}
+>()("@diffy/desktop/electron/ElectronWindow") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

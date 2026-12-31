@@ -1,5 +1,5 @@
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -7,8 +7,8 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 
-import { PullRequestReviewGuide } from "@aide/contracts/pullRequestReviewGuide";
-import { ThreadPullRequestKey } from "@aide/contracts/threadPullRequest";
+import { PullRequestReviewGuide } from "@diffy/contracts/pullRequestReviewGuide";
+import { ThreadPullRequestKey } from "@diffy/contracts/threadPullRequest";
 
 import {
   PersistenceDecodeError,
@@ -34,7 +34,7 @@ export class PullRequestReviewGuideRepository extends Context.Service<
       guide: PullRequestReviewGuide,
     ) => Effect.Effect<void, PullRequestReviewGuideRepositoryError>;
   }
->()("aide/persistence/PullRequestReviewGuides/PullRequestReviewGuideRepository") {}
+>()("diffy/persistence/PullRequestReviewGuides/PullRequestReviewGuideRepository") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

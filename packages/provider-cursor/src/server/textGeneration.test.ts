@@ -1,6 +1,6 @@
 import type { RunResult } from "@cursor/sdk";
-import { TextGenerationError } from "@aide/contracts/git";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { TextGenerationError } from "@diffy/contracts/git";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { CursorSettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -8,7 +8,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import { createModelSelection } from "@aide/shared/model";
+import { createModelSelection } from "@diffy/shared/model";
 import { beforeEach, vi } from "vite-plus/test";
 
 import { makeCursorTextGeneration } from "./textGeneration.ts";

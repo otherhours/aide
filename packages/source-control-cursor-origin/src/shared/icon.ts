@@ -1,4 +1,4 @@
-import type { SourceControlIcon } from "@aide/source-control-core/shared/definition";
+import type { SourceControlIcon } from "@diffy/source-control-core/shared/definition";
 
 /** The Cursor mark, drawn in the text colour like GitHub's. */
 export const icon: SourceControlIcon = {

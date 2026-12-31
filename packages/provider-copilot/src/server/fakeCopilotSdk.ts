@@ -1,6 +1,6 @@
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
+import * as AdapterHarness from "@diffy/provider-testing/adapterHarness";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

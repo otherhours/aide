@@ -1,5 +1,5 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { type ServerSettings } from "@aide/contracts/settings";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { type ServerSettings } from "@diffy/contracts/settings";
 
 import type { EnvironmentServerConfig } from "./connection/presentation.ts";
 

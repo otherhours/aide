@@ -1,13 +1,13 @@
-import type { AcpRegistrySearchAgent } from "@aide/contracts/acpRegistry";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AcpRegistrySearchAgent } from "@diffy/contracts/acpRegistry";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   ProviderDriverKind,
   type ProviderInstanceConfig,
   ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import type { ServerProvider } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+} from "@diffy/contracts/providerInstance";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { mSource } from "gt-i18n";

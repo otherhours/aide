@@ -1,8 +1,8 @@
-import { AuthOrchestrationReadScope } from "@aide/contracts/auth";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import { OrchestrationV2ThreadBoundedSnapshot } from "@aide/contracts/orchestrationV2";
-import { dedupeHistoryPageBodies } from "@aide/shared/orchestrationV2DedupedBodies";
+import { AuthOrchestrationReadScope } from "@diffy/contracts/auth";
+import { EnvironmentHttpApi } from "@diffy/contracts/environmentHttp";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
+import { OrchestrationV2ThreadBoundedSnapshot } from "@diffy/contracts/orchestrationV2";
+import { dedupeHistoryPageBodies } from "@diffy/shared/orchestrationV2DedupedBodies";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";

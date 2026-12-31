@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { hostReportsMoveBlockers, threadCanMoveNow } from "@aide/client-runtime/state/peerLinks";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { hostReportsMoveBlockers, threadCanMoveNow } from "@diffy/client-runtime/state/peerLinks";
 import {
   canHideHostPressureUntilClear,
   type HostPressureHide,
@@ -11,15 +11,15 @@ import {
   hostPressureTitle,
   macOSMemoryMessage,
   shownHostPressureKinds,
-} from "@aide/client-runtime/host-pressure-dismissals";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/host-pressure-dismissals";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   HOST_PRESSURE_KINDS,
   hostPressureRanking,
   type HostPressure,
   type HostPressureAgent,
   type HostPressureKind,
-} from "@aide/contracts/resourceTelemetry";
+} from "@diffy/contracts/resourceTelemetry";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 import { CalendarClockIcon, CircleCheckIcon, ClockIcon, TriangleAlertIcon } from "lucide-react";
@@ -48,7 +48,7 @@ type Strained = {
   readonly kinds: ReadonlyArray<HostPressureKind>;
 };
 
-const DISMISSALS_KEY = "aide:host-pressure-dismissals";
+const DISMISSALS_KEY = "diffy:host-pressure-dismissals";
 
 export const SidebarHostPressureWarning = memo(function SidebarHostPressureWarning() {
   const m = useMessages();

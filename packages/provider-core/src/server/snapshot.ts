@@ -1,6 +1,6 @@
-import type { ProviderUsageLimitsUpdate } from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ServerSettingsError } from "@aide/contracts/settings";
+import type { ProviderUsageLimitsUpdate } from "@diffy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { ServerSettingsError } from "@diffy/contracts/settings";
 import type * as Effect from "effect/Effect";
 import type * as Stream from "effect/Stream";
 import type { ProviderMaintenanceCapabilities } from "./maintenance.ts";

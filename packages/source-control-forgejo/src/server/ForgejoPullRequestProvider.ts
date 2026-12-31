@@ -4,22 +4,22 @@ import {
   type PullRequestCapabilities,
   type PullRequestMergeMethod,
   type PullRequestViewerPermissions,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Result from "effect/Result";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
+import { decodeJsonResult } from "@diffy/shared/schemaJson";
 import * as ForgejoCli from "./ForgejoCli.ts";
-import { parseDiffFileRevisions } from "@aide/source-control-core/server/diffFileRevisions";
+import { parseDiffFileRevisions } from "@diffy/source-control-core/server/diffFileRevisions";
 import {
   PullRequestProviderError,
   type ProviderChangeRequestDetail,
   type ProviderChangeRequestSummary,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@diffy/source-control-core/server/PullRequestProvider";
 import {
   ForgejoPullRequest,
   ForgejoRepository,
@@ -96,7 +96,7 @@ const UNAVAILABLE_REQUIREMENT = {
   missing:
     "Install Forgejo CLI (`fj` 0.6 or later) from https://codeberg.org/forgejo-contrib/forgejo-cli or Gitea CLI (`gt` 2.0 or later) from https://gitea.com/gitea/cli to browse Forgejo pull requests.",
   unauthenticated:
-    "Authenticate your Forgejo or Gitea server with `fj --host <server-url> auth add-token` on the aide server. If fj is missing or unconfigured for that server, use `gt auth login`. A configured fj account must be repaired with fj.",
+    "Authenticate your Forgejo or Gitea server with `fj --host <server-url> auth add-token` on the diffy server. If fj is missing or unconfigured for that server, use `gt auth login`. A configured fj account must be repaired with fj.",
 };
 
 const repoPath = (input: ProviderRepositoryRef) =>
@@ -439,7 +439,7 @@ export const make = Effect.gen(function* () {
           "ready",
           patched
             ? "Forgejo still marks this pull request as a draft after removing the WIP prefix. Edit the pull request title to remove any remaining server WIP prefix."
-            : "Forgejo marks this pull request as a draft with a prefix aide does not recognize. Edit the pull request title to remove the server's WIP prefix.",
+            : "Forgejo marks this pull request as a draft with a prefix diffy does not recognize. Edit the pull request title to remove the server's WIP prefix.",
         );
       }
       if (title.trim() === "") {

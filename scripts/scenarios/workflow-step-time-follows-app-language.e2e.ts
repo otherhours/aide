@@ -3,28 +3,28 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
-const DEFINITION = `export default aide.workflow("slow-step", { version: 1, payload: Schema.Struct({}) },
+const DEFINITION = `export default diffy.workflow("slow-step", { version: 1, payload: Schema.Struct({}) },
   Effect.fn(function* () {
-    yield* aide.step("Wait a bit", { returns: Schema.Void }, Effect.sleep("1500 millis"));
+    yield* diffy.step("Wait a bit", { returns: Schema.Void }, Effect.sleep("1500 millis"));
   }));
 `;
 
 test(
   "A workflow step time uses the German decimal separator",
   WEB,
-  async ({ aide, app, screen }) => {
+  async ({ diffy, app, screen }) => {
     const definition = await runPromise(
       Effect.gen(function* () {
-        return (yield* Path.Path).join(AIDE_HOME, "workflows", "slow-step.ts");
+        return (yield* Path.Path).join(DIFFY_HOME, "workflows", "slow-step.ts");
       }),
     );
     const workflowsOn = (on: boolean) =>
       runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
           yield* client["server.updateSettings"]({ patch: { workflowsEnabled: on } });
         }).pipe(Effect.scoped),
       );
@@ -38,18 +38,18 @@ test(
           yield* fs.writeFileString(definition, DEFINITION);
         }),
       );
-      await aide.project("demo");
+      await diffy.project("demo");
       await workflowsOn(true);
-      await aide.open("/settings/general");
+      await diffy.open("/settings/general");
       await screen.getByLabel("Language", { exact: true }).tap();
       await screen.getByText("Deutsch", { exact: true }).tap();
       await screen.getByLabel("Sprache", { exact: true }).waitFor();
 
       const started = await runPromise(
-        makeState(AIDE_HOME).cli(["workflow", "start", "slow-step", "--key", "one", "--json"]),
+        makeState(DIFFY_HOME).cli(["workflow", "start", "slow-step", "--key", "one", "--json"]),
       );
       const { run } = JSON.parse(started.stdout);
-      await aide.open(`/workflows?run=${run.runId}`);
+      await diffy.open(`/workflows?run=${run.runId}`);
 
       const step = screen.getByRole("button", /^Wait a bit/);
       await expect(step).toHaveText(/\d\D\d\s?s$/, { timeout: 30_000 });

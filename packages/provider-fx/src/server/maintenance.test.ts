@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -9,12 +9,12 @@ import * as Path from "effect/Path";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import { enrichProviderSnapshotWithVersionAdvisory } from "@aide/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@diffy/provider-core/server/ProviderLatestVersions";
+import { enrichProviderSnapshotWithVersionAdvisory } from "@diffy/provider-core/server/maintenanceResolver";
 import { fetchLatestFxVersion, makeFxMaintenance } from "./maintenance.ts";
 
 const snapshot: ServerProvider = {
@@ -45,7 +45,7 @@ it.layer(maintenanceLayer)("fx maintenance", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const prefix = yield* fs
-        .makeTempDirectoryScoped({ prefix: "aide-fx-brew-" })
+        .makeTempDirectoryScoped({ prefix: "diffy-fx-brew-" })
         .pipe(Effect.flatMap((directory) => fs.realPath(directory)));
       const brewPath = path.join(prefix, "bin", "brew");
       yield* fs.makeDirectory(path.dirname(brewPath), { recursive: true });
@@ -154,7 +154,7 @@ it.layer(maintenanceLayer)("fx maintenance", (it) => {
       const resolver = makeFxMaintenance(Effect.succeed("0.0.15"));
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "aide-fx-mise-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-fx-mise-" });
       const wrapperPath = path.join(directory, "fx");
       for (const { managedPath, env } of [
         { managedPath: "/home/fx/.local/share/mise/installs/fx/0.0.15/bin/fx", env: {} },

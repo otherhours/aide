@@ -1,4 +1,4 @@
-import { compileResolvedKeybindingsConfig } from "@aide/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@diffy/shared/keybindings";
 import type { AnyRouter } from "@tanstack/react-router";
 import { describe, expect, it, vi } from "vite-plus/test";
 

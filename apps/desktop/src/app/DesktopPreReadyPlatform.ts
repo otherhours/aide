@@ -10,7 +10,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
 import * as Electron from "electron";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 
 import * as DesktopEarlyElectronStartup from "./DesktopEarlyElectronStartup.ts";
 import type { DesktopWaylandOutputWorkerData } from "./DesktopWaylandOutputWorker.ts";
@@ -106,7 +106,7 @@ export class DesktopPreReadyElectronOptions extends Context.Service<
     /** Call before a launch that lost the single-instance lock exits, which it does before ready. */
     readonly completeForwardedLaunch: Effect.Effect<void>;
   }
->()("@aide/desktop/app/DesktopPreReadyPlatform/DesktopPreReadyElectronOptions") {}
+>()("@diffy/desktop/app/DesktopPreReadyPlatform/DesktopPreReadyElectronOptions") {}
 
 function isX11UrlLaunch(scheme: string): boolean {
   // Electron resolves this switch before JavaScript runs, also when both display variables are set.
@@ -146,8 +146,8 @@ function completeX11StartupOnFirstShow(): void {
 
 const LinuxDesktopEntryConfig = Config.all({
   xdgDataHome: xdgBaseDirectory("XDG_DATA_HOME"),
-  aideHome: trimmedString("AIDE_HOME"),
-  launcherPath: trimmedString("AIDE_DESKTOP_LAUNCHER_PATH"),
+  diffyHome: trimmedString("DIFFY_HOME"),
+  launcherPath: trimmedString("DIFFY_DESKTOP_LAUNCHER_PATH"),
   appImagePath: trimmedString("APPIMAGE"),
   // electron-updater sets this on the AppImage it relaunches after installing an update.
   relaunchedByUpdater: trimmedString("APPIMAGE_SILENT_INSTALL"),
@@ -252,13 +252,13 @@ export const make = Effect.gen(function* () {
                 appImagePath: appImagePath.value,
                 executablePath: process.execPath,
                 pid: process.pid,
-                aideHome: Option.as(
-                  linuxDesktopEntryConfig.aideHome,
+                diffyHome: Option.as(
+                  linuxDesktopEntryConfig.diffyHome,
                   NodePath.posix.resolve(
                     resolveDesktopBaseDir({
                       homeDirectory,
                       joinPath: NodePath.posix.join,
-                      aideHome: linuxDesktopEntryConfig.aideHome,
+                      diffyHome: linuxDesktopEntryConfig.diffyHome,
                     }),
                   ),
                 ),

@@ -1,5 +1,5 @@
 import "./i18n/initializeI18n";
-import { epubPreviewRequest } from "@aide/shared/filePreview";
+import { epubPreviewRequest } from "@diffy/shared/filePreview";
 import { T } from "gt-react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter";
@@ -11,7 +11,7 @@ import { startI18n, whenLocaleReady } from "./i18n/runtime";
 import { refreshTheme } from "./hooks/useTheme";
 
 const request = epubPreviewRequest(new URL(location.href));
-const root = document.getElementById("aide-epub-preview");
+const root = document.getElementById("diffy-epub-preview");
 if (root) {
   refreshTheme();
   startI18n();

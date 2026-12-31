@@ -1,7 +1,7 @@
 import { mSource, msg, part, plural } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { IssueRef } from "@aide/contracts/issue";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
+import type { IssueRef } from "@diffy/contracts/issue";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
 import {
   WorkflowIssueAddress,
   WorkflowPullRequestAddress,
@@ -15,14 +15,14 @@ import {
   type WorkflowRunSubject,
   type WorkflowStep,
   type WorkflowSummary,
-} from "@aide/contracts/workflow";
-import { GITHUB_ALERT_MARKER } from "@aide/shared/markdownGithubAlerts";
+} from "@diffy/contracts/workflow";
+import { GITHUB_ALERT_MARKER } from "@diffy/shared/markdownGithubAlerts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { isTableDelimiter, markdownLinkDestinationScanner } from "@aide/shared/markdownLinks";
-import { formatDuration } from "@aide/shared/orchestrationTimingCopy";
-import { graphemeCutIndex } from "@aide/shared/String";
-import { isWebUrl, parseUrl } from "@aide/shared/url";
+import { isTableDelimiter, markdownLinkDestinationScanner } from "@diffy/shared/markdownLinks";
+import { formatDuration } from "@diffy/shared/orchestrationTimingCopy";
+import { graphemeCutIndex } from "@diffy/shared/String";
+import { isWebUrl, parseUrl } from "@diffy/shared/url";
 
 export interface WorkflowQuestionChoice {
   readonly value: string;

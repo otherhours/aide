@@ -1,7 +1,7 @@
-import type { CustomModelSetting, ModelCapabilities } from "@aide/contracts/model";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ServerProviderUsageLimits } from "@aide/contracts/providerUsageLimits";
+import type { CustomModelSetting, ModelCapabilities } from "@diffy/contracts/model";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
+import type { ServerProviderUsageLimits } from "@diffy/contracts/providerUsageLimits";
 import type {
   ServerProvider,
   ServerProviderAuth,
@@ -10,15 +10,15 @@ import type {
   ServerProviderModel,
   ServerProviderUpdateRequiredModel,
   ServerProviderState,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import * as Effect from "effect/Effect";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { readCustomModelEntries } from "@aide/shared/model";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { readCustomModelEntries } from "@diffy/shared/model";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { createProviderVersionAdvisory } from "./maintenanceResolver.ts";
 import { collectUint8StreamText } from "./collectStreamText.ts";
 
@@ -49,7 +49,7 @@ export const resolveProviderProbeTimeoutMs = (
   defaultTimeoutMs: number,
   environment: NodeJS.ProcessEnv = process.env,
 ): number => {
-  const timeoutMs = Number(environment[`AIDE_${provider.toUpperCase()}_PROBE_TIMEOUT_MS`]);
+  const timeoutMs = Number(environment[`DIFFY_${provider.toUpperCase()}_PROBE_TIMEOUT_MS`]);
   // Overrides only extend: callers nest these deadlines and size optional work inside them
   // against the defaults. Node timers overflow above a signed 32-bit delay.
   return Number.isInteger(timeoutMs) && timeoutMs > defaultTimeoutMs && timeoutMs <= 2_147_483_647

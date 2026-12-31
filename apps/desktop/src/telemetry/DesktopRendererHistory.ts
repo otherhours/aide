@@ -1,7 +1,7 @@
 import {
   DESKTOP_RENDERER_GONE_REASONS,
   type DesktopRendererGoneReport,
-} from "@aide/contracts/resourceTelemetry";
+} from "@diffy/contracts/resourceTelemetry";
 import type * as Electron from "electron";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -34,7 +34,7 @@ export class DesktopRendererHistory extends Context.Service<
     /** Why the main window's renderer process died, each time it does. */
     readonly mainRendererGone: Stream.Stream<DesktopRendererGoneReport["reason"]>;
   }
->()("@aide/desktop/telemetry/DesktopRendererHistory") {}
+>()("@diffy/desktop/telemetry/DesktopRendererHistory") {}
 
 interface RendererMemory {
   readonly sampledAtUnixMs: number;

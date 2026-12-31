@@ -1,9 +1,9 @@
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import type { ChangeRequestProjectIdentity } from "@aide/source-control-core/shared/definition";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
+import type { ChangeRequestProjectIdentity } from "@diffy/source-control-core/shared/definition";
 import {
   makeSourceControlDefinitionRegistry,
   recognizeRemoteWith,
-} from "@aide/source-control-core/shared/definition";
+} from "@diffy/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";
@@ -12,15 +12,15 @@ const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
 
 describe("Azure DevOps change request URLs", () => {
   it("reads both hosted URL forms", () => {
-    expect(parse("https://dev.azure.com/acme/platform/_git/aide/pullrequest/17")).toEqual({
+    expect(parse("https://dev.azure.com/acme/platform/_git/diffy/pullrequest/17")).toEqual({
       host: "dev.azure.com",
-      repository: "acme/platform/_git/aide",
+      repository: "acme/platform/_git/diffy",
       number: 17,
-      repositoryUrl: "https://dev.azure.com/acme/platform/_git/aide",
+      repositoryUrl: "https://dev.azure.com/acme/platform/_git/diffy",
     });
-    expect(parse("https://acme.visualstudio.com/platform/_git/aide/pullrequest/17")).toMatchObject({
+    expect(parse("https://acme.visualstudio.com/platform/_git/diffy/pullrequest/17")).toMatchObject({
       host: "acme.visualstudio.com",
-      repository: "platform/_git/aide",
+      repository: "platform/_git/diffy",
       number: 17,
     });
   });
@@ -90,12 +90,12 @@ describe("Azure DevOps repository keys", () => {
 
   it("gives a repository the same key over SSH as over HTTPS", () => {
     for (const remote of [
-      "git@ssh.dev.azure.com:v3/Aide/Platform/Aide",
-      "ssh://git@ssh.dev.azure.com:22/v3/Aide/Platform/Aide",
-      "https://Aide@dev.azure.com/Aide/Platform/_git/Aide",
+      "git@ssh.dev.azure.com:v3/Diffy/Platform/Diffy",
+      "ssh://git@ssh.dev.azure.com:22/v3/Diffy/Platform/Diffy",
+      "https://Diffy@dev.azure.com/Diffy/Platform/_git/Diffy",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
-        "dev.azure.com/aide/platform/_git/aide",
+        "dev.azure.com/diffy/platform/_git/diffy",
       );
     }
   });

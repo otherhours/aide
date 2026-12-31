@@ -2,9 +2,9 @@ import {
   detectComposerTrigger,
   isLineReferenceQuery,
   type ComposerTrigger,
-} from "@aide/shared/composerTrigger";
-import { foldSearchText } from "@aide/shared/path";
-import { PATH_QUERY_PREFIX_PATTERN } from "@aide/shared/searchRanking";
+} from "@diffy/shared/composerTrigger";
+import { foldSearchText } from "@diffy/shared/path";
+import { PATH_QUERY_PREFIX_PATTERN } from "@diffy/shared/searchRanking";
 import { composerModelMentionMatcher } from "../composerModelMentions.ts";
 
 export interface ComposerTriggerSnapshot {

@@ -2,14 +2,14 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "An open thread detects a Git repository initialized in the terminal",
   WEB,
-  async ({ aide, app, screen }) => {
+  async ({ diffy, app, screen }) => {
     const project = await runPromise(
       FileSystem.FileSystem.pipe(
         Effect.flatMap((fs) => fs.makeTempDirectory({ prefix: "scenario-git-init-" })),
@@ -17,12 +17,12 @@ test(
     );
     try {
       const added = await runPromise(
-        makeState(AIDE_HOME).cli(["project", "add", project, "--title", "demo"]),
+        makeState(DIFFY_HOME).cli(["project", "add", project, "--title", "demo"]),
       );
       const projectId = /Added project (\S+) /.exec(added.stdout)?.[1];
       if (!projectId) throw new Error("The fixture project was not added.");
-      aide.trackProject(projectId);
-      await aide.open("/", { threadDetailsItems: { gitActions: true } });
+      diffy.trackProject(projectId);
+      await diffy.open("/", { threadDetailsItems: { gitActions: true } });
       await screen.getByRole("button", "New thread in demo", { exact: true }).first().tap();
       const details = screen.getByRole("button", "Toggle thread details panel", { exact: true });
       if ((await details.getAttribute("aria-pressed")) !== "true") await details.tap();

@@ -2,13 +2,13 @@
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "The scheduled-task base picker waits for search results before reporting no refs",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
     const names = Array.from(
       { length: 110 },
       (_, index) => `feature-${String(index).padStart(3, "0")}`,
@@ -44,7 +44,7 @@ test(
       };
     });
 
-    await aide.open("/settings/scheduled-tasks");
+    await diffy.open("/settings/scheduled-tasks");
     const newTask = screen.getByRole("button", "New task");
     await newTask.waitFor({ timeout: 60_000 });
     await newTask.click();

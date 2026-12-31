@@ -1,7 +1,7 @@
 import { requestUrl } from "../requestUrl.ts";
 // Loopback-only hubs expose shell execution or unauthenticated actions.
 // Proxy with environment read scope for streams and operate scope for input and tuning.
-import { AuthOrchestrationReadScope, AuthOrchestrationOperateScope } from "@aide/contracts/auth";
+import { AuthOrchestrationReadScope, AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -161,7 +161,7 @@ const proxyHttp = Effect.fn("DeviceHubProxy.proxyHttp")(function* (
   const response = yield* httpClient.execute(upstreamRequest);
   const headers: Record<string, string> = {};
   for (const [name, value] of Object.entries(response.headers)) {
-    // A cookie from an upstream such as an Expo Simulators session's preview host would land on aide's origin.
+    // A cookie from an upstream such as an Expo Simulators session's preview host would land on diffy's origin.
     // Clear-Site-Data likewise applies to the origin that serves it.
     if (
       name === "content-encoding" ||

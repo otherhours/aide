@@ -1,8 +1,8 @@
 import { resolveSidebarRowLayout, type SidebarRowLayout } from "../threadRowLayout.ts";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
-import { foldSearchText } from "@aide/shared/path";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
+import type { ThreadGroup } from "@diffy/contracts/orchestrationV2";
+import { foldSearchText } from "@diffy/shared/path";
 import {
   legacyThreadPullRequestKey,
   resolveThreadCurrentPullRequestLink,

@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS } from "@aide/contracts/settings";
+import { DEFAULT_UNIFIED_SETTINGS } from "@diffy/contracts/settings";
 import { useGT } from "gt-react";
 
 import { AdvancedSettings } from "./AdvancedSettings";

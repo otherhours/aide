@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { DesktopSshEnvironmentTargetSchema } from "@aide/contracts/ipc";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { DesktopSshEnvironmentTargetSchema } from "@diffy/contracts/ipc";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

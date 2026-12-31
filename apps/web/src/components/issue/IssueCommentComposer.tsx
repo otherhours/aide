@@ -4,10 +4,10 @@ import {
   editIssueCommentDraft,
   finishIssueCommentPost,
   issueCommentDraftAtom,
-} from "@aide/client-runtime/state/issues";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { IssueCommentAudience, IssueRef } from "@aide/contracts/issue";
+} from "@diffy/client-runtime/state/issues";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { IssueCommentAudience, IssueRef } from "@diffy/contracts/issue";
 import { useMessages, msg, useGT } from "gt-react";
 import { ArrowUpIcon, ChevronDownIcon } from "lucide-react";
 import { useContext, useRef } from "react";

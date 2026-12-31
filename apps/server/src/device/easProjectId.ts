@@ -1,4 +1,4 @@
-import { resolveEntryType } from "@aide/shared/directoryEntries";
+import { resolveEntryType } from "@diffy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

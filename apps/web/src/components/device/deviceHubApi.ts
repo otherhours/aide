@@ -1,6 +1,6 @@
-import { withDeviceHubQuery } from "@aide/client-runtime/state/deviceHubAccess";
-import type { DeviceHubAccess } from "@aide/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform } from "@aide/contracts/device";
+import { withDeviceHubQuery } from "@diffy/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@diffy/client-runtime/state/deviceHubAccess";
+import type { DevicePlatform } from "@diffy/contracts/device";
 
 export interface DeviceAxElement {
   readonly id: string;

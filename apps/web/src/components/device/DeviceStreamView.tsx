@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DevicePlatform } from "@aide/contracts/device";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DevicePlatform } from "@diffy/contracts/device";
 import { useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -10,7 +10,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 import { renewDeviceHubAccess, useDeviceHubAccess } from "~/state/device";
-import { resolveDeviceShape } from "@aide/client-runtime/device/shape-profile";
+import { resolveDeviceShape } from "@diffy/client-runtime/device/shape-profile";
 import { deviceKeyboard, deviceModel } from "./deviceModels";
 import { fitDeviceFrame } from "./deviceFrameLayout";
 import { DeviceDuoViewport } from "./DeviceDuoViewport";
@@ -26,7 +26,7 @@ import {
   type DeviceStreamSession,
   IDLE_DEVICE_STREAM_STATE,
 } from "./deviceStreamSession";
-import type { DeviceHardwareButton, DeviceScreenSize } from "@aide/client-runtime/device/stream";
+import type { DeviceHardwareButton, DeviceScreenSize } from "@diffy/client-runtime/device/stream";
 import { observeResize } from "~/lib/observeResize";
 import { isPressMove } from "~/lib/pressPointer";
 
@@ -218,7 +218,7 @@ export function DeviceStreamView(props: {
     x: number;
     y: number;
   } | null>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- clears pointer ownership when its device input connection disconnects or is replaced
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- clears pointer ownership when its device input connection disconnects or is replaced
   useEffect(() => {
     if (!client || !inputState.connected) return;
     return () => {

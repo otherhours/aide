@@ -2,11 +2,11 @@ import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
   IMAGE_ATTACHMENT_MAX_EDGE,
-} from "@aide/client-runtime/image-attachment-size";
-import { isHeicImage } from "@aide/shared/image";
+} from "@diffy/client-runtime/image-attachment-size";
+import { isHeicImage } from "@diffy/shared/image";
 import { msg } from "gt-react";
 
-import { translatableError } from "@aide/client-runtime/errors";
+import { translatableError } from "@diffy/client-runtime/errors";
 import { base64Bytes } from "./base64";
 import { loadHeicDecoder } from "./heicDecoder";
 import {

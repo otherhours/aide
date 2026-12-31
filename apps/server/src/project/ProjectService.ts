@@ -1,6 +1,6 @@
-import { CommandId, ProjectId, type ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import { isListedThreadLineage } from "@aide/contracts/orchestrationV2";
+import { CommandId, ProjectId, type ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
+import { isListedThreadLineage } from "@diffy/contracts/orchestrationV2";
 import {
   PROJECT_TRACKED_FOLDERS_MAX,
   type Project,
@@ -8,11 +8,11 @@ import {
   type ProjectTrackedFolder,
   type ProjectUpdatePayload,
   type ProjectSnapshot,
-} from "@aide/contracts/project";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as KeyedLock from "@aide/shared/KeyedLock";
+} from "@diffy/contracts/project";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as KeyedLock from "@diffy/shared/KeyedLock";
 import * as Clock from "effect/Clock";
-import { isWslSharePath, normalizeProjectPathForComparison } from "@aide/shared/path";
+import { isWslSharePath, normalizeProjectPathForComparison } from "@diffy/shared/path";
 import * as CliError from "effect/cli/CliError";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -28,7 +28,7 @@ import * as Semaphore from "effect/Semaphore";
 
 import { withCommandMetrics } from "../observability/Metrics.ts";
 import * as EventSink from "../orchestration-v2/EventSink.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/LegacyV1ThreadImporter.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import {
@@ -209,7 +209,7 @@ export class ProjectService extends Context.Service<
     /** Monotonic counter bumped whenever projects or their workspace/tracked folders change. */
     readonly topologyRevision: Effect.Effect<number>;
   }
->()("aide/project/ProjectService") {}
+>()("diffy/project/ProjectService") {}
 
 const FOLDER_SYNC_INTERVAL_MS = 30_000;
 

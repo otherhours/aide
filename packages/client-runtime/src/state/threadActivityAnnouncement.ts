@@ -1,6 +1,6 @@
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2Run, OrchestrationV2RunStatus } from "@aide/contracts/orchestrationV2";
-import { latestExecutedRun } from "@aide/shared/orchestrationV2ThreadError";
+import type { RunId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2Run, OrchestrationV2RunStatus } from "@diffy/contracts/orchestrationV2";
+import { latestExecutedRun } from "@diffy/shared/orchestrationV2ThreadError";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

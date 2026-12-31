@@ -1,8 +1,8 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date, effecttsgo/global-timers -- Playwright callbacks run outside the Effect runtime.
 // Screencasts ignore emulated device scale; real 2x keeps captures sharp.
 // --disable-gpu uses cheaper software compositing while preserving SwiftShader WebGL.
-import { graphemePrefix } from "@aide/shared/graphemes";
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { graphemePrefix } from "@diffy/shared/graphemes";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   BrowserProfile,
   BrowserProfileId,
@@ -12,8 +12,8 @@ import {
   INCOGNITO_BROWSER_PROFILE_ID,
   isBuiltInBrowserProfileId,
   resolveBrowserProfiles,
-} from "@aide/contracts/browserProfile";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aide/contracts/chatAttachment";
+} from "@diffy/contracts/browserProfile";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@diffy/contracts/chatAttachment";
 import {
   DEFAULT_BROWSER_RECORDING_FRAME_RATE,
   FILL_PREVIEW_VIEWPORT,
@@ -28,7 +28,7 @@ import {
   type PreviewSessionSnapshot,
   type PreviewViewportSetting,
   type PreviewAppearancePreference,
-} from "@aide/contracts/preview";
+} from "@diffy/contracts/preview";
 import {
   PREVIEW_AUTOMATION_SERVER_OPERATIONS,
   SERVER_BROWSER_AUTOMATION_CLIENT_ID,
@@ -57,13 +57,13 @@ import {
   type PreviewAutomationTypeInput,
   type PreviewAutomationUploadInput,
   type PreviewAutomationWaitForInput,
-} from "@aide/contracts/previewAutomation";
-import { AgentScope, agentScopeLauncherScript } from "@aide/shared/AgentScope";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { appLinkUrl } from "@aide/shared/appLinks";
-import { normalizePreviewUrl } from "@aide/shared/preview";
-import { resolvePreviewViewport } from "@aide/shared/previewViewport";
+} from "@diffy/contracts/previewAutomation";
+import { AgentScope, agentScopeLauncherScript } from "@diffy/shared/AgentScope";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { appLinkUrl } from "@diffy/shared/appLinks";
+import { normalizePreviewUrl } from "@diffy/shared/preview";
+import { resolvePreviewViewport } from "@diffy/shared/previewViewport";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
@@ -127,7 +127,7 @@ interface ServerBrowserContextsFactory {
 }
 
 export const ServerBrowserContextsProvider = Context.Reference<ServerBrowserContextsFactory>(
-  "aide/preview/ServerBrowser/ServerBrowserContextsProvider",
+  "diffy/preview/ServerBrowser/ServerBrowserContextsProvider",
   {
     defaultValue: () => ({
       create: (options) => new ServerBrowserContexts(options),
@@ -187,7 +187,7 @@ const NOT_VISIBLE_REASON =
   "No client has this tab on screen: the user is not looking at this thread, or its browser panel shows something else. The tab stays in this thread's browser panel. If the user should see it, tell them to open it there; opening it again will not show it.";
 
 const DESKTOP_MISSED_WARNING =
-  "The desktop app did not take this tab, usually because no aide window is open. It runs in aide's separate headless browser, which does not share the desktop app's sign-ins or cookies, and some sites refuse to sign in there. If the page needs the user's accounts, ask them to open the aide window, then open the page again in a new tab (reuseExistingTab false).";
+  "The desktop app did not take this tab, usually because no diffy window is open. It runs in diffy's separate headless browser, which does not share the desktop app's sign-ins or cookies, and some sites refuse to sign in there. If the page needs the user's accounts, ask them to open the diffy window, then open the page again in a new tab (reuseExistingTab false).";
 
 const sleepUntil = (deadline: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, deadline - Date.now())));
@@ -361,7 +361,7 @@ export class ServerBrowser extends Context.Service<
 
     readonly profileReporter: Effect.Effect<ProfileReporter, never, Scope.Scope>;
   }
->()("aide/preview/ServerBrowser") {}
+>()("diffy/preview/ServerBrowser") {}
 
 interface PageSize {
   readonly width: number;
@@ -401,7 +401,7 @@ interface ViewerState {
 }
 
 interface EncoderWindow {
-  __aideRecorder: {
+  __diffyRecorder: {
     cursor(x: number, y: number, click: boolean): void;
     frame(data: string, width: number): Promise<boolean>;
     stop(): Promise<{ mimeType: string | null; count: number; bytes: number }>;
@@ -627,8 +627,8 @@ const editingCommand = (key: string, modifiers: number) => {
   return command ? { commands: [command] } : null;
 };
 
-const TITLE_WORLD = "aide-preview-title";
-const TITLE_BINDING = "__aidePreviewTitleChanged";
+const TITLE_WORLD = "diffy-preview-title";
+const TITLE_BINDING = "__diffyPreviewTitleChanged";
 const titleTemplate = rawAsset("preview/titleChange.raw.js");
 // Observe root replacement without subscribing to body subtree mutations.
 const titleChange = (reported: string) =>
@@ -637,7 +637,7 @@ const titleChange = (reported: string) =>
     .replace("__binding__", TITLE_BINDING)
     .replace("__reported__", () => JSON.stringify(reported));
 
-const CLIPBOARD_WORLD = "aide-preview-clipboard";
+const CLIPBOARD_WORLD = "diffy-preview-clipboard";
 // Chromium shares its clipboard across contexts; capture real copy/cut keys in a page-inaccessible world instead.
 const CLIPBOARD_SCRIPT = rawAsset("preview/previewClipboard.raw.js");
 
@@ -1018,7 +1018,7 @@ const make = Effect.gen(function* () {
       const { frameTree } = await tab.cdp.send("Page.getFrameTree");
       const { executionContextId } = await tab.cdp.send("Page.createIsolatedWorld", {
         frameId: frameTree.frame.id,
-        worldName: "aide-preview-viewport",
+        worldName: "diffy-preview-viewport",
       });
       const { result } = await tab.cdp.send("Runtime.evaluate", {
         expression: "({ width: innerWidth, height: innerHeight })",
@@ -1160,7 +1160,7 @@ const make = Effect.gen(function* () {
   const unloadDesktopPage = async ({ page, cdp }: ServerTab) => {
     const unloaded = Promise.withResolvers<void>();
     const timeout = setTimeout(unloaded.resolve, PAGE_CLOSE_GRACE_MS);
-    const binding = `__aidePreviewUnloaded${NodeCrypto.randomUUID().replaceAll("-", "")}`;
+    const binding = `__diffyPreviewUnloaded${NodeCrypto.randomUUID().replaceAll("-", "")}`;
     const onBinding = ({ name }: { name: string }) => {
       if (name === binding) unloaded.resolve();
     };
@@ -2127,7 +2127,7 @@ const make = Effect.gen(function* () {
   const assertTabCapacity = (agentSessionId: string) => {
     if (atTabLimit(agentSessionId))
       throw new BrowserControlInterrupted({
-        message: `Too many server browser tabs are open (${AGENT_TAB_LIMIT} per agent session, ${SERVER_TAB_LIMIT} per server). Close one with aide_preview_close or reuse one from preview_status tabs.`,
+        message: `Too many server browser tabs are open (${AGENT_TAB_LIMIT} per agent session, ${SERVER_TAB_LIMIT} per server). Close one with diffy_preview_close or reuse one from preview_status tabs.`,
         reason: "tabLimit",
       });
   };
@@ -2703,7 +2703,7 @@ const make = Effect.gen(function* () {
         if (firstFrame) {
           await encoder.evaluate(
             ([data, width]) =>
-              (globalThis as unknown as EncoderWindow).__aideRecorder.frame(data, width),
+              (globalThis as unknown as EncoderWindow).__diffyRecorder.frame(data, width),
             firstFrame,
           );
         }
@@ -2731,7 +2731,7 @@ const make = Effect.gen(function* () {
             const accepted = await encoder
               .evaluate(
                 ([data, width]) =>
-                  (globalThis as unknown as EncoderWindow).__aideRecorder.frame(data, width),
+                  (globalThis as unknown as EncoderWindow).__diffyRecorder.frame(data, width),
                 [next.data, width] as const,
               )
               .catch(() => !encoderCrashed);
@@ -2868,7 +2868,7 @@ const make = Effect.gen(function* () {
             await recording.encoder
               .evaluate(
                 ([data, width]) =>
-                  (globalThis as unknown as EncoderWindow).__aideRecorder.frame(data, width),
+                  (globalThis as unknown as EncoderWindow).__diffyRecorder.frame(data, width),
                 finalFrame,
               )
               .catch(Function.constVoid);
@@ -2905,7 +2905,7 @@ const make = Effect.gen(function* () {
                 timeout: RECORDING_DOWNLOAD_TIMEOUT_MS,
               }),
               recording.encoder.evaluate(() =>
-                (globalThis as unknown as EncoderWindow).__aideRecorder.download(),
+                (globalThis as unknown as EncoderWindow).__diffyRecorder.download(),
               ),
             ]);
             await download.saveAs(stagedPath);
@@ -2921,7 +2921,7 @@ const make = Effect.gen(function* () {
           for (let index = 0; index < count; index += 1) {
             const chunk = await recording.encoder.evaluate(
               (chunkIndex) =>
-                (globalThis as unknown as EncoderWindow).__aideRecorder.chunk(chunkIndex),
+                (globalThis as unknown as EncoderWindow).__diffyRecorder.chunk(chunkIndex),
               index,
             );
             chunks.push(Buffer.from(chunk, "base64"));
@@ -2950,7 +2950,7 @@ const make = Effect.gen(function* () {
 
   const stopRecordingEncoder = async (recording: Recording, screencastStopped: boolean) => {
     const stopping = recording.encoder.evaluate(() =>
-      (globalThis as unknown as EncoderWindow).__aideRecorder.stop(),
+      (globalThis as unknown as EncoderWindow).__diffyRecorder.stop(),
     );
     if (screencastStopped) return stopping;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -3003,7 +3003,7 @@ const make = Effect.gen(function* () {
         return encoder
           ?.evaluate(
             ([px, py, click]) =>
-              (globalThis as unknown as EncoderWindow).__aideRecorder?.cursor(px, py, click),
+              (globalThis as unknown as EncoderWindow).__diffyRecorder?.cursor(px, py, click),
             [x, y, next === "click"] as const,
           )
           .catch(Function.constVoid);
@@ -3497,7 +3497,7 @@ const make = Effect.gen(function* () {
           throw new ServerBrowserPage.ServerBrowserOperationError({
             tag: "PreviewAutomationExecutionError",
             message:
-              "The desktop did not draw the page at the new size. Show or restore the aide window and try again.",
+              "The desktop did not draw the page at the new size. Show or restore the diffy window and try again.",
           });
         }
         // Only a read after the draw, with no page resize or load during it, measures this resize.
@@ -4504,7 +4504,7 @@ const make = Effect.gen(function* () {
     (yield* PreviewBrowserHost.sandboxBlocked)
   ) {
     yield* Effect.logWarning(
-      `This host blocks the sandbox aide's browser runs in, so browser tabs and HTML previews will not start. Run \`${setupCommand}\` once to allow it.`,
+      `This host blocks the sandbox diffy's browser runs in, so browser tabs and HTML previews will not start. Run \`${setupCommand}\` once to allow it.`,
     );
   }
 

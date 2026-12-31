@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const notebook = JSON.stringify({
   nbformat: 4,
@@ -27,9 +27,9 @@ const notebook = JSON.stringify({
 test(
   "A notebook preview shows saved display text without terminal title controls",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo", { "analysis.ipynb": notebook });
-    await aide.open();
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo", { "analysis.ipynb": notebook });
+    await diffy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
 
     await browser.keyboard.press("Control+p");

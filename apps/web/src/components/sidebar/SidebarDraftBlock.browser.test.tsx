@@ -1,5 +1,5 @@
-import { scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, MessageId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { scopeProjectRef, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { EnvironmentId, MessageId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { Profiler, type DragEvent as ReactDragEvent } from "react";
 import { expect, it, vi } from "vite-plus/test";
 

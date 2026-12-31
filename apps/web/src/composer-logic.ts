@@ -1,20 +1,20 @@
 import "./composer-markdown-math";
-import type { ClientSettings } from "@aide/contracts/settings";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import { composerRequiresModifier } from "@aide/client-runtime/composer-shortcut-context";
-import type { ComposerPathSearchTarget } from "@aide/client-runtime/state/threads";
+import type { ClientSettings } from "@diffy/contracts/settings";
+import type { AssistantCitation } from "@diffy/contracts/assistantCitations";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
+import { composerRequiresModifier } from "@diffy/client-runtime/composer-shortcut-context";
+import type { ComposerPathSearchTarget } from "@diffy/client-runtime/state/threads";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@aide/shared/assistantCitations";
-import type { ComposerContextReferenceOccurrence } from "@aide/shared/composerContextReferences";
-import { detectComposerTrigger, type ComposerTrigger } from "@aide/shared/composerTrigger";
+} from "@diffy/shared/assistantCitations";
+import type { ComposerContextReferenceOccurrence } from "@diffy/shared/composerContextReferences";
+import { detectComposerTrigger, type ComposerTrigger } from "@diffy/shared/composerTrigger";
 import {
   splitPromptIntoComposerSegments,
   type ComposerPromptSegment,
-} from "@aide/client-runtime/composer-editor/mentions";
+} from "@diffy/client-runtime/composer-editor/mentions";
 
 import {
   resolveShortcutCommand,
@@ -26,7 +26,7 @@ export {
   detectComposerTrigger,
   type ComposerTrigger,
   type ComposerTriggerKind,
-} from "@aide/shared/composerTrigger";
+} from "@diffy/shared/composerTrigger";
 export type ComposerSlashCommand = "model" | "secret" | "side" | "btw" | "clear" | "fork";
 export type ComposerSubmissionIntent = "foreground" | "background" | "next" | "alternate";
 
@@ -298,4 +298,4 @@ export function extendReplacementRangeForTrailingSpace(
   return text[rangeEnd] === " " ? rangeEnd + 1 : rangeEnd;
 }
 
-export { replaceTextRange } from "@aide/shared/composerTrigger";
+export { replaceTextRange } from "@diffy/shared/composerTrigger";

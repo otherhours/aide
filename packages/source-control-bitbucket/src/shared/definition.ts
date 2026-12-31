@@ -1,7 +1,7 @@
-import { TrimmedString } from "@aide/contracts/baseSchemas";
-import { makeProviderSettingsSchema } from "@aide/contracts/settings";
-import { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { TrimmedString } from "@diffy/contracts/baseSchemas";
+import { makeProviderSettingsSchema } from "@diffy/contracts/settings";
+import { SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {
@@ -14,8 +14,8 @@ import {
   parseCommitPath,
   repositoryUrlFromPagePath,
   projectChangeRequestHost,
-} from "@aide/source-control-core/shared/definition";
-import { parseUrl } from "@aide/shared/url";
+} from "@diffy/source-control-core/shared/definition";
+import { parseUrl } from "@diffy/shared/url";
 import { icon } from "./icon.ts";
 
 const safeShellArgument = /^[A-Za-z0-9._/@+=,-]+$/;
@@ -170,7 +170,7 @@ export const definition = defineSourceControl({
     headRepositoryNameWithOwner &&
     repositoryName.test(headRepositoryNameWithOwner) &&
     safeShellArgument.test(headBranch)
-      ? `git clone --single-branch --branch ${headBranch} https://bitbucket.org/${headRepositoryNameWithOwner}.git aide-pr-${number}`
+      ? `git clone --single-branch --branch ${headBranch} https://bitbucket.org/${headRepositoryNameWithOwner}.git diffy-pr-${number}`
       : null,
   authorProfileUrl: () => null,
   reviewSummaryRequired: () => false,

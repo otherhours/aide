@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { assert, it } from "@effect/vitest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

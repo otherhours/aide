@@ -1,7 +1,7 @@
 import { useMessages } from "gt-react";
 import { useLayoutEffect } from "react";
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { ToolCallVisibility } from "@aide/contracts/settings";
+import type { RunId } from "@diffy/contracts/baseSchemas";
+import type { ToolCallVisibility } from "@diffy/contracts/settings";
 import type { TimelineEntry } from "../../session-logic";
 import {
   timelineTurnFoldRunIdsByEntryId,
@@ -44,7 +44,7 @@ export function useThreadFindPositionReader({
 }) {
   const m = useMessages();
   // Layout effect so a find opened right after a thread switch reads this viewport.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- attaches the timeline viewport's position reader to the thread find registry
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- attaches the timeline viewport's position reader to the thread find registry
   useLayoutEffect(() => {
     if (!timelineViewportElement) return;
     const read: ThreadFindPositionReader = (query) => {

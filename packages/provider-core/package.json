@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-core",
+  "name": "@diffy/provider-core",
   "private": true,
   "type": "module",
   "exports": {
@@ -55,8 +55,8 @@
     "./server/usageLimits": "./src/server/usageLimits.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

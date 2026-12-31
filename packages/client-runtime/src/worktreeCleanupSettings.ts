@@ -1,11 +1,11 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
 import type {
   ServerSettings,
   ServerSettingsPatch,
   WorktreeCleanup,
   WorktreeCleanupRules,
-} from "@aide/contracts/settings";
-import { resolveWorktreeCleanup } from "@aide/shared/projectSettings";
+} from "@diffy/contracts/settings";
+import { resolveWorktreeCleanup } from "@diffy/shared/projectSettings";
 import { msg } from "gt-i18n";
 
 /** What cleanup leaves alone. */

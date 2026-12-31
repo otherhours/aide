@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as FileSystem from "effect/FileSystem";
 
-import { trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
+import { trimAsciiWhitespace } from "@diffy/contracts/baseSchemas";
 import {
   GitManagerError,
   GitCommandError,
@@ -27,8 +27,8 @@ import {
   type VcsStatusLocalResult,
   type VcsStatusRemoteResult,
   type VcsStatusResult,
-} from "@aide/contracts/git";
-import type { VcsError } from "@aide/contracts/vcs";
+} from "@diffy/contracts/git";
+import type { VcsError } from "@diffy/contracts/vcs";
 
 import * as GitManager from "./GitManager.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
@@ -176,7 +176,7 @@ export class GitWorkflowService extends Context.Service<
       readonly newBranch: string;
     }) => Effect.Effect<{ readonly branch: string }, GitManagerServiceError>;
   }
->()("aide/git/GitWorkflowService") {}
+>()("diffy/git/GitWorkflowService") {}
 
 function nonRepositoryLocalStatus(): VcsStatusLocalResult {
   return {

@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { Fragment, useRef, useState, type ReactNode, type RefObject } from "react";
@@ -7,8 +7,8 @@ import type { MessageResolver } from "../../i18n/messages";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthSettingsWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type {
   DevicePlatform,
   DevicePlatformAvailability,
@@ -16,9 +16,9 @@ import type {
   EasDeviceHostConfig,
   SimlockDeviceHostConfig,
   SshDeviceHostConfig,
-} from "@aide/contracts/device";
-import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
-import type { ServerSettingsPatch } from "@aide/contracts/settings";
+} from "@diffy/contracts/device";
+import { isManagedSettingPath } from "@diffy/contracts/managedPolicy";
+import type { ServerSettingsPatch } from "@diffy/contracts/settings";
 import { ChevronDownIcon, MoreVertical, PlusIcon } from "lucide-react";
 
 import { cn, randomUUID } from "../../lib/utils";

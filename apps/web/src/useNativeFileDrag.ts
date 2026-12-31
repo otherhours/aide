@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { splitFilePathPosition } from "@aide/shared/fileLinks";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { splitFilePathPosition } from "@diffy/shared/fileLinks";
 import { isMacPlatform, isWindowsPlatform } from "./lib/utils";
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { useMessages, msg } from "gt-react";
 import type { DragEvent } from "react";
 

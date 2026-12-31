@@ -9,16 +9,16 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { OrchestrationMessageContext } from "@aide/contracts/composerContext";
-import { TextGenerationError } from "@aide/contracts/git";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/baseSchemas";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
+import type { OrchestrationMessageContext } from "@diffy/contracts/composerContext";
+import { TextGenerationError } from "@diffy/contracts/git";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   formatComposerContextHref,
   threadContextRecord,
-} from "@aide/shared/composerContextReferences";
-import { hostedThreadLink } from "@aide/shared/threadLinks";
+} from "@diffy/shared/composerContextReferences";
+import { hostedThreadLink } from "@diffy/shared/threadLinks";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -44,7 +44,7 @@ import {
   runEvent,
 } from "../../testkit/PersistenceFixtures.ts";
 import { placeholderThreadTitle } from "./placeholderThreadTitle.ts";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import { CodexProviderCapabilities } from "./Adapters/CodexAdapterSupport.ts";
 
 const projectId = ProjectId.make("project:title-regeneration");

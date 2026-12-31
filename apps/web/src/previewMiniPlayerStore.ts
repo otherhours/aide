@@ -1,7 +1,7 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { DevicePlatform } from "@aide/contracts/device";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey, scopeThreadRef } from "@diffy/client-runtime/environment";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { DevicePlatform } from "@diffy/contracts/device";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import { create } from "zustand";
 
 export interface PreviewMiniPlayerPosition {

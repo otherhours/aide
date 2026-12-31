@@ -1,4 +1,4 @@
-import { worstHostPressureLevel } from "@aide/contracts/resourceTelemetry";
+import { worstHostPressureLevel } from "@diffy/contracts/resourceTelemetry";
 import {
   applyServerProviderCheckStamps,
   applyServerProviderDeltas,
@@ -7,9 +7,9 @@ import {
   expandProviderModelCapabilities,
   type ServerConfig,
   type ServerConfigStreamEvent,
-} from "@aide/contracts/server";
-import { applyServerSettingsWirePatch } from "@aide/contracts/settings";
-import { mergeWithDefaultKeybindings } from "@aide/shared/keybindings";
+} from "@diffy/contracts/server";
+import { applyServerSettingsWirePatch } from "@diffy/contracts/settings";
+import { mergeWithDefaultKeybindings } from "@diffy/shared/keybindings";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 

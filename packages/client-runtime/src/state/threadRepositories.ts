@@ -1,21 +1,21 @@
 import { mSource, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { CheckpointScopeId, RunId } from "@aide/contracts/baseSchemas";
-import type { ThreadTurnRepositoryDiff } from "@aide/contracts/checkpointDiff";
-import type { VcsStatusResult } from "@aide/contracts/git";
+import type { CheckpointScopeId, RunId } from "@diffy/contracts/baseSchemas";
+import type { ThreadTurnRepositoryDiff } from "@diffy/contracts/checkpointDiff";
+import type { VcsStatusResult } from "@diffy/contracts/git";
 import {
   repositoryRewindCheckpoint,
   type OrchestrationV2Checkpoint,
   type OrchestrationV2CheckpointFileTotals,
   type OrchestrationV2CheckpointScope,
   type OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   type TaskFolder,
   type WorkspaceFolder,
-} from "@aide/contracts/workspaceFolders";
-import { fileBasename, isAbsolutePath } from "@aide/shared/path";
+} from "@diffy/contracts/workspaceFolders";
+import { fileBasename, isAbsolutePath } from "@diffy/shared/path";
 
 type ChangedFiles = OrchestrationV2Checkpoint["files"];
 

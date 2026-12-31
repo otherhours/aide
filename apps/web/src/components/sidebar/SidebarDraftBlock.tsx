@@ -1,6 +1,6 @@
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ContextMenuSource } from "@aide/contracts/ipc";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ContextMenuSource } from "@diffy/contracts/ipc";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 import { SquarePenIcon, XIcon } from "lucide-react";
@@ -11,7 +11,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
 import { useShallow } from "zustand/react/shallow";
 import { composerDraftPreview } from "~/lib/terminalContext";
 import { cn } from "~/lib/utils";

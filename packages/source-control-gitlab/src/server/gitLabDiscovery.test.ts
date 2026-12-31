@@ -1,14 +1,14 @@
 import {
   parseGitRemoteHost,
   unknownRemoteProvider,
-} from "@aide/source-control-core/shared/definition";
+} from "@diffy/source-control-core/shared/definition";
 import {
   probeSourceControlProvider,
   refineUnknownRemoteProvider,
-} from "@aide/source-control-core/server/discovery";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
-import { processOutput } from "@aide/source-control-testing/TestSourceControlHost";
+} from "@diffy/source-control-core/server/discovery";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@diffy/shared/shell";
+import { processOutput } from "@diffy/source-control-testing/TestSourceControlHost";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

@@ -1,4 +1,4 @@
-import type { VcsBranchStatus } from "@aide/contracts/git";
+import type { VcsBranchStatus } from "@diffy/contracts/git";
 
 /**
  * The branch a checkout is on, from its live VCS status: `null` on a detached HEAD.

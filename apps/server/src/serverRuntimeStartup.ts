@@ -1,17 +1,17 @@
-import { CommandId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_MODEL } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { Project } from "@aide/contracts/project";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@aide/contracts/providerPolicy";
-import { sendingTelemetryTier } from "@aide/contracts/server";
+import { CommandId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_MODEL } from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { Project } from "@diffy/contracts/project";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@diffy/contracts/providerPolicy";
+import { sendingTelemetryTier } from "@diffy/contracts/server";
 import {
   DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL,
   DEFAULT_SERVER_SETTINGS,
   resolveProviderInstanceEnabled,
-} from "@aide/contracts/settings";
-import { replaceHiddenModel } from "@aide/shared/listedModels";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@diffy/contracts/settings";
+import { replaceHiddenModel } from "@diffy/shared/listedModels";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Console from "effect/Console";
 import * as Clock from "effect/Clock";
@@ -89,7 +89,7 @@ export class ServerRuntimeStartup extends Context.Service<
       effect: Effect.Effect<A, E>,
     ) => Effect.Effect<A, E | ServerRuntimeStartupError>;
   }
->()("aide/serverRuntimeStartup") {}
+>()("diffy/serverRuntimeStartup") {}
 
 interface QueuedCommand {
   readonly run: Effect.Effect<void, never>;
@@ -434,7 +434,7 @@ const resolveAutoBootstrapWelcomeTargets = Effect.gen(function* () {
 
 /** Prints the one-time admin pairing URL to stdout only; logger records reach trace files and collectors. */
 export const announceStartupPairingUrl = (pairingUrl: string) =>
-  Effect.logInfo("Authentication required. Open aide using the pairing URL.").pipe(
+  Effect.logInfo("Authentication required. Open diffy using the pairing URL.").pipe(
     Effect.andThen(Console.log(`  pairingUrl: ${pairingUrl}`)),
   );
 

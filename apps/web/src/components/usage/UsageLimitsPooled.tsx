@@ -12,10 +12,10 @@ import {
   remainingPercent,
   usageLimitDisplayPercent,
   type ResetCreditChoice,
-} from "@aide/shared/usageLimits";
+} from "@diffy/shared/usageLimits";
 import { T, Var, useGT, useMessages, plural, part } from "gt-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { normalizeProviderAccentColor } from "@aide/client-runtime/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@diffy/client-runtime/state/provider-instance-display";
 import { AlertTriangleIcon, ExternalLinkIcon, InfoIcon, TicketIcon } from "lucide-react";
 import {
   createContext,
@@ -52,7 +52,7 @@ import {
   formatDuration,
   formatResetsIn,
   resetCreditChoices,
-} from "@aide/shared/usageLimitsCopy";
+} from "@diffy/shared/usageLimitsCopy";
 
 export function accountInitials(email: string): string {
   const [local = "", domain = ""] = email.split("@");
@@ -316,7 +316,7 @@ function ActiveSegmentPopover({
   // The trigger is gone, so the popup has nothing to anchor to: an exit transition would
   // slide it to the viewport origin. Unmount it outright, which also clears Base UI's
   // active-trigger bookkeeping so the segment can open again when it comes back.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- closes the popover handle and unmounts the Base UI popup before paint when its trigger is gone
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- closes the popover handle and unmounts the Base UI popup before paint when its trigger is gone
   useLayoutEffect(() => {
     if (available) return;
     handle.close();
@@ -747,7 +747,7 @@ type ExternalUsageLink = ReturnType<typeof collectExternalUsageLinks>[number];
 function ExternalUsageMessage({ link }: { readonly link: ExternalUsageLink }) {
   return link.url === CHATGPT_USAGE_URL ? (
     <T>
-      aide cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex
+      diffy cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex
       CLI subscription login to see limits here.
     </T>
   ) : (

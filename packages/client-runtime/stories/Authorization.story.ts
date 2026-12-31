@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { AuthAccessTokenType } from "@aide/contracts/auth";
+import { AuthAccessTokenType } from "@diffy/contracts/auth";
 import type * as Duration from "effect/Duration";
 import * as Base64Url from "effect/encoding/Base64Url";
 
@@ -449,7 +449,7 @@ describe("Spec: Authorization, DPoP Renewal, and Relay Auth", () => {
         );
         expect(requests[exchange - 1]).toMatchObject({
           method: "GET",
-          url: `${lanEndpoint.httpBaseUrl}/.well-known/aide/environment`,
+          url: `${lanEndpoint.httpBaseUrl}/.well-known/diffy/environment`,
           cache: "no-store",
         });
         const cached = state.storage.dpopTokens.get(lanBox.environmentId);

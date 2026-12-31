@@ -1,6 +1,6 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { SnapShotSource } from "@aide/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import type { SnapShotSource } from "@diffy/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 
 import type { DraftId } from "../composerDraftStore";
 import { getDesktopSnapShotBridge } from "./desktopSnapShot";

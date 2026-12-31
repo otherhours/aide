@@ -1,10 +1,10 @@
 import { RegistryContext } from "@effect/atom-react";
-import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
-import { scopeProject, scopeThreadShell } from "@aide/client-runtime/state/models";
-import { EnvironmentId, ProjectId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { compileResolvedKeybindingsConfig } from "@aide/shared/keybindings";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { scopeProject, scopeThreadShell } from "@diffy/client-runtime/state/models";
+import { EnvironmentId, ProjectId, RunId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@diffy/contracts/environment";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { compileResolvedKeybindingsConfig } from "@diffy/shared/keybindings";
 import {
   createMemoryHistory,
   createRootRoute,

@@ -3,14 +3,14 @@ import {
   AuthRelayWriteScope,
   AuthAdministrativeClientScopes,
   AuthRelayConfigureScope,
-} from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
-import { ManagedRelay } from "@aide/client-runtime/relay";
+} from "@diffy/contracts/auth";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@diffy/contracts/environmentHttp";
+import { ManagedRelay } from "@diffy/client-runtime/relay";
 import {
   RelayEnvironmentLinkLimitExceededError,
   type RelayManagedEndpointProviderKind,
-} from "@aide/contracts/relay";
+} from "@diffy/contracts/relay";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useLayoutEffect } from "react";
@@ -99,7 +99,7 @@ vi.mock(import("./publicConfig"), async (original) => ({
 import {
   CloudEnvironmentLinkError,
   type CloudLinkDesiredState,
-} from "@aide/client-runtime/cloud-link";
+} from "@diffy/client-runtime/cloud-link";
 import { useCloudLinkController } from "./useCloudLinkController";
 
 const target = { environmentId: EnvironmentId.make("service") };

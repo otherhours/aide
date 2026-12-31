@@ -1,8 +1,8 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ComposerContextId } from "@aide/contracts/composerContext";
-import { formatComposerContextReference } from "@aide/shared/composerContextReferences";
-import { parseNewThreadLink } from "@aide/client-runtime/prompt-links";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ComposerContextId } from "@diffy/contracts/composerContext";
+import { formatComposerContextReference } from "@diffy/shared/composerContextReferences";
+import { parseNewThreadLink } from "@diffy/client-runtime/prompt-links";
 import { describe, expect, it } from "vite-plus/test";
 
 import { useComposerDraftStore } from "~/composerDraftStore";

@@ -1,14 +1,14 @@
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@aide/client-runtime/secret-request";
-import { hasFeatureFlag } from "@aide/client-runtime/state/server";
-import { getCloudSpeechKeys, setCloudSpeechKey } from "@aide/client-runtime/voice-input";
-import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
-import { READ_ALOUD_LABELS, type CloudSpeechSynthesisProvider } from "@aide/contracts/readAloud";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import { isSecretReference, type SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
-import { CloudSpeechApiKey, CLOUD_SPEECH_PROVIDER_NAMES } from "@aide/contracts/speech";
+} from "@diffy/client-runtime/secret-request";
+import { hasFeatureFlag } from "@diffy/client-runtime/state/server";
+import { getCloudSpeechKeys, setCloudSpeechKey } from "@diffy/client-runtime/voice-input";
+import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@diffy/contracts/auth";
+import { READ_ALOUD_LABELS, type CloudSpeechSynthesisProvider } from "@diffy/contracts/readAloud";
+import type { SecretProviderId } from "@diffy/contracts/secretReference";
+import { isSecretReference, type SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
+import { CloudSpeechApiKey, CLOUD_SPEECH_PROVIDER_NAMES } from "@diffy/contracts/speech";
 import { T, useGT, useMessages, Var } from "gt-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

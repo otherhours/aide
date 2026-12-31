@@ -1,4 +1,4 @@
-import { parseNewThreadLink } from "@aide/client-runtime/prompt-links";
+import { parseNewThreadLink } from "@diffy/client-runtime/prompt-links";
 import { createFileRoute } from "@tanstack/react-router";
 import { T, useMessages } from "gt-react";
 import { NewThreadLinkView } from "../components/promptLinks/NewThreadLinkView";

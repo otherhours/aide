@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
 
 import { isTerminalCloseShortcut, type ShortcutEventLike } from "../keybindings";
 

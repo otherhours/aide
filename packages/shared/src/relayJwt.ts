@@ -13,17 +13,17 @@ import * as Result from "effect/Result";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Schema from "effect/Schema";
 
-export const RELAY_LINK_PROOF_TYP = "aide-env-link+jwt";
-export const RELAY_MINT_REQUEST_TYP = "aide-cloud-mint+jwt";
-export const RELAY_HEALTH_REQUEST_TYP = "aide-cloud-health+jwt";
-export const RELAY_MINT_RESPONSE_TYP = "aide-env-mint+jwt";
-export const RELAY_HEALTH_RESPONSE_TYP = "aide-env-health+jwt";
-export const RELAY_ACTIVITY_PUBLISH_TYP = "aide-env-activity+jwt";
-export const RELAY_MANAGED_TUNNEL_RECOVERY_TYP = "aide-env-managed-tunnel-recovery+jwt";
-export const RELAY_HOOK_DELIVERY_TYP = "aide-relay-hook-delivery+jwt";
-export const RELAY_HOST_REQUEST_TYP = "aide-env-host-request+jwt";
-export const RELAY_HOOK_DELIVERY_HEADER = "x-aide-relay-delivery";
-const RELAY_KEY_MANIFEST_TYP = "aide-relay-key-manifest+jwt";
+export const RELAY_LINK_PROOF_TYP = "diffy-env-link+jwt";
+export const RELAY_MINT_REQUEST_TYP = "diffy-cloud-mint+jwt";
+export const RELAY_HEALTH_REQUEST_TYP = "diffy-cloud-health+jwt";
+export const RELAY_MINT_RESPONSE_TYP = "diffy-env-mint+jwt";
+export const RELAY_HEALTH_RESPONSE_TYP = "diffy-env-health+jwt";
+export const RELAY_ACTIVITY_PUBLISH_TYP = "diffy-env-activity+jwt";
+export const RELAY_MANAGED_TUNNEL_RECOVERY_TYP = "diffy-env-managed-tunnel-recovery+jwt";
+export const RELAY_HOOK_DELIVERY_TYP = "diffy-relay-hook-delivery+jwt";
+export const RELAY_HOST_REQUEST_TYP = "diffy-env-host-request+jwt";
+export const RELAY_HOOK_DELIVERY_HEADER = "x-diffy-relay-delivery";
+const RELAY_KEY_MANIFEST_TYP = "diffy-relay-key-manifest+jwt";
 
 export class RelayJwtError extends Schema.TaggedError<RelayJwtError>()("RelayJwtError", {
   operation: Schema.Literals(["sign", "verify", "decode"]),

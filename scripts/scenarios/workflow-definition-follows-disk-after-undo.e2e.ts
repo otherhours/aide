@@ -3,32 +3,32 @@ import { afterEach, expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
-const FILE = `${AIDE_HOME}/workflows/notes.ts`;
+const FILE = `${DIFFY_HOME}/workflows/notes.ts`;
 let workflowsEnabled: boolean | undefined;
 afterEach(({ app }) =>
   runPromise(
     Effect.gen(function* () {
       yield* (yield* FileSystem.FileSystem).remove(FILE, { force: true });
       if (workflowsEnabled === undefined) return;
-      const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+      const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
       yield* client["server.updateSettings"]({ patch: { workflowsEnabled } });
       workflowsEnabled = undefined;
     }).pipe(Effect.scoped),
   ),
 );
 const definition = (comment: string) => `// ${comment}
-export default aide.workflow("notes", { version: 1, payload: Schema.Struct({}) },
+export default diffy.workflow("notes", { version: 1, payload: Schema.Struct({}) },
   Effect.fn(function* () { return "Done"; }));
 `;
 
 test(
   "Undoing all edits shows the current workflow definition from disk",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo");
     const write = (comment: string) =>
       runPromise(
         Effect.flatMap(FileSystem.FileSystem, (fs) =>
@@ -37,18 +37,18 @@ test(
       );
     await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) =>
-        fs.makeDirectory(`${AIDE_HOME}/workflows`, { recursive: true }),
+        fs.makeDirectory(`${DIFFY_HOME}/workflows`, { recursive: true }),
       ),
     );
     await write("Original notes");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
         workflowsEnabled = (yield* client["server.getSettings"]({})).workflowsEnabled;
         yield* client["server.updateSettings"]({ patch: { workflowsEnabled: true } });
       }).pipe(Effect.scoped),
     );
-    await aide.open("/workflows?definitions=true&file=notes.ts");
+    await diffy.open("/workflows?definitions=true&file=notes.ts");
     await screen.getByRole("button", "Save", { exact: true }).waitFor();
     const focusEditor = () =>
       browser.evaluate(() => {

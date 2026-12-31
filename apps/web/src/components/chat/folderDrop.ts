@@ -1,8 +1,8 @@
-import type { PreparedConnection } from "@aide/client-runtime/connection";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aide/contracts/ipc";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ProviderRuntimeModeLimit } from "@aide/contracts/server";
+import type { PreparedConnection } from "@diffy/client-runtime/connection";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@diffy/contracts/ipc";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimit } from "@diffy/contracts/server";
 
 import { desktopLocalBackendId, isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isLoopbackHostname } from "~/environments/primary/target";

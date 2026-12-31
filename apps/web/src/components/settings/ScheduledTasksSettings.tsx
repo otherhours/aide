@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { managedCapabilityDenial } from "@diffy/client-runtime/contract-labels";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionStatusTitle } from "@aide/client-runtime/connection";
-import { isServerConfigPending } from "@aide/client-runtime/state/shared-settings";
-import { scheduledTaskDestinationRows } from "@aide/client-runtime/scheduled-task-destination";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import { connectionStatusTitle } from "@diffy/client-runtime/connection";
+import { isServerConfigPending } from "@diffy/client-runtime/state/shared-settings";
+import { scheduledTaskDestinationRows } from "@diffy/client-runtime/scheduled-task-destination";
+import type { EnvironmentThreadShell } from "@diffy/client-runtime/state/shell";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
   AlarmClockIcon,
@@ -25,20 +25,20 @@ import {
   Trash2Icon,
 } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
 import {
   type EnvironmentId,
   type ProjectId,
   type ScheduledTaskId,
   type ThreadId,
   trimAsciiWhitespace,
-} from "@aide/contracts/baseSchemas";
-import { clampManagedRuntimeMode } from "@aide/contracts/managedPolicy";
+} from "@diffy/contracts/baseSchemas";
+import { clampManagedRuntimeMode } from "@diffy/contracts/managedPolicy";
 import type {
   OrchestrationV2ThreadLaunchWorkspaceStrategy,
   OrchestrationV2ThreadReference,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   type ScheduledTask,
   type ScheduledTaskThreadMode,
@@ -50,8 +50,8 @@ import {
   MIN_SCHEDULED_TASK_INTERVAL_MS,
   reportedScheduledRunStatus,
   scheduledTaskThreadMode,
-} from "@aide/contracts/scheduledTask";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+} from "@diffy/contracts/scheduledTask";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
 import {
   DEFAULT_WEBHOOK_PROMPT,
   emptyWebhookFilterDraft,
@@ -61,28 +61,28 @@ import {
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
   cannotInheritWebhookSettings,
-} from "@aide/client-runtime/scheduled-task-webhook";
+} from "@diffy/client-runtime/scheduled-task-webhook";
 import {
   nextLocalHour,
   scheduledRunAtDraft,
   scheduleTimeZoneLabel,
-} from "@aide/client-runtime/scheduled-task-time-zone";
-import { scheduledTaskDefaultModel } from "@aide/client-runtime/scheduled-task-model";
+} from "@diffy/client-runtime/scheduled-task-time-zone";
+import { scheduledTaskDefaultModel } from "@diffy/client-runtime/scheduled-task-model";
 import {
   SCHEDULED_TASK_TEMPLATES,
   scheduledTaskGateScriptExample,
   type ScheduledTaskTemplate,
-} from "@aide/client-runtime/scheduled-task-templates";
-import { scheduledTaskWorktreeBaseRef } from "@aide/client-runtime/scheduled-task-worktree";
+} from "@diffy/client-runtime/scheduled-task-templates";
+import { scheduledTaskWorktreeBaseRef } from "@diffy/client-runtime/scheduled-task-worktree";
 import {
   SCHEDULED_TASK_SEND_MODE_COPY,
   SCHEDULED_TASK_SEND_MODES,
-} from "@aide/client-runtime/scheduled-task-send-mode";
+} from "@diffy/client-runtime/scheduled-task-send-mode";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import {
   getMessages,
   msg,
@@ -101,7 +101,7 @@ import { getCustomModelOptionsByInstance, selectsPlanAgent } from "../../modelSe
 import { providerInstanceEntriesFor } from "../../providerInstances";
 import { usePrimaryCloudLinkState } from "../../cloud/cloudLinkState";
 import { requestConfirmDialog } from "../../confirmDialog";
-import { webhookAddress } from "@aide/client-runtime/webhook-address";
+import { webhookAddress } from "@diffy/client-runtime/webhook-address";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { ScheduledRelativeLabel } from "./ScheduledRelativeLabel";
@@ -120,8 +120,8 @@ import { buildThreadRouteParams } from "../../threadRoutes";
 import { linkedThreadRouteParams } from "../../linkedThreadSurface";
 import { useLinkedThreadOpen } from "../../state/linkedThreadView";
 import { useThreadTitle } from "../../state/threadTitles";
-import { threadReferenceRef } from "@aide/client-runtime/thread-origin";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { threadReferenceRef } from "@diffy/client-runtime/thread-origin";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
 import { usePaginatedBranches, useThreadSearch } from "../../state/queries";
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../state/query";
@@ -132,7 +132,7 @@ import { WorktreeBaseBranchPicker } from "../WorktreeBaseBranchPicker";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { PageEmptyState, PageEmptyTile, PageEmptyTiles } from "../PageEmptyState";
 import { ConnectionStatusDot, connectionPhaseDotClassName } from "../ConnectionStatusDot";
-import { resolvePastedPath } from "@aide/shared/path";
+import { resolvePastedPath } from "@diffy/shared/path";
 import { markdownProseDirection, textDirection } from "~/textDirection";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { ManagedNotice } from "../ManagedPolicy";
@@ -165,7 +165,7 @@ import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyMedia } from "..
 import { Skeleton } from "../ui/skeleton";
 import { ProviderModelPicker } from "../chat/ProviderModelPicker";
 import { TraitsPicker } from "../chat/TraitsPicker";
-import { createModelSelection } from "@aide/shared/model";
+import { createModelSelection } from "@diffy/shared/model";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import {
@@ -366,7 +366,7 @@ function WebhookFiltersField({
               <div className="grid min-w-0 flex-1 grid-cols-1">
                 <Input
                   aria-label={gt`Filter ${{ number: index + 1 }} value`}
-                  // oxlint-disable-next-line aide/no-untranslated-copy -- webhook action values, matched literally
+                  // oxlint-disable-next-line diffy/no-untranslated-copy -- webhook action values, matched literally
                   placeholder={filter.op === "in" ? "opened, reopened" : "opened"}
                   value={filter.value}
                   onChange={(event) => update(index, { value: event.target.value })}
@@ -1897,7 +1897,7 @@ function ScheduledTaskEditorForm({
     if (schedule.type === "once" && !offersOnce) {
       reportFailure(
         gt`Once is not available here`,
-        gt`This environment runs an older aide. Update it to schedule a one-time task, or pick another schedule.`,
+        gt`This environment runs an older diffy. Update it to schedule a one-time task, or pick another schedule.`,
       );
       return;
     }

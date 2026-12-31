@@ -5,8 +5,8 @@ import * as NodePath from "node:path";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
 import * as FileSystem from "effect/FileSystem";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@diffy/shared/shell";
 import * as Effect from "effect/Effect";
 
 import {

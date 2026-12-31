@@ -5,11 +5,11 @@ import {
   AuthProvidersManageScope,
   AuthTerminalOperateScope,
   type AuthSessionState,
-} from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderAuthState, ProviderInstallState } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/auth";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ProviderAuthState, ProviderInstallState } from "@diffy/contracts/providerSetup";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -41,7 +41,7 @@ const state = vi.hoisted(() => ({
   openExternal: vi.fn(),
 }));
 
-vi.mock(import("@aide/client-runtime/state/session"), async (original) => {
+vi.mock(import("@diffy/client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -247,7 +247,7 @@ function setup(
       policy: "remote-reachable",
       bootstrapMethods: ["one-time-token"],
       sessionMethods: ["bearer-access-token"],
-      sessionCookieName: "aide_session",
+      sessionCookieName: "diffy_session",
     },
   };
   state.session = Atom.make<SessionResult>(AsyncResult.success(session)).pipe(Atom.keepAlive);

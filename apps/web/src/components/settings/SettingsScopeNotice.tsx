@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { ChevronRightIcon, LayersIcon } from "lucide-react";

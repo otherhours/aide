@@ -2,8 +2,8 @@ import {
   AuthAccessWriteScope,
   AuthRevokePairingLinkInput,
   AuthStandardClientScopes,
-} from "@aide/contracts/auth";
-import { AuthSessionId } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/auth";
+import { AuthSessionId } from "@diffy/contracts/baseSchemas";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

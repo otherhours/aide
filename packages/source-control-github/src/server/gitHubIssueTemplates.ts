@@ -3,9 +3,9 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";
 import { parse as parseYaml } from "yaml";
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind, type IssueTemplate } from "@aide/contracts/issue";
-import { IssueTrackerError } from "@aide/source-control-core/server/IssueTracker";
+import { TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
+import { IssueTrackerKind, type IssueTemplate } from "@diffy/contracts/issue";
+import { IssueTrackerError } from "@diffy/source-control-core/server/IssueTracker";
 
 import type * as Issues from "./issues.graphql.ts";
 import { toIssueTemplates } from "./gitHubIssueJson.ts";

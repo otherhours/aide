@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderRuntimeModeLimit } from "@aide/contracts/server";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ProviderRuntimeModeLimit } from "@diffy/contracts/server";
 import { createContext } from "react";
 
 import { useEnvironmentQuery } from "./query";

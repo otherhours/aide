@@ -2,14 +2,14 @@
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, test, WEB } from "./aide.ts";
+import { makeState, test, WEB } from "./diffy.ts";
 
 test(
   "A thread dropped from an unlinked environment stays ahead of a file attached while it loads",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const target = await aide.thread({
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const target = await diffy.thread({
       project,
       title: "Target work",
       messages: ["Target prompt"],
@@ -23,7 +23,7 @@ test(
         title: "Remote notes",
         messages: ["Remote prompt"],
       });
-      await aide.open("/settings/connections");
+      await diffy.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");
@@ -43,7 +43,7 @@ test(
         }
         await route.continue();
       });
-      await aide.open(target);
+      await diffy.open(target);
       await screen.getByText("Target prompt", { exact: true }).waitFor();
       const row = browser.locator("[data-sidebar-row]").filter({ hasText: "Remote notes" });
       await row.waitFor();

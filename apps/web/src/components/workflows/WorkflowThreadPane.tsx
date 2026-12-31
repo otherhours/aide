@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { useEffect, useEffectEvent } from "react";
@@ -84,7 +84,7 @@ function ConnectedWorkflowThreadPane({ threadRef }: { readonly threadRef: Scoped
   // So does the side panel: a subagent or folder opened in it would stay out of sight here.
   const showPanel = useEffectEvent(openFull);
   const { environmentId, threadId } = threadRef;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- registers this thread's page with the panel store while the run shows the thread
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- registers this thread's page with the panel store while the run shows the thread
   useEffect(() => {
     // A popped-out thread shows its own panel.
     if (poppedOut) return;

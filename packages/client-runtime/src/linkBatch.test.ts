@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { PeerLinkError } from "@aide/contracts/peerLink";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { PeerLinkError } from "@diffy/contracts/peerLink";
 import * as Result from "effect/Result";
 import { describe, expect, it } from "vite-plus/test";
 

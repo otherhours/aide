@@ -1,4 +1,4 @@
-import type { EnvironmentContextRecord } from "@aide/contracts/composerContext";
+import type { EnvironmentContextRecord } from "@diffy/contracts/composerContext";
 
 import { useGT } from "gt-react";
 
@@ -32,7 +32,7 @@ export function EnvironmentContextChip(props: {
           <ContextChipLabel>{label}</ContextChipLabel>
         </ContextChip>
       }
-      label={knownLabel !== null ? gt`aide environment` : gt`Machine not in this app`}
+      label={knownLabel !== null ? gt`diffy environment` : gt`Machine not in this app`}
     />
   );
 }

@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PullRequestArtifactsInput, PullRequestRef } from "@aide/contracts/pullRequest";
-import { pullRequestArtifactDocument } from "@aide/shared/pullRequestArtifact";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PullRequestArtifactsInput, PullRequestRef } from "@diffy/contracts/pullRequest";
+import { pullRequestArtifactDocument } from "@diffy/shared/pullRequestArtifact";
 import { T, useGT } from "gt-react";
 import {
   ChevronRightIcon,

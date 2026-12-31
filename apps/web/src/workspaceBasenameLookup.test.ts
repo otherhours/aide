@@ -1,4 +1,4 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -13,7 +13,7 @@ import {
   pickProjectLinkMatch,
   pickWorkspaceBasenameMatch,
   pickWorkspaceLinkMatch,
-} from "@aide/client-runtime/workspace-basename-lookup";
+} from "@diffy/client-runtime/workspace-basename-lookup";
 
 describe("pickWorkspaceBasenameMatch", () => {
   const entries = [

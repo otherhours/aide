@@ -1,5 +1,5 @@
 {
-  "name": "@aide/ssh",
+  "name": "@diffy/ssh",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,8 +10,8 @@
     "./tunnel": "./src/tunnel.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

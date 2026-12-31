@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Escape reports the sidebar drag canceled before the mouse is released",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
-    await aide.open("/settings/appearance");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo");
+    await diffy.open("/settings/appearance");
     await screen.getByRole("button", "Customize", { exact: true }).tap();
     const dialog = screen.getByRole("dialog", "Sidebar thread rows");
     await dialog.getByRole("button", "Move Thread title", { exact: true }).waitFor();

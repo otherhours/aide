@@ -1,5 +1,5 @@
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -11,8 +11,8 @@ import {
   AuthClientMetadataDeviceType,
   AuthEnvironmentScopes,
   ServerAuthSessionMethod,
-} from "@aide/contracts/auth";
-import { AuthSessionId } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/auth";
+import { AuthSessionId } from "@diffy/contracts/baseSchemas";
 
 import {
   type AuthSessionRepositoryError,
@@ -147,7 +147,7 @@ export class AuthSessionRepository extends Context.Service<
       input: RevokeAuthSessionsByProofKeyInput,
     ) => Effect.Effect<ReadonlyArray<AuthSessionId>, AuthSessionRepositoryError>;
   }
->()("aide/persistence/AuthSessions/AuthSessionRepository") {}
+>()("diffy/persistence/AuthSessions/AuthSessionRepository") {}
 
 const AuthSessionDbRow = Schema.Struct({
   sessionId: AuthSessionId,

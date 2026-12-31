@@ -12,12 +12,12 @@ import {
   DESKTOP_APP_ACTIVATION_PROTOCOL_VERSION,
   DesktopAppActivationRequest,
   type DesktopAppActivationResponse,
-} from "@aide/contracts/desktopAppActivation";
+} from "@diffy/contracts/desktopAppActivation";
 import {
   MACOS_SOCKET_RECLAIM_INTERVAL_MS,
   resolveDesktopAppControlAddress,
-} from "@aide/shared/desktopAppControl";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@diffy/shared/desktopAppControl";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -167,7 +167,7 @@ export async function startDesktopAppControlServer(input: {
       activeRequestId = parsed.requestId;
       void input.handle(parsed).then(finish, () => {
         finish(
-          invalidResponse(parsed.requestId, "aide could not process the desktop app request."),
+          invalidResponse(parsed.requestId, "diffy could not process the desktop app request."),
         );
       });
     });
@@ -311,7 +311,7 @@ export class DesktopAppActivation extends Context.Service<
     readonly setRendererReady: (ready: boolean) => Effect.Effect<void>;
     readonly complete: (response: DesktopAppActivationResponse) => Effect.Effect<void>;
   }
->()("@aide/desktop/app/DesktopAppActivation") {}
+>()("@diffy/desktop/app/DesktopAppActivation") {}
 
 const { logWarning } = makeComponentLogger("desktop-app-activation");
 

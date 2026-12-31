@@ -1,5 +1,5 @@
-import { pushHooksApprovalRows } from "@aide/client-runtime/state/thread-requests";
-import type { ProviderApprovalPushHooks } from "@aide/contracts/providerPolicy";
+import { pushHooksApprovalRows } from "@diffy/client-runtime/state/thread-requests";
+import type { ProviderApprovalPushHooks } from "@diffy/contracts/providerPolicy";
 import { useMessages } from "gt-react";
 
 /** The branch and hooks a push hooks approval names, under its question. */

@@ -1,5 +1,5 @@
-import type { DeviceSummary } from "@aide/contracts/device";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import type { DeviceSummary } from "@diffy/contracts/device";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";

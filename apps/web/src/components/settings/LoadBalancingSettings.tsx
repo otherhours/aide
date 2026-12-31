@@ -1,4 +1,4 @@
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

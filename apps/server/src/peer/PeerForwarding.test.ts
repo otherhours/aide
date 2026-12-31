@@ -2,7 +2,7 @@ import * as DocumentText from "../provider/DocumentText.ts";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
+import type { AuthMcpClientAccess } from "@diffy/contracts/auth";
 import {
   EnvironmentId,
   EventId,
@@ -12,17 +12,17 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { managedPolicyDeniedMessage } from "@aide/contracts/managedPolicy";
+} from "@diffy/contracts/baseSchemas";
+import { managedPolicyDeniedMessage } from "@diffy/contracts/managedPolicy";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2Run,
-} from "@aide/contracts/orchestrationV2";
-import { OrchestratorMcpThreadListItem } from "@aide/contracts/orchestratorMcp";
-import { Project } from "@aide/contracts/project";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { SourceControlCloneRepositoryInput } from "@aide/contracts/sourceControl";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+} from "@diffy/contracts/orchestrationV2";
+import { OrchestratorMcpThreadListItem } from "@diffy/contracts/orchestratorMcp";
+import { Project } from "@diffy/contracts/project";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { SourceControlCloneRepositoryInput } from "@diffy/contracts/sourceControl";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
 import { expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -150,7 +150,7 @@ const wrapBoxThreads = (seen: Ref.Ref<Seen>, linkSession: Ref.Ref<string>) =>
           : Ref.get(linkSession).pipe(
               Effect.map((sessionId) => ({
                 ...thread,
-                linkOrigin: { sessionId, label: "aide · Laptop" },
+                linkOrigin: { sessionId, label: "diffy · Laptop" },
               })),
             );
       return ThreadManagement.ThreadManagementService.of({
@@ -374,7 +374,7 @@ const wrapBoxProjects = (seen: Ref.Ref<Seen>) =>
             })).pipe(
               Effect.as({
                 cwd: input.destinationPath,
-                remoteUrl: "https://github.com/otherhours/aide.git",
+                remoteUrl: "https://github.com/otherhours/diffy.git",
                 repository: null,
               }),
             ),
@@ -399,8 +399,8 @@ const seedBoxState = Layer.effectDiscard(
       type: "project.created",
       payload: {
         projectId: boxProject,
-        title: "aide",
-        workspaceRoot: "/box/aide",
+        title: "diffy",
+        workspaceRoot: "/box/diffy",
         defaultModelSelection: null,
         scripts: [],
         createdAt: "2026-10-18T00:00:00.000Z",
@@ -451,7 +451,7 @@ const layerNamedProjectsRoot = Layer.effect(
 const serveBox = (seen: Ref.Ref<Seen>, linkSession: Ref.Ref<string>) =>
   Effect.gen(function* () {
     const layerConfig = ServerConfig.layerTest(process.cwd(), {
-      prefix: "aide-peer-forwarding-box-",
+      prefix: "diffy-peer-forwarding-box-",
     }).pipe(Layer.provide(NodeServices.layer));
     const layerBoxSecrets = ServerSecretStore.layer.pipe(
       Layer.provideMerge(layerConfig),
@@ -520,7 +520,7 @@ const seedLaptopThreads = Layer.effectDiscard(
           runtimeMode: "full-access",
         }),
         // Work another environment's link started on this laptop.
-        linkOrigin: { sessionId: "session:desk", label: "aide · Desk" },
+        linkOrigin: { sessionId: "session:desk", label: "diffy · Desk" },
       },
     ];
     yield* eventSink.write({
@@ -571,7 +571,7 @@ const makeLaptop = Effect.gen(function* () {
     Layer.provide(Layer.succeedContext(linking)),
     Layer.provide(layerLaptopCore),
     Layer.provide(
-      ServerConfig.layerTest(process.cwd(), { prefix: "aide-peer-forwarding-laptop-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "diffy-peer-forwarding-laptop-" }).pipe(
         Layer.provide(NodeServices.layer),
       ),
     ),
@@ -653,7 +653,7 @@ it.effect("the links list says the machine it runs on is left out, not unlinked"
     Effect.gen(function* () {
       const { a } = yield* setupLinked("full-access");
 
-      const listed = yield* a.call("thread:laptop-full", "aide_environment_links", {});
+      const listed = yield* a.call("thread:laptop-full", "diffy_environment_links", {});
       expect(listed.structuredContent).toMatchObject({
         environmentId: laptop.environmentId,
         links: [{ environmentId: box.environmentId }],
@@ -668,7 +668,7 @@ it.effect("an agent here works on a linked environment's threads within its own 
     Effect.gen(function* () {
       const { a, seen } = yield* setupLinked("auto");
 
-      const listed = yield* a.call("thread:laptop-full", "aide_environment_links", {});
+      const listed = yield* a.call("thread:laptop-full", "diffy_environment_links", {});
       expect(listed.structuredContent).toMatchObject({
         environmentId: laptop.environmentId,
         links: [
@@ -676,7 +676,7 @@ it.effect("an agent here works on a linked environment's threads within its own 
         ],
       });
 
-      const threads = yield* a.call("thread:laptop-full", "aide_thread_list", {
+      const threads = yield* a.call("thread:laptop-full", "diffy_thread_list", {
         environmentId: box.environmentId,
         projectId: boxProject,
       });
@@ -687,17 +687,17 @@ it.effect("an agent here works on a linked environment's threads within its own 
           {
             threadId: boxThread,
             runtimeMode: "auto",
-            link: `aide-thread://v2/${box.environmentId}/${boxThread}`,
+            link: `diffy-thread://v2/${box.environmentId}/${boxThread}`,
             settledAt: null,
             snoozedUntil: null,
           },
         ],
       });
-      const projects = yield* a.call("thread:laptop-full", "aide_project_list", {
+      const projects = yield* a.call("thread:laptop-full", "diffy_project_list", {
         environmentId: box.environmentId,
       });
       expect(projects.structuredContent).toEqual({
-        projects: [{ id: boxProject, title: "aide", workspaceRoot: "/box/aide" }],
+        projects: [{ id: boxProject, title: "diffy", workspaceRoot: "/box/diffy" }],
         nextCursor: null,
       });
       expect(JSON.stringify(threads.structuredContent)).not.toMatch(
@@ -709,20 +709,20 @@ it.effect("an agent here works on a linked environment's threads within its own 
         a.peers.call({
           environmentId: box.environmentId,
           tool,
-          arguments: tool === "aide_thread_list" ? { projectId: boxProject } : {},
+          arguments: tool === "diffy_thread_list" ? { projectId: boxProject } : {},
           limits: { runtimeMode: "auto", interactionMode: "default" },
           success,
         });
       const full = yield* overLink(
-        "aide_thread_list",
+        "diffy_thread_list",
         Schema.Struct({ threads: Schema.Array(OrchestratorMcpThreadListItem) }),
       );
       expect(full.threads).toMatchObject([{ threadId: boxThread, snoozed: false, pinned: false }]);
-      yield* overLink("aide_project_list", Schema.Struct({ projects: Schema.Array(Project) }));
+      yield* overLink("diffy_project_list", Schema.Struct({ projects: Schema.Array(Project) }));
 
       // A full-access agent here is held to the link's `auto` there, which
       // the box's `auto` thread is within.
-      const sent = yield* a.call("thread:laptop-full", "aide_thread_send", {
+      const sent = yield* a.call("thread:laptop-full", "diffy_thread_send", {
         environmentId: box.environmentId,
         threadId: boxThread,
         message: "Carry on there.",
@@ -740,7 +740,7 @@ it.effect("an agent here works on a linked environment's threads within its own 
 
       // A plan-mode agent here may not steer that thread there: the box
       // refuses it, because the call carries the agent's own modes.
-      const planned = yield* a.call("thread:laptop-plan", "aide_thread_send", {
+      const planned = yield* a.call("thread:laptop-plan", "diffy_thread_send", {
         environmentId: box.environmentId,
         threadId: boxThread,
         message: "Change course.",
@@ -750,7 +750,7 @@ it.effect("an agent here works on a linked environment's threads within its own 
 
       // stop=true stops the thread there as its Stop button does: the whole
       // thread and the tasks it delegated, not just the running turn.
-      const stopped = yield* a.call("thread:laptop-full", "aide_thread_interrupt", {
+      const stopped = yield* a.call("thread:laptop-full", "diffy_thread_interrupt", {
         environmentId: box.environmentId,
         threadId: boxThread,
         stop: true,
@@ -846,7 +846,7 @@ it.effect("keeps a forwarded wait short and its retries scoped to the caller", (
     Effect.gen(function* () {
       const { a, seen } = yield* setupLinked("auto");
 
-      const overCap = yield* a.call("thread:laptop-full", "aide_thread_wait", {
+      const overCap = yield* a.call("thread:laptop-full", "diffy_thread_wait", {
         environmentId: box.environmentId,
         threadId: boxThread,
         timeoutMs: 600_000,
@@ -855,7 +855,7 @@ it.effect("keeps a forwarded wait short and its retries scoped to the caller", (
       expect(failureOf(overCap)?.message).toContain("45000");
       expect((yield* Ref.get(seen)).waits).toEqual([]);
 
-      const waited = yield* a.call("thread:laptop-full", "aide_thread_wait", {
+      const waited = yield* a.call("thread:laptop-full", "diffy_thread_wait", {
         environmentId: box.environmentId,
         threadId: boxThread,
         timeoutMs: 45_000,
@@ -869,7 +869,7 @@ it.effect("keeps a forwarded wait short and its retries scoped to the caller", (
       expect((yield* Ref.get(seen)).waits.map(({ timeoutMs }) => timeoutMs)).toEqual([45_000]);
 
       const send = (caller: string, clientRequestId: string) =>
-        a.call(caller, "aide_thread_send", {
+        a.call(caller, "diffy_thread_send", {
           environmentId: box.environmentId,
           threadId: boxThread,
           message: "Once.",
@@ -895,7 +895,7 @@ it.effect("launches in a linked environment with the caller's modes, retry-safe"
       const { a, b, seen } = yield* setupLinked("full-access");
       const codex = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5" };
       const launch = (caller: string, args: Record<string, unknown> = {}) =>
-        a.call(caller, "aide_thread_launch", {
+        a.call(caller, "diffy_thread_launch", {
           environmentId: box.environmentId,
           projectId: boxProject,
           title: "Run the suite there",
@@ -938,7 +938,7 @@ it.effect("launches in a linked environment with the caller's modes, retry-safe"
 
       // An outside client here has no thread to wake, so it is told how to follow the run there.
       const outside = yield* a.callAsClient(
-        "aide_thread_launch",
+        "diffy_thread_launch",
         {
           environmentId: box.environmentId,
           projectId: boxProject,
@@ -965,15 +965,15 @@ it.effect("brings a repository to a linked environment, only through full access
   Effect.scoped(
     Effect.gen(function* () {
       const { a, b, seen } = yield* setupLinked("full-access");
-      const clone = { repository: "otherhours/aide", destinationPath: "/home/box/aide" };
-      const register = { title: "aide", workspaceRoot: "/home/box/aide" };
+      const clone = { repository: "otherhours/diffy", destinationPath: "/home/box/diffy" };
+      const register = { title: "diffy", workspaceRoot: "/home/box/diffy" };
 
-      const cloned = yield* a.call("thread:laptop-full", "aide_project_clone", {
+      const cloned = yield* a.call("thread:laptop-full", "diffy_project_clone", {
         environmentId: box.environmentId,
         ...clone,
       });
       expect(cloned.structuredContent).toMatchObject({ cwd: clone.destinationPath });
-      const created = yield* a.call("thread:laptop-full", "aide_project_create", {
+      const created = yield* a.call("thread:laptop-full", "diffy_project_create", {
         environmentId: box.environmentId,
         ...register,
       });
@@ -983,7 +983,7 @@ it.effect("brings a repository to a linked environment, only through full access
 
       // A plan-mode agent here may not, and nothing leaves.
       yield* Ref.set(b.bearers, []);
-      const planned = yield* a.call("thread:laptop-plan", "aide_project_create", {
+      const planned = yield* a.call("thread:laptop-plan", "diffy_project_create", {
         environmentId: box.environmentId,
         ...register,
       });
@@ -993,8 +993,8 @@ it.effect("brings a repository to a linked environment, only through full access
       // Nor may a full-access agent through a link with less: the box holds it.
       yield* linkTo(a.links, b, "auto");
       for (const [name, args] of [
-        ["aide_project_clone", clone],
-        ["aide_project_create", register],
+        ["diffy_project_clone", clone],
+        ["diffy_project_create", register],
       ] as const) {
         const refused = yield* a.call("thread:laptop-full", name, {
           environmentId: box.environmentId,
@@ -1017,12 +1017,12 @@ it.effect("runs any tool that takes a linked environment there", () =>
     Effect.gen(function* () {
       const { a, seen } = yield* setupLinked("auto");
 
-      const there = yield* a.call("thread:laptop-full", "aide_thread_configure", {
+      const there = yield* a.call("thread:laptop-full", "diffy_thread_configure", {
         environmentId: box.environmentId,
         threadId: boxThread,
       });
       expect(there.structuredContent).toMatchObject({ threadId: boxThread, runtimeMode: "auto" });
-      const archived = yield* a.call("thread:laptop-full", "aide_thread_organize", {
+      const archived = yield* a.call("thread:laptop-full", "diffy_thread_organize", {
         environmentId: box.environmentId,
         threadId: boxThread,
         action: "archive",
@@ -1030,12 +1030,12 @@ it.effect("runs any tool that takes a linked environment there", () =>
       expect(archived.isError).toBe(false);
       expect((yield* Ref.get(seen)).stops).toEqual([`thread.archive ${boxThread}`]);
       // A cursorless read from here gets the newest page there, as it does locally.
-      const read = yield* a.call("thread:laptop-full", "aide_thread_read", {
+      const read = yield* a.call("thread:laptop-full", "diffy_thread_read", {
         environmentId: box.environmentId,
         threadId: boxThread,
       });
       expect(read.isError).toBe(false);
-      const clientRead = yield* a.callAsClient("aide_thread_read", {
+      const clientRead = yield* a.callAsClient("diffy_thread_read", {
         environmentId: box.environmentId,
         threadId: boxThread,
       });
@@ -1050,16 +1050,16 @@ it.effect("runs any tool that takes a linked environment there", () =>
         threadId: boxThread,
         itemId: "turn-item:box",
       };
-      const itemRead = yield* a.call("thread:laptop-full", "aide_thread_read", item);
+      const itemRead = yield* a.call("thread:laptop-full", "diffy_thread_read", item);
       expect(itemRead.structuredContent).toMatchObject({
         thread: { threadId: boxThread, title: expect.any(String), link: expect.any(String) },
       });
       expect(JSON.stringify(itemRead.structuredContent)).not.toContain('"runtimeMode"');
-      const clientItemRead = yield* a.callAsClient("aide_thread_read", item);
+      const clientItemRead = yield* a.callAsClient("diffy_thread_read", item);
       expect(clientItemRead.structuredContent).toMatchObject({ thread: { runtimeMode: "auto" } });
 
       // This environment's own id keeps the call here.
-      const own = yield* a.call("thread:laptop-full", "aide_thread_configure", {
+      const own = yield* a.call("thread:laptop-full", "diffy_thread_configure", {
         environmentId: laptop.environmentId,
       });
       expect(own.structuredContent).toMatchObject({
@@ -1076,7 +1076,7 @@ it.effect("refuses what a linked environment cannot take before anything leaves"
       const { a, b } = yield* setupLinked("auto");
       yield* Ref.set(b.bearers, []);
 
-      const unknown = yield* a.call("thread:laptop-full", "aide_thread_read", {
+      const unknown = yield* a.call("thread:laptop-full", "diffy_thread_read", {
         environmentId: EnvironmentId.make("environment-elsewhere"),
         threadId: boxThread,
       });
@@ -1087,21 +1087,21 @@ it.effect("refuses what a linked environment cannot take before anything leaves"
       // threads here may not reach them there either.
       const previewOnly = new Set<McpInvocationContext.McpCapability>(["preview"]);
       for (const [name, args] of [
-        ["aide_environment_links", {}],
-        ["aide_project_list", { environmentId: box.environmentId }],
-        ["aide_thread_list", { environmentId: box.environmentId, projectId: boxProject }],
-        ["aide_thread_read", { environmentId: box.environmentId, threadId: boxThread }],
-        ["aide_thread_wait", { environmentId: box.environmentId, threadId: boxThread }],
+        ["diffy_environment_links", {}],
+        ["diffy_project_list", { environmentId: box.environmentId }],
+        ["diffy_thread_list", { environmentId: box.environmentId, projectId: boxProject }],
+        ["diffy_thread_read", { environmentId: box.environmentId, threadId: boxThread }],
+        ["diffy_thread_wait", { environmentId: box.environmentId, threadId: boxThread }],
         [
-          "aide_thread_send",
+          "diffy_thread_send",
           { environmentId: box.environmentId, threadId: boxThread, message: "Carry on there." },
         ],
         [
-          "aide_thread_organize",
+          "diffy_thread_organize",
           { environmentId: box.environmentId, threadId: boxThread, action: "archive" },
         ],
         [
-          "aide_thread_launch",
+          "diffy_thread_launch",
           {
             environmentId: box.environmentId,
             projectId: boxProject,
@@ -1119,13 +1119,13 @@ it.effect("refuses what a linked environment cannot take before anything leaves"
       // Work a desk's link started here never uses this laptop's links: the
       // box would see the laptop, not the desk, so its fence could not hold.
       for (const [name, args] of [
-        ["aide_thread_read", { environmentId: box.environmentId, threadId: boxThread }],
+        ["diffy_thread_read", { environmentId: box.environmentId, threadId: boxThread }],
         [
-          "aide_thread_send",
+          "diffy_thread_send",
           { environmentId: box.environmentId, threadId: boxThread, message: "From the desk." },
         ],
         [
-          "aide_thread_launch",
+          "diffy_thread_launch",
           { environmentId: box.environmentId, projectId: boxProject, title: "x" },
         ],
       ] as const) {

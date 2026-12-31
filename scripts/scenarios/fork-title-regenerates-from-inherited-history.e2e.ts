@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 // Scenarios title with a Codex command that always fails, so reaching it is the fixed behavior;
 // the bug refused first with "This thread has no messages to title yet."
 test(
   "Regenerate title on a fresh fork reaches the title model with the inherited history",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Earlier work", messages: ["first"] });
-    await aide.open(thread);
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Earlier work", messages: ["first"] });
+    await diffy.open(thread);
 
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
     await screen.getByRole("button", "Fork from this response").first().tap();

@@ -1,5 +1,5 @@
 import type { ComposerFileAttachment } from "../composerDraftStore";
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@diffy/client-runtime/composer-editor/inline-context-references";
 import { fileContextReference } from "../lib/composerContextRecords";
 import {
   reconcileAttachmentContextReferences,
@@ -10,12 +10,12 @@ import {
   clearAllComposerDraftHistory,
   forgetComposerDraftEditorState,
   getOrCreateComposerDraftPayloads,
-} from "@aide/client-runtime/composer-editor/draft-history-cache";
+} from "@diffy/client-runtime/composer-editor/draft-history-cache";
 
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ServerProviderSkill } from "@aide/contracts/server";
-import { serializeAssistantCitation } from "@aide/shared/assistantCitations";
-import { collectComposerContextReferences } from "@aide/shared/composerContextReferences";
+import { EnvironmentId, MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ServerProviderSkill } from "@diffy/contracts/server";
+import { serializeAssistantCitation } from "@diffy/shared/assistantCitations";
+import { collectComposerContextReferences } from "@diffy/shared/composerContextReferences";
 import type { Editor } from "@tiptap/core";
 import { closeHistory } from "@tiptap/pm/history";
 import { AllSelection, TextSelection } from "@tiptap/pm/state";
@@ -35,7 +35,7 @@ import {
   markdownToFlat,
   pmToFlat,
   serializeEditorDoc,
-} from "@aide/client-runtime/composer-editor/rich-text-doc";
+} from "@diffy/client-runtime/composer-editor/rich-text-doc";
 import { isMacPlatform } from "~/lib/utils";
 import { registerCommands } from "~/shortcuts/dispatcher";
 import { useDictationShortcut } from "~/speech/useDictationShortcut";
@@ -48,7 +48,7 @@ import {
 vi.mock(import("../state/server"), async (original) => {
   const { Atom } = await import("effect/reactivity");
   const { compileResolvedKeybindingsConfig, DEFAULT_KEYBINDINGS } =
-    await import("@aide/shared/keybindings");
+    await import("@diffy/shared/keybindings");
   return {
     ...(await original()),
     primaryServerKeybindingsAtom: Atom.make(
@@ -61,7 +61,7 @@ vi.mock(import("../state/server"), async (original) => {
   };
 });
 
-vi.mock(import("@aide/shared/composerContextReferences"), async (original) => {
+vi.mock(import("@diffy/shared/composerContextReferences"), async (original) => {
   const module = await original();
   return {
     ...module,
@@ -501,7 +501,7 @@ it.each([
 );
 
 it("collects a typed draft's context references once per keystroke", async () => {
-  const chip = (id: string) => `[${id}](aide-context://v1/thread/${id})`;
+  const chip = (id: string) => `[${id}](diffy-context://v1/thread/${id})`;
   const value = [
     "```ts",
     "const a = 1;",
@@ -663,7 +663,7 @@ it("keeps a pasted web link beside an imported thread chip", async () => {
   const editor = editorIn(screen.container);
   await act(async () => {
     const clipboardData = new DataTransfer();
-    const thread = "https://aide.invalid/threads/env-1/thread-1";
+    const thread = "https://diffy.invalid/threads/env-1/thread-1";
     clipboardData.setData("text/plain", `${thread} and Setup guide`);
     clipboardData.setData(
       "text/html",
@@ -672,7 +672,7 @@ it("keeps a pasted web link beside an imported thread chip", async () => {
     editor.view.dom.dispatchEvent(new ClipboardEvent("paste", { clipboardData, cancelable: true }));
   });
   expect(serializeEditorDoc(editor.state.doc).value).toMatch(
-    /^\[Thread\]\(aide-context:\/\/v1\/thread\/[^)]+\) and \[Setup guide\]\(https:\/\/example\.com\/setup\)$/,
+    /^\[Thread\]\(diffy-context:\/\/v1\/thread\/[^)]+\) and \[Setup guide\]\(https:\/\/example\.com\/setup\)$/,
   );
 });
 

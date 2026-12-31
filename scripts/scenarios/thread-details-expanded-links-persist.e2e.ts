@@ -1,19 +1,19 @@
 /// <reference lib="dom" />
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { CommandId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind } from "@aide/contracts/issue";
+import { CommandId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { IssueTrackerKind } from "@diffy/contracts/issue";
 import { expect } from "e2e";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const uuid = Effect.flatMap(SecureRandom.SecureRandom, (random) => random.uuidV4());
 
 const linkThreadItems = Effect.fn("scenario.linkThreadItems")(
   function* (origin: string, threadId: ThreadId) {
-    const client = yield* rpcClient(AIDE_HOME, origin);
+    const client = yield* rpcClient(DIFFY_HOME, origin);
     const { thread } = yield* client["orchestration.getThreadProjection"]({ threadId });
     for (const [index, title] of [
       [1, "First linked issue"],
@@ -75,14 +75,14 @@ const linkThreadItems = Effect.fn("scenario.linkThreadItems")(
 test(
   "Expanded pull request and issue lists in thread details stay expanded when returning to a thread",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const stackedThread = await aide.thread({
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const stackedThread = await diffy.thread({
       project,
       title: "Stacked pull requests",
       messages: ["Stacked prompt"],
     });
-    await aide.thread({
+    await diffy.thread({
       project,
       title: "Other thread",
       messages: ["Other thread prompt"],
@@ -90,7 +90,7 @@ test(
     await runPromise(linkThreadItems(app.baseUrl ?? "", ThreadId.make(stackedThread.threadId)));
 
     await browser.setViewport({ width: 1440, height: 900 });
-    await aide.open(stackedThread);
+    await diffy.open(stackedThread);
 
     const detailsCard = browser.locator("[data-thread-details-card]");
     const prList = browser.locator("[data-thread-details-card] [data-thread-details-pr-list]");
@@ -122,7 +122,7 @@ test(
     const issueExpandedAfterReturn = await issueList.isVisible();
 
     // Reload the app and check that persistence survives a full page reload.
-    await aide.open(stackedThread);
+    await diffy.open(stackedThread);
     await detailsCard.getByText("#102: Second pull request", { exact: true }).waitFor();
     await detailsCard.getByText("First linked issue", { exact: true }).waitFor();
 

@@ -1,7 +1,7 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ProviderFailureClass } from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ProviderFailureClass } from "@diffy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import type { Dispatch, SetStateAction } from "react";
 import {
   dismissProviderStatusBannerForSession,

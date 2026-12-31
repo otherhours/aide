@@ -1,7 +1,7 @@
 import { useMessages } from "gt-react";
 import type { FileDiffMetadata } from "@pierre/diffs";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
 import { RegistryContext } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useContext, useState } from "react";

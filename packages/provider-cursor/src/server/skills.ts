@@ -1,18 +1,18 @@
 // Scan skills without opening an ACP session and starting its MCP servers.
 
-import type { ServerProviderSkill } from "@aide/contracts/server";
+import type { ServerProviderSkill } from "@diffy/contracts/server";
 import * as ByteSize from "effect/ByteSize";
-import { compareEntryNames, resolveEntryType } from "@aide/shared/directoryEntries";
+import { compareEntryNames, resolveEntryType } from "@diffy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SKILL_MENTION_PATTERN, SKILL_TRAILING_BOUNDARY } from "@aide/shared/composerInlineTokens";
-import { SCRIPT_PUNCTUATION } from "@aide/shared/markdownLinks";
-import { routineSpan } from "@aide/shared/routineSpan";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { SKILL_MENTION_PATTERN, SKILL_TRAILING_BOUNDARY } from "@diffy/shared/composerInlineTokens";
+import { SCRIPT_PUNCTUATION } from "@diffy/shared/markdownLinks";
+import { routineSpan } from "@diffy/shared/routineSpan";
 
 import { CURSOR_PUBLIC_MARKETPLACE, type CursorEnabledPlugin } from "./enabledPlugins.ts";
 
@@ -492,7 +492,7 @@ export const probeCursorSkills = Effect.fn("probeCursorSkills")(function* (
   return inspection.skills;
 });
 
-/** Cursor invokes Agent Skills with `/name`; aide composers insert `$name`. */
+/** Cursor invokes Agent Skills with `/name`; diffy composers insert `$name`. */
 export function hasCursorSkillMention(prompt: string): boolean {
   return HAS_SKILL_MENTION_PATTERN.test(prompt);
 }

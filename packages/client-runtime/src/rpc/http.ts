@@ -1,6 +1,6 @@
 import { MarkedText, markedTextEnglish, translatableMessage } from "../errors/translatable.ts";
 import { msg, type Msg } from "gt-i18n";
-import type { EnvironmentScopeRequiredError } from "@aide/contracts/environmentConnectHttp";
+import type { EnvironmentScopeRequiredError } from "@diffy/contracts/environmentConnectHttp";
 import {
   EnvironmentHttpApi,
   EnvironmentHttpCommonError,
@@ -10,8 +10,8 @@ import {
   type EnvironmentOperationForbiddenError,
   type EnvironmentRequestInvalidError,
   type EnvironmentResourceNotFoundError,
-} from "@aide/contracts/environmentHttp";
-import * as HttpObservability from "@aide/shared/httpObservability";
+} from "@diffy/contracts/environmentHttp";
+import * as HttpObservability from "@diffy/shared/httpObservability";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

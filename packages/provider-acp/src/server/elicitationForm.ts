@@ -1,5 +1,5 @@
-import type { OrchestrationV2UserInputQuestion } from "@aide/contracts/orchestrationV2";
-import type { ProviderUserInputAnswers } from "@aide/contracts/providerPolicy";
+import type { OrchestrationV2UserInputQuestion } from "@diffy/contracts/orchestrationV2";
+import type { ProviderUserInputAnswers } from "@diffy/contracts/providerPolicy";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 import { unknownRecord } from "./clientPolicy.ts";

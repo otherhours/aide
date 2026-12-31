@@ -1,11 +1,11 @@
-import { collectAssistantCitations } from "@aide/shared/assistantCitations";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@aide/shared/composerContextReferences";
+import { collectAssistantCitations } from "@diffy/shared/assistantCitations";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@diffy/shared/composerContextReferences";
 import {
   inlineCodeRanges,
   markdownLinkDestinationScanner,
   visitMarkdownLines,
-} from "@aide/shared/markdownLinks";
-import { INDEX_DROPPED_ACCENTS } from "@aide/shared/paletteSearch";
+} from "@diffy/shared/markdownLinks";
+import { INDEX_DROPPED_ACCENTS } from "@diffy/shared/paletteSearch";
 import * as Effect from "effect/Effect";
 import type * as SqlClient from "effect/sql/SqlClient";
 
@@ -182,7 +182,7 @@ const decodeSearchText = (base: string) => {
       i += 1;
       continue;
     }
-    // Keep drive paths intact across brackets, as in C:\logs[old]\.aide.
+    // Keep drive paths intact across brackets, as in C:\logs[old]\.diffy.
     if (ch === ":" && i > 0 && i >= driveEnd) {
       DRIVE_PATH.lastIndex = i - 1;
       if (DRIVE_PATH.test(base)) driveEnd = DRIVE_PATH.lastIndex;
@@ -322,7 +322,7 @@ export const indexedMessageText = (sql: SqlClient.SqlClient, payload: string) =>
 
 // What the index stores: a message's readable text with apostrophes folded.
 // Migrations 69 and 74 create the triggers before migration 81 adds
-// search_text, and `aide doctor` can rebuild a database that has not migrated,
+// search_text, and `diffy doctor` can rebuild a database that has not migrated,
 // so those fall back to the stored text.
 const indexedText = Effect.fn("MessageSearchIndex.indexedText")(function* (
   sql: SqlClient.SqlClient,

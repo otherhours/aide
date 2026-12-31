@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { enabledEnvironmentIds } from "@aide/client-runtime/state/connections";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { enabledEnvironmentIds } from "@diffy/client-runtime/state/connections";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../../connection/catalog";

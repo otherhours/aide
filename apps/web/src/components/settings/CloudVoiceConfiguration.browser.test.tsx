@@ -1,9 +1,9 @@
-import { PrimaryConnectionTarget } from "@aide/client-runtime/connection";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { PrimaryConnectionTarget } from "@diffy/client-runtime/connection";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   DEFAULT_READ_ALOUD_SETTINGS,
   EMPTY_SPEECH_SYNTHESIS_CATALOG,
-} from "@aide/contracts/readAloud";
+} from "@diffy/contracts/readAloud";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

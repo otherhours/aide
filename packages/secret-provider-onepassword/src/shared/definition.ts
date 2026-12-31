@@ -1,5 +1,5 @@
-import { SecretProviderKind } from "@aide/contracts/settings";
-import { defineSecretProvider } from "@aide/secret-provider-core/shared/definition";
+import { SecretProviderKind } from "@diffy/contracts/settings";
+import { defineSecretProvider } from "@diffy/secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 
 const ACCOUNT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;

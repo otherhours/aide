@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A Markdown footnote can use a definition in a later blockquote",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const markdown = [
       "See the source[^source].",
       "",
@@ -16,13 +16,13 @@ test(
       "> [^source]: Quoted source note.",
       "",
     ].join("\n");
-    const project = await aide.project("documentation", { "sources.md": markdown });
-    const thread = await aide.thread({
+    const project = await diffy.project("documentation", { "sources.md": markdown });
+    const thread = await diffy.thread({
       project,
       title: "Source notes",
       messages: ['See :codex-file-citation{path="sources.md"}'],
     });
-    await aide.open(thread);
+    await diffy.open(thread);
 
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^sources\.md/).tap();

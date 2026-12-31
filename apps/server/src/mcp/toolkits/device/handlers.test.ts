@@ -1,4 +1,4 @@
-import type { DeviceHostSummary } from "@aide/contracts/device";
+import type { DeviceHostSummary } from "@diffy/contracts/device";
 import * as Effect from "effect/Effect";
 import { describe, expect, it } from "@effect/vitest";
 

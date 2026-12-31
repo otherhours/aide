@@ -8,16 +8,16 @@ import type {
   SDKMessage,
   SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2ProviderCapabilities,
   OrchestrationV2ProviderSession,
-} from "@aide/contracts/orchestrationV2";
-import { defaultInstanceIdForDriver, ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import type * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import type { McpProviderSessionConfig } from "@aide/provider-core/server/mcpSession";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
+} from "@diffy/contracts/orchestrationV2";
+import { defaultInstanceIdForDriver, ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import type * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
+import type { McpProviderSessionConfig } from "@diffy/provider-core/server/mcpSession";
+import * as ProviderEventLoggers from "@diffy/provider-core/server/ProviderEventLoggers";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -311,7 +311,7 @@ export interface ClaudeAgentSdkQueryRunnerShape {
 export class ClaudeAgentSdkQueryRunner extends Context.Service<
   ClaudeAgentSdkQueryRunner,
   ClaudeAgentSdkQueryRunnerShape
->()("aide/orchestration-v2/Adapters/ClaudeAdapterSupport/ClaudeAgentSdkQueryRunner") {}
+>()("diffy/orchestration-v2/Adapters/ClaudeAdapterSupport/ClaudeAgentSdkQueryRunner") {}
 
 export type ClaudeQueryRunnerLayerEnv =
   | ChildProcessSpawner.ChildProcessSpawner

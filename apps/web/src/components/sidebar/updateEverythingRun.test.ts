@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerConfig, ServerSelfUpdateOutcome } from "@aide/contracts/server";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerConfig, ServerSelfUpdateOutcome } from "@diffy/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
@@ -19,7 +19,7 @@ function relaunchWhileRestarting(environmentId: EnvironmentId, updateId?: string
   vi.useFakeTimers({ now });
   const store = new Map([
     [
-      "aide:update-everything-result:v1",
+      "diffy:update-everything-result:v1",
       JSON.stringify({
         savedAt: now,
         localVersion: null,

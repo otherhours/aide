@@ -1,11 +1,11 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId, ChatFileAttachment } from "@aide/contracts/chatAttachment";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import { ChatAttachmentId, ChatFileAttachment } from "@diffy/contracts/chatAttachment";
+import type { OrchestrationV2ThreadProjection } from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as Quiescence from "@aide/shared/Quiescence";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import * as Quiescence from "@diffy/shared/Quiescence";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import { CodexAppServerRequestError } from "effect-codex-app-server/errors";
@@ -846,27 +846,27 @@ describe("Regressions: Run Execution", () => {
 
   const streamEnds: ReadonlyArray<{
     readonly name: string;
-    readonly raisedByAide: boolean;
+    readonly raisedByDiffy: boolean;
     readonly expected: "failed" | "running";
   }> = [
-    { name: "[#37290] a dead provider fails it", raisedByAide: false, expected: "failed" },
+    { name: "[#37290] a dead provider fails it", raisedByDiffy: false, expected: "failed" },
     {
-      name: "[#40724] a release aide started leaves it to Stop",
-      raisedByAide: true,
+      name: "[#40724] a release diffy started leaves it to Stop",
+      raisedByDiffy: true,
       expected: "running",
     },
   ];
   it.effect.each(streamEnds)(
     "a native child that outlived its root when the stream ends: $name",
-    ({ raisedByAide, expected }) => {
-      const parent = Thread.ref(`outlived-parent-${raisedByAide ? "released" : "dead"}`);
-      const child = Thread.ref(`outlived-child-${raisedByAide ? "released" : "dead"}`);
+    ({ raisedByDiffy, expected }) => {
+      const parent = Thread.ref(`outlived-parent-${raisedByDiffy ? "released" : "dead"}`);
+      const child = Thread.ref(`outlived-child-${raisedByDiffy ? "released" : "dead"}`);
       return story(
         Story.runningTurn(parent, "spawn and finish"),
         Story.emit(Provider.nativeChild(parent, { child, status: "running" })),
         Story.emit(Provider.turnCompleted(parent)),
         Story.emit(
-          Provider.streamFailed(parent, { cause: "provider process exited", raisedByAide }),
+          Provider.streamFailed(parent, { cause: "provider process exited", raisedByDiffy }),
         ),
         Story.runs(parent, ["completed"]),
         Story.projection(parent, (p) => {

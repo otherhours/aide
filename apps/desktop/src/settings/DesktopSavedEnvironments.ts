@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PersistedSavedEnvironmentRecord } from "@aide/contracts/ipc";
-import { fromLenientJson } from "@aide/shared/schemaJson";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { PersistedSavedEnvironmentRecord } from "@diffy/contracts/ipc";
+import { fromLenientJson } from "@diffy/shared/schemaJson";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Base64 from "effect/encoding/Base64";
@@ -143,7 +143,7 @@ export class DesktopSavedEnvironments extends Context.Service<
       environmentId: string,
     ) => Effect.Effect<Option.Option<string>, DesktopSavedEnvironmentsGetSecretError>;
   }
->()("@aide/desktop/settings/DesktopSavedEnvironments") {}
+>()("@diffy/desktop/settings/DesktopSavedEnvironments") {}
 
 function toPersistedSavedEnvironmentRecord(
   record: PersistedSavedEnvironmentStorageRecord,

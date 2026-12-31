@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
-test("Thread search starts snippets with a whole emoji", WEB, async ({ aide, app, screen }) => {
-  const project = await aide.project("demo");
-  const thread = await aide.thread({ project, title: "Weekly notes", messages: ["Start"] });
-  await aide.open(thread);
+test("Thread search starts snippets with a whole emoji", WEB, async ({ diffy, app, screen }) => {
+  const project = await diffy.project("demo");
+  const thread = await diffy.thread({ project, title: "Weekly notes", messages: ["Start"] });
+  await diffy.open(thread);
 
   const composer = screen.getByRole("textbox");
   await composer.fill(`x${"👩‍💻".repeat(6)}--needlesample`);

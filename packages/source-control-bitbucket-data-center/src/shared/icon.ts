@@ -1,1 +1,1 @@
-export { icon } from "@aide/source-control-bitbucket/shared/icon";
+export { icon } from "@diffy/source-control-bitbucket/shared/icon";

@@ -1,5 +1,5 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSelfInvocation, selfInvocationArgs } from "@aide/shared/nodeRuntime";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveSelfInvocation, selfInvocationArgs } from "@diffy/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -9,7 +9,7 @@ import type * as ServerConfig from "../config.ts";
 const quoteShell = (value: string) => `'${value.replaceAll("'", `'"'"'`)}'`;
 
 /**
- * Writes the script integrated terminals get as BROWSER: it runs `aide browser open` against this
+ * Writes the script integrated terminals get as BROWSER: it runs `diffy browser open` against this
  * server. None on Windows, where a `.cmd` script re-parses the `&` in URLs; on macOS, where tools
  * hand BROWSER to `open -a` as an app name; or when the path has whitespace or quotes, since
  * tools shell-split BROWSER.
@@ -21,7 +21,7 @@ export const writeTerminalBrowserCommand = Effect.fn("terminal.writeBrowserComma
   if (platform === "win32" || platform === "darwin") return undefined;
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const scriptPath = path.join(config.stateDir, "bin", "aide-browser");
+  const scriptPath = path.join(config.stateDir, "bin", "diffy-browser");
   if (/[\s'"\\`$]/.test(scriptPath)) return undefined;
   // `--base-dir` always resolves to userdata, so a dev server's state is found by its dev URL.
   const location =

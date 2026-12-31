@@ -1,11 +1,11 @@
 import type { ProcessExit } from "@muse-code/sdk";
-import { ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2ProviderThread } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ProviderSessionId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { OrchestrationV2ProviderThread } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import * as AdapterHarness from "@diffy/provider-testing/adapterHarness";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";

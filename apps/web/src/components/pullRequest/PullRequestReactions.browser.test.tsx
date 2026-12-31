@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestReaction } from "@aide/contracts/pullRequest";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestReaction } from "@diffy/contracts/pullRequest";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

@@ -1,14 +1,14 @@
-// Starts aide's command servers for agents that connect to them over HTTP, each on its first
+// Starts diffy's command servers for agents that connect to them over HTTP, each on its first
 // call. Claude's adapter prepares its own, since Claude's settings decide what they inherit.
-import { LISTENER_OWNER_ENV, listenerOwner } from "@aide/provider-core/server/listenerOwner";
-import { mcpServerVariableRecord, type ResolvedMcpServer } from "@aide/contracts/agentTools";
+import { LISTENER_OWNER_ENV, listenerOwner } from "@diffy/provider-core/server/listenerOwner";
+import { mcpServerVariableRecord, type ResolvedMcpServer } from "@diffy/contracts/agentTools";
 import type {
   McpCommandHost,
   McpProviderSessionConfig,
-} from "@aide/provider-core/server/mcpSession";
-import { AgentScope } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+} from "@diffy/provider-core/server/mcpSession";
+import { AgentScope } from "@diffy/shared/AgentScope";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveSpawnCommand } from "@diffy/shared/shell";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -27,13 +27,13 @@ import { type Connect, connectStdio, makeSharedStdioRoute, type StdioServer } fr
 export class CommandRelay extends Context.Service<
   CommandRelay,
   {
-    /** The session with its command servers pointed at aide, except those that start with every session. */
+    /** The session with its command servers pointed at diffy, except those that start with every session. */
     readonly relay: (
       session: McpProviderSessionConfig,
       host: McpCommandHost,
     ) => Effect.Effect<McpProviderSessionConfig>;
   }
->()("aide/mcp/CommandRelay") {}
+>()("diffy/mcp/CommandRelay") {}
 
 const make = Effect.gen(function* () {
   const gateway = yield* McpGateway.McpGateway;

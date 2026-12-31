@@ -1,5 +1,5 @@
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import { EnvironmentId, MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
 import { Schema } from "@tiptap/pm/model";
 import { EditorState } from "@tiptap/pm/state";
 import { EditorView } from "@tiptap/pm/view";
@@ -11,7 +11,7 @@ import { userEvent } from "vite-plus/test/browser";
 import {
   compileResolvedKeybindingsConfig,
   DEFAULT_RESOLVED_KEYBINDINGS,
-} from "@aide/shared/keybindings";
+} from "@diffy/shared/keybindings";
 import { isEditableFocused } from "~/lib/editableFocus";
 import { isElementOfAnyWindow, OwnerWindowContext } from "~/lib/ownerWindow";
 import { isPreviewFocused } from "~/lib/previewFocus";

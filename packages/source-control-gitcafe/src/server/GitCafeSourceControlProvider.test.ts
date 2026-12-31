@@ -1,5 +1,5 @@
-import { GitCommandError } from "@aide/contracts/git";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { GitCommandError } from "@diffy/contracts/git";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,8 +9,8 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeCredentials from "./GitCafeCredentials.ts";

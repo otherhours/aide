@@ -1,24 +1,24 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@aide/shared/speechCopy";
-import type { PreparedConnection } from "@aide/client-runtime/connection";
-import { hasFeatureFlag } from "@aide/client-runtime/state/server";
+import { cloudSpeechDisclosure } from "@diffy/shared/speechCopy";
+import type { PreparedConnection } from "@diffy/client-runtime/connection";
+import { hasFeatureFlag } from "@diffy/client-runtime/state/server";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@aide/client-runtime/secret-request";
+} from "@diffy/client-runtime/secret-request";
 import {
   getCloudSpeechKeys,
   getCloudSpeechModels,
   setCloudSpeechKey,
-} from "@aide/client-runtime/voice-input";
+} from "@diffy/client-runtime/voice-input";
 import {
   AuthOrchestrationOperateScope,
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
-} from "@aide/contracts/auth";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import type { VoiceTranscriptionDestination } from "@aide/contracts/settings";
-import { isSecretReference, type SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
+} from "@diffy/contracts/auth";
+import type { SecretProviderId } from "@diffy/contracts/secretReference";
+import type { VoiceTranscriptionDestination } from "@diffy/contracts/settings";
+import { isSecretReference, type SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
 import {
   CloudSpeechApiKey,
   DEFAULT_OPENROUTER_TRANSCRIPTION_MODEL,
@@ -26,7 +26,7 @@ import {
   CLOUD_SPEECH_PROVIDER_NAMES,
   type CloudSpeechModel,
   type CloudSpeechProvider,
-} from "@aide/contracts/speech";
+} from "@diffy/contracts/speech";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

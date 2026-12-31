@@ -1,10 +1,10 @@
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestDetail, PullRequestRef } from "@aide/contracts/pullRequest";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestDetail, PullRequestRef } from "@diffy/contracts/pullRequest";
 import { useMessages, msg, T, useGT, select } from "gt-react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 
 import { textDirection } from "~/textDirection";
 import { pullRequestEnvironment } from "~/state/pullRequests";
@@ -16,7 +16,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { PullRequestDetailTitleRow } from "./PullRequestDetailLayout";
 import { PullRequestEditButton } from "./PullRequestEditButton";
 import { readableFailure } from "./pullRequestDetail.logic";
-import { canEditPullRequestChangeRequest } from "@aide/client-runtime/pull-request-editing";
+import { canEditPullRequestChangeRequest } from "@diffy/client-runtime/pull-request-editing";
 
 import { changeRequestTermKind } from "./changeRequestTerm";
 

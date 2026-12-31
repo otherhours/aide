@@ -1,10 +1,10 @@
 import { expect, it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   McpCapabilityUnavailableError,
   PreviewAutomationUnavailableError,
-} from "@aide/contracts/previewAutomation";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/previewAutomation";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 
 import * as McpInvocationContext from "./McpInvocationContext.ts";

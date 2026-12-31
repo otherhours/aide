@@ -1,25 +1,25 @@
-import { foldSearchText } from "@aide/shared/path";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { ContextMenuSource } from "@aide/contracts/ipc";
+import { foldSearchText } from "@diffy/shared/path";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { ContextMenuSource } from "@diffy/contracts/ipc";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 
 import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
 import { Spinner } from "~/components/ui/spinner";
 import { ArchiveIcon, ArchiveX, CheckCheckIcon, SearchIcon, Trash2Icon, XIcon } from "lucide-react";
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
-import { presentThreadShell } from "@aide/client-runtime/state/shell";
-import { threadSearchSubject } from "@aide/client-runtime/state/thread-search";
+import { scopeThreadRef, scopedThreadKey } from "@diffy/client-runtime/environment";
+import { presentThreadShell } from "@diffy/client-runtime/state/shell";
+import { threadSearchSubject } from "@diffy/client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   projectSearchPathTerm,
   scoreThreadSearch,
-} from "@aide/shared/paletteSearch";
+} from "@diffy/shared/paletteSearch";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { useThreadActions } from "../../hooks/useThreadActions";
 import { readLocalApi } from "../../localApi";

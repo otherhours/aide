@@ -1,14 +1,14 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   resolveReportedProviderEnabled,
   type ServerSettings,
   textGeneratorForSelection,
-} from "@aide/contracts/settings";
-import { readCustomModelEntries } from "@aide/shared/model";
+} from "@diffy/contracts/settings";
+import { readCustomModelEntries } from "@diffy/shared/model";
 import * as Equal from "effect/Equal";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 

@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import {
   AuthEnvironmentMaintainScope,
   sessionGrantsScope,
   type AuthSessionState,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerInstallation, ServerSelfUpdateCapability } from "@aide/contracts/environment";
-import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
-import { managedUpdatesDenial } from "@aide/client-runtime/contract-labels";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerInstallation, ServerSelfUpdateCapability } from "@diffy/contracts/environment";
+import type { DesktopUpdateChannel } from "@diffy/contracts/ipc";
+import { managedUpdatesDenial } from "@diffy/client-runtime/contract-labels";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import { environmentSession } from "~/state/session";
 import {
@@ -17,12 +17,12 @@ import {
   splitMoreInfoLink,
   type ServerUpdateStage,
   type ServerUpdateState,
-} from "@aide/client-runtime/state/server";
+} from "@diffy/client-runtime/state/server";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { CircleArrowUpIcon } from "lucide-react";
 import { type ComponentProps, useRef, useState } from "react";
 import { type M, mSource, msg, T, useGT, useMessages } from "gt-react";
@@ -38,7 +38,7 @@ import { useManagedPolicy } from "~/state/managedPolicy";
 import { environmentPresentations } from "~/state/presentation";
 import { ManagedControl } from "./ManagedPolicy";
 import { manualServerUpdateCommand } from "~/versionSkew";
-import { crossesReleaseTrack } from "@aide/shared/cliRelease";
+import { crossesReleaseTrack } from "@diffy/shared/cliRelease";
 import { Button } from "./ui/button";
 import { toastManager } from "./ui/toast";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
@@ -204,7 +204,7 @@ export function useServerUpdate() {
         description:
           selfUpdate === "desktop-managed"
             ? m(msg`Desktop app relaunched on ${{ version: result.value.targetVersion }}.`)
-            : m(msg`Reconnected on aide@${{ version: result.value.targetVersion }}.`),
+            : m(msg`Reconnected on diffy@${{ version: result.value.targetVersion }}.`),
       });
     }
     return { status: "updated" };
@@ -247,7 +247,7 @@ export function ServerUpdatesAction({
       if (desktopTargets.length > 0) {
         const confirmed =
           (await requestConfirmDialog(
-            gt`Update the aide desktop apps on ${{ servers: desktopTargets.map((target) => target.serverLabel).join(", ") }}? They will close and relaunch on those machines.`,
+            gt`Update the diffy desktop apps on ${{ servers: desktopTargets.map((target) => target.serverLabel).join(", ") }}? They will close and relaunch on those machines.`,
             { initialFocus: "confirm" },
           )) ?? true;
         if (!confirmed) return;
@@ -339,7 +339,7 @@ export function ServerUpdateAction({
   const updatesDenial = managedUpdatesDenial(useManagedPolicy(environmentId), messages);
   const update = useServerUpdate();
   const updatesInstall =
-    installation?.kind === "npm-global" || installation?.kind === "aide-launcher";
+    installation?.kind === "npm-global" || installation?.kind === "diffy-launcher";
   const { copyToClipboard } = useCopyToClipboard<{ command: string }>({
     target: updatesInstall
       ? {
@@ -357,8 +357,8 @@ export function ServerUpdateAction({
         type: "success",
         title: updatesInstall ? gt`Update command copied` : gt`Relaunch command copied`,
         description: updatesInstall
-          ? gt`Run \`${{ command }}\` on ${{ serverLabel }}, then restart aide with your usual options.`
-          : gt`Stop aide on ${{ serverLabel }}, then relaunch with \`${{ command }}\` using the same subcommand and options. This does not update an installed aide command.`,
+          ? gt`Run \`${{ command }}\` on ${{ serverLabel }}, then restart diffy with your usual options.`
+          : gt`Stop diffy on ${{ serverLabel }}, then relaunch with \`${{ command }}\` using the same subcommand and options. This does not update an installed diffy command.`,
       });
     },
     onError: (error) => {
@@ -380,7 +380,7 @@ export function ServerUpdateAction({
     if (isDesktopAppUpdate) {
       const confirmed =
         (await requestConfirmDialog(
-          gt`Update the aide desktop app that runs the ${{ serverLabel }}? It will close and relaunch on that machine.`,
+          gt`Update the diffy desktop app that runs the ${{ serverLabel }}? It will close and relaunch on that machine.`,
           { initialFocus: "confirm" },
         )) ?? true;
       if (!confirmed) {
@@ -524,7 +524,7 @@ export function OutdatedServerUpdateAction({
       type: "success",
       title: m(msg`${{ serverLabel }} updated`),
       ...(switchedOn
-        ? { description: m(msg`Reconnected on aide@${{ version: result.value.targetVersion }}.`) }
+        ? { description: m(msg`Reconnected on diffy@${{ version: result.value.targetVersion }}.`) }
         : {}),
     });
   };

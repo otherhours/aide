@@ -1,5 +1,5 @@
-import type { VcsStatusResult } from "@aide/contracts/git";
-import { resolveAutoFeatureBranchName } from "@aide/shared/git";
+import type { VcsStatusResult } from "@diffy/contracts/git";
+import { resolveAutoFeatureBranchName } from "@diffy/shared/git";
 import { assert, describe, it } from "vite-plus/test";
 import {
   buildMenuItems,

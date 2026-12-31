@@ -1,4 +1,4 @@
-import { createPreviewTunnelUrlReader } from "@aide/client-runtime/state/previewTunnel";
+import { createPreviewTunnelUrlReader } from "@diffy/client-runtime/state/previewTunnel";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "../rpc/atomRegistry";

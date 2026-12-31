@@ -1,4 +1,4 @@
-import type { ComposerTrigger } from "@aide/shared/composerTrigger";
+import type { ComposerTrigger } from "@diffy/shared/composerTrigger";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

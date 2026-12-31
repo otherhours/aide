@@ -1,6 +1,6 @@
 // oxlint-disable effecttsgo/global-date, effecttsgo/global-timers -- This isolated Electron preload does not run inside an Effect runtime.
 import { ipcRenderer } from "electron";
-import { matchesKeybindingShortcut, resolveEventKeys } from "@aide/shared/keybindingMatching";
+import { matchesKeybindingShortcut, resolveEventKeys } from "@diffy/shared/keybindingMatching";
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewAnnotationVoiceConfig,
@@ -15,7 +15,7 @@ import type {
   PreviewAnnotationStrokeTarget,
   PreviewAnnotationStyleChange,
   PreviewAnnotationSubmission,
-} from "@aide/contracts/ipc";
+} from "@diffy/contracts/ipc";
 
 import { createAnnotationIdSource } from "./AnnotationIds.ts";
 import { resolveAnnotationSubmission } from "./AnnotationKeyboard.ts";
@@ -52,11 +52,11 @@ import {
   START_PICK_CHANNEL,
   THUMB_PRESS_CHANNEL,
 } from "./GuestProtocol.ts";
-const OVERLAY_ATTRIBUTE = "data-aide-annotation-ui";
-const INPUT_LAYER_ATTRIBUTE = "data-aide-annotation-input";
+const OVERLAY_ATTRIBUTE = "data-diffy-annotation-ui";
+const INPUT_LAYER_ATTRIBUTE = "data-diffy-annotation-input";
 const Z_INDEX_OVERLAY = 2147483646;
-const PRIMARY = "var(--aide-primary)";
-const PRIMARY_FILL = "color-mix(in srgb, var(--aide-primary) 10%, transparent)";
+const PRIMARY = "var(--diffy-primary)";
+const PRIMARY_FILL = "color-mix(in srgb, var(--diffy-primary) 10%, transparent)";
 const MAX_MARQUEE_ELEMENTS = 20;
 const ELEMENT_CONTEXT_TIMEOUT_MS = 5_000;
 const CONTENT_LAYER_Z_INDEX = 1;
@@ -177,22 +177,22 @@ const applyAnnotationTheme = (
   if (!theme) return;
   host.style.colorScheme = theme.colorScheme;
   const variables = {
-    "--aide-radius": theme.radius,
-    "--aide-background": theme.background,
-    "--aide-foreground": theme.foreground,
-    "--aide-popover": theme.popover,
-    "--aide-popover-foreground": theme.popoverForeground,
-    "--aide-primary": theme.primary,
-    "--aide-primary-foreground": theme.primaryForeground,
-    "--aide-muted": theme.muted,
-    "--aide-muted-foreground": theme.mutedForeground,
-    "--aide-accent": theme.accent,
-    "--aide-accent-foreground": theme.accentForeground,
-    "--aide-border": theme.border,
-    "--aide-input": theme.input,
-    "--aide-ring": theme.ring,
-    "--aide-font-sans": theme.fontSans,
-    "--aide-font-mono": theme.fontMono,
+    "--diffy-radius": theme.radius,
+    "--diffy-background": theme.background,
+    "--diffy-foreground": theme.foreground,
+    "--diffy-popover": theme.popover,
+    "--diffy-popover-foreground": theme.popoverForeground,
+    "--diffy-primary": theme.primary,
+    "--diffy-primary-foreground": theme.primaryForeground,
+    "--diffy-muted": theme.muted,
+    "--diffy-muted-foreground": theme.mutedForeground,
+    "--diffy-accent": theme.accent,
+    "--diffy-accent-foreground": theme.accentForeground,
+    "--diffy-border": theme.border,
+    "--diffy-input": theme.input,
+    "--diffy-ring": theme.ring,
+    "--diffy-font-sans": theme.fontSans,
+    "--diffy-font-mono": theme.fontMono,
   };
   for (const [name, value] of Object.entries(variables)) {
     host.style.setProperty(name, value);
@@ -612,7 +612,7 @@ function startAnnotation(
   root.style.cssText = "pointer-events:none";
   const cursorSheet = new CSSStyleSheet();
   cursorSheet.replaceSync(
-    `[${OVERLAY_ATTRIBUTE}]::backdrop { display:none !important; } html[data-aide-annotation-tool] body, html[data-aide-annotation-tool] body * { cursor: crosshair !important; } [${OVERLAY_ATTRIBUTE}], [${OVERLAY_ATTRIBUTE}] * { cursor: default !important; } [${OVERLAY_ATTRIBUTE}] input[type=number]::-webkit-inner-spin-button, [${OVERLAY_ATTRIBUTE}] input[type=number]::-webkit-outer-spin-button { appearance:none; margin:0; }`,
+    `[${OVERLAY_ATTRIBUTE}]::backdrop { display:none !important; } html[data-diffy-annotation-tool] body, html[data-diffy-annotation-tool] body * { cursor: crosshair !important; } [${OVERLAY_ATTRIBUTE}], [${OVERLAY_ATTRIBUTE}] * { cursor: default !important; } [${OVERLAY_ATTRIBUTE}] input[type=number]::-webkit-inner-spin-button, [${OVERLAY_ATTRIBUTE}] input[type=number]::-webkit-outer-spin-button { appearance:none; margin:0; }`,
   );
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, cursorSheet];
   shadowRoot.appendChild(root);
@@ -741,7 +741,7 @@ function startAnnotation(
   voiceRow.hidden = true;
   const voiceStatusText = document.createElement("span");
   voiceStatusText.className = "min-w-0 flex-1 truncate text-right text-sm";
-  voiceStatusText.style.color = "var(--aide-destructive)";
+  voiceStatusText.style.color = "var(--diffy-destructive)";
   voiceStatusText.setAttribute("role", "status");
   const voiceCancel = createButton("", "Dismiss voice input error");
   voiceCancel.setAttribute("aria-label", "Dismiss voice input error");
@@ -920,7 +920,7 @@ function startAnnotation(
                       width: "8",
                       height: "8",
                       rx: "1.5",
-                      fill: "var(--aide-destructive)",
+                      fill: "var(--diffy-destructive)",
                     },
                   ],
                 ],
@@ -1068,7 +1068,7 @@ function startAnnotation(
     }
     if (tool !== "select") clearHoverOutline();
     if (tool !== "marquee") marqueeBox.style.display = "none";
-    document.documentElement.setAttribute("data-aide-annotation-tool", tool);
+    document.documentElement.setAttribute("data-diffy-annotation-tool", tool);
   };
 
   const longhandsOf = (property: string): string[] => {
@@ -1739,7 +1739,7 @@ function startAnnotation(
           regions.push(region);
           const regionBox = createBox(
             PRIMARY,
-            "color-mix(in srgb, var(--aide-primary) 6%, transparent)",
+            "color-mix(in srgb, var(--diffy-primary) 6%, transparent)",
           );
           regionBox.setAttribute("data-region-id", region.id);
           positionBox(regionBox, rect);
@@ -1846,7 +1846,7 @@ function startAnnotation(
     ipcRenderer.off(CANCEL_PICK_CHANNEL, onCancel);
     ipcRenderer.off(ANNOTATION_CAPTURED_CHANNEL, onCaptured);
     ipcRenderer.off(ANNOTATION_VOICE_STATE_CHANNEL, onVoiceState);
-    document.documentElement.removeAttribute("data-aide-annotation-tool");
+    document.documentElement.removeAttribute("data-diffy-annotation-tool");
     document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
       (sheet) => sheet !== cursorSheet,
     );

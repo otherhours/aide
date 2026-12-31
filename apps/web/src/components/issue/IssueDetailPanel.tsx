@@ -1,7 +1,7 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { issueEventSentence, issueWriteAccess } from "@aide/client-runtime/issue-presentation";
-import { createIssueCommentPager } from "@aide/client-runtime/state/issues";
-import { workflowRunsAboutIssue } from "@aide/client-runtime/workflows";
+import { issueEventSentence, issueWriteAccess } from "@diffy/client-runtime/issue-presentation";
+import { createIssueCommentPager } from "@diffy/client-runtime/state/issues";
+import { workflowRunsAboutIssue } from "@diffy/client-runtime/workflows";
 import {
   issueAssigneeSelection,
   issueAssigneeSearchView,
@@ -12,12 +12,12 @@ import {
   issueWriteAfterPicks,
   matchingIssueLabels,
   noIssuePicks,
-} from "@aide/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@aide/client-runtime/pull-request-selection";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { executeAtomQuery, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/issue-selection";
+import { isSelected, toggleSelection } from "@diffy/client-runtime/pull-request-selection";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
+import { executeAtomQuery, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import type {
   IssueAssigneeCandidate,
   IssueComment,
@@ -29,9 +29,9 @@ import type {
   IssueListEntry,
   IssueReaction,
   IssueRef,
-} from "@aide/contracts/issue";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import { formatCount } from "@aide/shared/usageFormat";
+} from "@diffy/contracts/issue";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
+import { formatCount } from "@diffy/shared/usageFormat";
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -505,7 +505,7 @@ export function IssueDetailPanel({
   const editTitleButtonRef = useRef<HTMLButtonElement>(null);
   const titleFormRef = useRef<HTMLFormElement>(null);
   const editDescriptionButtonRef = useRef<HTMLButtonElement>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- restores the issue scroller before paint, including when detail loads after a remount
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- restores the issue scroller before paint, including when detail loads after a remount
   useLayoutEffect(() => {
     const scroller = scrollRef.current;
     if (scrollKey === null || scroller === null) return;

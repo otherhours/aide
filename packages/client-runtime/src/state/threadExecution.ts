@@ -6,10 +6,10 @@ import {
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
   usageLimitNoticeResetAt,
-} from "@aide/shared/orchestrationV2ThreadError";
-import type { RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_DISPLAY_NAMES, type ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/shared/orchestrationV2ThreadError";
+import type { RunId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { PROVIDER_DISPLAY_NAMES, type ProviderOptionDescriptor } from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   isOrchestrationV2WorkActive,
   isProviderNativeSubagentThread,
@@ -23,14 +23,14 @@ import {
   type OrchestrationV2ExecutionNode,
   type OrchestrationV2LimitRecovery,
   type OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@aide/contracts/server";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@diffy/contracts/server";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,
   isPullRequestWatchTask,
-} from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@diffy/shared/orchestrationV2PendingBackgroundWork";
 import {
   DEFAULT_VARIANT_CHOICE_ID,
   getModelSelectionStringOptionValue,
@@ -38,9 +38,9 @@ import {
   getProviderOptionStatedValue,
   resolveSelectableModel,
   withLegacyUltracodeEffort,
-} from "@aide/shared/model";
-import { unsentManualContinuationSource } from "@aide/shared/orchestrationV2ManualContinuation";
-import { formatDuration } from "@aide/shared/orchestrationTimingCopy";
+} from "@diffy/shared/model";
+import { unsentManualContinuationSource } from "@diffy/shared/orchestrationV2ManualContinuation";
+import { formatDuration } from "@diffy/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 
 import {

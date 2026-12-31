@@ -1,10 +1,10 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import type { EnvironmentProject, EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/project-grouping";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@diffy/client-runtime/state/shell";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type { AnyRouter } from "@tanstack/react-router";
 
 import { hasPendingKeys } from "./components/chat/pendingKeys";

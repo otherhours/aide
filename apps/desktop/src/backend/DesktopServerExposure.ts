@@ -1,19 +1,19 @@
 import {
   createAdvertisedEndpoint,
   type CreateAdvertisedEndpointInput,
-} from "@aide/shared/advertisedEndpoint";
-import { isBenchmarkingAddressHost } from "@aide/shared/hostClassification";
+} from "@diffy/shared/advertisedEndpoint";
+import { isBenchmarkingAddressHost } from "@diffy/shared/hostClassification";
 import {
   DesktopServerExposureModeSchema,
   type DesktopServerExposureMode,
   type DesktopServerExposureState,
-} from "@aide/contracts/ipc";
-import type { AdvertisedEndpoint, AdvertisedEndpointProvider } from "@aide/contracts/remoteAccess";
+} from "@diffy/contracts/ipc";
+import type { AdvertisedEndpoint, AdvertisedEndpointProvider } from "@diffy/contracts/remoteAccess";
 import {
   disableOwnedTailscaleServe,
   isTailscaleIpv4Address,
   readTailscaleStatus,
-} from "@aide/tailscale";
+} from "@diffy/tailscale";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -300,7 +300,7 @@ export class DesktopServerExposure extends Context.Service<
     readonly disableRetiredTailscaleServe: Effect.Effect<void>;
     readonly getAdvertisedEndpoints: Effect.Effect<readonly AdvertisedEndpoint[]>;
   }
->()("@aide/desktop/backend/DesktopServerExposure") {}
+>()("@diffy/desktop/backend/DesktopServerExposure") {}
 
 interface RuntimeState {
   readonly requestedMode: DesktopServerExposureMode;

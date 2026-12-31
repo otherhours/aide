@@ -1,13 +1,13 @@
-import { canUpdateProvider } from "@aide/client-runtime/provider-update";
+import { canUpdateProvider } from "@diffy/client-runtime/provider-update";
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 
 import {
   canOneClickUpdateProviderCandidate,
   isProviderUpdateCandidate,
   type ProviderUpdateCandidate,
-} from "@aide/client-runtime/provider-update-all";
+} from "@diffy/client-runtime/provider-update-all";
 import {
   getProviderUpdateSidebarPillView,
   reuseProviderUpdateCandidates,

@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -66,15 +66,15 @@ describe("canRevokeOtherClients", () => {
 
 describe("resolveCurrentOriginPairingUrl", () => {
   it.each([
-    ["aide://app/settings/connections", null],
+    ["diffy://app/settings/connections", null],
     ["http://127.0.0.1:3774/settings", null],
     ["http://127.0.0.2:3773/settings", null],
     ["http://[::ffff:127.0.0.1]:3773/settings", null],
     ["http://0.0.0.0:3773/settings", null],
     ["http://[::]:3773/settings", null],
     ["http://[::ffff:0.0.0.0]:3773/settings", null],
-    ["http://aide.localhost:3773/settings/connections", null],
-    ["http://aide.localhost.:3773/settings", null],
+    ["http://diffy.localhost:3773/settings/connections", null],
+    ["http://diffy.localhost.:3773/settings", null],
     ["https://host.example.ts.net/settings", "https://host.example.ts.net/pair#token=abc"],
   ])("from %s", (href, expected) => {
     expect(resolveCurrentOriginPairingUrl("abc", href)).toBe(expected);
@@ -136,7 +136,7 @@ describe("connectedPairingEndpoints", () => {
     pairingShareOptions({
       endpoints: connectedPairingEndpoints(input),
       credential: "CODE",
-      hostedAppUrl: "https://aide.invalid",
+      hostedAppUrl: "https://diffy.invalid",
     }).map(({ url }) => url);
 
   it("offers the address in use first, then each other address once", () => {
@@ -152,11 +152,11 @@ describe("connectedPairingEndpoints", () => {
           { kind: "lan", httpBaseUrl: "http://192.168.1.5:3773/" },
           { kind: "tailnet", httpBaseUrl: "http://100.80.1.2:3773/" },
         ],
-        prepared: { target: relayTarget, httpBaseUrl: "https://host.aide.example/" },
-        connectHttpBaseUrl: "https://host.aide.example/",
+        prepared: { target: relayTarget, httpBaseUrl: "https://host.diffy.example/" },
+        connectHttpBaseUrl: "https://host.diffy.example/",
       }),
     ).toEqual([
-      "https://aide.invalid/pair?host=https%3A%2F%2Fhost.aide.example%2F#token=CODE",
+      "https://diffy.invalid/pair?host=https%3A%2F%2Fhost.diffy.example%2F#token=CODE",
       "http://192.168.1.5:3773/pair#token=CODE",
       "http://100.80.1.2:3773/pair#token=CODE",
     ]);

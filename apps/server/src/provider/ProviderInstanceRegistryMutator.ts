@@ -2,8 +2,8 @@
 import type {
   ProviderInstanceConfigMap,
   ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { SecretReference } from "@aide/contracts/secretReference";
+} from "@diffy/contracts/providerInstance";
+import type { SecretReference } from "@diffy/contracts/secretReference";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -26,4 +26,4 @@ export interface ProviderInstanceRegistryMutatorShape {
 export class ProviderInstanceRegistryMutator extends Context.Service<
   ProviderInstanceRegistryMutator,
   ProviderInstanceRegistryMutatorShape
->()("aide/provider/ProviderInstanceRegistryMutator") {}
+>()("diffy/provider/ProviderInstanceRegistryMutator") {}

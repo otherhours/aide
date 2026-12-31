@@ -1,4 +1,4 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -40,7 +40,7 @@ export class PendingSettleScripts extends Context.Service<
     /** Whether the table still queues it: a workspace move deletes the row in its own write. */
     readonly isPersisted: (threadId: ThreadId) => Effect.Effect<boolean, SqlError.SqlError>;
   }
->()("aide/orchestration-v2/PendingSettleScripts") {}
+>()("diffy/orchestration-v2/PendingSettleScripts") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

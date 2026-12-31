@@ -1,9 +1,9 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@aide/contracts/environment";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@diffy/contracts/environment";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
-} from "@aide/contracts/relay";
+} from "@diffy/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -1,9 +1,9 @@
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,
-} from "@aide/source-control-core/server/driver";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+} from "@diffy/source-control-core/server/driver";
+import * as SourceControlRateLimit from "@diffy/source-control-core/server/SourceControlRateLimit";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -28,7 +28,7 @@ export class SourceControlDrivers extends Context.Service<
     /** The instances built so far, in `kinds` order. */
     readonly loaded: () => ReadonlyArray<SourceControlDriverInstance>;
   }
->()("aide/sourceControl/builtInDrivers/SourceControlDrivers") {}
+>()("diffy/sourceControl/builtInDrivers/SourceControlDrivers") {}
 
 /** @public */
 export function fromInstances(
@@ -46,20 +46,20 @@ type DriverImport = () => Promise<{ readonly driver: Pick<SourceControlDriver, "
 
 // Each driver is a large module graph, and most servers only ever talk to one host.
 const DRIVERS: Readonly<Record<string, DriverImport>> = {
-  github: () => import("@aide/source-control-github/server/driver"),
-  "cursor-origin": () => import("@aide/source-control-cursor-origin/server/driver"),
-  gitlab: () => import("@aide/source-control-gitlab/server/driver"),
-  gitcafe: () => import("@aide/source-control-gitcafe/server/driver"),
-  "tanstack-source": () => import("@aide/source-control-tanstack-source/server/driver"),
-  forgejo: () => import("@aide/source-control-forgejo/server/driver"),
-  bitbucket: () => import("@aide/source-control-bitbucket/server/driver"),
-  "bitbucket-data-center": () => import("@aide/source-control-bitbucket-data-center/server/driver"),
-  "azure-devops": () => import("@aide/source-control-azure-devops/server/driver"),
+  github: () => import("@diffy/source-control-github/server/driver"),
+  "cursor-origin": () => import("@diffy/source-control-cursor-origin/server/driver"),
+  gitlab: () => import("@diffy/source-control-gitlab/server/driver"),
+  gitcafe: () => import("@diffy/source-control-gitcafe/server/driver"),
+  "tanstack-source": () => import("@diffy/source-control-tanstack-source/server/driver"),
+  forgejo: () => import("@diffy/source-control-forgejo/server/driver"),
+  bitbucket: () => import("@diffy/source-control-bitbucket/server/driver"),
+  "bitbucket-data-center": () => import("@diffy/source-control-bitbucket-data-center/server/driver"),
+  "azure-devops": () => import("@diffy/source-control-azure-devops/server/driver"),
 };
 
 /** @public */
 export const DriverLoaders = Context.Reference<Readonly<Record<string, DriverImport>>>(
-  "aide/sourceControl/builtInDrivers/DriverLoaders",
+  "diffy/sourceControl/builtInDrivers/DriverLoaders",
   { defaultValue: () => DRIVERS },
 );
 

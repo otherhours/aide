@@ -1,19 +1,19 @@
 /// <reference lib="dom" />
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { CommandId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind } from "@aide/contracts/issue";
+import { CommandId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { IssueTrackerKind } from "@diffy/contracts/issue";
 import { expect } from "e2e";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const uuid = Effect.flatMap(SecureRandom.SecureRandom, (random) => random.uuidV4());
 
 const linkItems = Effect.fn("scenario.linkItems")(
   function* (origin: string, threadId: ThreadId) {
-    const client = yield* rpcClient(AIDE_HOME, origin);
+    const client = yield* rpcClient(DIFFY_HOME, origin);
     const { thread } = yield* client["orchestration.getThreadProjection"]({ threadId });
     for (let index = 1; index <= 30; index++) {
       yield* client["orchestration.dispatchCommand"]({
@@ -64,13 +64,13 @@ const linkItems = Effect.fn("scenario.linkItems")(
 test(
   "Unlinking a pull request keeps the Linked items list where it was",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Linked work", messages: ["first"] });
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Linked work", messages: ["first"] });
     await runPromise(linkItems(app.baseUrl ?? "", ThreadId.make(thread.threadId)));
     // Tall enough that the panel's first issue is far above the pull requests.
     await browser.setViewport({ width: 1440, height: 1180 });
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByRole("button", "Linked items L", { exact: true }).tap();
     await screen.getByText("Pull requests", { exact: true }).waitFor();

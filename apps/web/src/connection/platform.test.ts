@@ -1,12 +1,12 @@
-import { AuthStandardClientScopes } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthStandardClientScopes } from "@diffy/contracts/auth";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   type DesktopBridge,
   type DesktopEnvironmentBootstrap,
   type DesktopSshEnvironmentBootstrap,
   type DesktopSshEnvironmentTarget,
-} from "@aide/contracts/ipc";
+} from "@diffy/contracts/ipc";
 import { describe, expect, it } from "@effect/vitest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -14,7 +14,7 @@ import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
 import * as TestClock from "effect/testing/TestClock";
 import { afterEach, vi } from "vite-plus/test";
-import { ConnectionBlockedError, ConnectionTransientError } from "@aide/client-runtime/connection";
+import { ConnectionBlockedError, ConnectionTransientError } from "@diffy/client-runtime/connection";
 
 import {
   canRetainCachedPlatformRegistrationAfterRefreshFailure,
@@ -433,7 +433,7 @@ describe("desktop primary bearer refresh", () => {
       "desktop-bearer-token",
   ) {
     vi.stubGlobal("window", {
-      location: { origin: "aide://app", href: "aide://app/" },
+      location: { origin: "diffy://app", href: "diffy://app/" },
       desktopBridge: {
         getLocalEnvironmentEnabled: () => true,
         getLocalEnvironmentBootstraps,
@@ -483,7 +483,7 @@ describe("desktop primary bearer refresh", () => {
               policy: "desktop-managed-local",
               bootstrapMethods: ["desktop-bootstrap"],
               sessionMethods: ["bearer-access-token"],
-              sessionCookieName: "aide_session",
+              sessionCookieName: "diffy_session",
             },
           });
         }),

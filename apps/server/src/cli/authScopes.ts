@@ -1,4 +1,4 @@
-import { AuthGrantScope } from "@aide/contracts/auth";
+import { AuthGrantScope } from "@diffy/contracts/auth";
 import * as Flag from "effect/cli/Flag";
 
 export const authScopesFlag = (defaults: ReadonlyArray<AuthGrantScope>) =>

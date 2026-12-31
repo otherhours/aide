@@ -1,10 +1,10 @@
-import { parseScopedThreadKey } from "@aide/client-runtime/environment";
-import { AuthPreviewOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopPreviewBridge, DesktopPreviewOpenLinkEvent } from "@aide/contracts/ipc";
-import { FILL_PREVIEW_VIEWPORT } from "@aide/contracts/preview";
+import { parseScopedThreadKey } from "@diffy/client-runtime/environment";
+import { AuthPreviewOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DesktopPreviewBridge, DesktopPreviewOpenLinkEvent } from "@diffy/contracts/ipc";
+import { FILL_PREVIEW_VIEWPORT } from "@diffy/contracts/preview";
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { runAtomCommand } from "@diffy/client-runtime/state/runtime";
 import { type ComponentProps, useState } from "react";
 
 import { primaryEnvironmentIdAtom } from "~/state/primaryEnvironment";

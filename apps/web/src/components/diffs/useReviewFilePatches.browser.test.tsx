@@ -1,6 +1,6 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ReviewDiffPreviewSource } from "@aide/contracts/review";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ReviewDiffPreviewSource } from "@diffy/contracts/review";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

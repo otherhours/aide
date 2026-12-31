@@ -1,10 +1,10 @@
 import {
   managedRuntimeModeDenial,
   providerRuntimeModeLimitMessage,
-} from "@aide/client-runtime/contract-labels";
-import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ProviderRuntimeModeLimit } from "@aide/contracts/server";
+} from "@diffy/client-runtime/contract-labels";
+import type { ManagedPolicySummary } from "@diffy/contracts/managedPolicy";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimit } from "@diffy/contracts/server";
 import { mSource, msg, type Msg } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import {

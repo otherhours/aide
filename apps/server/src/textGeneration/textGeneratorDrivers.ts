@@ -1,4 +1,4 @@
-import type { TextGeneratorKind, TextGeneratorModel } from "@aide/contracts/settings";
+import type { TextGeneratorKind, TextGeneratorModel } from "@diffy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -105,7 +105,7 @@ const sendJson = Effect.fn("TextGenerator.sendJson")(function* <S extends Schema
     Effect.mapError(
       (cause) =>
         new TextGeneratorRequestError({
-          detail: `${label} returned a reply aide couldn't read.`,
+          detail: `${label} returned a reply diffy couldn't read.`,
           cause,
         }),
     ),

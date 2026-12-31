@@ -1,4 +1,4 @@
-import type { RelayManagedEndpointRuntimeConfig } from "@aide/contracts/relay";
+import type { RelayManagedEndpointRuntimeConfig } from "@diffy/contracts/relay";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";

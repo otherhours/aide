@@ -1,7 +1,7 @@
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import { isProviderNativeImageAttachment } from "@aide/provider-core/server/attachmentPrompt";
-import type * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { imageMimeTypeFromBytes } from "@aide/shared/image";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
+import { isProviderNativeImageAttachment } from "@diffy/provider-core/server/attachmentPrompt";
+import type * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
+import { imageMimeTypeFromBytes } from "@diffy/shared/image";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 

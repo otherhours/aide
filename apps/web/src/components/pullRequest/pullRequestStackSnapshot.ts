@@ -1,4 +1,4 @@
-import type { PullRequestStack } from "@aide/contracts/pullRequest";
+import type { PullRequestStack } from "@diffy/contracts/pullRequest";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";

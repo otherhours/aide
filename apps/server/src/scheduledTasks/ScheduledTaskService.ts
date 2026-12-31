@@ -5,17 +5,17 @@ import {
   ThreadId,
   type ProjectId,
   type RunId,
-} from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@aide/contracts/chatAttachment";
+} from "@diffy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@diffy/contracts/chatAttachment";
 import {
   managedPolicyDeniedMessage,
   managedRuntimeModeDenial,
-} from "@aide/contracts/managedPolicy";
+} from "@diffy/contracts/managedPolicy";
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type OrchestrationV2Run,
   OrchestrationV2ThreadReference,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   ScheduledTask,
   ScheduledTaskError,
@@ -38,7 +38,7 @@ import {
   type ScheduledTaskSetEnabledInput,
   type ScheduledTaskThreadMode,
   type ScheduledTaskUpsertInput,
-} from "@aide/contracts/scheduledTask";
+} from "@diffy/contracts/scheduledTask";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -47,10 +47,10 @@ import * as Mac from "effect/crypto/Mac";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import { isSlashCommand } from "@aide/shared/composerTrigger";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { isSlashCommand } from "@diffy/shared/composerTrigger";
+import { splitsSurrogatePair } from "@diffy/shared/assistantCitations";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Exit from "effect/Exit";
 import * as FiberMap from "effect/FiberMap";
 import * as Duration from "effect/Duration";
@@ -79,13 +79,13 @@ import * as SecretRequests from "../secrets/SecretRequests.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as DueHint from "../scheduling/DueHint.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
-import { backgroundWorkHoldsCompletion } from "@aide/shared/orchestrationV2PendingBackgroundWork";
+import { backgroundWorkHoldsCompletion } from "@diffy/shared/orchestrationV2PendingBackgroundWork";
 import {
   latestExecutedRun,
   latestRootProviderFailure,
   usageLimitContinuationChain,
   usageLimitRecoveryResetAt,
-} from "@aide/shared/orchestrationV2ThreadError";
+} from "@diffy/shared/orchestrationV2ThreadError";
 import { MAX_OVERDUE_ARM_MS } from "../orchestration-v2/usageLimitRecovery.ts";
 import {
   currentFixedTimeSlot,
@@ -112,8 +112,8 @@ import {
 } from "./webhookDedupe.ts";
 import { describeFailedWebhookFilter, findFailedWebhookFilter } from "./webhookFilter.ts";
 import { constantTimeEquals, verifyWebhookSignature } from "./webhookVerification.ts";
-import { withLocalTracing } from "@aide/shared/relayTracing";
-import { routineSpan } from "@aide/shared/observability";
+import { withLocalTracing } from "@diffy/shared/relayTracing";
+import { routineSpan } from "@diffy/shared/observability";
 
 export const WEBHOOK_ROUTE_PREFIX = "/api/hooks";
 
@@ -177,7 +177,7 @@ export function relayHookBaseUrl(input: {
 }
 
 export class ScheduledTaskWebhookOrigin extends Context.Reference<Effect.Effect<WebhookOrigin>>(
-  "aide/scheduledTasks/ScheduledTaskWebhookOrigin",
+  "diffy/scheduledTasks/ScheduledTaskWebhookOrigin",
   {
     defaultValue: () => Effect.succeed({ relayHookBaseUrl: null }),
   },
@@ -371,7 +371,7 @@ export class ScheduledTaskService extends Context.Service<
       request: WebhookTriggerRequest,
     ) => Effect.Effect<WebhookTriggerResult, ScheduledTaskError>;
   }
->()("aide/scheduledTasks/ScheduledTaskService") {}
+>()("diffy/scheduledTasks/ScheduledTaskService") {}
 
 function taskError(message: string, input?: { taskId?: ScheduledTaskId; cause?: unknown }) {
   return new ScheduledTaskError({

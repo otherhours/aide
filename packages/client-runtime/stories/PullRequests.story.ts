@@ -1,7 +1,7 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@aide/contracts/environment";
-import { IssueTrackerKind } from "@aide/contracts/issue";
-import { PullRequestOperationError, type PullRequestRef } from "@aide/contracts/pullRequest";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@diffy/contracts/environment";
+import { IssueTrackerKind } from "@diffy/contracts/issue";
+import { PullRequestOperationError, type PullRequestRef } from "@diffy/contracts/pullRequest";
 import { describe, expect, it } from "@effect/vitest";
 
 import { SshConnectionProfile } from "../src/connection/catalog.ts";

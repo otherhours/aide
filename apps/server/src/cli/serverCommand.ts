@@ -1,5 +1,5 @@
-import { SERVER_EXIT_CODE_INCOMPATIBLE_DATABASE } from "@aide/contracts/desktopBootstrap";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { SERVER_EXIT_CODE_INCOMPATIBLE_DATABASE } from "@diffy/contracts/desktopBootstrap";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -65,7 +65,7 @@ const runServerCommand = Effect.fnUntraced(
     if (config.autoBootstrapProjectFromCwd && config.cwd !== config.cwd.trimEnd()) {
       return yield* new CliError.UserError({
         cause:
-          "Project paths cannot end in whitespace. Rename the folder or start aide from another directory.",
+          "Project paths cannot end in whitespace. Rename the folder or start diffy from another directory.",
       });
     }
     const run = Effect.raceFirst(
@@ -100,7 +100,7 @@ export const runDefaultServerCommand = Effect.fnUntraced(function* (flags: CliSe
     if (!explicitPath && (!(yield* fs.exists(cwd)) || (yield* fs.stat(cwd)).type !== "Directory")) {
       return yield* new CliError.UserError({
         cause: cwd,
-        userMessage: `Unknown command ${yield* encodeCommand(cwd)}. Use "aide --help" for commands or an explicit path such as "aide ./my-project" for a new directory.`,
+        userMessage: `Unknown command ${yield* encodeCommand(cwd)}. Use "diffy --help" for commands or an explicit path such as "diffy ./my-project" for a new directory.`,
       });
     }
   }
@@ -108,7 +108,7 @@ export const runDefaultServerCommand = Effect.fnUntraced(function* (flags: CliSe
 });
 
 export const startCommand = Command.make("start", { ...sharedServerCommandFlags }).pipe(
-  Command.withDescription("Same as `aide`."),
+  Command.withDescription("Same as `diffy`."),
   Command.unlisted,
   Command.withHandler((flags) => runServerCommand(flags, { rejectRunningServer: true })),
 );
@@ -117,9 +117,9 @@ export const startCommand = Command.make("start", { ...sharedServerCommandFlags 
 const { autoBootstrapProjectFromCwd: _, ...serveCommandFlags } = sharedServerCommandFlags;
 
 export const serveCommand = Command.make("serve", serveCommandFlags).pipe(
-  Command.withShortDescription("Run aide in this terminal, with no browser."),
+  Command.withShortDescription("Run diffy in this terminal, with no browser."),
   Command.withDescription(
-    "Run aide in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `aide pair`. To set up access from your other devices, run `aide up`.",
+    "Run diffy in this terminal without opening a browser, and print pairing details. The background service runs this too, without printing them: pair with `diffy pair`. To set up access from your other devices, run `diffy up`.",
   ),
   Command.withHandler((flags) =>
     runServerCommand(

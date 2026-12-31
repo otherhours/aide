@@ -1,6 +1,6 @@
 import * as NodeUtil from "node:util";
 
-import type { ProjectSettingsOverrides } from "@aide/contracts/settings";
+import type { ProjectSettingsOverrides } from "@diffy/contracts/settings";
 import * as Effect from "effect/Effect";
 
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";

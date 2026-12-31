@@ -5,10 +5,10 @@ import {
   type SpeechSynthesisRequest,
   type SpeechSynthesisCatalog,
   type SpeechSynthesisWord,
-} from "@aide/contracts/readAloud";
-import type { SecretReference } from "@aide/contracts/secretReference";
-import type { ServerSettingsError } from "@aide/contracts/settings";
-import { SettingsSecretValue, isSecretReference } from "@aide/contracts/settingsSecretValue";
+} from "@diffy/contracts/readAloud";
+import type { SecretReference } from "@diffy/contracts/secretReference";
+import type { ServerSettingsError } from "@diffy/contracts/settings";
+import { SettingsSecretValue, isSecretReference } from "@diffy/contracts/settingsSecretValue";
 import {
   CloudSpeechApiKey,
   CloudSpeechError,
@@ -19,14 +19,14 @@ import {
   type CloudSpeechProvider,
   type SpeechAudioEncoding,
   type SpeechTranscriptionOptions,
-} from "@aide/contracts/speech";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
-import { splitReadAloudSpans } from "@aide/shared/read-aloud";
+} from "@diffy/contracts/speech";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
+import { splitReadAloudSpans } from "@diffy/shared/read-aloud";
 import {
   cloudSpeechLanguages,
   effectiveSpeechLanguage,
   encodeSpeechWav,
-} from "@aide/shared/speech";
+} from "@diffy/shared/speech";
 import * as Context from "effect/Context";
 import * as ByteSize from "effect/ByteSize";
 import * as Effect from "effect/Effect";
@@ -307,7 +307,7 @@ export class CloudSpeech extends Context.Service<
       encoding?: SpeechAudioEncoding | "m4a",
     ) => Effect.Effect<string, CloudSpeechError | SpeechInvalidAudioError | ServerSettingsError>;
   }
->()("aide/speech/CloudSpeech") {}
+>()("diffy/speech/CloudSpeech") {}
 
 export const layer = Layer.effect(
   CloudSpeech,

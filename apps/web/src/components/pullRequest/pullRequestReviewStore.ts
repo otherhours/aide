@@ -1,4 +1,4 @@
-import { type PullRequestRef, PullRequestReviewCommentDraft } from "@aide/contracts/pullRequest";
+import { type PullRequestRef, PullRequestReviewCommentDraft } from "@diffy/contracts/pullRequest";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
 import { persist, type PersistStorage } from "zustand/middleware";
@@ -217,7 +217,7 @@ export const usePullRequestReviewStore = create<PullRequestReviewStoreState>()(
         }),
     }),
     {
-      name: "aide:pull-request-review-drafts:v1",
+      name: "diffy:pull-request-review-drafts:v1",
       storage: reviewDraftStorage,
       partialize: ({ drafts, summaries, commentBodies }) => ({ drafts, summaries, commentBodies }),
       merge: (persisted, current) => ({ ...current, ...restoreReviewDrafts(persisted).restored }),

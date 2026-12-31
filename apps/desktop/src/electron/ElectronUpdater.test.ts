@@ -7,7 +7,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Fiber from "effect/Fiber";
 import * as TestClock from "effect/testing/TestClock";
 import * as Path from "effect/Path";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { autoUpdater } from "electron-updater";
 import type * as NodeChildProcess from "node:child_process";
 import * as NodeModule from "node:module";
@@ -28,7 +28,7 @@ const nativeUpdater = vi.hoisted(() => {
   electronModule.exports = {
     app: {
       getVersion: () => "1.0.0",
-      getName: () => "aide",
+      getName: () => "diffy",
       isPackaged: true,
       quit: () => undefined,
       once: () => undefined,
@@ -119,9 +119,9 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-appimage-install-" });
-        const appImagePath = path.join(dir, "aide-Code.AppImage");
-        const stagedPath = path.join(dir, "aide-1.0.1.AppImage");
+        const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-appimage-install-" });
+        const appImagePath = path.join(dir, "diffy-Code.AppImage");
+        const stagedPath = path.join(dir, "diffy-1.0.1.AppImage");
         const fdReportPath = path.join(dir, "relaunched-fds.txt");
         yield* fileSystem.writeFileString(appImagePath, "old AppImage");
         yield* fileSystem.writeFileString(

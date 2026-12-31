@@ -20,12 +20,12 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))((it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const statePath = (yield* Path.Path).join(
-        yield* fs.makeTempDirectoryScoped({ prefix: "aide-policy-show-" }),
+        yield* fs.makeTempDirectoryScoped({ prefix: "diffy-policy-show-" }),
         "server-runtime.json",
       );
       const loaded = (organization: string) =>
         ManagedPolicy.loadedPolicy({
-          path: "/etc/aide/policy.json",
+          path: "/etc/diffy/policy.json",
           document: { schemaVersion: 1, organization },
         });
       const installed = yield* loaded("Example Corp");
@@ -41,14 +41,14 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))((it) => {
           return yield* describeRunningServer(statePath, current);
         });
 
-      assert.include(yield* describeRunningServer(statePath, installed), "No aide server");
+      assert.include(yield* describeRunningServer(statePath, installed), "No diffy server");
       assert.include(yield* running(installed), "loaded this policy.");
       assert.include(
         yield* running(yield* loaded("Other Corp")),
-        "loaded Other Corp's policy from /etc/aide/policy.json",
+        "loaded Other Corp's policy from /etc/diffy/policy.json",
       );
-      assert.include(yield* running(null), "loaded no policy. Restart aide");
-      assert.include(yield* running(installed, null), "Restart aide to apply");
+      assert.include(yield* running(null), "loaded no policy. Restart diffy");
+      assert.include(yield* running(installed, null), "Restart diffy to apply");
       assert.include(yield* running(null, null), "runs without a policy, as installed");
       assert.include(yield* running(undefined), "does not report which policy it loaded");
     }),

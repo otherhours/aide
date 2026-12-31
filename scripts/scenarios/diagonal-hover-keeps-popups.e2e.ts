@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 interface Point {
   readonly x: number;
@@ -34,12 +34,12 @@ async function glide(
 test(
   "Hover cards and context submenus stay open when the pointer moves diagonally",
   WEB,
-  async ({ aide, app, browser }) => {
-    const project = await aide.project("demo");
-    await aide.thread({ project, title: "Alpha", messages: ["a"] });
-    await aide.thread({ project, title: "Bravo", messages: ["b"] });
-    const charlie = await aide.thread({ project, title: "Charlie", messages: ["c"] });
-    await aide.open(charlie);
+  async ({ diffy, app, browser }) => {
+    const project = await diffy.project("demo");
+    await diffy.thread({ project, title: "Alpha", messages: ["a"] });
+    await diffy.thread({ project, title: "Bravo", messages: ["b"] });
+    const charlie = await diffy.thread({ project, title: "Charlie", messages: ["c"] });
+    await diffy.open(charlie);
 
     const rowSelector = `[data-sidebar-row$=":${charlie.threadId}"]`;
     const row = browser.locator(rowSelector);

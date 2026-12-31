@@ -1,10 +1,10 @@
 import {
   backgroundCompactionDescription,
   managedCapabilityDenial,
-} from "@aide/client-runtime/contract-labels";
+} from "@diffy/client-runtime/contract-labels";
 import { useAuth } from "@clerk/react";
 import { TriangleAlertIcon, XIcon } from "lucide-react";
-import { hiddenSettingInUse, hiddenSettingsVisible } from "@aide/client-runtime/hidden-settings";
+import { hiddenSettingInUse, hiddenSettingsVisible } from "@diffy/client-runtime/hidden-settings";
 import { T, useGT, useMessages } from "gt-react";
 
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
@@ -158,8 +158,8 @@ function KeepRunningInTrayRow() {
       devicePreference
       description={
         navigator.platform.toLowerCase().includes("linux")
-          ? gt`Keep aide in the system tray when closed. Quits normally if no tray exists.`
-          : gt`Keep aide in the system tray when closed so agents stay active.`
+          ? gt`Keep diffy in the system tray when closed. Quits normally if no tray exists.`
+          : gt`Keep diffy in the system tray when closed so agents stay active.`
       }
       status={permissionMessage}
       control={

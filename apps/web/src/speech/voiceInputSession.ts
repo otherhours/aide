@@ -7,16 +7,16 @@ import {
   type VoiceInputControllerDependencies,
   type VoiceInputFailure,
   type VoiceInputState,
-} from "@aide/client-runtime/voice-input";
+} from "@diffy/client-runtime/voice-input";
 import {
   type AttachmentAddition,
   beginAttachmentAddition,
   endAttachmentAddition,
-} from "@aide/client-runtime/state/attachments";
-import type { PreparedConnection } from "@aide/client-runtime/connection";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { EnvironmentInternalError } from "@aide/contracts/environmentHttp";
-import { type ClientSettings, DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+} from "@diffy/client-runtime/state/attachments";
+import type { PreparedConnection } from "@diffy/client-runtime/connection";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { EnvironmentInternalError } from "@diffy/contracts/environmentHttp";
+import { type ClientSettings, DEFAULT_CLIENT_SETTINGS } from "@diffy/contracts/settings";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
@@ -25,8 +25,8 @@ import type {
   SpeechPostProcessingOptions,
   SpeechStreamText,
   SpeechTranscriptionOptions,
-} from "@aide/contracts/speech";
-import { encodeSpeechWav, resolveSpeechVocabulary } from "@aide/shared/speech";
+} from "@diffy/contracts/speech";
+import { encodeSpeechWav, resolveSpeechVocabulary } from "@diffy/shared/speech";
 import * as Schema from "effect/Schema";
 import { useEffect, useSyncExternalStore } from "react";
 
@@ -44,7 +44,7 @@ import {
   useRawAudioChoice,
 } from "./voiceConsent";
 import { getMessages, msg, useMessages } from "gt-react";
-import { translatableError } from "@aide/client-runtime/errors";
+import { translatableError } from "@diffy/client-runtime/errors";
 
 const isEnvironmentInternalError = Schema.is(EnvironmentInternalError);
 
@@ -555,13 +555,13 @@ export function useRetainedVoiceInputSession(input: {
 }) {
   const [rawAudio] = useRawAudioChoice();
   const recording = useSyncExternalStore(subscribeRegistry, activeRecording);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- retain raw capture independently of changes to the transcription destination
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- retain raw capture independently of changes to the transcription destination
   useEffect(() => (recording ? retainVoiceInputSession(recording.key) : undefined), [recording]);
   const { cloudProvider, cloudModel } = input;
   const prepared = input.onDevice ? null : input.prepared;
   const grantId = input.onDevice || prepared ? input.grantId : null;
   const ready = grantId !== null || rawAudio === true;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- retains the shared recording session for this destination while mounted
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- retains the shared recording session for this destination while mounted
   useEffect(() => {
     if (!ready || typeof navigator === "undefined") return;
     return retainVoiceInputSession({ prepared, grantId, cloudProvider, cloudModel });

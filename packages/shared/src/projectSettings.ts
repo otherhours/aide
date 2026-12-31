@@ -4,10 +4,10 @@ import type {
   McpServerConfig,
   McpServerProjectOverrides,
   McpServers,
-} from "@aide/contracts/agentTools";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ThreadEnvMode } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/agentTools";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ThreadEnvMode } from "@diffy/contracts/environment";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
   resolveProjectProviderInstanceEnabled,
@@ -16,18 +16,18 @@ import {
   type ProjectSettingsOverrides,
   type ServerSettings,
   type WorktreeCleanupRules,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import {
   PROJECT_FILE_BACKED_SETTINGS,
   type ProjectFileBackedSettingKey,
   type ResolvedServerSettings,
-  type AideProjectFile,
-} from "@aide/contracts/aideProjectFile";
+  type DiffyProjectFile,
+} from "@diffy/contracts/diffyProjectFile";
 import { readCustomModelEntries } from "./model.ts";
 import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "./path.ts";
 import { fallbackTextGenerationModelSelection } from "./serverSettings.ts";
 
-export type ProjectSettingSource = "environment" | "project" | "aide.json";
+export type ProjectSettingSource = "environment" | "project" | "diffy.json";
 
 export type ProjectSettingSources = Readonly<
   Record<ProjectScopedServerSettingKey, ProjectSettingSource>
@@ -70,13 +70,13 @@ export function resolveProjectSettings(
   settings: ServerSettings,
   projectId: ProjectId | null,
   project: LegacyProjectSettingsFields | null | undefined,
-  projectFile: AideProjectFile | null,
+  projectFile: DiffyProjectFile | null,
 ): ResolvedProjectSettings<ResolvedServerSettings>;
 export function resolveProjectSettings(
   settings: ServerSettings,
   projectId: ProjectId | null,
   project?: LegacyProjectSettingsFields | null,
-  projectFile?: AideProjectFile | null,
+  projectFile?: DiffyProjectFile | null,
 ): ResolvedProjectSettings {
   const resolved = resolveProjectOverrides(settings, projectId, project);
   return projectFile === undefined ? resolved : applyProjectFile(resolved, projectFile);
@@ -84,7 +84,7 @@ export function resolveProjectSettings(
 
 function applyProjectFile(
   resolved: ResolvedProjectSettings,
-  projectFile: AideProjectFile | null,
+  projectFile: DiffyProjectFile | null,
 ): ResolvedProjectSettings {
   let effective: Record<string, unknown> | null = null;
   let sources: Record<ProjectScopedServerSettingKey, ProjectSettingSource> | null = null;
@@ -104,7 +104,7 @@ function applyProjectFile(
 export function resolveProjectFileBackedSetting<K extends ProjectFileBackedSettingKey>(
   key: K,
   setting: ServerSettings[K],
-  projectFile: AideProjectFile | null,
+  projectFile: DiffyProjectFile | null,
 ): { value: ResolvedServerSettings[K]; source: ProjectSettingSource } {
   if (setting !== null) {
     return { value: setting as ResolvedServerSettings[K], source: "environment" };
@@ -113,7 +113,7 @@ export function resolveProjectFileBackedSetting<K extends ProjectFileBackedSetti
   const fromFile = projectFile?.[field] as ResolvedServerSettings[K] | undefined;
   return fromFile === undefined
     ? { value: builtIn as ResolvedServerSettings[K], source: "environment" }
-    : { value: fromFile, source: "aide.json" };
+    : { value: fromFile, source: "diffy.json" };
 }
 
 function resolveProjectOverrides(

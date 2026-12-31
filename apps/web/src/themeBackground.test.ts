@@ -1,9 +1,9 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 const query = vi.hoisted(() => vi.fn());
 vi.mock(
-  import("@aide/client-runtime/state/runtime"),
+  import("@diffy/client-runtime/state/runtime"),
   () =>
     ({
       executeAtomQuery: query,

@@ -9,17 +9,17 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
-import { createModelSelection } from "@aide/shared/model";
+import { createModelSelection } from "@diffy/shared/model";
 import { expect } from "vite-plus/test";
 
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { CodexSettings } from "@aide/contracts/settings";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { CodexSettings } from "@diffy/contracts/settings";
 
 import * as ServerConfig from "../config.ts";
 import { makeProcessProbe, processProbeSource } from "../testUtils/processProbe.ts";
 import type * as TextGeneration from "./TextGeneration.ts";
 import { makeCodexTextGeneration } from "./CodexTextGeneration.ts";
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
 const decodeCodexSettings = Schema.decodeSync(CodexSettings);
 
 const DEFAULT_TEST_MODEL_SELECTION = createModelSelection(
@@ -28,7 +28,7 @@ const DEFAULT_TEST_MODEL_SELECTION = createModelSelection(
 );
 
 const layerCodexTextGenerationTest = ServerConfig.ServerConfig.layerTest(process.cwd(), {
-  prefix: "aide-codex-text-generation-test-",
+  prefix: "diffy-codex-text-generation-test-",
 }).pipe(Layer.provideMerge(NodeServices.layer));
 
 interface FakeCodexInput {
@@ -174,7 +174,7 @@ function withFakeCodexEnv<A, E, R>(
 ) {
   return Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-codex-text-" });
+    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-codex-text-" });
     const codexPath = yield* makeFakeCodexBinary(tempDir, input);
     const config = decodeCodexSettings({
       binaryPath: codexPath,
@@ -431,8 +431,8 @@ it.layer(layerCodexTextGenerationTest)("CodexTextGeneration", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const realTemp = yield* fs.makeTempDirectoryScoped({ prefix: "aide-codex-real-" });
-      const linkParent = yield* fs.makeTempDirectoryScoped({ prefix: "aide-codex-link-" });
+      const realTemp = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-codex-real-" });
+      const linkParent = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-codex-link-" });
       const linkedTemp = path.join(linkParent, "tmp");
       yield* fs.symlink(realTemp, linkedTemp);
       const restoreTempDirectory = setTempDirectory(linkedTemp);

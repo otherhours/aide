@@ -1,11 +1,11 @@
-import { changeRequestReferenceAutolinker } from "@aide/client-runtime/pull-request-references";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { changeRequestReferenceAutolinker } from "@diffy/client-runtime/pull-request-references";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import type { Nodes } from "hast";
 
 import {
   splitPullRequestBody as splitBody,
   type PullRequestBodySegment as BodySegment,
-} from "@aide/client-runtime/pull-request-markdown";
+} from "@diffy/client-runtime/pull-request-markdown";
 import {
   markdownFootnoteCitations,
   markdownFootnoteLabels,
@@ -13,7 +13,7 @@ import {
   wordsHast,
   type MarkdownExtensions,
 } from "~/markdown/wordsHast";
-import { scriptNumber } from "@aide/shared/scriptNumber";
+import { scriptNumber } from "@diffy/shared/scriptNumber";
 
 type FootnoteMode = NonNullable<MarkdownExtensions["footnotes"]>;
 

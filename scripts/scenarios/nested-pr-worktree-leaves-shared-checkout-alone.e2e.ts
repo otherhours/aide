@@ -1,17 +1,17 @@
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Worktree checkout from a nested project leaves the shared checkout alone",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("monorepo", {
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("monorepo", {
       "package/README.md": "The package is a project inside the monorepo.\n",
-      "package/aide.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+      "package/diffy.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const nested = `${project}/package`;
     const upstream = `${project}-upstream.git`;
@@ -54,7 +54,7 @@ test(
       target_branch: "main",
     };
     writeFakeCli({
-      directory: `${AIDE_HOME}/bin`,
+      directory: `${DIFFY_HOME}/bin`,
       name: "glab",
       source: `
         const [command, subcommand] = process.argv.slice(2);
@@ -63,20 +63,20 @@ test(
       `,
     });
     const added = await runPromise(
-      makeState(AIDE_HOME).cli(["project", "add", nested, "--title", "Nested package"]),
+      makeState(DIFFY_HOME).cli(["project", "add", nested, "--title", "Nested package"]),
     );
     const nestedProjectId = /Added project (\S+) /.exec(added.stdout)?.[1];
     if (!nestedProjectId) throw new Error("The nested project was not added.");
-    aide.trackProject(nestedProjectId);
+    diffy.trackProject(nestedProjectId);
 
     // Repository grouping folds the nested project into the monorepo's picker row.
     await browser.addInitScript(() => {
       localStorage.setItem(
-        "aide:client-settings:v1",
+        "diffy:client-settings:v1",
         JSON.stringify({ sidebarProjectGroupingMode: "separate" }),
       );
     });
-    await aide.open("/");
+    await diffy.open("/");
     const projectPicker = browser.locator("[data-draft-project-trigger]");
     await projectPicker.tap();
     await screen.getByRole("option", "Nested package", { exact: true }).tap();

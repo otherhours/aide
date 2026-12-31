@@ -1,8 +1,8 @@
 import {
   createAccessEnvironmentsAtom,
   refreshAccessEnvironment,
-} from "@aide/client-runtime/access-matrix";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/access-matrix";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { authEnvironment } from "../../state/auth";

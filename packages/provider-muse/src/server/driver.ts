@@ -1,7 +1,7 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import { MuseSettings } from "../settings.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Ref from "effect/Ref";
@@ -11,24 +11,24 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+import * as ProviderLatestVersions from "@diffy/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@aide/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
+} from "@diffy/provider-core/server/lazyAdapter";
+import { turnScopedSelectionTransition } from "@diffy/provider-core/server/selectionTransition";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import { ProviderDriverError } from "@diffy/provider-core/server/errors";
 import { makeMuseEnvironment, MuseProviderCapabilities } from "./capabilities.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
 import { checkMuseProviderStatus, makePendingMuseProvider } from "./status.ts";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
-import type { ProviderUsageLimitsReport } from "@aide/provider-core/server/snapshot";
-import { makeUsageLimits } from "@aide/provider-core/server/usageLimits";
+import * as ProviderEventLoggers from "@diffy/provider-core/server/ProviderEventLoggers";
+import { makeManagedServerProvider } from "@diffy/provider-core/server/managedProvider";
+import type { ProviderUsageLimitsReport } from "@diffy/provider-core/server/snapshot";
+import { makeUsageLimits } from "@diffy/provider-core/server/usageLimits";
 import { enrichMuseSnapshot, latestMuseVersion, museMaintenance } from "./maintenance.ts";
 import { museUsageReader } from "./usage.ts";
 import type * as MuseUsageHome from "./MuseUsageHome.ts";
@@ -36,18 +36,18 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
+} from "@diffy/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@diffy/provider-core/server/instanceEnvironment";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@aide/provider-core/server/maintenanceResolver";
+} from "@diffy/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
+} from "@diffy/provider-core/server/snapshotSettings";
+import { withInstanceIdentity } from "@diffy/provider-core/server/instanceIdentity";
 
 const DRIVER_KIND = ProviderDriverKind.make("muse");
 const decodeMuseSettings = Schema.decodeSync(MuseSettings);

@@ -4,8 +4,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 const SettingsJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 const decodeSettings = Schema.decodeEffect(SettingsJson);
@@ -13,7 +13,7 @@ const encodeSettings = Schema.encodeEffect(SettingsJson);
 
 const threadRuntimeSettings = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const settingsPath = (yield* Path.Path).join(AIDE_HOME, "userdata/settings.json");
+  const settingsPath = (yield* Path.Path).join(DIFFY_HOME, "userdata/settings.json");
   const original = yield* fs.readFileString(settingsPath);
   const settings = yield* decodeSettings(original);
   return {
@@ -28,16 +28,16 @@ const threadRuntimeSettings = Effect.gen(function* () {
 test(
   "/compact sent while the agent works waits for the turn",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("demo");
     // The showcase recording streams for several seconds, long enough to send into its turn.
-    const thread = await aide.thread({
+    const thread = await diffy.thread({
       project,
       title: "Long work",
       messages: ["Show me around"],
       model: "showcase",
     });
-    await aide.open(thread);
+    await diffy.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.tap();
@@ -55,14 +55,14 @@ test(
     try {
       // An approval holds this turn open, so the queued command stays put while Send now is hovered.
       await runPromise(settings.supervise);
-      const waiting = await aide.thread({
+      const waiting = await diffy.thread({
         project,
         title: "Waiting work",
         messages: ["Change the file"],
         model: "approval",
       });
-      await runPromise(makeState(AIDE_HOME).cli(["thread", "send", waiting.threadId, "/compact"]));
-      await aide.open(waiting);
+      await runPromise(makeState(DIFFY_HOME).cli(["thread", "send", waiting.threadId, "/compact"]));
+      await diffy.open(waiting);
       await screen.getByRole("button", "Send now").hover();
       await expect(
         screen.getByText("Move this command to the front of the queue", { exact: false }),

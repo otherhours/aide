@@ -62,7 +62,7 @@ const makeNativeSessionFixture = Effect.fn("makeNativeSessionFixture")(function*
 }) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-session-files-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-session-files-" });
   const profileDirectory = path.join(root, "profile");
   const acpDirectory = path.join(profileDirectory, "antigravity-acp");
   const conversations = path.join(acpDirectory, "conversations");
@@ -98,7 +98,7 @@ it.layer(NodeServices.layer)("removeAntigravitySessionFiles", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-antigravity-setup-" });
+        const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-antigravity-setup-" });
         const realCwd = yield* fs.realPath(cwd);
         const fixture = yield* makeNativeSessionFixture({
           workspacePaths: [realCwd, cwd],
@@ -122,8 +122,8 @@ it.layer(NodeServices.layer)("removeAntigravitySessionFiles", (it) => {
   it.effect("keeps a 1.5+ session DB whose metadata belongs to a different workspace", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const projectCwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-project-" });
-      const helperCwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-helper-" });
+      const projectCwd = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-project-" });
+      const helperCwd = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-helper-" });
       const fixture = yield* makeNativeSessionFixture({
         workspacePaths: [projectCwd],
       });
@@ -143,8 +143,8 @@ it.layer(NodeServices.layer)("removeAntigravitySessionFiles", (it) => {
   it.effect("keeps a 1.5+ session DB that also includes an additional workspace", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const helperCwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-helper-" });
-      const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-attachments-" });
+      const helperCwd = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-helper-" });
+      const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-attachments-" });
       const fixture = yield* makeNativeSessionFixture({
         workspacePaths: [helperCwd, attachmentsDir],
       });
@@ -166,9 +166,9 @@ it.layer(NodeServices.layer)("antigravitySessionBelongsToOtherWorkspace", (it) =
   it.effect("is true only when cwd is none of the session's recorded workspaces", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const checkout = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-checkout-" });
-      const worktree = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-worktree-" });
-      const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-attachments-" });
+      const checkout = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-checkout-" });
+      const worktree = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-worktree-" });
+      const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-attachments-" });
       const fixture = yield* makeNativeSessionFixture({
         workspacePaths: [checkout, attachmentsDir],
       });

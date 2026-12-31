@@ -1,4 +1,4 @@
-import type { RelayHostRequest } from "@aide/contracts/relay";
+import type { RelayHostRequest } from "@diffy/contracts/relay";
 import { verifiedHostRequestCode } from "./managedRelayState.ts";
 
 export interface HostRequestNoticeState {

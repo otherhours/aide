@@ -1,6 +1,6 @@
 import { getMessages, useMessages, msg } from "gt-react";
-import { trimMessageText } from "@aide/shared/model";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { trimMessageText } from "@diffy/shared/model";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -8,30 +8,30 @@ import {
   makeQueuedRunsAtom,
   queuedRunEditBlockedReason,
   withoutRemovedScreenshots,
-} from "@aide/client-runtime/queued-run-edit";
-import type { ComposerDispatchMode } from "@aide/client-runtime/state/composer-dispatch";
-import type { ThreadStructure } from "@aide/client-runtime/state/shell";
-import { deriveThreadQueueWorkflowState } from "@aide/client-runtime/state/thread-workflows";
-import type { EnvironmentId, MessageId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/queued-run-edit";
+import type { ComposerDispatchMode } from "@diffy/client-runtime/state/composer-dispatch";
+import type { ThreadStructure } from "@diffy/client-runtime/state/shell";
+import { deriveThreadQueueWorkflowState } from "@diffy/client-runtime/state/thread-workflows";
+import type { EnvironmentId, MessageId, RunId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type ChatAttachment,
-} from "@aide/contracts/chatAttachment";
+} from "@diffy/contracts/chatAttachment";
 import type {
   ComposerContextRecord,
   EnvironmentContextRecord,
   ResponseContextRecord,
   OrchestrationMessageContext,
   ThreadContextRecord,
-} from "@aide/contracts/composerContext";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+} from "@diffy/contracts/composerContext";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewAnnotationPayload } from "@diffy/contracts/ipc";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
 import {
   restoreAttachmentOnlyBootstrapPrompt,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextReferences";
 import * as Atom from "effect/reactivity/Atom";
 import { useEffect, type RefObject } from "react";
 import { useAssetUrls } from "../../assets/assetUrls";
@@ -55,7 +55,7 @@ import { asKnownContextRecord, buildMessageContext } from "../../lib/composerCon
 import {
   collectInlineContextIds,
   removeInlineContextReference,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@diffy/client-runtime/composer-editor/inline-context-references";
 import { readFileAsDataUrl } from "../../lib/imageCompression";
 import type { TerminalContextDraft } from "../../lib/terminalContext";
 import type { ComposerSubmissionIntent } from "../../composer-logic";
@@ -516,7 +516,7 @@ export function useQueuedRunEdit(input: {
     savedEditRun !== undefined &&
     serverProjection !== null &&
     queuedRunEditBlockedReason({ openQuestionCount }) !== null;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- the saved draft and its message load from outside React
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- the saved draft and its message load from outside React
   useEffect(() => {
     if (savedEditRun === undefined || savedEditMessage === undefined) return;
     if (activeThreadId === null || resumeBlocked) return;

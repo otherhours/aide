@@ -1,8 +1,8 @@
-import { environmentRenameLock } from "@aide/client-runtime/environment-identity";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ENVIRONMENT_NAME_MAX_LENGTH } from "@aide/contracts/environment";
-import type { ServerConfig } from "@aide/contracts/server";
+import { environmentRenameLock } from "@diffy/client-runtime/environment-identity";
+import { AuthSettingsWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ENVIRONMENT_NAME_MAX_LENGTH } from "@diffy/contracts/environment";
+import type { ServerConfig } from "@diffy/contracts/server";
 import { useRef, useState } from "react";
 import { T, useGT, useMessages } from "gt-react";
 

@@ -3,14 +3,14 @@ import StarterKit from "@tiptap/starter-kit";
 import { TextSelection } from "@tiptap/pm/state";
 import { expect, it, vi } from "vite-plus/test";
 
-import { serializeEditorDoc } from "@aide/client-runtime/composer-editor/rich-text-doc";
+import { serializeEditorDoc } from "@diffy/client-runtime/composer-editor/rich-text-doc";
 import {
   formatInlineContextReference,
   insertInlineContextReference,
   leadingBoundary,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
-import { captureComposerAttachmentInsertion } from "@aide/client-runtime/composer-editor/attachment-insertion";
-import { ComposerMarkdownSourceExtension } from "@aide/client-runtime/composer-editor/markdown-source";
+} from "@diffy/client-runtime/composer-editor/inline-context-references";
+import { captureComposerAttachmentInsertion } from "@diffy/client-runtime/composer-editor/attachment-insertion";
+import { ComposerMarkdownSourceExtension } from "@diffy/client-runtime/composer-editor/markdown-source";
 
 const image = { kind: "image", contextId: "image_pending", label: "picture.png" } as const;
 

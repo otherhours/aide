@@ -1,1 +1,1 @@
-export * from "@aide/shared/textDirection";
+export * from "@diffy/shared/textDirection";

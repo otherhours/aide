@@ -6,8 +6,8 @@ import type * as NodeOS from "node:os";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import type { ServerDirectEndpoint } from "@aide/contracts/server";
-import * as HostProcess from "@aide/shared/HostProcess";
+import type { ServerDirectEndpoint } from "@diffy/contracts/server";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -225,7 +225,7 @@ describe("headlessServeOutput", () => {
     ).pipe(
       Layer.provide(
         ServerConfig.layerTest(process.cwd(), {
-          prefix: "aide-startup-access-test-",
+          prefix: "diffy-startup-access-test-",
         }).pipe(Layer.provide(NodeServices.layer)),
       ),
     );
@@ -396,9 +396,9 @@ describe("headlessServeOutput", () => {
       expect(text).not.toContain("oken");
       expect(text).toBe(
         [
-          "aide server is ready.",
+          "diffy server is ready.",
           "Connection string: http://127.0.0.1:3773",
-          "Run `aide pair` on this machine to connect a device.",
+          "Run `diffy pair` on this machine to connect a device.",
           "",
         ].join("\n"),
       );
@@ -408,10 +408,10 @@ describe("headlessServeOutput", () => {
     ),
   );
 
-  it.effect("names the service's aide home in the pair command when it is not the default", () =>
+  it.effect("names the service's diffy home in the pair command when it is not the default", () =>
     Effect.gen(function* () {
-      const { text } = yield* output(true, { baseDir: "/srv/aide home" });
-      expect(text).toContain("Run `aide pair --base-dir '/srv/aide home'` on this machine");
+      const { text } = yield* output(true, { baseDir: "/srv/diffy home" });
+      expect(text).toContain("Run `diffy pair --base-dir '/srv/diffy home'` on this machine");
     }).pipe(Effect.provideService(HostProcess.HomeDirectory, "/home/tester")),
   );
 });

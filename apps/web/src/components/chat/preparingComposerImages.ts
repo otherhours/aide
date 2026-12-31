@@ -1,6 +1,6 @@
-import type { AttachmentAddition } from "@aide/client-runtime/state/attachments";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { AttachmentAddition } from "@diffy/client-runtime/state/attachments";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import * as Equal from "effect/Equal";
 import { useEffect, useRef } from "react";
 import { create } from "zustand";
@@ -325,7 +325,7 @@ export function useSubmitAfterPreparingImages(
     readonly attachmentIds: ReadonlySet<string>;
     readonly submit: () => void;
   } | null>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- sends only after the render where the compressed images joined the draft
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- sends only after the render where the compressed images joined the draft
   useEffect(() => {
     const pending = pendingRef.current;
     if (!pending) return;

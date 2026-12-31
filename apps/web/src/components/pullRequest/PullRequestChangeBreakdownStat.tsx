@@ -1,6 +1,6 @@
-import { formatDiffCount } from "@aide/client-runtime/diff-count";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
+import { formatDiffCount } from "@diffy/client-runtime/diff-count";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
 import { T } from "gt-react";
 import { useState } from "react";
 

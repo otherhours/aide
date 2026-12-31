@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { AuthPreviewOperateScope, AuthTerminalOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DiscoveredLocalServer } from "@aide/contracts/preview";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { AuthPreviewOperateScope, AuthTerminalOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@diffy/contracts/preview";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { isLoopbackHost } from "@aide/shared/preview";
+} from "@diffy/client-runtime/state/runtime";
+import { isLoopbackHost } from "@diffy/shared/preview";
 import { useMessages, T, useGT, Var } from "gt-react";
 
 import { CableIcon, GlobeIcon, SquareIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";

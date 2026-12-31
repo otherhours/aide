@@ -1,10 +1,10 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { scopedThreadKey, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   PreviewEvent,
   PreviewListResult,
   PreviewSessionSnapshot,
-} from "@aide/contracts/preview";
+} from "@diffy/contracts/preview";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

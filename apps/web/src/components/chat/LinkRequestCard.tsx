@@ -15,14 +15,14 @@ import {
   linkRequestTarget,
   linkRequestTargetName,
   rankMachinesByHint,
-} from "@aide/client-runtime/link-request";
+} from "@diffy/client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ProjectedTurnItem } from "@aide/contracts/orchestrationV2";
+} from "@diffy/client-runtime/state/runtime";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@diffy/contracts/orchestrationV2";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import { textDirection } from "~/textDirection";

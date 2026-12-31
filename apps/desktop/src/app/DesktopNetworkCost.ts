@@ -1,5 +1,5 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import { windowsPowerShellPath } from "@aide/shared/windowsSystem";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { windowsPowerShellPath } from "@diffy/shared/windowsSystem";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -12,7 +12,7 @@ export class DesktopNetworkCost extends Context.Service<
     /** False when the OS cannot say, so background work runs as it did before. */
     readonly isMetered: () => Effect.Effect<boolean>;
   }
->()("@aide/desktop/app/DesktopNetworkCost") {}
+>()("@diffy/desktop/app/DesktopNetworkCost") {}
 
 const commandOptions = { stdin: "ignore", stderr: "ignore", forceKillAfter: "1 second" } as const;
 

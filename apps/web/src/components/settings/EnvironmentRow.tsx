@@ -3,9 +3,9 @@ import {
   connectionRouteId,
   connectionRouteLabelText,
   connectionRoutes,
-} from "@aide/client-runtime/connection";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
+} from "@diffy/client-runtime/connection";
+import type { EnvironmentMachineKind } from "@diffy/contracts/environment";
+import type { DesktopSshEnvironmentTarget } from "@diffy/contracts/ipc";
 import * as Option from "effect/Option";
 import { mSource, msg, useMessages } from "gt-react";
 import type { ReactNode } from "react";

@@ -1,12 +1,12 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { TimestampFormat } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { TimestampFormat } from "@diffy/contracts/settings";
 import { mSource, msg } from "gt-react";
 import {
   pickSnoozePreset as pickSharedSnoozePreset,
   resolveSnoozePresets as resolveSharedSnoozePresets,
   snoozeWakeLabel,
   type SnoozePreset,
-} from "@aide/client-runtime/state/thread-settled";
+} from "@diffy/client-runtime/state/thread-settled";
 
 import type { MessageResolver } from "../i18n/messages";
 import { getFormattingLocale } from "../i18n/runtime";

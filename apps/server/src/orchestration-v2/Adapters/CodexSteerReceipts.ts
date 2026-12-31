@@ -1,5 +1,5 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 
 export type CodexSteerUpdate = Extract<
   ProviderAdapter.ProviderAdapterEvent,

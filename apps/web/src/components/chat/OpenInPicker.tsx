@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { buildRemoteOpenUrl, EditorId } from "@aide/contracts/editor";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { buildRemoteOpenUrl, EditorId } from "@diffy/contracts/editor";
 import { T, useGT, useMessages } from "gt-react";
 import { memo, use, useRef, useState } from "react";
 import { BackgroundThreadContext } from "./backgroundThread";

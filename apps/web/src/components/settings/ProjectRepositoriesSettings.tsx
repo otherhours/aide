@@ -1,18 +1,18 @@
 import {
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
-} from "@aide/client-runtime/state/filesystem";
-import { projectPathWhitespaceMessage } from "@aide/client-runtime/operations/projects";
+} from "@diffy/client-runtime/state/filesystem";
+import { projectPathWhitespaceMessage } from "@diffy/client-runtime/operations/projects";
 import {
   appendBrowsePathSegment,
   ensureBrowseDirectoryPath,
   getBrowseParentPath,
   suggestedTrackedFolders,
-} from "@aide/client-runtime/state/projects";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@aide/contracts/project";
-import type { WorkspaceFolderState } from "@aide/contracts/workspaceFolders";
+} from "@diffy/client-runtime/state/projects";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@diffy/contracts/project";
+import type { WorkspaceFolderState } from "@diffy/contracts/workspaceFolders";
 import { FolderIcon, PlusIcon } from "lucide-react";
 import { msg, Plural, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import { useId, useState } from "react";

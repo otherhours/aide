@@ -1,4 +1,4 @@
-import type { ThreadSyncPhase } from "@aide/client-runtime/state/threads";
+import type { ThreadSyncPhase } from "@diffy/client-runtime/state/threads";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "./i18n/messages";

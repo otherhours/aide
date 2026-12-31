@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/models";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentThreadShell } from "@diffy/client-runtime/state/models";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import { useNavigate } from "@tanstack/react-router";
 import * as Atom from "effect/reactivity/Atom";
 import { useGT, useMessages } from "gt-react";
@@ -11,9 +11,9 @@ import {
   guessThreadLinkRef,
   threadLinkCandidates,
   type ThreadLink,
-} from "@aide/shared/threadLinks";
-import { unknownThreadLinkLabel } from "@aide/shared/threadLinksCopy";
-import { resolveLinkedThreadOpen } from "@aide/client-runtime/linked-thread";
+} from "@diffy/shared/threadLinks";
+import { unknownThreadLinkLabel } from "@diffy/shared/threadLinksCopy";
+import { resolveLinkedThreadOpen } from "@diffy/client-runtime/linked-thread";
 
 import { configuredHostedAppUrl } from "../../hostedPairing";
 import { useThreadRefs } from "../../state/entities";

@@ -1,8 +1,8 @@
-import { CommandId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { canonicalJsonDigest } from "@aide/contracts/canonicalDigest";
-import type { OrchestrationMessageContext } from "@aide/contracts/composerContext";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { remapComposerContextAttachments } from "@aide/shared/composerContextReferences";
+import { CommandId, MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { canonicalJsonDigest } from "@diffy/contracts/canonicalDigest";
+import type { OrchestrationMessageContext } from "@diffy/contracts/composerContext";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { remapComposerContextAttachments } from "@diffy/shared/composerContextReferences";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-i18n";
@@ -62,7 +62,7 @@ export function makeUnconfirmedSideChatForks(storage: () => UnconfirmedSideChatF
   const written = new Map<string, UnconfirmedSideChatFork | null>();
   const removing = new Map<string, Promise<void>>();
   const keyOf = (parent: ScopedThreadRef, turnKey?: string) => {
-    const key = `aide.side-chat-unconfirmed-fork.${parent.environmentId}.${parent.threadId}`;
+    const key = `diffy.side-chat-unconfirmed-fork.${parent.environmentId}.${parent.threadId}`;
     return turnKey === undefined ? key : `${key}.${turnKey}`;
   };
 

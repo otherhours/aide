@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   readHostCredentialSettings,
   sourceControlClients,
-} from "@aide/client-runtime/source-control-clients";
+} from "@diffy/client-runtime/source-control-clients";
 import { ExternalLinkIcon } from "lucide-react";
 import { T, Var } from "gt-react";
 
@@ -10,7 +10,7 @@ import { useEnvironmentSettings } from "../hooks/useSettings";
 import { cn } from "../lib/utils";
 import { useEnvironmentQuery } from "../state/query";
 import { sourceControlEnvironment } from "../state/sourceControl";
-import { AideAppIcon } from "./AideAppIcon";
+import { DiffyAppIcon } from "./DiffyAppIcon";
 import { InlineButton } from "./ui/button";
 
 /**
@@ -52,7 +52,7 @@ export function SourceControlAppAccessNotice(props: {
         props.className,
       )}
     >
-      <AideAppIcon className="size-4 shrink-0" />
+      <DiffyAppIcon className="size-4 shrink-0" />
       <p className="min-w-0 flex-1">
         <T>
           <Var>{appSignIn.appName}</Var> isn't installed on{" "}

@@ -1,13 +1,13 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@aide/contracts/settings";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@diffy/contracts/settings";
 import {
   generateSpreadPinOrderKeys,
   LEADING_ORDER_TIER,
   pinOrderKeyBetween,
-} from "@aide/shared/pinOrderKey";
+} from "@diffy/shared/pinOrderKey";
 import type { EnvironmentThreadShell } from "./models.ts";
 
-export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@aide/shared/pinOrderKey";
+export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@diffy/shared/pinOrderKey";
 
 export interface ThreadSortInput {
   readonly createdAt: string;

@@ -1,9 +1,9 @@
 import { assert } from "@effect/vitest";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2ThreadProjection,
   ProviderReplayTranscript,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

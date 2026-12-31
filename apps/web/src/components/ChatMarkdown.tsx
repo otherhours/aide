@@ -1,10 +1,10 @@
-import { projectPanelPath } from "@aide/client-runtime/project-entry-path";
-import type { ProviderMentionSkill } from "@aide/client-runtime/providerSkills";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { projectPanelPath } from "@diffy/client-runtime/project-entry-path";
+import type { ProviderMentionSkill } from "@diffy/client-runtime/providerSkills";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { resolvePathLinkTarget } from "@aide/shared/fileLinks";
+import { resolvePathLinkTarget } from "@diffy/shared/fileLinks";
 import { clientHostEnvironmentAtom } from "../state/clientHostEnvironment";
-import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@aide/shared/fileLinks";
+import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@diffy/shared/fileLinks";
 import {
   isMarkdownFileLinkLabel,
   shouldRenderMarkdownImageAsFileLink,
@@ -16,31 +16,31 @@ import {
   parseMarkdownSandboxFileLink,
   markdownImageSizeKey,
   safeDecodeURIComponent,
-} from "@aide/shared/markdownLinks";
-import { maskMarkdownFrontmatter } from "@aide/shared/markdownFrontmatter";
-import { isHostPath, isWindowsDrivePath, resolveWorkspaceFilePath } from "@aide/shared/path";
+} from "@diffy/shared/markdownLinks";
+import { maskMarkdownFrontmatter } from "@diffy/shared/markdownFrontmatter";
+import { isHostPath, isWindowsDrivePath, resolveWorkspaceFilePath } from "@diffy/shared/path";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 import {
   SOURCE_CONTROL_MEDIA_ASSET,
   AssetWorkspaceAssetNotFoundError,
-} from "@aide/contracts/assets";
+} from "@diffy/contracts/assets";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   AuthPreviewOperateScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2MessageMediaSizes } from "@aide/contracts/orchestrationV2";
-import type { ServerConfig } from "@aide/contracts/server";
-import type { ThreadPullRequestKey } from "@aide/contracts/threadPullRequest";
-import { chatMarkdownImageSource } from "@aide/shared/markdownHast";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { EditorId } from "@diffy/contracts/editor";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { OrchestrationV2MessageMediaSizes } from "@diffy/contracts/orchestrationV2";
+import type { ServerConfig } from "@diffy/contracts/server";
+import type { ThreadPullRequestKey } from "@diffy/contracts/threadPullRequest";
+import { chatMarkdownImageSource } from "@diffy/shared/markdownHast";
 import { useAtomValue } from "@effect/atom-react";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@aide/shared/composerContextClipboard";
+} from "@diffy/shared/composerContextClipboard";
 import {
   Code2Icon,
   EyeIcon,
@@ -62,19 +62,19 @@ import {
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+} from "@diffy/client-runtime/state/runtime";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
 import type {
   CodexArtifactTemplate,
   CodexArtifactTemplateKind,
-} from "@aide/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@aide/shared/codexArtifactTemplatesCopy";
+} from "@diffy/shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@diffy/shared/codexArtifactTemplatesCopy";
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@aide/client-runtime/markdown-images";
-import { mediaUrlReference } from "@aide/client-runtime/media-reference";
-import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@aide/shared/mediaPreview";
+} from "@diffy/client-runtime/markdown-images";
+import { mediaUrlReference } from "@diffy/client-runtime/media-reference";
+import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@diffy/shared/mediaPreview";
 import { InlineAudioPreview } from "./files/InlineAudioPreview";
 import { AttachedImagesContext, HostImageUrlContext } from "./chat/hostImageUrl";
 import * as Cause from "effect/Cause";
@@ -95,14 +95,14 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
-import { parseAssistantCitationHref } from "@aide/shared/assistantCitations";
-import { parseComposerContextHref } from "@aide/shared/composerContextReferences";
-import { parseThreadLinkHref } from "@aide/shared/threadLinks";
-import { parseWorkflowRunHref } from "@aide/shared/workflowRunLinks";
+import { parseAssistantCitationHref } from "@diffy/shared/assistantCitations";
+import { parseComposerContextHref } from "@diffy/shared/composerContextReferences";
+import { parseThreadLinkHref } from "@diffy/shared/threadLinks";
+import { parseWorkflowRunHref } from "@diffy/shared/workflowRunLinks";
 import { Link } from "@tanstack/react-router";
 import { AssistantCitationEmbed } from "./chat/AssistantCitationChip";
 import { MarkdownThreadLink, threadLinkOrigins } from "./chat/MarkdownThreadLink";
-import { artifactTemplateFromHastProperties } from "@aide/shared/codexArtifactTemplates";
+import { artifactTemplateFromHastProperties } from "@diffy/shared/codexArtifactTemplates";
 import {
   decodeMarkdownLinkEscapes,
   renderCodexInlineDirectivesAsMarkdown,
@@ -141,7 +141,7 @@ import { useDiffThemeName } from "../lib/diffRendering";
 import { RenderErrorBoundary } from "./RenderErrorBoundary";
 import { useRenderedAppearance } from "../hooks/useTheme";
 import { useClientSettings } from "../hooks/useSettings";
-import { chatMarkdownClipboardPayload } from "@aide/shared/markdownClipboard";
+import { chatMarkdownClipboardPayload } from "@diffy/shared/markdownClipboard";
 import {
   isLocalEditorFileHref,
   normalizeMarkdownLinkHrefKey,
@@ -163,7 +163,7 @@ import { resolveRemoteOpenState, useRemoteOpenResolution } from "../remoteOpen";
 import { rightPanelHostRef, startPanelOpen, useRightPanelStore } from "../rightPanelStore";
 import { FileLinkOpenerContext } from "./files/fileLinkOpener";
 import { useDiffPanelStore } from "../diffPanelStore";
-import { findLatestTurnChangingFile } from "@aide/client-runtime/state/thread-checkpoints";
+import { findLatestTurnChangingFile } from "@diffy/client-runtime/state/thread-checkpoints";
 import { useOpenIssueLink } from "../lib/openIssueLink";
 import {
   preloadIssueDetailPanel,
@@ -194,13 +194,13 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@aide/client-runtime/workspace-basename-lookup";
-import { resolvePullRequestPreviewTarget } from "@aide/client-runtime/change-request-links";
+} from "@diffy/client-runtime/workspace-basename-lookup";
+import { resolvePullRequestPreviewTarget } from "@diffy/client-runtime/change-request-links";
 import {
   mayContainStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@aide/client-runtime/issue-links";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+} from "@diffy/client-runtime/issue-links";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import {
   pullRequestLinkPanelTarget,
   startDeferredChangeRequestLinkOpen,
@@ -237,12 +237,12 @@ import {
   withProperties,
 } from "./chat/markdownIslands";
 import type { Element as HastElement, Root as HastRoot } from "hast";
-import { matchInlineSkills } from "@aide/shared/inlineSkills";
-import { collectComposerModelMentions } from "@aide/client-runtime/composer-model-mentions";
+import { matchInlineSkills } from "@diffy/shared/inlineSkills";
+import { collectComposerModelMentions } from "@diffy/client-runtime/composer-model-mentions";
 import {
   splitMarkdownStreamBlocks,
   type MarkdownStreamBlocks,
-} from "@aide/shared/markdownStreamBlocks";
+} from "@diffy/shared/markdownStreamBlocks";
 import { MarkdownMermaidCodeBlock } from "./chat/MarkdownMermaidCodeBlock";
 import { MarkdownTable } from "./chat/MarkdownTable";
 import { MarkdownDetails } from "./chat/MarkdownDetails";
@@ -816,7 +816,7 @@ function useChatMarkdownState(
     setLocalMedia(null);
   }
   // Layout cleanup blocks stale requests from reaching onImageExpand before paint.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
   useLayoutEffect(
     () => () => {
       mediaRequestId.current += 1;
@@ -2600,7 +2600,7 @@ const MarkdownSource = memo(function MarkdownSource({
 }) {
   const render = markdownRenderer(markdown);
   const entry = render.parse(text, offset);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
   useEffect(() => {
     if (cache) {
       render.remember(entry);
@@ -2680,7 +2680,7 @@ function ChatMarkdown({
   const [remounted] = useState(
     () => streamingId !== undefined && shownStreamingIds.has(streamingId),
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Records the reply outside React so the next mount after a thread switch or virtualized scroll knows it was shown.
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- Records the reply outside React so the next mount after a thread switch or virtualized scroll knows it was shown.
   useEffect(() => {
     if (isStreaming && streamingId !== undefined) shownStreamingIds.add(streamingId);
   }, [isStreaming, streamingId]);

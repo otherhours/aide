@@ -8,14 +8,14 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2CheckpointScope } from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2CheckpointScope } from "@diffy/contracts/orchestrationV2";
 import {
   VcsCheckpointSizeLimitError,
   VcsProcessExitError,
   VcsProcessTimeoutError,
   VcsUnsupportedOperationError,
-} from "@aide/contracts/vcs";
+} from "@diffy/contracts/vcs";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -27,7 +27,7 @@ import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
 import * as CheckpointService from "./CheckpointService.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import {
   checkpointStoreTestLayer,
   makeCheckpointScope,

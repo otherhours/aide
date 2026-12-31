@@ -1,7 +1,7 @@
-import { scopedProjectKey } from "@aide/client-runtime/environment";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { scopedProjectKey } from "@diffy/client-runtime/environment";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

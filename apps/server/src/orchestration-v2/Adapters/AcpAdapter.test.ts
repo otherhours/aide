@@ -3,26 +3,26 @@ import * as NodeHttp from "node:http";
 import * as NodePath from "node:path";
 
 import { assert, describe, it } from "@effect/vitest";
-import { McpServerName } from "@aide/contracts/agentTools";
+import { McpServerName } from "@diffy/contracts/agentTools";
 import {
   CheckpointId,
   EnvironmentId,
   ProviderSessionId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2TurnItem,
   OrchestrationV2UserInputQuestion,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderUserInputAnswers, RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ProviderUserInputAnswers, RuntimeMode } from "@diffy/contracts/providerPolicy";
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_LITERAL_EMPTY_OPTION_VALUE,
-} from "@aide/provider-acp/server/sessionConfig";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
+} from "@diffy/provider-acp/server/sessionConfig";
+import type * as AcpSessionRuntime from "@diffy/provider-acp/server/AcpSessionRuntime";
 import {
   AcpProviderCapabilities,
   type AcpAdapterExtensionContext,
@@ -33,7 +33,7 @@ import {
   acpScopedNativeId,
   acpToolCallDiffPatch,
   makeAcpAdapter,
-} from "@aide/provider-acp/server/adapter";
+} from "@diffy/provider-acp/server/adapter";
 import {
   acpRequestError,
   acpTransportError,
@@ -42,7 +42,7 @@ import {
   type FakeAcpRuntimeAttachment,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@aide/provider-acp/testing";
+} from "@diffy/provider-acp/testing";
 import {
   acpRegistryPromptFailure,
   extractCopilotSubagentUpdate,
@@ -51,20 +51,20 @@ import {
   normalizeDevinSessionUpdate,
   normalizeDevinToolCall,
   registerMistralVibeAcpExtensions,
-} from "@aide/provider-acp-registry/testing";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@diffy/provider-acp-registry/testing";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import {
-  aideAcpInstructions,
-  aideAcpPromptWithInstructions,
-} from "@aide/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+  diffyAcpInstructions,
+  diffyAcpPromptWithInstructions,
+} from "@diffy/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@diffy/provider-core/server/runtimeInstructions";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@diffy/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@diffy/shared/nodeRuntime";
+import { SpawnExecutableResolution } from "@diffy/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -751,14 +751,14 @@ describe("AcpAdapter", () => {
       assert.equal(t2.terminal.status, "completed");
       assert.deepEqual(promptRuntimes, [1, 2], "the next turn runs on a fresh runtime");
       assert.include(promptTexts[1] ?? "", "<runtime_info>");
-      assert.include(promptTexts[1] ?? "", "aide interaction mode: Default");
+      assert.include(promptTexts[1] ?? "", "diffy interaction mode: Default");
       assert.equal(watchedSessions.length, 2);
       assert.equal(watchedSessions[0], watchedSessions[1]);
 
-      const aide = yield* acp.thread.turn("turn 3");
-      assert.equal(aide.terminal.status, "failed");
-      assert.deepEqual(aide.terminal.failure, poisoned);
-      assert.equal(aide.terminal.threadDisposition, "broken");
+      const diffy = yield* acp.thread.turn("turn 3");
+      assert.equal(diffy.terminal.status, "failed");
+      assert.deepEqual(diffy.terminal.failure, poisoned);
+      assert.equal(diffy.terminal.threadDisposition, "broken");
       assert.equal(acp.eventsOf("provider_thread.updated").at(-1)?.providerThread.status, "error");
       const resumed = yield* Effect.result(
         acp.harness.session.resumeThread({
@@ -840,7 +840,7 @@ describe("AcpAdapter", () => {
       assert.deepEqual(promptTexts.slice(3), ["continue"], "a turn resumes only once");
       assert.deepEqual(turnStarts, [undefined, watchedChecks[0], undefined, watchedChecks[2]]);
 
-      // A blank reply keeps the runtime, and may follow a aide tool that worked.
+      // A blank reply keeps the runtime, and may follow a diffy tool that worked.
       blankReply = { blankReply: true };
       yield* acp.thread.turn("turn 3");
       const spawned = acp.spawnCount();
@@ -850,10 +850,10 @@ describe("AcpAdapter", () => {
       ] as const) {
         const sent = promptTexts.length;
         toolUpdates = [
-          u.tcu(`aide-${toolStatus}`, {
-            title: "Run mcp_aide_watch_pull_request",
+          u.tcu(`diffy-${toolStatus}`, {
+            title: "Run mcp_diffy_watch_pull_request",
             status: toolStatus,
-            rawInput: { ServerName: "aide", ToolName: "watch_pull_request" },
+            rawInput: { ServerName: "diffy", ToolName: "watch_pull_request" },
           }),
         ];
         assert.equal((yield* acp.thread.turn(`${toolStatus} tool`)).terminal.status, status);
@@ -1058,7 +1058,7 @@ describe("AcpAdapter", () => {
 
         const cmd = yield* runTurn("/compact");
         assert.isTrue(cmd.prompt.startsWith("/compact"));
-        assert.notInclude(cmd.prompt, "<aide_code_instructions>");
+        assert.notInclude(cmd.prompt, "<diffy_code_instructions>");
         assert.equal(cmd.textBlockCount, 1);
 
         const wsCmd = yield* runTurn("  /repro-skill");
@@ -1067,9 +1067,9 @@ describe("AcpAdapter", () => {
 
         const firstDef = yield* runTurn("/src/app.ts crashes on startup.");
         assert.equal(firstDef.textBlockCount, 2);
-        assert.include(firstDef.prompt, "aide interaction mode: Default");
-        assert.notInclude(firstDef.prompt, "## aide browser");
-        assert.include(firstDef.prompt, "aide orchestration");
+        assert.include(firstDef.prompt, "diffy interaction mode: Default");
+        assert.notInclude(firstDef.prompt, "## diffy browser");
+        assert.include(firstDef.prompt, "diffy orchestration");
         assert.include(firstDef.prompt, "<runtime_info>");
         assert.equal(firstDef.configWriteCount, 0);
 
@@ -1080,7 +1080,7 @@ describe("AcpAdapter", () => {
         const firstPlan = yield* runTurn("Plan this change.", {
           runtimePolicy: { interactionMode: "plan" },
         });
-        assert.include(firstPlan.prompt, "aide interaction mode: Plan");
+        assert.include(firstPlan.prompt, "diffy interaction mode: Plan");
         assert.deepEqual(firstPlan.modeSets, [planModeId]);
         assert.include(
           (yield* runTurn("Continue planning.", { runtimePolicy: { interactionMode: "plan" } }))
@@ -1091,7 +1091,7 @@ describe("AcpAdapter", () => {
         const restored = yield* runTurn("Implement the change.", {
           runtimePolicy: { interactionMode: "default" },
         });
-        assert.include(restored.prompt, "aide interaction mode: Default");
+        assert.include(restored.prompt, "diffy interaction mode: Default");
         assert.deepEqual(restored.modeSets, [buildModeId]);
 
         const switched = yield* runTurn("Switch models.", {
@@ -1107,9 +1107,9 @@ describe("AcpAdapter", () => {
     request: string,
   ) => {
     const text = blocks[0]?.text ?? "";
-    assert.include(text, "aide interaction mode: Default");
-    assert.include(text, "## aide browser");
-    assert.include(text, "aide orchestration");
+    assert.include(text, "diffy interaction mode: Default");
+    assert.include(text, "## diffy browser");
+    assert.include(text, "diffy orchestration");
     assert.include(text, `<user_request>\n${request}\n</user_request>`);
     assert.include(blocks[1]?.text ?? "", "<runtime_info>");
   };
@@ -2249,7 +2249,7 @@ describe("AcpAdapter", () => {
           (i) =>
             i.threadId === task?.childThreadId &&
             i.type === "dynamic_tool" &&
-            i.toolName === "aide.task_status",
+            i.toolName === "diffy.task_status",
         ),
       );
       for (const tid of [acp.threadId, task?.childThreadId]) {
@@ -2650,8 +2650,8 @@ describe("AcpAdapter", () => {
         assert.deepEqual(
           (acp.controller().attachedInput().mcpServers ?? []).map((s) => s.name),
           includeUnbridgedHttp
-            ? ["aide", "linear", "local", "sentry", "notes"]
-            : ["aide", "local", "notes"],
+            ? ["diffy", "linear", "local", "sentry", "notes"]
+            : ["diffy", "local", "notes"],
         );
         assert.deepEqual(
           acp
@@ -2661,7 +2661,7 @@ describe("AcpAdapter", () => {
             ),
           Array.from({ length: noticed }, () => ({
             message:
-              "MCP servers skipped: linear, sentry\n\nThis agent does not accept MCP servers that connect over HTTP, so aide left them out of this session. Local command servers and signed-in servers routed through the MCP gateway still work.",
+              "MCP servers skipped: linear, sentry\n\nThis agent does not accept MCP servers that connect over HTTP, so diffy left them out of this session. Local command servers and signed-in servers routed through the MCP gateway still work.",
             level: "warning" as const,
           })),
         );
@@ -2750,12 +2750,12 @@ describe("AcpAdapter", () => {
           "structured-search-single-file",
           {
             rawInput: { pattern: "name", path: "package.json" },
-            rawOutput: '2:  "name": "aide",\n3:  "version": "0.0.0",\n',
+            rawOutput: '2:  "name": "diffy",\n3:  "version": "0.0.0",\n',
           },
           {
             pattern: "name",
             results: [
-              { fileName: "package.json", line: 2, preview: '  "name": "aide",' },
+              { fileName: "package.json", line: 2, preview: '  "name": "diffy",' },
               { fileName: "package.json", line: 3, preview: '  "version": "0.0.0",' },
             ],
           },
@@ -2867,11 +2867,11 @@ describe("AcpAdapter", () => {
                 rawOutput: {
                   action: {
                     type: "search",
-                    query: "aide code",
+                    query: "diffy code",
                     sources: [
-                      { type: "url", url: "https://aide.invalid" },
-                      { type: "url", url: "https://aide.invalid" },
-                      { type: "url", url: "https://github.com/otherhours/aide" },
+                      { type: "url", url: "https://diffy.invalid" },
+                      { type: "url", url: "https://diffy.invalid" },
+                      { type: "url", url: "https://github.com/otherhours/diffy" },
                     ],
                   },
                   id: "grok-web-search",
@@ -2879,14 +2879,14 @@ describe("AcpAdapter", () => {
                 },
               }),
               u.done("grok-web-fetch", {
-                title: "Fetch: https://github.com/otherhours/aide",
+                title: "Fetch: https://github.com/otherhours/diffy",
                 kind: "fetch",
-                rawInput: { variant: "WebFetch", url: "https://github.com/otherhours/aide" },
+                rawInput: { variant: "WebFetch", url: "https://github.com/otherhours/diffy" },
                 rawOutput: {
                   type: "WebFetch",
-                  Content: { url: "https://github.com/otherhours/aide", content: "aide page" },
+                  Content: { url: "https://github.com/otherhours/diffy", content: "diffy page" },
                 },
-                content: [{ type: "content", content: { type: "text", text: "aide page" } }],
+                content: [{ type: "content", content: { type: "text", text: "diffy page" } }],
               }),
               u.done("antigravity-shell", {
                 title: "run_command",
@@ -3046,9 +3046,9 @@ describe("AcpAdapter", () => {
         [
           "grok-web-search",
           "completed",
-          "Web search: aide code",
-          ["aide code"],
-          [{ url: "https://aide.invalid" }, { url: "https://github.com/otherhours/aide" }],
+          "Web search: diffy code",
+          ["diffy code"],
+          [{ url: "https://diffy.invalid" }, { url: "https://github.com/otherhours/diffy" }],
         ],
         [
           "antigravity-web-search",
@@ -3088,9 +3088,9 @@ describe("AcpAdapter", () => {
         (c) => c.type === "web_search" && c.nativeItemRef?.nativeId?.endsWith("grok-web-fetch"),
       );
       assert.deepEqual(fetchItem?.type === "web_search" ? fetchItem.results : null, [
-        { url: "https://github.com/otherhours/aide", snippet: "aide page" },
+        { url: "https://github.com/otherhours/diffy", snippet: "diffy page" },
       ]);
-      assert.equal(fetchItem?.title, "Fetch: https://github.com/otherhours/aide");
+      assert.equal(fetchItem?.title, "Fetch: https://github.com/otherhours/diffy");
 
       const completedCompaction = items.find(
         (i) =>
@@ -3388,21 +3388,21 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("strips aide instructions from a replayed long prompt before the display limit", () =>
+  it.effect("strips diffy instructions from a replayed long prompt before the display limit", () =>
     Effect.gen(function* () {
       const prompt = `Summarize this log.\n${"x".repeat(70_000)}`;
       const acp = yield* openAcpHarness({
         initialNativeThreadId: "persisted-session",
         runtime: {
           sessionId: "persisted-session",
-          // agy 1.6 replays aide's whole prompt envelope as one user_message_chunk on session/load.
+          // agy 1.6 replays diffy's whole prompt envelope as one user_message_chunk on session/load.
           onStart: Effect.fn("longReplay.onStart")(function* (ctrl) {
             const target = ctrl.attachedInput().resumeSessionId ?? "fresh";
-            const envelope = aideAcpPromptWithInstructions({
+            const envelope = diffyAcpPromptWithInstructions({
               prompt,
               state: {
                 interactionMode: "default",
-                hasAideMcp: false,
+                hasDiffyMcp: false,
                 hasDeviceTools: false,
                 hasBrowserTools: false,
               },
@@ -3424,16 +3424,16 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("unwraps long aide prompts replayed in chunks and echoed live", () =>
+  it.effect("unwraps long diffy prompts replayed in chunks and echoed live", () =>
     Effect.gen(function* () {
       const state = {
         interactionMode: "default",
-        hasAideMcp: false,
+        hasDiffyMcp: false,
         hasDeviceTools: false,
         hasBrowserTools: false,
       } as const;
       const prompt = `${"x".repeat(79_997)}END`;
-      const envelope = aideAcpPromptWithInstructions({ prompt, state });
+      const envelope = diffyAcpPromptWithInstructions({ prompt, state });
       const runtimeBlock = `\n${buildRuntimeInstructions({ harness: "acp", model: "default" })}`;
       const replayed = (
         chunks: ReadonlyArray<string | EffectAcpSchema.ContentBlock>,
@@ -3473,7 +3473,7 @@ describe("AcpAdapter", () => {
 
       const image = { type: "image", mimeType: "image/png", data: "aGVsbG8=" } as const;
       const imageLabel = "[ACP image (image/png)]";
-      const imageOnlyEnvelope = aideAcpPromptWithInstructions({ prompt: "", state });
+      const imageOnlyEnvelope = diffyAcpPromptWithInstructions({ prompt: "", state });
       const quotedRuntime = `Explain this:${runtimeBlock}`;
       const question = "\nWhy is this here?";
       for (const whole of [false, true]) {
@@ -3484,7 +3484,7 @@ describe("AcpAdapter", () => {
         assert.deepEqual(yield* replayed([imageOnlyEnvelope, image, runtimeBlock], whole), [
           imageLabel,
         ]);
-        // Only a trailing runtime block is aide's: a quoted one before more content stays.
+        // Only a trailing runtime block is diffy's: a quoted one before more content stays.
         assert.deepEqual(yield* replayed([quotedRuntime, image, question], whole), [
           [quotedRuntime, imageLabel, question].join(separator),
         ]);
@@ -3509,14 +3509,14 @@ describe("AcpAdapter", () => {
       assert.deepEqual(yield* replayed([quoted]), [quoted.slice(0, 65_536)]);
 
       // Conversations from before the request went first still replay instructions-first.
-      const instructionsFirst = `<aide_code_instructions>\n${aideAcpInstructions(state)}\n</aide_code_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
+      const instructionsFirst = `<diffy_code_instructions>\n${diffyAcpInstructions(state)}\n</diffy_code_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
       assert.deepEqual(yield* replayed([instructionsFirst, runtimeBlock]), [
         prompt.slice(0, 65_536),
       ]);
 
       // Two cut chunks leave a hole between them: the unbroken start is shown instead.
       const long = `${"a".repeat(100_000)}${"b".repeat(100_000)}`;
-      const longEnvelope = aideAcpPromptWithInstructions({ prompt: long, state });
+      const longEnvelope = diffyAcpPromptWithInstructions({ prompt: long, state });
       assert.deepEqual(
         yield* replayed([longEnvelope.slice(0, 100_000), longEnvelope.slice(100_000)]),
         [long.slice(0, 65_536)],
@@ -3669,7 +3669,7 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("does not resend delivered aide instructions when the native session is reopened", () =>
+  it.effect("does not resend delivered diffy instructions when the native session is reopened", () =>
     Effect.gen(function* () {
       const open = (initialNativeThreadId?: string) =>
         openAcpHarness({
@@ -3680,7 +3680,7 @@ describe("AcpAdapter", () => {
       const delivered = yield* Effect.gen(function* () {
         const acp = yield* open();
         yield* acp.thread.turn("Say hi");
-        assert.include(promptText(acp.controller().prompts().at(-1)), "<aide_code_instructions>");
+        assert.include(promptText(acp.controller().prompts().at(-1)), "<diffy_code_instructions>");
         return acp.thread.currentProviderThread();
       }).pipe(Effect.scoped);
 
@@ -3697,7 +3697,7 @@ describe("AcpAdapter", () => {
       yield* reopened.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 2);
       const prompt = promptText(reopened.controller().prompts().at(-1));
       assert.include(prompt, "Say bye");
-      assert.notInclude(prompt, "<aide_code_instructions>");
+      assert.notInclude(prompt, "<diffy_code_instructions>");
       assert.notInclude(prompt, "<runtime_info>");
 
       // A compaction before the reopened session's first prompt must survive the next reopen too.
@@ -3718,7 +3718,7 @@ describe("AcpAdapter", () => {
       );
       yield* afterCompaction.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 3);
       const resent = promptText(afterCompaction.controller().prompts().at(-1));
-      assert.include(resent, "<aide_code_instructions>");
+      assert.include(resent, "<diffy_code_instructions>");
     }).pipe(Effect.provide(layerTest)),
   );
 
@@ -4205,16 +4205,16 @@ describe("AcpAdapter", () => {
       assert.equal(forked.forkedFrom?.providerThreadId, sourceProviderThread.id);
       assert.deepEqual(forkActivation?.mcpServers, [
         {
-          name: "aide",
+          name: "diffy",
           command: process.execPath,
           args: [
-            process.argv[1] === undefined ? "aide" : NodePath.resolve(process.argv[1]),
+            process.argv[1] === undefined ? "diffy" : NodePath.resolve(process.argv[1]),
             "acp-mcp-bridge",
           ],
           env: [
             { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-            { name: "AIDE_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
-            { name: "AIDE_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
+            { name: "DIFFY_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
+            { name: "DIFFY_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
           ],
         },
       ]);
@@ -4233,14 +4233,14 @@ describe("AcpAdapter", () => {
       assert.equal(
         yield* runEnvTerminal(
           "mock-child-session-without-credential-scope",
-          "process.stdout.write(process.env.AIDE_ACP_MCP_AUTHORIZATION ?? '')",
+          "process.stdout.write(process.env.DIFFY_ACP_MCP_AUTHORIZATION ?? '')",
         ),
         "",
       );
       assert.equal(
         yield* runEnvTerminal(
           `${SESSION_ID}-fork`,
-          "process.stdout.write(`${process.env.AIDE_THREAD_ID ?? ''}\n${process.env.AIDE_ACP_MCP_AUTHORIZATION ?? ''}`)",
+          "process.stdout.write(`${process.env.DIFFY_THREAD_ID ?? ''}\n${process.env.DIFFY_ACP_MCP_AUTHORIZATION ?? ''}`)",
         ),
         "thread-acp-native-fork-target\nBearer target-thread-token",
       );
@@ -4293,7 +4293,7 @@ describe("AcpAdapter", () => {
         threadId,
         runtime: {
           onPrompt: Effect.fn("sseStop.onPrompt")(function* (_p, _o, ctrl) {
-            const conn = yield* ctrl.mcpConnect({ serverId: "aide" });
+            const conn = yield* ctrl.mcpConnect({ serverId: "diffy" });
             yield* ctrl
               .mcpMessage({
                 connectionId: conn.connectionId,
@@ -4493,8 +4493,8 @@ describe("AcpAdapter", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const workspace = yield* fs.makeTempDirectoryScoped({ prefix: "aide-acp-edit-cwd-" });
-        const elsewhere = yield* fs.makeTempDirectoryScoped({ prefix: "aide-acp-edit-out-" });
+        const workspace = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-acp-edit-cwd-" });
+        const elsewhere = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-acp-edit-out-" });
         const inside = path.join(workspace, "src", "a.ts");
         const outside = path.join(elsewhere, "b.ts");
         const options = [
@@ -4642,21 +4642,21 @@ describe("AcpAdapter", () => {
         yield* acp.turnInputFor(rolledBack.providerThread, "turn 2", 2, rollbackThreadId),
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.AIDE_ACP_MCP_AUTHORIZATION,
+        acp.runtimeInputs[1]?.processEnvironment?.DIFFY_ACP_MCP_AUTHORIZATION,
         "Bearer rollback-target-token",
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.AIDE_THREAD_ID,
+        acp.runtimeInputs[1]?.processEnvironment?.DIFFY_THREAD_ID,
         "thread-acp-rollback-session-target",
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.AIDE_LISTENER_OWNER,
+        acp.runtimeInputs[1]?.processEnvironment?.DIFFY_LISTENER_OWNER,
         encodeURIComponent(acp.harness.session.providerSessionId),
       );
       const mcp = acp.runtimeInputs[1]?.mcpServers?.[0];
       assert.equal(
         (mcp !== undefined && "env" in mcp && Array.isArray(mcp.env) ? mcp.env : undefined)?.find(
-          (v) => v.name === "AIDE_ACP_MCP_AUTHORIZATION",
+          (v) => v.name === "DIFFY_ACP_MCP_AUTHORIZATION",
         )?.value,
         "Bearer rollback-target-token",
       );
@@ -5219,9 +5219,9 @@ describe("AcpAdapter", () => {
       assert.equal((yield* t2.awaitTerminal()).status, "completed");
       assert.isTrue(yield* pendingWork);
 
-      const aide = yield* acp.thread.startTurn("Background task completed.", acp.continuation);
+      const diffy = yield* acp.thread.startTurn("Background task completed.", acp.continuation);
       yield* TestClock.adjust("3 seconds");
-      assert.equal((yield* aide.awaitTerminal()).status, "completed");
+      assert.equal((yield* diffy.awaitTerminal()).status, "completed");
       assert.isTrue(
         acp
           .eventsOf("message.updated")
@@ -5772,14 +5772,14 @@ describe("AcpAdapter", () => {
         yield* t2.awaitTerminal();
 
         const g3 = yield* queueGate();
-        const aide = yield* acp.thread.startTurn("Start native turn 3", {
+        const diffy = yield* acp.thread.startTurn("Start native turn 3", {
           appContext: ctx("Note C"),
         });
         yield* Deferred.await(g3.started);
         assert.include(prompts.at(-1) ?? "", tag("Note C"));
         const injectedSent = yield* Deferred.make<void>();
         steerOutcomes.push({ _tag: "waitId", steerId: "steer-injected-1", sent: injectedSent });
-        const injectedFiber = yield* aide
+        const injectedFiber = yield* diffy
           .steer("Injected steer", { appContext: ctx("Note D") })
           .pipe(Effect.forkScoped);
         yield* Deferred.await(injectedSent);
@@ -5790,7 +5790,7 @@ describe("AcpAdapter", () => {
         yield* Fiber.join(injectedFiber);
         assert.include(steeredTexts.at(-1) ?? "", tag("Note D"));
         yield* Deferred.succeed(g3.gate, END_TURN);
-        yield* aide.awaitTerminal();
+        yield* diffy.awaitTerminal();
 
         yield* acp.thread.turn("Start native turn 4", { appContext: ctx("Note D") });
         assert.notInclude(prompts.at(-1) ?? "", "external_mcp_app_item-1");
@@ -5840,7 +5840,7 @@ describe("AcpAdapter", () => {
       assert.equal(lookups, 2);
       assert.deepEqual(
         opened.runtimeInputs[0]?.mcpServers?.flatMap((server) =>
-          "command" in server && server.name !== "aide" ? [server.command] : [],
+          "command" in server && server.name !== "diffy" ? [server.command] : [],
         ),
         ["/resolved/srv1-bin", "missing-bin"],
       );
@@ -5850,7 +5850,7 @@ describe("AcpAdapter", () => {
         command: process.execPath,
         args: [
           "-e",
-          "process.stdout.write(`${process.env.AIDE_THREAD_ID}|${process.env.AIDE_ACP_MCP_AUTHORIZATION}`)",
+          "process.stdout.write(`${process.env.DIFFY_THREAD_ID}|${process.env.DIFFY_ACP_MCP_AUTHORIZATION}`)",
         ],
       });
       yield* controller.terminalWaitForExit({

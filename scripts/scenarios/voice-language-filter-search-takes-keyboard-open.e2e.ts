@@ -1,13 +1,13 @@
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@aide/contracts/speech";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@diffy/contracts/speech";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Voice language filter search takes typing after a keyboard open",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo");
     const model = {
       id: "scenario-speech",
       name: "Scenario speech model",
@@ -41,7 +41,7 @@ test(
       route.fulfill({ json: { models: [model] } }),
     );
 
-    await aide.open("/settings/voice");
+    await diffy.open("/settings/voice");
     await screen.getByRole("combobox", "Transcribe with").tap();
     await screen.getByRole("option").nth(1).tap();
     await screen.getByRole("button", "Advanced", { exact: true }).tap();

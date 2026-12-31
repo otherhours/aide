@@ -1,5 +1,5 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
-import type { MessageId, NodeId, RunId } from "@aide/contracts/baseSchemas";
+import { graphemePrefix } from "@diffy/shared/graphemes";
+import type { MessageId, NodeId, RunId } from "@diffy/contracts/baseSchemas";
 import {
   isDeliveredProviderTurn,
   latestProviderTurnForAttempt,
@@ -15,12 +15,12 @@ import {
   type OrchestrationV2RuntimeRequest,
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
-import { subagentHoldsCompletion } from "@aide/provider-core/server/subagentProjection";
-import { backgroundWorkHoldsCompletion } from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@diffy/contracts/orchestrationV2";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
+import { subagentHoldsCompletion } from "@diffy/provider-core/server/subagentProjection";
+import { backgroundWorkHoldsCompletion } from "@diffy/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
-import { latestRootProviderFailure, runRanAfter } from "@aide/shared/orchestrationV2ThreadError";
+import { latestRootProviderFailure, runRanAfter } from "@diffy/shared/orchestrationV2ThreadError";
 
 type Work = OrchestrationV2RestartCancelledBackgroundWork;
 type Attempt = Pick<OrchestrationV2RunAttempt, "id" | "runId">;
@@ -171,7 +171,7 @@ export function withRosterTask(
 
 const MAX_NOTE_ENTRIES = 10;
 
-/** Why background work stopped: a aide server restart, or the provider process exiting under a live server. */
+/** Why background work stopped: a diffy server restart, or the provider process exiting under a live server. */
 export type BackgroundWorkLossCause = "server_restart" | "provider_exit";
 
 /** Bounds entries and labels to protect the context budget. */
@@ -181,7 +181,7 @@ export function restartCancelledBackgroundWorkNote(
 ): string {
   const omitted = work.length - MAX_NOTE_ENTRIES;
   return [
-    `Note: ${cause === "provider_exit" ? "the agent runtime process exited" : "the aide server restarted"}, and this background work was cancelled before it finished. It will not report back on its own, so resume or restart what you still need and wait for its result:`,
+    `Note: ${cause === "provider_exit" ? "the agent runtime process exited" : "the diffy server restarted"}, and this background work was cancelled before it finished. It will not report back on its own, so resume or restart what you still need and wait for its result:`,
     ...work.slice(0, MAX_NOTE_ENTRIES).map((entry) => `- ${entry.kind}: ${entry.label}`),
     ...(omitted > 0 ? [`- and ${omitted} more`] : []),
   ].join("\n");
@@ -329,14 +329,14 @@ export function pendingStoppedPullRequestWatches(input: {
 export function stoppedPullRequestWatchesNote(links: ReadonlyArray<ThreadPullRequestLink>): string {
   const omitted = links.length - MAX_NOTE_ENTRIES;
   return [
-    "Note: Stop on this thread also stopped watching these pull requests. aide will not wake you on their changes unless you call watch_pull_request again:",
+    "Note: Stop on this thread also stopped watching these pull requests. diffy will not wake you on their changes unless you call watch_pull_request again:",
     ...links.slice(0, MAX_NOTE_ENTRIES).map((link) => `- #${link.number} (${link.url})`),
     ...(omitted > 0 ? [`- and ${omitted} more`] : []),
   ].join("\n");
 }
 
 /**
- * Whether the run before this one on its provider thread failed and aide interrupted its turn.
+ * Whether the run before this one on its provider thread failed and diffy interrupted its turn.
  * Claude records that interrupt as the user rejecting the running tool, so the next turn corrects it.
  */
 export function previousTurnInterruptedOnFailure(input: {
@@ -358,7 +358,7 @@ export function previousTurnInterruptedOnFailure(input: {
 }
 
 export const SERVER_FAILURE_INTERRUPT_NOTE =
-  "Note: aide stopped your previous turn because of a server error, not because of the user. A tool call reported as rejected or interrupted by the user in that turn was cut short by that error; no person asked you to stop.";
+  "Note: diffy stopped your previous turn because of a server error, not because of the user. A tool call reported as rejected or interrupted by the user in that turn was cut short by that error; no person asked you to stop.";
 
 type ProviderTurnState = Pick<
   OrchestrationV2ProviderTurn,

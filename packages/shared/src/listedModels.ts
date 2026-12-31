@@ -1,9 +1,9 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { isManagedDriverAllowed, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { isProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { resolveReportedProviderEnabled, type ServerSettings } from "@aide/contracts/settings";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import { isManagedDriverAllowed, type ManagedPolicySummary } from "@diffy/contracts/managedPolicy";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { isProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { resolveReportedProviderEnabled, type ServerSettings } from "@diffy/contracts/settings";
 import { readCustomModelEntries } from "./model.ts";
 
 export type ModelListSource = {

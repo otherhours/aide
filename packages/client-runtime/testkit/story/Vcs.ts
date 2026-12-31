@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   GitActionProgressEvent,
   GitCommandError,
@@ -20,8 +20,8 @@ import {
   type VcsStatusResult,
   type VcsStatusStreamEvent as VcsStatusStreamEventType,
   type VcsStatusSubscriptionInput as VcsStatusSubscriptionInputType,
-} from "@aide/contracts/git";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/contracts/git";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import { expect } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";

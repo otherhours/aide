@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ProjectCloneSnapshot } from "@aide/contracts/projectClone";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ProjectCloneSnapshot } from "@diffy/contracts/projectClone";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -14,7 +14,7 @@ const { clonesAtom, startReply, startHandled, target } = vi.hoisted(() => ({
   target: { projectRoot: "/work/repo", files: new Map<string, string>() },
 }));
 
-vi.mock("@aide/client-runtime/state/runtime", async () => {
+vi.mock("@diffy/client-runtime/state/runtime", async () => {
   const { AsyncResult } = await import("effect/reactivity");
   const Cause = await import("effect/Cause");
   return {

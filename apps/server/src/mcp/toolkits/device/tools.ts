@@ -6,8 +6,8 @@ import {
   DeviceToolOpenResult,
   DeviceToolScreenshotResult,
   DeviceToolTargetInput,
-} from "@aide/contracts/device";
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+} from "@diffy/contracts/device";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
 import * as Schema from "effect/Schema";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

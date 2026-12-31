@@ -5,7 +5,7 @@ import {
   DEFAULT_BACKGROUND_ACTIVITY_PROFILE,
   DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL,
   DEFAULT_PROVIDER_HEALTH_REFRESH_INTERVAL,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import * as Duration from "effect/Duration";
 
 export interface ResolvedBackgroundActivitySettings {

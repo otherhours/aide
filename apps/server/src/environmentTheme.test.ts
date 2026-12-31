@@ -1,5 +1,5 @@
-import { EnvironmentThemeFile } from "@aide/contracts/server";
-import { ServerSettingsError } from "@aide/contracts/settings";
+import { EnvironmentThemeFile } from "@diffy/contracts/server";
+import { ServerSettingsError } from "@diffy/contracts/settings";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -52,7 +52,7 @@ const withEnvironmentThemes = <A, E>(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-environment-theme-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-environment-theme-" });
     const themesDir = path.join(baseDir, "userdata", "themes");
     yield* fs.makeDirectory(themesDir, { recursive: true });
     for (const [filename, contents] of Object.entries(seeds)) {
@@ -243,7 +243,7 @@ describe("environment theme", () => {
       Effect.gen(function* () {
         const themes = yield* EnvironmentTheme.EnvironmentThemeService;
         yield* themes.apply({ themeId: "agent-look", theme: NIGHTFALL_THEME });
-        yield* themes.apply({ themeId: "aide" });
+        yield* themes.apply({ themeId: "diffy" });
         assert.deepEqual(selected, [{ theme: "agent-look" }, { theme: "" }]);
       }),
       { selected },

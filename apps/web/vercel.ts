@@ -1,9 +1,9 @@
 import { matchers, routes, type Transform, type VercelConfig } from "@vercel/config/v1";
 
-const ROUTER_HOST = "aide.invalid";
-const HOSTED_WEB_CHANNEL_COOKIE = "aide_web_channel";
-const LATEST_ORIGIN = "https://aide.invalid";
-const NIGHTLY_ORIGIN = "https://aide.invalid";
+const ROUTER_HOST = "diffy.invalid";
+const HOSTED_WEB_CHANNEL_COOKIE = "diffy_web_channel";
+const LATEST_ORIGIN = "https://diffy.invalid";
+const NIGHTLY_ORIGIN = "https://diffy.invalid";
 const CLEAN_CHANNEL_QUERY_TRANSFORMS = [
   {
     type: "request.query",
@@ -25,16 +25,16 @@ function channelCookie(channel: "latest" | "nightly"): string {
 
 export const config: VercelConfig = {
   buildCommand:
-    'vp run --filter @aide/web build && node ../../scripts/apply-web-brand-assets.ts --channel "${VITE_HOSTED_APP_CHANNEL:-latest}"',
+    'vp run --filter @diffy/web build && node ../../scripts/apply-web-brand-assets.ts --channel "${VITE_HOSTED_APP_CHANNEL:-latest}"',
   git: {
     deploymentEnabled: false,
   },
   // Vercel's cached node_modules is linked to the workspace's .pnpm-store.
   installCommand:
-    "npm install -g vite-plus && vp exec -w -- env pnpm_config_store_dir=.pnpm-store vp install --ignore-scripts --filter '@aide/scripts...' --filter '@aide/web...'",
+    "npm install -g vite-plus && vp exec -w -- env pnpm_config_store_dir=.pnpm-store vp install --ignore-scripts --filter '@diffy/scripts...' --filter '@diffy/web...'",
   routes: [
     {
-      src: "/__aide/channel",
+      src: "/__diffy/channel",
       has: [matchers.query("channel", "nightly")],
       transforms: CLEAN_CHANNEL_QUERY_TRANSFORMS,
       headers: {
@@ -44,7 +44,7 @@ export const config: VercelConfig = {
       status: 302,
     },
     {
-      src: "/__aide/channel",
+      src: "/__diffy/channel",
       transforms: CLEAN_CHANNEL_QUERY_TRANSFORMS,
       headers: {
         Location: "/",

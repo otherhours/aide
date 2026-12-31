@@ -2,11 +2,11 @@ import {
   BrowserImportResult,
   BrowserImportSource,
   DesktopPreviewImportCookiesInputSchema,
-} from "@aide/contracts/browserImport";
+} from "@diffy/contracts/browserImport";
 import {
   DEFAULT_BROWSER_PROFILE_ID,
   INCOGNITO_BROWSER_PROFILE_ID,
-} from "@aide/contracts/browserProfile";
+} from "@diffy/contracts/browserProfile";
 import {
   DesktopPreviewAnnotationSendEnabledInputSchema,
   DesktopPreviewAnnotationThemeInputSchema,
@@ -35,9 +35,9 @@ import {
   DesktopSharesLoopbackInputSchema,
   DesktopPreviewWebviewConfigSchema,
   PreviewAnnotationSubmissionResultSchema,
-} from "@aide/contracts/ipc";
-import { PreviewForwardedShortcut, MAX_KEYBINDINGS_COUNT } from "@aide/contracts/keybindings";
-import { PreviewCaptureFailure } from "@aide/contracts/previewCapture";
+} from "@diffy/contracts/ipc";
+import { PreviewForwardedShortcut, MAX_KEYBINDINGS_COUNT } from "@diffy/contracts/keybindings";
+import { PreviewCaptureFailure } from "@diffy/contracts/previewCapture";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";

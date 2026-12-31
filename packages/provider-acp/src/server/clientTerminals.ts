@@ -1,4 +1,4 @@
-import { LISTENER_OWNER_ENV, listenerOwner } from "@aide/provider-core/server/listenerOwner";
+import { LISTENER_OWNER_ENV, listenerOwner } from "@diffy/provider-core/server/listenerOwner";
 import * as Channel from "effect/Channel";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -13,8 +13,8 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as NodeBuffer from "node:buffer";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { gitForWindowsBash, SpawnExecutableResolution } from "@aide/shared/shell";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { gitForWindowsBash, SpawnExecutableResolution } from "@diffy/shared/shell";
 
 const MAX_LIVE_TERMINALS = 16;
 const MAX_UNRELEASED_TERMINALS = 64;
@@ -268,8 +268,8 @@ export const makeAcpClientTerminals = Effect.fn("makeAcpClientTerminals")(functi
           const inheritedEnvironment = Object.fromEntries(
             Object.entries(options.environment ?? (yield* HostProcess.Environment)).filter(
               ([name]) =>
-                !name.toUpperCase().startsWith("AIDE_ACP_MCP_") &&
-                name.toUpperCase() !== "AIDE_THREAD_ID",
+                !name.toUpperCase().startsWith("DIFFY_ACP_MCP_") &&
+                name.toUpperCase() !== "DIFFY_THREAD_ID",
             ),
           );
           const sessionEnvironment = options.environmentForSession?.(request.sessionId);
@@ -311,7 +311,7 @@ export const makeAcpClientTerminals = Effect.fn("makeAcpClientTerminals")(functi
               ),
           ).pipe(Effect.onError(() => Scope.close(terminalScope, Exit.void)));
 
-          const terminalId = `aide-term-${nextTerminalNumber}`;
+          const terminalId = `diffy-term-${nextTerminalNumber}`;
           nextTerminalNumber += 1;
           const record: ManagedAcpTerminal = {
             terminalId,

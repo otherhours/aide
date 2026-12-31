@@ -1,16 +1,16 @@
-import { AgentToolsList } from "@aide/contracts/agentTools";
+import { AgentToolsList } from "@diffy/contracts/agentTools";
 import {
   McpGatewayServers,
   McpServerIcons,
   ProviderMcpSignInCompleteResult,
-} from "@aide/contracts/provider";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/provider";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   HostResourcesSnapshot,
   ResourceTelemetryHistory,
   ResourceTelemetryHistoryInput,
-} from "@aide/contracts/resourceTelemetry";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/contracts/resourceTelemetry";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import {
   ServerProcessResourceHistoryInput,
   ServerProcessResourceHistoryResult,
@@ -19,9 +19,9 @@ import {
   type ServerConfig,
   type ServerLifecycleLegacyThreadMigrationPayload,
   type ServerSelfUpdateOutcome,
-} from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@diffy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@diffy/contracts/settings";
+import { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";

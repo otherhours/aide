@@ -1,15 +1,15 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
-test("Agent tasks follows the German language setting", WEB, async ({ aide, app, screen }) => {
-  await aide.project("demo");
-  await aide.open("/settings/general");
+test("Agent tasks follows the German language setting", WEB, async ({ diffy, app, screen }) => {
+  await diffy.project("demo");
+  await diffy.open("/settings/general");
   await screen.getByLabel("Language", { exact: true }).tap({ timeout: 120_000 });
   await screen.getByText("Deutsch", { exact: true }).tap();
   await screen.getByLabel("Sprache", { exact: true }).waitFor();
 
-  await aide.open("/settings/appearance");
+  await diffy.open("/settings/appearance");
   await screen.getByRole("button", /^Thread-Details: \d+ von \d+ an$/).tap({ timeout: 120_000 });
   await screen.getByText("In Thread-Details anzeigen", { exact: true }).waitFor();
 

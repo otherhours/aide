@@ -1,4 +1,4 @@
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
+import { PROVIDER_DISPLAY_NAMES } from "@diffy/contracts/model";
 import {
   ProviderInstanceId,
   type ProviderInstanceConfig,
@@ -6,15 +6,15 @@ import {
   type ProviderInstanceEnvironment,
   type ProviderDriverKind,
   type ResolvedProviderInstanceEnvironment,
-} from "@aide/contracts/providerInstance";
-import type { SecretReference } from "@aide/contracts/secretReference";
-import type { ServerProvider } from "@aide/contracts/server";
-import { providerInstanceConfigEnabledFlag } from "@aide/contracts/settings";
+} from "@diffy/contracts/providerInstance";
+import type { SecretReference } from "@diffy/contracts/secretReference";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { providerInstanceConfigEnabledFlag } from "@diffy/contracts/settings";
 import {
   secretReferencesInSettings,
   withSettingsSecrets,
   type SettingsSecretSlot,
-} from "@aide/contracts/settingsSecretValue";
+} from "@diffy/contracts/settingsSecretValue";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -29,12 +29,12 @@ import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
 
 import { buildUnavailableProviderSnapshot } from "./unavailableProviderSnapshot.ts";
 import * as ProviderInstanceRegistryMutator from "./ProviderInstanceRegistryMutator.ts";
-import type { AnyProviderDriver, ProviderInstance } from "@aide/provider-core/server/driver";
-import { ProviderAdapterOpenSessionError } from "@aide/provider-core/server/ProviderAdapter";
+import type { AnyProviderDriver, ProviderInstance } from "@diffy/provider-core/server/driver";
+import { ProviderAdapterOpenSessionError } from "@diffy/provider-core/server/ProviderAdapter";
 
 export class ProviderInstanceRegistry extends Context.Service<
   ProviderInstanceRegistry,
@@ -48,7 +48,7 @@ export class ProviderInstanceRegistry extends Context.Service<
     readonly streamChanges: Stream.Stream<void>;
     readonly subscribeChanges: Effect.Effect<PubSub.Subscription<void>, never, Scope.Scope>;
   }
->()("aide/provider/ProviderInstanceRegistry") {}
+>()("diffy/provider/ProviderInstanceRegistry") {}
 
 interface InstanceSecrets {
   readonly environment: ResolvedProviderInstanceEnvironment;

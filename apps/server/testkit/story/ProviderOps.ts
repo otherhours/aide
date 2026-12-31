@@ -6,15 +6,15 @@ import type {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2ProviderThread } from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { OrchestrationV2ProviderThread } from "@diffy/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import type {
   ProviderApprovalDecision,
   ProviderUserInputAnswers,
-} from "@aide/contracts/providerPolicy";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@diffy/contracts/providerPolicy";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 
 interface CallViewBase {
   readonly instanceId: ProviderInstanceId;

@@ -1,5 +1,5 @@
-import type { RunFolds } from "@aide/client-runtime/work-log/run-folds";
-import type { MessageId, RunId, RunAttemptId } from "@aide/contracts/baseSchemas";
+import type { RunFolds } from "@diffy/client-runtime/work-log/run-folds";
+import type { MessageId, RunId, RunAttemptId } from "@diffy/contracts/baseSchemas";
 
 export interface TimelineRunObservation {
   readonly threadKey: string | null;

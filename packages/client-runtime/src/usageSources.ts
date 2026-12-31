@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings, UsageLimitSourceConfig } from "@aide/contracts/settings";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
-import { isMachineLocalUrlHost } from "@aide/shared/hostClassification";
-import { parseUrl } from "@aide/shared/url";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerSettings, UsageLimitSourceConfig } from "@diffy/contracts/settings";
+import { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
+import { isMachineLocalUrlHost } from "@diffy/shared/hostClassification";
+import { parseUrl } from "@diffy/shared/url";
 import { type M, mSource, msg } from "gt-i18n";
 
 import {

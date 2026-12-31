@@ -1,19 +1,19 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Going back from Pull Requests reveals the reopened thread in the sidebar",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("first-project");
-    await aide.project("other-project");
-    const thread = await aide.thread({
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("first-project");
+    await diffy.project("other-project");
+    const thread = await diffy.thread({
       project,
       title: "First project conversation",
       messages: ["Resume earlier work"],
     });
-    await aide.open(thread);
+    await diffy.open(thread);
 
     const threadRow = browser.locator(`[data-sidebar-row$=":${thread.threadId}"]`);
     await threadRow.waitFor({ timeout: 120_000 });

@@ -6,7 +6,7 @@ import {
   SAVED_VIEW_NAME_MAX_LENGTH,
   savedViewNameError,
   savedViewSelection,
-} from "@aide/client-runtime/saved-views";
+} from "@diffy/client-runtime/saved-views";
 
 import { getLocalStorageItem, useLocalStorage } from "../hooks/useLocalStorage";
 import { randomUUID } from "../lib/utils";

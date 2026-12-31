@@ -1,7 +1,7 @@
-import type { ContextMenuItem } from "@aide/contracts/ipc";
-import type { KeybindingCommand } from "@aide/contracts/keybindings";
-import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
-import type { SnoozePreset } from "@aide/client-runtime/state/thread-settled";
+import type { ContextMenuItem } from "@diffy/contracts/ipc";
+import type { KeybindingCommand } from "@diffy/contracts/keybindings";
+import type { ThreadGroup } from "@diffy/contracts/orchestrationV2";
+import type { SnoozePreset } from "@diffy/client-runtime/state/thread-settled";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";

@@ -5,7 +5,7 @@ import {
   type MarkedText,
 } from "../errors/translatable.ts";
 import * as Schema from "effect/Schema";
-import { replaceTextRange } from "@aide/shared/composerTrigger";
+import { replaceTextRange } from "@diffy/shared/composerTrigger";
 
 import {
   VoiceTranscriptionError,

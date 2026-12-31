@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import * as NodeFS from "node:fs";
 import * as NodeReadline from "node:readline";
-const requiredCwd = process.env.AIDE_CLAUDE_REQUIRED_CWD;
+const requiredCwd = process.env.DIFFY_CLAUDE_REQUIRED_CWD;
 if (requiredCwd && process.cwd() !== NodeFS.realpathSync(requiredCwd)) {
   process.stderr.write(`claude: refusing to run outside ${requiredCwd}\n`);
   process.exit(1);
@@ -10,10 +10,10 @@ if (process.argv.includes("--version")) {
   process.stdout.write("claude 2.1.219\n");
   process.exit(0);
 }
-const loginMarker = process.env.AIDE_CLAUDE_LOGIN_MARKER;
+const loginMarker = process.env.DIFFY_CLAUDE_LOGIN_MARKER;
 const signedOut = loginMarker !== undefined && !NodeFS.existsSync(loginMarker);
-if (process.env.AIDE_CLAUDE_PROBE_LOG)
-  NodeFS.appendFileSync(process.env.AIDE_CLAUDE_PROBE_LOG, "probe\n");
+if (process.env.DIFFY_CLAUDE_PROBE_LOG)
+  NodeFS.appendFileSync(process.env.DIFFY_CLAUDE_PROBE_LOG, "probe\n");
 const lines = NodeReadline.createInterface({ input: process.stdin });
 lines.on("line", (line) => {
   const message = JSON.parse(line);
@@ -32,11 +32,11 @@ lines.on("line", (line) => {
     return;
   }
   if (message.request?.subtype === "get_usage") {
-    const marker = process.env.AIDE_CLAUDE_RESET_MARKER;
-    const usageFailsUntil = process.env.AIDE_CLAUDE_USAGE_FAILS_UNTIL;
+    const marker = process.env.DIFFY_CLAUDE_RESET_MARKER;
+    const usageFailsUntil = process.env.DIFFY_CLAUDE_USAGE_FAILS_UNTIL;
     if (
       (usageFailsUntil && !NodeFS.existsSync(usageFailsUntil)) ||
-      (process.env.AIDE_CLAUDE_USAGE_FAILS_AFTER_CLAIM && marker && NodeFS.existsSync(marker))
+      (process.env.DIFFY_CLAUDE_USAGE_FAILS_AFTER_CLAIM && marker && NodeFS.existsSync(marker))
     ) {
       process.stdout.write(
         JSON.stringify({
@@ -68,7 +68,7 @@ lines.on("line", (line) => {
     );
     return;
   }
-  if (message.request?.subtype === "get_settings" && process.env.AIDE_CLAUDE_SETTINGS_UNSUPPORTED) {
+  if (message.request?.subtype === "get_settings" && process.env.DIFFY_CLAUDE_SETTINGS_UNSUPPORTED) {
     process.stdout.write(
       JSON.stringify({
         type: "control_response",
@@ -82,7 +82,7 @@ lines.on("line", (line) => {
     return;
   }
   if (message.request?.subtype === "get_settings") {
-    const sources = JSON.parse(process.env.AIDE_CLAUDE_SETTINGS_SOURCES ?? "[]");
+    const sources = JSON.parse(process.env.DIFFY_CLAUDE_SETTINGS_SOURCES ?? "[]");
     // Like Claude Code, `effective` is the last-writer merge, which hides per-source caps.
     const effective = { modelSettings: {} };
     for (const { settings } of sources) {

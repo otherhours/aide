@@ -1,6 +1,6 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { compareSemverVersions } from "@aide/shared/semver";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { compareSemverVersions } from "@diffy/shared/semver";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
@@ -14,9 +14,9 @@ import {
   type ProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilitiesResolver,
   resolveMiseProviderMaintenance,
-} from "@aide/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import { parseGenericCliVersion } from "@aide/provider-core/server/snapshotProbe";
+} from "@diffy/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@diffy/provider-core/server/ProviderLatestVersions";
+import { parseGenericCliVersion } from "@diffy/provider-core/server/snapshotProbe";
 
 const DRIVER = ProviderDriverKind.make("muse");
 const MUSE_CHANNELS = new Set(["muse-stable", "muse-canary"]);

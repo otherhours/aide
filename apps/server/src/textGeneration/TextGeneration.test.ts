@@ -1,16 +1,16 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ProviderInstance } from "@aide/provider-core/server/driver";
-import type { ManagedServerProvider } from "@aide/provider-core/server/snapshot";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
-import * as Quiescence from "@aide/shared/Quiescence";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER } from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { ProviderInstance } from "@diffy/provider-core/server/driver";
+import type { ManagedServerProvider } from "@diffy/provider-core/server/snapshot";
+import * as TextGenerationOperations from "@diffy/provider-core/server/textGenerationOperations";
+import * as Quiescence from "@diffy/shared/Quiescence";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -88,7 +88,7 @@ const layerEmptySourceControlRegistry = Layer.effect(
     Layer.mergeAll(
       VcsDriverRegistry.layer.pipe(Layer.provide(VcsProcess.layer)),
       TestSourceControlHost.layer(),
-      ServerConfig.layerTest(process.cwd(), { prefix: "aide-text-generation-test-" }),
+      ServerConfig.layerTest(process.cwd(), { prefix: "diffy-text-generation-test-" }),
     ),
   ),
   Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),

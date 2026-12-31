@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { totalTokens } from "@aide/provider-core/server/usage";
+import { totalTokens } from "@diffy/provider-core/server/usage";
 
 import {
   type CodexScanState,

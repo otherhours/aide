@@ -1,22 +1,22 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import {
   serverConfigSnapshotDigest,
   serverConfigSnapshotUnchangedEvent,
   type ServerConfig as ServerConfigType,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   SERVER_SETTINGS_DEFAULTS_DIGEST,
   diffServerSettingsWire,
-} from "@aide/contracts/settings";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@diffy/contracts/settings";
+import { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   KEYBINDINGS_DEFAULTS_DIGEST,
   compileResolvedKeybindingsConfig,
-} from "@aide/shared/keybindings";
+} from "@diffy/shared/keybindings";
 import { describe, expect, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";

@@ -1,5 +1,5 @@
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
+import * as FeatureFlags from "@diffy/shared/FeatureFlags";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as PeerLinks from "../peer/PeerLinks.ts";
@@ -23,14 +23,14 @@ import * as WorkflowStore from "../workflows/WorkflowStore.ts";
 import * as MilestoneHub from "../milestones/MilestoneHub.ts";
 import * as ThreadIssueService from "./ThreadIssueService.ts";
 import { limitRecoveryCommand } from "./usageLimitRecovery.ts";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import { canSuggestPrompt } from "@aide/provider-core/server/promptSuggestion";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
+import { canSuggestPrompt } from "@diffy/provider-core/server/promptSuggestion";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
-import type { ApplicationStoredEvent } from "@aide/contracts/applicationEvent";
+import type { ApplicationStoredEvent } from "@diffy/contracts/applicationEvent";
 import {
   CheckpointId,
   CheckpointRef,
@@ -49,16 +49,16 @@ import {
   RunId,
   ScheduledTaskId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ComposerContextId } from "@aide/contracts/composerContext";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/baseSchemas";
+import { ComposerContextId } from "@diffy/contracts/composerContext";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   OrchestrationV2Run,
   OrchestrationV2ShellSnapshot,
   OrchestrationV2RuntimeRequest,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as Effect from "effect/Effect";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -74,7 +74,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { formatComposerContextReference } from "@aide/shared/composerContextReferences";
+import { formatComposerContextReference } from "@diffy/shared/composerContextReferences";
 import { createAttachmentId } from "../attachmentStore.ts";
 import * as CheckpointStore from "../checkpointing/CheckpointStore.ts";
 import * as GitWorkflow from "../git/GitWorkflowService.ts";
@@ -88,7 +88,7 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as McpSessionRegistryTestkit from "../mcp/McpSessionRegistry.testkit.ts";
 import * as ModelManifest from "../provider/ModelManifest.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import type { ProviderInstance } from "@aide/provider-core/server/driver";
+import type { ProviderInstance } from "@diffy/provider-core/server/driver";
 import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
@@ -129,10 +129,10 @@ import * as TerminalManager from "../terminal/Manager.ts";
 import * as ResourceCleanupService from "./ResourceCleanupService.ts";
 import * as ThreadLaunchService from "./ThreadLaunchService.ts";
 import * as CommandReceiptStore from "./CommandReceiptStore.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import * as DelegatedTaskQuestionReactor from "./DelegatedTaskQuestionReactor.ts";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import { CodexProviderCapabilities } from "./Adapters/CodexAdapterSupport.ts";
 
 const layerProjectSetupScriptRunnerNoScript = Layer.succeed(
@@ -177,7 +177,7 @@ const layerServerEnvironmentTest = Layer.succeed(ServerEnvironment.ServerEnviron
 });
 
 const layerServerConfig = ServerConfig.layerTest(process.cwd(), {
-  prefix: "aide-orchestration-v2-runtime-layer-",
+  prefix: "diffy-orchestration-v2-runtime-layer-",
 }).pipe(Layer.provide(NodeServices.layer));
 
 const modelSelection = {
@@ -1249,7 +1249,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
         runtimeMode: "full-access",
         interactionMode: "default",
         branch: null,
-        worktreePath: `/tmp/aide-${name}`,
+        worktreePath: `/tmp/diffy-${name}`,
       });
       yield* orchestrator.dispatch({
         type: "message.dispatch",
@@ -1282,7 +1282,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
               parentCheckpointId: null,
               ordinalWithinScope: 0,
               appRunOrdinal: null,
-              ref: CheckpointRef.make(`refs/aide/${name}`),
+              ref: CheckpointRef.make(`refs/diffy/${name}`),
               status: "ready",
               files: [],
               capturedAt: now,
@@ -1345,7 +1345,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
       const worker = yield* EffectWorker.OrchestrationEffectWorkerV2;
       const sessions = yield* ProviderSessionManager.ProviderSessionManagerV2;
       const fileSystem = yield* FileSystem.FileSystem;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-non-git-rewind-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-non-git-rewind-" });
       const threadId = ThreadId.make("runtime-non-git-rewind");
       const rollbackThread = vi.fn(
         ({ providerThread }: ProviderAdapter.ProviderAdapterRollbackThreadInput) =>
@@ -1615,7 +1615,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
                 parentCheckpointId: null,
                 ordinalWithinScope: 0,
                 appRunOrdinal: null,
-                ref: CheckpointRef.make(`refs/aide/runtime-rollback-${status}`),
+                ref: CheckpointRef.make(`refs/diffy/runtime-rollback-${status}`),
                 status,
                 files: [],
                 capturedAt: now,
@@ -3162,7 +3162,7 @@ const writeHtmlRenderRun = Effect.fn("test.writeHtmlRenderRun")(function* (input
           startedAt: now,
           completedAt: now,
           updatedAt: now,
-          toolName: "mcp__aide__html_render",
+          toolName: "mcp__diffy__html_render",
           input: {},
           output: [
             {
@@ -3279,7 +3279,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         title: "Renamed lifecycle thread",
         branch: "feature/v2",
-        worktreePath: "/tmp/aide-v2-worktree",
+        worktreePath: "/tmp/diffy-v2-worktree",
       });
       const staleWorkspaceUpdate = yield* orchestrator
         .dispatch({
@@ -3296,7 +3296,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       assert.equal(projectionAfterStaleWorkspaceUpdate.thread.branch, "feature/v2");
       assert.equal(
         projectionAfterStaleWorkspaceUpdate.thread.worktreePath,
-        "/tmp/aide-v2-worktree",
+        "/tmp/diffy-v2-worktree",
       );
       const pullRequestSnapshot = yield* orchestrator.getShellSnapshot();
       const pullRequest = {
@@ -3316,7 +3316,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           expected: {
             workspaceRoot: "/workspace/project",
             branch: "feature/v2",
-            worktreePath: "/tmp/aide-v2-worktree",
+            worktreePath: "/tmp/diffy-v2-worktree",
             linkedPullRequest: null,
             branchPullRequest: null,
           },
@@ -3341,7 +3341,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         expected: {
           workspaceRoot: "/workspace/project",
           branch: "feature/v2",
-          worktreePath: "/tmp/aide-v2-worktree",
+          worktreePath: "/tmp/diffy-v2-worktree",
           linkedPullRequest: null,
           branchPullRequest: null,
         },
@@ -3361,7 +3361,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           expected: {
             workspaceRoot: "/workspace/project",
             branch: "feature/v2",
-            worktreePath: "/tmp/aide-v2-worktree",
+            worktreePath: "/tmp/diffy-v2-worktree",
             linkedPullRequest: null,
             branchPullRequest: null,
           },
@@ -3379,7 +3379,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           expected: {
             workspaceRoot: "/workspace/project",
             branch: "feature/v2",
-            worktreePath: "/tmp/aide-v2-worktree",
+            worktreePath: "/tmp/diffy-v2-worktree",
             linkedPullRequest: null,
             branchPullRequest: pullRequest,
           },
@@ -3810,7 +3810,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       const projection = yield* orchestrator.getThreadProjection(threadId);
       assert.equal(projection.thread.title, "Renamed lifecycle thread");
       assert.equal(projection.thread.branch, "feature/v2");
-      assert.equal(projection.thread.worktreePath, "/tmp/aide-v2-worktree");
+      assert.equal(projection.thread.worktreePath, "/tmp/diffy-v2-worktree");
       assert.equal(projection.thread.runtimeMode, "approval-required");
       assert.equal(projection.thread.interactionMode, "plan");
       assert.equal(projection.thread.modelSelection.model, "gpt-5.5");
@@ -3903,7 +3903,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`restart-${status}-${kind}-continuation`),
           threadId,
           messageId: MessageId.make(`restart-${status}-${kind}-continuation`),
-          text: "Note: the aide server restarted.",
+          text: "Note: the diffy server restarted.",
           attachments: [],
           modelSelection,
           dispatchMode: { type: "start_immediately" },
@@ -6020,7 +6020,7 @@ it.layer(layerScratchPromotionTest)("turning a No project thread into a project"
       const tasks = yield* ScheduledTaskService.ScheduledTaskService;
       const fileSystem = yield* FileSystem.FileSystem;
       const destination = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-thread-move-",
+        prefix: "diffy-thread-move-",
       });
       const newProjectId = ProjectId.make("move-thread-destination");
       yield* projects.create({
@@ -6126,9 +6126,9 @@ it.layer(layerScratchPromotionTest)("turning a No project thread into a project"
       const eventSink = yield* EventSink.EventSinkV2;
       const outbox = yield* EffectOutbox.EffectOutboxV2;
       const fileSystem = yield* FileSystem.FileSystem;
-      const missing = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-repair-missing-" });
+      const missing = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-repair-missing-" });
       const replacement = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repair-replacement-",
+        prefix: "diffy-repair-replacement-",
       });
       const prefix = `repair-${status}`;
       const projectId = ProjectId.make(`${prefix}-project`);
@@ -6312,8 +6312,8 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "otherhours/aide" };
-      const repositoryWebUrl = "https://github.com/otherhours/aide/pull/2";
+      const key = { host: "github.com", repository: "otherhours/diffy" };
+      const repositoryWebUrl = "https://github.com/otherhours/diffy/pull/2";
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
@@ -6321,14 +6321,14 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           threadId,
           ...key,
           number,
-          url: `https://github.com/otherhours/aide/pull/${number}`,
+          url: `https://github.com/otherhours/diffy/pull/${number}`,
           source: "manual",
           ...(number === 2 ? { repositoryWebUrl } : {}),
         });
       }
       const watchedLink = {
-        url: "https://github.com/otherhours/aide/pull/3",
-        repositoryWebUrl: "https://github.com/otherhours/aide/pull/3",
+        url: "https://github.com/otherhours/diffy/pull/3",
+        repositoryWebUrl: "https://github.com/otherhours/diffy/pull/3",
         source: "manual" as const,
       };
       yield* orchestrator.dispatch({
@@ -6368,7 +6368,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           kind: "native",
           id: "updated",
           number: 2,
-          url: "https://github.com/otherhours/aide/pull/2",
+          url: "https://github.com/otherhours/diffy/pull/2",
           base: "main",
           layers: [],
         },
@@ -6430,7 +6430,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
     Effect.gen(function* () {
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const threadId = ThreadId.make("restore-pr-link");
-      const key = { host: "github.com", repository: "otherhours/aide", number: 7 };
+      const key = { host: "github.com", repository: "otherhours/diffy", number: 7 };
       yield* orchestrator.dispatch({
         type: "thread.create",
         createdBy: "user",
@@ -6451,7 +6451,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           commandId: CommandId.make(commandId),
           threadId,
           ...key,
-          url: "https://github.com/otherhours/aide/pull/7",
+          url: "https://github.com/otherhours/diffy/pull/7",
           source,
         });
       const linkOf = Effect.map(orchestrator.getThreadShell(threadId), (shell) =>
@@ -6478,7 +6478,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
     Effect.gen(function* () {
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const threadId = ThreadId.make("stop-pr-watch");
-      const key = { host: "github.com", repository: "otherhours/aide" };
+      const key = { host: "github.com", repository: "otherhours/diffy" };
       yield* orchestrator.dispatch({
         type: "thread.create",
         createdBy: "user",
@@ -6501,7 +6501,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("PR link events", (it
           ...key,
           number,
           watching: true,
-          link: { url: `https://github.com/otherhours/aide/pull/${number}`, source: "agent" },
+          link: { url: `https://github.com/otherhours/diffy/pull/${number}`, source: "agent" },
         });
       }
       yield* orchestrator.dispatch({

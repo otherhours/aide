@@ -1,10 +1,10 @@
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { type ProviderAuthMethod, ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ProviderAuthController } from "@aide/provider-core/server/auth";
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
-import * as ProviderAuthFlow from "@aide/provider-core/server/providerAuthFlow";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { type ProviderAuthMethod, ProviderSetupError } from "@diffy/contracts/providerSetup";
+import type { ProviderAuthController } from "@diffy/provider-core/server/auth";
+import { collectUint8StreamText } from "@diffy/provider-core/server/collectStreamText";
+import * as ProviderAuthFlow from "@diffy/provider-core/server/providerAuthFlow";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveSpawnCommand } from "@diffy/shared/shell";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -20,7 +20,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 /**
  * Sign-in runs the unmodified `claude auth login` and only passes the one-time code from claude.ai
- * to its stdin. aide never reads, stores, or sends Claude's credentials: success is the CLI's
+ * to its stdin. diffy never reads, stores, or sends Claude's credentials: success is the CLI's
  * exit code plus `claude auth status`.
  */
 const CLAUDE_AUTH_METHODS: ReadonlyArray<ProviderAuthMethod> = [
@@ -178,7 +178,7 @@ export const makeClaudeAuth = Effect.fn("ClaudeAuth.make")(function* (options: {
     // pasted-code flow; a CLI that ignores BROWSER=true there opens the browser as it did before.
     const capturesBrowser = platform !== "win32";
     const directory = yield* fileSystem
-      .makeTempDirectoryScoped({ prefix: "aide-claude-login-" })
+      .makeTempDirectoryScoped({ prefix: "diffy-claude-login-" })
       .pipe(
         Effect.mapError((cause) =>
           failure("start", "Could not prepare Claude Code sign-in.", cause),

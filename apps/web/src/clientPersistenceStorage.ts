@@ -1,9 +1,9 @@
-import { ClientSettingsSchema, type ClientSettings } from "@aide/contracts/settings";
-import { SavedClientSettings } from "@aide/shared/clientSettingsFile";
+import { ClientSettingsSchema, type ClientSettings } from "@diffy/contracts/settings";
+import { SavedClientSettings } from "@diffy/shared/clientSettingsFile";
 
 import { getLocalStorageItem, setLocalStorageItem } from "./hooks/useLocalStorage";
 
-const CLIENT_SETTINGS_STORAGE_KEY = "aide:client-settings:v1";
+const CLIENT_SETTINGS_STORAGE_KEY = "diffy:client-settings:v1";
 
 function hasWindow(): boolean {
   return typeof window !== "undefined";

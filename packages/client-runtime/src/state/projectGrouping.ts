@@ -1,16 +1,16 @@
 import { scopedProjectKey, scopeProjectRef } from "../environment/scoped.ts";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   repositoryGroupingDisplayNameOf,
   repositoryGroupingKeyOf,
   type ScopedProjectRef,
-} from "@aide/contracts/environment";
-import type { SidebarProjectGroupingMode, ClientSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/environment";
+import type { SidebarProjectGroupingMode, ClientSettings } from "@diffy/contracts/settings";
 import {
   isUncPath,
   isWindowsAbsolutePath,
   normalizeProjectPathForDispatch,
-} from "@aide/shared/path";
+} from "@diffy/shared/path";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
 import { normalizeProjectPathForComparison, preferredPathSeparator } from "./projects.ts";

@@ -1,7 +1,7 @@
 // Scenarios: e2e tests that run against the real dev stack. See docs/internals/15_testing.md#scenarios.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { web } from "@e2e-dev/web";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import type { E2EConfig } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
@@ -11,17 +11,17 @@ const resolved = await Effect.gen(function* () {
   const path = yield* Path.Path;
   const env = yield* HostProcess.Environment;
   const scripts = yield* path.fromFileUrl(new URL(".", import.meta.url));
-  const home = path.resolve(scripts, "../.aide/scenarios");
+  const home = path.resolve(scripts, "../.diffy/scenarios");
   return {
     node: yield* HostProcess.ExecutablePath,
     scripts,
     /** The checkout whose app runs. `prove-scenario.ts` points it at a base or head worktree. */
-    appDir: path.resolve(scripts, env.AIDE_SCENARIO_APP_DIR ?? ".."),
+    appDir: path.resolve(scripts, env.DIFFY_SCENARIO_APP_DIR ?? ".."),
     home,
     startApp: path.join(scripts, "scenarios/start-app.ts"),
     // e2e gives the app only PATH, HOME and the temp directory. A scenario that needs more names
     // it here: exact names or prefixes ending in `*`, separated by commas.
-    inheritEnv: (env.AIDE_SCENARIO_INHERIT_ENV ?? "")
+    inheritEnv: (env.DIFFY_SCENARIO_INHERIT_ENV ?? "")
       .split(",")
       .map((name) => name.trim())
       .filter((name) => name !== ""),
@@ -29,8 +29,8 @@ const resolved = await Effect.gen(function* () {
 }).pipe(Effect.provide(NodeServices.layer), Effect.runPromise);
 
 export const APP_DIR = resolved.appDir;
-/** aide homes only scenarios use, recreated on every run. `.aide` is gitignored. */
-export const AIDE_HOME = resolved.home;
+/** diffy homes only scenarios use, recreated on every run. `.diffy` is gitignored. */
+export const DIFFY_HOME = resolved.home;
 const startApp = resolved.startApp;
 /**
  * The one address e2e opens the web app at and the app is told to bind. Never `localhost`: the
@@ -49,10 +49,10 @@ export default {
         // Lets a scenario put an image on the clipboard for a real keyboard paste.
         permissions: { "clipboard-write": "grant" },
         // Vite answers before the server does; this path is proxied to the server.
-        readyUrl: `http://${LOOPBACK}:{port}/.well-known/aide/environment`,
+        readyUrl: `http://${LOOPBACK}:{port}/.well-known/diffy/environment`,
         command: {
           executable: resolved.node,
-          args: [startApp, "web", AIDE_HOME, LOOPBACK, "{port}"],
+          args: [startApp, "web", DIFFY_HOME, LOOPBACK, "{port}"],
           cwd: APP_DIR,
           inheritEnv: resolved.inheritEnv,
           startupTimeout: 300_000,

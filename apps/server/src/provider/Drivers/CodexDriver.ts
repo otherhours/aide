@@ -1,6 +1,6 @@
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { CodexSettings } from "@aide/contracts/settings";
+import { resolveProviderProbeTimeoutMs } from "@diffy/provider-core/server/snapshotProbe";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { CodexSettings } from "@diffy/contracts/settings";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -22,13 +22,13 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import type * as CodexUsageHistory from "../../usage/CodexUsageHistory.ts";
 import { makeCodexTextGeneration } from "../../textGeneration/CodexTextGeneration.ts";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@diffy/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 import * as ServerConfig from "../../config.ts";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { makeLazyProviderAdapter } from "@aide/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import * as ProviderEventLoggers from "@diffy/provider-core/server/ProviderEventLoggers";
+import { makeLazyProviderAdapter } from "@diffy/provider-core/server/lazyAdapter";
+import { turnScopedSelectionTransition } from "@diffy/provider-core/server/selectionTransition";
 import {
   codexViewedIdlePolicy,
   CodexProviderCapabilities,
@@ -51,15 +51,15 @@ import {
   watchDirectoryEntry,
   watchDirectoryReplacements,
 } from "../../watchDirectoryReplacements.ts";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
-import * as ModelCatalog from "@aide/provider-core/server/ModelCatalog";
+import { makeManagedServerProvider } from "@diffy/provider-core/server/managedProvider";
+import * as ModelCatalog from "@diffy/provider-core/server/ModelCatalog";
 import { applyCodexModelCatalog } from "../codexModelCatalog.ts";
-import type { ProviderDriver, ProviderInstance } from "@aide/provider-core/server/driver";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
+import type { ProviderDriver, ProviderInstance } from "@diffy/provider-core/server/driver";
+import { withInstanceIdentity } from "@diffy/provider-core/server/instanceIdentity";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@aide/provider-core/server/instanceEnvironment";
+} from "@diffy/provider-core/server/instanceEnvironment";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   lookUpLatestVersion,
@@ -68,12 +68,12 @@ import {
   resolveProviderMaintenanceCapabilitiesEffect,
   type ProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilitiesResolver,
-} from "@aide/provider-core/server/maintenanceResolver";
+} from "@diffy/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
+} from "@diffy/provider-core/server/snapshotSettings";
 import {
   codexContinuationIdentity,
   codexHomeLaunchArgs,
@@ -89,7 +89,7 @@ import * as CodexInstallation from "../CodexInstallation.ts";
 import * as CodexManagedTokenBroker from "../CodexManagedTokenBroker.ts";
 import * as ServerSecretStore from "../../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../../environment/ServerEnvironment.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 const decodeCodexSettings = Schema.decodeSync(CodexSettings);
 
 const DRIVER_KIND = ProviderDriverKind.make("codex");
@@ -188,7 +188,7 @@ export type CodexDriverEnv =
 
 export const CodexHomeParentWatcher = Context.Reference<
   (path: string, ready: Deferred.Deferred<void>) => Stream.Stream<unknown, unknown>
->("aide/provider/Drivers/CodexDriver/CodexHomeParentWatcher", {
+>("diffy/provider/Drivers/CodexDriver/CodexHomeParentWatcher", {
   defaultValue: () => watchDirectoryEntry,
 });
 
@@ -507,7 +507,7 @@ export const CodexDriver: ProviderDriver<
           ),
         );
 
-    // `codex login` and `codex logout` rewrite auth.json outside aide.
+    // `codex login` and `codex logout` rewrite auth.json outside diffy.
     // A running app-server can keep using the previous login after auth.json changes.
     const invalidateLogin = Effect.sync(() => {
       const previous = login.changed;

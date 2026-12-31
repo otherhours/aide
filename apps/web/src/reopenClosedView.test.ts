@@ -1,6 +1,6 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewSessionSnapshot } from "@diffy/contracts/preview";
+import { DEFAULT_CLIENT_SETTINGS } from "@diffy/contracts/settings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 

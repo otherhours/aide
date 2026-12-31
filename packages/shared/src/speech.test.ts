@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   SPEECH_MAX_OPTIONS_BYTES,
-} from "@aide/contracts/speech";
+} from "@diffy/contracts/speech";
 
 import {
   chooseSetupSpeechModel,
@@ -90,9 +90,9 @@ describe("resolveSpeechVocabulary", () => {
     const resolved = resolveSpeechVocabulary({
       personal,
       project: [{ term: "effect", aliases: ["a fact"] }],
-      hints: ["  aide   Code ", "word1", "", "x".repeat(51), "aide code"],
+      hints: ["  diffy   Code ", "word1", "", "x".repeat(51), "diffy code"],
     });
-    expect(resolved.speechHints).toEqual(["aide Code"]);
+    expect(resolved.speechHints).toEqual(["diffy Code"]);
     expect(resolved.speechCustomWords).toHaveLength(100);
     expect(resolved.speechCustomWords.slice(0, 2)).toEqual([
       { term: "effect", aliases: ["a fact"] },

@@ -1,4 +1,4 @@
-import { canonicalRepositoryPath } from "@aide/shared/git";
+import { canonicalRepositoryPath } from "@diffy/shared/git";
 
 /** A repository as the REST API addresses it. A personal project's key is `~` and the user's slug. */
 export interface RepositoryAddress {

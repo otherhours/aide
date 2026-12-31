@@ -17,14 +17,14 @@ import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
   type ServerAuthSessionMethod,
-} from "@aide/contracts/auth";
-import type { AuthSessionId, EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
-import type { ServerDirectEndpoint } from "@aide/contracts/server";
-import { createAdvertisedEndpoint } from "@aide/shared/advertisedEndpoint";
-import { isLocalLoopbackHost, isWildcardHost } from "@aide/shared/hostClassification";
-import { setPairingTokenOnUrl } from "@aide/shared/remote";
-import { parseUrl } from "@aide/shared/url";
+} from "@diffy/contracts/auth";
+import type { AuthSessionId, EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { AdvertisedEndpoint } from "@diffy/contracts/remoteAccess";
+import type { ServerDirectEndpoint } from "@diffy/contracts/server";
+import { createAdvertisedEndpoint } from "@diffy/shared/advertisedEndpoint";
+import { isLocalLoopbackHost, isWildcardHost } from "@diffy/shared/hostClassification";
+import { setPairingTokenOnUrl } from "@diffy/shared/remote";
+import { parseUrl } from "@diffy/shared/url";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, part as gtPart, plural, type M } from "gt-i18n";
 
@@ -428,7 +428,7 @@ export function resolveAdvertisedEndpointPairingUrl(
 
 /** Whether `url` names the same machine on another device, rather than that device itself. */
 function namesThisMachineElsewhere(url: URL): boolean {
-  // The packaged desktop window loads from aide://app, which no other device can open.
+  // The packaged desktop window loads from diffy://app, which no other device can open.
   if (
     (url.protocol !== "http:" && url.protocol !== "https:") ||
     isLocalLoopbackHost(url.hostname) ||

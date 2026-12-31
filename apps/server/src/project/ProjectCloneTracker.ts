@@ -1,5 +1,5 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { OrchestrationDispatchCommandError } from "@aide/contracts/orchestrationDispatch";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import { OrchestrationDispatchCommandError } from "@diffy/contracts/orchestrationDispatch";
 import {
   type ProjectCloneSnapshot,
   type ProjectCloneStage,
@@ -7,13 +7,13 @@ import {
   type ProjectCloneStartResult,
   PROJECT_CLONE_DETAIL_MAX_LENGTH,
   PROJECT_CLONE_ERROR_MAX_LENGTH,
-} from "@aide/contracts/projectClone";
+} from "@diffy/contracts/projectClone";
 import {
   SourceControlProviderKind,
   SourceControlRepositoryError,
   type SourceControlCloneProtocol,
   type SourceControlRepositoryInfo,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -32,7 +32,7 @@ import * as Stream from "effect/Stream";
 
 import * as SourceControlRepositoryService from "../sourceControl/SourceControlRepositoryService.ts";
 import type { ProjectConflictError } from "./ProjectService.ts";
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 
 export class ProjectCloneTracker extends Context.Service<
   ProjectCloneTracker,
@@ -52,7 +52,7 @@ export class ProjectCloneTracker extends Context.Service<
     readonly get: (projectId: ProjectId) => Effect.Effect<ProjectCloneSnapshot | null>;
     readonly stream: Stream.Stream<ReadonlyArray<ProjectCloneSnapshot>>;
   }
->()("aide/project/ProjectCloneTracker") {}
+>()("diffy/project/ProjectCloneTracker") {}
 
 export interface ProjectCloneHooks {
   /** Fails with `ProjectConflictError` when another project already owns the destination. */

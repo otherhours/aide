@@ -1,4 +1,4 @@
-import type { SourceControlIcon } from "@aide/source-control-core/shared/definition";
+import type { SourceControlIcon } from "@diffy/source-control-core/shared/definition";
 
 export const icon: SourceControlIcon = {
   viewBox: "8.4 14.39 2481.29 2231.21",

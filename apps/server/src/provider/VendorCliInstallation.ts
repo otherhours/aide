@@ -1,17 +1,17 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderInstallState } from "@aide/contracts/providerSetup";
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ProviderInstallState } from "@diffy/contracts/providerSetup";
+import { collectUint8StreamText } from "@diffy/provider-core/server/collectStreamText";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import {
   CommandResolutionCache,
   resolveCommandPath,
   resolveSpawnCommand,
-} from "@aide/shared/shell";
+} from "@diffy/shared/shell";
 import {
   type VendorCliInstallDriver,
   vendorCliBinary,
   vendorCliInstallCommand,
-} from "@aide/shared/vendorCliInstall";
+} from "@diffy/shared/vendorCliInstall";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -78,7 +78,7 @@ export class VendorCliInstallation extends Context.Service<
     readonly state: (driver: VendorCliInstallDriver) => Effect.Effect<ProviderInstallState>;
     readonly changes: (driver: VendorCliInstallDriver) => Stream.Stream<ProviderInstallState>;
   }
->()("aide/provider/VendorCliInstallation") {}
+>()("diffy/provider/VendorCliInstallation") {}
 
 const DISPLAY_NAMES: Record<VendorCliInstallDriver, string> = {
   claudeAgent: "Claude Code",
@@ -189,7 +189,7 @@ export const make = Effect.fn("VendorCliInstallation.make")(function* (
   ) {
     const name = DISPLAY_NAMES[driver];
     const missing = () =>
-      failure(driver, "verify", `The ${name} installer finished, but aide cannot find the CLI.`);
+      failure(driver, "verify", `The ${name} installer finished, but diffy cannot find the CLI.`);
     const executablePath = yield* resolveCommandPath(vendorCliBinary(driver), { env }).pipe(
       Effect.provideService(FileSystem.FileSystem, fileSystem),
       Effect.provideService(Path.Path, path),

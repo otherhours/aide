@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
 import {
   makeMcpAppHost,
   McpAppHostRefusal,
@@ -8,9 +8,9 @@ import {
   type McpAppDisplayMode,
   type McpAppHost,
   type McpAppHostContext,
-} from "@aide/client-runtime/mcp-apps";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/mcp-apps";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
 import {
   clampMcpAppHeight,
   MCP_APP_COLOR_SCHEME_PARAM,
@@ -19,8 +19,8 @@ import {
   mcpAppAllowAttribute,
   mcpAppFileName,
   type McpAppReference,
-} from "@aide/shared/mcpApp";
-import { parseThreadLinkHref, threadLinkCandidates } from "@aide/shared/threadLinks";
+} from "@diffy/shared/mcpApp";
+import { parseThreadLinkHref, threadLinkCandidates } from "@diffy/shared/threadLinks";
 import { useNavigate } from "@tanstack/react-router";
 import { useMessages, msg, T, useGT, Var } from "gt-react";
 import { Minimize2Icon } from "lucide-react";
@@ -63,11 +63,11 @@ const fullscreenSupported =
   typeof HTMLElement !== "undefined" && "popover" in HTMLElement.prototype;
 
 const MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024;
-// Exclude activation left by input elsewhere in aide.
+// Exclude activation left by input elsewhere in diffy.
 const PAGE_ACTIVATION_MS = 5_000;
 
 // Frame input does not bubble here. An app can refocus itself, so focus
-// alone cannot exclude activation from input elsewhere in aide.
+// alone cannot exclude activation from input elsewhere in diffy.
 let lastPageInputAt = Number.NEGATIVE_INFINITY;
 if (typeof window !== "undefined") {
   const note = () => {
@@ -254,7 +254,7 @@ export function McpAppFrame(props: {
         platform: isElectron ? "desktop" : "web",
         locale: navigator.language,
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        userAgent: `aide-code/${APP_VERSION}`,
+        userAgent: `diffy-code/${APP_VERSION}`,
         deviceCapabilities: {
           touch: window.matchMedia("(pointer: coarse)").matches,
           hover: window.matchMedia("(hover: hover)").matches,
@@ -270,7 +270,7 @@ export function McpAppFrame(props: {
       flushSync(() => setDisplayMode("inline"));
       const approved = await requestConfirmDialog(message);
       if (approved === undefined) {
-        throw new McpAppHostRefusal({ message: "aide could not ask for approval here." });
+        throw new McpAppHostRefusal({ message: "diffy could not ask for approval here." });
       }
       return approved;
     };
@@ -447,13 +447,13 @@ export function McpAppFrame(props: {
     };
   });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- pushes theme, width, display mode and tool definition to the MCP app host in the iframe
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- pushes theme, width, display mode and tool definition to the MCP app host in the iframe
   useEffect(() => {
     hostRef.current?.updateHostContext();
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Context changes trigger a resend.
   }, [theme, width, displayMode, toolDefinition]);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- sends the current tool call to the MCP app host, again for each new iframe document
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- sends the current tool call to the MCP app host, again for each new iframe document
   useEffect(() => {
     if (toolCall !== undefined) hostRef.current?.setToolCall(toolCall);
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Each new document needs the call.

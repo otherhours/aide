@@ -1,5 +1,5 @@
-import type { OrchestrationV2Command } from "@aide/contracts/orchestrationV2";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import type { OrchestrationV2Command } from "@diffy/contracts/orchestrationV2";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 
 export interface FeatureUsage {
   readonly feature: string;

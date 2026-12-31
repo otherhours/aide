@@ -1,25 +1,25 @@
 import { useMessages, msg } from "gt-react";
-import { errorDisplayMessage, thrownErrorMessage } from "@aide/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { formatFilePathForClipboard } from "@aide/client-runtime/media-actions";
-import { resolveWorkspaceFilePath } from "@aide/shared/path";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import { formatFilePathForClipboard } from "@diffy/client-runtime/media-actions";
+import { resolveWorkspaceFilePath } from "@diffy/shared/path";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";
-import type { DeviceServiceState } from "@aide/contracts/device";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { sideThreadComposer, sideThreadKindOf } from "@aide/client-runtime/side-thread";
+import type { DeviceServiceState } from "@diffy/contracts/device";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewSessionSnapshot } from "@diffy/contracts/preview";
+import type { ServerSettings } from "@diffy/contracts/settings";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { sideThreadComposer, sideThreadKindOf } from "@diffy/client-runtime/side-thread";
 import { readThreadShell } from "../../state/entities";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
 import { useEffect } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { useDiffPanelStore } from "../../diffPanelStore";
 import { type ThreadPanelPresentation } from "../../rightPanelLayout";
 import {
@@ -347,7 +347,7 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     useRightPanelStore.getState().open(activeThreadRef, "diff");
     onDiffPanelOpen?.();
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to the preview action bus to toggle the preview panel
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- subscribes to the preview action bus to toggle the preview panel
   useEffect(
     () =>
       embedded

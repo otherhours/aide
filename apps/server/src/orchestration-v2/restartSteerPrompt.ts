@@ -2,17 +2,17 @@ import {
   type ChatAttachment,
   getProviderAttachmentLimitError,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@aide/contracts/chatAttachment";
+} from "@diffy/contracts/chatAttachment";
 import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2Run,
   type OrchestrationV2RunAttempt,
   withMessageSenderNote,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderAdapterSessionRuntime } from "@aide/provider-core/server/ProviderAdapter";
-import { projectComposerContextForProvider } from "@aide/shared/composerContextReferences";
-import { isSlashCommand } from "@aide/shared/composerTrigger";
-import { modelSelectionsEqual } from "@aide/shared/model";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProviderAdapterSessionRuntime } from "@diffy/provider-core/server/ProviderAdapter";
+import { projectComposerContextForProvider } from "@diffy/shared/composerContextReferences";
+import { isSlashCommand } from "@diffy/shared/composerTrigger";
+import { modelSelectionsEqual } from "@diffy/shared/model";
 import * as Effect from "effect/Effect";
 
 import { hasClaudeSkillMention } from "../provider/Drivers/ClaudeSkillDispatch.ts";

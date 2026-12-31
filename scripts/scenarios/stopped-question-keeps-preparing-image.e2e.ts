@@ -1,18 +1,18 @@
 // oxlint-disable effecttsgo/node-builtin-import -- The scenario starts a local ACP fixture.
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import {
   expectHeldImageCompressions,
   finishImageCompression,
   holdImageCompression,
   pasteWideScreenshot,
 } from "./image-compression-hold.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const ACP = `
 import { createInterface } from "node:readline";
@@ -57,13 +57,13 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "Stopping an unanswered question keeps a screenshot that is still preparing",
   WEB,
-  async ({ aide, app, browser }) => {
+  async ({ diffy, app, browser }) => {
     await holdImageCompression(browser);
-    const project = await aide.project("demo", { "question-agent.mjs": ACP });
+    const project = await diffy.project("demo", { "question-agent.mjs": ACP });
     const instanceId = ProviderInstanceId.make("scenario-question-agent");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {},
           providerInstanceMutation: {
@@ -83,7 +83,7 @@ test(
         });
       }).pipe(Effect.scoped),
     );
-    const { cli } = makeState(AIDE_HOME);
+    const { cli } = makeState(DIFFY_HOME);
     const started = await runPromise(
       cli(
         [
@@ -104,7 +104,7 @@ test(
       ),
     );
     const { threadId } = JSON.parse(started.stdout) as { threadId: string };
-    await aide.open({ threadId });
+    await diffy.open({ threadId });
 
     const composer = browser.locator('[data-chat-composer-form="true"]');
     const question = browser.locator(

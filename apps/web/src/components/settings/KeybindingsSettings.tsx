@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import { useEnvironmentScope } from "../../state/session";
 import { useEnvironmentsWithScope, readEnvironmentScope } from "../../state/session";
@@ -26,31 +26,31 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { T, useGT, useMessages } from "gt-react";
-import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@diffy/contracts/auth";
 import type {
   KeybindingCommand,
   KeybindingRule,
   KeybindingShortcut,
   KeybindingWhenNode,
-} from "@aide/contracts/keybindings";
+} from "@diffy/contracts/keybindings";
 import type {
   ServerConfigIssue,
   ServerRemoveKeybindingInput,
   ServerUpsertKeybindingInput,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import {
   mergeWithDefaultKeybindings,
   parseKeybindingWhenExpression,
-} from "@aide/shared/keybindings";
+} from "@diffy/shared/keybindings";
 import {
   keybindingIssueReason,
   removableKeybindingIssueTarget,
-} from "@aide/client-runtime/keybinding-issues";
-import { omitUnsetWhenConditions, unsetWhenCondition } from "@aide/client-runtime/keybinding-when";
+} from "@diffy/client-runtime/keybinding-issues";
+import { omitUnsetWhenConditions, unsetWhenCondition } from "@diffy/client-runtime/keybinding-when";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 
 import { isElectron } from "../../env";
 import { useOpenInPreferredEditor } from "../../editorPreferences";
@@ -277,7 +277,7 @@ function UnknownWhenVariableWarning({
   return (
     <WarningTooltipIcon label={label} focusable={focusable} className="size-4.5">
       <T>
-        aide does not recognize this condition yet. It can still be saved, but it may not match
+        diffy does not recognize this condition yet. It can still be saved, but it may not match
         unless the runtime provides it.
       </T>
     </WarningTooltipIcon>
@@ -1547,7 +1547,7 @@ function KeybindingIssuesSection({
       title={gt`Needs attention`}
       description={
         issues.some((issue) => issue.kind === "keybindings.invalid-entry")
-          ? gt`aide ignores these entries in keybindings.json until they are fixed or removed.`
+          ? gt`diffy ignores these entries in keybindings.json until they are fixed or removed.`
           : undefined
       }
     >

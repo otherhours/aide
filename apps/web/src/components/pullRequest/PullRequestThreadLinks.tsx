@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { visibleLinkedThreads } from "@aide/client-runtime/state/threads";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { visibleLinkedThreads } from "@diffy/client-runtime/state/threads";
+import { settlePromise, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
 import { MessageSquareIcon } from "lucide-react";
 import { useMessages, Select, msg, T, useGT, select, plural, part } from "gt-react";
 import { useState } from "react";
 
-import { threadPullRequestLinkMode } from "@aide/client-runtime/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@diffy/client-runtime/thread-pull-request-compatibility";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { normalizeThreadPullRequestKey } from "@aide/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
+import { normalizeThreadPullRequestKey } from "@diffy/client-runtime/thread-pull-requests";
 import {
   useAnyEnvironmentHiding,
   useEnvironmentThreadRefs,

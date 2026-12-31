@@ -109,8 +109,8 @@ const REPLAYED_REQUESTS = new Set(["session/request_permission", "elicitation/cr
 
 const CHUNK_DELAY_MS = 30;
 const FRAME_DELAY_MS = 250;
-// Tests shorten every wait with AIDE_DEV_REPLAY_MAX_DELAY_MS.
-const delayCapSetting = Number(process.env.AIDE_DEV_REPLAY_MAX_DELAY_MS);
+// Tests shorten every wait with DIFFY_DEV_REPLAY_MAX_DELAY_MS.
+const delayCapSetting = Number(process.env.DIFFY_DEV_REPLAY_MAX_DELAY_MS);
 const DELAY_CAP_MS = delayCapSetting >= 0 ? delayCapSetting : Infinity;
 const MAX_RECORDED_DELAY_MS = Math.min(2_000, DELAY_CAP_MS);
 const MAX_BACKGROUND_DELAY_MS = Math.min(60_000, DELAY_CAP_MS);
@@ -370,7 +370,7 @@ function runAgent(): void {
         return PROTOCOL_V2
           ? {
               protocolVersion: 2,
-              info: { name: "aide-dev-replay", version: "1" },
+              info: { name: "diffy-dev-replay", version: "1" },
               capabilities: { session: { prompt: { audio: {}, embeddedContext: {} } } },
             }
           : {
@@ -381,13 +381,13 @@ function runAgent(): void {
                 promptCapabilities: { image: false, audio: true, embeddedContext: true },
               },
               authMethods: [],
-              agentInfo: { name: "aide-dev-replay", version: "1" },
+              agentInfo: { name: "diffy-dev-replay", version: "1" },
             };
       case "session/new":
       case "session/load":
       case "session/resume": {
-        // aide starts one agent process per thread, so ids must be unique across processes.
-        // Loading after a restart keeps the thread usable; aide already holds its history.
+        // diffy starts one agent process per thread, so ids must be unique across processes.
+        // Loading after a restart keeps the thread usable; diffy already holds its history.
         const sessionId =
           message.method === "session/new" ? NodeCrypto.randomUUID() : String(params.sessionId);
         openSession(sessionId, params.cwd);

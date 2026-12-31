@@ -2,13 +2,13 @@
 import * as NodeHttp from "node:http";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Removing a project whose clone failed keeps the unsent prompt",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("demo");
     const remote = NodeHttp.createServer((_request, response) => {
       response.writeHead(404).end();
     });
@@ -17,7 +17,7 @@ test(
       const address = remote.address();
       if (!address || typeof address === "string") throw new Error("No Git fixture port");
 
-      await aide.open();
+      await diffy.open();
       const composer = screen.getByTestId("composer-editor");
       await composer.waitFor();
       const palette = screen.getByRole("dialog", "Command palette");

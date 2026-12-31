@@ -2,15 +2,15 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import { filterVisibleThreadListThreads } from "@aide/client-runtime/state/thread-list";
+} from "@diffy/client-runtime/state/project-grouping";
+import { filterVisibleThreadListThreads } from "@diffy/client-runtime/state/thread-list";
 import {
   getThreadSortTimestamp,
   toSortableTimestamp,
-} from "@aide/client-runtime/state/thread-sort";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { SidebarProjectSortOrder } from "@aide/contracts/settings";
+} from "@diffy/client-runtime/state/thread-sort";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
+import type { SidebarProjectSortOrder } from "@diffy/contracts/settings";
 import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react";
 

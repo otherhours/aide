@@ -34,16 +34,16 @@ const CASES: ReadonlyArray<readonly [markdown: string, html: string]> = [
     '<ul class="contains-task-list" dir="ltr">\n<li class="task-list-item"><input type="checkbox" disabled> open</li>\n<li class="task-list-item"><input type="checkbox" checked disabled> done</li>\n<li class="task-list-item"><input type="checkbox" checked disabled>   spaced</li>\n</ul>',
   ],
   [
-    "See aide-thread://v2/env/thread:1 and `aide-thread://v1/example`",
-    '<p dir="ltr">See <a href="aide-thread://v2/env/thread:1">aide-thread://v2/env/thread:1</a> and <code data-inline-code="" dir="ltr">aide-thread://v1/example</code></p>',
+    "See diffy-thread://v2/env/thread:1 and `diffy-thread://v1/example`",
+    '<p dir="ltr">See <a href="diffy-thread://v2/env/thread:1">diffy-thread://v2/env/thread:1</a> and <code data-inline-code="" dir="ltr">diffy-thread://v1/example</code></p>',
   ],
   [
-    "See aide-thread://v2/env/thread:_review_ for _details_.",
-    '<p dir="ltr">See <a href="aide-thread://v2/env/thread:_review_">aide-thread://v2/env/thread:_review_</a> for <em>details</em>.</p>',
+    "See diffy-thread://v2/env/thread:_review_ for _details_.",
+    '<p dir="ltr">See <a href="diffy-thread://v2/env/thread:_review_">diffy-thread://v2/env/thread:_review_</a> for <em>details</em>.</p>',
   ],
   [
-    "See aide-thread&#58;//v2/env/thread:1",
-    '<p dir="ltr">See <a href="aide-thread://v2/env/thread:1">aide-thread://v2/env/thread:1</a></p>',
+    "See diffy-thread&#58;//v2/env/thread:1",
+    '<p dir="ltr">See <a href="diffy-thread://v2/env/thread:1">diffy-thread://v2/env/thread:1</a></p>',
   ],
   [
     "See www.example.com/a_(b), https://x.dev/path?q=1. and me@example.com!",
@@ -86,8 +86,8 @@ const CASES: ReadonlyArray<readonly [markdown: string, html: string]> = [
     '<p dir="ltr">Read <a href="src/a.ts#L3">a.ts</a> and <span class="has-[[data-slot=context-chip-label]]:whitespace-nowrap"><a href="u">x :codex-file-citation[b]{path="b.ts"}</a>.</span></p>',
   ],
   [
-    "[file](C:\\work\\a.ts) and C:\\Users\\me\\.aide\\shot.png and \\*kept\\*",
-    '<p dir="ltr"><a href="file:///C:/work/a.ts">file</a> and <a href="file:///C:/Users/me/.aide/shot.png" data-bare-drive-path="">C:\\Users\\me\\.aide\\shot.png</a> and *kept*</p>',
+    "[file](C:\\work\\a.ts) and C:\\Users\\me\\.diffy\\shot.png and \\*kept\\*",
+    '<p dir="ltr"><a href="file:///C:/work/a.ts">file</a> and <a href="file:///C:/Users/me/.diffy/shot.png" data-bare-drive-path="">C:\\Users\\me\\.diffy\\shot.png</a> and *kept*</p>',
   ],
   [
     '```ts title="a.ts"\nconst a = 1;\n```',
@@ -348,8 +348,8 @@ describe("wordsHast", () => {
   });
 
   it("keeps emphasis local to the thread URI that contains it", () => {
-    const uri = "aide-thread://v2/env/thread:_review_";
-    const markdown = `\`${uri}\`\n\nSee aide-thread://v2/env/thread:*review*.\n\n${uri} [next](url)`;
+    const uri = "diffy-thread://v2/env/thread:_review_";
+    const markdown = `\`${uri}\`\n\nSee diffy-thread://v2/env/thread:*review*.\n\n${uri} [next](url)`;
     const tree = wordsHast(markdown, ASSISTANT);
     const html = toHtml(tree);
     expect(html).toContain("<em>review</em>");

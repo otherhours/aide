@@ -1,13 +1,13 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   REVIEW_FILE_GROUP_LIMIT,
   type ReviewDiffFileStat,
   type ReviewDiffPreviewInput,
   type ReviewDiffPreviewResult,
   type ReviewDiffPreviewSource,
-} from "@aide/contracts/review";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import { VcsUnsupportedOperationError } from "@aide/contracts/vcs";
+} from "@diffy/contracts/review";
+import { WS_METHODS } from "@diffy/contracts/rpc";
+import { VcsUnsupportedOperationError } from "@diffy/contracts/vcs";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

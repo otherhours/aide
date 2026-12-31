@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_CLIENT_SETTINGS } from "@diffy/contracts/settings";
 import * as Atom from "effect/reactivity/Atom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 

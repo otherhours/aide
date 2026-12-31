@@ -1,11 +1,11 @@
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
 import type {
   ProviderApprovalDecision,
   ProviderInteractionMode,
   ProviderRequestKind,
   ProviderUserInputAnswers,
   RuntimeMode,
-} from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/providerPolicy";
 
 import type {
   CopilotPermissionInvocation,
@@ -15,7 +15,7 @@ import type {
   CopilotUserInputRequest,
 } from "./sdk.ts";
 
-export const AIDE_MCP_SERVER = "aide";
+export const DIFFY_MCP_SERVER = "diffy";
 
 type PromptRequest = NonNullable<CopilotPermissionInvocation["promptRequest"]>;
 type SessionGrant = Extract<

@@ -1,11 +1,11 @@
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@aide/client-runtime/state/pull-requests";
-import { scopedProjectKey } from "@aide/client-runtime/environment";
-import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { PullRequestDetailView } from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@diffy/client-runtime/state/pull-requests";
+import { scopedProjectKey } from "@diffy/client-runtime/environment";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@diffy/contracts/auth";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestDetailView } from "@diffy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import { ToastProvider } from "~/components/ui/toast";
@@ -25,7 +25,7 @@ const { command, executeQuery, newThread, permissions, prepareThread, reads, sho
   }),
 );
 
-vi.mock(import("@aide/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@diffy/client-runtime/state/runtime"), async (original) => ({
   ...(await original()),
   executeAtomQuery: ((...args: unknown[]) => executeQuery(...args)) as never,
 }));

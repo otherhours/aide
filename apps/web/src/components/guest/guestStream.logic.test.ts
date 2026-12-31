@@ -5,12 +5,12 @@ import {
   MessageId,
   RunId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
-import type { ThreadGuestMessage } from "@aide/contracts/guestShare";
-import type { GuestShareView, GuestStreamEvent } from "@aide/contracts/guestStream";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/baseSchemas";
+import { ChatAttachmentId } from "@diffy/contracts/chatAttachment";
+import type { ThreadGuestMessage } from "@diffy/contracts/guestShare";
+import type { GuestShareView, GuestStreamEvent } from "@diffy/contracts/guestStream";
+import type { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

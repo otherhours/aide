@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { AuthFilesystemWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProjectWriteFileError } from "@aide/contracts/project";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { AuthFilesystemWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ProjectWriteFileError } from "@diffy/contracts/project";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { fileContentRevision } from "@aide/shared/fileContentRevision";
+} from "@diffy/client-runtime/state/runtime";
+import { fileContentRevision } from "@diffy/shared/fileContentRevision";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { getMessages, msg } from "gt-react";
@@ -300,7 +300,7 @@ export function useFileSaveSession(
   { environmentId, cwd, relativePath }: FileSaveTarget,
   onPendingChange: FilePendingListener,
 ): void {
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- the lease is a mount-scoped external resource; React runs every unmount cleanup before mount setups, so a surface switch flushes before the next surface recovers.
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- the lease is a mount-scoped external resource; React runs every unmount cleanup before mount setups, so a surface switch flushes before the next surface recovers.
   useEffect(
     () => fileSaveSessions.acquire({ environmentId, cwd, relativePath }, onPendingChange),
     [environmentId, cwd, relativePath, onPendingChange],

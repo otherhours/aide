@@ -1,9 +1,9 @@
 import { assert, it } from "@effect/vitest";
-import { EventId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EventId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   ComposerContextId,
   type OrchestrationMessageContext,
-} from "@aide/contracts/composerContext";
+} from "@diffy/contracts/composerContext";
 import * as Arr from "effect/Array";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -324,7 +324,7 @@ it.layer(layerTest)("LegacyV1ThreadImporter", (it) => {
           '2026-01-04T00:00:00.000Z',
           '2026-01-02T00:00:00.000Z',
           'm',
-          '{"projectId":"project:legacy-import","repository":"otherhours/aide","number":9000,"url":"https://github.com/otherhours/aide/pull/9000"}',
+          '{"projectId":"project:legacy-import","repository":"otherhours/diffy","number":9000,"url":"https://github.com/otherhours/diffy/pull/9000"}',
           NULL
         )
       `;
@@ -415,12 +415,12 @@ it.layer(layerTest)("LegacyV1ThreadImporter", (it) => {
         INSERT INTO projection_thread_pull_requests (
           thread_id, host, repository, number, url, source, linked_at, snapshot_json
         ) VALUES
-          (${threadId}, 'github.com', 'otherhours/aide', 9002,
-            'https://github.com/otherhours/aide/pull/9002', 'created',
+          (${threadId}, 'github.com', 'otherhours/diffy', 9002,
+            'https://github.com/otherhours/diffy/pull/9002', 'created',
             '2026-01-03T00:00:00.000Z',
             '{"state":"open","title":"Second PR","headBranch":"feature-two","baseBranch":"main","isDraft":false,"updatedAt":"2026-01-03T00:00:00.000Z","syncedAt":"2026-01-03T00:00:00.000Z"}'),
-          (${threadId}, 'github.com', 'otherhours/aide', 9003,
-            'https://github.com/otherhours/aide/pull/9003', 'manual',
+          (${threadId}, 'github.com', 'otherhours/diffy', 9003,
+            'https://github.com/otherhours/diffy/pull/9003', 'manual',
             '2026-01-04T00:00:00.000Z', NULL)
       `;
 
@@ -467,7 +467,7 @@ it.layer(layerTest)("LegacyV1ThreadImporter", (it) => {
       assert.deepStrictEqual(
         (yield* listLinkedPullRequestThreads({
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/diffy",
           number: 9002,
         })).threads.map((thread) => thread.id),
         [threadId],
@@ -674,8 +674,8 @@ it.layer(layerTest)("LegacyV1ThreadImporter", (it) => {
           '2026-01-01T00:00:00.000Z',
           '2026-01-02T00:00:00.000Z',
           'm',
-          '{"projectId":"project:legacy-metadata-upgrade","repository":"otherhours/aide","number":9000,"url":"https://github.com/otherhours/aide/pull/9000"}',
-          '{"projectId":"project:legacy-metadata-upgrade","repository":"otherhours/aide","number":9001,"url":"https://github.com/otherhours/aide/pull/9001"}',
+          '{"projectId":"project:legacy-metadata-upgrade","repository":"otherhours/diffy","number":9000,"url":"https://github.com/otherhours/diffy/pull/9000"}',
+          '{"projectId":"project:legacy-metadata-upgrade","repository":"otherhours/diffy","number":9001,"url":"https://github.com/otherhours/diffy/pull/9001"}',
           'az'
         )
       `;

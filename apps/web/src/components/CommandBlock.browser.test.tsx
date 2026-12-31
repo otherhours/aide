@@ -9,13 +9,13 @@ describe("CommandBlock", () => {
   it("names the button Copied while the checkmark shows", async () => {
     const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
     await using screen = await render(
-      <CommandBlock command="curl -fsSL https://github.com/otherhours/aide | sh" />,
+      <CommandBlock command="curl -fsSL https://github.com/otherhours/diffy | sh" />,
       { router: false },
     );
 
     await userEvent.click(screen.getByRole("button", { name: "Copy command" }));
     await expect.element(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
-    expect(writeText).toHaveBeenCalledWith("curl -fsSL https://github.com/otherhours/aide | sh");
+    expect(writeText).toHaveBeenCalledWith("curl -fsSL https://github.com/otherhours/diffy | sh");
     writeText.mockRestore();
   });
 });

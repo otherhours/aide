@@ -1,6 +1,6 @@
 version: 2
 
-# Ignore vendored reference repositories that are not shipped dependencies of aide.
+# Ignore vendored reference repositories that are not shipped dependencies of diffy.
 projectIgnorePaths:
   - ".repos"
 

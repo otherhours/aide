@@ -1,13 +1,13 @@
-# Use aide as your default browser
+# Use diffy as your default browser
 
-On macOS, you can set the aide desktop app as your default web browser so links from other apps and local HTML files open directly in aide.
+On macOS, you can set the diffy desktop app as your default web browser so links from other apps and local HTML files open directly in diffy.
 
 ## Enable
 
-Choose **aide** in **System Settings → Desktop & Dock → Default web browser** (switch back there anytime).
+Choose **diffy** in **System Settings → Desktop & Dock → Default web browser** (switch back there anytime).
 
 ## How links open
 
-- If the active thread has its browser panel open, the link opens as a new tab there; otherwise aide opens a new no-project thread with the browser panel maximized so you can ask an agent about the page right away.
-- Pull request links for connected projects open in the PR view (when **Open pull requests in aide** is enabled).
-- [Prompt links](./prompt-links.md) to `aide.invalid` open as a draft.
+- If the active thread has its browser panel open, the link opens as a new tab there; otherwise diffy opens a new no-project thread with the browser panel maximized so you can ask an agent about the page right away.
+- Pull request links for connected projects open in the PR view (when **Open pull requests in diffy** is enabled).
+- [Prompt links](./prompt-links.md) to `diffy.invalid` open as a draft.

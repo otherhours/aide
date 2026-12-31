@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Reads portal-owned screenshot files at the native boundary.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeURL from "node:url";
-import type { SnapShotKeyChord } from "@aide/contracts/settings";
+import type { SnapShotKeyChord } from "@diffy/contracts/settings";
 import * as Schema from "effect/Schema";
 import { nativeImage } from "electron";
 
@@ -17,8 +17,8 @@ export class CaptureSetupRequiredError extends Schema.TaggedError<CaptureSetupRe
     return `${this.state} Open Settings → SnapShots to continue setup.`;
   }
 }
-export const NIRI_CAPTURE_PATH = "/com/aide/SnapShot";
-export const NIRI_CAPTURE_INTERFACE = "com.aide.SnapShot";
+export const NIRI_CAPTURE_PATH = "/com/diffy/SnapShot";
+export const NIRI_CAPTURE_INTERFACE = "com.diffy.SnapShot";
 
 function isDesktopSession(env: NodeJS.ProcessEnv, desktop: string): boolean {
   return (

@@ -56,13 +56,13 @@ import {
   type WorkLogToolLifecycleStatus,
   workEntryHiddenByToolCallVisibility,
 } from "./presentation.ts";
-import type { ToolCallVisibility } from "@aide/contracts/settings";
+import type { ToolCallVisibility } from "@diffy/contracts/settings";
 import {
-  resolveAideMcpToolDefinition,
-  type AideMcpToolLogo,
-  type AideMcpToolPresentation,
-} from "@aide/shared/aideMcpToolPresentation";
-import { resolveAideMcpToolPresentation } from "@aide/shared/aideMcpToolPresentationCopy";
+  resolveDiffyMcpToolDefinition,
+  type DiffyMcpToolLogo,
+  type DiffyMcpToolPresentation,
+} from "@diffy/shared/diffyMcpToolPresentation";
+import { resolveDiffyMcpToolPresentation } from "@diffy/shared/diffyMcpToolPresentationCopy";
 import {
   type EnvironmentId,
   type MessageId,
@@ -71,9 +71,9 @@ import {
   type TurnItemId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { OrchestrationMessageContext } from "@aide/contracts/composerContext";
+} from "@diffy/contracts/baseSchemas";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
+import type { OrchestrationMessageContext } from "@diffy/contracts/composerContext";
 import {
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
@@ -86,29 +86,29 @@ import {
   type OrchestrationV2UserMessageInputIntent,
   idleCompactionOf,
   isCompactionCommandMessage,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   classifyToolActivity,
   collectToolFilePaths,
   isJavaScriptReplTool,
-} from "@aide/shared/toolActivity";
+} from "@diffy/shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@aide/shared/toolActivityCopy";
-import { claudeResumeCompactionAge } from "@aide/shared/claudeCompaction";
-import { formatWholeSecondsDuration } from "@aide/shared/orchestrationTimingCopy";
-import { truncate } from "@aide/shared/String";
-import type { HtmlRenderReference } from "@aide/shared/htmlRender";
-import type { McpAppReference } from "@aide/shared/mcpApp";
+} from "@diffy/shared/toolActivityCopy";
+import { claudeResumeCompactionAge } from "@diffy/shared/claudeCompaction";
+import { formatWholeSecondsDuration } from "@diffy/shared/orchestrationTimingCopy";
+import { truncate } from "@diffy/shared/String";
+import type { HtmlRenderReference } from "@diffy/shared/htmlRender";
+import type { McpAppReference } from "@diffy/shared/mcpApp";
 import {
   compactDynamicToolOutput,
   homeWidgetIdFromToolItem,
   htmlRenderFromToolItem,
   sentMessageFromToolItem,
   mcpAppFromToolItem,
-} from "@aide/shared/toolOutput";
+} from "@diffy/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, plural, part, type M, type Msg } from "gt-i18n";
 import { runStopReasonLabel, systemNoticeLabel } from "../contractLabels.ts";
@@ -147,7 +147,7 @@ export interface ThreadFeedActivity {
     | "warning"
     | "wrench"
     | "zap";
-  readonly logo: AideMcpToolLogo | null;
+  readonly logo: DiffyMcpToolLogo | null;
   readonly toolLike: boolean;
   readonly prominent: boolean;
   readonly status: "success" | "failure" | "neutral" | null;
@@ -162,14 +162,14 @@ export interface ThreadFeedActivity {
 
 export interface ThreadFeedMessage {
   readonly context?:
-    | import("@aide/contracts/composerContext").OrchestrationMessageContext
+    | import("@diffy/contracts/composerContext").OrchestrationMessageContext
     | undefined;
   readonly id: MessageId;
   readonly role: "user" | "assistant";
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;
   readonly mediaSizes?:
-    | import("@aide/contracts/orchestrationV2").OrchestrationV2MessageMediaSizes
+    | import("@diffy/contracts/orchestrationV2").OrchestrationV2MessageMediaSizes
     | undefined;
   readonly runId: RunId | null;
   readonly streaming: boolean;
@@ -178,8 +178,8 @@ export interface ThreadFeedMessage {
   readonly creationSource?: OrchestrationV2CreationSource;
   readonly scheduledTaskId?: ScheduledTaskId;
   readonly senderThreadId?: ThreadId;
-  readonly linkedSender?: import("@aide/contracts/orchestrationV2").OrchestrationV2LinkedSender;
-  readonly idleCompaction?: import("@aide/contracts/orchestrationV2").OrchestrationV2IdleCompaction;
+  readonly linkedSender?: import("@diffy/contracts/orchestrationV2").OrchestrationV2LinkedSender;
+  readonly idleCompaction?: import("@diffy/contracts/orchestrationV2").OrchestrationV2IdleCompaction;
   readonly visibility: OrchestrationV2ProjectedTurnItem["visibility"];
   readonly sourceThreadId: ThreadId;
   readonly createdAt: string;
@@ -299,7 +299,7 @@ type ThreadFeedEntryContent =
       readonly toolIcon?: WorkLogPresentationEntry["toolIcon"];
       /** The group's tool source, so a client can show an icon the provider didn't send. */
       readonly toolSourceKey?: string;
-      readonly summaryToolIcon?: "browser" | "device" | "aide" | "pull-request";
+      readonly summaryToolIcon?: "browser" | "device" | "diffy" | "pull-request";
       readonly hasFailure: boolean;
       readonly live: boolean;
       readonly shimmer: boolean;
@@ -714,19 +714,19 @@ function itemIcon(item: OrchestrationV2TurnItem): ThreadFeedActivity["icon"] {
 function itemToolPresentation(
   item: OrchestrationV2TurnItem,
   resolve: M,
-): AideMcpToolPresentation | null {
+): DiffyMcpToolPresentation | null {
   if (item.type !== "dynamic_tool") {
     return null;
   }
   return (
-    resolveAideMcpToolPresentation(item.toolName, item.input, resolve) ??
-    resolveAideMcpToolPresentation(item.title, item.input, resolve)
+    resolveDiffyMcpToolPresentation(item.toolName, item.input, resolve) ??
+    resolveDiffyMcpToolPresentation(item.title, item.input, resolve)
   );
 }
 
 function itemSummary(
   item: OrchestrationV2TurnItem,
-  toolPresentation: AideMcpToolPresentation | null,
+  toolPresentation: DiffyMcpToolPresentation | null,
   resolve: M,
   locale?: string,
 ): string {
@@ -783,7 +783,7 @@ function itemSummary(
     case "secret_request":
       return item.label;
     case "feedback_request":
-      return resolve(msg("Feedback for the aide team"));
+      return resolve(msg("Feedback for the diffy team"));
     case "handoff_request":
       return resolve(msg("Move this thread"));
     case "link_request":
@@ -1293,7 +1293,7 @@ function groupAdjacentActivities(
         item.type === "dynamic_tool" &&
         item.runId !== null &&
         (item.status === "running" || item.status === "completed") &&
-        resolveAideMcpToolDefinition(item.toolName)?.summaryAction === "delegate" &&
+        resolveDiffyMcpToolDefinition(item.toolName)?.summaryAction === "delegate" &&
         !workEntryDisplayIndicatesToolFailure(entry.activity.workEntry)
       ) {
         const output = compactDynamicToolOutput(item.output);

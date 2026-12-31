@@ -1,6 +1,6 @@
-import { spawnAndCollect } from "@aide/provider-core/server/snapshotProbe";
-import { defineSecretProviderDriver } from "@aide/secret-provider-core/server/driver";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import { spawnAndCollect } from "@diffy/provider-core/server/snapshotProbe";
+import { defineSecretProviderDriver } from "@diffy/secret-provider-core/server/driver";
+import { resolveSpawnCommand } from "@diffy/shared/shell";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -51,8 +51,8 @@ const readTogether = Effect.fn("OnePasswordDriver.readTogether")(function* (
   references: ReadonlyArray<string>,
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
-  const separator = `__aide-secret-${yield* (yield* SecureRandom.SecureRandom).uuidV4()}__`;
-  const templatePath = yield* fileSystem.makeTempFileScoped({ prefix: "aide-op-inject-" });
+  const separator = `__diffy-secret-${yield* (yield* SecureRandom.SecureRandom).uuidV4()}__`;
+  const templatePath = yield* fileSystem.makeTempFileScoped({ prefix: "diffy-op-inject-" });
   yield* fileSystem.writeFileString(
     templatePath,
     references.map((reference) => `{{ ${reference} }}${separator}`).join(""),

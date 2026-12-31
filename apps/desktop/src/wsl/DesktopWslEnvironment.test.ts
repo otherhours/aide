@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import -- the executed suite runs the generated install script through a real POSIX shell.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -14,7 +14,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { afterAll, expect } from "vite-plus/test";
 import * as NodeChildProcess from "node:child_process";
 
-import { ManagedPolicyFileError } from "@aide/shared/managedPolicyFile";
+import { ManagedPolicyFileError } from "@diffy/shared/managedPolicyFile";
 import * as DesktopConfig from "../app/DesktopConfig.ts";
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopManagedPolicy from "../app/DesktopManagedPolicy.ts";
@@ -93,7 +93,7 @@ const readField = (stdout: string, field: string) => {
   return line.slice(field.length + 1).trim();
 };
 
-const SERVER_ENTRY_SOURCE = '#!/bin/sh\necho "aide wsl runtime test server 0.0.0"\n';
+const SERVER_ENTRY_SOURCE = '#!/bin/sh\necho "diffy wsl runtime test server 0.0.0"\n';
 
 describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed)", () => {
   const fixtures: Array<string> = [];
@@ -108,12 +108,12 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
       [
         "set -eu",
         "work=$(mktemp -d)",
-        'stage="$work/stage/aide-0.0.0-linux-x64"',
+        'stage="$work/stage/diffy-0.0.0-linux-x64"',
         'mkdir -p "$stage/node_modules/node-pty/build/Release" "$work/home"',
-        `printf '%s' ${sh(serverEntry)} > "$stage/aide"`,
-        'chmod +x "$stage/aide"',
+        `printf '%s' ${sh(serverEntry)} > "$stage/diffy"`,
+        'chmod +x "$stage/diffy"',
         `printf '%s' 'pty-native-payload' > "$stage/node_modules/node-pty/build/Release/pty.node"`,
-        `tar -czf "$work/wsl-runtime.tar.gz" -C "$work/stage" aide-0.0.0-linux-x64`,
+        `tar -czf "$work/wsl-runtime.tar.gz" -C "$work/stage" diffy-0.0.0-linux-x64`,
         `printf 'work:%s\\n' "$work"`,
         `printf 'archiveSha:%s\\n' "$(sha256sum "$work/wsl-runtime.tar.gz" | cut -d ' ' -f 1)"`,
       ].join("\n"),
@@ -129,24 +129,24 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
     const installScript = (
       archive = archivePath,
       sha = archiveSha,
-      aideHome: string | null = null,
+      diffyHome: string | null = null,
     ) =>
       [
         `HOME=${sh(`${work}/home`)}`,
         "export HOME",
-        buildWslRuntimeInstallScript(archive, runtimeId, sha, aideHome),
+        buildWslRuntimeInstallScript(archive, runtimeId, sha, diffyHome),
       ].join("\n");
     return {
       work,
       archivePath,
       archiveSha,
       runtimeId,
-      runtimeParent: `${work}/home/.aide/wsl-runtime`,
-      runtimeRoot: `${work}/home/.aide/wsl-runtime/${runtimeId}`,
-      serverEntry: `${work}/home/.aide/wsl-runtime/${runtimeId}/aide`,
+      runtimeParent: `${work}/home/.diffy/wsl-runtime`,
+      runtimeRoot: `${work}/home/.diffy/wsl-runtime/${runtimeId}`,
+      serverEntry: `${work}/home/.diffy/wsl-runtime/${runtimeId}/diffy`,
       installScript,
-      install: (archive?: string, sha?: string, aideHome?: string | null) =>
-        runShell(installScript(archive, sha, aideHome)),
+      install: (archive?: string, sha?: string, diffyHome?: string | null) =>
+        runShell(installScript(archive, sha, diffyHome)),
     };
   };
 
@@ -193,17 +193,17 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
   });
 
   // regression: #67749
-  it("expands a home-relative AIDE_HOME from the login shell", () => {
+  it("expands a home-relative DIFFY_HOME from the login shell", () => {
     const result = runShell(
       [
-        "export HOME=/home/alice AIDE_HOME='~/aide-data'",
+        "export HOME=/home/alice DIFFY_HOME='~/diffy-data'",
         // The host's own login profile may set HOME again.
         'bash() { (eval "$2"); }',
         buildWslRuntimeProbeScript(),
       ].join("\n"),
     );
     expect(result.status, result.stderr).toBe(0);
-    expect(readField(result.stdout, "aideHome")).toBe("/home/alice/aide-data");
+    expect(readField(result.stdout, "diffyHome")).toBe("/home/alice/diffy-data");
   });
 
   it("reuses a warm cache without touching the archive", () => {
@@ -215,7 +215,7 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
 
     expect(warm.status, warm.stderr).toBe(0);
     expect(parseWslRuntimeRoot(warm.stdout)).toBe(fixture.runtimeRoot);
-    // The aide command in WSL runs whichever runtime the backend selected last.
+    // The diffy command in WSL runs whichever runtime the backend selected last.
     const current = runShell(`set -eu\nreadlink ${sh(`${fixture.runtimeParent}/current`)}`);
     expect(current.stdout.trim()).toBe(fixture.runtimeId);
   });
@@ -253,9 +253,9 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
         "set -eu",
         "work=$(mktemp -d)",
         'home="$work/home"',
-        'runtime_parent="$home/.aide/wsl-runtime"',
+        'runtime_parent="$home/.diffy/wsl-runtime"',
         'mkdir -p "$runtime_parent"',
-        'make_ready() { mkdir -p "$runtime_parent/$1"; printf ready > "$runtime_parent/$1/.aide-wsl-runtime-ready"; }',
+        'make_ready() { mkdir -p "$runtime_parent/$1"; printf ready > "$runtime_parent/$1/.diffy-wsl-runtime-ready"; }',
         "make_ready sha256-current",
         "make_ready sha256-previous",
         "make_ready sha256-active",
@@ -266,7 +266,7 @@ describe.skipIf(posixShellRunner === null)("WSL runtime install script (executed
         'touch -d "4 minutes ago" "$runtime_parent/sha256-active"',
         'touch -d "3 minutes ago" "$runtime_parent/sha256-old"',
         'touch -d "2 minutes ago" "$runtime_parent/sha256-locked"',
-        holdRuntimeBusy('"$runtime_parent/sha256-active/aide"'),
+        holdRuntimeBusy('"$runtime_parent/sha256-active/diffy"'),
         holdInstallLock('"$runtime_parent/.sha256-locked.install.lock"'),
         `HOME="$home"`,
         "export HOME",
@@ -493,7 +493,7 @@ describe("recheckAvailability", () => {
       Layer.provide(
         Layer.mergeAll(
           NodeServices.layer,
-          DesktopConfig.layerTest({ AIDE_HOME: "/home/test/.aide" }),
+          DesktopConfig.layerTest({ DIFFY_HOME: "/home/test/.diffy" }),
         ),
       ),
     );

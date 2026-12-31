@@ -1,10 +1,10 @@
-import { translatableError, thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { translatableError, thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   type DeviceHostSummary,
   type DevicePlatformAvailability,
   SshDeviceHostConfig,
-} from "@aide/contracts/device";
+} from "@diffy/contracts/device";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 

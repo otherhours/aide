@@ -1,15 +1,15 @@
 import {
   trimOptionalString,
   normalizeRefName,
-} from "@aide/source-control-core/server/pullRequestUtils";
+} from "@diffy/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Exit from "effect/Exit";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
+import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
+import { decodeJsonResult } from "@diffy/shared/schemaJson";
 
 export interface NormalizedAzureDevOpsPullRequestRecord {
   readonly number: number;

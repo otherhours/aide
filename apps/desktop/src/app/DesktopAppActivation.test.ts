@@ -4,13 +4,13 @@ import * as NodeNet from "node:net";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-} from "@aide/contracts/desktopAppActivation";
-import { resolveDesktopAppControlAddress } from "@aide/shared/desktopAppControl";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@diffy/contracts/desktopAppActivation";
+import { resolveDesktopAppControlAddress } from "@diffy/shared/desktopAppControl";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { afterEach, describe, expect } from "vite-plus/test";
@@ -91,7 +91,7 @@ describe("desktop app control server", () => {
       if (platform === "win32") return;
       yield* Effect.promise(async () => {
         const root = await NodeFSP.mkdtemp(
-          NodePath.join(NodeOS.tmpdir(), "aide-app-takeover-test-"),
+          NodePath.join(NodeOS.tmpdir(), "diffy-app-takeover-test-"),
         );
         const target = makeTarget(NodePath.join(root, "userdata"), platform, userId);
         const older = await startOkServer(target, userId, platform);

@@ -1,4 +1,4 @@
-import { missingWorkspaceMessage } from "@aide/contracts/orchestrationV2";
+import { missingWorkspaceMessage } from "@diffy/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 
 export class ProviderInstanceNotFoundError extends Schema.TaggedError<ProviderInstanceNotFoundError>()(
@@ -13,7 +13,7 @@ export class ProviderInstanceNotFoundError extends Schema.TaggedError<ProviderIn
   }
 }
 
-export { ProviderDriverError } from "@aide/provider-core/server/errors";
+export { ProviderDriverError } from "@diffy/provider-core/server/errors";
 
 export class ProviderWorkspaceMissingError extends Schema.TaggedError<ProviderWorkspaceMissingError>()(
   "ProviderWorkspaceMissingError",

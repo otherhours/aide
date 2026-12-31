@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@diffy/contracts/environment";
 import * as Schema from "effect/Schema";
 
 export class InvalidScopedProjectKeyError extends Schema.TaggedError<InvalidScopedProjectKeyError>()(

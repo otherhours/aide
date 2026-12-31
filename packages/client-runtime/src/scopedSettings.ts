@@ -1,12 +1,12 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
 import {
   isNullableProjectSettingsOverride,
   type ProjectScopedServerSettingKey,
   type ProjectSettingsOverrides,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@diffy/contracts/settings";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
 import * as Equal from "effect/Equal";
 
 import { projectWorktreeCleanupOverride } from "./worktreeCleanupSettings.ts";

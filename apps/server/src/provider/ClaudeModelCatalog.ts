@@ -1,10 +1,10 @@
-import type { CustomModelSetting, ModelCapabilities } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { CustomModelSetting, ModelCapabilities } from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import type {
   ServerProviderModel,
   ServerProviderUpdateRequiredModel,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import type { ModelInfo as ClaudeModelInfo } from "@anthropic-ai/claude-agent-sdk";
 import * as Option from "effect/Option";
 import {
@@ -12,8 +12,8 @@ import {
   getProviderOptionCurrentValue,
   getProviderOptionDescriptors,
   readCustomModelEntries,
-} from "@aide/shared/model";
-import { compareSemverVersions } from "@aide/shared/semver";
+} from "@diffy/shared/model";
+import { compareSemverVersions } from "@diffy/shared/semver";
 
 import {
   type ClaudeCodeCompatibility,
@@ -21,7 +21,7 @@ import {
   decodeClaudeModelAdapter,
   decodeClaudeProfileAdapter,
 } from "./ClaudeModelManifest.ts";
-import * as ModelCatalog from "@aide/provider-core/server/ModelCatalog";
+import * as ModelCatalog from "@diffy/provider-core/server/ModelCatalog";
 import { BUNDLED_MODEL_MANIFEST, resolveProviderCatalog } from "./ModelManifest.ts";
 
 const CLAUDE = ProviderDriverKind.make("claudeAgent");
@@ -488,7 +488,7 @@ const CLAUDE_AUTO_COMPACT_WINDOW = 400_000;
 
 /**
  * Launch `modelSettings` that give 1M models Claude Code's own `auto` window, which it can leave at
- * 1M under aide's entrypoint. Launch settings outrank settings files, so a model with a window in any
+ * 1M under diffy's entrypoint. Launch settings outrank settings files, so a model with a window in any
  * of `sources` is left out.
  */
 export function claudeAutoCompactModelSettings(

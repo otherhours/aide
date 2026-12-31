@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerProvider } from "@aide/contracts/server";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   type ListTextGeneratorModelsInput,
   type ListTextGeneratorModelsResult,
@@ -8,7 +8,7 @@ import {
   TextGeneratorConfig,
   type TextGeneratorKind,
   type TextGeneratorUpdate,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

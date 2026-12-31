@@ -1,5 +1,5 @@
-import type { AtomCommandResult } from "@aide/client-runtime/state/runtime";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AtomCommandResult } from "@diffy/client-runtime/state/runtime";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it } from "vite-plus/test";

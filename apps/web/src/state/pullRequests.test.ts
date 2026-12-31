@@ -1,15 +1,15 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestDetail,
   PullRequestListEntry,
   PullRequestListInput,
   PullRequestListResult,
   PullRequestSummary,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { it as effectIt } from "@effect/vitest";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import type { PullRequestAnswerHandlers } from "@aide/client-runtime/state/pull-requests";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import type { PullRequestAnswerHandlers } from "@diffy/client-runtime/state/pull-requests";
 import * as Cause from "effect/Cause";
 import * as TestClock from "effect/testing/TestClock";
 import * as Effect from "effect/Effect";
@@ -37,8 +37,8 @@ vi.mock("@effect/atom-react", async (importOriginal) => ({
   },
 }));
 vi.mock("../rpc/atomRegistry", () => ({ appAtomRegistry: registry }));
-vi.mock("@aide/client-runtime/state/pull-requests", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@aide/client-runtime/state/pull-requests")>();
+vi.mock("@diffy/client-runtime/state/pull-requests", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@diffy/client-runtime/state/pull-requests")>();
   return {
     ...actual,
     createPullRequestEnvironmentAtoms: (
@@ -191,11 +191,11 @@ describe("pull request list answers across a reload", () => {
       provider: SourceControlProviderKind.make("github"),
       host: "github.com",
       projectId: ProjectId.make("project-1"),
-      projectTitle: "aide",
-      repository: "otherhours/aide",
+      projectTitle: "diffy",
+      repository: "otherhours/diffy",
       number,
       title: `Pull request ${number}`,
-      url: `https://github.com/otherhours/aide/pull/${number}`,
+      url: `https://github.com/otherhours/diffy/pull/${number}`,
       author: { login: "octocat", name: null, avatarUrl: null },
       headBranch: `feat/branch-${number}`,
       baseBranch: "main",
@@ -223,9 +223,9 @@ describe("pull request list answers across a reload", () => {
           detail: null,
         },
       ],
-      errors: [{ projectId: ProjectId.make("project-1"), projectTitle: "aide", message: "boom" }],
+      errors: [{ projectId: ProjectId.make("project-1"), projectTitle: "diffy", message: "boom" }],
       truncated: true,
-      nextCursors: { "otherhours/aide": "cursor-1" },
+      nextCursors: { "otherhours/diffy": "cursor-1" },
     }) as PullRequestListResult;
   const local = EnvironmentId.make("env-local");
   const remote = EnvironmentId.make("env-remote");
@@ -236,7 +236,7 @@ describe("pull request list answers across a reload", () => {
     ...listEntry(7),
     provider: SourceControlProviderKind.make("gitlab"),
     host: "gitlab.com",
-    url: "https://gitlab.com/otherhours/aide/-/merge_requests/7",
+    url: "https://gitlab.com/otherhours/diffy/-/merge_requests/7",
     workspaceRoot: "/repo",
     body: "",
     changedFiles: 1,
@@ -279,14 +279,14 @@ describe("pull request list answers across a reload", () => {
   const project: EnvironmentProject = {
     id: checkout.projectId,
     environmentId: gitlabEnvironment,
-    title: "aide",
+    title: "diffy",
     workspaceRoot: "/repo",
     repositoryIdentity: {
-      canonicalKey: "gitlab.com/otherhours/aide",
+      canonicalKey: "gitlab.com/otherhours/diffy",
       locator: {
         source: "git-remote",
         remoteName: "origin",
-        remoteUrl: "https://gitlab.com/otherhours/aide.git",
+        remoteUrl: "https://gitlab.com/otherhours/diffy.git",
       },
       provider: openMergeRequest.provider,
     },

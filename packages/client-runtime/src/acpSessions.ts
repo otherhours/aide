@@ -5,16 +5,16 @@ import type {
   AcpRegistryListSessionsInput,
   AcpRegistryListSessionsResult,
   AcpRegistrySession,
-} from "@aide/contracts/acpRegistry";
-import { AcpRegistryOperationError } from "@aide/contracts/acpRegistry";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/acpRegistry";
+import { AcpRegistryOperationError } from "@diffy/contracts/acpRegistry";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as Schema from "effect/Schema";
 
 import { type AtomCommandResult, squashAtomCommandFailure } from "./state/runtime.ts";
 
-/** Whether an agent that aide can't sign in to can still be signed out of. */
+/** Whether an agent that diffy can't sign in to can still be signed out of. */
 export const canSignOutOfAcpAgent = ({
   auth,
   driver,

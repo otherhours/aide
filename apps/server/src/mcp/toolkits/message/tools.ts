@@ -1,5 +1,5 @@
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
-import { SEND_TO_USER_MAX_LENGTH, SEND_TO_USER_TOOL_NAME } from "@aide/shared/toolOutput";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
+import { SEND_TO_USER_MAX_LENGTH, SEND_TO_USER_TOOL_NAME } from "@diffy/shared/toolOutput";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";

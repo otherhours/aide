@@ -12,12 +12,12 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ModelSelection } from "@aide/contracts/modelSelection";
-import { OrchestrationV2ProviderThread } from "@aide/contracts/orchestrationV2";
-import { ProviderApprovalDecision, ProviderUserInputAnswers } from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/baseSchemas";
+import { ModelSelection } from "@diffy/contracts/modelSelection";
+import { OrchestrationV2ProviderThread } from "@diffy/contracts/orchestrationV2";
+import { ProviderApprovalDecision, ProviderUserInputAnswers } from "@diffy/contracts/providerPolicy";
 import * as Context from "effect/Context";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -370,7 +370,7 @@ export interface EffectOutboxV2Shape {
 }
 
 export class EffectOutboxV2 extends Context.Service<EffectOutboxV2, EffectOutboxV2Shape>()(
-  "aide/orchestration-v2/EffectOutbox/EffectOutboxV2",
+  "diffy/orchestration-v2/EffectOutbox/EffectOutboxV2",
 ) {}
 
 type EffectRow = {

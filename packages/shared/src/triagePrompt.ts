@@ -1,4 +1,4 @@
-import { TRIAGE_PROMPT_FILE_NAME } from "@aide/contracts/server";
+import { TRIAGE_PROMPT_FILE_NAME } from "@diffy/contracts/server";
 
 const PLAYBOOK_LINK_START = `[${TRIAGE_PROMPT_FILE_NAME}](`;
 

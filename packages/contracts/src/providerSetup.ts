@@ -143,7 +143,7 @@ export const ProviderAuthState = Schema.Struct({
     ForwardCompatibleArray(ProviderAuthMethod).check(Schema.isMaxLength(32)),
   ),
   interaction: ForwardCompatibleOptional(Schema.NullOr(ProviderAuthInteraction)),
-  credentialOwner: ForwardCompatibleOptional(Schema.Literals(["provider", "aide"])),
+  credentialOwner: ForwardCompatibleOptional(Schema.Literals(["provider", "diffy"])),
 });
 export type ProviderAuthState = typeof ProviderAuthState.Type;
 

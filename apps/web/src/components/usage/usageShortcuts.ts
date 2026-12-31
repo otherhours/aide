@@ -1,5 +1,5 @@
 import { msg } from "gt-react";
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
 import type { UsageChartMetric } from "./UsageProviderChart";
 import { resolveShortcutCommand, type ShortcutEventLike } from "../../keybindings";
 

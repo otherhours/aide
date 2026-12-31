@@ -3,8 +3,8 @@ import type {
   AttachmentCreateUploadUrlInput,
   AttachmentCreateUploadUrlResult,
   AttachmentDeleteInput,
-} from "@aide/contracts/assets";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/assets";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

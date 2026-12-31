@@ -1,8 +1,8 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as HttpObservability from "@aide/shared/httpObservability";
-import { makeLocalFileTracer, makeTraceSink } from "@aide/shared/observability";
-import * as SharedObservability from "@aide/shared/observability";
-import * as OtelEnvironment from "@aide/shared/otelEnvironment";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as HttpObservability from "@diffy/shared/httpObservability";
+import { makeLocalFileTracer, makeTraceSink } from "@diffy/shared/observability";
+import * as SharedObservability from "@diffy/shared/observability";
+import * as OtelEnvironment from "@diffy/shared/otelEnvironment";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as References from "effect/References";

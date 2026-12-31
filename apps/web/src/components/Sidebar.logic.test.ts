@@ -1,9 +1,9 @@
-import { presentThreadShell } from "@aide/client-runtime/state/models";
-import { threadKey } from "@aide/client-runtime/state/entities";
+import { presentThreadShell } from "@diffy/client-runtime/state/models";
+import { threadKey } from "@diffy/client-runtime/state/entities";
 import {
   isThreadWorking as isSidebarThreadWorking,
   sortInboxThreadsByReturn,
-} from "@aide/client-runtime/state/thread-inbox";
+} from "@diffy/client-runtime/state/thread-inbox";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -12,7 +12,7 @@ import {
   hasUnseenCompletion,
   resolveThreadListStatus,
   shouldRecedeThreadListRow,
-} from "@aide/client-runtime/state/thread-status";
+} from "@diffy/client-runtime/state/thread-status";
 import {
   shouldCreateNewThreadInCurrentProject,
   resolveScopedNewThreadProjectRef,
@@ -36,15 +36,15 @@ import {
   groupSidebarThreadsByProject,
   withoutRemovedCheckout,
 } from "./Sidebar.logic";
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
+import { scopeThreadRef, scopedThreadKey } from "@diffy/client-runtime/environment";
 import {
   activeThreadSortKey,
   sortActiveThreadsByOrderKey,
   sortPinnedThreadsByOrderKey,
-} from "@aide/client-runtime/state/thread-sort";
-import { adjacentGroupMembers, placePinnedGroups } from "@aide/client-runtime/state/thread-groups";
-import { EnvironmentId, ProjectId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/client-runtime/state/thread-sort";
+import { adjacentGroupMembers, placePinnedGroups } from "@diffy/client-runtime/state/thread-groups";
+import { EnvironmentId, ProjectId, RunId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 
 import { DEFAULT_INTERACTION_MODE, DEFAULT_RUNTIME_MODE, type Thread } from "../types";
 import { makeThreadFixture, type ThreadFixtureOverrides } from "../test-fixtures";
@@ -103,7 +103,7 @@ function makeLatestRun(overrides?: {
 }
 
 describe("withoutRemovedCheckout", () => {
-  const worktree = { branch: "aide/task", worktreePath: "/worktrees/task" };
+  const worktree = { branch: "diffy/task", worktreePath: "/worktrees/task" };
   const removed = { branch: null, worktreePath: null };
 
   it.each([
@@ -967,8 +967,8 @@ describe("resolveSidebarRouteReveal", () => {
 describe("groupSidebarThreadsByProject", () => {
   it("puts each thread in its project's folder and drops empty projects unless kept", () => {
     const remoteEnvironmentId = EnvironmentId.make("environment-remote");
-    const aide = ProjectId.make("aide");
-    const aideRemote = ProjectId.make("aide-remote");
+    const diffy = ProjectId.make("diffy");
+    const diffyRemote = ProjectId.make("diffy-remote");
     const fleet = ProjectId.make("fleet");
     const thread = (id: string, environmentId: EnvironmentId, projectId: ProjectId) => ({
       id,
@@ -977,10 +977,10 @@ describe("groupSidebarThreadsByProject", () => {
     });
     const groups = [
       {
-        projectKey: "aide",
+        projectKey: "diffy",
         memberProjectRefs: [
-          { environmentId: localEnvironmentId, projectId: aide },
-          { environmentId: remoteEnvironmentId, projectId: aideRemote },
+          { environmentId: localEnvironmentId, projectId: diffy },
+          { environmentId: remoteEnvironmentId, projectId: diffyRemote },
         ],
       },
       {
@@ -996,9 +996,9 @@ describe("groupSidebarThreadsByProject", () => {
     ];
 
     const threads = [
-      thread("a", localEnvironmentId, aide),
+      thread("a", localEnvironmentId, diffy),
       thread("orphan", localEnvironmentId, ProjectId.make("deleted")),
-      thread("b", remoteEnvironmentId, aideRemote),
+      thread("b", remoteEnvironmentId, diffyRemote),
     ];
     const summarize = (keepEmpty: (group: (typeof groups)[number]) => boolean) =>
       groupSidebarThreadsByProject(groups, threads, keepEmpty).map((folder) => ({
@@ -1007,14 +1007,14 @@ describe("groupSidebarThreadsByProject", () => {
       }));
 
     expect(summarize(() => true)).toEqual([
-      { projectKey: "aide", threads: ["a", "b"] },
+      { projectKey: "diffy", threads: ["a", "b"] },
       { projectKey: "fleet", threads: [] },
       { projectKey: "notes", threads: [] },
     ]);
-    expect(summarize(() => false)).toEqual([{ projectKey: "aide", threads: ["a", "b"] }]);
+    expect(summarize(() => false)).toEqual([{ projectKey: "diffy", threads: ["a", "b"] }]);
     // A pinned project keeps its empty folder while other empty projects drop out.
     expect(summarize((group) => group.projectKey === "fleet")).toEqual([
-      { projectKey: "aide", threads: ["a", "b"] },
+      { projectKey: "diffy", threads: ["a", "b"] },
       { projectKey: "fleet", threads: [] },
     ]);
   });

@@ -1,6 +1,6 @@
-import { parseScopedThreadKey, scopedThreadKey } from "@aide/client-runtime/environment";
+import { parseScopedThreadKey, scopedThreadKey } from "@diffy/client-runtime/environment";
 
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";

@@ -1,5 +1,5 @@
-import { deriveProjectGroupLabel } from "@aide/client-runtime/state/project-grouping";
-import type { ProjectIconOverride } from "@aide/contracts/project";
+import { deriveProjectGroupLabel } from "@diffy/client-runtime/state/project-grouping";
+import type { ProjectIconOverride } from "@diffy/contracts/project";
 
 import type {
   SidebarProjectGroupMember,

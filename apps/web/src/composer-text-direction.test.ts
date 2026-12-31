@@ -9,8 +9,8 @@ import {
   ComposerCodeBlockExtension,
   ComposerCodeExtension,
   ComposerListExtensions,
-} from "@aide/client-runtime/composer-editor/rich-text-doc";
-import { composerTextDirections } from "@aide/client-runtime/composer-editor/text-direction";
+} from "@diffy/client-runtime/composer-editor/rich-text-doc";
+import { composerTextDirections } from "@diffy/client-runtime/composer-editor/text-direction";
 
 const schema = getSchemaByResolvedExtensions(
   resolveExtensions([

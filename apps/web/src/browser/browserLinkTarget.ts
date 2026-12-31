@@ -1,11 +1,11 @@
-import { AuthPreviewOperateScope } from "@aide/contracts/auth";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { BrowserLinkTarget } from "@aide/contracts/settings";
+import { AuthPreviewOperateScope } from "@diffy/contracts/auth";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { BrowserLinkTarget } from "@diffy/contracts/settings";
 
 import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/useSettings";
 import { readEnvironmentScope } from "~/state/session";
 import { isPreviewAvailableFor } from "./previewRuntime";
-import { isWebUrl } from "@aide/shared/url";
+import { isWebUrl } from "@diffy/shared/url";
 
 export { isWebUrl };
 

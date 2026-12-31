@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ServerCommand } from "@aide/contracts/orchestrationV2";
-import * as Quiescence from "@aide/shared/Quiescence";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ServerCommand } from "@diffy/contracts/orchestrationV2";
+import * as Quiescence from "@diffy/shared/Quiescence";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -80,12 +80,12 @@ it.effect(
         const sink = yield* EventSink.EventSinkV2;
         const seeded = [
           makeThread(ThreadId.make("generated"), now, {
-            branch: "aide/unify-converter-branches",
+            branch: "diffy/unify-converter-branches",
             worktreePath: "/worktree",
             updatedAt: DateTime.add(now, { minutes: 1 }),
           }),
           makeThread(ThreadId.make("shared"), now, {
-            branch: "aide/bfc349ae",
+            branch: "diffy/bfc349ae",
             worktreePath: "/link/worktree",
           }),
           makeThread(ThreadId.make("current"), now, {
@@ -101,7 +101,7 @@ it.effect(
             worktreePath: "/other",
           }),
           makeThread(ThreadId.make("archived"), now, {
-            branch: "aide/bfc349ae",
+            branch: "diffy/bfc349ae",
             worktreePath: "/worktree",
             archivedAt: now,
           }),
@@ -113,7 +113,7 @@ it.effect(
         yield* Layer.build(
           WorktreeBranchSync.layerWith({
             currentBranch: () => Effect.succeed("union"),
-            branchChanges: Stream.fromIterable([null, "aide/bfc349ae", "union"]).pipe(
+            branchChanges: Stream.fromIterable([null, "diffy/bfc349ae", "union"]).pipe(
               Stream.map((refName) => ({ cwd: "/worktree", refName })),
               Stream.ensuring(Deferred.succeed(reconciled, undefined)),
             ),
@@ -133,9 +133,9 @@ it.effect(
             ];
           }),
           [
-            ["shared", "union", "aide/bfc349ae", "/link/worktree"],
-            ["generated", "union", "aide/unify-converter-branches", "/worktree"],
-            ["archived", "union", "aide/bfc349ae", "/worktree"],
+            ["shared", "union", "diffy/bfc349ae", "/link/worktree"],
+            ["generated", "union", "diffy/unify-converter-branches", "/worktree"],
+            ["archived", "union", "diffy/bfc349ae", "/worktree"],
           ],
         );
       }).pipe(Effect.provide(layer));

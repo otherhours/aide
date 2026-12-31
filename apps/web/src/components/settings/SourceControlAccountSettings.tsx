@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { SourceControlProviderAuth } from "@aide/contracts/sourceControl";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { SourceControlProviderAuth } from "@diffy/contracts/sourceControl";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import {
   accountRuleChange,
   hostAccountSettings,
@@ -9,7 +9,7 @@ import {
   newOverrideAccount,
   projectAccountChoice,
   ruledForge,
-} from "@aide/client-runtime/source-control-accounts";
+} from "@diffy/client-runtime/source-control-accounts";
 import { BookMarkedIcon, EyeIcon, EyeOffIcon, PlusIcon, UsersIcon, XIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { T, useGT, Var } from "gt-react";
@@ -30,7 +30,7 @@ import {
   readHostCredentialSettings,
   type SourceControlDefinition,
   type SourceControlHostCredentials,
-} from "@aide/client-runtime/source-control-clients";
+} from "@diffy/client-runtime/source-control-clients";
 import { redactedPlaceholder } from "./RedactedSensitiveText";
 
 /** Sentinel select value for "follow the CLI's active login"; logins never contain spaces. */

@@ -1,11 +1,11 @@
-import { viewedImagePreviewPath } from "@aide/shared/mediaPreview";
-import { COMPUTER_USE_TOOL_SOURCE, dynamicToolSurface } from "@aide/shared/toolActivity";
+import { viewedImagePreviewPath } from "@diffy/shared/mediaPreview";
+import { COMPUTER_USE_TOOL_SOURCE, dynamicToolSurface } from "@diffy/shared/toolActivity";
 import type {
   ToolActivityIcon,
   ToolActivityNativeAppReference,
   ToolActivitySource,
   ToolActivitySurface,
-} from "@aide/contracts/providerRuntime";
+} from "@diffy/contracts/providerRuntime";
 
 export interface ExtractedToolActivityPresentation {
   readonly viewedImagePath?: string;

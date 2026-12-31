@@ -1,5 +1,5 @@
-import type { AssetResource } from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AssetResource } from "@diffy/contracts/assets";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { use, useEffect, useRef, useState } from "react";
 
 import { useAssetUrlState } from "~/assets/assetUrls";
@@ -53,7 +53,7 @@ export function InlineAudioPreview(props: {
   const source = useVoiceSource(props.name, props.voiceDuration, props.file, src);
   const failed = asset._tag === "Failure" || (source.url !== undefined && failedSrc === source.url);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- IntersectionObserver defers loading the audio until the element scrolls into view
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- IntersectionObserver defers loading the audio until the element scrolls into view
   useEffect(() => {
     const element = container.current;
     if (!element) return;

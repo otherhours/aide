@@ -1,9 +1,9 @@
 import type {
   ProviderInstanceConfig,
   ProviderInstanceEnvironmentVariable,
-} from "@aide/contracts/providerInstance";
-import type { SecretReference } from "@aide/contracts/secretReference";
-import { isSecretReference } from "@aide/contracts/settingsSecretValue";
+} from "@diffy/contracts/providerInstance";
+import type { SecretReference } from "@diffy/contracts/secretReference";
+import { isSecretReference } from "@diffy/contracts/settingsSecretValue";
 import { mSource, msg, type M } from "gt-i18n";
 
 import {

@@ -1,6 +1,6 @@
 export const BUILT_IN_THEME_IDS = ["plum", "grove", "ocean", "ember", "iris"] as const;
 
-export const MOBILE_DEFAULT_THEME_ID = "aide";
+export const MOBILE_DEFAULT_THEME_ID = "diffy";
 
 export const MOBILE_THEME_IDS = [MOBILE_DEFAULT_THEME_ID, ...BUILT_IN_THEME_IDS] as const;
 
@@ -11,10 +11,10 @@ export const RESERVED_THEME_IDS: ReadonlySet<string> = new Set([
   "dark",
   ...BUILT_IN_THEME_IDS,
   "plum-dark",
-  "aide-grove",
-  "aide-ocean",
-  "aide-ember",
-  "aide-iris",
+  "diffy-grove",
+  "diffy-ocean",
+  "diffy-ember",
+  "diffy-iris",
 ]);
 
 /** The mobile default id is valid in saved themes but cannot be published because web/desktop cannot resolve it. */
@@ -115,7 +115,7 @@ export type ThemeDefinition = Readonly<{
   css?: string;
 }>;
 
-export const AIDE_CODE_LIGHT_THEME_COLORS: ThemeColors = {
+export const DIFFY_CODE_LIGHT_THEME_COLORS: ThemeColors = {
   searchMatchBackground: "#ffde8b",
   searchMatchForeground: "#21180a",
   searchMatchActiveBackground: "#eea52b",
@@ -179,7 +179,7 @@ export const AIDE_CODE_LIGHT_THEME_COLORS: ThemeColors = {
   terminalScrollbarHover: "#bdbdbd",
 };
 
-export const AIDE_CODE_DARK_THEME_COLORS: ThemeColors = {
+export const DIFFY_CODE_DARK_THEME_COLORS: ThemeColors = {
   searchMatchBackground: "#8c6c1f",
   searchMatchForeground: "#f5f5f5",
   searchMatchActiveBackground: "#eea52b",

@@ -1,14 +1,14 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import type { ThreadStructure } from "@aide/client-runtime/state/shell";
-import type { CommandOutputView } from "@aide/client-runtime/state/command-output";
-import { commandDisplayText } from "@aide/client-runtime/work-log/command-label";
-import { formatSubagentDisplayTitle } from "@aide/client-runtime/state/subagent-display";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2PendingBackgroundTask } from "@aide/contracts/orchestrationV2";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import type { ThreadStructure } from "@diffy/client-runtime/state/shell";
+import type { CommandOutputView } from "@diffy/client-runtime/state/command-output";
+import { commandDisplayText } from "@diffy/client-runtime/work-log/command-label";
+import { formatSubagentDisplayTitle } from "@diffy/client-runtime/state/subagent-display";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2PendingBackgroundTask } from "@diffy/contracts/orchestrationV2";
 import {
   backgroundWorkHoldsCompletion,
   isPullRequestWatchTask,
-} from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@diffy/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages } from "gt-react";
 import { useId, useState, type ComponentProps } from "react";

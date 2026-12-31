@@ -7,15 +7,15 @@ import {
   type ProviderThreadId,
   type RunId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2CheckpointScope,
   OrchestrationV2DomainEvent,
   OrchestrationV2ProviderCapabilities,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -64,7 +64,7 @@ export function makeCheckpoint(
     parentCheckpointId: null,
     ordinalWithinScope,
     appRunOrdinal: null,
-    ref: CheckpointRef.make(`refs/aide/test/${scopeId}/${ordinalWithinScope}`),
+    ref: CheckpointRef.make(`refs/diffy/test/${scopeId}/${ordinalWithinScope}`),
     status: "ready",
     files: [],
     capturedAt: now,

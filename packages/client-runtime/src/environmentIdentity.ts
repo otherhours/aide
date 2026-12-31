@@ -1,7 +1,7 @@
 import {
   type EnvironmentMachineKind,
   type ExecutionEnvironmentDescriptor,
-} from "@aide/contracts/environment";
+} from "@diffy/contracts/environment";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 export const ENVIRONMENT_MACHINE_KIND_LABELS: Record<EnvironmentMachineKind, string | Msg> = {
@@ -29,7 +29,7 @@ export function environmentRenameLock(
 ): string | null {
   if (environment === null) return resolve(msg("Connect to this environment to rename it."));
   if (environment.capabilities.environmentName !== true)
-    return resolve(msg("Update aide on this environment to rename it."));
+    return resolve(msg("Update diffy on this environment to rename it."));
   return canWriteSettings ? null : resolve(NO_PERMISSION);
 }
 

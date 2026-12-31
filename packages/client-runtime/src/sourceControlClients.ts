@@ -1,18 +1,18 @@
-import { builtInSourceControlDefinitions } from "@aide/source-control-definitions/registry";
+import { builtInSourceControlDefinitions } from "@diffy/source-control-definitions/registry";
 import {
   HostCredentialSettings,
   readSourceControlHostSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@aide/source-control-core/shared/definition";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import { PullRequestUnavailableError } from "@aide/contracts/pullRequest";
-import type { ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/source-control-core/shared/definition";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
+import { PullRequestUnavailableError } from "@diffy/contracts/pullRequest";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import type {
   SourceControlAppAccessInput,
   SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
-import { parseGitRemoteRepository } from "@aide/shared/git";
+} from "@diffy/contracts/sourceControl";
+import { parseGitRemoteRepository } from "@diffy/shared/git";
 import * as Schema from "effect/Schema";
 
 export {
@@ -28,7 +28,7 @@ export {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlIcon,
-} from "@aide/source-control-core/shared/definition";
+} from "@diffy/source-control-core/shared/definition";
 
 export const sourceControlClients = builtInSourceControlDefinitions;
 

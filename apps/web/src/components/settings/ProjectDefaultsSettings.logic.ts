@@ -1,8 +1,8 @@
-import { modelProviderNote } from "@aide/client-runtime/settings-models";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { UnifiedSettings } from "@aide/contracts/settings";
+import { modelProviderNote } from "@diffy/client-runtime/settings-models";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { UnifiedSettings } from "@diffy/contracts/settings";
 import { mSource } from "gt-react";
 
 import { resolveEffectiveDefaultModelSelection } from "../../modelSelection";

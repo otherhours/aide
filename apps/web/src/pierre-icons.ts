@@ -3,9 +3,9 @@ import {
   getBuiltInSpriteSheet,
   type FileTreeIcons,
 } from "@pierre/trees";
-import { AIDE_FILE_ICON_SPRITE, AIDE_PIERRE_ICONS } from "@aide/shared/fileTreeIcons";
-import { fileIconPathForMimeType } from "@aide/shared/mediaPreview";
-import { fileBasename } from "@aide/shared/path";
+import { DIFFY_FILE_ICON_SPRITE, DIFFY_PIERRE_ICONS } from "@diffy/shared/fileTreeIcons";
+import { fileIconPathForMimeType } from "@diffy/shared/mediaPreview";
+import { fileBasename } from "@diffy/shared/path";
 
 import type { ContextChipAccentKind } from "~/lib/contextChipAccents";
 
@@ -14,11 +14,11 @@ export interface PierreIconResolution {
   token?: string;
 }
 
-const PIERRE_ICON_SPRITE_ID = "aide-pierre-file-icon-sprite";
+const PIERRE_ICON_SPRITE_ID = "diffy-pierre-file-icon-sprite";
 
-export { AIDE_PIERRE_ICONS };
+export { DIFFY_PIERRE_ICONS };
 
-const icons: FileTreeIcons = AIDE_PIERRE_ICONS;
+const icons: FileTreeIcons = DIFFY_PIERRE_ICONS;
 
 const completeIconResolver = createFileTreeIconResolver(icons);
 
@@ -84,11 +84,11 @@ function resolveFileIcon(pathValue: string) {
 }
 
 const DOCUMENT_CHIP_KINDS: Readonly<Record<string, ContextChipAccentKind>> = {
-  "aide-file-icon-pdf": "doc-pdf",
-  "aide-file-icon-word": "doc-word",
-  "aide-file-icon-spreadsheet": "doc-spreadsheet",
-  "aide-file-icon-slides": "doc-slides",
-  "aide-file-icon-epub": "doc-epub",
+  "diffy-file-icon-pdf": "doc-pdf",
+  "diffy-file-icon-word": "doc-word",
+  "diffy-file-icon-spreadsheet": "doc-spreadsheet",
+  "diffy-file-icon-slides": "doc-slides",
+  "diffy-file-icon-epub": "doc-epub",
 };
 
 export function documentChipKindForFileName(fileName: string) {
@@ -113,6 +113,6 @@ export function ensurePierreIconSprite(
   container.style.height = "0";
   container.style.overflow = "hidden";
   container.style.pointerEvents = "none";
-  container.innerHTML = `${getBuiltInSpriteSheet("complete")}${AIDE_FILE_ICON_SPRITE}`;
+  container.innerHTML = `${getBuiltInSpriteSheet("complete")}${DIFFY_FILE_ICON_SPRITE}`;
   target.body.append(container);
 }

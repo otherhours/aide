@@ -1,7 +1,7 @@
 import type * as AcpSchema from "effect-acp/compat";
-import type { AcpToolCallState } from "@aide/provider-acp/server/runtimeModel";
-import type { AcpAdapterSubagentUpdate } from "@aide/provider-acp/server/adapter";
-import { SKILL_MENTION_PATTERN } from "@aide/shared/composerInlineTokens";
+import type { AcpToolCallState } from "@diffy/provider-acp/server/runtimeModel";
+import type { AcpAdapterSubagentUpdate } from "@diffy/provider-acp/server/adapter";
+import { SKILL_MENTION_PATTERN } from "@diffy/shared/composerInlineTokens";
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -56,7 +56,7 @@ export function extractDevinSubagentUpdate(
   };
 }
 
-// Devin invokes skills as `/name`; aide composers insert `$name`.
+// Devin invokes skills as `/name`; diffy composers insert `$name`.
 export function rewriteDevinSkillMentions(text: string, skillNames: ReadonlySet<string>): string {
   return text.replace(SKILL_MENTION_PATTERN, (match, prefix: string, name: string) =>
     skillNames.has(name) ? `${prefix}/${name}` : match,

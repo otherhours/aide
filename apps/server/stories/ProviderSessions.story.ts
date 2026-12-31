@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { makeProviderFailure } from "@diffy/provider-core/server/failure";
 
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
 

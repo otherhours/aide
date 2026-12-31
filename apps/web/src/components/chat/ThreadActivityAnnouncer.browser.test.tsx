@@ -1,4 +1,4 @@
-import { MessageId, RunId } from "@aide/contracts/baseSchemas";
+import { MessageId, RunId } from "@diffy/contracts/baseSchemas";
 import { type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -84,9 +84,9 @@ describe("ThreadActivityAnnouncer", () => {
 
     expect(heard).toEqual([
       ["Working", ""],
-      ["Working", "aide: Checking the repo"],
-      ["Needs approval", "aide: Checking the repo"],
-      ["Needs approval", "aide: Checking the repo"],
+      ["Working", "diffy: Checking the repo"],
+      ["Needs approval", "diffy: Checking the repo"],
+      ["Needs approval", "diffy: Checking the repo"],
       ["Needs approval", "Running rg"],
     ]);
   });

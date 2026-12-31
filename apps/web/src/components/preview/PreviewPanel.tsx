@@ -1,7 +1,7 @@
 import { useGT } from "gt-react";
-import { AuthPreviewOperateScope } from "@aide/contracts/auth";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
+import { AuthPreviewOperateScope } from "@diffy/contracts/auth";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewAnnotationPayload } from "@diffy/contracts/ipc";
 
 import type { ComposerImageAttachment } from "~/composerDraftStore";
 import { usePreviewAvailable } from "~/browser/previewRuntime";
@@ -39,7 +39,7 @@ export function PreviewPanel({
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
           <p className="max-w-sm text-sm text-muted-foreground">
             {canOperatePreview
-              ? gt`Preview is only available in the aide desktop app.`
+              ? gt`Preview is only available in the diffy desktop app.`
               : gt`Pair this client again with preview access to control browser previews.`}
           </p>
         </div>

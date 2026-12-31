@@ -1,14 +1,14 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { PhoneViewer } from "@aide/client-runtime/device/phone-viewer";
-import type { DeviceAccessorySource, DeviceModelSource } from "@aide/client-runtime/device/model";
-import type { DeviceShapeProfile } from "@aide/client-runtime/device/shape-profile";
-import type { createPhoneInteraction } from "@aide/client-runtime/device/phone-interaction";
-import type { DeviceScreenSize, DeviceStreamClient } from "@aide/client-runtime/device/stream";
+import type { PhoneViewer } from "@diffy/client-runtime/device/phone-viewer";
+import type { DeviceAccessorySource, DeviceModelSource } from "@diffy/client-runtime/device/model";
+import type { DeviceShapeProfile } from "@diffy/client-runtime/device/shape-profile";
+import type { createPhoneInteraction } from "@diffy/client-runtime/device/phone-interaction";
+import type { DeviceScreenSize, DeviceStreamClient } from "@diffy/client-runtime/device/stream";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 import { isPressMove } from "~/lib/pressPointer";
 
-const loadPhoneViewer = () => import("@aide/client-runtime/device/phone-viewer");
+const loadPhoneViewer = () => import("@diffy/client-runtime/device/phone-viewer");
 
 export function DevicePhoneViewport(props: {
   readonly profile: DeviceShapeProfile;
@@ -34,13 +34,13 @@ export function DevicePhoneViewport(props: {
   const accessoryRef = useRef(props.accessory);
   const { source, onFrameListener, client, onInputCancel, onResetReady, onUnavailable } = props;
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- pushes the fold angle into the imperative 3D phone viewer
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- pushes the fold angle into the imperative 3D phone viewer
   useEffect(() => {
     foldAngleRef.current = props.foldAngle;
     viewerRef.current?.setFoldAngle(props.foldAngle);
   }, [props.foldAngle]);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- pushes screen, profile, model and accessory changes into the imperative 3D phone viewer
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- pushes screen, profile, model and accessory changes into the imperative 3D phone viewer
   useEffect(() => {
     screenRef.current = props.screen;
     profileRef.current = props.profile;

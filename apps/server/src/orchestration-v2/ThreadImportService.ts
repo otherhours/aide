@@ -1,16 +1,16 @@
-import { CommandId, EventId, ProjectId, ThreadId, type RunId } from "@aide/contracts/baseSchemas";
+import { CommandId, EventId, ProjectId, ThreadId, type RunId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
   OrchestrationV2LinkOrigin,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   threadMoveMessageId,
   type OrchestratorMcpFailure,
   type OrchestratorMcpThreadImportInput,
   type OrchestratorMcpThreadImportResult,
-} from "@aide/contracts/orchestratorMcp";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/orchestratorMcp";
+import type { ProviderInteractionMode, RuntimeMode } from "@diffy/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -98,7 +98,7 @@ export class ThreadImportService extends Context.Service<
       ThreadImportError | OrchestratorMcpFailure
     >;
   }
->()("aide/orchestration-v2/ThreadImportService") {}
+>()("diffy/orchestration-v2/ThreadImportService") {}
 
 /** The thread an import of `source` creates here, the same on every retry. */
 export const importedThreadId = (

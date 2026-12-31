@@ -21,18 +21,18 @@ import {
   type ServerAuthSessionMethod,
   type AuthWebSocketTicketResult,
   type AuthWebSocketTicketUse,
-} from "@aide/contracts/auth";
+} from "@diffy/contracts/auth";
 import {
   type AuthSessionId,
   type DpopFailureReason as DpopFailureReasonType,
   DpopFailureReason,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import {
   EnvironmentAuthCredentialFailureReason,
   type EnvironmentAuthCredentialFailureReason as EnvironmentAuthCredentialFailureReasonType,
-} from "@aide/contracts/environmentHttp";
-import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
-import { encodeOAuthScope } from "@aide/shared/oauthScope";
+} from "@diffy/contracts/environmentHttp";
+import { isLocalLoopbackHost } from "@diffy/shared/hostClassification";
+import { encodeOAuthScope } from "@diffy/shared/oauthScope";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -114,7 +114,7 @@ export interface McpClientSession {
   readonly sessionId: AuthSessionId;
   readonly label: string;
   readonly access: AuthMcpClientAccess;
-  /** Another aide environment's link, whose work here stays within it. */
+  /** Another diffy environment's link, whose work here stays within it. */
   readonly peerLink: boolean;
   /** When a peer link's session ends unless it is used again; the linking side keeps this. */
   readonly linkExpiresAt?: DateTime.Utc;
@@ -124,7 +124,7 @@ export interface McpClientSession {
 export const clientSessionLabel = (client: AuthClientMetadata | undefined): string =>
   client?.label ??
   ([client?.browser, client?.os].filter((part) => part !== undefined).join(" on ") ||
-    "aide client");
+    "diffy client");
 
 export interface AuthenticatedSession {
   readonly sessionId: AuthSessionId;
@@ -725,7 +725,7 @@ export class EnvironmentAuth extends Context.Service<
       ServerAuthMcpApprovalCodeError | ServerAuthInternalError
     >;
   }
->()("aide/auth/EnvironmentAuth") {}
+>()("diffy/auth/EnvironmentAuth") {}
 
 type BootstrapExchangeResult = {
   readonly response: AuthBrowserSessionResult;

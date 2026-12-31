@@ -1,10 +1,10 @@
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@diffy/provider-core/server/snapshotProbe";
 import type { SendUserTurnOptions } from "@muse-code/sdk";
-import { ModelCapabilities } from "@aide/contracts/model";
-import { ServerProviderModel } from "@aide/contracts/server";
+import { ModelCapabilities } from "@diffy/contracts/model";
+import { ServerProviderModel } from "@diffy/contracts/server";
 import { MuseSettings } from "../settings.ts";
-import { createModelCapabilities, getProviderOptionDescriptors } from "@aide/shared/model";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { createModelCapabilities, getProviderOptionDescriptors } from "@diffy/shared/model";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {

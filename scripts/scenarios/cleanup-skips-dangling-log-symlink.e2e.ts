@@ -3,8 +3,8 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 const decodeSettings = Schema.decodeSync(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
@@ -13,10 +13,10 @@ const decodeSettings = Schema.decodeSync(
 test(
   "Cleanup removes expired rotated logs even with a dangling symlink in the log directory",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("rotated-log-cleanup");
-    const settingsPath = `${AIDE_HOME}/userdata/settings.json`;
-    const logFixture = `${AIDE_HOME}/userdata/logs/00-cleanup-fixture`;
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("rotated-log-cleanup");
+    const settingsPath = `${DIFFY_HOME}/userdata/settings.json`;
+    const logFixture = `${DIFFY_HOME}/userdata/logs/00-cleanup-fixture`;
     const expiredLog = `${logFixture}/server.log.1`;
     const original = await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) => fs.readFileString(settingsPath)),
@@ -31,7 +31,7 @@ test(
           ),
         ),
       );
-      await aide.open("/settings/maintenance");
+      await diffy.open("/settings/maintenance");
       await screen.getByLabel("Delete old rotated logs in days").waitFor();
 
       const deleteNow = screen.getByRole("button", "Delete now", { exact: true });

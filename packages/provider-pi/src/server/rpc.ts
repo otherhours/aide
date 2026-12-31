@@ -11,15 +11,15 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { windowsSystem32Path } from "@aide/shared/windowsSystem";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { windowsSystem32Path } from "@diffy/shared/windowsSystem";
+import { resolveSpawnCommand } from "@diffy/shared/shell";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
-} from "@aide/shared/toolOutput";
+} from "@diffy/shared/toolOutput";
 
-import { signalProcessGroup } from "@aide/provider-core/server/processGroup";
+import { signalProcessGroup } from "@diffy/provider-core/server/processGroup";
 
 const STALE_EXTENSION =
   "A Pi extension used an outdated session. Update or disable the extension and retry.";
@@ -546,7 +546,7 @@ export const makePiRpcConnection = Effect.fnUntraced(function* (options: PiRpcSp
     record: PiRpcRecord,
     timeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
   ): Effect.fn.Return<unknown, PiRpcError | PiRpcTimeoutError> {
-    const id = `aide-${nextRequestId++}`;
+    const id = `diffy-${nextRequestId++}`;
     const deferred = yield* Deferred.make<unknown, PiRpcError>();
     const operation = String(record["type"] ?? "request");
     pendingRequests.set(id, { operation, deferred, stderrLine: stderrDiagnostic.lastLine });

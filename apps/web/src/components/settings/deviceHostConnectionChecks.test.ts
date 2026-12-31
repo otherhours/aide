@@ -1,7 +1,7 @@
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DeviceHostSummary } from "@aide/contracts/device";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DeviceHostSummary } from "@diffy/contracts/device";
 import {
   checkDeviceHostConnections,
   parseDeviceHostDraft,

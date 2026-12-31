@@ -4,8 +4,8 @@ import * as NodePath from "node:path";
 
 import { expect } from "e2e";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { makeState, runPromise, test, WEB } from "./diffy.ts";
 
 const CHOSEN_MODEL = "anthropic/claude-sonnet-4";
 // A supported Pi whose RPC discovery fails, so its catalog falls back to the "default" alias.
@@ -18,10 +18,10 @@ exit 1
 test(
   "A Pi model chosen in Settings is still the one sent while Pi cannot list its models",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
-    const fakePi = NodePath.join(AIDE_HOME, "bin/fake-pi");
-    const settingsPath = NodePath.join(AIDE_HOME, "userdata/settings.json");
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("demo");
+    const fakePi = NodePath.join(DIFFY_HOME, "bin/fake-pi");
+    const settingsPath = NodePath.join(DIFFY_HOME, "userdata/settings.json");
     const originalSettings = await NodeFSP.readFile(settingsPath, "utf8");
     const settings = JSON.parse(originalSettings);
     try {
@@ -34,7 +34,7 @@ test(
       settings.defaultModelSelection = { instanceId: "pi", model: CHOSEN_MODEL };
       await NodeFSP.writeFile(settingsPath, JSON.stringify(settings));
 
-      await aide.open();
+      await diffy.open();
       // The composer shows a Pi model once the settings watcher has enabled Pi.
       await expect(browser.locator("[data-chat-provider-model-picker-label]").first()).toHaveText(
         /sonnet|default/i,
@@ -44,7 +44,7 @@ test(
 
       await screen.getByRole("textbox").fill("Which model is this?");
       await screen.getByRole("textbox").press("Enter");
-      const { cli } = makeState(AIDE_HOME);
+      const { cli } = makeState(DIFFY_HOME);
       await expect
         .poll(
           async () => {

@@ -1,44 +1,44 @@
 #!/bin/sh
-# Installs the aide CLI from a GitHub Release archive. Needs only sh, tar,
+# Installs the diffy CLI from a GitHub Release archive. Needs only sh, tar,
 # sha256sum or shasum, and curl or wget; no Node, npm, or compiler.
 #
-#   curl -fsSL https://github.com/otherhours/aide | sh
+#   curl -fsSL https://github.com/otherhours/diffy | sh
 #
 # Environment:
-#   AIDE_CHANNEL           release train to follow: stable, nightly, or preview
+#   DIFFY_CHANNEL           release train to follow: stable, nightly, or preview
 #                            (default: stable; preview is a maintainers' test train)
-#   AIDE_VERSION           exact version to install (overrides AIDE_CHANNEL)
-#   AIDE_HOME              aide home directory (default: ~/.aide)
-#   AIDE_INSTALL_BIN_DIR   where the `aide` command goes (default: ~/.local/bin)
-#   AIDE_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
+#   DIFFY_VERSION           exact version to install (overrides DIFFY_CHANNEL)
+#   DIFFY_HOME              diffy home directory (default: ~/.diffy)
+#   DIFFY_INSTALL_BIN_DIR   where the `diffy` command goes (default: ~/.local/bin)
+#   DIFFY_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
 #
-# The archive is unpacked into $AIDE_HOME/runtime/versions/<version>, the
-# same layout `aide service install` uses, so the service reuses this download
+# The archive is unpacked into $DIFFY_HOME/runtime/versions/<version>, the
+# same layout `diffy service install` uses, so the service reuses this download
 # instead of fetching the release again.
 set -eu
 
-repo="otherhours/aide"
-base_url="${AIDE_RELEASE_BASE_URL:-https://github.com/${repo}/releases/download}"
-aide_home="${AIDE_HOME:-$HOME/.aide}"
+repo="otherhours/diffy"
+base_url="${DIFFY_RELEASE_BASE_URL:-https://github.com/${repo}/releases/download}"
+diffy_home="${DIFFY_HOME:-$HOME/.diffy}"
 # A quoted value or a service file leaves `~` for us to expand, as the server does.
-case "$aide_home" in "~" | "~/"*) aide_home="$HOME${aide_home#"~"}" ;; esac
-case "$aide_home" in
+case "$diffy_home" in "~" | "~/"*) diffy_home="$HOME${diffy_home#"~"}" ;; esac
+case "$diffy_home" in
   /*) ;;
   *)
     # Preserve cwd's trailing newlines; trim only pwd's newline and the sentinel.
-    aide_cwd="$(pwd -P && printf .)"
-    aide_home="${aide_cwd%??}/$aide_home"
+    diffy_cwd="$(pwd -P && printf .)"
+    diffy_home="${diffy_cwd%??}/$diffy_home"
     ;;
 esac
-bin_dir="${AIDE_INSTALL_BIN_DIR:-$HOME/.local/bin}"
-# Trailing slashes would put `//` in the paths the aide command guard compares.
-while [ "${aide_home%/}" != "$aide_home" ] && [ "$aide_home" != / ]; do aide_home="${aide_home%/}"; done
+bin_dir="${DIFFY_INSTALL_BIN_DIR:-$HOME/.local/bin}"
+# Trailing slashes would put `//` in the paths the diffy command guard compares.
+while [ "${diffy_home%/}" != "$diffy_home" ] && [ "$diffy_home" != / ]; do diffy_home="${diffy_home%/}"; done
 while [ "${bin_dir%/}" != "$bin_dir" ] && [ "$bin_dir" != / ]; do bin_dir="${bin_dir%/}"; done
 # Absolute, so the PATH hint never adds a folder that changes with the working directory.
 case "$bin_dir" in /*) ;; *) bin_dir="$PWD/$bin_dir" ;; esac
 
 fail() {
-  printf '\naide install: %s\n' "$1" >&2
+  printf '\ndiffy install: %s\n' "$1" >&2
   exit 1
 }
 
@@ -57,7 +57,7 @@ step() {
 if "$interactive"; then
   printf '\n%s' "$bold" >&2
   printf '  %s\n' '██████████ ████████ ' >&2
-  printf '  %s\n' '    ███       ▄██▀       aide' >&2
+  printf '  %s\n' '    ███       ▄██▀       diffy' >&2
   printf '  %s%s     %sCLI installer%s\n' '    ███       ████▄ ' "$reset" "$muted" "$reset$bold" >&2
   printf '  %s\n' '    ███    ▄     ███' >&2
   printf '  %s\n' '    ███    ███████▀ ' >&2
@@ -173,7 +173,7 @@ case "$(uname -m)" in
   *) fail "unsupported architecture $(uname -m)" ;;
 esac
 if [ "${platform}-${arch}" = darwin-x64 ]; then
-  fail "there is no aide CLI for Intel Macs. Install the desktop app from https://github.com/otherhours/aide/releases, or run a server from source: https://github.com/${repo}/blob/main/docs/user/install.md#intel-macs"
+  fail "there is no diffy CLI for Intel Macs. Install the desktop app from https://github.com/otherhours/diffy/releases, or run a server from source: https://github.com/${repo}/blob/main/docs/user/install.md#intel-macs"
 fi
 command -v tar >/dev/null 2>&1 || fail "tar is required"
 if command -v sha256sum >/dev/null 2>&1; then
@@ -184,13 +184,13 @@ else
   fail "sha256sum or shasum is required"
 fi
 
-channel="${AIDE_CHANNEL:-stable}"
-version="${AIDE_VERSION:-}"
+channel="${DIFFY_CHANNEL:-stable}"
+version="${DIFFY_VERSION:-}"
 if [ -z "$version" ]; then
   case "$channel" in
     stable) tag_pattern='v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)' ;;
     nightly | preview) tag_pattern="v\([0-9][^\"]*-${channel}\.[0-9]*\.[0-9]*\)" ;;
-    *) fail "AIDE_CHANNEL must be stable, nightly, or preview" ;;
+    *) fail "DIFFY_CHANNEL must be stable, nightly, or preview" ;;
   esac
   # GitHub can return an entire release page on one line. Match fields in API order.
   first_release_version() {
@@ -214,16 +214,16 @@ if [ -z "$version" ]; then
     done
   fi
   rm -f "$tmp_index"
-  [ -n "$version" ] || fail "could not find a ${channel} release; set AIDE_VERSION"
+  [ -n "$version" ] || fail "could not find a ${channel} release; set DIFFY_VERSION"
 fi
 case "$version" in
   *-preview.*)
     printf '%s\n' \
-      "aide ${version} is a preview build." \
+      "diffy ${version} is a preview build." \
       "  Preview builds are cut by maintainers from unreleased branches to exercise the release" \
       "  pipeline. They can be broken, receive no fixes, and are never offered as updates." \
-      "  Set AIDE_CHANNEL=stable (the default) for a supported build." >&2
-    if [ "$channel" != "preview" ] && [ -z "${AIDE_VERSION:-}" ]; then
+      "  Set DIFFY_CHANNEL=stable (the default) for a supported build." >&2
+    if [ "$channel" != "preview" ] && [ -z "${DIFFY_VERSION:-}" ]; then
       fail "refusing a preview build that was not explicitly requested"
     fi
     ;;
@@ -237,31 +237,31 @@ newer_release() (
   [ "$2" -eq "$5" ] || { [ "$2" -gt "$5" ]; exit; }
   [ "$3" -gt "$6" ]
 )
-# An older aide cannot open a database the desktop app's newer build has migrated, so the default
-# run keeps the app's aide command. A chosen version or channel still replaces it.
-if [ -z "${AIDE_VERSION:-}${AIDE_CHANNEL:-}" ] &&
-  [ "$(readlink "${bin_dir}/aide" 2>/dev/null || true)" = "${aide_home}/bin/aide" ]; then
+# An older diffy cannot open a database the desktop app's newer build has migrated, so the default
+# run keeps the app's diffy command. A chosen version or channel still replaces it.
+if [ -z "${DIFFY_VERSION:-}${DIFFY_CHANNEL:-}" ] &&
+  [ "$(readlink "${bin_dir}/diffy" 2>/dev/null || true)" = "${diffy_home}/bin/diffy" ]; then
   # Under `curl | sh` stdin is this script, so the launcher must not read it.
-  desktop_version="$(NO_COLOR=1 "${bin_dir}/aide" --version </dev/null 2>/dev/null | sed -n 's/^aide v\([0-9].*\)$/\1/p')"
+  desktop_version="$(NO_COLOR=1 "${bin_dir}/diffy" --version </dev/null 2>/dev/null | sed -n 's/^diffy v\([0-9].*\)$/\1/p')"
   desktop_release="$(printf '%s\n' "$desktop_version" | sed -n 's/^\([0-9]\{1,\}\.[0-9]\{1,\}\.[0-9]\{1,\}\)\(-.*\)\{0,1\}$/\1/p')"
   # The default channel only finds plain X.Y.Z, which is newer than its own prereleases.
   if [ -n "$desktop_release" ] && newer_release "$desktop_release" "$version"; then
     if "$interactive"; then printf '\r\033[2K' >&2; fi
-    printf '  Kept the aide command from your desktop app: it runs %s, newer than %s.\n  To replace it anyway, set AIDE_CHANNEL=stable and run this again.\n\n' "$desktop_version" "$version" >&2
+    printf '  Kept the diffy command from your desktop app: it runs %s, newer than %s.\n  To replace it anyway, set DIFFY_CHANNEL=stable and run this again.\n\n' "$desktop_version" "$version" >&2
     case ":${PATH}:" in
       *":${bin_dir}:"* | *":${bin_dir}/:"*) ;;
-      *) printf '  %s is not on your PATH yet. Add it in the desktop app under Settings > About > aide command.\n\n' "$bin_dir" ;;
+      *) printf '  %s is not on your PATH yet. Add it in the desktop app under Settings > About > diffy command.\n\n' "$bin_dir" ;;
     esac
     exit 0
   fi
 fi
 
-stem="aide-${version}-${platform}-${arch}"
+stem="diffy-${version}-${platform}-${arch}"
 archive="${stem}.tar.gz"
-versions_dir="${aide_home}/runtime/versions"
+versions_dir="${diffy_home}/runtime/versions"
 target_dir="${versions_dir}/${version}"
 
-if [ -f "${target_dir}/aide" ] && [ -x "${target_dir}/aide" ] &&
+if [ -f "${target_dir}/diffy" ] && [ -x "${target_dir}/diffy" ] &&
   [ -f "${target_dir}/.install-complete" ] && [ "$(cat "${target_dir}/.install-complete")" = "$version" ]; then
   step "Version ${version} is already downloaded."
 else
@@ -273,27 +273,27 @@ else
   trap 'printf "\n" >&2; exit 143' TERM
 
   if "$interactive"; then printf '\r\033[2K' >&2; fi
-  printf '  %sInstalling%s aide %s%s%s\n\n' "$muted" "$reset" "$bold" "$version" "$reset" >&2
+  printf '  %sInstalling%s diffy %s%s%s\n\n' "$muted" "$reset" "$bold" "$version" "$reset" >&2
   step "Downloading..."
   fetch_status=0
   fetch "${base_url}/v${version}/SHA256SUMS" "${staging}/SHA256SUMS" || fetch_status=$?
   if [ "$fetch_status" -eq 44 ]; then
-    fail "aide ${version} has no release archive for ${platform}-${arch}; releases before the self-contained CLI can only be installed with \`npm install -g aide@${version}\`"
+    fail "diffy ${version} has no release archive for ${platform}-${arch}; releases before the self-contained CLI can only be installed with \`npm install -g diffy@${version}\`"
   elif [ "$fetch_status" -ne 0 ]; then
     fail "could not download the release checksums"
   fi
   expected="$(grep " \*\{0,1\}${archive}\$" "${staging}/SHA256SUMS" | cut -d' ' -f1)"
-  [ -n "$expected" ] || fail "aide ${version} has no release archive for ${platform}-${arch}"
+  [ -n "$expected" ] || fail "diffy ${version} has no release archive for ${platform}-${arch}"
   download "${base_url}/v${version}/${archive}" "${staging}/${archive}" || fail "could not download ${archive}"
 
   step "Verifying the download..."
   actual="$(checksum "${staging}/${archive}")"
   [ "$actual" = "$expected" ] || fail "checksum mismatch for ${archive}"
 
-  step "Extracting aide..."
+  step "Extracting diffy..."
   tar -xzf "${staging}/${archive}" -C "$staging" --strip-components=1
   rm -f "${staging}/${archive}" "${staging}/SHA256SUMS"
-  "${staging}/aide" --version >/dev/null || fail "the downloaded executable does not run"
+  "${staging}/diffy" --version >/dev/null || fail "the downloaded executable does not run"
   printf '%s\n' "$version" > "${staging}/.install-complete"
 
   rm -rf "$target_dir"
@@ -303,10 +303,10 @@ else
   trap - EXIT
 fi
 
-step "Setting up the aide command..."
+step "Setting up the diffy command..."
 mkdir -p "$bin_dir"
 # Exec by absolute path: through a symlink, argv0 is the link, and the Cursor SDK looks for its
-# helpers beside it. aide update and aide install write the same script.
+# helpers beside it. diffy update and diffy install write the same script.
 nl='
 '
 launcher_head="#!/bin/sh${nl}exec '"
@@ -328,63 +328,63 @@ script_t3() {
   [ -n "$unquoted" ] && [ "$(launcher_script "$unquoted"; printf x)" = "${contents}x" ] && printf '%s' "$unquoted"
   return 0
 }
-# Replace only this home's own aide launchers: into its versions, or the desktop app's launcher.
+# Replace only this home's own diffy launchers: into its versions, or the desktop app's launcher.
 # Anything else (a user's script, a copied binary) belongs to someone else.
-# Exactly <versions>/<version>/aide ($1 under $2), never another program inside a version.
+# Exactly <versions>/<version>/diffy ($1 under $2), never another program inside a version.
 version_t3() {
   case "$1" in "$2"/*) ;; *) return 1 ;; esac
-  case "${1#"$2"/}" in */*/*) return 1 ;; */aide) return 0 ;; *) return 1 ;; esac
+  case "${1#"$2"/}" in */*/*) return 1 ;; */diffy) return 0 ;; *) return 1 ;; esac
 }
 slot_empty=true
-if [ -e "${bin_dir}/aide" ] || [ -L "${bin_dir}/aide" ]; then
+if [ -e "${bin_dir}/diffy" ] || [ -L "${bin_dir}/diffy" ]; then
   slot_empty=false
   owned=false
   real_versions_dir="$(CDPATH='' cd -P -- "$versions_dir" && pwd)"
-  if [ -L "${bin_dir}/aide" ]; then
-    existing="$(readlink "${bin_dir}/aide" 2>/dev/null || true)"
+  if [ -L "${bin_dir}/diffy" ]; then
+    existing="$(readlink "${bin_dir}/diffy" 2>/dev/null || true)"
     case "$existing" in /*) ;; *) existing="${bin_dir}/${existing}" ;; esac
   else
-    existing="$(script_t3 "${bin_dir}/aide")"
+    existing="$(script_t3 "${bin_dir}/diffy")"
   fi
   if [ -n "$existing" ]; then
-    # Through a symlinked aide home the path names the alias; resolve its folder to compare.
+    # Through a symlinked diffy home the path names the alias; resolve its folder to compare.
     existing_dir="$(CDPATH='' cd -P -- "$(dirname -- "$existing")" 2>/dev/null && pwd || true)"
     # The text alone counts only without . or .. segments (a pruned version leaves a dangling path).
     case "$existing" in
       */./* | */../* | */. | */..) ;;
       *)
         if version_t3 "$existing" "$versions_dir" || version_t3 "$existing" "$real_versions_dir" ||
-          [ "$existing" = "${aide_home}/bin/aide" ]; then owned=true; fi
+          [ "$existing" = "${diffy_home}/bin/diffy" ]; then owned=true; fi
         ;;
     esac
     if [ -n "$existing_dir" ] && version_t3 "${existing_dir}/${existing##*/}" "$real_versions_dir"; then
       owned=true
     fi
   fi
-  "$owned" || fail "another aide is already at ${bin_dir}/aide. Remove it and run this again, or run ${target_dir}/aide directly."
+  "$owned" || fail "another diffy is already at ${bin_dir}/diffy. Remove it and run this again, or run ${target_dir}/diffy directly."
 fi
-launcher_tmp="$(mktemp "${bin_dir}/.aide.XXXXXX")"
+launcher_tmp="$(mktemp "${bin_dir}/.diffy.XXXXXX")"
 trap 'rm -f "$launcher_tmp"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-launcher_script "${target_dir}/aide" > "$launcher_tmp"
+launcher_script "${target_dir}/diffy" > "$launcher_tmp"
 chmod 755 "$launcher_tmp"
 # An empty spot is hard-linked without -f, so a file that appears after the check above is kept.
 if "$slot_empty"; then
-  ln "$launcher_tmp" "${bin_dir}/aide" || fail "could not write ${bin_dir}/aide; something else was created there."
+  ln "$launcher_tmp" "${bin_dir}/diffy" || fail "could not write ${bin_dir}/diffy; something else was created there."
 else
   # Known race, accepted: a file written here after the ownership check above is overwritten.
   # mv replaces a legacy symlink rather than writing through it.
-  mv -f "$launcher_tmp" "${bin_dir}/aide"
+  mv -f "$launcher_tmp" "${bin_dir}/diffy"
 fi
 rm -f "$launcher_tmp"
 trap - EXIT
 # Pruning keeps what this launcher points at; a background service cannot see bin_dir otherwise.
-launcher="$(CDPATH='' cd -P -- "$bin_dir" && pwd)/aide"
-launchers="${aide_home}/runtime/launchers"
+launcher="$(CDPATH='' cd -P -- "$bin_dir" && pwd)/diffy"
+launchers="${diffy_home}/runtime/launchers"
 grep -qxF "$launcher" "$launchers" 2>/dev/null || printf '%s\n' "$launcher" >> "$launchers"
 if "$interactive"; then printf '\r\033[2K' >&2; fi
-printf '  %sInstalled aide %s%s\n\n' "$green" "$version" "$reset" >&2
+printf '  %sInstalled diffy %s%s\n\n' "$green" "$version" "$reset" >&2
 # The folder a shell reads its startup file from: $1 when set and safe to paste, else $2 when
 # unset. A set but unsafe folder prints nothing, since the default would never be read.
 read_from() {
@@ -393,7 +393,7 @@ read_from() {
     /*) case "$1" in *[!A-Za-z0-9_./-]*) ;; *) printf '%s' "$1" ;; esac ;;
   esac
 }
-# A command to paste for zsh, Linux bash, or fish, like `aide install` prints. macOS bash reads only
+# A command to paste for zsh, Linux bash, or fish, like `diffy install` prints. macOS bash reads only
 # one of several startup files, so no single file is safe to change there.
 path_command=
 path_rest="$bin_dir"
@@ -401,7 +401,7 @@ path_prefix=
 case "$bin_dir" in "$HOME"/*) path_rest="${bin_dir#"$HOME"}" path_prefix='$HOME' ;; esac
 case "$path_rest" in *[!A-Za-z0-9_./-]*) path_rest= ;; esac
 if [ -n "$path_rest" ]; then
-  # Last on PATH, so it never shadows another aide.
+  # Last on PATH, so it never shadows another diffy.
   path_line="export PATH=\"\$PATH:${path_prefix}${path_rest}\""
   shell_name="${SHELL:-}"
   case "${shell_name##*/}" in
@@ -417,21 +417,21 @@ if [ -n "$path_rest" ]; then
       [ -z "$config_dir" ] || path_command="mkdir -p ${fish_dir} && printf '\\n%s\\n' 'fish_add_path --append --path ${path_prefix}${path_rest}' >> ${fish_dir}/config.fish" ;;
   esac
 fi
-# A aide earlier on PATH runs instead; the PATH command adds this folder last.
-# A PATH entry with a trailing slash gives `dir//aide`.
-first_t3="$(command -v aide 2>/dev/null | tr -s / || true)"
-case "$first_t3" in "" | "${bin_dir}/aide") first_t3= ;; esac
+# A diffy earlier on PATH runs instead; the PATH command adds this folder last.
+# A PATH entry with a trailing slash gives `dir//diffy`.
+first_t3="$(command -v diffy 2>/dev/null | tr -s / || true)"
+case "$first_t3" in "" | "${bin_dir}/diffy") first_t3= ;; esac
 if [ -n "$first_t3" ]; then
-  shown="$(printf '%sx' "${bin_dir}/aide" | sed "s/'/'\\\\''/g")"
-  printf "  Another aide at %s runs first, so run %s'%s'%s to use this one.\\n\\n" "$first_t3" "$bold" "${shown%x}" "$reset"
+  shown="$(printf '%sx' "${bin_dir}/diffy" | sed "s/'/'\\\\''/g")"
+  printf "  Another diffy at %s runs first, so run %s'%s'%s to use this one.\\n\\n" "$first_t3" "$bold" "${shown%x}" "$reset"
 else
   case ":${PATH}:" in
-    *":${bin_dir}:"* | *":${bin_dir}/:"*) printf '  Run %saide%s to use aide here, or %saide up%s to use it from your other devices.\n\n' "$bold" "$reset" "$bold" "$reset" ;;
+    *":${bin_dir}:"* | *":${bin_dir}/:"*) printf '  Run %sdiffy%s to use diffy here, or %sdiffy up%s to use it from your other devices.\n\n' "$bold" "$reset" "$bold" "$reset" ;;
     *)
       if [ -n "$path_command" ]; then
-        printf '  %s is not on your PATH yet. Add it with:\n\n    %s\n\n  Then open a new terminal and run %saide%s.\n\n' "$bin_dir" "$path_command" "$bold" "$reset"
+        printf '  %s is not on your PATH yet. Add it with:\n\n    %s\n\n  Then open a new terminal and run %sdiffy%s.\n\n' "$bin_dir" "$path_command" "$bold" "$reset"
       else
-        printf '  Add %s to your PATH, then run %saide%s.\n\n' "$bin_dir" "$bold" "$reset"
+        printf '  Add %s to your PATH, then run %sdiffy%s.\n\n' "$bin_dir" "$bold" "$reset"
       fi
       ;;
   esac

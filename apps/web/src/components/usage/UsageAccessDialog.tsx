@@ -1,10 +1,10 @@
-import { resolveProviderInstanceDisplayName } from "@aide/client-runtime/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName } from "@diffy/client-runtime/state/provider-instance-display";
 import {
   saveUsageAccess,
   type UsageAccessPrompt,
   usageAccessPromptKey as promptKey,
   usageAccessReadsLabel,
-} from "@aide/client-runtime/state/usage-access";
+} from "@diffy/client-runtime/state/usage-access";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
@@ -153,7 +153,7 @@ function UsageAccessTitle() {
 }
 
 function UsageAccessIntro() {
-  return <T>aide reads these from each agent, system-wide. Pick which agents to allow.</T>;
+  return <T>diffy reads these from each agent, system-wide. Pick which agents to allow.</T>;
 }
 
 function UsageAccessActions({ choices }: { readonly choices: UsageAccessChoices }) {

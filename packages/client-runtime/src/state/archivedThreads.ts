@@ -1,6 +1,6 @@
-import { EnvironmentId, type ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2ArchivedShellSnapshot } from "@aide/contracts/orchestrationV2";
+import { EnvironmentId, type ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { OrchestrationV2ArchivedShellSnapshot } from "@diffy/contracts/orchestrationV2";
 import * as Arr from "effect/Array";
 import * as Function from "effect/Function";
 import * as Order from "effect/Order";

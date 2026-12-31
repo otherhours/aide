@@ -1,5 +1,5 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ServerProvider } from "@diffy/contracts/server";
 
 import type { EnvironmentThreadShell } from "./models.ts";
 import { isProviderCheckPending } from "./providerInstanceDisplay.ts";

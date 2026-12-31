@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId, ScheduledTaskId } from "@aide/contracts/baseSchemas";
-import type { ScheduledTask } from "@aide/contracts/scheduledTask";
+import { EnvironmentId, ThreadId, ScheduledTaskId } from "@diffy/contracts/baseSchemas";
+import type { ScheduledTask } from "@diffy/contracts/scheduledTask";
 import { expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({ allowed: true, toggle: vi.fn(), run: vi.fn() }));

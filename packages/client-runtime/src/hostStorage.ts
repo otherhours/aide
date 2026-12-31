@@ -1,4 +1,4 @@
-import type { HostDiskSnapshot, HostResourcesSnapshot } from "@aide/contracts/resourceTelemetry";
+import type { HostDiskSnapshot, HostResourcesSnapshot } from "@diffy/contracts/resourceTelemetry";
 
 export const percentOf = (fraction: number) => Math.round(Math.max(0, Math.min(1, fraction)) * 100);
 
@@ -25,13 +25,13 @@ interface DiskUsage {
 interface HostDiskEntry extends DiskUsage {
   readonly mount: string;
   readonly displayName: string;
-  readonly isAideStorage: boolean;
+  readonly isDiffyStorage: boolean;
 }
 
 export interface HostStorageSummary {
   readonly primary: DiskUsage;
-  readonly primarySource: "aide" | "disks";
-  /** All mounted local disks reported by the server, sorted with aide storage first. */
+  readonly primarySource: "diffy" | "disks";
+  /** All mounted local disks reported by the server, sorted with diffy storage first. */
   readonly disks: ReadonlyArray<HostDiskEntry>;
   readonly combined: DiskUsage | null;
 }
@@ -57,7 +57,7 @@ export function summarizeHostStorage(
       usedBytes,
       totalBytes: entry.totalBytes,
       usedPercent: percentUsed(usedBytes, entry.totalBytes),
-      isAideStorage: entry.isAideStorage === true,
+      isDiffyStorage: entry.isDiffyStorage === true,
     });
   }
   const usedAllBytes = Math.max(0, totalAllBytes - freeAllBytes);
@@ -84,7 +84,7 @@ export function summarizeHostStorage(
         totalBytes: diskTotal,
         usedPercent: percentUsed(primaryUsed, diskTotal),
       },
-      primarySource: "aide",
+      primarySource: "diffy",
       disks,
       combined,
     };

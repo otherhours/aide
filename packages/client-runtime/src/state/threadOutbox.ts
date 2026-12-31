@@ -1,6 +1,6 @@
-import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { type ProviderInteractionMode, type RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { type ProviderInteractionMode, type RuntimeMode } from "@diffy/contracts/providerPolicy";
 
 import { isTransportConnectionErrorMessage } from "../errors/transport.ts";
 

@@ -1,4 +1,4 @@
-import { hostFreezeNotice } from "@aide/client-runtime/connection";
+import { hostFreezeNotice } from "@diffy/client-runtime/connection";
 import type { MessageResolver } from "../i18n/messages";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";

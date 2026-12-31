@@ -115,7 +115,7 @@ function createWindow(
     resizable: false,
     show: false,
     skipTaskbar: true,
-    title: "aide Snapshot Animation",
+    title: "diffy Snapshot Animation",
     transparent: true,
     webPreferences: {
       backgroundThrottling: false,
@@ -256,7 +256,7 @@ export class SnapShotTransition {
         }
       }
       if (this.waitForCompositorFrame) {
-        // Renderer frames alone can leave a transparent gap; composite the snapshot before revealing aide.
+        // Renderer frames alone can leave a transparent gap; composite the snapshot before revealing diffy.
         await Promise.all(
           overlays.map(async (overlay) => {
             if (this.active !== active || overlay.window.isDestroyed()) return;

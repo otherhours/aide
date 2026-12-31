@@ -1,7 +1,7 @@
-import type { OrchestrationV2ProviderCapabilities } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { OrchestrationV2ProviderCapabilities } from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { ProviderSetupError } from "@diffy/contracts/providerSetup";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -11,8 +11,8 @@ import * as Scope from "effect/Scope";
 import * as ModelManifest from "../provider/ModelManifest.ts";
 import { brokenRuntimeError } from "../provider/providerCompatibility.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import { ProviderAdapterDriverCreateError } from "@aide/provider-core/server/adapterDriver";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import { ProviderAdapterDriverCreateError } from "@diffy/provider-core/server/adapterDriver";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 
 const isProviderSetupError = Schema.is(ProviderSetupError);
 
@@ -61,7 +61,7 @@ export interface ProviderAdapterRegistryV2Shape {
 export class ProviderAdapterRegistryV2 extends Context.Service<
   ProviderAdapterRegistryV2,
   ProviderAdapterRegistryV2Shape
->()("aide/orchestration-v2/ProviderAdapterRegistry/ProviderAdapterRegistryV2") {}
+>()("diffy/orchestration-v2/ProviderAdapterRegistry/ProviderAdapterRegistryV2") {}
 
 export const layerFromProviderInstanceRegistry: Layer.Layer<
   ProviderAdapterRegistryV2,

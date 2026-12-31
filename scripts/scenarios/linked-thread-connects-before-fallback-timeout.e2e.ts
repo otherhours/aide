@@ -3,9 +3,9 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { environmentId, makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { environmentId, makeState, rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const decodePairing = Schema.decodeEffect(
   Schema.fromJsonString(Schema.Struct({ credential: Schema.String })),
@@ -16,7 +16,7 @@ const linkEnvironments = Effect.fn("scenario.linkEnvironments")(function* (
   secondOrigin: string,
   fallback: string,
 ) {
-  const primary = yield* rpcClient(AIDE_HOME, primaryOrigin);
+  const primary = yield* rpcClient(DIFFY_HOME, primaryOrigin);
   const pairing = yield* makeState(SECOND_HOME).cli(["auth", "pairing", "create", "--json"]);
   const { credential } = yield* decodePairing(pairing.stdout);
   yield* primary["peerLinks.link"]({
@@ -30,8 +30,8 @@ const linkEnvironments = Effect.fn("scenario.linkEnvironments")(function* (
 test(
   "Connect to interact opens the editable thread before a silent fallback times out",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("primary");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("primary");
     const primary = app.baseUrl ?? "";
     const secondServer = startSecondServer(primary);
     try {
@@ -54,7 +54,7 @@ test(
         const fetchActual = globalThis.fetch;
         globalThis.fetch = (input, init) => {
           const url = new URL(input instanceof Request ? input.url : String(input), location.href);
-          if (url.origin !== fallback || url.pathname !== "/.well-known/aide/environment") {
+          if (url.origin !== fallback || url.pathname !== "/.well-known/diffy/environment") {
             // oxlint-disable-next-line effecttsgo/global-fetch -- This interception runs inside the browser.
             return fetchActual(input, init);
           }
@@ -66,7 +66,7 @@ test(
         };
       }, alternate.origin);
 
-      await aide.open(`/linked/${via}/${target}/${thread.threadId}`);
+      await diffy.open(`/linked/${via}/${target}/${thread.threadId}`);
       await screen.getByRole("heading", "Linked handoff").waitFor();
       await screen.getByRole("button", "Connect to interact").tap();
 

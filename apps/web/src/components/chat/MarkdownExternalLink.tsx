@@ -1,8 +1,8 @@
-import { faviconUrlForOrigin } from "@aide/shared/favicon";
+import { faviconUrlForOrigin } from "@diffy/shared/favicon";
 import { GlobeIcon } from "lucide-react";
 import { Children, memo, useState, type ReactNode } from "react";
 
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 
 import { cn } from "../../lib/utils";
 import { sourceControlIcon } from "../../sourceControlPresentation";

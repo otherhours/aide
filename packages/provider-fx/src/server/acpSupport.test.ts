@@ -1,12 +1,12 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import { ProviderAdapterRuntimePolicy } from "@aide/provider-core/server/ProviderAdapter";
+import { ProviderAdapterRuntimePolicy } from "@diffy/provider-core/server/ProviderAdapter";
 
 import {
   applyFxEffortDefault,
@@ -26,7 +26,7 @@ const editRequest = {
 } satisfies EffectAcpSchema.RequestPermissionRequest;
 
 describe("fx permission prompts", () => {
-  // In Auto, fx's own review asks only about what it refused itself; aide
+  // In Auto, fx's own review asks only about what it refused itself; diffy
   // answering those by its Auto policy would approve exactly what fx escalated.
   it("sends every Auto prompt to the user", () => {
     assert.equal(

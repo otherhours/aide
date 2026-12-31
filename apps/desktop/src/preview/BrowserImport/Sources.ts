@@ -1,10 +1,10 @@
 import type {
   BrowserImportSourceId,
   BrowserImportSourceProfile,
-} from "@aide/contracts/browserImport";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+} from "@diffy/contracts/browserImport";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { directoryCandidateNames } from "@diffy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

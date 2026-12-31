@@ -3,17 +3,17 @@ import {
   fetchRemoteSessionState,
   RemoteEnvironmentAuthUndeclaredStatusError,
   type RemoteEnvironmentAuthError,
-} from "@aide/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@aide/client-runtime/environment";
-import { AuthAccessTokenResult, AuthSessionState } from "@aide/contracts/auth";
-import { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
-import { EnvironmentScopeRequiredError } from "@aide/contracts/environmentConnectHttp";
+} from "@diffy/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@diffy/client-runtime/environment";
+import { AuthAccessTokenResult, AuthSessionState } from "@diffy/contracts/auth";
+import { ExecutionEnvironmentDescriptor } from "@diffy/contracts/environment";
+import { EnvironmentScopeRequiredError } from "@diffy/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentInternalError,
   EnvironmentOperationForbiddenError,
   EnvironmentRequestInvalidError,
-} from "@aide/contracts/environmentHttp";
+} from "@diffy/contracts/environmentHttp";
 import {
   DesktopDiscoveredSshHostSchema,
   DesktopSshBearerBootstrapInputSchema,
@@ -24,9 +24,9 @@ import {
   DesktopSshHttpBaseUrlInputSchema,
   DesktopSshPasswordPromptCancelledType,
   DesktopSshPasswordPromptResolutionInputSchema,
-} from "@aide/contracts/ipc";
-import { SshHttpBridgeError } from "@aide/ssh/errors";
-import { resolveLoopbackSshHttpBaseUrl } from "@aide/ssh/tunnel";
+} from "@diffy/contracts/ipc";
+import { SshHttpBridgeError } from "@diffy/ssh/errors";
+import { resolveLoopbackSshHttpBaseUrl } from "@diffy/ssh/tunnel";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Electron from "electron";

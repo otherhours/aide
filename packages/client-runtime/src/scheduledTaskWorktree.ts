@@ -1,6 +1,6 @@
-import { trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
-import type { VcsRef } from "@aide/contracts/git";
-import { refSearchMatcher, sanitizeNewRefName } from "@aide/shared/git";
+import { trimAsciiWhitespace } from "@diffy/contracts/baseSchemas";
+import type { VcsRef } from "@diffy/contracts/git";
+import { refSearchMatcher, sanitizeNewRefName } from "@diffy/shared/git";
 
 /** An empty base is automatic: the project's default branch, else `main` or `master`. */
 export function scheduledTaskWorktreeBaseRef(

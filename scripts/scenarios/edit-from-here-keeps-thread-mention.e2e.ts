@@ -1,15 +1,15 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Edit from here puts a sent message back with its thread mention",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
-    await aide.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
-    const thread = await aide.thread({ project, title: "Review work", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("demo");
+    await diffy.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
+    const thread = await diffy.thread({ project, title: "Review work", messages: ["Start"] });
+    await diffy.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review @Release");

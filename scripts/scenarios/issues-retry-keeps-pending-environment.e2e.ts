@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
-import type { IssueListResult } from "@aide/contracts/issue";
+import type { IssueListResult } from "@diffy/contracts/issue";
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, test, WEB } from "./aide.ts";
+import { makeState, test, WEB } from "./diffy.ts";
 
 test(
   "Retrying a failed environment keeps the Issues refresh already in progress",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
+  async ({ diffy, app, screen, browser }) => {
+    await diffy.project("demo");
     const server = startSecondServer(app.baseUrl ?? "");
     try {
       const { host, token } = await server.ready;
@@ -114,7 +114,7 @@ test(
         };
       }, new URL(host).host);
 
-      await aide.open("/settings/connections");
+      await diffy.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");

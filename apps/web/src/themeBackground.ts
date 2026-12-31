@@ -1,6 +1,6 @@
-import { resolveAssetUrl } from "@aide/client-runtime/state/assets";
-import { executeAtomQuery } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { resolveAssetUrl } from "@diffy/client-runtime/state/assets";
+import { executeAtomQuery } from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { assetEnvironment } from "./state/assets";

@@ -1,6 +1,6 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 
 import { useProjects } from "~/state/entities";
 

@@ -1,4 +1,4 @@
-import type { ProviderInstanceConfig } from "@aide/contracts/providerInstance";
+import type { ProviderInstanceConfig } from "@diffy/contracts/providerInstance";
 
 import { type ArgumentRow, commandArgumentsEqual } from "./argumentRows.ts";
 import {

@@ -1,4 +1,4 @@
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
@@ -12,21 +12,21 @@ export const NO_SANDBOX_SIGNATURE = "No usable sandbox";
 const ROOT_SANDBOX_SIGNATURE = "Running as root without --no-sandbox";
 
 export const sandboxDisabled = (env: Readonly<Record<string, string | undefined>>) =>
-  env.AIDE_SERVER_BROWSER_SANDBOX === "0";
+  env.DIFFY_SERVER_BROWSER_SANDBOX === "0";
 
 /** Set on Ubuntu 23.10+: unprivileged user namespaces need an AppArmor profile. */
 const USERNS_RESTRICTION = "/proc/sys/kernel/apparmor_restrict_unprivileged_userns";
-export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/aide-chrome-headless-shell";
+export const APPARMOR_PROFILE_PATH = "/etc/apparmor.d/diffy-chrome-headless-shell";
 
 /** Match Ubuntu's Chrome profile; unconfined adds nothing beyond userns. */
-export const APPARMOR_PROFILE = `# Written by \`aide browser setup\`: lets aide's headless browser use Chrome's sandbox.
+export const APPARMOR_PROFILE = `# Written by \`diffy browser setup\`: lets diffy's headless browser use Chrome's sandbox.
 abi <abi/4.0>,
 include <tunables/global>
 
-profile aide-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {
+profile diffy-chrome-headless-shell /**/tools/chrome-headless-shell/*/*/chrome-headless-shell flags=(unconfined) {
   userns,
 
-  include if exists <local/aide-chrome-headless-shell>
+  include if exists <local/diffy-chrome-headless-shell>
 }
 `;
 
@@ -56,7 +56,7 @@ export class PreviewBrowserSandboxError extends Schema.TaggedError<PreviewBrowse
   { setupCommand: Schema.String },
 ) {
   override get message(): string {
-    return `This host blocks the sandbox aide's browser runs in (AppArmor on Ubuntu 23.10+). Run \`${this.setupCommand}\` on the host once to allow it, then try again.`;
+    return `This host blocks the sandbox diffy's browser runs in (AppArmor on Ubuntu 23.10+). Run \`${this.setupCommand}\` on the host once to allow it, then try again.`;
   }
 }
 
@@ -65,7 +65,7 @@ export class PreviewBrowserLibrariesError extends Schema.TaggedError<PreviewBrow
   { setupCommand: Schema.String, libraries: Schema.Array(Schema.String) },
 ) {
   override get message(): string {
-    return `This host is missing libraries aide's browser needs (${this.libraries.join(", ")}). Run \`${this.setupCommand}\` on the host to install them, then try again.`;
+    return `This host is missing libraries diffy's browser needs (${this.libraries.join(", ")}). Run \`${this.setupCommand}\` on the host to install them, then try again.`;
   }
 }
 
@@ -75,7 +75,7 @@ export class PreviewBrowserRootError extends Schema.TaggedError<PreviewBrowserRo
   {},
 ) {
   override get message(): string {
-    return "aide server is running as root; Chrome's sandbox cannot start. Run aide as a nonroot user. Otherwise set `AIDE_SERVER_BROWSER_SANDBOX=0` in the aide server's environment and restart the server; this disables Chrome's sandbox. Manual: `AIDE_SERVER_BROWSER_SANDBOX=0 aide serve`. Systemd: add `Environment=AIDE_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service. `aide browser setup` cannot fix root sandboxing.";
+    return "diffy server is running as root; Chrome's sandbox cannot start. Run diffy as a nonroot user. Otherwise set `DIFFY_SERVER_BROWSER_SANDBOX=0` in the diffy server's environment and restart the server; this disables Chrome's sandbox. Manual: `DIFFY_SERVER_BROWSER_SANDBOX=0 diffy serve`. Systemd: add `Environment=DIFFY_SERVER_BROWSER_SANDBOX=0` under `[Service]`, reload systemd, then restart the service. `diffy browser setup` cannot fix root sandboxing.";
   }
 }
 

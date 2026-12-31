@@ -1,10 +1,10 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import type {
   ServerProviderUsageLimits,
   UsageLimitSourceSnapshot,
-} from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@diffy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
 import { describe, expect, it } from "vite-plus/test";
 
 import { poolSources, resolveThreadDetailsLimits } from "./ThreadDetailsUsage.logic";

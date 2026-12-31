@@ -1,17 +1,17 @@
-// Agent steps in a linked environment: the same three operations, as that environment's aide tools.
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+// Agent steps in a linked environment: the same three operations, as that environment's diffy tools.
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   OrchestratorMcpFailure,
   OrchestratorMcpThreadInterruptResult,
   OrchestratorMcpThreadReadResult,
   OrchestratorMcpThreadSendResult,
   OrchestratorMcpThreadWaitResult,
-} from "@aide/contracts/orchestratorMcp";
+} from "@diffy/contracts/orchestratorMcp";
 import {
   fileBasename,
   isWindowsDrivePath,
   normalizeProjectPathForComparison,
-} from "@aide/shared/path";
+} from "@diffy/shared/path";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -35,7 +35,7 @@ import {
 // only ceiling on what it starts there is the access the link was paired with.
 const LIMITS = { runtimeMode: "full-access", interactionMode: "default" } as const;
 
-// remote relay's edge drops a request that is idle for about 100 s, and aide_thread_wait caps at 45 s.
+// remote relay's edge drops a request that is idle for about 100 s, and diffy_thread_wait caps at 45 s.
 const WAIT_PIECE = Duration.seconds(45);
 
 /** The link is gone or the thread is: asking again cannot help. */
@@ -99,10 +99,10 @@ export const make = Effect.gen(function* () {
     const target = normalizeProjectPathForComparison(path);
     let cursor: number | null = 0;
     while (cursor !== null) {
-      const page: typeof ProjectToolkit.tools.aide_project_list.successSchema.Type = yield* call(
+      const page: typeof ProjectToolkit.tools.diffy_project_list.successSchema.Type = yield* call(
         environment,
-        "aide_project_list",
-        ProjectToolkit.tools.aide_project_list.successSchema,
+        "diffy_project_list",
+        ProjectToolkit.tools.diffy_project_list.successSchema,
         { cursor, limit: 100 },
       );
       const found = page.projects.find(
@@ -130,8 +130,8 @@ export const make = Effect.gen(function* () {
       : (path.split("/").findLast((part) => part.length > 0) ?? path);
     const created = yield* call(
       environment,
-      "aide_project_create",
-      ProjectToolkit.tools.aide_project_create.successSchema,
+      "diffy_project_create",
+      ProjectToolkit.tools.diffy_project_create.successSchema,
       { title, workspaceRoot: path },
     ).pipe(Effect.result);
     if (Result.isSuccess(created)) return created.success.id;
@@ -146,7 +146,7 @@ export const make = Effect.gen(function* () {
     let last: OrchestratorMcpThreadReadResult["items"][number] | undefined;
     let cursor: { beforePosition?: number; afterPosition?: number } = {};
     while (true) {
-      const read = yield* call(environment, "aide_thread_read", OrchestratorMcpThreadReadResult, {
+      const read = yield* call(environment, "diffy_thread_read", OrchestratorMcpThreadReadResult, {
         threadId: turn.threadId,
         view: "messages",
         limit: 100,
@@ -176,7 +176,7 @@ export const make = Effect.gen(function* () {
     let text = last.text ?? "";
     let textOffset = last.textTruncated ? (last.nextTextOffset ?? null) : null;
     while (textOffset !== null) {
-      const rest = yield* call(environment, "aide_thread_read", OrchestratorMcpThreadReadResult, {
+      const rest = yield* call(environment, "diffy_thread_read", OrchestratorMcpThreadReadResult, {
         threadId: turn.threadId,
         itemId: last.itemId,
         textOffset,
@@ -204,7 +204,7 @@ export const make = Effect.gen(function* () {
       input.outputSchema === undefined ? {} : { outputSchema: input.outputSchema };
     if (input.thread !== undefined) {
       if (input.launch !== undefined) return yield* launchOnContinue;
-      const sent = yield* call(environment, "aide_thread_send", OrchestratorMcpThreadSendResult, {
+      const sent = yield* call(environment, "diffy_thread_send", OrchestratorMcpThreadSendResult, {
         threadId: input.thread,
         message: input.prompt,
         mode: "queue",
@@ -223,8 +223,8 @@ export const make = Effect.gen(function* () {
       : input.project;
     const launched = yield* call(
       environment,
-      "aide_thread_launch",
-      ProjectToolkit.tools.aide_thread_launch.successSchema,
+      "diffy_thread_launch",
+      ProjectToolkit.tools.diffy_thread_launch.successSchema,
       {
         projectId,
         title: input.title,
@@ -271,7 +271,7 @@ export const make = Effect.gen(function* () {
         const piece = Math.min(left, Duration.toMillis(WAIT_PIECE));
         const waited = yield* call(
           environment,
-          "aide_thread_wait",
+          "diffy_thread_wait",
           OrchestratorMcpThreadWaitResult,
           {
             threadId: turn.threadId,
@@ -285,7 +285,7 @@ export const make = Effect.gen(function* () {
         if (!waited.timedOut) return Option.none<Schema.Json>();
         left -= piece;
         if (left > 0) continue;
-        const read = yield* call(environment, "aide_thread_read", OrchestratorMcpThreadReadResult, {
+        const read = yield* call(environment, "diffy_thread_read", OrchestratorMcpThreadReadResult, {
           threadId: turn.threadId,
           limit: 1,
           runLimit: 1,
@@ -306,7 +306,7 @@ export const make = Effect.gen(function* () {
         : error,
     );
     while (true) {
-      const waited = yield* call(environment, "aide_thread_wait", OrchestratorMcpThreadWaitResult, {
+      const waited = yield* call(environment, "diffy_thread_wait", OrchestratorMcpThreadWaitResult, {
         threadId: turn.threadId,
         runId: turn.turnId,
         timeoutMs: Duration.toMillis(WAIT_PIECE),
@@ -318,7 +318,7 @@ export const make = Effect.gen(function* () {
       // The wait follows restart continuations, so the run it names may be a later one.
       const turnId = waited.runId ?? turn.turnId;
       // The newest activity carries a turn's error, so a failed turn needs no second read.
-      const read = yield* call(environment, "aide_thread_read", OrchestratorMcpThreadReadResult, {
+      const read = yield* call(environment, "diffy_thread_read", OrchestratorMcpThreadReadResult, {
         threadId: turn.threadId,
         view: "activity",
         limit: 10,
@@ -370,7 +370,7 @@ export const make = Effect.gen(function* () {
     runId?: string,
     options?: Parameters<Service["interrupt"]>[1],
   ) => {
-    const tool = "aide_thread_interrupt";
+    const tool = "diffy_thread_interrupt";
     const request = callPeer(environment, tool, OrchestratorMcpThreadInterruptResult, {
       threadId,
       ...(runId === undefined ? {} : { runId }),

@@ -8,21 +8,21 @@ import {
   ProjectId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import {
   GUEST_HISTORY_ROUTE,
   GUEST_ROUTE_PREFIX,
   GUEST_SHARE_PARAM,
   guestSessionCookieName,
-} from "@aide/contracts/guestShare";
-import { GuestStreamEvent } from "@aide/contracts/guestStream";
+} from "@diffy/contracts/guestShare";
+import { GuestStreamEvent } from "@diffy/contracts/guestStream";
 import {
   OrchestrationV2ThreadHistoryPage,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as RelayClient from "@aide/shared/relayClient";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import * as RelayClient from "@diffy/shared/relayClient";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -70,7 +70,7 @@ const adapter = {
 
 const makeLayerGuest = () => {
   const layerDatabase = SqlitePersistence.layerMemory;
-  const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "aide-guest-http-" });
+  const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "diffy-guest-http-" });
   const layerPolicy = ManagedPolicy.layerTest({
     schemaVersion: 1,
     organization: "Test",
@@ -99,7 +99,7 @@ const makeLayerGuest = () => {
         inspectConnector: Effect.succeed({
           pid: 1,
           readyConnections: 1,
-          hostname: "env.aide.test",
+          hostname: "env.diffy.test",
           origin: null,
           protocol: "http2",
           connectedOrConfiguredAt: Effect.succeed(0),

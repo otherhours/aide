@@ -11,7 +11,7 @@ import {
   DESKTOP_FRONTEND_WATCH_PATH,
   desktopViteClient,
   frontendProof,
-} from "@aide/shared/devProxy";
+} from "@diffy/shared/devProxy";
 import { createServer } from "vite-plus";
 import { expect, it, vi } from "vite-plus/test";
 
@@ -24,7 +24,7 @@ it.each([
   "signs $clientPath and streamed assets for the same desktop connection",
   async ({ bundledDev, clientPath }) => {
     await using temp = await NodeFSP.mkdtempDisposable(
-      NodePath.join(NodeOS.tmpdir(), "aide-frontend-"),
+      NodePath.join(NodeOS.tmpdir(), "diffy-frontend-"),
     );
     const root = NodePath.join(temp.path, "web");
     await NodeFSP.mkdir(NodePath.join(root, "public"), { recursive: true });

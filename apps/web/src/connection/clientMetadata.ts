@@ -1,9 +1,9 @@
 import type {
   AuthClientMetadataDeviceType,
   AuthClientPresentationMetadata,
-} from "@aide/contracts/auth";
-import type { ClientOs } from "@aide/contracts/baseSchemas";
-import type { DesktopBridge } from "@aide/contracts/ipc";
+} from "@diffy/contracts/auth";
+import type { ClientOs } from "@diffy/contracts/baseSchemas";
+import type { DesktopBridge } from "@diffy/contracts/ipc";
 
 export interface BrowserIdentity {
   readonly userAgent: string;
@@ -77,8 +77,8 @@ export function clientPresentationMetadata(input: {
 }): AuthClientPresentationMetadata {
   if (input.desktopBridge !== undefined) {
     return {
-      // oxlint-disable-next-line aide/no-untranslated-copy -- client label stored on the server
-      label: "aide Desktop",
+      // oxlint-disable-next-line diffy/no-untranslated-copy -- client label stored on the server
+      label: "diffy Desktop",
       deviceType: "desktop",
       os: clientOsFromElectronPlatform(input.desktopBridge.getClientPlatform()),
       surface: "desktop",
@@ -87,8 +87,8 @@ export function clientPresentationMetadata(input: {
   }
 
   return {
-    // oxlint-disable-next-line aide/no-untranslated-copy -- client label stored on the server
-    label: "aide Web",
+    // oxlint-disable-next-line diffy/no-untranslated-copy -- client label stored on the server
+    label: "diffy Web",
     deviceType: browserDeviceType(input.identity),
     os: browserClientOs(input.identity),
     surface: "web",

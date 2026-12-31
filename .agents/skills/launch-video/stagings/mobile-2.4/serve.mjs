@@ -254,7 +254,7 @@ const linearServer = NodeHttp.createServer((req, res) => {
       ISSUES.find((i) => i.identifier === id || i.id === id || id?.endsWith?.(i.identifier)) ??
       ISSUES[0];
     let data = {};
-    if (op === "AideIssueUpdate") {
+    if (op === "DiffyIssueUpdate") {
       const issue = findIssue(variables.id);
       const input = variables.input ?? {};
       if (input.stateId) {
@@ -279,7 +279,7 @@ const linearServer = NodeHttp.createServer((req, res) => {
       }
       issue.updatedAt = now();
       data = { issueUpdate: { success: true } };
-    } else if (op === "AideCommentCreate") {
+    } else if (op === "DiffyCommentCreate") {
       const input = variables.input ?? {};
       const issue = findIssue(input.issueId);
       issue.comments.nodes.push({
@@ -293,23 +293,23 @@ const linearServer = NodeHttp.createServer((req, res) => {
       });
       issue.updatedAt = now();
       data = { commentCreate: { success: true } };
-    } else if (op === "AideReactionCreate") {
+    } else if (op === "DiffyReactionCreate") {
       data = { reactionCreate: { success: true } };
-    } else if (op === "AideReactionDelete") {
+    } else if (op === "DiffyReactionDelete") {
       data = { reactionDelete: { success: true } };
-    } else if (op === "AideViewer") {
+    } else if (op === "DiffyViewer") {
       data = {
         viewer: USERS.dana,
         organization: { urlKey: "acme" },
         teams: { nodes: [{ id: "team-mug", key: "MUG", name: "Mugshot" }] },
       };
-    } else if (op === "AideIssues") {
+    } else if (op === "DiffyIssues") {
       data = { issues: { nodes: ISSUES, pageInfo: { hasNextPage: false, endCursor: null } } };
-    } else if (op === "AideIssue" || op === "AideIssueReactions") {
+    } else if (op === "DiffyIssue" || op === "DiffyIssueReactions") {
       data = { issue: findIssue(variables.id) };
-    } else if (op === "AideComments") {
+    } else if (op === "DiffyComments") {
       data = { issue: { comments: findIssue(variables.id).comments } };
-    } else if (op === "AideTeam") {
+    } else if (op === "DiffyTeam") {
       data = {
         teams: {
           nodes: [
@@ -441,7 +441,7 @@ const env = await startEnvironment(HOME, {
   host: "127.0.0.1",
   ...(prior ? { port: prior.serverPort } : {}),
   env: {
-    AIDE_LINEAR_API_URL: `http://127.0.0.1:${LINEAR_PORT}/graphql`,
+    DIFFY_LINEAR_API_URL: `http://127.0.0.1:${LINEAR_PORT}/graphql`,
     FAKE_CLAUDE_VARS: VARS,
   },
 });

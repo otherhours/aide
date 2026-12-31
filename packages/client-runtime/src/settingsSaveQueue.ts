@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings, ServerSettingsPatch } from "@aide/contracts/settings";
-import { resolveServerBackgroundActivitySettings } from "@aide/shared/backgroundActivitySettings";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerSettings, ServerSettingsPatch } from "@diffy/contracts/settings";
+import { resolveServerBackgroundActivitySettings } from "@diffy/shared/backgroundActivitySettings";
+import { applyServerSettingsPatch } from "@diffy/shared/serverSettings";
 import * as Equal from "effect/Equal";
 
 const OWN_ECHO_LIMIT = 8;

@@ -7,14 +7,14 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
+} from "@diffy/contracts/baseSchemas";
+import { EnvironmentHttpApi } from "@diffy/contracts/environmentHttp";
 import type {
   OrchestrationV2ThreadDetailSnapshot,
   OrchestrationV2DomainEvent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";

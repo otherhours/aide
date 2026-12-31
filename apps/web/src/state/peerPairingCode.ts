@@ -1,10 +1,10 @@
 import {
   createMcpApprovalCodeCommand,
   createPeerPairingCodeCommand,
-} from "@aide/client-runtime/state/peerPairingCode";
-import { runAtomCommand, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { AuthMcpClientAccess, AuthPairingCredentialResult } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/peerPairingCode";
+import { runAtomCommand, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { AuthMcpClientAccess, AuthPairingCredentialResult } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";

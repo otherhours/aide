@@ -1,4 +1,4 @@
-import { QrCode } from "@aide/shared/qrCode";
+import { QrCode } from "@diffy/shared/qrCode";
 
 const ERROR_CORRECTION_LEVELS = {
   L: QrCode.Ecc.LOW,

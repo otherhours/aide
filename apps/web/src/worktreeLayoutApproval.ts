@@ -1,8 +1,8 @@
-import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
-import { runAtomCommand, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { WorktreeLayoutCommand } from "@aide/contracts/workspaceFolders";
+import { managedCapabilityDenial } from "@diffy/client-runtime/contract-labels";
+import { runAtomCommand, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { WorktreeLayoutCommand } from "@diffy/contracts/workspaceFolders";
 import { getMessages, msg } from "gt-react";
 
 import { appAtomRegistry } from "./rpc/atomRegistry";

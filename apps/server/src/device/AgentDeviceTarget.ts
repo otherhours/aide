@@ -1,5 +1,5 @@
 import { ensureDeviceDirectory } from "./DeviceDirectory.ts";
-import { DeviceOperationError } from "@aide/contracts/device";
+import { DeviceOperationError } from "@diffy/contracts/device";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -46,7 +46,7 @@ export const agentDeviceConfigPath = (
   );
 
 export const agentDeviceSession = (threadId: string, hostId: string, deviceId: string) =>
-  key(JSON.stringify([threadId, hostId, deviceId])).pipe(Effect.map((hash) => `aide-${hash}`));
+  key(JSON.stringify([threadId, hostId, deviceId])).pipe(Effect.map((hash) => `diffy-${hash}`));
 
 export const writeAgentDeviceConfig = Effect.fn("AgentDeviceTarget.writeConfig")(function* (
   stateDir: string,

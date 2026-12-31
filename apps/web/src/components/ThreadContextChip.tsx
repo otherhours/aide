@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { selectProjectGroupingSettings } from "@aide/client-runtime/state/project-grouping";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/models";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ThreadContextRecord } from "@aide/contracts/composerContext";
+import { selectProjectGroupingSettings } from "@diffy/client-runtime/state/project-grouping";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@diffy/client-runtime/state/models";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ThreadContextRecord } from "@diffy/contracts/composerContext";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MessagesSquareIcon } from "lucide-react";
 import { useGT } from "gt-react";

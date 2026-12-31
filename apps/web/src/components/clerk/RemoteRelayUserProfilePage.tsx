@@ -1,10 +1,10 @@
-import { findErrorTraceId, thrownErrorMessage } from "@aide/client-runtime/errors";
+import { findErrorTraceId, thrownErrorMessage } from "@diffy/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { RelayClientEnvironmentRecord } from "@aide/contracts/relay";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { RelayClientEnvironmentRecord } from "@diffy/contracts/relay";
 import { ServerIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useRef, useState } from "react";
@@ -15,7 +15,7 @@ import {
   useManagedRelayHostRequests,
   useManagedTunnelUsage,
 } from "../../cloud/managedRelayState";
-import { relayFailureReason } from "@aide/client-runtime/relay";
+import { relayFailureReason } from "@diffy/client-runtime/relay";
 import { relayEnvironmentDiscovery } from "../../state/relay";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { RemoteRelayHostRequests } from "../cloud/HostRequests";
@@ -299,7 +299,7 @@ export function RemoteRelayUserProfilePage() {
                 </EmptyTitle>
                 <EmptyDescription>
                   <T>
-                    Link an environment from its local Settings to make it available through aide
+                    Link an environment from its local Settings to make it available through diffy
                     Connect.
                   </T>
                 </EmptyDescription>

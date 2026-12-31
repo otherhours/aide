@@ -1,4 +1,4 @@
-import type { McpServerVariable, ResolvedMcpServer } from "@aide/contracts/agentTools";
+import type { McpServerVariable, ResolvedMcpServer } from "@diffy/contracts/agentTools";
 
 // `${NAME}` and `${NAME:-default}` as in Claude Code's .mcp.json, and `${env:NAME}` as in Cursor's.
 export const REFERENCE = /\$\{(?:env:)?([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}/g;

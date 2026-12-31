@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { visibleLinkedThreads } from "@aide/client-runtime/state/threads";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { threadIssueKeysEqual, type IssueDetail, type IssueRef } from "@aide/contracts/issue";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import { visibleLinkedThreads } from "@diffy/client-runtime/state/threads";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { threadIssueKeysEqual, type IssueDetail, type IssueRef } from "@diffy/contracts/issue";
 import { Link2Icon, Link2OffIcon, MessageSquareIcon } from "lucide-react";
 import { useMessages, msg, T, useGT, plural, part } from "gt-react";
 import { useRef, useState } from "react";

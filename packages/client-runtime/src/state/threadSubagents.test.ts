@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { NodeId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
+import { NodeId, RunId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2Subagent,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import {

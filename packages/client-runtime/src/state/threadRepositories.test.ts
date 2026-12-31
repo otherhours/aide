@@ -5,12 +5,12 @@ import {
   NodeId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { VcsStatusResult } from "@aide/contracts/git";
+} from "@diffy/contracts/baseSchemas";
+import type { VcsStatusResult } from "@diffy/contracts/git";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2CheckpointScope,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -74,7 +74,7 @@ function checkpoint(
     parentCheckpointId: null,
     ordinalWithinScope: ordinal,
     appRunOrdinal: null,
-    ref: CheckpointRef.make(`refs/aide/${id}`),
+    ref: CheckpointRef.make(`refs/diffy/${id}`),
     status: "ready",
     files: [],
     capturedAt: now,

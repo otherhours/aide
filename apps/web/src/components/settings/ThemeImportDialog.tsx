@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { copyOfInstalledTheme, MAX_THEME_FILE_BYTES } from "@aide/client-runtime/theme-editor";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { copyOfInstalledTheme, MAX_THEME_FILE_BYTES } from "@diffy/client-runtime/theme-editor";
 import { DownloadIcon, PlusIcon } from "lucide-react";
 import type { ChangeEvent, DragEvent, UIEvent } from "react";
-import { settlePromise } from "@aide/client-runtime/state/runtime";
+import { settlePromise } from "@diffy/client-runtime/state/runtime";
 import { useEffect, useRef, useState } from "react";
 import { formatBytes } from "../../lib/formatBytes";
 import { cn } from "../../lib/utils";
@@ -18,7 +18,7 @@ import {
   pairVsCodeThemes,
   parseThemeImport,
   resolveThemeLabelCollisions,
-} from "@aide/shared/vscodeThemeImport";
+} from "@diffy/shared/vscodeThemeImport";
 import { Alert } from "../ui/alert";
 import { Button } from "../ui/button";
 import { Dialog, DialogHeader, DialogPanel, DialogPopup, DialogTitle } from "../ui/dialog";
@@ -129,7 +129,7 @@ function ThemeJsonEditor({
         onChange={(event) => onChange(event.currentTarget.value)}
         onScroll={syncScroll}
         placeholder={
-          // oxlint-disable-next-line aide/no-untranslated-copy -- example theme JSON
+          // oxlint-disable-next-line diffy/no-untranslated-copy -- example theme JSON
           '{\n  "version": 1,\n  "name": "Rosewood",\n  "appearance": "light",\n  "colors": { ... }\n}'
         }
         spellCheck={false}
@@ -175,7 +175,7 @@ export function ThemeImportDialog({
   // so StrictMode's replayed cleanup, undone by its replayed setup, keeps it alive.
   const { controller } = session;
   const mountedController = useRef<AbortController | null>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- unmounting must abort in-flight Open VSX installs
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- unmounting must abort in-flight Open VSX installs
   useEffect(() => {
     mountedController.current = controller;
     return () => {
@@ -525,7 +525,7 @@ function ThemeImportBody({
                   <T>Theme file</T>
                 </p>
                 <p dir="ltr" className="truncate text-xs text-muted-foreground">
-                  {fileName ?? gt`Drop aide or VS Code .json files`}
+                  {fileName ?? gt`Drop diffy or VS Code .json files`}
                 </p>
               </div>
               {chooseButton()}

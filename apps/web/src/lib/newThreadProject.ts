@@ -1,12 +1,12 @@
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import {
   projectHasReadyProvider,
   resolveNewThreadProject,
-} from "@aide/client-runtime/state/new-thread-project";
-import { selectProjectGroupingSettings } from "@aide/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/state/new-thread-project";
+import { selectProjectGroupingSettings } from "@diffy/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
 
 import { getClientSettings } from "../hooks/useSettings";
 import { appAtomRegistry } from "../rpc/atomRegistry";

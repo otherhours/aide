@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-muse",
+  "name": "@diffy/provider-muse",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,14 +12,14 @@
     "./testing": "./src/testing.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/provider-core": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "@muse-code/sdk": "1.4.6",
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@aide/provider-testing": "workspace:*",
+    "@diffy/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@types/node": "catalog:",

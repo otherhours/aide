@@ -1,5 +1,5 @@
-import type { ServerProviderUsageLimits } from "@aide/contracts/providerUsageLimits";
-import { clampPercent, makeUsageLimits } from "@aide/provider-core/server/usageLimits";
+import type { ServerProviderUsageLimits } from "@diffy/contracts/providerUsageLimits";
+import { clampPercent, makeUsageLimits } from "@diffy/provider-core/server/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 

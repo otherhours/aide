@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 // Java's RTFEditorKit writing "Account<em space>Name<en space>Jean<nonbreaking hyphen>Luc".
 const JDK_RTF = String.raw`{\rtf1\ansi
@@ -13,10 +13,10 @@ Account\emspace Name\enspace Jean\_ Luc\par
 test(
   "An RTF preview keeps the spaces and hyphens written as named control words",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo", { "contacts.rtf": JDK_RTF });
-    const thread = await aide.thread({ project, title: "Review contacts", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("demo", { "contacts.rtf": JDK_RTF });
+    const thread = await diffy.thread({ project, title: "Review contacts", messages: ["Start"] });
+    await diffy.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 
     await browser.keyboard.press("Control+p");

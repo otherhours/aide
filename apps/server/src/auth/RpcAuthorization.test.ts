@@ -11,7 +11,7 @@ import {
   AuthTerminalReadScope,
   AuthTerminalOperateScope,
   mcpClientScopes,
-} from "@aide/contracts/auth";
+} from "@diffy/contracts/auth";
 import {
   EnvironmentId,
   ProjectId,
@@ -20,13 +20,13 @@ import {
   CommandId,
   MessageId,
   RunId,
-} from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind } from "@aide/contracts/issue";
-import { ORCHESTRATION_V2_WS_METHODS } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { WS_METHODS, WsRpcGroup } from "@aide/contracts/rpc";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+} from "@diffy/contracts/baseSchemas";
+import { IssueTrackerKind } from "@diffy/contracts/issue";
+import { ORCHESTRATION_V2_WS_METHODS } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { WS_METHODS, WsRpcGroup } from "@diffy/contracts/rpc";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

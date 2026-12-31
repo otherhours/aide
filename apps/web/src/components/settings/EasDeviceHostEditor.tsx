@@ -1,12 +1,12 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { type M, msg, T, useGT, useMessages, type Msg } from "gt-react";
 import { useId, useRef, useState } from "react";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DeviceEasAccount, EasDeviceHostConfig } from "@aide/contracts/device";
-import { isSecretReference, type SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DeviceEasAccount, EasDeviceHostConfig } from "@diffy/contracts/device";
+import { isSecretReference, type SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
 import { XIcon } from "lucide-react";
 
 import { deviceEasAccountCheck, deviceEnvironment } from "../../state/device";

@@ -1,5 +1,5 @@
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type { QuiescenceTracker } from "@aide/shared/Quiescence";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import type { QuiescenceTracker } from "@diffy/shared/Quiescence";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import type * as Exit from "effect/Exit";

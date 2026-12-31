@@ -10,11 +10,11 @@ import {
   resolveAssetUrl,
   retainShownAssetUrl,
   type ShownAssetUrl,
-} from "@aide/client-runtime/state/assets";
-import type { EnvironmentConnectionPhase } from "@aide/client-runtime/connection";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { AssetResource } from "@aide/contracts/assets";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/assets";
+import type { EnvironmentConnectionPhase } from "@diffy/client-runtime/connection";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import { AssetResource } from "@diffy/contracts/assets";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
@@ -25,7 +25,7 @@ import { environmentPresentations } from "~/state/presentation";
 import { usePreparedConnection } from "~/state/session";
 import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
 
-export { resolveAssetUrl } from "@aide/client-runtime/state/assets";
+export { resolveAssetUrl } from "@diffy/client-runtime/state/assets";
 
 export type AssetUrlState = RuntimeAssetUrlState & { readonly waiting?: boolean };
 

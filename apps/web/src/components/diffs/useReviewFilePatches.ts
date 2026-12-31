@@ -1,8 +1,8 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import type { FileDiffMetadata } from "@pierre/diffs";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ReviewDiffPreviewInput, ReviewDiffPreviewSource } from "@aide/contracts/review";
-import { reviewFileGroupSize, reviewFilePatchQueries } from "@aide/client-runtime/state/review";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ReviewDiffPreviewInput, ReviewDiffPreviewSource } from "@diffy/contracts/review";
+import { reviewFileGroupSize, reviewFilePatchQueries } from "@diffy/client-runtime/state/review";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

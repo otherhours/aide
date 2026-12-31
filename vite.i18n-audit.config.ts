@@ -6,7 +6,7 @@ export default defineConfig({
   lint: {
     ignorePatterns: lintIgnorePatterns,
     categories: { correctness: "off" },
-    jsPlugins: ["./oxlint-plugin-aide/index.ts"],
+    jsPlugins: ["./oxlint-plugin-diffy/index.ts"],
     overrides: [untranslatedCopy],
     options: { typeAware: false, typeCheck: false },
   },

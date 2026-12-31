@@ -1,4 +1,4 @@
-import type { IssueDetail, IssueEvent } from "@aide/contracts/issue";
+import type { IssueDetail, IssueEvent } from "@diffy/contracts/issue";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

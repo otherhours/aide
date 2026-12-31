@@ -1,10 +1,10 @@
-import { draftPromptPreview } from "@aide/client-runtime/composer-editor/inline-context-references";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import { draftPromptPreview } from "@diffy/client-runtime/composer-editor/inline-context-references";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 import { msg } from "gt-react";
 import {
   formatComposerContextReference,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextReferences";
 import type { MessageResolver } from "~/i18n/messages";
 
 export interface TerminalContextSelection {

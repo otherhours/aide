@@ -3,16 +3,16 @@ import {
   PrimaryConnectionTarget,
   RelayConnectionTarget,
   type EnvironmentConnectionPhase,
-} from "@aide/client-runtime/connection";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { KeybindingRule } from "@aide/contracts/keybindings";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@diffy/client-runtime/connection";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { KeybindingRule } from "@diffy/contracts/keybindings";
+import type { ServerConfig } from "@diffy/contracts/server";
 import {
   DEFAULT_KEYBINDINGS,
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,
   extractKeybindingOverrides,
-} from "@aide/shared/keybindings";
+} from "@diffy/shared/keybindings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

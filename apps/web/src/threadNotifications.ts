@@ -1,5 +1,5 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ClientSettings } from "@aide/contracts/settings";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ClientSettings } from "@diffy/contracts/settings";
 import { msg, type Msg } from "gt-react";
 
 import completionUrl from "./assets/notification-completion.mp3";

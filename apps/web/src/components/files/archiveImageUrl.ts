@@ -1,6 +1,6 @@
-import { decodeUndeclaredUtf8Html } from "@aide/client-runtime/file-preview";
-import { filePreviewKind, hostPreviewMimeTypeFromExtension } from "@aide/shared/filePreview";
-import { isSvgAttachment } from "@aide/shared/image";
+import { decodeUndeclaredUtf8Html } from "@diffy/client-runtime/file-preview";
+import { filePreviewKind, hostPreviewMimeTypeFromExtension } from "@diffy/shared/filePreview";
+import { isSvgAttachment } from "@diffy/shared/image";
 import * as Base64 from "effect/encoding/Base64";
 
 /**

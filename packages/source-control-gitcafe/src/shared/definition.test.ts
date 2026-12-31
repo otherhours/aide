@@ -1,4 +1,4 @@
-import { recognizeRemoteWith } from "@aide/source-control-core/shared/definition";
+import { recognizeRemoteWith } from "@diffy/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { canonicalizePullRequestUrl, definition, parsePullRequestUrl } from "./definition.ts";
@@ -85,12 +85,12 @@ describe("GitCafe repository page URLs", () => {
 
   it("reads repository URLs from commits, releases and list pages but not reserved paths", () => {
     for (const [pageUrl, expected] of [
-      ["https://git.cafe/otherhours/aide/commits/main", "https://git.cafe/otherhours/aide"],
-      ["https://git.cafe/otherhours/aide/releases", "https://git.cafe/otherhours/aide"],
-      ["https://git.cafe/otherhours/aide#install", "https://git.cafe/otherhours/aide"],
+      ["https://git.cafe/otherhours/diffy/commits/main", "https://git.cafe/otherhours/diffy"],
+      ["https://git.cafe/otherhours/diffy/releases", "https://git.cafe/otherhours/diffy"],
+      ["https://git.cafe/otherhours/diffy#install", "https://git.cafe/otherhours/diffy"],
       [
-        "https://alice:tok@staging.git.cafe:8443/otherhours/aide/pulls/?state=open#top",
-        "https://alice:tok@staging.git.cafe:8443/otherhours/aide",
+        "https://alice:tok@staging.git.cafe:8443/otherhours/diffy/pulls/?state=open#top",
+        "https://alice:tok@staging.git.cafe:8443/otherhours/diffy",
       ],
     ] as const) {
       expect(repositoryUrl(pageUrl), pageUrl).toBe(expected);

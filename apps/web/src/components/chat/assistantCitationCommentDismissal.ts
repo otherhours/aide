@@ -1,13 +1,13 @@
 import {
   ASSISTANT_CITATION_MAX_COMMENT_LENGTH,
   type AssistantCitation,
-} from "@aide/contracts/assistantCitations";
+} from "@diffy/contracts/assistantCitations";
 import {
   collectAssistantCitations,
   formatAssistantCitationHref,
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@aide/shared/assistantCitations";
+} from "@diffy/shared/assistantCitations";
 
 type AssistantCitationCommentDismissal =
   | { kind: "commit"; comment: string }

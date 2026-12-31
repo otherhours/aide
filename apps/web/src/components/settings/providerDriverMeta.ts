@@ -1,1 +1,1 @@
-export { providerClients } from "@aide/client-runtime/provider-clients";
+export { providerClients } from "@diffy/client-runtime/provider-clients";

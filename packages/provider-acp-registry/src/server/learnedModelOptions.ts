@@ -1,8 +1,8 @@
-import { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { createModelCapabilities } from "@aide/shared/model";
+import { ProviderOptionDescriptor } from "@diffy/contracts/model";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@diffy/contracts/server";
+import type { ServerSettings } from "@diffy/contracts/settings";
+import { createModelCapabilities } from "@diffy/shared/model";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
@@ -13,7 +13,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
 import type { AcpRegistrySettings } from "../settings.ts";
 import type { AcpRegistryLiveConfiguration } from "./probe.ts";
 

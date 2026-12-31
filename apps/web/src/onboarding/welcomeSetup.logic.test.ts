@@ -1,7 +1,7 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderAuthState, ProviderInstallState } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ProviderAuthState, ProviderInstallState } from "@diffy/contracts/providerSetup";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

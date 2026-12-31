@@ -1,19 +1,19 @@
 import { T, useGT, useLocale, useMessages, plural, part } from "gt-react";
 import { useLegendListRef } from "~/hooks/useLegendListRef";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   type ResolvedKeybindingsConfig,
   MODEL_PICKER_JUMP_KEYBINDING_COMMANDS,
-} from "@aide/contracts/keybindings";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
-import type { ProviderInstanceId, ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { resolveSelectableModel } from "@aide/shared/model";
+} from "@diffy/contracts/keybindings";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@diffy/contracts/model";
+import type { ProviderInstanceId, ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { resolveSelectableModel } from "@diffy/shared/model";
 import { useAtomValue } from "@effect/atom-react";
 import {
   formatProviderUpdateRequiredNotice,
   providerUpdateChannelLags,
-} from "@aide/client-runtime/providerUpdateRequiredModels";
-import { groupModelsBySubProvider } from "@aide/client-runtime/providerSubProviders";
+} from "@diffy/client-runtime/providerUpdateRequiredModels";
+import { groupModelsBySubProvider } from "@diffy/client-runtime/providerSubProviders";
 import { useNavigate } from "@tanstack/react-router";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import {
@@ -38,7 +38,7 @@ import {
   parseModelPickerLegacySectionKey,
   parseModelPickerModelKey,
 } from "./modelPickerKeys";
-import { rankModelPickerSearch } from "@aide/client-runtime/model-search";
+import { rankModelPickerSearch } from "@diffy/client-runtime/model-search";
 import {
   Combobox,
   ComboboxEmpty,
@@ -75,7 +75,7 @@ import {
   type ProviderInstanceEntry,
 } from "../../providerInstances";
 import { isPersonalDriverAllowed } from "../../lib/personalAllowlist";
-import { providerModelKey, sortProviderModelItems } from "@aide/client-runtime/model-ordering";
+import { providerModelKey, sortProviderModelItems } from "@diffy/client-runtime/model-ordering";
 import { hasRuntimeModelCatalog } from "../../providerModels";
 
 type ModelPickerItem = {
@@ -339,7 +339,7 @@ function ModelPickerList({
 function WindowKeyDownListener({ onKeyDown }: { onKeyDown: (event: KeyboardEvent) => void }) {
   const view = useOwnerWindow();
   const handleKeyDown = useEffectEvent(onKeyDown);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes a capture-phase window keydown listener for the picker's lifetime
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- subscribes a capture-phase window keydown listener for the picker's lifetime
   useEffect(() => {
     const listener = (event: KeyboardEvent) => handleKeyDown(event);
     view.addEventListener("keydown", listener, true);
@@ -397,7 +397,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
   const modelListRef = useRef<LegendListRef | null>(null);
   const pickerContentRef = useRef<HTMLDivElement>(null);
   const view = useOwnerWindow();
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- publishes this picker's mount to global keydown handlers
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- publishes this picker's mount to global keydown handlers
   useLayoutEffect(
     () => (props.preparing ? undefined : registerModelPickerContent(view.document)),
     [view, props.preparing],

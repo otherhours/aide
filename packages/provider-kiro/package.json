@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-kiro",
+  "name": "@diffy/provider-kiro",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,10 +9,10 @@
     "./testing": "./src/testing.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-acp": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/provider-acp": "workspace:*",
+    "@diffy/provider-core": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ToolActivityIcon } from "@aide/contracts/providerRuntime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ToolActivityIcon } from "@diffy/contracts/providerRuntime";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react";
 import { createContext, type ReactNode, use } from "react";
@@ -39,7 +39,7 @@ export function McpServerIconsProvider({
 }
 
 /**
- * The icon aide found for the MCP server a tool call came from, when aide serves that server.
+ * The icon diffy found for the MCP server a tool call came from, when diffy serves that server.
  * `sourceKey` is the call's `toolSource.key`, such as `mcp:axiom`.
  */
 export function useMcpServerIcon(sourceKey: string | undefined): ToolActivityIcon | undefined {

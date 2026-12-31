@@ -14,18 +14,18 @@ import {
   type SecretRequestItem,
   type SecretRequestReply,
   type SecretRequestSource,
-} from "@aide/client-runtime/secret-request";
+} from "@diffy/client-runtime/secret-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ProjectedTurnItem } from "@aide/contracts/orchestrationV2";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import type { ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/client-runtime/state/runtime";
+import { AuthProvidersManageScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@diffy/contracts/orchestrationV2";
+import type { SecretProviderId } from "@diffy/contracts/secretReference";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
-import { hasFeatureFlag } from "@aide/client-runtime/state/server";
+import { hasFeatureFlag } from "@diffy/client-runtime/state/server";
 import { T, useGT, useMessages } from "gt-react";
 import {
   ArrowUpRightIcon,
@@ -194,7 +194,7 @@ function PendingSecretRequestForm(props: {
     return true;
   });
   const requestKey = `${props.environmentId}\u0000${item.threadId}`;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- register the mounted request as a paste target for this thread
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- register the mounted request as a paste target for this thread
   useEffect(() => {
     const requests = pendingRequests.get(requestKey) ?? new Set<FillSecret>();
     const take = (value: string) => fill(value);

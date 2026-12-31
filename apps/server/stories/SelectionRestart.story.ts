@@ -1,10 +1,10 @@
 import { assert, describe, it } from "@effect/vitest";
-import { TurnItemId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderAdapterProtocolError } from "@aide/provider-core/server/ProviderAdapter";
+import { TurnItemId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { ProviderAdapterProtocolError } from "@diffy/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
-import { checkpointWorkspace } from "@aide/provider-testing/replayWorkspace";
+import { checkpointWorkspace } from "@diffy/provider-testing/replayWorkspace";
 
 describe("Spec: Selection Restart & Account Switches", () => {
   const primaryId = ProviderInstanceId.make("codex_primary");
@@ -294,8 +294,8 @@ describe("Regressions: Selection Restart & Workspace Handoff", () => {
           id: TurnItemId.make(`turn-item:handoff:${mode}:tool`),
           type: "dynamic_tool",
           toolName: exclusive
-            ? "mcp__aide__aide_worktree_handoff"
-            : "aide-code.aide_worktree_handoff",
+            ? "mcp__diffy__diffy_worktree_handoff"
+            : "diffy-code.diffy_worktree_handoff",
           input: { branch: "repro-handoff" },
           output: null,
         } as const;

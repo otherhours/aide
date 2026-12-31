@@ -1,7 +1,7 @@
-import type { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
-import { rewindFileRestore } from "@aide/client-runtime/state/thread-repositories";
+import type { EnvironmentId, MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { OrchestrationV2ThreadProjection } from "@diffy/contracts/orchestrationV2";
+import { rewindFileRestore } from "@diffy/client-runtime/state/thread-repositories";
 import { useAtomValue } from "@effect/atom-react";
 import { T, Var } from "gt-react";
 import * as Atom from "effect/reactivity/Atom";
@@ -22,7 +22,7 @@ import {
 import { Button } from "../ui/button";
 import { Dialog } from "../ui/dialog";
 import { WizardPopup } from "../ui/wizard";
-import { findRevertCheckpoint } from "@aide/client-runtime/state/thread-checkpoints";
+import { findRevertCheckpoint } from "@diffy/client-runtime/state/thread-checkpoints";
 import { useDeviceState } from "../../state/device";
 import { filesystemEnvironment } from "../../state/filesystem";
 import { useEnvironmentQuery } from "../../state/query";

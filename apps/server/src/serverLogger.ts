@@ -1,5 +1,5 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as SharedObservability from "@aide/shared/observability";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as SharedObservability from "@diffy/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

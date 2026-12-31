@@ -8,17 +8,17 @@ const load = (env: Record<string, string>) =>
   OtelEnvironment.load.pipe(Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnv({ env }))));
 
 const SPEC_OFF =
-  "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set AIDE_OTEL_SDK_DISABLED=false to export anyway";
-const AIDE_OFF =
-  "AIDE_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it";
+  "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set DIFFY_OTEL_SDK_DISABLED=false to export anyway";
+const DIFFY_OFF =
+  "DIFFY_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it";
 
 describe("OtelEnvironment", () => {
   it.effect.each([
     { name: "spec true", env: { OTEL_SDK_DISABLED: "true" }, disabled: true, warnings: [SPEC_OFF] },
-    { name: "aide 1", env: { AIDE_OTEL_SDK_DISABLED: "1" }, disabled: true, warnings: [AIDE_OFF] },
+    { name: "diffy 1", env: { DIFFY_OTEL_SDK_DISABLED: "1" }, disabled: true, warnings: [DIFFY_OFF] },
     {
-      name: "aide false overrides spec true",
-      env: { AIDE_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },
+      name: "diffy false overrides spec true",
+      env: { DIFFY_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },
       disabled: false,
       warnings: [],
     },
@@ -83,13 +83,13 @@ describe("OtelEnvironment", () => {
       {
         name: "the kill switch wins outright over a valid endpoint",
         env: {
-          AIDE_OTEL_SDK_DISABLED: "true",
+          DIFFY_OTEL_SDK_DISABLED: "true",
           OTEL_EXPORTER_OTLP_ENDPOINT: "https://collector:4318/base",
         },
         traces: "Unset",
         metrics: "Unset",
         logs: "Unset",
-        warnings: [AIDE_OFF],
+        warnings: [DIFFY_OFF],
       },
       {
         name: "an exporter of none turns off only its signal",
@@ -144,9 +144,9 @@ describe("OtelEnvironment", () => {
   });
 
   describe("resolveSignalEndpoint", () => {
-    const aideExport = {
+    const diffyExport = {
       protocol: "http/json",
-      headers: { "x-key": "aide" },
+      headers: { "x-key": "diffy" },
       exportIntervalMs: 5_000,
     } as const;
     const withLogs = (logs: OtelEnvironment.OtelSignal, disabled = false) => ({
@@ -162,20 +162,20 @@ describe("OtelEnvironment", () => {
     });
     it.each([
       {
-        name: "AIDE_OTLP_*_URL wins over a signal the OTEL variables turned off",
+        name: "DIFFY_OTLP_*_URL wins over a signal the OTEL variables turned off",
         otel: withLogs(OtelEnvironment.OtelSignal.Off()),
-        aideUrl: "http://aide:4318/v1/logs",
+        diffyUrl: "http://diffy:4318/v1/logs",
         expected: {
-          url: "http://aide:4318/v1/logs",
-          export: aideExport,
+          url: "http://diffy:4318/v1/logs",
+          export: diffyExport,
           source: "environment" as const,
-          variable: "AIDE_OTLP_LOGS_URL",
+          variable: "DIFFY_OTLP_LOGS_URL",
         },
       },
       {
         name: "an OTEL endpoint brings its headers and protocol over the fallback",
         otel: withLogs(otelExport),
-        aideUrl: " ",
+        diffyUrl: " ",
         expected: {
           url: "http://otel:4318/v1/logs",
           export: {
@@ -190,36 +190,36 @@ describe("OtelEnvironment", () => {
       {
         name: "a signal the OTEL variables turned off does not fall through",
         otel: withLogs(OtelEnvironment.OtelSignal.Off()),
-        aideUrl: undefined,
+        diffyUrl: undefined,
         expected: undefined,
       },
       {
-        name: "an unset signal takes the first non-blank fallback, without the AIDE_OTLP_HEADERS",
+        name: "an unset signal takes the first non-blank fallback, without the DIFFY_OTLP_HEADERS",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        aideUrl: undefined,
+        diffyUrl: undefined,
         expected: {
           url: "http://settings:4318/v1/logs",
-          export: { ...aideExport, headers: undefined },
+          export: { ...diffyExport, headers: undefined },
           source: "settings" as const,
         },
       },
       {
         name: "a desktop bootstrap URL that differs from the setting wins as the desktop's own",
         otel: withLogs(OtelEnvironment.OtelSignal.Unset()),
-        aideUrl: undefined,
+        diffyUrl: undefined,
         bootstrapUrl: "http://desktop:4318/v1/logs",
         expected: {
           url: "http://desktop:4318/v1/logs",
-          export: aideExport,
+          export: diffyExport,
           source: "bootstrap" as const,
         },
       },
-    ])("$name", ({ otel, aideUrl, bootstrapUrl = "", expected }) => {
+    ])("$name", ({ otel, diffyUrl, bootstrapUrl = "", expected }) => {
       assert.deepStrictEqual(
         OtelEnvironment.resolveSignalEndpoint(
           otel,
           "logs",
-          { url: aideUrl, export: aideExport },
+          { url: diffyUrl, export: diffyExport },
           { bootstrapUrl, settingsUrl: "http://settings:4318/v1/logs" },
         ),
         expected,
@@ -229,41 +229,41 @@ describe("OtelEnvironment", () => {
 });
 
 describe("isRelayTracingEnabled", () => {
-  it("turns off for DO_NOT_TRACK, even when aide telemetry is on", () => {
+  it("turns off for DO_NOT_TRACK, even when diffy telemetry is on", () => {
     assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "1" }));
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled({
         DO_NOT_TRACK: "true",
-        AIDE_TELEMETRY_ENABLED: "1",
+        DIFFY_TELEMETRY_ENABLED: "1",
       }),
     );
     assert.isTrue(
-      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0", AIDE_TELEMETRY_ENABLED: "1" }),
+      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0", DIFFY_TELEMETRY_ENABLED: "1" }),
     );
     assert.isTrue(
-      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "", AIDE_TELEMETRY_ENABLED: "1" }),
+      OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "", DIFFY_TELEMETRY_ENABLED: "1" }),
     );
   });
 
-  it("defaults off and respects the AideCODE SDK override of the standard kill switch", () => {
+  it("defaults off and respects the DiffyCODE SDK override of the standard kill switch", () => {
     assert.isFalse(OtelEnvironment.isRelayTracingEnabled({}));
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "true",
-        AIDE_TELEMETRY_ENABLED: "1",
+        DIFFY_TELEMETRY_ENABLED: "1",
       }),
     );
     assert.isTrue(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "true",
-        AIDE_OTEL_SDK_DISABLED: "false",
-        AIDE_TELEMETRY_ENABLED: "1",
+        DIFFY_OTEL_SDK_DISABLED: "false",
+        DIFFY_TELEMETRY_ENABLED: "1",
       }),
     );
     assert.isFalse(
       OtelEnvironment.isRelayTracingEnabled({
         OTEL_SDK_DISABLED: "false",
-        AIDE_OTEL_SDK_DISABLED: "true",
+        DIFFY_OTEL_SDK_DISABLED: "true",
       }),
     );
   });
@@ -271,8 +271,8 @@ describe("isRelayTracingEnabled", () => {
   it.effect("product opt-out beats SDK enable without disabling user-configured tracing", () =>
     Effect.gen(function* () {
       const env = {
-        AIDE_TELEMETRY_ENABLED: "false",
-        AIDE_OTEL_SDK_DISABLED: "false",
+        DIFFY_TELEMETRY_ENABLED: "false",
+        DIFFY_OTEL_SDK_DISABLED: "false",
         OTEL_SDK_DISABLED: "true",
         OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "https://user.example.test/v1/traces",
       };
@@ -310,38 +310,38 @@ describe("resolveTelemetryStatus", () => {
   });
 
   it("lets an opt-out win over every opt-in", () => {
-    assert.deepStrictEqual(tierOf({ AIDE_TELEMETRY_TIER: "full" }, "full", "Acme"), [
+    assert.deepStrictEqual(tierOf({ DIFFY_TELEMETRY_TIER: "full" }, "full", "Acme"), [
       "off",
       "Acme",
     ]);
-    assert.deepStrictEqual(tierOf({ DO_NOT_TRACK: "1", AIDE_TELEMETRY_TIER: "full" }), [
+    assert.deepStrictEqual(tierOf({ DO_NOT_TRACK: "1", DIFFY_TELEMETRY_TIER: "full" }), [
       "off",
       "DO_NOT_TRACK",
     ]);
     assert.deepStrictEqual(
-      tierOf({ AIDE_TELEMETRY_ENABLED: "false", AIDE_TELEMETRY_TIER: "full" }),
-      ["off", "AIDE_TELEMETRY_ENABLED"],
+      tierOf({ DIFFY_TELEMETRY_ENABLED: "false", DIFFY_TELEMETRY_TIER: "full" }),
+      ["off", "DIFFY_TELEMETRY_ENABLED"],
     );
     assert.deepStrictEqual(tierOf({ CI: "true" }, "full"), ["off", "CI"]);
   });
 
   it("locks to the environment's tier, and reads an unknown tier as off", () => {
-    assert.deepStrictEqual(tierOf({ AIDE_TELEMETRY_TIER: "Full" }, "off"), [
+    assert.deepStrictEqual(tierOf({ DIFFY_TELEMETRY_TIER: "Full" }, "off"), [
       "full",
-      "AIDE_TELEMETRY_TIER",
+      "DIFFY_TELEMETRY_TIER",
     ]);
-    assert.deepStrictEqual(tierOf({ AIDE_TELEMETRY_TIER: "everything" }, "full"), [
+    assert.deepStrictEqual(tierOf({ DIFFY_TELEMETRY_TIER: "everything" }, "full"), [
       "off",
-      "AIDE_TELEMETRY_TIER",
+      "DIFFY_TELEMETRY_TIER",
     ]);
-    // `AIDE_TELEMETRY_ENABLED=true` turns telemetry on at the saved tier, never above it.
-    assert.deepStrictEqual(tierOf({ CI: "true", AIDE_TELEMETRY_ENABLED: "true" }, "off"), [
+    // `DIFFY_TELEMETRY_ENABLED=true` turns telemetry on at the saved tier, never above it.
+    assert.deepStrictEqual(tierOf({ CI: "true", DIFFY_TELEMETRY_ENABLED: "true" }, "off"), [
       "minimal",
-      "AIDE_TELEMETRY_ENABLED",
+      "DIFFY_TELEMETRY_ENABLED",
     ]);
-    assert.deepStrictEqual(tierOf({ AIDE_TELEMETRY_ENABLED: "true" }, "full"), [
+    assert.deepStrictEqual(tierOf({ DIFFY_TELEMETRY_ENABLED: "true" }, "full"), [
       "full",
-      "AIDE_TELEMETRY_ENABLED",
+      "DIFFY_TELEMETRY_ENABLED",
     ]);
   });
 });

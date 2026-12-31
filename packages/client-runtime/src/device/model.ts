@@ -1,4 +1,4 @@
-import type { DevicePlatform } from "@aide/contracts/device";
+import type { DevicePlatform } from "@diffy/contracts/device";
 
 export type DeviceModelId = "iphone-18-pro" | "iphone-18-pro-max" | "ipad-pro-13-m5" | "iphone-duo";
 

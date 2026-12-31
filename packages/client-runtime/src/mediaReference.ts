@@ -1,6 +1,6 @@
-import { isWindowsAbsolutePath } from "@aide/shared/path";
+import { isWindowsAbsolutePath } from "@diffy/shared/path";
 
-import { safeDecodeURIComponent } from "@aide/shared/markdownLinks";
+import { safeDecodeURIComponent } from "@diffy/shared/markdownLinks";
 
 export type MediaReference =
   | {

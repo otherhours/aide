@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthTerminalOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isWildcardHost } from "@aide/shared/hostClassification";
-import { isLoopbackHost } from "@aide/shared/preview";
+import { AuthTerminalOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { isWildcardHost } from "@diffy/shared/hostClassification";
+import { isLoopbackHost } from "@diffy/shared/preview";
 import { msg, useMessages } from "gt-react";
 
 import { isElectron } from "~/env";

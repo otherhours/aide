@@ -1,7 +1,7 @@
-import type { ProviderMentionSkill } from "@aide/client-runtime/providerSkills";
+import type { ProviderMentionSkill } from "@diffy/client-runtime/providerSkills";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
-import type { SideThreadOpenIntent } from "@aide/client-runtime/side-thread";
-import type { ThreadRunSummary } from "@aide/client-runtime/state/models";
+import type { SideThreadOpenIntent } from "@diffy/client-runtime/side-thread";
+import type { ThreadRunSummary } from "@diffy/client-runtime/state/models";
 import {
   type RuntimeRequestId,
   type EnvironmentId,
@@ -10,27 +10,27 @@ import {
   type RunId,
   type TurnItemId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import type { ResponseContextRecord } from "@aide/contracts/composerContext";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import type { ProviderApprovalDecision } from "@aide/contracts/providerPolicy";
-import type { WorktreeSetupSnapshot } from "@aide/contracts/worktreeSetup";
+} from "@diffy/contracts/baseSchemas";
+import type { AssistantCitation } from "@diffy/contracts/assistantCitations";
+import type { ResponseContextRecord } from "@diffy/contracts/composerContext";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
+import type { ProviderApprovalDecision } from "@diffy/contracts/providerPolicy";
+import type { WorktreeSetupSnapshot } from "@diffy/contracts/worktreeSetup";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
-import type { CommandOutputView } from "@aide/client-runtime/state/command-output";
-import type { WorkflowOpening } from "@aide/client-runtime/state/subagentRuntime";
+import type { CommandOutputView } from "@diffy/client-runtime/state/command-output";
+import type { WorkflowOpening } from "@diffy/client-runtime/state/subagentRuntime";
 import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
 import { createContext, type MouseEvent, type ReactNode } from "react";
 import { type LegendListRef } from "@legendapp/list/react";
-import type { CodexArtifactTemplate } from "@aide/shared/codexArtifactTemplates";
+import type { CodexArtifactTemplate } from "@diffy/shared/codexArtifactTemplates";
 import type { PendingApproval } from "../../session-logic";
 import { type ChatFileAttachment } from "../../types";
 import { type ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
 import { type AssistantCitationTarget } from "./AssistantCitationSource";
 import { type MessagesTimelineRow, type WorkGroupScrollAnchor } from "./MessagesTimeline.logic";
-import { type TimestampFormat } from "@aide/contracts/settings";
+import { type TimestampFormat } from "@diffy/contracts/settings";
 import type { TurnItemDetailSource } from "../../state/queries";
 import { type HandoffTimelineRun } from "./V2LifecycleRow";
 

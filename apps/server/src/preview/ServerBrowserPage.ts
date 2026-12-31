@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date, effecttsgo/global-timers -- Playwright callbacks run outside the Effect runtime.
 
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aide/contracts/chatAttachment";
-import type { BrowserRecordingFrameRate } from "@aide/contracts/preview";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@diffy/contracts/chatAttachment";
+import type { BrowserRecordingFrameRate } from "@diffy/contracts/preview";
 import type {
   PreviewAutomationClickInput,
   PreviewAutomationConsoleEntry,
@@ -20,7 +20,7 @@ import type {
   PreviewAutomationTypeInput,
   PreviewAutomationUploadInput,
   PreviewAutomationWaitForInput,
-} from "@aide/contracts/previewAutomation";
+} from "@diffy/contracts/previewAutomation";
 import * as Function from "effect/Function";
 import * as Schema from "effect/Schema";
 import type { CDPSession, ConsoleMessage, Frame, Locator, Page } from "playwright-core";
@@ -431,7 +431,7 @@ const openReaders = async (page: Page, cdp: CDPSession) => {
         ids(frameTree).map(async (frameId) => {
           const world = await session.send("Page.createIsolatedWorld", {
             frameId,
-            worldName: "aide-preview",
+            worldName: "diffy-preview",
           });
           return world.executionContextId;
         }),
@@ -673,7 +673,7 @@ const readPageMetrics = async (cdp: CDPSession) => {
   const { frameTree } = await cdp.send("Page.getFrameTree");
   const { executionContextId } = await cdp.send("Page.createIsolatedWorld", {
     frameId: frameTree.frame.id,
-    worldName: "aide-preview-metrics",
+    worldName: "diffy-preview-metrics",
   });
   let { cssVisualViewport } = await cdp.send("Page.getLayoutMetrics");
   // Desktop zoom applies asynchronously; bracket the CSS metrics to reject a torn read.
@@ -713,7 +713,7 @@ const shrinkImage = async (
   const { frameTree } = await cdp.send("Page.getFrameTree");
   const { executionContextId } = await cdp.send("Page.createIsolatedWorld", {
     frameId: frameTree.frame.id,
-    worldName: "aide-preview-screenshot",
+    worldName: "diffy-preview-screenshot",
   });
   const { result, exceptionDetails } = await cdp.send("Runtime.callFunctionOn", {
     functionDeclaration: SHRINK_IMAGE,
@@ -758,7 +758,7 @@ export const captureViewport = async (
           new ServerBrowserOperationError({
             tag: "PreviewAutomationExecutionError",
             message:
-              "The browser is not producing screenshot frames. For a desktop tab, show or restore the aide window and try again.",
+              "The browser is not producing screenshot frames. For a desktop tab, show or restore the diffy window and try again.",
           }),
         ),
       timeoutMs,
@@ -1025,7 +1025,7 @@ const capture = async (
   const accessibilityTree = masked
     .slice(0, MAX_VISIBLE_TEXT_LENGTH)
     .replace(/\[ref=((?:f\d+)?e\d+)\]/g, (_match, nativeRef: string) => {
-      const ref = `aide-${generation}-${nativeRef}`;
+      const ref = `diffy-${generation}-${nativeRef}`;
       state.refs.set(ref, nativeRef);
       return `[ref=${ref}]`;
     });

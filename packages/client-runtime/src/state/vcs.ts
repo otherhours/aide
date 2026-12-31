@@ -1,13 +1,13 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   VcsListRefsInput,
   VcsListRefsResult,
   VcsRefreshStatusResponse,
   VcsStatusResult,
   VcsStatusSubscriptionInput,
-} from "@aide/contracts/git";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@diffy/contracts/git";
+import { WS_METHODS } from "@diffy/contracts/rpc";
+import type { ServerConfig } from "@diffy/contracts/server";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -534,7 +534,7 @@ export async function readRefExists<E>(
           cwd: target.cwd,
           query: target.name.slice(0, 256),
           includeMatchingRemoteRefs: true,
-          // Only a refresh confirms a ref created outside aide since the last listing.
+          // Only a refresh confirms a ref created outside diffy since the last listing.
           refresh: cursor === undefined,
           ...(cursor === undefined ? {} : { cursor }),
         },

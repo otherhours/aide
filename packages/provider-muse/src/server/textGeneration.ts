@@ -1,14 +1,14 @@
-import { TextGenerationError } from "@aide/contracts/git";
+import { TextGenerationError } from "@diffy/contracts/git";
 import {
   DEFAULT_TEXT_GENERATION_REASONING_EFFORT,
   MUSE_DEFAULT_MODEL,
-} from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerProviderModel } from "@aide/contracts/server";
+} from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ServerProviderModel } from "@diffy/contracts/server";
 import type { MuseSettings } from "../settings.ts";
-import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@aide/shared/git";
-import { getModelSelectionStringOptionValue } from "@aide/shared/model";
-import { extractJsonObject } from "@aide/shared/schemaJson";
+import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@diffy/shared/git";
+import { getModelSelectionStringOptionValue } from "@diffy/shared/model";
+import { extractJsonObject } from "@diffy/shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -22,24 +22,24 @@ import {
 } from "./sdk.ts";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import { isMuseUsageLimitFailure } from "./usageLimits.ts";
-import type { ProviderTextGeneration } from "@aide/provider-core/server/textGeneration";
+import type { ProviderTextGeneration } from "@diffy/provider-core/server/textGeneration";
 import {
   generatedThreadTitle,
   investigationUnsupported,
   timeoutResponse,
   TranscriptionPostProcessingOutput,
-} from "@aide/provider-core/server/textGenerationOperations";
+} from "@diffy/provider-core/server/textGenerationOperations";
 import {
   buildBranchNamePrompt,
   buildCommitMessagePrompt,
   buildPrContentPrompt,
   buildThreadTitlePrompt,
-} from "@aide/provider-core/server/textGenerationPrompts";
+} from "@diffy/provider-core/server/textGenerationPrompts";
 import {
   sanitizeCommitSubject,
   sanitizePrTitle,
   toJsonSchemaObject,
-} from "@aide/provider-core/server/textGenerationUtils";
+} from "@diffy/provider-core/server/textGenerationUtils";
 
 const SessionStarted = Schema.Struct({ session: Schema.Struct({ sessionId: Schema.String }) });
 const ItemNotification = Schema.Struct({
@@ -104,10 +104,10 @@ function museFailureDetail(cause: unknown): string {
   if (error?.quota !== undefined || isMuseUsageLimitFailure(error?.message))
     return "Muse Code usage limit reached. Try again after it resets.";
   if (error?.kind === "authRequired")
-    return "Muse Code is not signed in. Run `muse login` on this aide server host.";
+    return "Muse Code is not signed in. Run `muse login` on this diffy server host.";
   if (error?.kind === "modelError")
     return "Muse Code's model request failed. Try again or choose another Muse model.";
-  return "Muse Code text generation failed. Check Muse login and availability on this aide server host.";
+  return "Muse Code text generation failed. Check Muse login and availability on this diffy server host.";
 }
 
 async function generateMuseText(
@@ -150,7 +150,7 @@ async function generateMuseText(
       await host.connection.command("userInput/cancel", {
         sessionId,
         userInputId: request.userInputId,
-        reason: "aide text generation cannot request user input.",
+        reason: "diffy text generation cannot request user input.",
       });
     }
   };
@@ -199,7 +199,7 @@ async function generateMuseText(
   });
   host.connection.onProtocolError(rejectCompletion);
   host.connection.onServerRequest(async () => {
-    const error = new Error("aide text generation cannot approve interactive requests.");
+    const error = new Error("diffy text generation cannot approve interactive requests.");
     rejectCompletion(error);
     throw error;
   });
@@ -277,7 +277,7 @@ export const makeMuseTextGeneration = Effect.fn("makeMuseTextGeneration")(functi
     );
     const response = yield* Effect.gen(function* () {
       // Metadata requests already include their context and do not need checkout configuration.
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-muse-text-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-muse-text-" });
       const host = yield* Effect.acquireRelease(
         createMuseSdkHostEffect(
           {

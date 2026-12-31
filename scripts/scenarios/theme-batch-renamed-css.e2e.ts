@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Renaming same-named themes during a batch import preserves their CSS",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
-    await aide.open("/settings/appearance");
+  async ({ diffy, app, screen, browser }) => {
+    await diffy.project("demo");
+    await diffy.open("/settings/appearance");
     await screen.getByRole("button", "Add theme", { exact: true }).tap();
 
     await browser.evaluate(() => {

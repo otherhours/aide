@@ -87,7 +87,7 @@ function layerEnvironmentFor(baseDir: string, env: Record<string, string | undef
       Layer.mergeAll(
         NodeServices.layer,
         NodeCrypto.layer,
-        DesktopConfig.layerTest({ AIDE_HOME: baseDir, ...env }),
+        DesktopConfig.layerTest({ DIFFY_HOME: baseDir, ...env }),
       ),
     ),
   );
@@ -101,7 +101,7 @@ function layer(input: {
   readonly desktopSettingsLayer?: Layer.Layer<DesktopAppSettings.DesktopAppSettings>;
   readonly managedPolicyLayer?: Layer.Layer<DesktopManagedPolicy.DesktopManagedPolicy>;
 }) {
-  const env = { AIDE_HOME: input.baseDir, ...input.env };
+  const env = { DIFFY_HOME: input.baseDir, ...input.env };
   const layerEnvironment = layerEnvironmentFor(input.baseDir, env);
   const layerNetwork = Layer.succeed(DesktopNetworkInterfaces.DesktopNetworkInterfaces, {
     read: Effect.succeed(input.networkInterfaces ?? emptyNetworkInterfaces),
@@ -138,7 +138,7 @@ const withHarness = <A, E, R>(
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "aide-desktop-server-exposure-test-",
+      prefix: "diffy-desktop-server-exposure-test-",
     });
     return yield* effect.pipe(
       Effect.provide(

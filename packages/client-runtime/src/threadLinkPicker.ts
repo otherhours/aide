@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { normalizeSearchText } from "@aide/shared/searchRanking";
-import { normalizeThreadSearchQuery } from "@aide/shared/String";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { normalizeSearchText } from "@diffy/shared/searchRanking";
+import { normalizeThreadSearchQuery } from "@diffy/shared/String";
 
 import { threadTitleMatchesQuery } from "./state/threadSearch.ts";
 

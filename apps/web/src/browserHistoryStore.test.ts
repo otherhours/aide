@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   type BrowserProfileId,
   INCOGNITO_BROWSER_PROFILE_ID,
-} from "@aide/contracts/browserProfile";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
+} from "@diffy/contracts/browserProfile";
+import type { PreviewSessionSnapshot } from "@diffy/contracts/preview";
 
 const { readPreparedConnection, entities, settingsHydration } = vi.hoisted(() => ({
   readPreparedConnection: vi.fn<() => { httpBaseUrl: string } | null>(() => null),
@@ -31,7 +31,7 @@ vi.mock("~/state/entities", () => ({
   useThreadWorkspace: () => null,
 }));
 vi.mock("./hooks/useSettings", async () => {
-  const { DEFAULT_CLIENT_SETTINGS } = await import("@aide/contracts/settings");
+  const { DEFAULT_CLIENT_SETTINGS } = await import("@diffy/contracts/settings");
   return {
     getClientSettings: () => DEFAULT_CLIENT_SETTINGS,
     useClientSettings: () => DEFAULT_CLIENT_SETTINGS,

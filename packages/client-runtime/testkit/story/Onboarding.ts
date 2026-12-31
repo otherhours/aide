@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DesktopSshEnvironmentTarget } from "@diffy/contracts/ipc";
 import { expect } from "@effect/vitest";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

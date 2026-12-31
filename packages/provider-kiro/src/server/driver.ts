@@ -1,31 +1,31 @@
-import { TextGenerationError } from "@aide/contracts/git";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { TextGenerationError } from "@diffy/contracts/git";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import { KiroSettings } from "../settings.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import type * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
+} from "@diffy/provider-core/server/driver";
+import { ProviderDriverError } from "@diffy/provider-core/server/errors";
+import { mergeProviderInstanceEnvironment } from "@diffy/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import { withInstanceIdentity } from "@diffy/provider-core/server/instanceIdentity";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@diffy/provider-core/server/maintenanceResolver";
+import { makeManagedServerProvider } from "@diffy/provider-core/server/managedProvider";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@aide/provider-core/server/textGeneration";
-import { makeLazyProviderAdapter } from "@aide/provider-core/server/lazyAdapter";
-import { acpSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+} from "@diffy/provider-core/server/snapshotSettings";
+import type { ProviderTextGeneration } from "@diffy/provider-core/server/textGeneration";
+import { makeLazyProviderAdapter } from "@diffy/provider-core/server/lazyAdapter";
+import { acpSelectionTransition } from "@diffy/provider-core/server/selectionTransition";
 import type { KiroAdapterDriverEnv } from "./adapter.ts";
 import { KiroProviderCapabilities } from "./constants.ts";
 import {
@@ -37,7 +37,7 @@ import {
 const DRIVER_KIND = ProviderDriverKind.make("kiro");
 const decodeKiroSettings = Schema.decodeSync(KiroSettings);
 // Kiro updates itself in the background (`kiro-cli update` reports only), so
-// aide offers no one-click update.
+// diffy offers no one-click update.
 const MAINTENANCE = makeManualOnlyProviderMaintenanceCapabilities({
   provider: DRIVER_KIND,
   packageName: null,

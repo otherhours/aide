@@ -2,15 +2,15 @@
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "A late branch checkout leaves the draft in the workspace chosen while it was pending",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const settings = { "aide.json": JSON.stringify({ defaultThreadEnvMode: "local" }) };
-    const project = await aide.project("demo", settings);
-    await aide.project("other-project", settings);
+  async ({ diffy, app, browser, screen }) => {
+    const settings = { "diffy.json": JSON.stringify({ defaultThreadEnvMode: "local" }) };
+    const project = await diffy.project("demo", settings);
+    await diffy.project("other-project", settings);
     const cases = [
       { branch: "return", roundTrip: true },
       { branch: "workspace", roundTrip: false },
@@ -73,7 +73,7 @@ test(
       } as typeof WebSocket.prototype.addEventListener;
     });
 
-    await aide.open("/");
+    await diffy.open("/");
     const projectPicker = browser.locator("[data-draft-project-trigger]");
     await projectPicker.waitFor();
     const branchPicker = browser

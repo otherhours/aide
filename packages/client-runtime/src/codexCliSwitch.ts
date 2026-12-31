@@ -1,9 +1,9 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type { ProviderInstanceConfig, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { usesChatGptSharing } from "@aide/shared/usageLimits";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@diffy/contracts/managedPolicy";
+import type { ProviderInstanceConfig, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@diffy/contracts/server";
+import type { ServerSettings } from "@diffy/contracts/settings";
+import { usesChatGptSharing } from "@diffy/shared/usageLimits";
 import * as Schema from "effect/Schema";
 
 import {
@@ -13,7 +13,7 @@ import {
 } from "./providerInstanceSettings.ts";
 
 /**
- * Moving a Codex instance from its ChatGPT connection, where aide runs its own Codex, to the
+ * Moving a Codex instance from its ChatGPT connection, where diffy runs its own Codex, to the
  * Codex CLI and that CLI's sign-in, and back.
  */
 

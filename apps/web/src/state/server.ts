@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type {
   EnvironmentTheme,
   ServerConfig,
@@ -6,17 +6,17 @@ import type {
   ServerLifecycleLegacyThreadMigrationPayload,
   ServerLifecycleWelcomePayload,
   ServerProvider,
-} from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@diffy/contracts/settings";
 import {
   AVAILABLE_CONNECTION_STATE,
   presentConnectionState,
   type EnvironmentPresentation,
-} from "@aide/client-runtime/connection";
-import { createServerEnvironmentAtoms } from "@aide/client-runtime/state/server";
-import { createOutdatedServerUpdateCommand } from "@aide/client-runtime/state/outdatedServerUpdate";
-import { createEnvironmentServerConfigsAtom } from "@aide/client-runtime/state/shell";
-import { mergeWithDefaultKeybindings } from "@aide/shared/keybindings";
+} from "@diffy/client-runtime/connection";
+import { createServerEnvironmentAtoms } from "@diffy/client-runtime/state/server";
+import { createOutdatedServerUpdateCommand } from "@diffy/client-runtime/state/outdatedServerUpdate";
+import { createEnvironmentServerConfigsAtom } from "@diffy/client-runtime/state/shell";
+import { mergeWithDefaultKeybindings } from "@diffy/shared/keybindings";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -31,7 +31,7 @@ import { reuseProvidersIgnoringCheckedAt } from "./serverProviders.logic";
 import {
   type ProviderUpdateCandidate,
   uncheckedProviderNames,
-} from "@aide/client-runtime/provider-update-all";
+} from "@diffy/client-runtime/provider-update-all";
 import { reuseProviderUpdateCandidates } from "../components/ProviderUpdateLaunchNotification.logic";
 
 export const serverEnvironment = createServerEnvironmentAtoms(connectionAtomRuntime, {
@@ -306,7 +306,7 @@ const environmentUncheckedProvidersAtom = Atom.family((environmentId: Environmen
   ).pipe(Atom.withLabel(`web-unchecked-providers:${environmentId}`)),
 );
 
-/** Providers aide could update, by environment, whose latest version it could not look up. */
+/** Providers diffy could update, by environment, whose latest version it could not look up. */
 export const uncheckedProvidersByEnvironmentAtom = Atom.make((get) => {
   const next = new Map<EnvironmentId, string>();
   for (const environmentId of get(environmentCatalog.catalogValueAtom).entries.keys()) {

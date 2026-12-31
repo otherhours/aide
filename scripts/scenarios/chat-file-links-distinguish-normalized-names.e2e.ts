@@ -1,25 +1,25 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Chat file links distinguish filenames with the same displayed spelling",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo", {
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("demo", {
       "draft/Café.md": "Draft coffee notes",
       "published/Cafe\u0301.md": "Published coffee notes",
     });
-    await aide.open();
+    await diffy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).first().waitFor();
-    const thread = await aide.thread({
+    const thread = await diffy.thread({
       project,
       title: "Coffee notes",
       messages: [
         "Compare [Café.md](./draft/Caf%C3%A9.md) with [Cafe\u0301.md](./published/Cafe%CC%81.md).",
       ],
     });
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", /^Agent Compare/).tap();
 
     const files = screen.getByRole("link", /^Café\.md/);

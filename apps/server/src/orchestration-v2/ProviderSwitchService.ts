@@ -1,7 +1,7 @@
-import { ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ModelSelection } from "@aide/contracts/modelSelection";
-import { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
-import { modelSelectionsEqual } from "@aide/shared/model";
+import { ProviderSessionId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ModelSelection } from "@diffy/contracts/modelSelection";
+import { OrchestrationV2ThreadProjection } from "@diffy/contracts/orchestrationV2";
+import { modelSelectionsEqual } from "@diffy/shared/model";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -43,7 +43,7 @@ export interface ProviderSwitchServiceV2Shape {
 export class ProviderSwitchServiceV2 extends Context.Service<
   ProviderSwitchServiceV2,
   ProviderSwitchServiceV2Shape
->()("aide/orchestration-v2/ProviderSwitchService/ProviderSwitchServiceV2") {}
+>()("diffy/orchestration-v2/ProviderSwitchService/ProviderSwitchServiceV2") {}
 
 const isLiveProviderSession = (
   session: OrchestrationV2ThreadProjection["providerSessions"][number],

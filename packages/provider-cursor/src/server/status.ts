@@ -1,9 +1,9 @@
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@diffy/provider-core/server/snapshotProbe";
 import type { SDKModel, SDKUser } from "@cursor/sdk";
-import type { ModelCapabilities, ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { ServerProviderAuth, ServerProviderModel } from "@aide/contracts/server";
+import type { ModelCapabilities, ProviderOptionDescriptor } from "@diffy/contracts/model";
+import type { ServerProviderAuth, ServerProviderModel } from "@diffy/contracts/server";
 import type { CursorSettings } from "../settings.ts";
-import { createModelCapabilities } from "@aide/shared/model";
+import { createModelCapabilities } from "@diffy/shared/model";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -17,7 +17,7 @@ import {
   COMPACT_SLASH_COMMAND,
   providerModelsFromSettings,
   type ServerProviderDraft,
-} from "@aide/provider-core/server/snapshotProbe";
+} from "@diffy/provider-core/server/snapshotProbe";
 import * as CursorSdkCatalog from "./CursorSdkCatalog.ts";
 import packageJson from "../../package.json" with { type: "json" };
 
@@ -50,7 +50,7 @@ export const buildInitialCursorProviderSnapshot = Effect.fn(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Grok Build is disabled in aide settings.",
+        message: "Grok Build is disabled in diffy settings.",
       },
     });
   }
@@ -219,7 +219,7 @@ export const checkCursorProviderStatus = Effect.fn("checkCursorProviderStatus")(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Grok Build is disabled in aide settings.",
+        message: "Grok Build is disabled in diffy settings.",
       },
     });
   }
@@ -270,8 +270,8 @@ export const checkCursorProviderStatus = Effect.fn("checkCursorProviderStatus")(
     } else if (failure.planRequired) {
       message =
         authenticationType === "browser"
-          ? "Grok Build needs a paid plan to run in aide. Upgrade this account or sign in with a different one."
-          : "Grok Build needs a paid plan to run in aide. Upgrade the account that owns CURSOR_API_KEY or use a key from a paid account.";
+          ? "Grok Build needs a paid plan to run in diffy. Upgrade this account or sign in with a different one."
+          : "Grok Build needs a paid plan to run in diffy. Upgrade the account that owns CURSOR_API_KEY or use a key from a paid account.";
     }
     return buildServerProvider({
       presentation: CURSOR_PRESENTATION,

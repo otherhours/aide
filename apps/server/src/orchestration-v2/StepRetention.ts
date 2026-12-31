@@ -1,5 +1,5 @@
-import { OrchestrationV2TurnItemJson } from "@aide/contracts/orchestrationV2";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import { OrchestrationV2TurnItemJson } from "@diffy/contracts/orchestrationV2";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

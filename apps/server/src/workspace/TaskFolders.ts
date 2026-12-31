@@ -1,24 +1,24 @@
-import { type ProjectId, type ThreadId, trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
+import { type ProjectId, type ThreadId, trimAsciiWhitespace } from "@diffy/contracts/baseSchemas";
 import {
   GitCommandError,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
-} from "@aide/contracts/git";
+} from "@diffy/contracts/git";
 import {
   managedPolicyDeniedMessage,
   managedRuntimeModeDenial,
-} from "@aide/contracts/managedPolicy";
+} from "@diffy/contracts/managedPolicy";
 import {
   linkOriginIsFenced,
   type OrchestrationV2LinkOrigin,
-} from "@aide/contracts/orchestrationV2";
-import type { ProjectTrackedFolder } from "@aide/contracts/project";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProjectTrackedFolder } from "@diffy/contracts/project";
 import {
   isRuntimeModeAbove,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@aide/contracts/providerPolicy";
-import { AIDE_PROJECT_FILE_NAME } from "@aide/contracts/aideProjectFile";
+} from "@diffy/contracts/providerPolicy";
+import { DIFFY_PROJECT_FILE_NAME } from "@diffy/contracts/diffyProjectFile";
 import {
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   TaskFolderError,
@@ -26,18 +26,18 @@ import {
   type TaskFolderRepository,
   type WorkspaceLayoutCommandsResult,
   type WorktreeLayoutCommandKind,
-} from "@aide/contracts/workspaceFolders";
-import { isNetworkPath, isSameOrInsideProjectPath, isWslSharePath } from "@aide/shared/path";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@diffy/contracts/workspaceFolders";
+import { isNetworkPath, isSameOrInsideProjectPath, isWslSharePath } from "@diffy/shared/path";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
 import {
   flattenTemporaryWorktreeBranchName,
   isTemporaryWorktreeBranch,
   resolveBranchNameSuffix,
-} from "@aide/shared/git";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { windowsSystem32Path } from "@aide/shared/windowsSystem";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { parseAideProjectFile } from "@aide/shared/aideProjectFile";
+} from "@diffy/shared/git";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { windowsSystem32Path } from "@diffy/shared/windowsSystem";
+import * as KeyedLock from "@diffy/shared/KeyedLock";
+import { parseDiffyProjectFile } from "@diffy/shared/diffyProjectFile";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -289,12 +289,12 @@ export class TaskFolders extends Context.Service<
       readonly branch: string;
       readonly recreate: (checkout: TaskFolderCheckout) => Effect.Effect<void, E>;
     }) => Effect.Effect<void, TaskFolderError | TaskFolderCheckoutBlockedError | E>;
-    /** The project's layout commands as its `aide.json` holds them now, and whether each is approved. */
+    /** The project's layout commands as its `diffy.json` holds them now, and whether each is approved. */
     readonly layoutCommands: (
       projectId: ProjectId,
     ) => Effect.Effect<WorkspaceLayoutCommandsResult, TaskFolderError>;
   }
->()("aide/workspace/TaskFolders") {}
+>()("diffy/workspace/TaskFolders") {}
 
 const isTaskFolderError = Schema.is(TaskFolderError);
 
@@ -326,7 +326,7 @@ export type ProjectCommands = "permitted" | "request-not-permitted" | "agent-bel
 export type ProjectCommandsNow = ProjectCommands | Effect.Effect<ProjectCommands>;
 
 /**
- * A layout command is the project owner's own code. A link paired below full access grants aide's
+ * A layout command is the project owner's own code. A link paired below full access grants diffy's
  * tools only (see `mcp/linkOrigin.ts`), so work it started never runs one.
  */
 export const projectCommandsForLink = (
@@ -358,7 +358,7 @@ export const projectCommandsForAgent = (
 };
 
 /** Only `layoutCommand` makes one, so nothing runs that was not checked there. */
-const cleared: unique symbol = Symbol("aide/workspace/TaskFolders/cleared");
+const cleared: unique symbol = Symbol("diffy/workspace/TaskFolders/cleared");
 interface ClearedLayoutCommand {
   readonly [cleared]: true;
   readonly text: string;
@@ -369,7 +369,7 @@ interface ClearedLayoutCommand {
 }
 
 const layoutRefusedDetail = (refusal: string) =>
-  `This project lays out its worktrees with its own command (worktreeLayout in ${AIDE_PROJECT_FILE_NAME}), ${refusal}`;
+  `This project lays out its worktrees with its own command (worktreeLayout in ${DIFFY_PROJECT_FILE_NAME}), ${refusal}`;
 
 /**
  * The bindings whose path is `worktreePath` or inside it, as written or once both sides are
@@ -527,10 +527,10 @@ const make = Effect.gen(function* () {
     (cause: unknown): TaskFolderError =>
       new TaskFolderError({ operation, detail: `${prefix}: ${failureDetail(cause)}`, cause });
 
-  // A project that lays its own thread folder out says so in its `aide.json`.
+  // A project that lays its own thread folder out says so in its `diffy.json`.
   const projectFile = (projectRoot: string) =>
-    fileSystem.readFileString(path.join(projectRoot, AIDE_PROJECT_FILE_NAME)).pipe(
-      Effect.map(parseAideProjectFile),
+    fileSystem.readFileString(path.join(projectRoot, DIFFY_PROJECT_FILE_NAME)).pipe(
+      Effect.map(parseDiffyProjectFile),
       Effect.orElseSucceed(() => null),
     );
   const worktreeLayout = (projectRoot: string) =>
@@ -634,12 +634,12 @@ const make = Effect.gen(function* () {
               ...hostEnvironment,
               // A `GIT_DIR` the server inherited would point the command's Git at another repository.
               ...VcsProcess.unsetInheritedRepositoryEnv(hostEnvironment, hostPlatform),
-              AIDE_PROJECT_ROOT: taskFolder.projectRoot,
-              AIDE_WORKTREE_ROOT: taskFolder.root,
-              AIDE_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
-              AIDE_WORKTREE_BRANCH: branch,
-              AIDE_WORKTREE_BASE: baseBranch ?? "",
-              AIDE_WORKTREE_REPOSITORIES: repositories.join("\n"),
+              DIFFY_PROJECT_ROOT: taskFolder.projectRoot,
+              DIFFY_WORKTREE_ROOT: taskFolder.root,
+              DIFFY_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
+              DIFFY_WORKTREE_BRANCH: branch,
+              DIFFY_WORKTREE_BASE: baseBranch ?? "",
+              DIFFY_WORKTREE_REPOSITORIES: repositories.join("\n"),
             },
             timeoutMs: LAYOUT_COMMAND_TIMEOUT_MS,
           })

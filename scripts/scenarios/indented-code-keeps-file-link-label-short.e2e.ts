@@ -1,23 +1,23 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Indented code does not qualify the label of a live file link",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("file links", {
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("file links", {
       "src/a/index.ts": "export const a = 1;\n",
       "src/b/index.ts": "export const b = 2;\n",
     });
-    const thread = await aide.thread({
+    const thread = await diffy.thread({
       project,
       title: "Module entry points",
       messages: [
         "Example link syntax:\n\n    [index.ts](src/a/index.ts)\n\nOpen [index.ts](src/b/index.ts).",
       ],
     });
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", /^Agent Example link syntax/).tap();
     const link = screen.getByRole("link", /^index\.ts/);
     await link.waitFor();

@@ -1,9 +1,9 @@
-import type { InlineSkill } from "@aide/shared/inlineSkills";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2SearchThreadResult } from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import { noneSelectedLabel } from "@aide/client-runtime/work-log/user-input";
+import type { InlineSkill } from "@diffy/shared/inlineSkills";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { OrchestrationV2SearchThreadResult } from "@diffy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import { noneSelectedLabel } from "@diffy/client-runtime/work-log/user-input";
 import { useMessages } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useStore } from "zustand";
@@ -222,13 +222,13 @@ export function useThreadFind({
       }));
     }
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- reruns a live refresh that was coalesced behind a server search once that search settles
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- reruns a live refresh that was coalesced behind a server search once that search settles
   useEffect(() => {
     if (!refreshAfterSearchRef.current || remote.isPending) return;
     refreshAfterSearchRef.current = false;
     if (!remote.error) refreshLiveResults();
   }, [remote.isPending, remote.error]);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- starts a debounce timer to refresh find results when streamed thread content or server skill catalogs change
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- starts a debounce timer to refresh find results when streamed thread content or server skill catalogs change
   useEffect(() => {
     if (!trackLiveContent) {
       wasTrackingRef.current = false;
@@ -252,7 +252,7 @@ export function useThreadFind({
       refreshLiveResults();
     }, 300);
   }, [content, serverSkills, skillsKey, trackLiveContent]);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- clears the pending refresh timer when the thread, open state or query changes
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- clears the pending refresh timer when the thread, open state or query changes
   useEffect(() => {
     if (!isOpen || threadKey === null || !state.query.trim()) return;
     return () => {

@@ -9,8 +9,8 @@ import {
   DesktopCaptureConfigRequest,
   DesktopCaptureConfigPreview,
   DesktopCaptureConfigApplied,
-} from "@aide/contracts/ipc";
-import { SnapShotShortcut } from "@aide/contracts/settings";
+} from "@diffy/contracts/ipc";
+import { SnapShotShortcut } from "@diffy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

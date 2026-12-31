@@ -1,6 +1,6 @@
-import { cutLineNoteStart } from "@aide/shared/diffCutLines";
+import { cutLineNoteStart } from "@diffy/shared/diffCutLines";
 
-const HIGHLIGHT_NAME = "aide-cut-line-note";
+const HIGHLIGHT_NAME = "diffy-cut-line-note";
 
 /**
  * Styles cut-line notes so they do not read as code. Lines this long render untokenized, one

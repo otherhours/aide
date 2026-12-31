@@ -1,7 +1,7 @@
 import * as NodeOS from "node:os";
 
-import { TRIAGE_PROMPT_FILE_NAME } from "@aide/contracts/server";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { TRIAGE_PROMPT_FILE_NAME } from "@diffy/contracts/server";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -42,7 +42,7 @@ export const triageSourceCacheDir = (baseDir: string, path: Path.Path) =>
 
 /**
  * Writes `context.md` and the playbook prompt into a fresh `<stateDir>/triage/<time>`
- * folder. Both `aide triage` and the in-app entry point start from these files.
+ * folder. Both `diffy triage` and the in-app entry point start from these files.
  */
 export const writeTriageSession = Effect.fn("triage.writeTriageSession")(function* (input: {
   readonly baseDir: string;

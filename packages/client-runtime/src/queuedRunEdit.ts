@@ -6,8 +6,8 @@ import type { M } from "gt-i18n";
  * once, when the projection reports it, wherever the user is in the app. It also
  * owns the edit's save, because a save outlives the view that started it.
  */
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { ComposerContextRecord } from "@aide/contracts/composerContext";
+import type { RunId } from "@diffy/contracts/baseSchemas";
+import type { ComposerContextRecord } from "@diffy/contracts/composerContext";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 

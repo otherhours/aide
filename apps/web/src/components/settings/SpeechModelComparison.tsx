@@ -1,5 +1,5 @@
-import { speechLanguageLabel } from "@aide/client-runtime/speech-model-search";
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@aide/contracts/speech";
+import { speechLanguageLabel } from "@diffy/client-runtime/speech-model-search";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@diffy/contracts/speech";
 import { T, useLocale, Var } from "gt-react";
 
 import { useFormattingLocale } from "../../i18n/I18nProvider";

@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { IssueListInput, IssueListResult, IssueTrackerKind } from "@aide/contracts/issue";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import type { IssueListInput, IssueListResult, IssueTrackerKind } from "@diffy/contracts/issue";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A late Load more response does not restore rows removed by Refresh",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo");
     await browser.addInitScript(() => {
       const cursorKey = "github.com example/demo";
       let refreshed = false;
@@ -94,7 +94,7 @@ test(
       };
     });
 
-    await aide.open("/issues");
+    await diffy.open("/issues");
     const loadMore = screen.getByRole("button", "Load more", { exact: true });
     await loadMore.tap();
     await screen.getByText("Older issue", { exact: true }).waitFor();

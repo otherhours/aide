@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { scheduledTaskDestinationRows } from "./scheduledTaskDestination.ts";

@@ -1,5 +1,5 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import {
   chunkTerminalWrite,
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
@@ -11,7 +11,7 @@ import {
   type TerminalResizeInput,
   type TerminalSummary,
   type TerminalWriteInput,
-} from "@aide/contracts/terminal";
+} from "@diffy/contracts/terminal";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";

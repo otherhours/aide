@@ -1,14 +1,14 @@
-import { usageAccessReadsSentence } from "@aide/client-runtime/state/usage-access";
+import { usageAccessReadsSentence } from "@diffy/client-runtime/state/usage-access";
 import {
   readInstanceCustomModels,
   withCustomModels,
-} from "@aide/client-runtime/custom-model-editor";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+} from "@diffy/client-runtime/custom-model-editor";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import {
   nextProviderEnvironmentWithFieldSecret,
   nextProviderEnvironmentWithFieldValue,
   providerEnvironmentWithoutNames,
-} from "@aide/client-runtime/provider-environment-variables";
+} from "@diffy/client-runtime/provider-environment-variables";
 import {
   canManageProviderAccount,
   managedInstanceLocks,
@@ -21,21 +21,21 @@ import {
   withProviderEnvironment,
   missingProviderProgram,
   signInKeyText,
-} from "@aide/client-runtime/provider-instance-settings";
-import { providerModelsForDisplay } from "@aide/client-runtime/provider-models";
-import type { AcpRegistryUrlAuthAction } from "@aide/contracts/acpRegistry";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
+} from "@diffy/client-runtime/provider-instance-settings";
+import { providerModelsForDisplay } from "@diffy/client-runtime/provider-models";
+import type { AcpRegistryUrlAuthAction } from "@diffy/contracts/acpRegistry";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { isManagedSettingPath } from "@diffy/contracts/managedPolicy";
 import {
   isProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { resolveProviderInstanceEnabled } from "@aide/contracts/settings";
-import type { ProviderClientDefinition } from "@aide/provider-core/client";
-import type { CustomModelDefinition } from "@aide/shared/model";
+} from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { resolveProviderInstanceEnabled } from "@diffy/contracts/settings";
+import type { ProviderClientDefinition } from "@diffy/provider-core/client";
+import type { CustomModelDefinition } from "@diffy/shared/model";
 import { T, useGT, useMessages, Var } from "gt-react";
 import {
   AlertTriangleIcon,
@@ -232,7 +232,7 @@ export function ProviderInstanceDetail({
   }) => ReactNode;
   /** Moves Codex between its ChatGPT connection and the CLI's sign-in; null where neither applies. */
   readonly codexCliSwitch: { readonly notice: ReactNode; readonly switchBack: ReactNode };
-  /** Replaces the launch fields where aide manages the runtime itself. */
+  /** Replaces the launch fields where diffy manages the runtime itself. */
   readonly managedRuntime: ReactNode;
   readonly acpProjects?: typeof NO_PROJECTS | undefined;
   readonly hiddenModels: ReadonlyArray<string>;
@@ -565,7 +565,7 @@ export function ProviderInstanceDetail({
                   <InlineCodeText>{problem}</InlineCodeText>
                 </p>
               ) : null}
-              {/* Shown where aide can't run it, or its own try did not work. */}
+              {/* Shown where diffy can't run it, or its own try did not work. */}
               {advisory.updateCommand && (!canRunUpdate || problem) ? (
                 <ManualCommand command={advisory.updateCommand} name={name} />
               ) : null}
@@ -665,7 +665,7 @@ export function ProviderInstanceDetail({
                     <code className="text-foreground">
                       <Var>{String(instance.driver)}</Var>
                     </code>
-                    , which this version of aide doesn't include. Its settings are kept.
+                    , which this version of diffy doesn't include. Its settings are kept.
                   </T>
                 )
               }

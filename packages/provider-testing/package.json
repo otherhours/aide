@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-testing",
+  "name": "@diffy/provider-testing",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,9 +12,9 @@
     "./TestProviderHost": "./src/TestProviderHost.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/provider-core": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "@effect/platform-node": "catalog:",
     "effect": "catalog:"
   },

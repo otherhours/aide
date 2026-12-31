@@ -1,10 +1,10 @@
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
 import type {
   OrchestrationV2ShellSnapshot,
   OrchestrationV2ShellStreamItem,
   OrchestrationV2ThreadShell,
   OrchestrationV2ThreadShellPatch,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import { sameData } from "./sameData.ts";
 
 export function sameThreadPullRequests(

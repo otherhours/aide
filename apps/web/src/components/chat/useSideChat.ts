@@ -1,18 +1,18 @@
 import { useMessages, msg } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
-import { CommandId, type ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import type { StartThreadTurnInput } from "@aide/client-runtime/operations";
+import { CommandId, type ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import type { StartThreadTurnInput } from "@diffy/client-runtime/operations";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import {
   FORGET_SIDE_CHAT_ATTEMPT,
   FORGET_SIDE_CHAT_WARNING,
@@ -20,7 +20,7 @@ import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
   sideChatTurnKey,
-} from "@aide/client-runtime/unconfirmed-side-chat-fork";
+} from "@diffy/client-runtime/unconfirmed-side-chat-fork";
 import { useRef } from "react";
 
 import { newMessageId, newThreadId, randomUUID } from "~/lib/utils";
@@ -136,7 +136,7 @@ export function useSideChat(input: {
         commandId,
         sourceThreadId: threadRef.threadId,
         targetThreadId,
-        // oxlint-disable-next-line aide/no-untranslated-copy -- stored on the server as the thread title, shared by every viewer
+        // oxlint-disable-next-line diffy/no-untranslated-copy -- stored on the server as the thread title, shared by every viewer
         title: "Side chat",
       },
     });

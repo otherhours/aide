@@ -1,11 +1,11 @@
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { serializeAssistantCitation } from "@aide/shared/assistantCitations";
+import type { AssistantCitation } from "@diffy/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { serializeAssistantCitation } from "@diffy/shared/assistantCitations";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,
   mergeWithDefaultKeybindings,
-} from "@aide/shared/keybindings";
+} from "@diffy/shared/keybindings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

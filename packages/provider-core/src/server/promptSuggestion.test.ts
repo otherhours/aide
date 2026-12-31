@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { MessageId } from "@aide/contracts/baseSchemas";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@aide/shared/composerContextReferences";
+import { MessageId } from "@diffy/contracts/baseSchemas";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@diffy/shared/composerContextReferences";
 
 import { repeatsAttachmentPrompt } from "./promptSuggestion.ts";
 

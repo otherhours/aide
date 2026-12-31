@@ -1,5 +1,5 @@
-import type { EnvironmentIssueEntry } from "@aide/client-runtime/issue-list";
-import { formatCount } from "@aide/shared/usageFormat";
+import type { EnvironmentIssueEntry } from "@diffy/client-runtime/issue-list";
+import { formatCount } from "@diffy/shared/usageFormat";
 import { MessageSquareIcon } from "lucide-react";
 import { memo } from "react";
 

@@ -1,17 +1,17 @@
-import { isLocalEditorFileUrl } from "@aide/contracts/editor";
-import type { FileLinkOpenTarget } from "@aide/contracts/settings";
-import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@aide/shared/path";
+import { isLocalEditorFileUrl } from "@diffy/contracts/editor";
+import type { FileLinkOpenTarget } from "@diffy/contracts/settings";
+import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@diffy/shared/path";
 import {
   inlineCodeFilePathCandidate,
   isRelativeFilePath,
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   resolveMarkdownFileLink,
-} from "@aide/shared/markdownLinks";
-import { parseFileUrlHref, splitFilePathPosition } from "@aide/shared/fileLinks";
+} from "@diffy/shared/markdownLinks";
+import { parseFileUrlHref, splitFilePathPosition } from "@diffy/shared/fileLinks";
 
 import { formatWorkspaceRelativePath } from "./filePathDisplay";
-import { isTerminalLinkActivation } from "@aide/terminal-ghostty/links";
+import { isTerminalLinkActivation } from "@diffy/terminal-ghostty/links";
 
 export interface MarkdownFileLinkMeta {
   filePath: string;

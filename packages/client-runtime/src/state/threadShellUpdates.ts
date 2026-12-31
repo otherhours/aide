@@ -1,4 +1,4 @@
-import { latestResultCompletedAt } from "@aide/contracts/orchestrationV2";
+import { latestResultCompletedAt } from "@diffy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 import type {

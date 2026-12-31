@@ -1,7 +1,7 @@
-import type { ProviderInstanceEnvironmentVariable } from "@aide/contracts/providerInstance";
-import type { SecretReference } from "@aide/contracts/secretReference";
-import { isSecretReference } from "@aide/contracts/settingsSecretValue";
-import type { ProviderSignInKey } from "@aide/provider-core/client";
+import type { ProviderInstanceEnvironmentVariable } from "@diffy/contracts/providerInstance";
+import type { SecretReference } from "@diffy/contracts/secretReference";
+import { isSecretReference } from "@diffy/contracts/settingsSecretValue";
+import type { ProviderSignInKey } from "@diffy/provider-core/client";
 import { mSource, msg, type M } from "gt-i18n";
 
 import { reconcileRowsDraft, type RowsDraft, seedRowsDraft } from "./providerSettingsForm.ts";

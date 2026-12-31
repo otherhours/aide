@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { RelayWebClientId } from "@aide/contracts/relay";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { RelayWebClientId } from "@diffy/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { mSource } from "gt-i18n";

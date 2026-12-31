@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
@@ -16,11 +16,11 @@ import * as TestClock from "effect/testing/TestClock";
 import {
   BranchLookup,
   userFacingSourceControlDetail,
-} from "@aide/source-control-core/server/SourceControlProvider";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+} from "@diffy/source-control-core/server/SourceControlProvider";
+import * as SourceControlRateLimit from "@diffy/source-control-core/server/SourceControlRateLimit";
 
-import type * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import type * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
 import * as GitHubRest from "./GitHubRest.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
 import * as GitHubCredentials from "./GitHubCredentials.ts";

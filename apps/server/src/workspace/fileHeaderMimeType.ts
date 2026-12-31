@@ -1,4 +1,4 @@
-import { imageMimeTypeFromBytes } from "@aide/shared/image";
+import { imageMimeTypeFromBytes } from "@diffy/shared/image";
 
 export function fileHeaderMimeType(bytes: Uint8Array): string | undefined {
   const imageMimeType = imageMimeTypeFromBytes(bytes);

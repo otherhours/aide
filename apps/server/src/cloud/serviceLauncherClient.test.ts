@@ -4,7 +4,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import { assert, expect, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as Fiber from "effect/Fiber";
@@ -78,11 +78,11 @@ it.effect.each([
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-trial-" });
-      const baseDir = path.join(root, ".aide");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "aide");
-      const installed = path.join(root, ".local/bin/aide");
-      const recordedLauncher = path.join(root, "custom/bin/aide");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-trial-" });
+      const baseDir = path.join(root, ".diffy");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "diffy");
+      const installed = path.join(root, ".local/bin/diffy");
+      const recordedLauncher = path.join(root, "custom/bin/diffy");
       for (const version of ["1.0.0", "1.1.0"]) {
         const file = exe(version);
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
@@ -91,12 +91,12 @@ it.effect.each([
       yield* fs.makeDirectory(path.dirname(installed), { recursive: true });
       yield* fs.symlink(exe("1.0.0"), installed);
       yield* fs.makeDirectory(path.dirname(recordedLauncher), { recursive: true });
-      const alias = path.join(root, "aide-home");
+      const alias = path.join(root, "diffy-home");
       yield* fs.symlink(baseDir, alias);
       const launcherTarget =
         launcherHome === "service spelling"
           ? exe("1.0.0")
-          : path.join(alias, "runtime/versions/1.0.0/aide");
+          : path.join(alias, "runtime/versions/1.0.0/diffy");
       yield* fs.writeFileString(recordedLauncher, posixLauncherScript(launcherTarget), {
         mode: 0o755,
       });
@@ -291,11 +291,11 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-update-" });
-        const baseDir = path.join(root, ".aide");
-        const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "aide");
-        const installed = path.join(root, "custom/bin/aide");
-        const onPath = path.join(root, "bin/aide");
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-update-" });
+        const baseDir = path.join(root, ".diffy");
+        const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "diffy");
+        const installed = path.join(root, "custom/bin/diffy");
+        const onPath = path.join(root, "bin/diffy");
         for (const file of [exe("1.0.0"), exe("1.5.0"), exe("2.0.0")]) {
           yield* fs.makeDirectory(path.dirname(file), { recursive: true });
           yield* fs.writeFileString(file, "");
@@ -308,7 +308,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
         yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
           Effect.provideService(HostProcess.Environment, {
             HOME: root,
-            AIDE_INSTALL_BIN_DIR: path.dirname(installed),
+            DIFFY_INSTALL_BIN_DIR: path.dirname(installed),
             PATH: path.dirname(onPath),
           }),
         );
@@ -327,14 +327,14 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const home = path.join(root, "home");
       const alias = path.join(root, "alias");
       const exe = (dir: string, version: string) =>
-        path.join(dir, "runtime", "versions", version, "aide.exe");
+        path.join(dir, "runtime", "versions", version, "diffy.exe");
       for (const version of ["1.0.0", "2.0.0"]) {
         const file = exe(home, version);
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
       }
       yield* Effect.promise(() => NodeFSP.symlink(home, alias, "junction"));
-      const shim = path.join(root, "aide.cmd");
+      const shim = path.join(root, "diffy.cmd");
       yield* fs.writeFileString(path.join(home, "runtime", "launchers"), `${shim}\r\n`);
       for (const baseDir of [home, alias]) {
         yield* fs.writeFileString(shim, `@echo off\r\n"${exe(home, "1.0.0")}" %*`);
@@ -348,15 +348,15 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     }).pipe(Effect.scoped, Effect.provideService(HostProcess.Platform, "win32")),
   );
 
-  // regression: #45698 an update from the app left the Windows aide.cmd shim on the old runtime
-  it.effect("moves the Windows aide.cmd shim the installer wrote to the new runtime", () =>
+  // regression: #45698 an update from the app left the Windows diffy.cmd shim on the old runtime
+  it.effect("moves the Windows diffy.cmd shim the installer wrote to the new runtime", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-update-" });
-      const baseDir = path.join(root, ".aide");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "aide.exe");
-      const shim = path.join(root, ".local/bin/aide.cmd");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-update-" });
+      const baseDir = path.join(root, ".diffy");
+      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "diffy.exe");
+      const shim = path.join(root, ".local/bin/diffy.cmd");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -368,7 +368,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
         Effect.provideService(HostProcess.Environment, {
           USERPROFILE: root,
-          AIDE_INSTALL_BIN_DIR: path.dirname(shim),
+          DIFFY_INSTALL_BIN_DIR: path.dirname(shim),
           PATH: path.dirname(shim),
         }),
       );
@@ -381,12 +381,12 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-update-" });
-      const baseDir = path.join(root, ".aide");
-      const installed = path.join(root, ".local/bin/aide");
-      const onPath = path.join(root, "bin/aide");
-      const foreign = path.join(root, "other-home/runtime/versions/1.0.0/aide");
-      const target = path.join(baseDir, "runtime/versions/2.0.0/aide");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-update-" });
+      const baseDir = path.join(root, ".diffy");
+      const installed = path.join(root, ".local/bin/diffy");
+      const onPath = path.join(root, "bin/diffy");
+      const foreign = path.join(root, "other-home/runtime/versions/1.0.0/diffy");
+      const target = path.join(baseDir, "runtime/versions/2.0.0/diffy");
       for (const file of [installed, foreign, target]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "user-owned file");
@@ -413,7 +413,7 @@ it.layer(NodeServices.layer)("legacy launcher log", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-legacy-log-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-legacy-log-" });
       const log = path.join(root, "logs/boot-service.log");
       const plist = path.join(root, "Library/LaunchAgents", BOOT_SERVICE_PLIST_FILE);
       yield* fs.makeDirectory(path.dirname(log), { recursive: true });

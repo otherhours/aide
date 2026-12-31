@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { ProjectScript, ProjectScriptIcon } from "@aide/contracts/project";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
+import type { ProjectScript, ProjectScriptIcon } from "@diffy/contracts/project";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import {
   BugIcon,
   FlaskConicalIcon,
@@ -310,7 +310,7 @@ function ProjectScriptEditorForm({
   const pendingSubmissionRef = useRef<object | null>(null);
   // A save that settles after this form is replaced must not close or error
   // the request that replaced it.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- drops the pending save on unmount so a late result cannot close or fail the next request
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- drops the pending save on unmount so a late result cannot close or fail the next request
   useEffect(
     () => () => {
       pendingSubmissionRef.current = null;
@@ -545,7 +545,7 @@ function ProjectScriptEditorForm({
                 dir="ltr"
                 id="script-command"
                 data-script-command-input
-                // oxlint-disable-next-line aide/no-untranslated-copy -- example shell command
+                // oxlint-disable-next-line diffy/no-untranslated-copy -- example shell command
                 placeholder="bun test"
                 value={command}
                 onChange={(event) => setCommand(event.target.value)}

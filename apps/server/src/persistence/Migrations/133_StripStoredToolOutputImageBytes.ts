@@ -1,4 +1,4 @@
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 

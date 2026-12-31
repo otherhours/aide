@@ -6,16 +6,16 @@ import type {
   AuthEnvironmentScope,
   AuthPairingCredentialResult,
   AuthSessionState,
-} from "@aide/contracts/auth";
-import { AuthSessionId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
+} from "@diffy/contracts/auth";
+import { AuthSessionId } from "@diffy/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@diffy/contracts/environment";
 import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
   EnvironmentVoiceBodyLimit,
   type EnvironmentAuthInvalidError,
-} from "@aide/contracts/environmentHttp";
+} from "@diffy/contracts/environmentHttp";
 import * as DateTime from "effect/DateTime";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -8,9 +8,9 @@ import type {
   DesktopPreviewRecordingInputEvent,
   PreviewAnnotationPayload,
   PreviewAnnotationRect,
-} from "@aide/contracts/ipc";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { parseKeybindingShortcut } from "@aide/shared/keybindings";
+} from "@diffy/contracts/ipc";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { parseKeybindingShortcut } from "@diffy/shared/keybindings";
 import * as Cause from "effect/Cause";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Deferred from "effect/Deferred";
@@ -144,8 +144,8 @@ vi.mock("electron", () => ({
 const layerBrowserSession = Layer.succeed(
   BrowserSession.BrowserSession,
   BrowserSession.BrowserSession.of({
-    getPartition: () => Effect.succeed("persist:aide-preview-test"),
-    isPartition: (partition) => partition.startsWith("persist:aide-preview-"),
+    getPartition: () => Effect.succeed("persist:diffy-preview-test"),
+    isPartition: (partition) => partition.startsWith("persist:diffy-preview-"),
     getSession: () => Effect.succeed(previewSession as unknown as Electron.Session),
     clearCookies: () => Effect.void,
     cookiesCleared: () => Effect.void,
@@ -153,12 +153,12 @@ const layerBrowserSession = Layer.succeed(
   }),
 );
 
-const environmentLayer = (browserArtifactsDir = "/tmp/aide/dev/browser-artifacts") =>
+const environmentLayer = (browserArtifactsDir = "/tmp/diffy/dev/browser-artifacts") =>
   Layer.succeed(
     DesktopEnvironment.DesktopEnvironment,
     DesktopEnvironment.DesktopEnvironment.of({
       browserArtifactsDir,
-      dirname: "/tmp/aide/desktop",
+      dirname: "/tmp/diffy/desktop",
       path: {
         join: (...parts: ReadonlyArray<string>) => parts.join("/"),
       },
@@ -1707,7 +1707,7 @@ describe("PreviewManager", () => {
             message: JSON.stringify({
               id: 1,
               method: "Page.captureScreenshot",
-              sessionId: "aide-preview-page",
+              sessionId: "diffy-preview-page",
             }),
           }),
         );
@@ -1785,7 +1785,7 @@ describe("PreviewManager", () => {
               id: 1,
               method: "Runtime.evaluate",
               params: { expression: "document.querySelector('a').click()" },
-              sessionId: "aide-preview-page",
+              sessionId: "diffy-preview-page",
             }),
           }),
         );
@@ -2579,7 +2579,7 @@ describe("PreviewManager", () => {
     ) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-preview-artifacts-test-" });
+        const dir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-preview-artifacts-test-" });
         return yield* Effect.gen(function* () {
           const manager = yield* PreviewManager.PreviewManager;
           return yield* use(manager, dir, fs);
@@ -2688,20 +2688,20 @@ describe("PreviewManager", () => {
     withManager((manager) =>
       Effect.gen(function* () {
         yield* manager.revealArtifact(
-          "/tmp/aide/dev/browser-artifacts/browser-screenshot-test.png",
+          "/tmp/diffy/dev/browser-artifacts/browser-screenshot-test.png",
         );
 
         expect(showItemInFolder).toHaveBeenCalledWith(
-          "/tmp/aide/dev/browser-artifacts/browser-screenshot-test.png",
+          "/tmp/diffy/dev/browser-artifacts/browser-screenshot-test.png",
         );
-        const exit = yield* Effect.exit(manager.revealArtifact("/tmp/aide/dev/settings.json"));
+        const exit = yield* Effect.exit(manager.revealArtifact("/tmp/diffy/dev/settings.json"));
         expect(Exit.isFailure(exit)).toBe(true);
         if (Exit.isSuccess(exit)) return;
         const error = Option.getOrThrow(Cause.findErrorOption(exit.cause));
         expect(error).toMatchObject({
           _tag: "PreviewArtifactPathOutsideDirectoryError",
-          artifactPath: "/tmp/aide/dev/settings.json",
-          artifactDirectory: "/tmp/aide/dev/browser-artifacts",
+          artifactPath: "/tmp/diffy/dev/settings.json",
+          artifactDirectory: "/tmp/diffy/dev/browser-artifacts",
         });
         expect("cause" in error).toBe(false);
       }),

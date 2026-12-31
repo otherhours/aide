@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@aide/contracts/preview";
+import type { PreviewViewportSetting } from "@diffy/contracts/preview";
 import {
   type BackgroundActivityProfile,
   type BackgroundActivitySettings,
@@ -8,12 +8,12 @@ import {
   DEFAULT_UNIFIED_SETTINGS,
   MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import {
   normalizeBackgroundActivitySettings,
   normalizeServerBackgroundActivitySettings,
   resolveServerBackgroundActivitySettings,
-} from "@aide/shared/backgroundActivitySettings";
+} from "@diffy/shared/backgroundActivitySettings";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
 import { mSource, msg } from "gt-react";
@@ -32,7 +32,7 @@ export function projectGroupingModeFromToggle(
   return lastEnabledMode === "repository_path" ? "repository_path" : "repository";
 }
 
-const LAST_ENABLED_PROJECT_GROUPING_MODE_KEY = "aide:last-enabled-project-grouping-mode";
+const LAST_ENABLED_PROJECT_GROUPING_MODE_KEY = "diffy:last-enabled-project-grouping-mode";
 
 export function readLastEnabledProjectGroupingMode(): SidebarProjectGroupingMode {
   try {
@@ -175,7 +175,7 @@ export function getChangedBrowserSettingLabels(
       ? [resolve(msg("Floating preview"))]
       : []),
     ...(settings.pullRequestLinksOpenInApp !== DEFAULT_UNIFIED_SETTINGS.pullRequestLinksOpenInApp
-      ? [resolve(msg("Open pull requests in aide"))]
+      ? [resolve(msg("Open pull requests in diffy"))]
       : []),
   ];
 }

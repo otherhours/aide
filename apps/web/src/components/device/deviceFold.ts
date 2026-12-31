@@ -1,9 +1,9 @@
-import type { DeviceHubAccess } from "@aide/client-runtime/state/deviceHubAccess";
-import { withDeviceHubQuery } from "@aide/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@diffy/client-runtime/state/deviceHubAccess";
+import { withDeviceHubQuery } from "@diffy/client-runtime/state/deviceHubAccess";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 
-import { translatableError } from "@aide/client-runtime/errors";
+import { translatableError } from "@diffy/client-runtime/errors";
 
 export type AndroidFoldPosture = "closed" | "opened";
 

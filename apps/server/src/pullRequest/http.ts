@@ -1,5 +1,5 @@
-import { AuthOrchestrationReadScope } from "@aide/contracts/auth";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
+import { AuthOrchestrationReadScope } from "@diffy/contracts/auth";
+import { EnvironmentHttpApi } from "@diffy/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 

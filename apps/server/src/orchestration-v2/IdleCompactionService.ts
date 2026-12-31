@@ -1,10 +1,10 @@
-import { CommandId, MessageId, type RunId, type ThreadId } from "@aide/contracts/baseSchemas";
-import { IDLE_COMPACTION_TEXT } from "@aide/contracts/orchestrationV2";
-import { type ScheduledTask, scheduledTaskThreadMode } from "@aide/contracts/scheduledTask";
+import { CommandId, MessageId, type RunId, type ThreadId } from "@diffy/contracts/baseSchemas";
+import { IDLE_COMPACTION_TEXT } from "@diffy/contracts/orchestrationV2";
+import { type ScheduledTask, scheduledTaskThreadMode } from "@diffy/contracts/scheduledTask";
 import {
   resolveIdleCompaction,
   resolveProjectProviderInstanceEnabled,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

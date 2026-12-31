@@ -1,10 +1,10 @@
 import {
   clerkFrontendApiHostnameFromPublishableKey,
   relayClerkTokenOptions,
-} from "@aide/shared/relayAuth";
-import type { TelemetryTier } from "@aide/contracts/settings";
-import { makeConsent } from "@aide/shared/relayTracing";
-import { normalizeSecureRelayUrl } from "@aide/shared/relayUrl";
+} from "@diffy/shared/relayAuth";
+import type { TelemetryTier } from "@diffy/contracts/settings";
+import { makeConsent } from "@diffy/shared/relayTracing";
+import { normalizeSecureRelayUrl } from "@diffy/shared/relayUrl";
 import * as Schema from "effect/Schema";
 
 import { isHostedStaticApp } from "../hostedPairing";
@@ -12,7 +12,7 @@ import { isHostedStaticApp } from "../hostedPairing";
 export class CloudPublicConfigMissingError extends Schema.TaggedError<CloudPublicConfigMissingError>()(
   "CloudPublicConfigMissingError",
   {
-    key: Schema.Literal("AIDE_CLERK_JWT_TEMPLATE"),
+    key: Schema.Literal("DIFFY_CLERK_JWT_TEMPLATE"),
   },
 ) {
   override get message(): string {
@@ -47,7 +47,7 @@ function normalizeSecureUrl(value: string): string | null {
 function resolveConnectConfig() {
   const clerkPublishableKey = trimNonEmpty(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
   const clerkJwtTemplate = trimNonEmpty(import.meta.env.VITE_CLERK_JWT_TEMPLATE);
-  const relayUrl = trimNonEmpty(import.meta.env.VITE_AIDE_RELAY_URL);
+  const relayUrl = trimNonEmpty(import.meta.env.VITE_DIFFY_RELAY_URL);
 
   // Keep each deployment's Clerk identity and relay together, even with a partial override.
   if (!clerkPublishableKey && !clerkJwtTemplate && !relayUrl && typeof window !== "undefined") {
@@ -173,7 +173,7 @@ export function hasCloudPublicConfig(config = resolveCloudPublicConfig()): boole
 export function resolveRelayClerkTokenOptions() {
   const { clerkJwtTemplate } = resolveCloudPublicConfig();
   if (!clerkJwtTemplate) {
-    throw new CloudPublicConfigMissingError({ key: "AIDE_CLERK_JWT_TEMPLATE" });
+    throw new CloudPublicConfigMissingError({ key: "DIFFY_CLERK_JWT_TEMPLATE" });
   }
   return relayClerkTokenOptions(clerkJwtTemplate);
 }

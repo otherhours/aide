@@ -8,8 +8,8 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { AGENT_OOM_SCORE_ADJ } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { AGENT_OOM_SCORE_ADJ } from "@diffy/shared/AgentScope";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { assert, it, describe } from "@effect/vitest";
 import { afterAll, vi } from "vite-plus/test";
 import * as Cause from "effect/Cause";
@@ -39,14 +39,14 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as CommandLine from "effect/process/CommandLine";
 
-import type { WorktreeSubmodules } from "@aide/contracts/environment";
-import { GitCommandError, VcsRef, VcsListRefsResult } from "@aide/contracts/git";
+import type { WorktreeSubmodules } from "@diffy/contracts/environment";
+import { GitCommandError, VcsRef, VcsListRefsResult } from "@diffy/contracts/git";
 import {
   ReviewDiffPreviewInput,
   type ReviewDiffFileContentsInput,
   type ReviewDiffPreviewResult,
-} from "@aide/contracts/review";
-import { symlinksSupported } from "@aide/shared/testing/symlinks";
+} from "@diffy/contracts/review";
+import { symlinksSupported } from "@diffy/shared/testing/symlinks";
 import * as ServerConfig from "../config.ts";
 import {
   defaultCheckoutWorkers,
@@ -63,7 +63,7 @@ const decodeVcsRef = Schema.decodeUnknownSync(VcsRef);
 const decodeVcsListRefsResult = Schema.decodeUnknownSync(VcsListRefsResult);
 
 const layerServerConfig = ServerConfig.layerTest(process.cwd(), {
-  prefix: "aide-git-vcs-driver-test-",
+  prefix: "diffy-git-vcs-driver-test-",
 });
 const layerTest = GitVcsDriver.layer.pipe(
   Layer.provideMerge(layerServerConfig),
@@ -944,7 +944,7 @@ it.effect("hands a worktree created ahead to the next thread, or deletes it", ()
       if (name !== ".early-manual") {
         const admin = yield* git(folder, ["rev-parse", "--absolute-git-dir"]);
         const original = yield* git(folder, ["rev-parse", "HEAD"]);
-        yield* writeTextFile(admin, "aide-early", `${name}\n${original}`);
+        yield* writeTextFile(admin, "diffy-early", `${name}\n${original}`);
         if (name === ".early-busy") yield* writeTextFile(admin, "HEAD.lock", "in use\n");
       }
       if (name === ".early-adopted") yield* git(folder, ["switch", "-c", "mine"]);
@@ -1403,7 +1403,7 @@ it.effect("resolves a branch's base once while its refs and branch config are un
       yield* git(cwd, ["commit", "-m", "feature"]);
       const lookups = () => {
         const count = spawnedArgs.filter((args) =>
-          args.includes("branch.feature/x.aide-merge-base-ref"),
+          args.includes("branch.feature/x.diffy-merge-base-ref"),
         ).length;
         spawnedArgs.length = 0;
         return count;
@@ -1453,7 +1453,7 @@ it.effect("resolves a branch's base once while its refs and branch config are un
       yield* driver.statusDetailsLocal(cwd);
       assert.equal(lookups(), 0);
 
-      yield* git(cwd, ["config", "branch.feature/x.aide-merge-base-ref", "refs/heads/main"]);
+      yield* git(cwd, ["config", "branch.feature/x.diffy-merge-base-ref", "refs/heads/main"]);
       yield* driver.statusDetailsLocal(cwd);
       assert.equal(lookups(), 1);
 
@@ -1466,7 +1466,7 @@ it.effect("resolves a branch's base once while its refs and branch config are un
         "config",
         "--file",
         includedConfig,
-        "branch.feature/x.aide-merge-base",
+        "branch.feature/x.diffy-merge-base",
         "main",
       ]);
       yield* driver.statusDetailsLocal(cwd);
@@ -1478,9 +1478,9 @@ it.effect("resolves a branch's base once while its refs and branch config are un
         "--file",
         includedConfig,
         "--unset",
-        "branch.feature/x.aide-merge-base",
+        "branch.feature/x.diffy-merge-base",
       ]);
-      yield* git(cwd, ["config", "--unset", "branch.feature/x.aide-merge-base-ref"]);
+      yield* git(cwd, ["config", "--unset", "branch.feature/x.diffy-merge-base-ref"]);
       failRemoteLookup = true;
       yield* driver.getReviewDiffPreview({ cwd });
       failRemoteLookup = false;
@@ -2988,7 +2988,7 @@ it.effect("lets a worktree checkout that is still working run past five minutes"
       .createWorktree({
         cwd,
         refName: "main",
-        newRefName: "aide/slow-checkout",
+        newRefName: "diffy/slow-checkout",
         path: worktreePath,
       })
       .pipe(Effect.forkChild);
@@ -2998,7 +2998,7 @@ it.effect("lets a worktree checkout that is still working run past five minutes"
 
     const result = yield* Fiber.join(creation);
     assert.equal(result.worktree.path, worktreePath);
-    assert.equal(result.worktree.refName, "aide/slow-checkout");
+    assert.equal(result.worktree.refName, "diffy/slow-checkout");
   }).pipe(
     Effect.provide(
       layerServerConfig.pipe(
@@ -3262,7 +3262,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
                   .createWorktree({
                     cwd,
                     refName,
-                    ...(action === "worktree add -b" ? { newRefName: "aide/new-thread" } : {}),
+                    ...(action === "worktree add -b" ? { newRefName: "diffy/new-thread" } : {}),
                     path: path.join(cwd, "worktree"),
                   })
                   .pipe(Effect.flip);
@@ -6649,7 +6649,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* git(cwd, ["commit", "-m", "upstream work"]);
         yield* git(cwd, ["push", "-u", "upstream", "main"]);
         yield* git(cwd, ["checkout", "-b", "feature/from-local-main"]);
-        yield* git(cwd, ["config", "branch.feature/from-local-main.aide-merge-base", "main"]);
+        yield* git(cwd, ["config", "branch.feature/from-local-main.diffy-merge-base", "main"]);
         yield* writeTextFile(cwd, "feature.txt", "intended branch change\n");
         yield* git(cwd, ["add", "feature.txt"]);
         yield* git(cwd, ["commit", "-m", "feature work"]);
@@ -7124,10 +7124,10 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
         yield* driver.statusDetailsLocal(cwd);
 
-        assert.include(lockPath, "aide-refresh");
+        assert.include(lockPath, "diffy-refresh");
         const names = yield* fileSystem.readDirectory(path.join(cwd, ".git"));
         assert.deepStrictEqual(
-          names.filter((name) => name.includes("aide-refresh")),
+          names.filter((name) => name.includes("diffy-refresh")),
           [],
         );
       }),
@@ -7220,7 +7220,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
         yield* driver.statusDetailsLocal(cwd, { includeBranchChanges: true });
 
-        // A rewrite would mean a Git child took the submodule's index.lock during aide's read.
+        // A rewrite would mean a Git child took the submodule's index.lock during diffy's read.
         assert.strictEqual(NodeFS.statSync(submoduleIndex).ino, before);
       }).pipe(withGitFileProtocol),
     );
@@ -7720,7 +7720,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             const configured = yield* driver.execute({
               operation: "GitVcsDriver.test.base",
               cwd: linked,
-              args: ["config", "--get", "branch.feature.aide-merge-base-ref"],
+              args: ["config", "--get", "branch.feature.diffy-merge-base-ref"],
               allowNonZeroExit: true,
             });
             const base = configured.exitCode === 0 ? configured.stdout.trim() : defaultRef;
@@ -7752,7 +7752,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
           let snapshot = yield* readPoll();
           const digest = yield* driver.readRefSnapshot(linked);
-          yield* git(cwd, ["update-ref", "refs/aide/checkpoints/thread/turn", next]);
+          yield* git(cwd, ["update-ref", "refs/diffy/checkpoints/thread/turn", next]);
           assert.notEqual(yield* driver.readRefSnapshot(linked), digest);
           assert.equal(yield* readPoll(), snapshot);
           assert.notEqual(
@@ -7781,7 +7781,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* git(linked, [
             "config",
             "--worktree",
-            "branch.feature.aide-merge-base-ref",
+            "branch.feature.diffy-merge-base-ref",
             "refs/remotes/origin/main",
           ]);
           const configuredBase = yield* readPoll();
@@ -7809,7 +7809,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             newRefName: "local-feature",
           });
           assert.equal(
-            yield* git(localWorktree, ["config", "--get", "branch.local-feature.aide-merge-base"]),
+            yield* git(localWorktree, ["config", "--get", "branch.local-feature.diffy-merge-base"]),
             "local-base",
           );
           yield* git(localWorktree, ["commit", "--allow-empty", "-m", "local feature"]);
@@ -7817,7 +7817,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           const local = yield* pollLocal;
           assert.isNotNull(local);
           assert.equal(local?.details.aheadCount, 1);
-          yield* git(cwd, ["update-ref", "refs/aide/checkpoints/thread/unrelated", initial]);
+          yield* git(cwd, ["update-ref", "refs/diffy/checkpoints/thread/unrelated", initial]);
           assert.equal((yield* pollLocal)?.inputStamp, local?.inputStamp);
           const featureHead = yield* git(localWorktree, ["rev-parse", "HEAD"]);
           yield* git(cwd, ["update-ref", "refs/heads/local-base", featureHead]);
@@ -7863,14 +7863,14 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         assert.isNotNull(before);
         yield* git(cwd, [
           "update-ref",
-          "refs/aide/orchestration-v2/checkpoints/thread/turn",
+          "refs/diffy/orchestration-v2/checkpoints/thread/turn",
           first,
         ]);
         assert.equal(yield* snapshot, before);
         const customRefs = [
           "refs/custom/topic",
-          "refs/aide/review-guide/run/base",
-          "refs/aide/orchestration-v2/custom/topic",
+          "refs/diffy/review-guide/run/base",
+          "refs/diffy/orchestration-v2/custom/topic",
         ];
         for (const ref of customRefs) yield* git(cwd, ["update-ref", ref, first]);
         const loose = yield* snapshot;
@@ -7879,7 +7879,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         assert.equal(yield* snapshot, loose);
         yield* git(cwd, [
           "update-ref",
-          "refs/aide/orchestration-v2/checkpoints/thread/next",
+          "refs/diffy/orchestration-v2/checkpoints/thread/next",
           first,
         ]);
         assert.equal(yield* snapshot, loose);
@@ -7940,7 +7940,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         assert.equal(traced, initial);
         yield* git(cwd, [
           "update-ref",
-          "refs/aide/orchestration-v2/checkpoints/thread/turn",
+          "refs/diffy/orchestration-v2/checkpoints/thread/turn",
           "HEAD",
         ]);
         assert.equal(yield* snapshot, initial);
@@ -8612,8 +8612,8 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
               GIT_TERMINAL_PROMPT: "1",
               SSH_ASKPASS: "ssh-askpass",
               SSH_ASKPASS_REQUIRE: "force",
-              AIDE_TEST_SSH_ASKPASS_LOG: sshLogPath,
-              AIDE_GIT_PRESERVE_ASKPASS: preserveAskpass ? "1" : "0",
+              DIFFY_TEST_SSH_ASKPASS_LOG: sshLogPath,
+              DIFFY_GIT_PRESERVE_ASKPASS: preserveAskpass ? "1" : "0",
             }),
           );
         }),
@@ -8814,41 +8814,41 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const driver = yield* GitVcsDriver.GitVcsDriver;
         // A recurring scheduled task generates the same name on every run; each run's worktree is
         // removed but its renamed branch, with no worktree and no commits of its own, stays behind.
-        yield* git(cwd, ["branch", "aide/run-nightly-sync"]);
+        yield* git(cwd, ["branch", "diffy/run-nightly-sync"]);
         for (let suffix = 1; suffix <= 100; suffix += 1) {
-          yield* git(cwd, ["branch", `aide/run-nightly-sync-${suffix}`]);
+          yield* git(cwd, ["branch", `diffy/run-nightly-sync-${suffix}`]);
         }
-        yield* git(cwd, ["checkout", "-b", "aide/5d81e54a"]);
+        yield* git(cwd, ["checkout", "-b", "diffy/5d81e54a"]);
 
         const renamed = yield* driver.renameBranch({
           cwd,
-          oldBranch: "aide/5d81e54a",
-          newBranch: "aide/run-nightly-sync",
+          oldBranch: "diffy/5d81e54a",
+          newBranch: "diffy/run-nightly-sync",
         });
 
-        assert.match(renamed.branch, /^aide\/run-nightly-sync/);
+        assert.match(renamed.branch, /^diffy\/run-nightly-sync/);
         assert.equal(yield* git(cwd, ["branch", "--show-current"]), renamed.branch);
       }),
     );
 
-    it.effect.each(["aide"])("flattens a generated name when parent %s blocks it", (parent) =>
+    it.effect.each(["diffy"])("flattens a generated name when parent %s blocks it", (parent) =>
       Effect.gen(function* () {
         const cwd = yield* makeTmpDir();
         yield* initRepoWithCommit(cwd);
         const driver = yield* GitVcsDriver.GitVcsDriver;
-        // A local `aide` branch is why launches start on the flat `aide-<hex>` temporary branch.
+        // A local `diffy` branch is why launches start on the flat `diffy-<hex>` temporary branch.
         yield* git(cwd, ["branch", parent]);
-        yield* git(cwd, ["checkout", "-b", "aide-abcd1234"]);
-        yield* git(cwd, ["branch", "aide-fix-login"]);
+        yield* git(cwd, ["checkout", "-b", "diffy-abcd1234"]);
+        yield* git(cwd, ["branch", "diffy-fix-login"]);
 
         const renamed = yield* driver.renameBranch({
           cwd,
-          oldBranch: "aide-abcd1234",
-          newBranch: "aide/fix-login",
+          oldBranch: "diffy-abcd1234",
+          newBranch: "diffy/fix-login",
         });
 
-        assert.equal(renamed.branch, "aide-fix-login-1");
-        assert.equal(yield* git(cwd, ["branch", "--show-current"]), "aide-fix-login-1");
+        assert.equal(renamed.branch, "diffy-fix-login-1");
+        assert.equal(yield* git(cwd, ["branch", "--show-current"]), "diffy-fix-login-1");
       }),
     );
 
@@ -9127,7 +9127,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             cwd,
             path: worktreePath,
             refName: initialBranch,
-            newRefName: "aide/cancel",
+            newRefName: "diffy/cancel",
           };
           const worktrees = git(cwd, ["worktree", "list", "--porcelain"]);
 
@@ -9147,7 +9147,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
           assert.equal(claims, 0);
           assert.notInclude(yield* worktrees, worktreePath);
-          assert.equal(yield* git(cwd, ["branch", "--list", "aide/cancel"]), "");
+          assert.equal(yield* git(cwd, ["branch", "--list", "diffy/cancel"]), "");
           assert.isFalse(yield* fs.exists(worktreePath));
 
           // A retry gets the same path and branch, and a claimed worktree outlives a later cancel.
@@ -9162,7 +9162,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* Fiber.interrupt(retry);
           assert.include(yield* worktrees, worktreePath);
           assert.notInclude(yield* worktrees, "locked");
-          assert.equal(yield* git(worktreePath, ["branch", "--show-current"]), "aide/cancel");
+          assert.equal(yield* git(worktreePath, ["branch", "--show-current"]), "diffy/cancel");
         }),
     );
 
@@ -9217,7 +9217,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* git(cwd, ["rev-parse", "HEAD"]),
         );
         assert.equal(
-          yield* git(cwd, ["config", "branch.feature/parallel.aide-merge-base"]),
+          yield* git(cwd, ["config", "branch.feature/parallel.diffy-merge-base"]),
           initialBranch,
         );
         for (const [configured, expected] of [
@@ -9273,7 +9273,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
           const result = yield* driver
             .createWorktree(
-              { cwd, path: worktreePath, refName: initialBranch, newRefName: "aide/noisy" },
+              { cwd, path: worktreePath, refName: initialBranch, newRefName: "diffy/noisy" },
               withProgress ? { progress: { onCheckoutProgress: () => Effect.void } } : undefined,
             )
             .pipe(Effect.result);
@@ -9308,7 +9308,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
         assert.equal(yield* git(worktreePath, ["rev-parse", "HEAD"]), commit);
         assert.equal(
-          yield* driver.readConfigValue(cwd, "branch.feature/revision.aide-merge-base"),
+          yield* driver.readConfigValue(cwd, "branch.feature/revision.diffy-merge-base"),
           null,
         );
       }),
@@ -9329,20 +9329,20 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             cwd,
             path: occupiedPath,
             refName: initialBranch,
-            newRefName: "aide/collide",
+            newRefName: "diffy/collide",
           })
           .pipe(Effect.result);
 
         assert.isTrue(Result.isFailure(failed));
-        assert.equal(yield* git(cwd, ["branch", "--list", "aide/collide"]), "");
+        assert.equal(yield* git(cwd, ["branch", "--list", "diffy/collide"]), "");
         const worktreePath = path.join(yield* makeTmpDir("git-worktrees-"), "retry");
         yield* driver.createWorktree({
           cwd,
           path: worktreePath,
           refName: initialBranch,
-          newRefName: "aide/collide",
+          newRefName: "diffy/collide",
         });
-        assert.equal(yield* git(worktreePath, ["branch", "--show-current"]), "aide/collide");
+        assert.equal(yield* git(worktreePath, ["branch", "--show-current"]), "diffy/collide");
       }),
     );
 
@@ -9384,7 +9384,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
               cwd,
               path: path.join(folder, name),
               refName: initialBranch,
-              newRefName: `aide/${name}`,
+              newRefName: `diffy/${name}`,
             }),
           );
         const { worktree } = yield* create("next");
@@ -9476,7 +9476,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           const renamed = `${branch}-renamed`;
           assert.equal(yield* git(cwd, ["config", `branch.${renamed}.remote`]), "origin");
           assert.equal(
-            yield* git(cwd, ["config", `branch.${renamed}.aide-merge-base-ref`]),
+            yield* git(cwd, ["config", `branch.${renamed}.diffy-merge-base-ref`]),
             `refs/remotes/origin/${initialBranch}`,
           );
         }
@@ -9492,7 +9492,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const driver = yield* GitVcsDriver.GitVcsDriver;
         // A multi-model send launches one worktree per model with the same message, so their
         // generated names often match and the renames can land together.
-        const temporaryBranches = ["aide/aaaa1111", "aide/bbbb2222", "aide/cccc3333"];
+        const temporaryBranches = ["diffy/aaaa1111", "diffy/bbbb2222", "diffy/cccc3333"];
         yield* Effect.forEach(temporaryBranches, (branch) =>
           driver.createWorktree({
             cwd,
@@ -9540,7 +9540,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           });
 
           assert.equal(
-            yield* driver.readConfigValue(cwd, "branch.feature/branch.aide-merge-base"),
+            yield* driver.readConfigValue(cwd, "branch.feature/branch.diffy-merge-base"),
             baseBranch,
           );
         }),
@@ -9570,7 +9570,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           });
 
           assert.equal(
-            yield* driver.readConfigValue(cwd, "branch.feature/remote.aide-merge-base"),
+            yield* driver.readConfigValue(cwd, "branch.feature/remote.diffy-merge-base"),
             branch,
           );
           const preview = yield* driver.getReviewDiffPreview({ cwd: worktreePath });
@@ -9883,7 +9883,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         }),
     );
 
-    it.effect("resolves the submodule mode from the option, then aide.json", () =>
+    it.effect("resolves the submodule mode from the option, then diffy.json", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const pathService = yield* Path.Path;
@@ -9912,11 +9912,11 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           branch: string,
           submodules: WorktreeSubmodules | null = null,
         ) {
-          yield* writeTextFile(cwd, "aide.json", `{ "worktreeSubmodules": "${fileMode}" }`);
-          yield* git(cwd, ["add", "aide.json"]);
+          yield* writeTextFile(cwd, "diffy.json", `{ "worktreeSubmodules": "${fileMode}" }`);
+          yield* git(cwd, ["add", "diffy.json"]);
           yield* git(cwd, ["commit", "--allow-empty", "-m", `submodules: ${fileMode}`]);
           const worktreePath = pathService.join(worktreesDir, branch);
-          const disabled = yield* Ref.make<"settings" | "aide.json" | false>(false);
+          const disabled = yield* Ref.make<"settings" | "diffy.json" | false>(false);
           yield* driver.createWorktree(
             { cwd, path: worktreePath, refName: initialBranch, newRefName: branch },
             {
@@ -9954,14 +9954,14 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           nested: false,
         });
         assert.deepEqual(yield* createWithMode("none", "none"), {
-          disabled: "aide.json",
+          disabled: "diffy.json",
           inner: false,
           nested: false,
         });
       }).pipe(withGitFileProtocol),
     );
 
-    it.effect("checks out only the aide.json sparse patterns in a new worktree", () =>
+    it.effect("checks out only the diffy.json sparse patterns in a new worktree", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const pathService = yield* Path.Path;
@@ -9972,7 +9972,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* writeTextFile(repo, "sparse-patterns.txt", "/*\n!/assets/\n");
         yield* writeTextFile(
           repo,
-          "aide.json",
+          "diffy.json",
           `{ "worktreeSparsePatternsPath": "./sparse-patterns.txt" }`,
         );
         yield* git(repo, ["add", "."]);
@@ -10225,7 +10225,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         });
         yield* Effect.addFinalizer(() => Effect.sync(() => rmdir.mockRestore()));
 
-        const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "aide-removing");
+        const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "diffy-removing");
         assert.throws(
           () => removeWorktreeContents(worktreePath, mark, process.pid),
           /older copies are in/,
@@ -10250,7 +10250,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         Effect.gen(function* () {
           const pathService = yield* Path.Path;
           const worktreePath = pathService.join(yield* makeTmpDir("git-worktrees-"), "finished");
-          const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "aide-removing");
+          const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "diffy-removing");
           const cache = yield* makeTmpDir("package-cache-");
           yield* writeTextFile(cache, "lib.pyd", "library\n");
           yield* writeTextFile(worktreePath, ".git", "gitdir: elsewhere\n");
@@ -10277,7 +10277,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
       Effect.gen(function* () {
         const pathService = yield* Path.Path;
         const worktreePath = pathService.join(yield* makeTmpDir("git-worktrees-"), "finished");
-        const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "aide-removing");
+        const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "diffy-removing");
         const files = [".git", "README.md", "src/index.ts"];
         for (const file of files) yield* writeTextFile(worktreePath, file, "content\n");
         const fs = process.getBuiltinModule("node:fs");
@@ -10314,7 +10314,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         Effect.gen(function* () {
           const pathService = yield* Path.Path;
           const worktreePath = pathService.join(yield* makeTmpDir("git-worktrees-"), "busy");
-          const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "aide-removing");
+          const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "diffy-removing");
           const files = [".git", "README.md", "build/out.txt", "src/index.ts"];
           for (const file of files) yield* writeTextFile(worktreePath, file, "content\n");
           const fs = process.getBuiltinModule("node:fs");
@@ -10345,7 +10345,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
       const pathService = yield* Path.Path;
       const root = yield* makeTmpDir("git-worktrees-");
       const worktreePath = pathService.join(root, "busy");
-      const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "aide-removing");
+      const mark = pathService.join(yield* makeTmpDir("git-worktree-admin-"), "diffy-removing");
       for (const file of [".git", "app/node_modules/pkg/index.js", "src/index.ts"])
         yield* writeTextFile(worktreePath, file, "older\n");
       const fs = process.getBuiltinModule("node:fs");
@@ -10849,17 +10849,17 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const lockPath = path.join(cwd, ".git", "config.lock");
         yield* fileSystem.writeFileString(lockPath, "");
         const { driver, failures } = yield* makeDriverReleasingLock(
-          (args) => args[1] === "aide.test",
+          (args) => args[1] === "diffy.test",
           lockPath,
         );
 
         // The retry waits on the real clock; the lock is already gone by then.
         yield* TestClock.withLive(
-          driver.writeConfigValue({ cwd, key: "aide.test", value: "written" }),
+          driver.writeConfigValue({ cwd, key: "diffy.test", value: "written" }),
         );
 
         assert.equal(yield* Ref.get(failures), 1);
-        assert.equal(yield* git(cwd, ["config", "aide.test"]), "written");
+        assert.equal(yield* git(cwd, ["config", "diffy.test"]), "written");
       }),
     );
 
@@ -10888,7 +10888,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         const driver = yield* GitVcsDriver.GitVcsDriver;
         const fileSystem = yield* FileSystem.FileSystem;
         // Remote names come from .git/config. Read as an option, this one runs `touch` in cwd.
-        const remoteName = "--upload-pack=touch${IFS}aide-marker;false";
+        const remoteName = "--upload-pack=touch${IFS}diffy-marker;false";
         yield* git(remote, ["init", "--bare"]);
         yield* git(cwd, [
           "push",
@@ -10903,7 +10903,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* driver.fetchRemote({ cwd, remoteName });
         const head = yield* driver.fetchRefCommit({ cwd, ref: "refs/pull/7/head" });
 
-        assert.isFalse(yield* fileSystem.exists((yield* Path.Path).join(cwd, "aide-marker")));
+        assert.isFalse(yield* fileSystem.exists((yield* Path.Path).join(cwd, "diffy-marker")));
         assert.equal(head.commitSha, yield* git(cwd, ["rev-parse", "HEAD"]));
         assert.equal(
           yield* git(cwd, ["rev-parse", `refs/remotes/${remoteName}/${initialBranch}`]),
@@ -10918,47 +10918,47 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* initRepoWithCommit(cwd);
         const driver = yield* GitVcsDriver.GitVcsDriver;
 
-        yield* git(cwd, ["remote", "add", "origin", "https://github.com/otherhours/aide.git"]);
+        yield* git(cwd, ["remote", "add", "origin", "https://github.com/otherhours/diffy.git"]);
 
         const reusedForSsh = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "git@github.com:otherhours/aide.git",
+          url: "git@github.com:otherhours/diffy.git",
         });
         assert.equal(reusedForSsh, "origin");
 
         const reusedForSshScheme = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "ssh://git@github.com/otherhours/aide",
+          url: "ssh://git@github.com/otherhours/diffy",
         });
         assert.equal(reusedForSshScheme, "origin");
 
         const reusedForBareSshScheme = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "ssh://github.com/otherhours/aide",
+          url: "ssh://github.com/otherhours/diffy",
         });
         assert.equal(reusedForBareSshScheme, "origin");
 
         const reusedForSshPort = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "ssh://git@github.com:22/otherhours/aide",
+          url: "ssh://git@github.com:22/otherhours/diffy",
         });
         assert.equal(reusedForSshPort, "origin");
 
         const reusedForSshWithPort = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "ssh://git@github.com:22/otherhours/aide.git",
+          url: "ssh://git@github.com:22/otherhours/diffy.git",
         });
         assert.equal(reusedForSshWithPort, "origin");
 
         const addedForFork = yield* driver.ensureRemote({
           cwd,
           preferredName: "octocat",
-          url: "git@github.com:octocat/aide.git",
+          url: "git@github.com:octocat/diffy.git",
         });
         assert.equal(addedForFork, "octocat");
         assert.equal(yield* git(cwd, ["remote"]), "octocat\norigin");
@@ -12091,7 +12091,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           cwd,
           path: worktreePath,
           refName: resolvedBase.commitSha,
-          newRefName: "aide/fetched-origin",
+          newRefName: "diffy/fetched-origin",
           baseRefName: resolvedBase.remoteRefName,
         });
 
@@ -12105,7 +12105,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           remoteHead,
         );
         assert.equal(
-          yield* driver.readConfigValue(worktreePath, "branch.aide/fetched-origin.remote"),
+          yield* driver.readConfigValue(worktreePath, "branch.diffy/fetched-origin.remote"),
           null,
         );
         const status = yield* driver.statusDetails(worktreePath);
@@ -12260,7 +12260,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         assert.equal(
           yield* driver.readConfigValue(
             worktreePath,
-            "branch.feature/from-upstream.aide-merge-base",
+            "branch.feature/from-upstream.diffy-merge-base",
           ),
           "release",
         );
@@ -12439,7 +12439,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         assert.equal(
           yield* (yield* GitVcsDriver.GitVcsDriver).readConfigValue(
             cwd,
-            "branch.feature/push.aide-merge-base",
+            "branch.feature/push.diffy-merge-base",
           ),
           "release",
         );
@@ -12589,11 +12589,11 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
             `refs/remotes/origin/${publishBranch}`,
           );
           assert.equal(
-            yield* driver.readConfigValue(cwd, `branch.${branch}.aide-merge-base`),
+            yield* driver.readConfigValue(cwd, `branch.${branch}.diffy-merge-base`),
             baseBranch,
           );
           assert.equal(
-            yield* driver.readConfigValue(cwd, `branch.${branch}.aide-merge-base-ref`),
+            yield* driver.readConfigValue(cwd, `branch.${branch}.diffy-merge-base-ref`),
             local ? `refs/heads/${baseBranch}` : `refs/remotes/upstream/${baseBranch}`,
           );
           assert.equal(yield* git(cwd, ["rev-parse", `refs/heads/${baseBranch}`]), upstreamDevSha);
@@ -12620,7 +12620,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
     it.effect.each([
       { upstreamRef: "refs/remotes/origin/main", baseKey: "gh-merge-base" },
-      { upstreamRef: "refs/heads/main", baseKey: "aide-merge-base" },
+      { upstreamRef: "refs/heads/main", baseKey: "diffy-merge-base" },
     ])(
       "keeps a recorded $baseKey when publishing a branch tracking $upstreamRef",
       ({ upstreamRef, baseKey }) =>
@@ -12637,7 +12637,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* git(cwd, ["config", `branch.feature/y.${baseKey}`, "release/v2"]);
           yield* git(cwd, [
             "config",
-            "branch.feature/y.aide-merge-base-ref",
+            "branch.feature/y.diffy-merge-base-ref",
             "refs/heads/release/v2",
           ]);
           yield* writeTextFile(cwd, "feature.txt", "feature\n");
@@ -12658,7 +12658,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           );
           assert.equal(yield* driver.readBranchBase(cwd, "feature/y"), "release/v2");
           assert.equal(
-            yield* driver.readConfigValue(cwd, "branch.feature/y.aide-merge-base-ref"),
+            yield* driver.readConfigValue(cwd, "branch.feature/y.diffy-merge-base-ref"),
             "refs/heads/release/v2",
           );
         }),
@@ -12676,7 +12676,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           yield* git(origin, ["init", "--bare"]);
           yield* git(fork, ["init", "--bare"]);
           yield* git(cwd, ["remote", "add", "origin", origin]);
-          // e.g. the remote aide adds when checking out a pull request from alice's fork.
+          // e.g. the remote diffy adds when checking out a pull request from alice's fork.
           yield* git(cwd, ["remote", "add", "alice", fork]);
           yield* git(cwd, ["checkout", "-b", "alice/fix"]);
           yield* writeTextFile(cwd, "fix.txt", "fix\n");

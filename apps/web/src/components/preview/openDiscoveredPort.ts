@@ -1,6 +1,6 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { DiscoveredLocalServer } from "@aide/contracts/preview";
-import { mapAtomCommandResult, type AtomCommandResult } from "@aide/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { DiscoveredLocalServer } from "@diffy/contracts/preview";
+import { mapAtomCommandResult, type AtomCommandResult } from "@diffy/client-runtime/state/runtime";
 
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";

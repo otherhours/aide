@@ -1,17 +1,17 @@
-import { projectPanelPath } from "@aide/client-runtime/project-entry-path";
-import { mediaFileReference, mediaUrlReference } from "@aide/client-runtime/media-reference";
+import { projectPanelPath } from "@diffy/client-runtime/project-entry-path";
+import { mediaFileReference, mediaUrlReference } from "@diffy/client-runtime/media-reference";
 import type {
   AssetImageDimensions,
   AssetResource,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/contracts/assets";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import {
   isWindowsAbsolutePath,
   normalizeProjectPathForComparison,
   resolveWorkspaceFilePath,
-} from "@aide/shared/path";
+} from "@diffy/shared/path";
 import { msg, useGT, useMessages } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import {
@@ -32,7 +32,7 @@ import {
 } from "../../assets/assetUrls";
 import type { MessageResolver } from "../../i18n/messages";
 import { cn } from "../../lib/utils";
-import { DRIVE_COLON } from "@aide/shared/markdownClipboard";
+import { DRIVE_COLON } from "@diffy/shared/markdownClipboard";
 import { rightPanelHostRef, useRightPanelStore } from "../../rightPanelStore";
 import { readProject, readThreadShell } from "../../state/entities";
 import { cancelDetachedImage } from "../media/cancelDetachedImage";

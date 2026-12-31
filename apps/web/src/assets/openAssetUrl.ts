@@ -1,5 +1,5 @@
-import type { AssetResource } from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AssetResource } from "@diffy/contracts/assets";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { useState } from "react";
 
 import { type AssetUrlState, useAssetUrlState, useShownImageAssetUrlState } from "./assetUrls";

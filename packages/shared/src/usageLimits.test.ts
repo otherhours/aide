@@ -1,8 +1,8 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
+import { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

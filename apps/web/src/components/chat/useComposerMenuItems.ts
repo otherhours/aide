@@ -1,32 +1,32 @@
-import { projectPanelPath } from "@aide/client-runtime/project-entry-path";
+import { projectPanelPath } from "@diffy/client-runtime/project-entry-path";
 import { msg, useGT, useMessages } from "gt-react";
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@aide/client-runtime/thread-pull-requests";
+} from "@diffy/client-runtime/thread-pull-requests";
 import {
   matchComposerEnvironmentItems,
   matchComposerProjectItems,
   matchComposerThreadItems,
-} from "@aide/client-runtime/composerThreadItems";
+} from "@diffy/client-runtime/composerThreadItems";
 import {
   composerSearchQuery,
   settleComposerSearch,
-} from "@aide/client-runtime/composer-editor/trigger-continuation";
+} from "@diffy/client-runtime/composer-editor/trigger-continuation";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
-import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { PullRequestListInput } from "@aide/contracts/pullRequest";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import type { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { PullRequestListInput } from "@diffy/contracts/pullRequest";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@aide/shared/composerPullRequestMatches";
-import { formatProviderSkillDisplayName } from "@aide/shared/inlineSkills";
-import { matchesPullRequestQuery } from "@aide/shared/pullRequestComposerTrigger";
+} from "@diffy/shared/composerPullRequestMatches";
+import { formatProviderSkillDisplayName } from "@diffy/shared/inlineSkills";
+import { matchesPullRequestQuery } from "@diffy/shared/pullRequestComposerTrigger";
 
 import type { ComposerTrigger } from "../../composer-logic";
 import type { DraftId } from "../../composerDraftStore";
@@ -35,7 +35,7 @@ import {
   dedupeSlashMenuItems,
   getProviderSkillsForSlashMenu,
   getProviderSlashCommandsForSlashMenu,
-} from "@aide/client-runtime/providerSkills";
+} from "@diffy/client-runtime/providerSkills";
 import { searchProviderSkills } from "../../providerSkillSearch";
 import { useProjects, useVisibleThreadShells } from "~/state/entities";
 import { useEnvironmentIdentities, useEnvironmentMachines } from "~/state/environments";
@@ -370,7 +370,7 @@ export function useComposerMenuItems({
           skill.description ??
           (skill.scope ? gt`${{ scope: skill.scope }} skill` : ""),
       }));
-      // aide's `/clear` replaces the provider's, which would clear a session aide still treats as live.
+      // diffy's `/clear` replaces the provider's, which would clear a session diffy still treats as live.
       const visibleProviderSlashCommandItems = providerSlashCommandItems.filter(
         (item) =>
           (item.command.name !== "compact" || compactSlashCommandAvailable) &&

@@ -1,12 +1,12 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { ProjectIconOverride } from "@aide/contracts/project";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { ProjectIconOverride } from "@diffy/contracts/project";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { type M, useMessages, msg } from "gt-react";

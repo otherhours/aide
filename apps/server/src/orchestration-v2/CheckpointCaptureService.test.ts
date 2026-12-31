@@ -11,19 +11,19 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import {
   CHECKPOINT_TOO_LARGE_NOTICE,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2Run,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   VcsCheckpointSizeLimitError,
   type VcsError,
   VcsProcessTimeoutError,
-} from "@aide/contracts/vcs";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@diffy/contracts/vcs";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -768,7 +768,7 @@ it.layer(layerProjectionStoreTest)("CheckpointCaptureServiceV2", (it) => {
         ),
       ).pipe(
         Layer.provide(
-          ServerConfig.ServerConfig.layerTest(process.cwd(), { prefix: "aide-capture-test-" }),
+          ServerConfig.ServerConfig.layerTest(process.cwd(), { prefix: "diffy-capture-test-" }),
         ),
         Layer.provide(layerNode),
       );

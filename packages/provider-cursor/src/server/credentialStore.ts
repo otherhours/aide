@@ -1,13 +1,13 @@
 import type { SdkCredentialStore } from "@cursor/sdk";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderSetupError } from "@aide/contracts/providerSetup";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { ProviderSetupError } from "@diffy/contracts/providerSetup";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 
 const Credentials = Schema.fromJsonString(
   Schema.Struct({
@@ -78,7 +78,7 @@ export const makeCursorCredentialStore = Effect.fn("makeCursorCredentialStore")(
         }).pipe(
           Effect.mapError(
             () =>
-              // oxlint-disable-next-line aide/require-error-cause -- wire error; the encode failure can quote the credentials it rejected
+              // oxlint-disable-next-line diffy/require-error-cause -- wire error; the encode failure can quote the credentials it rejected
               new ProviderSetupError({
                 instanceId,
                 operation: "credentials",
@@ -93,7 +93,7 @@ export const makeCursorCredentialStore = Effect.fn("makeCursorCredentialStore")(
   return { store, binding: credentials.binding };
 });
 
-/** The unexpired API key from this instance's aide sign-in, read without loading the SDK. */
+/** The unexpired API key from this instance's diffy sign-in, read without loading the SDK. */
 export const readStoredCursorApiKey = Effect.fn("readStoredCursorApiKey")(function* (
   instanceId: ProviderInstanceId,
 ) {

@@ -1,6 +1,6 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import { isZipError } from "@aide/client-runtime/zip/error";
-import { ZIP_ERROR_MESSAGES } from "@aide/client-runtime/zip/error-messages";
+import { errorDisplayMessage } from "@diffy/client-runtime/errors";
+import { isZipError } from "@diffy/client-runtime/zip/error";
+import { ZIP_ERROR_MESSAGES } from "@diffy/client-runtime/zip/error-messages";
 import { type M, mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";

@@ -1,26 +1,26 @@
-import { pastedSecretReferenceFiles } from "@aide/client-runtime/secret-request";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { pastedSecretReferenceFiles } from "@diffy/client-runtime/secret-request";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { useParams } from "@tanstack/react-router";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import {
   getAddProjectInitialQuery,
   getCloneDestinationPath,
   getCloneDirectoryPath,
   projectPathWhitespaceMessage,
   projectSubdirectory,
-} from "@aide/client-runtime/operations/projects";
-import { hasUnrepresentableProjectPathWhitespace } from "@aide/client-runtime/state/projects";
-import { resolvePastedPath } from "@aide/shared/path";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { ProjectIgnoredFile } from "@aide/contracts/project";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+} from "@diffy/client-runtime/operations/projects";
+import { hasUnrepresentableProjectPathWhitespace } from "@diffy/client-runtime/state/projects";
+import { resolvePastedPath } from "@diffy/shared/path";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
+import type { ProjectIgnoredFile } from "@diffy/contracts/project";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
 import {
   type CloneProtocol,
   cloneUrlForProtocol,
   cloneUrlProtocol,
   withoutRemoteUrlCredentials,
-} from "@aide/shared/cloneUrl";
+} from "@diffy/shared/cloneUrl";
 import { ArrowRightIcon } from "lucide-react";
 import { useId, useState } from "react";
 import { useMessages, T, useGT, Var, plural, part } from "gt-react";
@@ -331,7 +331,7 @@ function AddProjectToMachineDialog({ request }: { request: AddProjectToMachineRe
                 </span>
               </div>
               <div className="flex w-28 flex-col items-center gap-0.5 text-muted-foreground text-xs">
-                {/* oxlint-disable-next-line aide/no-untranslated-copy -- git command name */}
+                {/* oxlint-disable-next-line diffy/no-untranslated-copy -- git command name */}
                 <span>git clone</span>
                 <span className="flex w-full items-center">
                   <span className="h-px flex-1 bg-border" />

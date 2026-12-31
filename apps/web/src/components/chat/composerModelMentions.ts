@@ -1,5 +1,5 @@
-import { rankComposerModelMentions } from "@aide/client-runtime/composer-model-mentions";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { rankComposerModelMentions } from "@diffy/client-runtime/composer-model-mentions";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 
 import { isProviderInstancePickerReady, type ProviderInstanceEntry } from "../../providerInstances";
 import type { ComposerCommandItem } from "./ComposerCommandMenu";

@@ -1,14 +1,14 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const peer = `
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -49,20 +49,20 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "Provider settings show a Codex CLI login after its home is created",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("demo");
+  async ({ diffy, app, screen }) => {
+    await diffy.project("demo");
     const instanceId = ProviderInstanceId.make("codex-login-demo");
     const binaryPath = await runPromise(
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const homePath = path.join(AIDE_HOME, "fresh-codex-home");
+        const homePath = path.join(DIFFY_HOME, "fresh-codex-home");
         const binaryPath = writeFakeCli({
-          directory: path.join(AIDE_HOME, "bin"),
+          directory: path.join(DIFFY_HOME, "bin"),
           name: "codex-login-demo",
           source: peer,
           env: { CODEX_HOME: homePath },
         });
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {
             backgroundActivity: {
@@ -87,7 +87,7 @@ test(
     );
 
     try {
-      await aide.open(`/settings/providers?instanceId=${instanceId}`);
+      await diffy.open(`/settings/providers?instanceId=${instanceId}`);
       await screen.getByText("Unavailable", { exact: true }).first().waitFor();
       await runPromise(run(binaryPath, ["login"]));
       try {
@@ -102,8 +102,8 @@ test(
         Effect.gen(function* () {
           const fs = yield* FileSystem.FileSystem;
           const path = yield* Path.Path;
-          const home = path.join(AIDE_HOME, "fresh-codex-home");
-          yield* fs.rename(home, path.join(AIDE_HOME, "previous-codex-home"));
+          const home = path.join(DIFFY_HOME, "fresh-codex-home");
+          yield* fs.rename(home, path.join(DIFFY_HOME, "previous-codex-home"));
           yield* fs.makeDirectory(home);
         }),
       );
@@ -118,7 +118,7 @@ test(
     } finally {
       await runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
           yield* client["server.updateSettings"]({
             patch: { backgroundActivity: { profile: "balanced", overrides: {} } },
             providerInstanceMutation: { operation: "remove", instanceId },

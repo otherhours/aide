@@ -1,24 +1,24 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Finishing a workspace move leaves another thread's move dialog open",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const source = await aide.project("Source");
-    await aide.project("Destination");
-    await aide.open();
+  async ({ diffy, app, browser, screen }) => {
+    const source = await diffy.project("Source");
+    await diffy.project("Destination");
+    await diffy.open();
     await browser.locator("[data-chat-provider-model-picker-label]").first().tap();
     await screen.getByRole("option", /Multi turn/).waitFor();
     await browser.keyboard.press("Escape");
-    const next = await aide.thread({
+    const next = await diffy.thread({
       project: source,
       title: "Next work",
       messages: ["Next prompt"],
     });
-    await aide.thread({ project: source, title: "First work", messages: ["First prompt"] });
+    await diffy.thread({ project: source, title: "First work", messages: ["First prompt"] });
     await browser.addInitScript(() => {
       const NativeWebSocket = window.WebSocket;
       window.WebSocket = class extends NativeWebSocket {
@@ -55,7 +55,7 @@ test(
       };
     });
 
-    await aide.open(next);
+    await diffy.open(next);
     await screen.getByRole("button", "First work", { exact: false }).first().tap();
     const dialog = screen.getByRole("dialog", "Move thread to project");
     const openMoveDialog = async (thread: string) => {

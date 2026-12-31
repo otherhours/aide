@@ -6,18 +6,18 @@ import type {
   FilesystemEntryMetadata,
   FilesystemGetMetadataInput,
   FilesystemGetMetadataResult,
-} from "@aide/contracts/filesystem";
+} from "@diffy/contracts/filesystem";
 import type {
   ProjectReadFileInput,
   ProjectReadFileResult,
   ProjectWriteFileInput,
   ProjectWriteFileResult,
-} from "@aide/contracts/project";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { fileContentRevision } from "@aide/shared/fileContentRevision";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { isNetworkPath } from "@aide/shared/path";
+} from "@diffy/contracts/project";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import { fileContentRevision } from "@diffy/shared/fileContentRevision";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as KeyedLock from "@diffy/shared/KeyedLock";
+import { isNetworkPath } from "@diffy/shared/path";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -63,7 +63,7 @@ const realpathWithFallback = (target: string) =>
   });
 
 export const Realpath = Context.Reference<(target: string) => Promise<string>>(
-  "aide/workspace/WorkspaceFileSystem/Realpath",
+  "diffy/workspace/WorkspaceFileSystem/Realpath",
   {
     defaultValue: () => realpathWithFallback,
   },
@@ -179,7 +179,7 @@ export class WorkspaceFileSystem extends Context.Service<
       | KnownWorkspaces.UnknownWorkspaceError
     >;
   }
->()("aide/workspace/WorkspaceFileSystem") {}
+>()("diffy/workspace/WorkspaceFileSystem") {}
 
 const UTF8_BOM = "\uFEFF";
 

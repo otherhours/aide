@@ -17,11 +17,11 @@ import {
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
-import { defaultInstanceIdForDriver, ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { readCustomModelEntries } from "@aide/shared/model";
+import { defaultInstanceIdForDriver, ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { readCustomModelEntries } from "@diffy/shared/model";
 import type { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@aide/shared/nodeRuntime";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@diffy/shared/nodeRuntime";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -35,9 +35,9 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 import {
   acpRegistryLiveCatalogKey,
   normalizeAcpRegistryCommands,
@@ -46,24 +46,24 @@ import {
 } from "./probe.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import { makeAcpNativeLoggerFactory } from "@aide/provider-acp/server/nativeLogging";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
+import * as AcpSessionRuntime from "@diffy/provider-acp/server/AcpSessionRuntime";
+import { makeAcpNativeLoggerFactory } from "@diffy/provider-acp/server/nativeLogging";
+import * as ProviderEventLoggers from "@diffy/provider-core/server/ProviderEventLoggers";
+import { mergeProviderInstanceEnvironment } from "@diffy/provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@diffy/provider-core/server/failure";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@aide/provider-core/server/adapterDriver";
+} from "@diffy/provider-core/server/adapterDriver";
 import {
   AcpProviderCapabilities,
   makeAcpAdapter,
   type AcpAdapterExtensionContext,
   type AcpAdapterFlavor,
   type AcpAdapterRuntimeInput,
-} from "@aide/provider-acp/server/adapter";
+} from "@diffy/provider-acp/server/adapter";
 
 export const ACP_REGISTRY_PROVIDER = ProviderDriverKind.make("acpRegistry");
 export const ACP_REGISTRY_DEFAULT_INSTANCE_ID = defaultInstanceIdForDriver(ACP_REGISTRY_PROVIDER);
@@ -269,7 +269,7 @@ export const makeAcpRegistryAdapter = Effect.fn("makeAcpRegistryAdapter")(functi
   const copilotRouting = isCopilot ? makeCopilotSubagentRouting() : undefined;
   // Copilot CLI 1.0.105 rejects stdio MCP servers from the client, and Command Code cannot
   // start the stdio bridge on Windows (it spawns MCP commands through cmd.exe, which splits
-  // the unquoted "aide (Beta).exe" path). Both take aide's MCP endpoint over ACP HTTP.
+  // the unquoted "diffy (Beta).exe" path). Both take diffy's MCP endpoint over ACP HTTP.
   const useHttpMcpServers =
     copilotRouting !== undefined || prefersHttpMcpTransport(options.settings);
   const flavor: AcpAdapterFlavor = {

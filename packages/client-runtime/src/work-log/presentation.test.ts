@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 
-import { ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { compactDynamicToolOutput } from "@aide/shared/toolOutput";
+import { ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
+import { compactDynamicToolOutput } from "@diffy/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { mSource, type M } from "gt-i18n";
 
@@ -198,7 +198,7 @@ describe("resolveWorkEntryToolPresentation", () => {
       id: "clone",
       createdAt: "2026-09-19T00:00:00.000Z",
       tone: "tool",
-      label: "aide-code.aide_project_clone",
+      label: "diffy-code.diffy_project_clone",
       toolLifecycleStatus: "inProgress",
       itemType: "dynamic_tool",
       toolData: { output: { isError: true } },
@@ -209,18 +209,18 @@ describe("resolveWorkEntryToolPresentation", () => {
     expect(workEntryDisplayIndicatesToolFailure(entry)).toBe(true);
     const childFailure = {
       ...entry,
-      label: "aide-code.task_status",
+      label: "diffy-code.task_status",
       toolLifecycleStatus: "completed" as const,
       toolData: { output: { taskId: "child", status: "failed", summary: "command not found" } },
     };
     expect(workEntryDisplayIndicatesToolFailure(childFailure)).toBe(false);
   });
   it.each(["merged", "closed"])("does not claim a watch on a pull request already %s", (state) => {
-    const input = { url: "https://github.com/otherhours/aide/pull/12" };
+    const input = { url: "https://github.com/otherhours/diffy/pull/12" };
     // Clients only receive the compact form of a tool's output.
     const watchCall = (output: Record<string, unknown>) =>
       resolveWorkEntryToolPresentation({
-        label: "mcp__aide__watch_pull_request",
+        label: "mcp__diffy__watch_pull_request",
         toolLifecycleStatus: "completed",
         toolData: { input, output: compactDynamicToolOutput(output) },
       })?.displayName;
@@ -230,7 +230,7 @@ describe("resolveWorkEntryToolPresentation", () => {
       {
         id: "watch",
         createdAt: "2026-01-01T00:00:00.000Z",
-        label: "mcp__aide__watch_pull_request",
+        label: "mcp__diffy__watch_pull_request",
         tone: "tool",
         toolLifecycleStatus: "completed",
         toolData: { input, output: compactDynamicToolOutput({ watching: false, state }) },
@@ -238,7 +238,7 @@ describe("resolveWorkEntryToolPresentation", () => {
     ]);
     expect(group.summary).toBe("Did not watch 1 pull request");
   });
-  it.each(["mcp__aide__preview_click", "aide-code.preview_click"])(
+  it.each(["mcp__diffy__preview_click", "diffy-code.preview_click"])(
     "recognizes browser tool names across providers: %s",
     (label) => {
       expect(resolveWorkEntryToolPresentation({ label })).toEqual({

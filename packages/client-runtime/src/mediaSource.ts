@@ -1,19 +1,19 @@
-import type { AssetResource } from "@aide/contracts/assets";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { AssetResource } from "@diffy/contracts/assets";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,
   mediaMimeTypeFromExtension,
-} from "@aide/shared/mediaPreview";
+} from "@diffy/shared/mediaPreview";
 
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
   type MarkdownImageSource,
 } from "./markdownImages.ts";
-import { fileBasename } from "@aide/shared/path";
-import { splitFilePathPosition } from "@aide/shared/fileLinks";
-import { splitMarkdownLinkSearchAndHash } from "@aide/shared/markdownLinks";
+import { fileBasename } from "@diffy/shared/path";
+import { splitFilePathPosition } from "@diffy/shared/fileLinks";
+import { splitMarkdownLinkSearchAndHash } from "@diffy/shared/markdownLinks";
 import {
   mediaFileReference,
   mediaReferenceFileName,

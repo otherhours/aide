@@ -2,11 +2,11 @@ import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, useMessages } from "gt-react";
 
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { UsageLimitSourceSnapshots } from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
-import { collectProviderUsageLimits, hasProviderUsageLimits } from "@aide/shared/usageLimits";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { UsageLimitSourceSnapshots } from "@diffy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { collectProviderUsageLimits, hasProviderUsageLimits } from "@diffy/shared/usageLimits";
 import { useState } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { appAtomRegistry } from "../../rpc/atomRegistry";

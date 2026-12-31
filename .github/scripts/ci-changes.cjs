@@ -22,15 +22,15 @@ const RUNS_EVERYTHING = [
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@aide/desktop", "@aide/web", "aide"]],
+  [/^scripts\/lib\//, ["@diffy/desktop", "@diffy/web", "diffy"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
-  [/^apps\/desktop\/gnome-extension\//, ["@aide/scripts"]],
-  [/^native\/browser-secret\//, ["@aide/desktop"]],
-  [/^native\/kde-snap-shot\//, ["@aide/desktop"]],
-  [/^native\/mac-modifier-pair\//, ["@aide/desktop"]],
-  [/^native\/libghostty-vt\//, ["@aide/web"]],
+  [/^apps\/desktop\/gnome-extension\//, ["@diffy/scripts"]],
+  [/^native\/browser-secret\//, ["@diffy/desktop"]],
+  [/^native\/kde-snap-shot\//, ["@diffy/desktop"]],
+  [/^native\/mac-modifier-pair\//, ["@diffy/desktop"]],
+  [/^native\/libghostty-vt\//, ["@diffy/web"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
-  [/^docs\/user\/remote-relay-troubleshooting\.md$/, ["aide"]],
+  [/^docs\/user\/remote-relay-troubleshooting\.md$/, ["diffy"]],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 
@@ -38,12 +38,12 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text, and each client's search
   // order to test where results land.
-  "@aide/evals": ["aide", "@aide/client-runtime", "@aide/web"],
-  "@aide/provider-pi": ["@aide/client-runtime"],
-  "@aide/scripts": ["@aide/desktop", "@aide/web", "aide", "@aide/provider-cursor"],
+  "@diffy/evals": ["diffy", "@diffy/client-runtime", "@diffy/web"],
+  "@diffy/provider-pi": ["@diffy/client-runtime"],
+  "@diffy/scripts": ["@diffy/desktop", "@diffy/web", "diffy", "@diffy/provider-cursor"],
 };
 // The server bundles the web build without importing it.
-const BUILD_ONLY_DEPS = { aide: ["@aide/web"] };
+const BUILD_ONLY_DEPS = { diffy: ["@diffy/web"] };
 
 // Startup, migration, settlement, and sidebar paths that decide whether an upgraded user's
 // threads show after launch. Build runs scripts/smoke-desktop-app.ts for them, so they do not
@@ -64,46 +64,46 @@ const DESKTOP_LAUNCH = [
 const GHOSTTY =
   /^native\/libghostty-vt\/|^packages\/terminal-ghostty\/src\/vendor\/|^apps\/web\/scripts\/(build-libghostty-wasm\.sh|ghostty-write-pty\.zig)$/;
 
-const OWN_TEST_JOB = new Set(["aide", "@aide/web", "@aide/monorepo"]);
+const OWN_TEST_JOB = new Set(["diffy", "@diffy/web", "@diffy/monorepo"]);
 // Packages whose `test` task lives in vite.config.ts (for Vite+ caching) rather than package.json scripts.
 const VITE_TASK_TEST_PACKAGES = new Set([
-  "@aide/client-runtime",
-  "@aide/contracts",
-  "@aide/desktop",
-  "@aide/evals",
-  "@aide/issue-tracker-jira",
-  "@aide/issue-tracker-linear",
-  "@aide/oxlint-plugin-aide",
-  "@aide/provider-acp",
-  "@aide/provider-acp-registry",
-  "@aide/provider-copilot",
-  "@aide/provider-core",
-  "@aide/provider-cursor",
-  "@aide/provider-fx",
-  "@aide/provider-kiro",
-  "@aide/provider-muse",
-  "@aide/provider-opencode",
-  "@aide/provider-pi",
-  "@aide/provider-testing",
-  "@aide/secret-provider-core",
-  "@aide/secret-provider-onepassword",
-  "@aide/shared",
-  "@aide/source-control-azure-devops",
-  "@aide/source-control-bitbucket",
-  "@aide/source-control-bitbucket-data-center",
-  "@aide/source-control-core",
-  "@aide/source-control-cursor-origin",
-  "@aide/source-control-forgejo",
-  "@aide/source-control-gitcafe",
-  "@aide/source-control-github",
-  "@aide/source-control-gitlab",
-  "@aide/source-control-tanstack-source",
-  "@aide/ssh",
-  "@aide/tailscale",
-  "@aide/task-cache",
+  "@diffy/client-runtime",
+  "@diffy/contracts",
+  "@diffy/desktop",
+  "@diffy/evals",
+  "@diffy/issue-tracker-jira",
+  "@diffy/issue-tracker-linear",
+  "@diffy/oxlint-plugin-diffy",
+  "@diffy/provider-acp",
+  "@diffy/provider-acp-registry",
+  "@diffy/provider-copilot",
+  "@diffy/provider-core",
+  "@diffy/provider-cursor",
+  "@diffy/provider-fx",
+  "@diffy/provider-kiro",
+  "@diffy/provider-muse",
+  "@diffy/provider-opencode",
+  "@diffy/provider-pi",
+  "@diffy/provider-testing",
+  "@diffy/secret-provider-core",
+  "@diffy/secret-provider-onepassword",
+  "@diffy/shared",
+  "@diffy/source-control-azure-devops",
+  "@diffy/source-control-bitbucket",
+  "@diffy/source-control-bitbucket-data-center",
+  "@diffy/source-control-core",
+  "@diffy/source-control-cursor-origin",
+  "@diffy/source-control-forgejo",
+  "@diffy/source-control-gitcafe",
+  "@diffy/source-control-github",
+  "@diffy/source-control-gitlab",
+  "@diffy/source-control-tanstack-source",
+  "@diffy/ssh",
+  "@diffy/tailscale",
+  "@diffy/task-cache",
   "effect-acp",
   "effect-codex-app-server",
-  "aide-relay",
+  "diffy-relay",
 ]);
 
 function readWorkspace() {
@@ -153,7 +153,7 @@ function ownersOf(file, roots) {
   if (path.posix.basename(file) === "package.json") return null;
   if (RUNS_EVERYTHING.some((pattern) => pattern.test(file))) return null;
   // scripts/build-desktop-artifact.test.ts reads the crates' sources.
-  if (RUST.test(file)) return ["@aide/scripts", ...extra];
+  if (RUST.test(file)) return ["@diffy/scripts", ...extra];
 
   let end = file.lastIndexOf("/");
   while (end > 0) {
@@ -197,7 +197,7 @@ function decide(files, packages, full) {
         }
       }
     }
-    scriptsChanged = affected.has("@aide/scripts");
+    scriptsChanged = affected.has("@diffy/scripts");
     for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
       if (deps.some((dep) => affected.has(dep))) affected.add(name);
     }
@@ -216,13 +216,13 @@ function decide(files, packages, full) {
   return {
     affected: [...affected].sort(),
     outputs: {
-      build: has("@aide/desktop") || has("aide") || has("@aide/web") || desktopLaunch,
+      build: has("@diffy/desktop") || has("diffy") || has("@diffy/web") || desktopLaunch,
       desktop_launch: desktopLaunch,
       test: tested.length > 0,
       // Empty means every package the Test job covers.
       test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
-      test_web: has("@aide/web"),
-      test_server: has("aide"),
+      test_web: has("@diffy/web"),
+      test_server: has("diffy"),
       rust: everything || rust,
       release_smoke: scriptsChanged,
       ghostty: files === null || files.some((file) => GHOSTTY.test(file)),

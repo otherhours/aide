@@ -1,9 +1,9 @@
 import { assert, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { CommandId, EventId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { VcsProcessSpawnError, VcsProcessTimeoutError } from "@aide/contracts/vcs";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { CommandId, EventId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { VcsProcessSpawnError, VcsProcessTimeoutError } from "@diffy/contracts/vcs";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -128,7 +128,7 @@ const withScratch = <A, E>(
 ) =>
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
-    const baseDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-managed-folders-" });
+    const baseDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-managed-folders-" });
     return yield* body({ baseDir }).pipe(Effect.provide(layer(baseDir, options)));
   }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)));
 
@@ -250,7 +250,7 @@ it.effect("keeps the same Scratch project and thread folders after the data fold
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-moved-home-" });
+    const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-moved-home-" });
     const oldBaseDir = path.join(home, "old");
     const newBaseDir = path.join(home, "new");
     yield* fileSystem.makeDirectory(oldBaseDir);
@@ -340,7 +340,7 @@ it.effect("leaves the Scratch project alone when the data folder moves into a Gi
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-moved-checkout-" });
+    const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-moved-checkout-" });
     const oldBaseDir = path.join(home, "old");
     const checkout = path.join(home, "checkout");
     const newBaseDir = path.join(checkout, "data");
@@ -495,7 +495,7 @@ const withGitEnv = <A, E, R>(
 ) =>
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
-    const emptyConfig = yield* fileSystem.makeTempFileScoped({ prefix: "aide-gitconfig-" });
+    const emptyConfig = yield* fileSystem.makeTempFileScoped({ prefix: "diffy-gitconfig-" });
     const hostEnv: NodeJS.ProcessEnv = { ...(yield* HostProcess.Environment) };
     for (const key of GIT_IDENTITY_KEYS) delete hostEnv[key];
     return yield* effect.pipe(

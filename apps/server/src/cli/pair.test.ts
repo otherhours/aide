@@ -5,10 +5,10 @@ import * as NodePath from "node:path";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { AuthStandardClientScopes } from "@aide/contracts/auth";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@aide/contracts/environment";
-import * as NetService from "@aide/shared/Net";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { AuthStandardClientScopes } from "@diffy/contracts/auth";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@diffy/contracts/environment";
+import * as NetService from "@diffy/shared/Net";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -42,7 +42,7 @@ import { resolveHostCliCommand } from "./invocation.ts";
 import { ServePortOccupiedError } from "./pair.ts";
 
 import packageJson from "../../package.json" with { type: "json" };
-import { buildPairingAppLink } from "@aide/shared/remote";
+import { buildPairingAppLink } from "@diffy/shared/remote";
 
 const makeFixtureDir = (prefix: string) =>
   FileSystem.FileSystem.pipe(
@@ -99,7 +99,7 @@ const withDescriptorServer = <A, E, R>(
   Effect.acquireUseRelease(
     Effect.callback<NodeHttp.Server>((resume) => {
       const server = NodeHttp.createServer((request, response) => {
-        if (request.url === "/.well-known/aide/environment") {
+        if (request.url === "/.well-known/diffy/environment") {
           response.writeHead(200, { "content-type": "application/json" });
           response.end(JSON.stringify(descriptor));
           return;
@@ -119,7 +119,7 @@ const withDescriptorServer = <A, E, R>(
     (server) => Effect.sync(() => server.close()),
   );
 
-describe("aide pair", () => {
+describe("diffy pair", () => {
   it.effect("publishes an IPv6-only server through Tailscale Serve when pairing", () =>
     withDescriptorServer(
       (origin) =>
@@ -133,7 +133,7 @@ describe("aide pair", () => {
               if (command.args[0] === "serve" && command.args[1] === "--bg") {
                 const target = String(command.args.at(-1));
                 const descriptor = yield* Effect.promise(async () =>
-                  (await fetch(new URL("/.well-known/aide/environment", target))).json(),
+                  (await fetch(new URL("/.well-known/diffy/environment", target))).json(),
                 );
                 expect(descriptor).toEqual(testDescriptor);
                 serving = true;
@@ -160,7 +160,7 @@ describe("aide pair", () => {
             }),
           );
 
-          const baseDir = yield* makeFixtureDir("aide-pair-ipv6-test-");
+          const baseDir = yield* makeFixtureDir("diffy-pair-ipv6-test-");
           yield* persistServerRuntimeState({
             path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
             state: yield* makePersistedServerRuntimeState({
@@ -176,7 +176,7 @@ describe("aide pair", () => {
                 if (String(input).startsWith(origin)) return fetch(input, init);
                 assert.equal(
                   String(input),
-                  "https://pair-test.tail.ts.net/.well-known/aide/environment",
+                  "https://pair-test.tail.ts.net/.well-known/diffy/environment",
                 );
                 return serving
                   ? Response.json(testDescriptor)
@@ -247,7 +247,7 @@ describe("aide pair", () => {
               );
             });
 
-            const baseDir = yield* makeFixtureDir("aide-pair-ts-held-");
+            const baseDir = yield* makeFixtureDir("diffy-pair-ts-held-");
             yield* persistServerRuntimeState({
               path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
               state: yield* makePersistedServerRuntimeState({
@@ -332,7 +332,7 @@ describe("aide pair", () => {
           );
         });
 
-        const baseDir = yield* makeFixtureDir("aide-pair-ts-subpath-");
+        const baseDir = yield* makeFixtureDir("diffy-pair-ts-subpath-");
         yield* persistServerRuntimeState({
           path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
           state: yield* makePersistedServerRuntimeState({
@@ -376,7 +376,7 @@ describe("aide pair", () => {
   it.effect("mints a token and prints a QR pairing URL for a live server", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const baseDir = yield* makeFixtureDir("aide-pair-test-");
+        const baseDir = yield* makeFixtureDir("diffy-pair-test-");
         const port = Number(new URL(origin).port);
         const statePath = NodePath.join(baseDir, "userdata", "server-runtime.json");
         yield* persistServerRuntimeState({
@@ -410,7 +410,7 @@ describe("aide pair", () => {
           readonly scopes: ReadonlyArray<string>;
         }>;
         assert.equal(credentials.length, 1);
-        assert.equal(credentials[0]?.label, "aide pair");
+        assert.equal(credentials[0]?.label, "diffy pair");
         assert.deepEqual(credentials[0]?.scopes, AuthStandardClientScopes);
       }),
     ).pipe(
@@ -434,7 +434,7 @@ describe("aide pair", () => {
   it.effect("refuses --tailscale before turning on Serve when the policy keeps clients local", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const baseDir = yield* makeFixtureDir("aide-pair-policy-test-");
+        const baseDir = yield* makeFixtureDir("diffy-pair-policy-test-");
         const policyPath = NodePath.join(baseDir, "policy.json");
         NodeFS.writeFileSync(
           policyPath,
@@ -460,7 +460,7 @@ describe("aide pair", () => {
             ),
             Effect.provide(
               ConfigProvider.layer(
-                ConfigProvider.fromEnv({ env: { AIDE_DEV_MANAGED_POLICY_PATH: policyPath } }),
+                ConfigProvider.fromEnv({ env: { DIFFY_DEV_MANAGED_POLICY_PATH: policyPath } }),
               ),
             ),
             Effect.flip,
@@ -478,7 +478,7 @@ describe("aide pair", () => {
   it.effect("ignores runtime state whose recorded pid is no longer alive", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const baseDir = yield* makeFixtureDir("aide pair pid test-");
+        const baseDir = yield* makeFixtureDir("diffy pair pid test-");
         const statePath = NodePath.join(baseDir, "userdata", "server-runtime.json");
         const state = yield* makePersistedServerRuntimeState({
           config: { host: "127.0.0.1", devUrl: undefined },
@@ -496,7 +496,7 @@ describe("aide pair", () => {
         const rendered = String(
           typeof error === "object" && error !== null && "cause" in error ? error.cause : error,
         );
-        assert.include(rendered, "No running aide server found.");
+        assert.include(rendered, "No running diffy server found.");
         for (const subcommand of ["serve", "connect"]) {
           const { command } = yield* resolveHostCliCommand(subcommand, ["--base-dir", baseDir]);
           assert.include(rendered, `\`${command}\``);
@@ -510,7 +510,7 @@ describe("aide pair", () => {
   it.effect("does not fall back to the shared home from a linked worktree", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const root = yield* makeFixtureDir("aide-pair-worktree-test-");
+        const root = yield* makeFixtureDir("diffy-pair-worktree-test-");
         const worktree = NodePath.join(root, "worktree");
         NodeFS.mkdirSync(worktree);
         NodeFS.writeFileSync(
@@ -530,13 +530,13 @@ describe("aide pair", () => {
           runCli(["pair"]).pipe(
             Effect.provideService(HostProcess.WorkingDirectory, worktree),
             Effect.provide(
-              ConfigProvider.layer(ConfigProvider.fromEnv({ env: { AIDE_HOME: sharedHome } })),
+              ConfigProvider.layer(ConfigProvider.fromEnv({ env: { DIFFY_HOME: sharedHome } })),
             ),
             Effect.flip,
           ),
         );
 
-        assert.include(String(error), "No running aide server found.");
+        assert.include(String(error), "No running diffy server found.");
         assert.notInclude(String(error), sharedHome);
         assert.deepEqual(NodeFS.readdirSync(NodePath.join(sharedHome, "userdata")), [
           "server-runtime.json",
@@ -551,7 +551,7 @@ describe("aide pair", () => {
     withDescriptorServer(
       (origin) =>
         Effect.gen(function* () {
-          const baseDir = yield* makeFixtureDir("aide-pair-protocol-test-");
+          const baseDir = yield* makeFixtureDir("diffy-pair-protocol-test-");
           yield* persistServerRuntimeState({
             path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
             state: yield* makePersistedServerRuntimeState({
@@ -571,7 +571,7 @@ describe("aide pair", () => {
           if (Exit.isFailure(exit)) {
             assert.include(
               String(Cause.squash(exit.cause)),
-              `aide@0.0.45 pair --base-dir ${baseDir}`,
+              `diffy@0.0.45 pair --base-dir ${baseDir}`,
             );
           }
         }),
@@ -585,7 +585,7 @@ describe("aide pair", () => {
   it.effect("explains a tailnet without HTTPS serve instead of running tailscale serve", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const baseDir = yield* makeFixtureDir("aide-pair-ts-test-");
+        const baseDir = yield* makeFixtureDir("diffy-pair-ts-test-");
         yield* persistServerRuntimeState({
           path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
           state: yield* makePersistedServerRuntimeState({
@@ -639,7 +639,7 @@ describe("aide pair", () => {
   it.effect("says to start Tailscale when it is stopped", () =>
     withDescriptorServer((origin) =>
       Effect.gen(function* () {
-        const baseDir = yield* makeFixtureDir("aide-pair-ts-stopped-");
+        const baseDir = yield* makeFixtureDir("diffy-pair-ts-stopped-");
         yield* persistServerRuntimeState({
           path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
           state: yield* makePersistedServerRuntimeState({
@@ -741,7 +741,7 @@ describe("auth session revoke", () => {
   ] as const)("$label", ({ recorded, lockHeld, server, outcome }) =>
     provideCliTestLayers(
       Effect.gen(function* () {
-        const baseDir = yield* makeFixtureDir("aide-cli-revoke-test-");
+        const baseDir = yield* makeFixtureDir("diffy-cli-revoke-test-");
         const statePath = NodePath.join(baseDir, "userdata", "server-runtime.json");
         const issued = JSON.parse(
           yield* captureStdout(
@@ -843,7 +843,7 @@ describe("auth scope options", () => {
     "issues and persists only the selected scopes for auth $group $action",
     ({ group, action }) =>
       Effect.gen(function* () {
-        const baseDir = yield* makeFixtureDir("aide-cli-auth-scopes-test-");
+        const baseDir = yield* makeFixtureDir("diffy-cli-auth-scopes-test-");
         const output = yield* captureStdout(
           runCli([
             "auth",
@@ -878,7 +878,7 @@ describe("auth scope options", () => {
 describe("auth pairing create --base-url", () => {
   it.effect.each(["http://192.168.1.5:3773"])("prints a pair URL for %s", (baseUrl) =>
     Effect.gen(function* () {
-      const baseDir = yield* makeFixtureDir("aide-cli-base-url-test-");
+      const baseDir = yield* makeFixtureDir("diffy-cli-base-url-test-");
       const output = yield* captureStdout(
         runCli([
           "auth",

@@ -1,4 +1,4 @@
-import { providerAuthReturnUrl } from "@aide/shared/providerAuthReturnUrl";
+import { providerAuthReturnUrl } from "@diffy/shared/providerAuthReturnUrl";
 import { rawAsset } from "../rawAsset.ts";
 
 const template = rawAsset("provider/codexAuthCallback.raw.html");
@@ -21,9 +21,9 @@ export function codexAuthCallbackPage(
   const title = success ? "You're signed in" : "Sign-in couldn't finish";
   const description = success
     ? destination
-      ? "Returning to aide. You're ready to continue."
-      : "Return to aide to continue. You can close this tab."
-    : "Return to aide and try signing in again.";
+      ? "Returning to diffy. You're ready to continue."
+      : "Return to diffy to continue. You can close this tab."
+    : "Return to diffy and try signing in again.";
   const values: Record<string, string> = {
     title: escapeHtml(title),
     description,
@@ -34,7 +34,7 @@ export function codexAuthCallbackPage(
       success && destination
         ? `<meta http-equiv="refresh" content="1;url=${escapeHtml(destination)}">`
         : "",
-    link: destination ? `<a href="${escapeHtml(destination)}">Return to aide</a>` : "",
+    link: destination ? `<a href="${escapeHtml(destination)}">Return to diffy</a>` : "",
   };
   return template.replace(/__([a-z]+)__/g, (_, key: string) => values[key]!);
 }

@@ -1,9 +1,9 @@
 import { msg } from "gt-i18n";
 import { MarkedText, messageFromError, translatableMessage } from "../errors/translatable.ts";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { RelayHostRequest } from "@aide/contracts/relay";
-import { hostKeyThumbprint, hostRequestCode } from "@aide/shared/hostRequest";
-import { decodeRelayJwt } from "@aide/shared/relayJwt";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { RelayHostRequest } from "@diffy/contracts/relay";
+import { hostKeyThumbprint, hostRequestCode } from "@diffy/shared/hostRequest";
+import { decodeRelayJwt } from "@diffy/shared/relayJwt";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -347,7 +347,7 @@ const logListingFailure =
       Effect.tapCause((cause) => {
         if (Cause.hasInterruptsOnly(cause)) return Effect.void;
         const { message, traceId } = describeManagedRelayFailure(cause);
-        return Effect.logError(`[aide-cloud] Relay ${label} listing failed`).pipe(
+        return Effect.logError(`[diffy-cloud] Relay ${label} listing failed`).pipe(
           Effect.annotateLogs({ message, traceId }),
         );
       }),

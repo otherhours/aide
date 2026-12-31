@@ -1,5 +1,5 @@
-import type { FileManagerRevealKind } from "@aide/contracts/editor";
-import type { ExecutionEnvironmentPlatformOs } from "@aide/contracts/environment";
+import type { FileManagerRevealKind } from "@diffy/contracts/editor";
+import type { ExecutionEnvironmentPlatformOs } from "@diffy/contracts/environment";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";

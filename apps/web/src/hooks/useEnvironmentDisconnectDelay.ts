@@ -1,5 +1,5 @@
-import { deadlineAfter } from "@aide/client-runtime/clock";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { deadlineAfter } from "@diffy/client-runtime/clock";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

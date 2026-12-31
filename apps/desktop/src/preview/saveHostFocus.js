@@ -1,5 +1,5 @@
 (async (guestId) => {
-  const composition = globalThis.__aidePreviewComposition;
+  const composition = globalThis.__diffyPreviewComposition;
   if (composition) {
     const field = document.activeElement;
     let timer;
@@ -16,11 +16,11 @@
     } finally {
       clearTimeout(timer);
     }
-    if (document.activeElement !== field || globalThis.__aidePreviewComposition) {
+    if (document.activeElement !== field || globalThis.__diffyPreviewComposition) {
       throw new Error("The active input changed. Retry the pointer action.");
     }
   }
-  const state = (globalThis.__aidePreviewFocus ??= { saved: null, presses: [] });
+  const state = (globalThis.__diffyPreviewFocus ??= { saved: null, presses: [] });
   const active = document.activeElement;
   let pressed = false;
   try {

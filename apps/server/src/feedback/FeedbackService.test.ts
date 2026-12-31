@@ -12,12 +12,12 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { AgentFeedbackMode } from "@aide/contracts/settings";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { AgentFeedbackMode } from "@diffy/contracts/settings";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -169,7 +169,7 @@ const makeBaseTurnItems = (): ReadonlyArray<OrchestrationV2TurnItem> => {
     ...[2, 3, 4, 5].map((turn) => userMessage(turn, `Ask ${turn}.`)),
     ...Array.from({ length: 100 }, () => commandExecution(3, 0)),
     assistantMessage(5, "Done in /srv/checkouts/acme-app-7."),
-    dynamicTool(6, "mcp__aide__aide_thread_read", {
+    dynamicTool(6, "mcp__diffy__diffy_thread_read", {
       status: "failed",
       startedAt: at(0),
       completedAt: at(1_500),
@@ -187,12 +187,12 @@ const makeBaseTurnItems = (): ReadonlyArray<OrchestrationV2TurnItem> => {
     ...[2, 6].flatMap((turn) =>
       Array.from({ length: 6 }, () => assistantMessage(turn, "z".repeat(2_000))),
     ),
-    dynamicTool(6, "aide-code.aide_thread_read", { status: "running" }),
-    dynamicTool(5, "mcp__aide__aide_feedback", { status: "running" }),
-    dynamicTool(6, "mcp__aide__aide_feedback", { status: "failed" }),
+    dynamicTool(6, "diffy-code.diffy_thread_read", { status: "running" }),
+    dynamicTool(5, "mcp__diffy__diffy_feedback", { status: "running" }),
+    dynamicTool(6, "mcp__diffy__diffy_feedback", { status: "failed" }),
     // The call making the card in the active run, as Claude names it and as OpenCode 2 does.
-    dynamicTool(6, "mcp__aide__aide_feedback", { status: "running" }),
-    dynamicTool(6, "aide-thread_1_aide_feedback", { status: "running" }),
+    dynamicTool(6, "mcp__diffy__diffy_feedback", { status: "running" }),
+    dynamicTool(6, "diffy-thread_1_diffy_feedback", { status: "running" }),
   ];
 };
 
@@ -357,7 +357,7 @@ const withHarness = <A, E>(
       ToolFailures.layer,
     );
     const layerStore = Layer.fresh(Store.layer).pipe(Layer.provideMerge(layerBase));
-    const layerFeedback = Feedback.layer(() => ["aide_thread_read", "aide_feedback"]).pipe(
+    const layerFeedback = Feedback.layer(() => ["diffy_thread_read", "diffy_feedback"]).pipe(
       Layer.provideMerge(layerStore),
     );
 
@@ -565,7 +565,7 @@ const approved = (
 
 const input = {
   kind: "bug" as const,
-  subject: "aide_thread_read",
+  subject: "diffy_thread_read",
   expected: "Items for a completed thread.",
   actual: "No items.",
   workaround: "",
@@ -603,7 +603,7 @@ it.effect("scrubs the caller's private values and sends only the event contract"
         cards,
         {
           kind: "other",
-          subject: "mcp__aide__aide_thread_read",
+          subject: "mcp__diffy__diffy_thread_read",
           expected: `Reading /srv/checkouts/acme-app-7 on acme/secret-launch as ${NodeOS.userInfo().username}`,
           actual:
             "git@github.com:acme/payments.git in Acme Payments with sk-proj-abcdefghij1234567890",
@@ -615,7 +615,7 @@ it.effect("scrubs the caller's private values and sends only the event contract"
       );
       expect(local).toMatchObject({
         kind: "other",
-        subject: "aide_thread_read",
+        subject: "diffy_thread_read",
         expected: "Reading [redacted] on [redacted] as [redacted]",
         actual: "[redacted] in [redacted] with [redacted]",
         workaround: "x".repeat(300),
@@ -631,14 +631,14 @@ it.effect("scrubs the caller's private values and sends only the event contract"
       expect(closed.conversationTrace).toBeUndefined();
 
       yield* Ref.set(telemetry, true);
-      const sent = yield* feedback.submit({ ...input, subject: "aide thread show" }, fromThread);
+      const sent = yield* feedback.submit({ ...input, subject: "diffy thread show" }, fromThread);
       expect("sent" in sent && sent.sent).toBe(true);
       expect(yield* Ref.get(events)).toEqual([
         [
           "agent.feedback",
           {
             kind: "bug",
-            subject: "aide thread show",
+            subject: "diffy thread show",
             userRequested: false,
             trace: null,
             source: "mcp",
@@ -647,7 +647,7 @@ it.effect("scrubs the caller's private values and sends only the event contract"
           },
         ],
       ]);
-      // Not a aide tool or command, so filed under general: the agent's word for it is not sent.
+      // Not a diffy tool or command, so filed under general: the agent's word for it is not sent.
       yield* feedback.submit({ ...input, subject: "agent-device" }, { source: "cli" });
       expect((yield* Ref.get(events))[1]).toEqual([
         "agent.feedback",
@@ -659,11 +659,11 @@ it.effect("scrubs the caller's private values and sends only the event contract"
           source: "cli",
         },
       ]);
-      yield* feedback.submit({ ...input, subject: "mcp__aide__aide_thread_read" }, fromThread);
-      // Codex's second server, for aide tools kept out of Code Mode, in both of its forms.
+      yield* feedback.submit({ ...input, subject: "mcp__diffy__diffy_thread_read" }, fromThread);
+      // Codex's second server, for diffy tools kept out of Code Mode, in both of its forms.
       for (const subject of [
-        "aide-code-direct.aide_thread_read",
-        "mcp__aide-code-direct__aide_thread_read",
+        "diffy-code-direct.diffy_thread_read",
+        "mcp__diffy-code-direct__diffy_thread_read",
       ])
         yield* feedback.submit({ ...input, subject }, { source: "cli" });
       expect(
@@ -675,12 +675,12 @@ it.effect("scrubs the caller's private values and sends only the event contract"
         })),
       ).toEqual([
         // The same problem again within a day stays on this machine.
-        { subject: "aide_thread_read", userRequested: false, sent: false, threadId: null },
-        { subject: "aide_thread_read", userRequested: false, sent: false, threadId: null },
-        { subject: "aide_thread_read", userRequested: false, sent: true, threadId },
+        { subject: "diffy_thread_read", userRequested: false, sent: false, threadId: null },
+        { subject: "diffy_thread_read", userRequested: false, sent: false, threadId: null },
+        { subject: "diffy_thread_read", userRequested: false, sent: true, threadId },
         { subject: "general", userRequested: false, sent: true, threadId: null },
-        { subject: "aide thread show", userRequested: false, sent: true, threadId },
-        { subject: "aide_thread_read", userRequested: true, sent: false, threadId },
+        { subject: "diffy thread show", userRequested: false, sent: true, threadId },
+        { subject: "diffy_thread_read", userRequested: true, sent: false, threadId },
       ]);
     }),
   ),
@@ -698,7 +698,7 @@ it.effect("names the failed call a report follows, and sends each problem once a
         .submit(input, fromThread)
         .pipe(Effect.map((stored) => "sent" in stored && stored.sent));
 
-      failures.note(threadId, "aide_thread_read", "thread_not_found", 0);
+      failures.note(threadId, "diffy_thread_read", "thread_not_found", 0);
       expect(yield* report).toBe(true);
       // The agent's kind does not make a new problem, and neither does a new turn.
       expect(yield* feedback.submit({ ...input, kind: "confusing" }, fromThread)).toMatchObject({
@@ -709,7 +709,7 @@ it.effect("names the failed call a report follows, and sends each problem once a
       expect(yield* sentCodes).toEqual(["thread_not_found"]);
 
       // Another failure of the same tool is another problem.
-      failures.note(threadId, "aide_thread_read", "invalid_request", 0);
+      failures.note(threadId, "diffy_thread_read", "invalid_request", 0);
       expect(yield* report).toBe(true);
       // A failure too long ago is not what the report is about, and no failure is a problem too.
       yield* TestClock.adjust(ToolFailures.TOOL_FAILURE_REPORT_WINDOW_MS + 1);
@@ -773,7 +773,7 @@ it.effect(
         expect((yield* Effect.flip(feedback.submit(input, fromThread))).message).toBe(
           "This turn already sent 3 agent feedback reports; nothing was sent.",
         );
-        // Outside a turn, such as `aide feedback`, 10 an hour.
+        // Outside a turn, such as `diffy feedback`, 10 an hour.
         const fromCli = { source: "cli" as const };
         yield* Effect.replicateEffect(feedback.submit(input, fromCli), 10, { discard: true });
         expect((yield* Effect.flip(feedback.submit(input, fromCli))).message).toBe(
@@ -805,16 +805,16 @@ it.effect("a card holds the outline and the conversation, and sends the one the 
         1, 2, 3, 4, 5,
       ]);
       expect(outline.entries.filter((entry) => entry.turn === 5 && entry.type === "tool")).toEqual([
-        { turn: 5, type: "tool", tool: "aide_thread_read", outcome: "error", durationMs: 1_500 },
+        { turn: 5, type: "tool", tool: "diffy_thread_read", outcome: "error", durationMs: 1_500 },
         { turn: 5, type: "tool", tool: "mcp", outcome: "ok" },
         { turn: 5, type: "tool", tool: "Read", outcome: "ok" },
         { turn: 5, type: "tool", tool: "shell", outcome: "error" },
-        { turn: 5, type: "tool", tool: "aide_thread_read", outcome: "unfinished" },
-        { turn: 5, type: "tool", tool: "aide_feedback", outcome: "error" },
+        { turn: 5, type: "tool", tool: "diffy_thread_read", outcome: "unfinished" },
+        { turn: 5, type: "tool", tool: "diffy_feedback", outcome: "error" },
       ]);
-      expect(outline.entries.filter((entry) => entry.tool === "aide_feedback")).toEqual([
-        { turn: 4, type: "tool", tool: "aide_feedback", outcome: "unfinished" },
-        { turn: 5, type: "tool", tool: "aide_feedback", outcome: "error" },
+      expect(outline.entries.filter((entry) => entry.tool === "diffy_feedback")).toEqual([
+        { turn: 4, type: "tool", tool: "diffy_feedback", outcome: "unfinished" },
+        { turn: 5, type: "tool", tool: "diffy_feedback", outcome: "error" },
       ]);
 
       // The conversation is the same outline with the scrubbed text of its turns, newest kept

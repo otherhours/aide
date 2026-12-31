@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@aide/shared/proposedPlanText";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@diffy/shared/proposedPlanText";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, useState, useId, type ComponentProps } from "react";
 import { AssistantCitationSource } from "./AssistantCitationSource";
@@ -7,10 +7,10 @@ import { findRevealRef } from "./markdownFindContext";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthFilesystemWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/state/runtime";
+import { AuthFilesystemWriteScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import {
   buildCollapsedProposedPlanPreviewMarkdown,
   buildProposedPlanMarkdownFilename,

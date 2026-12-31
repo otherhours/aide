@@ -1,5 +1,5 @@
-import type { DesktopBridge, DesktopServerExposureState } from "@aide/contracts/ipc";
-import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
+import type { DesktopBridge, DesktopServerExposureState } from "@diffy/contracts/ipc";
+import type { AdvertisedEndpoint } from "@diffy/contracts/remoteAccess";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
@@ -7,7 +7,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { msg } from "gt-react";
 
-import { markedTextEnglish, type MarkedText } from "@aide/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@diffy/client-runtime/errors";
 
 const DESKTOP_NETWORK_ACCESS_STALE_TIME_MS = 30_000;
 

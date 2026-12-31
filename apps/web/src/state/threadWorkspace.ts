@@ -1,9 +1,9 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/models";
-import { threadCanChangeProject } from "@aide/client-runtime/state/peerLinks";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadWorkspaceDestination } from "@aide/contracts/rpc";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@diffy/client-runtime/state/models";
+import { threadCanChangeProject } from "@diffy/client-runtime/state/peerLinks";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ThreadWorkspaceDestination } from "@diffy/contracts/rpc";
 import * as Atom from "effect/reactivity/Atom";
 
 import {

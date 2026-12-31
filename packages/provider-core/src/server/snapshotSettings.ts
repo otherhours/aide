@@ -1,4 +1,4 @@
-import type { ServerSettings, ServerSettingsError } from "@aide/contracts/settings";
+import type { ServerSettings, ServerSettingsError } from "@diffy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as Stream from "effect/Stream";

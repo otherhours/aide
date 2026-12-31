@@ -1,17 +1,17 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
-import { ProviderThreadId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
+import { graphemePrefix } from "@diffy/shared/graphemes";
+import { ProviderThreadId, RunId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2TurnItem,
   type OrchestrationV2Run,
   type OrchestrationV2ThreadProjection,
   OrchestrationV2ContextHandoff,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import type {
   ElementContextDetails,
   KnownComposerContextRecord,
-} from "@aide/contracts/composerContext";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/composerContext";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -32,13 +32,13 @@ import {
   limitCommandOutput,
   renderHistory,
   selectHistory,
-} from "@aide/provider-core/server/handoffBudget";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@diffy/provider-core/server/handoffBudget";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import {
   collectComposerContextReferences,
   formatComposerContextProviderPayload,
-} from "@aide/shared/composerContextReferences";
-import { createOrchestrationV2TurnItemVisibility } from "@aide/shared/orchestrationV2Timeline";
+} from "@diffy/shared/composerContextReferences";
+import { createOrchestrationV2TurnItemVisibility } from "@diffy/shared/orchestrationV2Timeline";
 import { turnItemsSinceContextBoundary } from "./contextBoundary.ts";
 import type {
   HandoffHistoryItem,
@@ -121,7 +121,7 @@ export interface ContextHandoffServiceV2Shape {
 export class ContextHandoffServiceV2 extends Context.Service<
   ContextHandoffServiceV2,
   ContextHandoffServiceV2Shape
->()("aide/orchestration-v2/ContextHandoffService/ContextHandoffServiceV2") {}
+>()("diffy/orchestration-v2/ContextHandoffService/ContextHandoffServiceV2") {}
 
 function compactText(text: string, maxLength = 240): string {
   const compacted = text.replace(/\s+/g, " ").trim();
@@ -367,7 +367,7 @@ export function makeSideChatContext(input: {
     "You are in a side chat beside the main thread. The main thread may still be running in the same worktree. Answer the user's questions; do not continue or redo the main thread's task.";
   const header = "Main thread activity since this side chat's starting point:";
   const truncated = "- Earlier items truncated.";
-  const footer = `Use aide_thread_read on thread ${input.parentThreadId} to see the main thread's live state.`;
+  const footer = `Use diffy_thread_read on thread ${input.parentThreadId} to see the main thread's live state.`;
   const kept: Array<string> = [];
   let omitted = false;
   // The cap covers the whole block, so the fixed lines are reserved before any digest line.
@@ -481,12 +481,12 @@ function withContextSources(
     if (record.kind === "response" && "citation" in record) {
       const { threadId, environmentId } = record.citation;
       const source = escapeHandoffJson({ threadId, environmentId, itemId: record.itemId });
-      text += `\n[Reply ${record.contextId}: aide_thread_read(${source})]`;
+      text += `\n[Reply ${record.contextId}: diffy_thread_read(${source})]`;
       emitted.add(key);
     } else if (record.kind === "thread" && "threadId" in record) {
       const { threadId, environmentId } = record;
       const source = escapeHandoffJson({ threadId, environmentId });
-      text += `\n[Thread ${record.contextId}: aide_thread_read(${source})]`;
+      text += `\n[Thread ${record.contextId}: diffy_thread_read(${source})]`;
       emitted.add(key);
     }
   }

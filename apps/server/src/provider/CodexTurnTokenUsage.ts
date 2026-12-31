@@ -1,4 +1,4 @@
-import type { TurnTokenUsage } from "@aide/contracts/providerRuntime";
+import type { TurnTokenUsage } from "@diffy/contracts/providerRuntime";
 import type * as EffectCodexSchema from "effect-codex-app-server/schema";
 
 type CodexCumulativeTokenUsage = {

@@ -1,4 +1,4 @@
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Console from "effect/Console";
@@ -45,7 +45,7 @@ export const UpConnectHooks = Context.Reference<{
   readonly hasCloudPublicConfig: boolean;
   readonly linkEnvironmentForConnect: typeof linkEnvironmentForConnect;
   readonly disconnectCloud: typeof disconnectCloud;
-}>("@aide/server/cli/up/UpConnectHooks", {
+}>("@diffy/server/cli/up/UpConnectHooks", {
   defaultValue: () => ({
     hasCloudPublicConfig,
     linkEnvironmentForConnect,
@@ -61,10 +61,10 @@ interface Setup {
   readonly service: BootService.BootServiceStatus;
   /** Null in builds without remote relay. Off when remote relay revoked the link. */
   readonly connect: boolean | null;
-  /** remote relay revoked the link; `aide connect` links again. */
+  /** remote relay revoked the link; `diffy connect` links again. */
   readonly connectRevoked: boolean;
   readonly lan: boolean;
-  /** An installed service with no AIDE_LAN or AIDE_HOST keeps the old default: on. */
+  /** An installed service with no DIFFY_LAN or DIFFY_HOST keeps the old default: on. */
   readonly lanFromOldDefault: boolean;
   readonly host: string | undefined;
 }
@@ -87,7 +87,7 @@ const readSetup = Effect.fn("cli.up.read_setup")(function* () {
   const service = yield* (yield* BootService.BootService).status;
   const { entries } = yield* CliService.readServiceEnv(baseDir);
   // Parsed as the server parses it.
-  const lan = yield* Config.Boolean("AIDE_LAN")
+  const lan = yield* Config.Boolean("DIFFY_LAN")
     .pipe(Config.option)
     .parse(ConfigProvider.fromEnv({ env: entries }));
   const secrets = yield* ServerSecretStore.ServerSecretStore;
@@ -108,13 +108,13 @@ const readSetup = Effect.fn("cli.up.read_setup")(function* () {
     connect,
     connectRevoked,
     lan: Option.getOrElse(lan, () => servesThisHome),
-    lanFromOldDefault: Option.isNone(lan) && servesThisHome && entries.AIDE_HOST === undefined,
-    host: entries.AIDE_HOST,
+    lanFromOldDefault: Option.isNone(lan) && servesThisHome && entries.DIFFY_HOST === undefined,
+    host: entries.DIFFY_HOST,
   } satisfies Setup;
 });
 
 /**
- * The routes `aide up` starts from. With no route flag it asks about every
+ * The routes `diffy up` starts from. With no route flag it asks about every
  * route, starting a machine with no service from remote relay. Any route flag
  * means it asks nothing and keeps the routes not named as they are.
  */
@@ -138,7 +138,7 @@ export const planRoutes = (
   };
 };
 
-/** A running service reads AIDE_LAN and its remote relay link only when it starts. */
+/** A running service reads DIFFY_LAN and its remote relay link only when it starts. */
 const needsRestart = (before: Routes, after: Routes) =>
   after.lan !== before.lan || (after.connect && !before.connect);
 
@@ -173,7 +173,7 @@ const formatSetup = (setup: Setup, hints: Hints) => {
   // This home's access settings reach no service, so only the service is shown.
   if (service.otherBaseDir !== undefined) {
     return [
-      `  ${"Service".padEnd(15)}installed for another aide home · ${service.otherBaseDir}`,
+      `  ${"Service".padEnd(15)}installed for another diffy home · ${service.otherBaseDir}`,
       "",
       `Pass \`${BootService.formatBootServiceBaseDirOption(service.otherBaseDir)}\` to manage it.`,
     ].join("\n");
@@ -184,7 +184,7 @@ const formatSetup = (setup: Setup, hints: Hints) => {
       !service.supported
         ? "unavailable"
         : service.installed
-          ? `installed · aide@${service.installedVersion ?? packageJson.version}`
+          ? `installed · diffy@${service.installedVersion ?? packageJson.version}`
           : "not installed",
     ],
     ...(setup.connect === null
@@ -193,7 +193,7 @@ const formatSetup = (setup: Setup, hints: Hints) => {
           [
             "remote relay",
             setup.connect
-              ? "on · your aide account"
+              ? "on · your diffy account"
               : setup.connectRevoked
                 ? `off · link revoked. Run \`${hints.connect}\`.`
                 : "off",
@@ -202,7 +202,7 @@ const formatSetup = (setup: Setup, hints: Hints) => {
     [
       "Local network",
       setup.host !== undefined
-        ? `overridden · AIDE_HOST=${setup.host}`
+        ? `overridden · DIFFY_HOST=${setup.host}`
         : setup.lanFromOldDefault
           ? "on · kept from an older install"
           : setup.lan
@@ -236,8 +236,8 @@ const formatNextSteps = (routes: Routes, serviceInstalled: boolean, hints: Hints
       ? []
       : [
           serviceInstalled
-            ? "Remote access is off. aide still runs here in the background."
-            : `Remote access is off. Run \`${hints.run}\` to use aide here.`,
+            ? "Remote access is off. diffy still runs here in the background."
+            : `Remote access is off. Run \`${hints.run}\` to use diffy here.`,
         ]),
   ].join("\n");
 
@@ -305,7 +305,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
       cause: "routes",
       userMessage: `No terminal. Choose access with ${
         before.connect === null ? "--lan" : "--connect or --lan"
-      }, or use --yes for the default. See \`aide up --help\`.`,
+      }, or use --yes for the default. See \`diffy up --help\`.`,
     });
   }
   if (routes.connect && !current.connect) yield* requireConnectAllowed;
@@ -324,7 +324,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     if (current.connect || before.connectRevoked) {
       yield* disconnect;
     }
-    if (current.lan) yield* CliService.writeServiceEnv(baseDir, { AIDE_LAN: "false" });
+    if (current.lan) yield* CliService.writeServiceEnv(baseDir, { DIFFY_LAN: "false" });
     return yield* Console.log(formatNextSteps(routes, false, hints));
   }
   const { installedVersion } = before.service;
@@ -346,7 +346,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     const confirmed = yield* Prompt.run(
       Prompt.Confirm({
         message: update
-          ? "Update and restart aide? Running agent turns will stop."
+          ? "Update and restart diffy? Running agent turns will stop."
           : "Apply changes and restart? Running agent turns will stop.",
         initial: true,
       }),
@@ -369,15 +369,15 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     !routes.connect && (current.connect || before.connectRevoked)
       ? (yield* disconnect).status === "failed"
       : false;
-  const previousLan = (yield* CliService.readServiceEnv(baseDir)).entries.AIDE_LAN;
-  // Also with no service manager: the file records the choice that `aide status` shows.
-  yield* CliService.writeServiceEnv(baseDir, { AIDE_LAN: String(routes.lan) });
+  const previousLan = (yield* CliService.readServiceEnv(baseDir)).entries.DIFFY_LAN;
+  // Also with no service manager: the file records the choice that `diffy status` shows.
+  yield* CliService.writeServiceEnv(baseDir, { DIFFY_LAN: String(routes.lan) });
   // When the service step fails, an installed service still runs with the old
   // value, so the file goes back to match it.
   // A new remote relay link is undone too, with any tunnel the failed start saved, so a
   // rerun sees it as a change and restarts. The sign-in stays.
   const restoreServiceEnv = before.service.installed
-    ? CliService.writeServiceEnv(baseDir, { AIDE_LAN: previousLan }).pipe(
+    ? CliService.writeServiceEnv(baseDir, { DIFFY_LAN: previousLan }).pipe(
         Effect.andThen(
           !routes.connect || current.connect
             ? Effect.void
@@ -394,22 +394,22 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     : Effect.void;
   if (before.host !== undefined) {
     yield* Console.warn(
-      `AIDE_HOST=${before.host} in service.env overrides the network choice. Remove it to apply it.`,
+      `DIFFY_HOST=${before.host} in service.env overrides the network choice. Remove it to apply it.`,
     );
   }
 
   const printServeCommand = Effect.fn(function* (reason: string) {
     const { command } = yield* resolveHostCliCommand("serve", [
       ...baseDirArgs,
-      // Explicit either way, so a AIDE_LAN in the shell cannot override the choice.
+      // Explicit either way, so a DIFFY_LAN in the shell cannot override the choice.
       routes.lan ? "--lan" : "--no-lan",
     ]);
     yield* Console.log(`${reason} Keep this command running:\n  ${command}`);
     // A host wins over --lan and --no-lan, as it does in service.env.
-    const shellHost = (yield* HostProcess.Environment).AIDE_HOST;
+    const shellHost = (yield* HostProcess.Environment).DIFFY_HOST;
     if (shellHost !== undefined) {
       yield* Console.warn(
-        `AIDE_HOST=${shellHost} in this shell overrides that choice. Unset it before you run the command.`,
+        `DIFFY_HOST=${shellHost} in this shell overrides that choice. Unset it before you run the command.`,
       );
     }
   });
@@ -418,10 +418,10 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     yield* printServeCommand("Background service unavailable.");
   } else {
     if (newer) {
-      yield* Console.log(`Keeping installed service version aide@${installedVersion}.`);
+      yield* Console.log(`Keeping installed service version diffy@${installedVersion}.`);
     }
     if (update && !interactive) {
-      yield* Console.log("Updating aide. Running agent turns will stop.");
+      yield* Console.log("Updating diffy. Running agent turns will stop.");
     }
     const progress = createUpdateProgress();
     const result = newer
@@ -461,7 +461,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
         yield* Console.log(`Run \`${command}\` to turn remote relay off.`);
       } else {
         if (!interactive && !stopped) {
-          yield* Console.log("Restarting aide. Running agent turns will stop.");
+          yield* Console.log("Restarting diffy. Running agent turns will stop.");
         }
         const outcome = yield* service.restart.pipe(Effect.tapError(() => rollBack));
         if (outcome === "queued") {
@@ -469,7 +469,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
         }
         if (outcome === "skipped") {
           yield* Console.log(
-            "The installed service was not restarted. Run `aide service status` to see why.",
+            "The installed service was not restarted. Run `diffy service status` to see why.",
           );
         }
         started = outcome === "restarted";
@@ -493,7 +493,7 @@ export const upCommand = Command.make("up", {
   ...projectLocationFlags,
   connect: Flag.Boolean("connect").pipe(
     Flag.withDescription(
-      "Allow access through remote relay with your aide account. Turn off with --no-connect.",
+      "Allow access through remote relay with your diffy account. Turn off with --no-connect.",
     ),
     Flag.optional,
   ),
@@ -511,17 +511,17 @@ export const upCommand = Command.make("up", {
   ),
   headless: headlessFlag,
 }).pipe(
-  Command.withShortDescription("Set up remote access and the aide background service."),
+  Command.withShortDescription("Set up remote access and the diffy background service."),
   Command.withDescription(
-    "Set up remote access and the aide background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
+    "Set up remote access and the diffy background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
   ),
   Command.withExamples([
-    { command: "aide up", description: "Choose remote access." },
-    { command: "aide up --connect", description: "Turn on remote relay. Keep other settings." },
-    { command: "aide up --lan", description: "Allow LAN access with pairing codes." },
-    { command: "aide up --no-lan", description: "Stop LAN access." },
-    { command: "aide up --yes", description: "Take the defaults with no questions." },
-    { command: "aide status --json", description: "Read the settings from a script." },
+    { command: "diffy up", description: "Choose remote access." },
+    { command: "diffy up --connect", description: "Turn on remote relay. Keep other settings." },
+    { command: "diffy up --lan", description: "Allow LAN access with pairing codes." },
+    { command: "diffy up --no-lan", description: "Stop LAN access." },
+    { command: "diffy up --yes", description: "Take the defaults with no questions." },
+    { command: "diffy status --json", description: "Read the settings from a script." },
   ]),
   Command.withHandler((flags) => runCloudCommand(flags, setUp(flags), { quietLogs: true })),
 );
@@ -532,15 +532,15 @@ export const connectCommand = Command.make("connect", {
   ...hostRequestFlags,
 }).pipe(
   Command.withDescription(
-    "Set up remote relay for this machine. Same as `aide up --connect`. With --for, ask a signed-in device to add it instead of signing in here.",
+    "Set up remote relay for this machine. Same as `diffy up --connect`. With --for, ask a signed-in device to add it instead of signing in here.",
   ),
   Command.withExamples([
-    { command: "aide connect", description: "Sign in here and turn on remote relay." },
+    { command: "diffy connect", description: "Sign in here and turn on remote relay." },
     {
-      command: "aide connect --for you@example.com --json",
+      command: "diffy connect --for you@example.com --json",
       description: "Ask to join that account. Approve from a signed-in device, even hours later.",
     },
-    { command: "aide connect request status", description: "Check that request." },
+    { command: "diffy connect request status", description: "Check that request." },
   ]),
   Command.withHandler((flags) =>
     runCloudCommand(
@@ -572,7 +572,7 @@ export const connectCommand = Command.make("connect", {
   Command.withSubcommands([...connectSubcommands, connectRequestCommand]),
 );
 
-/** `aide status --json`, for scripts and agents. */
+/** `diffy status --json`, for scripts and agents. */
 const setupJson = (setup: Setup) =>
   JSON.stringify(
     {
@@ -603,8 +603,8 @@ export const statusCommand = Command.make("status", {
 }).pipe(
   Command.withDescription("Show service setup and remote access settings."),
   Command.withExamples([
-    { command: "aide status", description: "Show the settings." },
-    { command: "aide status --json", description: "Print them for scripts and agents." },
+    { command: "diffy status", description: "Show the settings." },
+    { command: "diffy status --json", description: "Print them for scripts and agents." },
   ]),
   Command.withHandler(
     Effect.fn("cli.status")(function* (flags) {

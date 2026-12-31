@@ -1,19 +1,19 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import {
   planThreadPullRequestMutation,
   threadPullRequestLinkMode,
-} from "@aide/client-runtime/thread-pull-request-compatibility";
+} from "@diffy/client-runtime/thread-pull-request-compatibility";
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@aide/client-runtime/thread-pull-requests";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+} from "@diffy/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { useMessages, msg } from "gt-react";

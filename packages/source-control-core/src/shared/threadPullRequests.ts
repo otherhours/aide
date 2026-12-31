@@ -1,11 +1,11 @@
-import type { OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2AppThread } from "@diffy/contracts/orchestrationV2";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestKey,
   ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
-import { canonicalRepositoryPath } from "@aide/shared/git";
-import { visibleThreadPullRequests } from "@aide/shared/threadPullRequests";
+} from "@diffy/contracts/threadPullRequest";
+import { canonicalRepositoryPath } from "@diffy/shared/git";
+import { visibleThreadPullRequests } from "@diffy/shared/threadPullRequests";
 
 import type { SourceControlDefinitionRegistry } from "./definition.ts";
 

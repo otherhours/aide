@@ -1,10 +1,10 @@
-import { CommandId, type EnvironmentId, type ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { CommandId, type EnvironmentId, type ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import type {
   OrchestrationV2ShellSnapshot,
   OrchestrationV2ThreadFamily,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

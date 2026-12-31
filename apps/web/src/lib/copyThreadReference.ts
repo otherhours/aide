@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { formatFilePathForClipboard } from "@aide/client-runtime/media-actions";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { formatFilePathForClipboard } from "@diffy/client-runtime/media-actions";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import {
   resolveThreadReferenceCopyTarget,
   threadChipCopyTarget,
   type ThreadReferenceCopyTarget,
-} from "@aide/client-runtime/thread-reference";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ComposerContextClipboardFragment } from "@aide/contracts/composerContextClipboard";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@diffy/client-runtime/thread-reference";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ComposerContextClipboardFragment } from "@diffy/contracts/composerContextClipboard";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@aide/shared/composerContextClipboard";
-import { resolvePathLinkTarget } from "@aide/shared/fileLinks";
+} from "@diffy/shared/composerContextClipboard";
+import { resolvePathLinkTarget } from "@diffy/shared/fileLinks";
 import { mSource, getMessages, msg, select } from "gt-react";
 
 import { changeRequestTermKind } from "../components/pullRequest/changeRequestTerm";

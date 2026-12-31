@@ -1,17 +1,17 @@
-import { AuthStandardClientScopes } from "@aide/contracts/auth";
-import { CommandId, ProjectId } from "@aide/contracts/baseSchemas";
+import { AuthStandardClientScopes } from "@diffy/contracts/auth";
+import { CommandId, ProjectId } from "@diffy/contracts/baseSchemas";
 import {
   EnvironmentHttpCommonError,
   EnvironmentRequestInvalidError,
-} from "@aide/contracts/environmentHttp";
+} from "@diffy/contracts/environmentHttp";
 import {
   PROJECT_TRACKED_FOLDERS_MAX,
   type ProjectMutation,
   type ProjectSnapshot,
-} from "@aide/contracts/project";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { normalizeFileMetadataPath } from "@aide/shared/path";
+} from "@diffy/contracts/project";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { normalizeFileMetadataPath } from "@diffy/shared/path";
 import * as Console from "effect/Console";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -33,7 +33,7 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
 
 import * as ServerConfig from "../config.ts";
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 import { projectMutationOperation } from "../project/ProjectMutation.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
 import { type CliAuthLocationFlags, projectLocationFlags, resolveCliAuthConfig } from "./config.ts";

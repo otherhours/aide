@@ -1,17 +1,17 @@
-import { idleCompactionModeLabel } from "@aide/client-runtime/contract-labels";
-import type { WorktreeSubmodules } from "@aide/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { idleCompactionModeLabel } from "@diffy/client-runtime/contract-labels";
+import type { WorktreeSubmodules } from "@diffy/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   globalIdleCompaction,
   IdleCompactionMode,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import {
   PROJECT_FILE_BACKED_SETTINGS,
   type ProjectFileBackedSettingKey,
-} from "@aide/contracts/aideProjectFile";
+} from "@diffy/contracts/diffyProjectFile";
 import { CheckIcon, ChevronRightIcon, LayersIcon } from "lucide-react";
 import * as Equal from "effect/Equal";
 import { mSource, msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
@@ -38,7 +38,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { textDirection } from "../../textDirection";
 
 interface InheritanceLayer {
-  readonly key: "project" | "environment" | "aide.json" | "built-in";
+  readonly key: "project" | "environment" | "diffy.json" | "built-in";
   readonly label: string;
   readonly value: string;
   readonly effective: boolean;
@@ -220,14 +220,14 @@ export function settingInheritanceLayers(
   });
   if (fileBacked && target.projectId !== null) {
     layers.push({
-      key: "aide.json",
-      label: "aide.json",
+      key: "diffy.json",
+      label: "diffy.json",
       value:
-        source === "aide.json"
+        source === "diffy.json"
           ? formatValue(key, pick(target.settings[key]), resolve)
           : resolve(msg("Inherits")),
-      effective: source === "aide.json",
-      set: source === "aide.json",
+      effective: source === "diffy.json",
+      set: source === "diffy.json",
     });
   }
   // File-backed defaults come from the resolver, not the schema's decoded null.

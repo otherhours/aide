@@ -1,4 +1,4 @@
-import { type RepositoryIdentity, repositoryGroupingKeyOf } from "@aide/contracts/environment";
+import { type RepositoryIdentity, repositoryGroupingKeyOf } from "@diffy/contracts/environment";
 
 type Repository = Pick<RepositoryIdentity, "canonicalKey" | "origin">;
 

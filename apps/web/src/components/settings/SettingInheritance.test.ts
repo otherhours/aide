@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { isEnvironmentSettingCustomized, settingInheritanceLayers } from "./SettingInheritance";

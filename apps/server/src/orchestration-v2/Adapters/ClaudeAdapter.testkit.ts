@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   ProviderReplayEntry,
   type ProviderReplayTranscript,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderApprovalDecision } from "@aide/contracts/providerPolicy";
-import { ClaudeSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProviderApprovalDecision } from "@diffy/contracts/providerPolicy";
+import { ClaudeSettings } from "@diffy/contracts/settings";
 import {
   query,
   type CanUseTool,
@@ -15,8 +15,8 @@ import {
 } from "@anthropic-ai/claude-agent-sdk";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@diffy/shared/shell";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Duration from "effect/Duration";
@@ -35,16 +35,16 @@ import {
 } from "../../provider/Drivers/ClaudeExecutable.ts";
 import * as ClaudeAdapter from "./ClaudeAdapter.ts";
 import { claudeTaskOutputRoot } from "./ClaudeTaskOutputTail.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import * as ProviderInstallationGate from "../../provider/ProviderInstallationGate.ts";
-import { ProviderAdapterDriverCreateError } from "@aide/provider-core/server/adapterDriver";
+import { ProviderAdapterDriverCreateError } from "@diffy/provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import { randomUuidV4 } from "@aide/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@diffy/provider-core/server/randomUuid";
 import {
   makeReplayServerConfig,
   type OrchestratorV2ProviderReplayHarness,
 } from "../../../testkit/ProviderReplayHarness.ts";
-import type { ProviderReplayGate } from "@aide/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@diffy/provider-testing/replayGate";
 
 export const CLAUDE_AGENT_SDK_REPLAY_PROTOCOL = "claude-agent-sdk.query" as const;
 export const claudeBackgroundWakeResultLabel = (wakeNumber: number) =>

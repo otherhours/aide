@@ -2,13 +2,13 @@ import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DeviceServiceState } from "@aide/contracts/device";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@diffy/client-runtime/environment";
+import { runAtomCommand } from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { DeviceServiceState } from "@diffy/contracts/device";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { PreviewSessionSnapshot } from "@diffy/contracts/preview";
+import type { ServerConfig } from "@diffy/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

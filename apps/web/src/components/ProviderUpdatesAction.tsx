@@ -1,13 +1,13 @@
 import { useAtomSet } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { AuthProvidersManageScope } from "@diffy/contracts/auth";
+import { PROVIDER_DISPLAY_NAMES } from "@diffy/contracts/model";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { useRef, useState } from "react";
 import { useMessages, T, useGT } from "gt-react";
 
@@ -25,7 +25,7 @@ import {
   uncheckedProviderNames,
   uncheckedProvidersNote,
   updateProvidersOn,
-} from "@aide/client-runtime/provider-update-all";
+} from "@diffy/client-runtime/provider-update-all";
 import { Button } from "./ui/button";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";

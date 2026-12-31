@@ -126,8 +126,8 @@ impl LoadedScript {
         connection
             .call_method(
                 Some(destination.as_str()),
-                "/com/aide/KdeCapture",
-                Some("com.aide.KdeCapture"),
+                "/com/diffy/KdeCapture",
+                Some("com.diffy.KdeCapture"),
                 "Reply",
                 &(value,),
             )
@@ -148,7 +148,7 @@ impl Fixture {
     pub(super) fn new() -> Self {
         // mktemp provides a private directory; no predictable paths or desktop bus env changes.
         let output = Command::new("mktemp")
-            .args(["-d", "/tmp/aide-kde-bus-XXXXXX"])
+            .args(["-d", "/tmp/diffy-kde-bus-XXXXXX"])
             .output()
             .unwrap();
         assert!(output.status.success());

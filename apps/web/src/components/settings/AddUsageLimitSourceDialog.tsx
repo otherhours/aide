@@ -1,4 +1,4 @@
-import { secretForUrl } from "@aide/client-runtime/secret-request";
+import { secretForUrl } from "@diffy/client-runtime/secret-request";
 import {
   type UsageSourceKind,
   usageSourceId,
@@ -8,12 +8,12 @@ import {
   usageSourceUrlProblem,
   usageSourceUrlTaken,
   usageSourceWithUrl,
-} from "@aide/client-runtime/usage-sources";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SecretReference } from "@aide/contracts/secretReference";
-import type { UnifiedSettings, UsageLimitSourceConfig } from "@aide/contracts/settings";
-import { isSecretReference } from "@aide/contracts/settingsSecretValue";
-import type { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@diffy/client-runtime/usage-sources";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { SecretReference } from "@diffy/contracts/secretReference";
+import type { UnifiedSettings, UsageLimitSourceConfig } from "@diffy/contracts/settings";
+import { isSecretReference } from "@diffy/contracts/settingsSecretValue";
+import type { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useId, useState } from "react";
 

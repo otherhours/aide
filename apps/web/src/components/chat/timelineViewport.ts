@@ -1,4 +1,4 @@
-import { readHtmlRenderContentHeight } from "@aide/shared/htmlRender";
+import { readHtmlRenderContentHeight } from "@diffy/shared/htmlRender";
 
 import { isElementOfAnyWindow } from "../../lib/ownerWindow";
 import { isInSideChatPane } from "../../lib/sideChatPane";

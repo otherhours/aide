@@ -1,16 +1,16 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Widening the side panel reveals all tabs that fit",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const names = ["architecture", "configuration", "implementation", "troubleshooting"].map(
       (section) => `workspace-${section}-notes.txt`,
     );
-    const project = await aide.project(
+    const project = await diffy.project(
       "demo",
       Object.fromEntries(names.map((name) => [name, name])),
     );
@@ -20,14 +20,14 @@ test(
       messages: ["Start"],
     };
     // Replay advertises only its default until discovery publishes the named recordings.
-    const thread = await aide.thread({ ...input, model: "default" }).catch((error: unknown) => {
+    const thread = await diffy.thread({ ...input, model: "default" }).catch((error: unknown) => {
       if (!String(error).includes("Model default is not advertised by provider devReplay.")) {
         throw error;
       }
-      return aide.thread(input);
+      return diffy.thread(input);
     });
     await browser.setViewport({ width: 1440, height: 900 });
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByRole("button", "Files F", { exact: true }).tap();
     for (const name of names) {

@@ -1,10 +1,10 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { isManagedSettingPath } from "@diffy/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@diffy/contracts/server";
 import { msg } from "gt-i18n";
 
 import type { EnvironmentServerConfig } from "./connection/presentation.ts";

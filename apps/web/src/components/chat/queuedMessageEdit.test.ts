@@ -1,15 +1,15 @@
-import { EnvironmentId, MessageId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, MessageId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
 import {
   ComposerContextId,
   type ReviewCommentContextRecord,
-} from "@aide/contracts/composerContext";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+} from "@diffy/contracts/composerContext";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
 import {
   environmentContextRecord,
   formatComposerContextReference,
   threadContextRecord,
-} from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextReferences";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import {
   composerTargetKey,

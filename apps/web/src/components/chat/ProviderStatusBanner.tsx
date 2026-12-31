@@ -1,10 +1,10 @@
-import { isProviderCheckPending } from "@aide/client-runtime/state/provider-instance-display";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { isProviderCheckPending } from "@diffy/client-runtime/state/provider-instance-display";
+import { AuthProvidersManageScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { isPersonalDriverAllowed } from "../../lib/personalAllowlist";
-import { isManagedDriverAllowed } from "@aide/contracts/managedPolicy";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { isManagedDriverAllowed } from "@diffy/contracts/managedPolicy";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { mSource, msg, T, useGT, useMessages } from "gt-react";

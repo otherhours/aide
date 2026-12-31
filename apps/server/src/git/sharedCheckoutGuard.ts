@@ -1,7 +1,7 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { GitCommandError } from "@aide/contracts/git";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import { isNetworkPath, workspaceRelativeFilePath } from "@aide/shared/path";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
+import { GitCommandError } from "@diffy/contracts/git";
+import type { OrchestrationV2ThreadShell } from "@diffy/contracts/orchestrationV2";
+import { isNetworkPath, workspaceRelativeFilePath } from "@diffy/shared/path";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Semaphore from "effect/Semaphore";

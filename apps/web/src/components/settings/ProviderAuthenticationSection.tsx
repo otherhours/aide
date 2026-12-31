@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
-import { signInChoices } from "@aide/client-runtime/chatgpt-accounts";
+} from "@diffy/client-runtime/state/runtime";
+import { signInChoices } from "@diffy/client-runtime/chatgpt-accounts";
 import {
   isDiscoveringSignInMethods,
   isProviderSignedIn,
@@ -18,24 +18,24 @@ import {
   providerSignOutNote,
   providerUsesCredentials,
   signsInOutsideApp,
-} from "@aide/client-runtime/provider-sign-in";
-import { isProviderSnapshotHealthy } from "@aide/client-runtime/state/provider-instance-display";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/client-runtime/provider-sign-in";
+import { isProviderSnapshotHealthy } from "@diffy/client-runtime/state/provider-instance-display";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import type {
   ProviderAuthInteraction,
   ProviderAuthMethod,
   ProviderAuthRespondInput,
   ProviderAuthResponse,
-} from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/providerSetup";
+import type { ServerProvider } from "@diffy/contracts/server";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import { CheckIcon, ChevronDownIcon, CopyIcon, ExternalLinkIcon } from "lucide-react";
 
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { useFinishedToast } from "../../hooks/useFinishedToast";
-import { isWebUrl } from "@aide/shared/url";
+import { isWebUrl } from "@diffy/shared/url";
 import { ensureLocalApi } from "../../localApi";
 import { useEnvironments } from "../../state/environments";
 import { useEnvironmentQuery } from "../../state/query";

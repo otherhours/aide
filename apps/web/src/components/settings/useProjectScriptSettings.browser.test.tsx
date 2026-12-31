@@ -1,13 +1,13 @@
 import { act, render } from "../../../test/render";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
+import type { ProjectScript } from "@diffy/contracts/project";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+} from "@diffy/contracts/settings";
+import { applyServerSettingsPatch } from "@diffy/shared/serverSettings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vite-plus/test";
 

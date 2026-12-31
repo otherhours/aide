@@ -1,5 +1,5 @@
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2RunStatus } from "@aide/contracts/orchestrationV2";
+import type { RunId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@diffy/contracts/orchestrationV2";
 
 export interface RunFolds {
   readonly expandedRunIds: ReadonlySet<RunId>;

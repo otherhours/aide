@@ -1,6 +1,6 @@
 /** Shared ranking keeps command palettes and MCP thread search consistent across surfaces. */
 
-import type { OrchestrationV2ThreadOpens } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2ThreadOpens } from "@diffy/contracts/orchestrationV2";
 
 import { WORKTREE_BRANCH_PREFIX } from "./git.ts";
 import { graphemeCutIndex } from "./String.ts";
@@ -748,7 +748,7 @@ function matchToken(
         // A token that opens with punctuation (".ts") brings its own boundary, as in messages.
         if (wordStarts[index] === 1 || token.ownBoundary) {
           // Whole when the match ends where a word ends: "t3c" is a prefix of
-          // "aide", ".ts" whole in "index.ts" but a prefix in "parser.tsx".
+          // "diffy", ".ts" whole in "index.ts" but a prefix in "parser.tsx".
           const whole =
             end >= textLen ||
             (!marksContinueWord(text, end) &&
@@ -2332,16 +2332,16 @@ export interface SearchMatchHint {
   readonly ranges: ReadonlyArray<SearchRange>;
 }
 
-// Most threads' branches start with the app's own worktree prefix ("aide/", and
-// "aide/" before it, "aide-<hex>" when a "aide" branch blocks nested refs), so
-// "aide connect" would match nearly every thread.
-// Only before more text, so typing "aide/" does not empty the list for a keystroke.
+// Most threads' branches start with the app's own worktree prefix ("diffy/", and
+// "diffy/" before it, "diffy-<hex>" when a "diffy" branch blocks nested refs), so
+// "diffy connect" would match nearly every thread.
+// Only before more text, so typing "diffy/" does not empty the list for a keystroke.
 const WORKTREE_BRANCH_PREFIX_PATTERN = new RegExp(
-  `^(?:(?:${WORKTREE_BRANCH_PREFIX}|aide)/(?=\\S)|${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{8}$))`,
+  `^(?:(?:${WORKTREE_BRANCH_PREFIX}|diffy)/(?=\\S)|${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{8}$))`,
 );
 
 // The flat prefix anywhere in a query, while its hex is still being typed, so
-// "aide-abcd" and "connect aide-abcd1234" still reach the stripped branch field.
+// "diffy-abcd" and "connect diffy-abcd1234" still reach the stripped branch field.
 const FLAT_BRANCH_QUERY_PREFIX_PATTERN = new RegExp(
   `(^| )${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{1,8}(?: |$))`,
   "g",

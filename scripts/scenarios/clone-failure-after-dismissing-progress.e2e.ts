@@ -1,22 +1,22 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- The fixture holds Git's HTTP request open.
 import * as NodeHttp from "node:http";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { ProjectId } from "@aide/contracts/baseSchemas";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
 import { expect } from "e2e";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "Dismissing clone progress leaves the later failure notification visible",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Other work", messages: ["Start"] });
+  async ({ diffy, app, screen, browser }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Other work", messages: ["Start"] });
     const gitRequest = Promise.withResolvers<NodeHttp.ServerResponse>();
     const remote = NodeHttp.createServer((_request, response) => {
       gitRequest.resolve(response);
@@ -36,12 +36,12 @@ test(
       );
       const name = "pending-clone";
       const origin = app.baseUrl ?? "";
-      await aide.open(thread);
+      await diffy.open(thread);
       await screen.getByText("Start", { exact: true }).waitFor();
 
       await runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(AIDE_HOME, origin);
+          const client = yield* rpcClient(DIFFY_HOME, origin);
           const createdAt = DateTime.formatIso(yield* DateTime.now);
           yield* client["projectClone.start"]({
             projectId,
@@ -74,7 +74,7 @@ test(
       response.writeHead(404).end();
       await runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(AIDE_HOME, origin);
+          const client = yield* rpcClient(DIFFY_HOME, origin);
           yield* client.subscribeProjectClones({}).pipe(
             Stream.filter((clones) =>
               clones.some((clone) => clone.projectId === projectId && clone.phase === "failed"),
@@ -96,7 +96,7 @@ test(
       remote.once("request", (_request, response) => retryRequest.resolve(response));
       const retry = await runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(AIDE_HOME, origin);
+          const client = yield* rpcClient(DIFFY_HOME, origin);
           return yield* client["projectClone.retry"]({ projectId });
         }).pipe(Effect.scoped),
       );

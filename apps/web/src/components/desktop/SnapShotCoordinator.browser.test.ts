@@ -1,7 +1,7 @@
-import { scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { DesktopBridge, DesktopSnapShotEvent, DesktopSnapShotId } from "@aide/contracts/ipc";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+import { scopeProjectRef, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { DesktopBridge, DesktopSnapShotEvent, DesktopSnapShotId } from "@diffy/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS } from "@diffy/contracts/settings";
 import { createElement } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 

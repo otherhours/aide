@@ -1,10 +1,10 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ORCHESTRATION_V2_WS_METHODS } from "@aide/contracts/orchestrationV2";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { ORCHESTRATION_V2_WS_METHODS } from "@diffy/contracts/orchestrationV2";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import {
   type TerminalAttachStreamEvent,
   TerminalAttachStreamEvent as TerminalAttachStreamEventSchema,
-} from "@aide/contracts/terminal";
+} from "@diffy/contracts/terminal";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

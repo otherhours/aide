@@ -1,10 +1,10 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -139,7 +139,7 @@ export class ThreadCommandQueue extends Context.Service<
       environmentId: EnvironmentId,
     ) => Stream.Stream<Option.Option<OrchestrationV2ShellSnapshot>>;
   }
->()("@aide/client-runtime/state/threadCommandQueue") {}
+>()("@diffy/client-runtime/state/threadCommandQueue") {}
 
 const make = Effect.gen(function* () {
   const shells = yield* EnvironmentShells.EnvironmentShells;

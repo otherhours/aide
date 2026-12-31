@@ -1,3 +1,3 @@
 # Server
 
-Node.js WebSocket server for the aide app.
+Node.js WebSocket server for the diffy app.

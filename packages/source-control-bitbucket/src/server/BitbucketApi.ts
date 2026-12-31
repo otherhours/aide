@@ -14,25 +14,25 @@ import {
   NonNegativeInt,
   TrimmedNonEmptyString,
   trimAsciiWhitespace,
-} from "@aide/contracts/baseSchemas";
-import type { ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/baseSchemas";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import {
   requireSettingsSecretLiteral,
   SettingsSecretUnresolvedError,
-} from "@aide/contracts/settingsSecretValue";
+} from "@diffy/contracts/settingsSecretValue";
 import {
   SourceControlProviderKind,
   type SourceControlProviderAuth,
   type SourceControlProviderInfo,
   type SourceControlRepositoryCloneUrls,
   type SourceControlRepositoryVisibility,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { sanitizeBranchFragment } from "@aide/shared/git";
-import { isSshRemoteUrl } from "@aide/shared/sourceControl";
-import { recognizeRemoteWith } from "@aide/source-control-core/shared/definition";
+import { sanitizeBranchFragment } from "@diffy/shared/git";
+import { isSshRemoteUrl } from "@diffy/shared/sourceControl";
+import { recognizeRemoteWith } from "@diffy/source-control-core/shared/definition";
 import { definition } from "../shared/definition.ts";
 
 import {
@@ -41,13 +41,13 @@ import {
   normalizeBitbucketPullRequestRecord,
   type NormalizedBitbucketPullRequestRecord,
 } from "./bitbucketPullRequests.ts";
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@aide/source-control-core/shared/definition";
+import { collectUint8StreamText } from "@diffy/provider-core/server/collectStreamText";
+import * as SourceControlProvider from "@diffy/source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@diffy/source-control-core/shared/definition";
 
 import * as BitbucketClient from "../shared/definition.ts";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@diffy/source-control-core/server/SourceControlRateLimit";
 
 const DEFAULT_API_BASE_URL = "https://api.bitbucket.org/2.0";
 const DEFAULT_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
@@ -57,16 +57,16 @@ const BITBUCKET_API_REQUEST_TIMEOUT = "30 seconds";
 const CONCURRENCY = 4;
 
 const BitbucketApiEnvConfig = Config.all({
-  baseUrl: Config.String("AIDE_BITBUCKET_API_BASE_URL").pipe(
+  baseUrl: Config.String("DIFFY_BITBUCKET_API_BASE_URL").pipe(
     Config.withDefault(DEFAULT_API_BASE_URL),
   ),
-  accessToken: Config.Redacted("AIDE_BITBUCKET_ACCESS_TOKEN").pipe(Config.option),
-  email: Config.String("AIDE_BITBUCKET_EMAIL").pipe(Config.option),
-  apiToken: Config.Redacted("AIDE_BITBUCKET_API_TOKEN").pipe(Config.option),
+  accessToken: Config.Redacted("DIFFY_BITBUCKET_ACCESS_TOKEN").pipe(Config.option),
+  email: Config.String("DIFFY_BITBUCKET_EMAIL").pipe(Config.option),
+  apiToken: Config.Redacted("DIFFY_BITBUCKET_API_TOKEN").pipe(Config.option),
 });
 
 // Server and Data Center use a different API; a custom Cloud endpoint must be explicit.
-export const BitbucketServesHost = Config.String("AIDE_BITBUCKET_API_BASE_URL").pipe(
+export const BitbucketServesHost = Config.String("DIFFY_BITBUCKET_API_BASE_URL").pipe(
   Config.option,
   Config.map(
     (baseUrl) => (host: string) =>
@@ -436,7 +436,7 @@ export class BitbucketApi extends Context.Service<
       readonly force?: boolean;
     }) => Effect.Effect<void, BitbucketApiError>;
   }
->()("@aide/source-control-bitbucket/server/BitbucketApi") {}
+>()("@diffy/source-control-bitbucket/server/BitbucketApi") {}
 
 function nonEmpty(value: string | undefined): Option.Option<string> {
   const trimmed = value?.trim();
@@ -564,7 +564,7 @@ function checkoutBranchName(input: {
     return input.headBranch;
   }
 
-  return `aide/pr-${input.pullRequestId}/${sanitizeBranchFragment(input.headBranch)}`;
+  return `diffy/pr-${input.pullRequestId}/${sanitizeBranchFragment(input.headBranch)}`;
 }
 
 function repositoryNameWithOwner(
@@ -642,7 +642,7 @@ function authFromCredential(credential: BitbucketCredential | null): SourceContr
     account: Option.none(),
     host: Option.some("bitbucket.org"),
     detail: Option.some(
-      "Add a Bitbucket token in Settings → Source control & issues, or set the AIDE_BITBUCKET_* environment variables on the server.",
+      "Add a Bitbucket token in Settings → Source control & issues, or set the DIFFY_BITBUCKET_* environment variables on the server.",
     ),
   };
 }

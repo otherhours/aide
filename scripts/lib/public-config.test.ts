@@ -19,40 +19,40 @@ describe("loadRepoEnv", () => {
     const repoRoot = makeTemporaryDirectory();
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env"),
-      "AIDE_CLERK_PUBLISHABLE_KEY=pk_root\nAIDE_CLERK_JWT_TEMPLATE=template_root\nAIDE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nAIDE_RELAY_URL=https://root.example.test\n",
+      "DIFFY_CLERK_PUBLISHABLE_KEY=pk_root\nDIFFY_CLERK_JWT_TEMPLATE=template_root\nDIFFY_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nDIFFY_RELAY_URL=https://root.example.test\n",
     );
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env.local"),
-      "AIDE_CLERK_PUBLISHABLE_KEY=pk_local\nAIDE_CLERK_JWT_TEMPLATE=template_local\nAIDE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nAIDE_RELAY_URL=https://local.example.test\n",
+      "DIFFY_CLERK_PUBLISHABLE_KEY=pk_local\nDIFFY_CLERK_JWT_TEMPLATE=template_local\nDIFFY_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nDIFFY_RELAY_URL=https://local.example.test\n",
     );
 
-    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).AIDE_RELAY_URL).toBe(
+    expect(loadRepoEnv({ baseEnv: {}, repoRoot }).DIFFY_RELAY_URL).toBe(
       "https://local.example.test",
     );
     expect(
       loadRepoEnv({
         baseEnv: {
-          AIDE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-          AIDE_CLERK_JWT_TEMPLATE: "template_ci",
-          AIDE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
-          AIDE_RELAY_URL: "https://ci.example.test",
+          DIFFY_CLERK_PUBLISHABLE_KEY: "pk_ci",
+          DIFFY_CLERK_JWT_TEMPLATE: "template_ci",
+          DIFFY_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
+          DIFFY_RELAY_URL: "https://ci.example.test",
         },
         repoRoot,
       }),
     ).toMatchObject({
-      AIDE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      AIDE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
+      DIFFY_CLERK_PUBLISHABLE_KEY: "pk_ci",
+      DIFFY_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
       VITE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      AIDE_CLERK_JWT_TEMPLATE: "template_ci",
+      DIFFY_CLERK_JWT_TEMPLATE: "template_ci",
       VITE_CLERK_JWT_TEMPLATE: "template_ci",
-      AIDE_RELAY_URL: "https://ci.example.test",
-      VITE_AIDE_RELAY_URL: "https://ci.example.test",
+      DIFFY_RELAY_URL: "https://ci.example.test",
+      VITE_DIFFY_RELAY_URL: "https://ci.example.test",
     });
   });
 });
 
 function makeTemporaryDirectory() {
-  const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-public-config-"));
+  const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "diffy-public-config-"));
   temporaryDirectories.push(directory);
   return directory;
 }

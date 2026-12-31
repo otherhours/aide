@@ -1,12 +1,12 @@
 import { msg } from "gt-i18n";
 import { MarkedText, translatableMessage } from "../errors/translatable.ts";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@aide/contracts/environment";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { ServerSelfUpdateInput, ServerSelfUpdateResult } from "@aide/contracts/server";
+} from "@diffy/contracts/environment";
+import { WS_METHODS } from "@diffy/contracts/rpc";
+import type { ServerSelfUpdateInput, ServerSelfUpdateResult } from "@diffy/contracts/server";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -110,7 +110,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg`Update aide on ${{ host: descriptor.label }} manually; it cannot update itself.`,
+          msg`Update diffy on ${{ host: descriptor.label }} manually; it cannot update itself.`,
         ),
       });
     }
@@ -232,7 +232,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg`${{ host: descriptor.label }} did not come back on a compatible aide version.`,
+          msg`${{ host: descriptor.label }} did not come back on a compatible diffy version.`,
         ),
       });
     }

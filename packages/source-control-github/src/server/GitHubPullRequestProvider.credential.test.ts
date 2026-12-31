@@ -5,8 +5,8 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import * as SourceControlRateLimit from "@diffy/source-control-core/server/SourceControlRateLimit";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
 
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubPullRequestApi from "./GitHubPullRequestApi.ts";

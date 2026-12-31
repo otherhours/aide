@@ -1,6 +1,6 @@
-import { formatFilePathPosition, resolvePathLinkTarget } from "@aide/shared/fileLinks";
+import { formatFilePathPosition, resolvePathLinkTarget } from "@diffy/shared/fileLinks";
 
-import { workspaceRelativeFilePath } from "@aide/shared/path";
+import { workspaceRelativeFilePath } from "@diffy/shared/path";
 import type { MarkdownFileLinkMeta } from "./markdown-links";
 
 interface MarkdownFileHostPath {

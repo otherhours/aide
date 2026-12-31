@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import { useAtomValue } from "@effect/atom-react";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
-import { acceptsTrackSwitchRelease, desktopUpdateChannelOf } from "@aide/shared/cliRelease";
-import { isMacPlatform } from "@aide/shared/keybindings";
+import { settlePromise, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { DesktopUpdateChannel } from "@diffy/contracts/ipc";
+import { acceptsTrackSwitchRelease, desktopUpdateChannelOf } from "@diffy/shared/cliRelease";
+import { isMacPlatform } from "@diffy/shared/keybindings";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -206,7 +206,7 @@ function SwitchPlan({
           ? [gt`This app's updates are off here, so reinstall it yourself to switch.`]
           : []),
         ...(switchesLocal && isMacPlatform(navigator.platform)
-          ? [gt`If aide does not reopen after it restarts, open it again.`]
+          ? [gt`If diffy does not reopen after it restarts, open it again.`]
           : []),
       ]}
       restarts={everything.restarts}

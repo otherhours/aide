@@ -1,22 +1,22 @@
-import type { ThreadStructure } from "@aide/client-runtime/state/shell";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import { EnvironmentId, MessageId, RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
+import type { ThreadStructure } from "@diffy/client-runtime/state/shell";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import { EnvironmentId, MessageId, RunId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
+import { ChatAttachmentId } from "@diffy/contracts/chatAttachment";
 import {
   ComposerContextId,
   type ElementContextRecord,
   type PreviewAnnotationContextRecord,
   type ReviewCommentContextRecord,
   type TerminalContextRecord,
-} from "@aide/contracts/composerContext";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/composerContext";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { useImperativeHandle, useLayoutEffect, useRef, type RefObject } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   threadContextRecord,
-} from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextReferences";
 import { toastManager } from "../ui/toast";
 
 import { act, render } from "../../../test/render";
@@ -26,7 +26,7 @@ import {
   useComposerThreadDraft,
   type ComposerThreadTarget,
 } from "../../composerDraftStore";
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@diffy/client-runtime/composer-editor/inline-context-references";
 import {
   previewAnnotationContextId,
   responseContextRecord,

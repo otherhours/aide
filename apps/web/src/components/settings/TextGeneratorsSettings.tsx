@@ -6,20 +6,20 @@ import {
   textGeneratorDisplayName,
   textGeneratorKeyNote,
   textGeneratorKeyProblem,
-} from "@aide/client-runtime/text-generators";
-import { secretForUrl } from "@aide/client-runtime/secret-request";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { SecretReference } from "@aide/contracts/secretReference";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/client-runtime/text-generators";
+import { secretForUrl } from "@diffy/client-runtime/secret-request";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { SecretReference } from "@diffy/contracts/secretReference";
+import type { ServerProvider } from "@diffy/contracts/server";
 import {
   TextGeneratorConfig,
   type TextGeneratorModel,
   type TextGeneratorUpdate,
-} from "@aide/contracts/settings";
-import { isSecretReference } from "@aide/contracts/settingsSecretValue";
-import { pickModelSelection } from "@aide/shared/model";
-import { foldSearchText } from "@aide/shared/path";
+} from "@diffy/contracts/settings";
+import { isSecretReference } from "@diffy/contracts/settingsSecretValue";
+import { pickModelSelection } from "@diffy/shared/model";
+import { foldSearchText } from "@diffy/shared/path";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { formatEnvironmentQueryError } from "~/state/query";
 import * as Option from "effect/Option";

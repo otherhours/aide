@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@aide/contracts/environment";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@diffy/contracts/environment";
 import { expect, it } from "@effect/vitest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -8,9 +8,9 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 
-import { DEFAULT_SIGNAL_EXPORT } from "@aide/shared/observability";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as OtelEnvironment from "@aide/shared/otelEnvironment";
+import { DEFAULT_SIGNAL_EXPORT } from "@diffy/shared/observability";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as OtelEnvironment from "@diffy/shared/otelEnvironment";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import {
@@ -83,15 +83,15 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
       const platform = yield* HostProcess.Platform;
       const baseDir = yield* fs.realPath(yield* fs.makeTempDirectoryScoped());
       const prefix = `${baseDir}/node`;
-      const entry = `${prefix}/lib/node_modules/aide/dist/bin.mjs`;
-      yield* fs.makeDirectory(`${prefix}/lib/node_modules/aide/dist`, { recursive: true });
+      const entry = `${prefix}/lib/node_modules/diffy/dist/bin.mjs`;
+      yield* fs.makeDirectory(`${prefix}/lib/node_modules/diffy/dist`, { recursive: true });
       yield* fs.makeDirectory(`${prefix}/bin`, { recursive: true });
       yield* fs.writeFileString(entry, "");
       yield* fs.writeFileString(
-        `${prefix}/lib/node_modules/aide/package.json`,
-        '{"name":"aide","version":"0.0.45","bin":{"aide":"./dist/bin.mjs"}}',
+        `${prefix}/lib/node_modules/diffy/package.json`,
+        '{"name":"diffy","version":"0.0.45","bin":{"diffy":"./dist/bin.mjs"}}',
       );
-      yield* fs.symlink(entry, `${prefix}/bin/aide`);
+      yield* fs.symlink(entry, `${prefix}/bin/diffy`);
       const config = yield* makeServerConfig(baseDir);
       yield* fs.makeDirectory(config.stateDir, { recursive: true });
       for (const mode of ["web", "desktop"] as const) {
@@ -179,7 +179,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-server-environment-speech-test-",
+        prefix: "diffy-server-environment-speech-test-",
       });
       const descriptor = yield* Effect.gen(function* () {
         const serverEnvironment = yield* ServerEnvironment.ServerEnvironment;
@@ -201,7 +201,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
       const fileSystem = yield* FileSystem.FileSystem;
       const random = yield* SecureRandom.SecureRandom;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-server-environment-concurrent-test-",
+        prefix: "diffy-server-environment-concurrent-test-",
       });
       const serverConfig = yield* makeServerConfig(baseDir);
       yield* fileSystem.makeDirectory(serverConfig.stateDir, { recursive: true });
@@ -267,7 +267,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-server-environment-test-",
+        prefix: "diffy-server-environment-test-",
       });
 
       const first = yield* Effect.gen(function* () {
@@ -303,7 +303,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-server-environment-name-test-",
+        prefix: "diffy-server-environment-name-test-",
       });
       yield* Effect.gen(function* () {
         const settings = yield* ServerSettings.ServerSettingsService;
@@ -331,7 +331,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-server-environment-publish-test-",
+        prefix: "diffy-server-environment-publish-test-",
       });
       const layerTest = Layer.mergeAll(
         ServerEnvironment.layer.pipe(

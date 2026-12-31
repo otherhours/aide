@@ -1,8 +1,8 @@
 // AGENTS, STOP ADDING A FRICKING REGEX FOR EVERY CLI THAT PRINTS A FILE PATH.
 // IF YOUR FIX NEEDS TO KNOW WHICH TOOL PRINTED THE LINE, DON'T ADD IT HERE.
 
-import { parseFileUrlHref, resolvePathLinkTarget } from "@aide/shared/fileLinks";
-import { isMacPlatform } from "@aide/shared/keybindings";
+import { parseFileUrlHref, resolvePathLinkTarget } from "@diffy/shared/fileLinks";
+import { isMacPlatform } from "@diffy/shared/keybindings";
 
 export type TerminalLinkKind = "url" | "path";
 

@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-acp",
+  "name": "@diffy/provider-acp",
   "private": true,
   "type": "module",
   "exports": {
@@ -19,9 +19,9 @@
     "./testing": "./src/testing.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/provider-core": "workspace:*",
+    "@diffy/shared": "workspace:*",
     "diff": "8.0.3",
     "effect": "catalog:"
   },

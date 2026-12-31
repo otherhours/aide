@@ -7,7 +7,7 @@ import * as Path from "effect/Path";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as FileSystem from "effect/FileSystem";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
@@ -25,7 +25,7 @@ const layerGitWorkflow = (platformLayer: Layer.Layer<never> = Layer.empty) =>
     Layer.provideMerge(GitVcsDriver.layer),
     Layer.provideMerge(VcsProcess.layer),
     Layer.provideMerge(
-      ServerConfig.layerTest(process.cwd(), { prefix: "aide-git-workflow-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "diffy-git-workflow-" }).pipe(
         Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       ),
     ),
@@ -37,7 +37,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
   it.effect("finds a name among the refs of every namespace", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-ref-named-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-ref-named-" });
       const workflow = yield* GitWorkflowService.GitWorkflowService;
       const driver = yield* GitVcsDriver.GitVcsDriver;
       for (const args of [
@@ -50,7 +50,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
         yield* driver.execute({ operation: "test.setupRepo", cwd, args });
       }
       const found = yield* Effect.forEach(
-        ["main", "feature/topic", "alias", "mirrored", "aide/renamed", "feature/*"],
+        ["main", "feature/topic", "alias", "mirrored", "diffy/renamed", "feature/*"],
         (refName) => workflow.hasRefNamed({ cwd, refName }),
       );
       assert.deepEqual(found, [true, true, true, true, false, false]);
@@ -63,9 +63,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const remote = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-wsl-remote-" });
+        const remote = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-wsl-remote-" });
         const mountPoint = yield* fileSystem.realPath(
-          yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-wsl-drive-" }),
+          yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-wsl-drive-" }),
         );
         // The first refresh is held until released; any later one counts as slow and never ends.
         const refreshHeld = yield* Deferred.make<void>();

@@ -1,6 +1,6 @@
 import { getFiletypeFromFileName } from "@pierre/diffs";
-import type { ProjectContentMatch } from "@aide/contracts/project";
-import { splitMatchedLine } from "@aide/client-runtime/project-content-search";
+import type { ProjectContentMatch } from "@diffy/contracts/project";
+import { splitMatchedLine } from "@diffy/client-runtime/project-content-search";
 import { memo, Suspense, use, type CSSProperties } from "react";
 
 import { useDiffThemeName, type DiffThemeName } from "~/lib/diffRendering";

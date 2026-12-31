@@ -8,7 +8,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this form for broken behavior, regressions, crashes, or reliability problems in aide.
+        Use this form for broken behavior, regressions, crashes, or reliability problems in diffy.
         Search existing issues first and keep the report focused on one problem.
 
   - type: checkboxes

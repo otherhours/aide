@@ -1,4 +1,4 @@
-// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-fetch, aide/no-global-process-runtime -- Pi runs this extension in its own Node process without Effect.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-fetch, diffy/no-global-process-runtime -- Pi runs this extension in its own Node process without Effect.
 import {
   stripFrontmatter,
   type AgentToolResult,
@@ -137,7 +137,7 @@ async function isWorkspaceEdit(toolName: string, input: unknown, cwd: string): P
   }
 }
 
-// aide keys "Always allow this session" on this text, so a cut summary ends with the
+// diffy keys "Always allow this session" on this text, so a cut summary ends with the
 // full input's hash: calls that differ only past the cut get separate grants.
 function toolInputSummary(input: unknown): string {
   let text: string;
@@ -306,7 +306,7 @@ function createMcpClient(endpoint: string, token: string) {
         {
           protocolVersion: PROTOCOL,
           capabilities: {},
-          clientInfo: { name: "aide-pi-mcp", version: "1.0.0" },
+          clientInfo: { name: "diffy-pi-mcp", version: "1.0.0" },
         },
         signal,
       );
@@ -332,9 +332,9 @@ function createMcpClient(endpoint: string, token: string) {
   };
 }
 
-export default async function aideMcpExtension(pi: ExtensionAPI) {
+export default async function diffyMcpExtension(pi: ExtensionAPI) {
   // RPC has no trust prompt, so Pi skips an untrusted folder's protected resources. Session
-  // replacement reruns this factory without project_trust, and aide drops notices outside a turn,
+  // replacement reruns this factory without project_trust, and diffy drops notices outside a turn,
   // so check each session's first turn. An explicit --no-approve is deliberate and stays quiet.
   let projectTrustChecked = false;
   pi.on("before_agent_start", (_event, ctx) => {
@@ -346,7 +346,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
     )
       return;
     ctx.ui.notify(
-      `Pi did not load project settings, extensions, skills, prompts, MCP servers or system prompt files for ${ctx.cwd} because the folder is not trusted. To load them, run the configured Pi binary there with the same PI_CODING_AGENT_DIR (if set), trust the folder or its parent with /trust, then start a new thread in that same worktree. To trust every project, add --approve to Pi's launch arguments in aide settings; to keep them off without this notice, add --no-approve.`,
+      `Pi did not load project settings, extensions, skills, prompts, MCP servers or system prompt files for ${ctx.cwd} because the folder is not trusted. To load them, run the configured Pi binary there with the same PI_CODING_AGENT_DIR (if set), trust the folder or its parent with /trust, then start a new thread in that same worktree. To trust every project, add --approve to Pi's launch arguments in diffy settings; to keep them off without this notice, add --no-approve.`,
       "warning",
     );
   });
@@ -355,7 +355,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
   // next input only, and only if no other extension changed its length, or it could hide a skill.
   let inlineContext: { length: number; promptLength: number } | undefined;
   pi.registerCommand(piMcpConfig.INLINE_CONTEXT_COMMAND, {
-    description: "Tell aide's skill loader how much of the next prompt is earlier conversation",
+    description: "Tell diffy's skill loader how much of the next prompt is earlier conversation",
     handler: async (args) => {
       const [length = 0, promptLength = 0] = args.trim().split(" ").map(Number);
       inlineContext = { length, promptLength };
@@ -402,17 +402,17 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
     };
   });
 
-  // Pi has no service tier setting, so aide sets one through this command before each turn.
+  // Pi has no service tier setting, so diffy sets one through this command before each turn.
   // Only a tier the active model offers is sent; Standard sends none.
   let serviceTier: string | undefined;
   pi.registerCommand(piMcpConfig.SERVICE_TIER_COMMAND, {
-    description: "Set the service tier aide sends with provider requests",
+    description: "Set the service tier diffy sends with provider requests",
     handler: async (args) => {
       serviceTier = args.trim() || undefined;
     },
   });
 
-  // Off until aide asks, so the status exists only while background compaction is on.
+  // Off until diffy asks, so the status exists only while background compaction is on.
   let reportsCompactionPoint = false;
   const reportCompactionPoint = (
     model: ExtensionContext["model"],
@@ -449,7 +449,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
     if (event.reason === "reload") invalidateCompaction(undefined, ctx);
   });
   pi.registerCommand(piMcpConfig.COMPACTION_POINT_COMMAND, {
-    description: "Report where Pi compacts, for aide's background compaction",
+    description: "Report where Pi compacts, for diffy's background compaction",
     handler: async (args, ctx) => {
       reportsCompactionPoint = args.trim() !== "off";
       if (reportsCompactionPoint) reportCompactionPoint(ctx.model, ctx);
@@ -457,7 +457,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
     },
   });
 
-  // A compaction aide ran on a copy of this session while it worked. Pi keeps every entry from
+  // A compaction diffy ran on a copy of this session while it worked. Pi keeps every entry from
   // firstKeptEntryId on, so it is used only while the copy's cut and last entry are still on the
   // branch. A later context edit can replace or remove a message the summary already covers.
   type PreparedCompaction = CompactionResult & {
@@ -468,7 +468,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
   };
   let preparedCompaction: PreparedCompaction | undefined;
   pi.registerCommand(piMcpConfig.PREPARED_COMPACTION_COMMAND, {
-    description: "Hand Pi a compaction aide prepared on a copy of this session",
+    description: "Hand Pi a compaction diffy prepared on a copy of this session",
     handler: async (args) => {
       const encoded = args.trim();
       preparedCompaction = encoded
@@ -623,7 +623,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
     )
       return false;
     // A user extension may own the same name. Only our registered HTTP bridge
-    // may inherit the canonical aide server's read-only annotation.
+    // may inherit the canonical diffy server's read-only annotation.
     return pi
       .getAllTools()
       .some(
@@ -654,7 +654,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
       ctx.signal === undefined ? {} : { signal: ctx.signal },
     );
     if (!approved) {
-      return { block: true, reason: `${event.toolName} was declined in aide.` };
+      return { block: true, reason: `${event.toolName} was declined in diffy.` };
     }
   });
 
@@ -663,7 +663,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
   if (endpoint === undefined || token === undefined) {
     pi.on("session_start", async (_event, ctx) => {
       ctx.ui.notify(
-        "aide-code MCP unavailable: AIDE_MCP_URL or AIDE_MCP_BEARER_TOKEN is missing.",
+        "diffy-code MCP unavailable: DIFFY_MCP_URL or DIFFY_MCP_BEARER_TOKEN is missing.",
         "warning",
       );
     });
@@ -674,8 +674,8 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
   // bridge as the credential owner: mcp.json overrides native registrations.
   const supportsExposure = "registerMcpServer" in pi && typeof pi.registerMcpServer === "function";
   const directTools = new Set(["orchestrator_capabilities", "delegate_task", "task_status"]);
-  // Must stay distinct from the public `mcp__aide__` prefix; recognized by aideMcpToolPresentation.ts.
-  const ALIAS_PREFIX = "mcp__aide_code__";
+  // Must stay distinct from the public `mcp__diffy__` prefix; recognized by diffyMcpToolPresentation.ts.
+  const ALIAS_PREFIX = "mcp__diffy_code__";
   let deferOptionalTools = supportsExposure;
   const isDeferred = (name: string) => deferOptionalTools && !directTools.has(name);
   // An alias follows its public tool: gone when --exclude-tools removed it,
@@ -685,8 +685,8 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
     registered: ReadonlySet<string>,
     active: ReadonlyArray<string>,
   ) =>
-    registered.has("mcp__aide__" + name) &&
-    (isDeferred(name) || active.includes("mcp__aide__" + name));
+    registered.has("mcp__diffy__" + name) &&
+    (isDeferred(name) || active.includes("mcp__diffy__" + name));
   let catalog: ReadonlyArray<McpTool> = [];
 
   const client = createMcpClient(endpoint, token);
@@ -694,9 +694,9 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
 
   const registerTools = () => {
     // Preserve public names for saved loadouts and tool selectors. The alias,
-    // Pi's own MCP name for aide, reserves it against Pi's configured MCP servers.
+    // Pi's own MCP name for diffy, reserves it against Pi's configured MCP servers.
     // model-only keeps it out of codemode.
-    const prefixes = supportsExposure ? ["mcp__aide__", ALIAS_PREFIX] : ["mcp__aide__"];
+    const prefixes = supportsExposure ? ["mcp__diffy__", ALIAS_PREFIX] : ["mcp__diffy__"];
     readOnlyMcpTools.clear();
     for (const tool of catalog) {
       const name = tool.name;
@@ -710,8 +710,8 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
           label: name,
           // Pi records active declarations in the transcript even when hidden, and
           // estimates context from them. The model sees only the public schema;
-          // aide's server still validates the arguments.
-          description: isAlias ? "Same as mcp__aide__" + name + "." : (tool.description ?? name),
+          // diffy's server still validates the arguments.
+          description: isAlias ? "Same as mcp__diffy__" + name + "." : (tool.description ?? name),
           parameters: jsonSchemaToTypebox(isAlias ? { type: "object" } : tool.inputSchema),
           ...(supportsExposure ? { outputSchema: mcpOutputSchema(tool) } : {}),
           // Pi projects the whole transcript through the active tools' hooks. The
@@ -748,13 +748,13 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
             ) {
               content.push({
                 type: "text",
-                text: "MCP tool aide-code/" + name + " returned an error",
+                text: "MCP tool diffy-code/" + name + " returned an error",
               });
             }
             return {
               content,
               ...(result === undefined ? {} : { structuredContent: mcpScriptResult(result) }),
-              details: { server: "aide", tool: name },
+              details: { server: "diffy", tool: name },
               ...(isMcpToolError(result) ? { isError: true } : {}),
             };
           },
@@ -779,7 +779,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
   };
 
   // CLI extensions load before builtins, and Pi keeps the first registration
-  // of a tool name. Register now so the bridge owns the aide namespace even when
+  // of a tool name. Register now so the bridge owns the diffy namespace even when
   // mcp.json configures it; retry a failed connection at session_start.
   await ensureStarted().catch(() => undefined);
 
@@ -791,13 +791,13 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
     deferOptionalTools = hasToolSearch;
     if (exposureChanged) registerTools();
     // Completion gateways can silently drop calls to undeclared tools named
-    // in history or guidance. Eagerly load aide schemas, including after tree
+    // in history or guidance. Eagerly load diffy schemas, including after tree
     // restores, while retaining deferred exposure for Pi's allowlist rules.
     // Pi still applies --tools/--exclude-tools to this active loadout.
     const eagerSchemas = ctx?.model?.api === "openai-completions";
     const required = [
       ...(hasToolSearch ? ["tool_search"] : []),
-      ...(eagerSchemas ? catalog.map((tool) => "mcp__aide__" + tool.name) : []),
+      ...(eagerSchemas ? catalog.map((tool) => "mcp__diffy__" + tool.name) : []),
     ];
     const current = pi.getActiveTools();
     const missing = required.filter((name) => !current.includes(name));
@@ -812,7 +812,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
         (tool) =>
           registered.has(ALIAS_PREFIX + tool.name) &&
           followsPublicTool(tool.name, registered, loaded) &&
-          (!loaded.includes("mcp__aide__" + tool.name) ||
+          (!loaded.includes("mcp__diffy__" + tool.name) ||
             (!eagerSchemas && isDeferred(tool.name) && loaded.includes(ALIAS_PREFIX + tool.name))),
       )
       .map((tool) => ALIAS_PREFIX + tool.name);
@@ -830,7 +830,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
     let renamed = false;
     const content = message.content.map((part) => {
       if (part.type !== "toolCall" || !part.name.startsWith(ALIAS_PREFIX)) return part;
-      const publicName = "mcp__aide__" + part.name.slice(ALIAS_PREFIX.length);
+      const publicName = "mcp__diffy__" + part.name.slice(ALIAS_PREFIX.length);
       if (!active.includes(publicName)) return part;
       renamed = true;
       return { ...part, name: publicName };
@@ -842,14 +842,14 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
   pi.on("session_tree", (_event, ctx) => reconcileDiscovery(ctx));
   pi.on("model_select", (_event, ctx) => reconcileDiscovery(ctx));
   pi.on("session_start", async (_event, ctx) => {
-    // aide selects the thread's model over RPC after session_start. Eager tools
+    // diffy selects the thread's model over RPC after session_start. Eager tools
     // loaded for Pi's default model would stay active after that switch.
     reconcileDiscovery();
     try {
       await ensureStarted();
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      ctx.ui.notify(`aide-code MCP unavailable: ${message}`, "warning");
+      ctx.ui.notify(`diffy-code MCP unavailable: ${message}`, "warning");
     }
   });
 
@@ -871,7 +871,7 @@ export default async function aideMcpExtension(pi: ExtensionAPI) {
       event.systemPromptOptions?.forceSystemPrompt === undefined
     ) {
       // A full prompt override bypasses Pi's later section rendering.
-      sections.aide_code_orchestration = instructions;
+      sections.diffy_code_orchestration = instructions;
       return undefined;
     }
     return { systemPrompt: event.systemPrompt + "\n\n" + instructions };

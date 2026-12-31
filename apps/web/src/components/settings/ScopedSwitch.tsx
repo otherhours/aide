@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@aide/contracts/settings";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import type { ComponentProps } from "react";
 
 import { Switch } from "../ui/switch";

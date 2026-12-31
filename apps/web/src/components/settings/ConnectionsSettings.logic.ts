@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { TimestampFormat } from "@aide/contracts/settings";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { TimestampFormat } from "@diffy/contracts/settings";
 import { mSource, msg } from "gt-react";
 
-import { getPairingTokenFromUrl } from "@aide/shared/remote";
+import { getPairingTokenFromUrl } from "@diffy/shared/remote";
 import { readHostedPairingRequest } from "../../hostedPairing";
 import type { MessageResolver } from "../../i18n/messages";
 import { formatDateTimeTimestamp } from "../../timestampFormat";
-import type { AuthClientMetadata, ServerAuthPolicy } from "@aide/contracts/auth";
+import type { AuthClientMetadata, ServerAuthPolicy } from "@diffy/contracts/auth";
 import type {
   DesktopBridge,
   DesktopServerExposureState,
   DesktopSshEnvironmentTarget,
   DesktopUpdateState,
   DesktopWslState,
-} from "@aide/contracts/ipc";
-import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
-import type { ServerDirectEndpoint } from "@aide/contracts/server";
+} from "@diffy/contracts/ipc";
+import type { AdvertisedEndpoint } from "@diffy/contracts/remoteAccess";
+import type { ServerDirectEndpoint } from "@diffy/contracts/server";
 import {
   getDesktopUpdateDownloadedVersion,
   resolveDesktopUpdateButtonAction,

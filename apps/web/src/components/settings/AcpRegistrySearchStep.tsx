@@ -2,20 +2,20 @@ import {
   ACP_REGISTRY_SEARCH_QUERY_MAX_LENGTH,
   type AcpRegistryPrepareResult,
   type AcpRegistrySearchAgent,
-} from "@aide/contracts/acpRegistry";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { type ProviderInstanceConfig, ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/acpRegistry";
+import { AuthProvidersManageScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { type ProviderInstanceConfig, ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import {
   acpRegistrySearchInput,
   isConfiguredAcpRegistryAgent,
   isFirstClassAcpAgent,
-} from "@aide/client-runtime/acp-agents";
+} from "@diffy/client-runtime/acp-agents";
 import { ChevronDownIcon, ExternalLinkIcon, SearchIcon } from "lucide-react";
 import { type M, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { type FormEvent, type Ref, useState } from "react";

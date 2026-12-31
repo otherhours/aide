@@ -1,16 +1,16 @@
 import { RegistryContext } from "@effect/atom-react";
-import type { AgentSessionProjectCandidate } from "@aide/contracts/agentSessions";
+import type { AgentSessionProjectCandidate } from "@diffy/contracts/agentSessions";
 import {
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,
   AuthTerminalOperateScope,
   type AuthEnvironmentScope,
   type AuthSessionState,
-} from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/auth";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@diffy/contracts/environmentHttp";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
@@ -52,7 +52,7 @@ const state = vi.hoisted(() => ({
   closeTerminal: vi.fn(),
 }));
 
-vi.mock(import("@aide/client-runtime/state/session"), async (original) => {
+vi.mock(import("@diffy/client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -216,7 +216,7 @@ function session(scopes: ReadonlyArray<AuthEnvironmentScope>): AuthSessionState 
       policy: "remote-reachable",
       bootstrapMethods: ["one-time-token"],
       sessionMethods: ["bearer-access-token"],
-      sessionCookieName: "aide_session",
+      sessionCookieName: "diffy_session",
     },
   };
 }

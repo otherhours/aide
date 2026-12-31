@@ -2,7 +2,7 @@ import { getFiletypeFromFileName } from "@pierre/diffs/utils/getFiletypeFromFile
 import { msg, T, useGT, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { useNativeFileDrag } from "../../useNativeFileDrag";
-import { resolvePathLinkTarget } from "@aide/shared/fileLinks";
+import { resolvePathLinkTarget } from "@diffy/shared/fileLinks";
 import { documentChipKindForFileName } from "~/pierre-icons";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import { ReadOnlySourcePreview } from "../files/AttachmentFilePreview";
@@ -12,9 +12,9 @@ import {
   COMPOSER_CONTEXT_KINDS,
   type ComposerContextId,
   type KnownComposerContextRecord,
-} from "@aide/contracts/composerContext";
-import { formatAttachmentSize } from "@aide/client-runtime/state/attachments";
-import { fileQuotePreview } from "@aide/client-runtime/user-message";
+} from "@diffy/contracts/composerContext";
+import { formatAttachmentSize } from "@diffy/client-runtime/state/attachments";
+import { fileQuotePreview } from "@diffy/client-runtime/user-message";
 import { useRenderedAppearance } from "~/hooks/useTheme";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { lazy, Suspense, use, type ReactNode } from "react";
@@ -37,7 +37,7 @@ import {
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "../ui/popover";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
-import { isFileQuoteReviewComment } from "@aide/shared/reviewCommentFormat";
+import { isFileQuoteReviewComment } from "@diffy/shared/reviewCommentFormat";
 import { MessageCircleIcon, MousePointerClickIcon, PaintbrushIcon } from "lucide-react";
 import { buildExpandedImagePreview } from "./ExpandedImagePreview";
 import { WorkspaceEntryIcon, WorkspaceEntryTooltip } from "./WorkspaceEntryIcon";
@@ -57,7 +57,7 @@ import {
   pullRequestContextKindLabel,
   reviewCommentContextLabel,
 } from "~/lib/composerContextRecords";
-import { formatComposerContextReference } from "@aide/shared/composerContextReferences";
+import { formatComposerContextReference } from "@diffy/shared/composerContextReferences";
 import { ContextChip, ContextChipLabel, type ContextChipKind } from "../ContextChip";
 import { createContextPresentationRegistry } from "../contextPresentationRegistry";
 import type { ChatMarkdownContextReference } from "../ChatMarkdown";

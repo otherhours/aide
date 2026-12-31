@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Tracer from "effect/Tracer";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
-import { RelayClientTracer } from "@aide/shared/relayTracing";
+import { RelayClientTracer } from "@diffy/shared/relayTracing";
 
 import { traceAuthenticatedRelayRequest, traceLocalHandlerWork } from "./traceRelayRequest.ts";
 

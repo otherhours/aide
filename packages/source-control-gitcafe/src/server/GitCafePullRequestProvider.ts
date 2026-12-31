@@ -1,15 +1,15 @@
-import { IsoDateTime, NonNegativeInt, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+import { IsoDateTime, NonNegativeInt, TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
 import {
   resolvePullRequestAuthorFilter,
   type PullRequestCapabilities,
   type PullRequestListFilters,
   type PullRequestStackHead,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { randomUuidV4 } from "@aide/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@diffy/provider-core/server/randomUuid";
 import {
   gitHubActionsJobId,
   PullRequestProviderError,
@@ -18,7 +18,7 @@ import {
   type ProviderCheckRerun,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@diffy/source-control-core/server/PullRequestProvider";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeHosts from "./gitCafeHosts.ts";
@@ -1286,7 +1286,7 @@ export const make = Effect.gen(function* () {
           };
         }
         default:
-          return yield* failure(input.action, `GitCafe cannot ${input.action} from aide.`);
+          return yield* failure(input.action, `GitCafe cannot ${input.action} from diffy.`);
       }
     }),
     updateChangeRequest: Effect.fn("GitCafePullRequestProvider.updateChangeRequest")(

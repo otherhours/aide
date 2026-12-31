@@ -1,12 +1,12 @@
 // oxlint-disable effecttsgo/node-builtin-import -- The scenario stages a local ACP executable.
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const ACP = `
 import { createInterface } from "node:readline";
@@ -50,12 +50,12 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "Load more stays available when an ACP session page has an empty cursor",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo", { "session-agent.mjs": ACP });
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("demo", { "session-agent.mjs": ACP });
     const instanceId = ProviderInstanceId.make("scenario-empty-session-cursor");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {},
           providerInstanceMutation: {
@@ -76,7 +76,7 @@ test(
       }).pipe(Effect.scoped),
     );
 
-    await aide.open(`/settings/providers?instanceId=${instanceId}`);
+    await diffy.open(`/settings/providers?instanceId=${instanceId}`);
     await screen.getByRole("button", "List sessions", { exact: true }).tap({ timeout: 60_000 });
     await screen.getByText("Native conversation 1", { exact: true }).waitFor();
     const more = screen.getByRole("button", "Load more", { exact: true });

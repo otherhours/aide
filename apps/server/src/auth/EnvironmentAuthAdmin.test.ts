@@ -1,4 +1,4 @@
-import type { ManagedPolicyDocument } from "@aide/contracts/managedPolicy";
+import type { ManagedPolicyDocument } from "@diffy/contracts/managedPolicy";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, expect, it } from "@effect/vitest";
@@ -29,7 +29,7 @@ const layerServerConfig = (
   ).pipe(
     Layer.provide(
       ServerConfig.layerTest(process.cwd(), {
-        prefix: "aide-auth-control-plane-test-",
+        prefix: "diffy-auth-control-plane-test-",
       }),
     ),
   );

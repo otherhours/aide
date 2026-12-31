@@ -1,10 +1,10 @@
-import { pastedSecretReferenceFiles } from "@aide/client-runtime/secret-request";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { pastedSecretReferenceFiles } from "@diffy/client-runtime/secret-request";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+} from "@diffy/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
 
 import { hasPendingKeys } from "../components/chat/pendingKeys";
 import { countPreparingComposerImages } from "../components/chat/preparingComposerImages";

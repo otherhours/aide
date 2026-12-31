@@ -1,5 +1,5 @@
-import type { DesktopSnapShotState } from "@aide/contracts/ipc";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+import type { DesktopSnapShotState } from "@diffy/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS } from "@diffy/contracts/settings";
 import { expect, it } from "vite-plus/test";
 import {
   captureSetupInitialStep,

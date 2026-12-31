@@ -1,4 +1,4 @@
-import type { PullRequestUpdateMethod } from "@aide/contracts/pullRequest";
+import type { PullRequestUpdateMethod } from "@diffy/contracts/pullRequest";
 import { T, useGT, plural, part } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";

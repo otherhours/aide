@@ -1,4 +1,4 @@
-import { isWindowsAbsolutePath } from "@aide/shared/path";
+import { isWindowsAbsolutePath } from "@diffy/shared/path";
 
 // The file host can use a different path style from the client.
 export function formatFilePathForClipboard(path: string, hostPath = path): string {

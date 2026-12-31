@@ -18,10 +18,10 @@ import {
   RELAY_MANAGED_TUNNEL_RECOVERY_TYP,
   signRelayJwt,
   verifyRelayJwt,
-} from "@aide/shared/relayJwt";
+} from "@diffy/shared/relayJwt";
 import * as NetAddress from "effect/net/NetAddress";
 
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as EnvironmentKeys from "./environmentKeys.ts";
 import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
@@ -42,7 +42,7 @@ import {
   RelayManagedEndpointRecoveryProofPayload,
   RelayManagedEndpointRecoveryRegistrationRequest,
   RelayManagedEndpointRecoveryRequest,
-} from "@aide/contracts/relay";
+} from "@diffy/contracts/relay";
 import {
   CLOUD_ENDPOINT_CONFIRMED_ORIGIN,
   CLOUD_ENDPOINT_RUNTIME_CONFIG,
@@ -88,7 +88,7 @@ describe("consumeCloudReplayGuards", () => {
       Effect.provide(
         ServerSecretStore.layer.pipe(
           Layer.provide(
-            ServerConfigModule.layerTest("/", { prefix: "aide-cloud-replay-guard-test-" }),
+            ServerConfigModule.layerTest("/", { prefix: "diffy-cloud-replay-guard-test-" }),
           ),
           Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         ),
@@ -219,11 +219,11 @@ describe("releaseManagedTunnelOnShutdown", () => {
         }),
       );
       const layerPlatform = Layer.mergeAll(
-        ServerConfigModule.layerTest("/", { prefix: "aide-http-release-test-" }).pipe(
+        ServerConfigModule.layerTest("/", { prefix: "diffy-http-release-test-" }).pipe(
           Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         ),
         ConfigProvider.layer(
-          ConfigProvider.fromEnv({ env: { AIDE_RELAY_URL: "https://relay.example.test" } }),
+          ConfigProvider.fromEnv({ env: { DIFFY_RELAY_URL: "https://relay.example.test" } }),
         ),
       );
       const layerHarnessDeps = Layer.mergeAll(
@@ -288,7 +288,7 @@ describe("releaseManagedTunnelOnShutdown", () => {
           );
           const challenge = yield* signRelayJwt({
             privateKey: relayKeys.privateKey,
-            typ: "aide-link-challenge+jwt",
+            typ: "diffy-link-challenge+jwt",
             payload: {
               kind: "environment_link_challenge",
               iss: relayIssuer,
@@ -320,7 +320,7 @@ describe("releaseManagedTunnelOnShutdown", () => {
             publicKey: environmentKeys.publicKey,
             token: proof,
             typ: RELAY_LINK_PROOF_TYP,
-            issuer: "aide-env:env_123",
+            issuer: "diffy-env:env_123",
             audience: relayIssuer,
           });
 
@@ -654,7 +654,7 @@ describe("releaseManagedTunnelOnShutdown", () => {
       const result = yield* relink.pipe(
         Effect.provide(
           ConfigProvider.layer(
-            ConfigProvider.fromEnv({ env: { AIDE_RELAY_URL: "https://relay.example.test" } }),
+            ConfigProvider.fromEnv({ env: { DIFFY_RELAY_URL: "https://relay.example.test" } }),
           ),
         ),
         Effect.flip,
@@ -852,7 +852,7 @@ describe("releaseManagedTunnelOnShutdown", () => {
           publicKey,
           token: proof,
           typ: RELAY_MANAGED_TUNNEL_RECOVERY_TYP,
-          issuer: "aide-env:env_123",
+          issuer: "diffy-env:env_123",
           audience: "https://relay.example.test",
         }),
       ).toMatchObject({ action: "recover", dnsMissing: true });

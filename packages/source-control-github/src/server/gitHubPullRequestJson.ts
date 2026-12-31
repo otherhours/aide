@@ -1,4 +1,4 @@
-import { trimOptionalString as trimmed } from "@aide/source-control-core/server/pullRequestUtils";
+import { trimOptionalString as trimmed } from "@diffy/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -36,14 +36,14 @@ import type {
   PullRequestLabelCandidateList,
   PullRequestState,
   PullRequestThreadComment,
-} from "@aide/contracts/pullRequest";
-import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
+} from "@diffy/contracts/pullRequest";
+import { quoteGitPatchPath } from "@diffy/shared/gitPatchPath";
+import { decodeJsonResult } from "@diffy/shared/schemaJson";
 import {
   dedupeChecks,
   rollupCheckStatuses,
-} from "@aide/source-control-core/server/pullRequestChecks";
-import type { ProviderChangeRequestSummary } from "@aide/source-control-core/server/PullRequestProvider";
+} from "@diffy/source-control-core/server/pullRequestChecks";
+import type { ProviderChangeRequestSummary } from "@diffy/source-control-core/server/PullRequestProvider";
 
 import type * as GitHubSchema from "../../schema/github.graphql.ts";
 import type {

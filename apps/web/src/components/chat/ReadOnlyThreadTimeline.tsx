@@ -3,13 +3,13 @@ import {
   deriveRunlessWorkStartedAt,
   deriveThreadActivityRun,
   deriveThreadStructureRuntime,
-} from "@aide/client-runtime/state/thread-execution";
-import { createQuestionHistoryProjector } from "@aide/client-runtime/state/thread-requests";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/thread-execution";
+import { createQuestionHistoryProjector } from "@diffy/client-runtime/state/thread-requests";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import { useRef, useState, type ReactNode } from "react";
 
 import { useIncrementalTimelineEntries } from "~/hooks/useIncrementalTimelineEntries";

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   type EnvironmentThreadState,
   ThreadSyncError,
-} from "@aide/client-runtime/state/threads";
-import { ThreadId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/threads";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { makeThreadProjectionFixture } from "./test-fixtures";

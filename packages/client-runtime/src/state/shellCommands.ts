@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import * as Atom from "effect/reactivity/Atom";
 
 import { createEnvironmentRpcCommand } from "./runtime.ts";

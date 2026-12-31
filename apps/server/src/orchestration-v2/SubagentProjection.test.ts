@@ -9,11 +9,11 @@ import {
   ProjectId,
   ProviderThreadId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind } from "@aide/contracts/issue";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2Run, OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/baseSchemas";
+import { IssueTrackerKind } from "@diffy/contracts/issue";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { OrchestrationV2Run, OrchestrationV2AppThread } from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import {
@@ -22,7 +22,7 @@ import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@aide/provider-core/server/subagentProjection";
+} from "@diffy/provider-core/server/subagentProjection";
 import * as ProjectionStore from "./ProjectionStore.ts";
 
 const parentThreadId = ThreadId.make("thread:subagent-snoozed-parent");

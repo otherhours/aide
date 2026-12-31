@@ -1,5 +1,5 @@
-import type { AuthEnvironmentScope } from "@aide/contracts/auth";
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import type { AuthEnvironmentScope } from "@diffy/contracts/auth";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
 import { assert, describe, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

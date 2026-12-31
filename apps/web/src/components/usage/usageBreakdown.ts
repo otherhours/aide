@@ -1,12 +1,12 @@
-import type { UsageTokenTotals } from "@aide/contracts/usage";
+import type { UsageTokenTotals } from "@diffy/contracts/usage";
 import {
   isModelCostUnknown,
   splitOutputTokens,
   type CategoryCost,
   type ModelTotals,
   type SpeedCost,
-} from "@aide/shared/usageMerge";
-import { formatDateTimeShort, formatHourShort } from "@aide/shared/usageFormat";
+} from "@diffy/shared/usageMerge";
+import { formatDateTimeShort, formatHourShort } from "@diffy/shared/usageFormat";
 
 import { msg } from "gt-react";
 

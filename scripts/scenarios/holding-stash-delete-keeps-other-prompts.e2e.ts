@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "holding the stash delete shortcut removes only one prompt",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
-    await aide.open();
+  async ({ diffy, app, screen, browser }) => {
+    await diffy.project("demo");
+    await diffy.open();
 
     const composer = screen.getByRole("textbox");
     await composer.fill("Keep this prompt");

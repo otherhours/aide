@@ -1,9 +1,9 @@
-import { scopedSettingsAreMixed } from "@aide/client-runtime/scoped-settings";
+import { scopedSettingsAreMixed } from "@diffy/client-runtime/scoped-settings";
 import { SETTINGS_ROW_DIVIDERS, SettingsGroup } from "./SettingsGroup";
 import { textDirection } from "../../textDirection";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
-import type { ServerSettings } from "@aide/contracts/settings";
+import { AuthSettingsWriteScope } from "@diffy/contracts/auth";
+import { isManagedSettingPath } from "@diffy/contracts/managedPolicy";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../state/environments";
 import { useEnvironmentScope, useEnvironmentsWithScope } from "../../state/session";
 import { useServerConfigs } from "../../state/entities";
@@ -471,8 +471,8 @@ export function SettingsRow({
     ? { state: "mixed", summary: gt`Mixed across selected environments` }
     : source === "project"
       ? { state: "overridden", summary: gt`Overridden for this project` }
-      : source === "aide.json"
-        ? { state: "inherited", summary: gt`Inherited from the repository's aide.json` }
+      : source === "diffy.json"
+        ? { state: "inherited", summary: gt`Inherited from the repository's diffy.json` }
         : source === "environment" && scopedKeys.length > 0
           ? {
               state: "inherited",

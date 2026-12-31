@@ -1,17 +1,17 @@
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "A branch tracking a local branch finds its fork merge request",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo", {
-      "aide.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("demo", {
+      "diffy.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
     const upstream = `${project}-upstream.git`;
@@ -57,7 +57,7 @@ test(
       target_project_id: 1,
     };
     writeFakeCli({
-      directory: `${AIDE_HOME}/bin`,
+      directory: `${DIFFY_HOME}/bin`,
       name: "glab",
       source: `
         const args = process.argv.slice(2);
@@ -75,10 +75,10 @@ test(
       `,
     });
 
-    const thread = await aide.thread({ project, title: "Fork feature", messages: ["Start"] });
-    await aide.open(thread);
+    const thread = await diffy.thread({ project, title: "Fork feature", messages: ["Start"] });
+    await diffy.open(thread);
     const status = await runPromise(
-      Effect.flatMap(rpcClient(AIDE_HOME, app.baseUrl ?? ""), (client) =>
+      Effect.flatMap(rpcClient(DIFFY_HOME, app.baseUrl ?? ""), (client) =>
         client["vcs.refreshStatus"]({ cwd: project }),
       ).pipe(Effect.scoped),
     );

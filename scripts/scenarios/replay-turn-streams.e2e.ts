@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A replayed turn streams a reply, shows its tool calls, and finishes",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("demo", { "src/math.ts": "export const sum = 1 + 1;\n" });
-    await aide.open();
+  async ({ diffy, app, screen }) => {
+    await diffy.project("demo", { "src/math.ts": "export const sum = 1 + 1;\n" });
+    await diffy.open();
 
     await screen.getByRole("textbox").fill("Give me a short tour");
     await screen.getByRole("textbox").press("Enter");

@@ -4,12 +4,12 @@ import * as NodeHttp from "node:http";
 
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Browser history keeps visits from both open tabs after a reload",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const server = NodeHttp.createServer((request, response) => {
       const title = request.url === "/first" ? "First preview visit" : "Second preview visit";
       response.writeHead(200, { "content-type": "text/html" });
@@ -21,11 +21,11 @@ test(
       if (address === null || typeof address === "string") throw new Error("No page port.");
       const host = `127.0.0.1:${address.port}`;
       const origin = `http://${host}`;
-      const project = await aide.project("demo");
-      const first = await aide.thread({ project, title: "First browser", messages: ["first"] });
-      const second = await aide.thread({ project, title: "Second browser", messages: ["second"] });
-      const history = await aide.thread({ project, title: "History check", messages: ["third"] });
-      await aide.open(first);
+      const project = await diffy.project("demo");
+      const first = await diffy.thread({ project, title: "First browser", messages: ["first"] });
+      const second = await diffy.thread({ project, title: "Second browser", messages: ["second"] });
+      const history = await diffy.thread({ project, title: "History check", messages: ["third"] });
+      await diffy.open(first);
 
       // Load the second app before either visit, with an independent store and shared storage.
       await browser.evaluate((threadId) => {

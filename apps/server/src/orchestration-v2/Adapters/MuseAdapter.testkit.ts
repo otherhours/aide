@@ -5,28 +5,28 @@ import {
   ProviderReplayEntry,
   type ProviderReplayEntry as ProviderReplayEntryType,
   type ProviderReplayTranscript,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { MuseSettings } from "@aide/provider-muse/settings";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { MuseSettings } from "@diffy/provider-muse/settings";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
 import {
   museInitializeParams,
   museServeArgs,
   museWorkspaceRoot,
   type MuseSdkHost,
   type MuseSdkHostOptions,
-} from "@aide/provider-muse/testing";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@diffy/provider-muse/testing";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/ProviderReplayHarness.ts";
-import { materializeReplayTranscriptWorkspace } from "@aide/provider-testing/replayTranscript";
-import { makeMuseAdapter } from "@aide/provider-muse/server";
+import { materializeReplayTranscriptWorkspace } from "@diffy/provider-testing/replayTranscript";
+import { makeMuseAdapter } from "@diffy/provider-muse/server";
 
 export const MUSE_PROVIDER_KIND = "muse";
 export const MUSE_MSP_REPLAY_PROTOCOL = "muse.msp-jsonl";

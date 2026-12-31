@@ -1,9 +1,9 @@
-import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ClientSettings } from "@aide/contracts/settings";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@diffy/client-runtime/environment";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ClientSettings } from "@diffy/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
-import { scratchProjectDefaultLabel } from "@aide/client-runtime/state/scratch-project-title";
+import { scratchProjectDefaultLabel } from "@diffy/client-runtime/state/scratch-project-title";
 import { getMessages, msg, onLocaleChange } from "gt-react";
 
 import { applyAppearanceContrast } from "./appearanceContrast";

@@ -1,24 +1,24 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2PendingBackgroundTask,
   OrchestrationV2ProviderGoal,
   OrchestrationV2ProviderSession,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { EnvironmentThreadShell, ThreadStructure } from "@aide/client-runtime/state/shell";
+} from "@diffy/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { EnvironmentThreadShell, ThreadStructure } from "@diffy/client-runtime/state/shell";
 import {
   sideThreadOpenIntentOf,
   type SideThreadOpenIntent,
-} from "@aide/client-runtime/side-thread";
+} from "@diffy/client-runtime/side-thread";
 import {
   compactBackgroundWorkLabels,
   presentPendingBackgroundWork,
   presentProviderGoal,
   providerGoalControls,
   type RunStopPresentation,
-} from "@aide/client-runtime/state/thread-execution";
-import { childThreadInputsTitle } from "@aide/client-runtime/state/threads";
-import { commandDisplayText } from "@aide/client-runtime/work-log/command-label";
+} from "@diffy/client-runtime/state/thread-execution";
+import { childThreadInputsTitle } from "@diffy/client-runtime/state/threads";
+import { commandDisplayText } from "@diffy/client-runtime/work-log/command-label";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, T, Var } from "gt-react";
 import {

@@ -1,18 +1,18 @@
-import type { ReadAloudHighlight } from "@aide/client-runtime/read-aloud";
-import { fileLinkLabelParts } from "@aide/shared/fileLinks";
+import type { ReadAloudHighlight } from "@diffy/client-runtime/read-aloud";
+import { fileLinkLabelParts } from "@diffy/shared/fileLinks";
 import {
   readAloudFileParts,
   readAloudShownText,
   readAloudSourceAtShown,
   spokenWordAt,
   type ReadAloudCue,
-} from "@aide/shared/read-aloud";
+} from "@diffy/shared/read-aloud";
 import { isElementOfAnyWindow } from "../lib/ownerWindow";
 import { readAloudController } from "./readAloud";
 
-const BLOCK_HIGHLIGHT = "aide-read-aloud-block";
-const WORD_HIGHLIGHT = "aide-read-aloud-word";
-const HOVER_HIGHLIGHT = "aide-read-aloud-hover";
+const BLOCK_HIGHLIGHT = "diffy-read-aloud-block";
+const WORD_HIGHLIGHT = "diffy-read-aloud-word";
+const HOVER_HIGHLIGHT = "diffy-read-aloud-hover";
 /** On the root while a reply is read aloud; the `::highlight` rules match only under it. */
 const HIGHLIGHT_MARKER = "data-read-aloud-highlights";
 /** Text a listener never hears: controls, icons, labels the UI adds, footnote links, and math markup. */

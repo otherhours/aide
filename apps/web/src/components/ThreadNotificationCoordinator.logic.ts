@@ -1,7 +1,7 @@
 import {
   effectiveSnoozed,
   type ThreadSnoozeShell,
-} from "@aide/client-runtime/state/thread-settled";
+} from "@diffy/client-runtime/state/thread-settled";
 
 export type ThreadNotificationKind = "input" | "completion";
 

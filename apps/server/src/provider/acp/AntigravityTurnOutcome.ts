@@ -3,9 +3,9 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 import * as NodeSqlite from "node:sqlite";
 
-import type { OrchestrationV2ProviderFailure } from "@aide/contracts/orchestrationV2";
-import type { UsageTokenTotals } from "@aide/contracts/usage";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
+import type { OrchestrationV2ProviderFailure } from "@diffy/contracts/orchestrationV2";
+import type { UsageTokenTotals } from "@diffy/contracts/usage";
+import { makeProviderFailure } from "@diffy/provider-core/server/failure";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

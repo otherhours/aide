@@ -1,23 +1,23 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A bare citation leaves the file unresolved when the thread project has ambiguous matches",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("support", {
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("support", {
       "current/Handoff.txt": "Current support handoff",
       "archive/HANDOFF.txt": "Archived support handoff",
     });
-    await aide.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
-    const thread = await aide.thread({
+    await diffy.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
+    const thread = await diffy.thread({
       project,
       title: "Find the handoff",
       messages: ['See :codex-file-citation{path="handoff.txt" line_range_start="1"}'],
     });
 
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^handoff\.txt/).tap();
 

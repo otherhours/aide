@@ -1,6 +1,6 @@
-import type { ServerProviderSkill } from "@aide/contracts/server";
-import { userTextOfExpandedCitations } from "@aide/shared/assistantCitations";
-import { SKILL_MENTION_PATTERN } from "@aide/shared/composerInlineTokens";
+import type { ServerProviderSkill } from "@diffy/contracts/server";
+import { userTextOfExpandedCitations } from "@diffy/shared/assistantCitations";
+import { SKILL_MENTION_PATTERN } from "@diffy/shared/composerInlineTokens";
 
 /**
  * Claude expands one skill per message only when `/name` starts the text block.

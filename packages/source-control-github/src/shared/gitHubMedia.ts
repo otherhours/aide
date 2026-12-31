@@ -1,4 +1,4 @@
-import type { SourceControlMediaUrl } from "@aide/source-control-core/shared/definition";
+import type { SourceControlMediaUrl } from "@diffy/source-control-core/shared/definition";
 
 /**
  * Only hosts where a credential is what decides the answer belong here. `objects.githubusercontent.com`

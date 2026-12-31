@@ -2,14 +2,14 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { IsoDateTime, PositiveInt, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind, type IssueComment, type IssueState } from "@aide/contracts/issue";
+import { IsoDateTime, PositiveInt, TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
+import { IssueTrackerKind, type IssueComment, type IssueState } from "@diffy/contracts/issue";
 import {
   IssueTrackerError,
   type IssueScopeTarget,
   type IssueTrackerApi,
   type TrackerIssueSummary,
-} from "@aide/source-control-core/server/IssueTracker";
+} from "@diffy/source-control-core/server/IssueTracker";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeHosts from "./gitCafeHosts.ts";

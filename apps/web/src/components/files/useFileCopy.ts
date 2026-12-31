@@ -1,7 +1,7 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopCopyFileInput } from "@aide/contracts/ipc";
-import { fileBasename, resolveWorkspaceFilePath } from "@aide/shared/path";
+import { errorDisplayMessage } from "@diffy/client-runtime/errors";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DesktopCopyFileInput } from "@diffy/contracts/ipc";
+import { fileBasename, resolveWorkspaceFilePath } from "@diffy/shared/path";
 import { type M, msg, useMessages } from "gt-react";
 
 import { readHostEnvironmentId } from "~/state/primaryEnvironment";

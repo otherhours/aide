@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentThreadStructure } from "@aide/client-runtime/state/shell";
+import type { EnvironmentThreadStructure } from "@diffy/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { GuestMessageId, GuestShareId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadGuestShare } from "@aide/contracts/guestShare";
+} from "@diffy/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { GuestMessageId, GuestShareId } from "@diffy/contracts/baseSchemas";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ThreadGuestShare } from "@diffy/contracts/guestShare";
 import { msg, T, useGT, plural, part } from "gt-react";
 import { CheckIcon, CopyIcon, UserIcon } from "lucide-react";
 import { useState } from "react";

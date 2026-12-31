@@ -1,25 +1,25 @@
-import type { PullRequestSummary } from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
-import { graphemeCutIndex } from "@aide/shared/String";
+import type { PullRequestSummary } from "@diffy/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
+import { graphemeCutIndex } from "@diffy/shared/String";
 import {
   makeThreadPullRequests,
   pullRequestListLines,
   type PullRequestListLine,
-} from "@aide/source-control-core/shared/threadPullRequests";
+} from "@diffy/source-control-core/shared/threadPullRequests";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 
 export {
   threadPullRequestSearchTerms,
   visibleThreadPullRequests,
-} from "@aide/shared/threadPullRequests";
+} from "@diffy/shared/threadPullRequests";
 export {
   pullRequestListLines,
   type PullRequestListLine,
   type ThreadCurrentPullRequest,
   type ThreadPullRequestBadge,
   type ThreadPullRequestChain,
-} from "@aide/source-control-core/shared/threadPullRequests";
+} from "@diffy/source-control-core/shared/threadPullRequests";
 
 export const {
   normalizeThreadPullRequestKey,

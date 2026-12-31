@@ -1,26 +1,26 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { expect, it } from "@effect/vitest";
-import { AuthSessionId, EnvironmentId, RpcClientId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { AuthSessionId, EnvironmentId, RpcClientId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import type {
   ServerProviderUsageWindow,
   UsageLimitSourceSnapshot,
-} from "@aide/contracts/providerUsageLimits";
-import { SecretProviderId } from "@aide/contracts/secretReference";
+} from "@diffy/contracts/providerUsageLimits";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
 import {
   ServerConfigStreamEvent,
   applyUsageLimitSourceCheckStamps,
   usageLimitSourceCheckStamps,
   type ServerProvider,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   SecretProviderKind,
   type ServerSettings as ServerSettingsValue,
-} from "@aide/contracts/settings";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
-import { collectLimitAccounts } from "@aide/shared/usageLimits";
+} from "@diffy/contracts/settings";
+import { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
+import { collectLimitAccounts } from "@diffy/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

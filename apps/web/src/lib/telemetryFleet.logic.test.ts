@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSetTelemetryTierInput, ServerTelemetryStatus } from "@aide/contracts/server";
-import type { TelemetryTier } from "@aide/contracts/settings";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerSetTelemetryTierInput, ServerTelemetryStatus } from "@diffy/contracts/server";
+import type { TelemetryTier } from "@diffy/contracts/settings";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it } from "vite-plus/test";

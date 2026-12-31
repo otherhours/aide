@@ -12,12 +12,12 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { type IssueCommentAudience, IssueTrackerKind } from "@aide/contracts/issue";
+import { type IssueCommentAudience, IssueTrackerKind } from "@diffy/contracts/issue";
 import {
   IssueTrackerError,
   type IssueTrackerCredential,
-} from "@aide/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@aide/source-control-core/server/IssueTrackerHost";
+} from "@diffy/source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@diffy/source-control-core/server/IssueTrackerHost";
 
 import type { AdfNode } from "./adf.ts";
 
@@ -245,7 +245,7 @@ export class JiraApi extends Context.Service<
       query: string,
     ) => Effect.Effect<ReadonlyArray<JiraUser>, IssueTrackerError>;
   }
->()("@aide/issue-tracker-jira/server/JiraApi") {}
+>()("@diffy/issue-tracker-jira/server/JiraApi") {}
 
 export const make = Effect.gen(function* () {
   const httpClient = yield* HttpClient.HttpClient;

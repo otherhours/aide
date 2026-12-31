@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { CommandId, EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { CommandId, EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
@@ -34,7 +34,7 @@ const client: McpInvocationContext.McpInvocationScope = {
 };
 
 const linksHint =
-  "Thread ids belong to one environment: for a thread on a linked one, find it with `aide_environment_links` and pass its `environmentId` to a tool that takes one.";
+  "Thread ids belong to one environment: for a thread on a linked one, find it with `diffy_environment_links` and pass its `environmentId` to a tool that takes one.";
 
 const makeThreadsLayer = () => {
   const layerDatabase = SqlitePersistence.layerMemory.pipe(Layer.provide(NodeServices.layer));
@@ -131,7 +131,7 @@ it.effect("tells callers when an environmentId was passed as threadId", () =>
 
     expect(error.code).toBe("thread_not_found");
     expect(error.message).toContain("this environment's id, not a thread id");
-    expect(error.message).toContain("aide-thread://v2/<environmentId>/<threadId>");
-    expect(error.message).not.toContain("aide_environment_links");
+    expect(error.message).toContain("diffy-thread://v2/<environmentId>/<threadId>");
+    expect(error.message).not.toContain("diffy_environment_links");
   }),
 );

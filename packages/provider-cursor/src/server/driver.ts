@@ -1,6 +1,6 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { ProviderSetupError } from "@diffy/contracts/providerSetup";
+import type { ServerProviderModel } from "@diffy/contracts/server";
 import { CursorSettings } from "../settings.ts";
 import type { SDKModel } from "@cursor/sdk";
 import * as Effect from "effect/Effect";
@@ -16,28 +16,28 @@ import { readCursorUsageLimits } from "./usageLimits.ts";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@aide/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+} from "@diffy/provider-core/server/lazyAdapter";
+import { turnScopedSelectionTransition } from "@diffy/provider-core/server/selectionTransition";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
 import type { CursorAdapterDriverEnv } from "./adapter.ts";
 import { CursorProviderCapabilities } from "./capabilities.ts";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
+import { ProviderDriverError } from "@diffy/provider-core/server/errors";
 import { buildInitialCursorProviderSnapshot, checkCursorProviderStatus } from "./status.ts";
 import * as CursorSdkCatalog from "./CursorSdkCatalog.ts";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@diffy/provider-core/server/managedProvider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
+} from "@diffy/provider-core/server/driver";
+import { withInstanceIdentity } from "@diffy/provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@diffy/provider-core/server/instanceEnvironment";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@diffy/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
+} from "@diffy/provider-core/server/snapshotSettings";
 import { DEFAULT_CURSOR_API_ENDPOINT } from "./apiKey.ts";
 import { readCursorEnabledPlugins } from "./enabledPlugins.ts";
 import { probeCursorSkills } from "./skills.ts";

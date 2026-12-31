@@ -1,4 +1,4 @@
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
 import { useGT } from "gt-react";
 import { memo, useRef } from "react";
 import { EllipsisIcon } from "lucide-react";

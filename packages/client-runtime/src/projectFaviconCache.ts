@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { mediaMimeType } from "@aide/shared/mediaPreview";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { mediaMimeType } from "@diffy/shared/mediaPreview";
 import {
   getProjectFaviconCacheKey,
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@aide/shared/projectFavicon";
+} from "@diffy/shared/projectFavicon";
 import * as Base64 from "effect/encoding/Base64";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

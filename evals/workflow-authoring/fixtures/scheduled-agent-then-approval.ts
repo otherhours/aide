@@ -1,5 +1,5 @@
 // Written the way an agent with only the skill would write it.
-const { workflow, agent, ask, stop, daily, Tick } = aide;
+const { workflow, agent, ask, stop, daily, Tick } = diffy;
 
 export default [
   workflow(

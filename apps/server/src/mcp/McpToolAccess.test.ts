@@ -9,13 +9,13 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import {
   OrchestratorMcpEnvironmentTarget,
   OrchestratorMcpFailure,
-} from "@aide/contracts/orchestratorMcp";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/orchestratorMcp";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { ProviderInteractionMode, RuntimeMode } from "@diffy/contracts/providerPolicy";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -30,7 +30,7 @@ import * as McpServer from "effect/ai/McpServer";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
 
 import * as McpToolkitSupport from "../../testkit/McpToolkitSupport.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
@@ -191,7 +191,7 @@ const seedUnknownOwnerSubagent = (
 
 const makeSeededThreadsLayer = () => {
   const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-    prefix: "aide-mcp-tool-access-",
+    prefix: "diffy-mcp-tool-access-",
     name: "mcp-tool-access",
     environmentDescriptor: descriptorOf(here, "Here"),
   });
@@ -630,7 +630,7 @@ const makeLinkedProbeServer = () => {
     PeerMcpClient.PeerMcpClient,
     PeerMcpClient.PeerMcpClient.of({
       call: (input) =>
-        // oxlint-disable-next-line aide/no-inline-schema-compile -- each tool call carries its own response schema
+        // oxlint-disable-next-line diffy/no-inline-schema-compile -- each tool call carries its own response schema
         Schema.decodeEffect(input.success)({
           ran: `${input.tool} in ${input.environmentId}`,
         }).pipe(Effect.orDie),

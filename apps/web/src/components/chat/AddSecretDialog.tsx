@@ -6,12 +6,12 @@ import {
   secretRequestReference,
   type PastedSecretSource,
   type SecretRequestSource,
-} from "@aide/client-runtime/secret-request";
-import { hasFeatureFlag } from "@aide/client-runtime/state/server";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import type { ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/client-runtime/secret-request";
+import { hasFeatureFlag } from "@diffy/client-runtime/state/server";
+import { AuthProvidersManageScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { SecretProviderId } from "@diffy/contracts/secretReference";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { EyeIcon, EyeOffIcon } from "lucide-react";

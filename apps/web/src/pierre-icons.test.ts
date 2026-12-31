@@ -1,6 +1,6 @@
 import { assert, describe, expect, it } from "vite-plus/test";
 
-import { basenameOfPath, resolvePierreIconForEntry, AIDE_PIERRE_ICONS } from "./pierre-icons";
+import { basenameOfPath, resolvePierreIconForEntry, DIFFY_PIERRE_ICONS } from "./pierre-icons";
 
 const iconEntryName = (entry: string | { readonly name: string }) =>
   typeof entry === "string" ? entry : entry.name;
@@ -9,14 +9,14 @@ describe("Pierre file icons", () => {
   it("ships every custom icon referenced by the extended resolver", () => {
     const customIconNames = new Set(
       [
-        ...Object.values(AIDE_PIERRE_ICONS.byFileName),
-        ...Object.values(AIDE_PIERRE_ICONS.byFileExtension),
+        ...Object.values(DIFFY_PIERRE_ICONS.byFileName),
+        ...Object.values(DIFFY_PIERRE_ICONS.byFileExtension),
       ]
         .map(iconEntryName)
-        .filter((name) => name.startsWith("aide-")),
+        .filter((name) => name.startsWith("diffy-")),
     );
     for (const iconName of customIconNames) {
-      assert.include(AIDE_PIERRE_ICONS.spriteSheet, `id="${iconName}"`);
+      assert.include(DIFFY_PIERRE_ICONS.spriteSheet, `id="${iconName}"`);
     }
   });
 

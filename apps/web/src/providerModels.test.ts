@@ -1,6 +1,6 @@
-import type { ModelCapabilities } from "@aide/contracts/model";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ModelCapabilities } from "@diffy/contracts/model";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ServerProviderModel } from "@diffy/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import { getProviderModelCapabilities } from "./providerModels";

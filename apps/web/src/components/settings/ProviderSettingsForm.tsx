@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { type ArgumentRow, commandArgumentsEqual } from "@aide/client-runtime/argument-rows";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isSecretReference } from "@aide/contracts/settingsSecretValue";
+import { type ArgumentRow, commandArgumentsEqual } from "@diffy/client-runtime/argument-rows";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { isSecretReference } from "@diffy/contracts/settingsSecretValue";
 import {
   configuredCommandArgs,
   deriveProviderSettingsFields,
@@ -14,7 +14,7 @@ import {
   seedRowsDraft,
   type SettingsFormDefinition,
   toCommandArgumentRows,
-} from "@aide/client-runtime/provider-settings-form";
+} from "@diffy/client-runtime/provider-settings-form";
 import { T, useGT, useMessages } from "gt-react";
 import { ExternalLinkIcon, XIcon } from "lucide-react";
 

@@ -1,5 +1,5 @@
-import type { ProviderAuthState } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ProviderAuthState } from "@diffy/contracts/providerSetup";
+import type { ServerProvider } from "@diffy/contracts/server";
 import { type M, mSource, type Msg, msg } from "gt-i18n";
 
 import { getProviderClient } from "./providerClients.ts";
@@ -41,7 +41,7 @@ export const isDiscoveringSignInMethods = (
   !isProviderSignInActive(auth) &&
   !isProviderSignedIn(provider, auth);
 
-/** Whether aide has no way to sign this provider in, so that takes the provider's own tools. */
+/** Whether diffy has no way to sign this provider in, so that takes the provider's own tools. */
 export const signsInOutsideApp = (
   provider: Pick<ServerProvider, "driver" | "auth" | "setup">,
   auth: Pick<ProviderAuthState, "phase" | "methods"> | null,
@@ -53,7 +53,7 @@ export const signsInOutsideApp = (
 
 /**
  * Whether a provider's page has anything to say or do about its account. Not for an agent that
- * works and that aide can't sign in, such as a local one without accounts.
+ * works and that diffy can't sign in, such as a local one without accounts.
  */
 export const providerAccountHasContent = (
   provider: ServerProvider,
@@ -98,13 +98,13 @@ export function providerAccountStatus(
   if (signsInOutsideApp(provider, auth)) {
     return resolve(
       provider.auth.status === "unauthenticated"
-        ? msg`Sign in to ${{ provider: name }} outside aide.`
-        : msg`If ${{ provider: name }} needs an account, sign in outside aide.`,
+        ? msg`Sign in to ${{ provider: name }} outside diffy.`
+        : msg`If ${{ provider: name }} needs an account, sign in outside diffy.`,
     );
   }
   if (!provider.installed) return resolve(msg`Install ${{ provider: program }} to sign in.`);
   if (provider.auth.status === "unknown") {
-    return resolve(msg("aide can't tell whether you're signed in."));
+    return resolve(msg("diffy can't tell whether you're signed in."));
   }
   if (providerUsesCredentials(provider)) return resolve(msg("Not connected."));
   return resolve(
@@ -114,7 +114,7 @@ export function providerAccountStatus(
   );
 }
 
-/** What signing out reaches beyond aide, for a login the provider shares with its own CLI. */
+/** What signing out reaches beyond diffy, for a login the provider shares with its own CLI. */
 export const providerSignOutNote = (
   provider: Pick<ServerProvider, "driver">,
   environment: string,
@@ -124,7 +124,7 @@ export const providerSignOutNote = (
     : null;
 
 /**
- * Why an account the provider borrows from another program can't be signed out. aide ignores
+ * Why an account the provider borrows from another program can't be signed out. diffy ignores
  * inherited GitHub tokens and an instance's own token can't sign in here, so a login that isn't
  * Copilot's to remove is the GitHub CLI's.
  */

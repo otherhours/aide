@@ -1368,7 +1368,7 @@ it.layer(NodeServices.layer)("effect-acp client", (it) => {
         ),
         [
           {
-            sessionUpdate: "_aide_unknown",
+            sessionUpdate: "_diffy_unknown",
             originalSessionUpdate: "prompt_suggestions_update",
             raw: malformed,
           },
@@ -1429,7 +1429,7 @@ it.layer(NodeServices.layer)("effect-acp client", (it) => {
         ),
         [
           notice,
-          { sessionUpdate: "_aide_unknown", originalSessionUpdate: "notice", raw: untitled },
+          { sessionUpdate: "_diffy_unknown", originalSessionUpdate: "notice", raw: untitled },
           toolUpdate,
         ],
       );

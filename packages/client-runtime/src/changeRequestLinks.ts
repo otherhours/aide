@@ -1,9 +1,9 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { canonicalRepositoryPath } from "@aide/shared/git";
-import type { ChangeRequestLink } from "@aide/source-control-core/shared/definition";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
+import type { PullRequestRef } from "@diffy/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
+import { canonicalRepositoryPath } from "@diffy/shared/git";
+import type { ChangeRequestLink } from "@diffy/source-control-core/shared/definition";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 

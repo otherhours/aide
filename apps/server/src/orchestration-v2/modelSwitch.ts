@@ -1,11 +1,11 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import {
   isCompactionCommandMessage,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { modelSelectionsEqual } from "@aide/shared/model";
-import { runRanAfter } from "@aide/shared/orchestrationV2ThreadError";
+} from "@diffy/contracts/orchestrationV2";
+import { modelSelectionsEqual } from "@diffy/shared/model";
+import { runRanAfter } from "@diffy/shared/orchestrationV2ThreadError";
 
 /**
  * Clients hide pending queued messages, fold async answers into their question, and replace

@@ -147,7 +147,7 @@ describe("preview guest input", () => {
       const pressed = send(press);
       await captureStarted.promise;
       const released = send(release);
-      expect(context).not.toHaveProperty("__aidePreviewFocus");
+      expect(context).not.toHaveProperty("__diffyPreviewFocus");
       document.dispatchEvent(new Event("compositionend"));
       const results = await Promise.allSettled([pressed, released]);
       expect(results.map((result) => result.status)).toEqual([

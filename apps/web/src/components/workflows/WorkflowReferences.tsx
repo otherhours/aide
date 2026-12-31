@@ -2,9 +2,9 @@ import {
   workflowReferenceIssue,
   workflowReferenceLabel,
   workflowReferencePullRequest,
-} from "@aide/client-runtime/workflows";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { WorkflowRunReference, WorkflowRunSubject } from "@aide/contracts/workflow";
+} from "@diffy/client-runtime/workflows";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { WorkflowRunReference, WorkflowRunSubject } from "@diffy/contracts/workflow";
 import { useNavigate } from "@tanstack/react-router";
 import { T } from "gt-react";
 import { CircleCheckIcon, CircleDotIcon, ExternalLinkIcon, LinkIcon } from "lucide-react";

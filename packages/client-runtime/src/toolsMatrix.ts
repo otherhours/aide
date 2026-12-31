@@ -6,12 +6,12 @@ import {
   type McpServerTransport,
   mcpServerTransportSummary,
   suggestMcpServerName,
-} from "@aide/contracts/agentTools";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { type ManagedPolicySummary, isManagedSettingPath } from "@aide/contracts/managedPolicy";
-import type { McpGatewayServer, McpGatewayServers } from "@aide/contracts/provider";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { isAgentMcpServerOff, isAideMcpServer } from "@aide/shared/agentTools";
+} from "@diffy/contracts/agentTools";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { type ManagedPolicySummary, isManagedSettingPath } from "@diffy/contracts/managedPolicy";
+import type { McpGatewayServer, McpGatewayServers } from "@diffy/contracts/provider";
+import type { ServerSettings } from "@diffy/contracts/settings";
+import { isAgentMcpServerOff, isDiffyMcpServer } from "@diffy/shared/agentTools";
 import * as Schema from "effect/Schema";
 import { msg, type Msg } from "gt-i18n";
 
@@ -38,7 +38,7 @@ import type { AtomCommandResult } from "./state/runtime.ts";
 import { writeAgentMcpServerOff } from "./state/server.ts";
 import {
   configOf,
-  isAgentMcpServerInAide,
+  isAgentMcpServerInDiffy,
   type McpServerCommands,
   type McpServerFailure,
   mcpServerNote,
@@ -90,7 +90,7 @@ export interface ToolsProjectGroup {
 export interface ToolCell {
   readonly environment: ToolsEnvironment;
   readonly state: MatrixState;
-  /** aide's own config for it. Absent where only agents have it, or nobody. */
+  /** diffy's own config for it. Absent where only agents have it, or nobody. */
   readonly config: McpServerConfig | undefined;
   readonly gateway: McpGatewayServer | undefined;
   readonly project: { readonly id: ProjectId; readonly workspaceRoot: string } | undefined;
@@ -120,7 +120,7 @@ export interface ToolRow extends MatrixRow {
 }
 
 const isServerName = Schema.is(McpServerName);
-/** Agents name servers more freely than aide, which adds "Linear Docs" as "linear-docs". */
+/** Agents name servers more freely than diffy, which adds "Linear Docs" as "linear-docs". */
 const sharedName = (name: string) =>
   isServerName(name) ? name : suggestMcpServerName(name, new Set());
 const projectRowKey = (groupKey: string, name: string) => JSON.stringify([groupKey, name]);
@@ -492,7 +492,7 @@ const scopeLock = (projectSelected: boolean): ToolLock | null =>
     ? msg("These servers apply to the whole environment. Select All projects to change them.")
     : null;
 
-/** Why aide's config for this cell can't be changed, or null when it can. */
+/** Why diffy's config for this cell can't be changed, or null when it can. */
 function toolCellLock(
   { environment, project }: ToolCell,
   name: string,
@@ -555,12 +555,12 @@ const agentLock = (environment: ToolsEnvironment, projectSelected: boolean): Too
   managedLock(environment, "disabledAgentMcpServers");
 
 /**
- * Whether aide can keep agents from loading their own copy. Only Claude, Codex and Copilot sessions
+ * Whether diffy can keep agents from loading their own copy. Only Claude, Codex and Copilot sessions
  * apply the switch, and Codex splits config keys on every dot, so it can't name a server with one.
  */
 const canTurnCopyOff = ({ settings }: ToolsEnvironment, copy: AgentMcpServer) =>
   settings !== null &&
-  !isAideMcpServer(settings, copy.name) &&
+  !isDiffyMcpServer(settings, copy.name) &&
   copy.sources.some(
     ({ driver }) =>
       driver === "claudeAgent" ||
@@ -592,14 +592,14 @@ export interface ToolCellActions {
   readonly lock: ToolLock | null;
 }
 
-/** Agents' own copy that differs from the server aide runs by its name, to add under another one. */
+/** Agents' own copy that differs from the server diffy runs by its name, to add under another one. */
 function toolCopySource({ environment, copies, config }: ToolCell): ToolAddSource | null {
   const configs = environment.settings?.mcpServers ?? {};
   const copy =
     config === undefined
       ? undefined
       : copies.find(
-          (entry) => entry.transport !== undefined && !isAgentMcpServerInAide(entry, configs),
+          (entry) => entry.transport !== undefined && !isAgentMcpServerInDiffy(entry, configs),
         );
   return copy === undefined
     ? null
@@ -785,7 +785,7 @@ export type ToolAddSource = Exclude<McpServerFormMode, { kind: "add" | "edit" }>
 
 /**
  * What to add on these environments: a copy their own agents have, else what another environment
- * runs, else a copy found elsewhere. Null when aide can't run any of them.
+ * runs, else a copy found elsewhere. Null when diffy can't run any of them.
  */
 export function toolAddSource(
   row: ToolRow,
@@ -941,6 +941,6 @@ export interface ToolAgent {
   readonly driver: string;
   readonly label: string;
   readonly environments: ReadonlyArray<ToolsEnvironment>;
-  /** aide can't run any of its copies: they use SSE. */
+  /** diffy can't run any of its copies: they use SSE. */
   readonly unsupported: boolean;
 }

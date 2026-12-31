@@ -1,6 +1,6 @@
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { scopeThreadRef, scopedThreadKey } from "@diffy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@diffy/client-runtime/state/shell";
+import { runAtomCommand } from "@diffy/client-runtime/state/runtime";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { environmentThreadShells, threadEnvironment } from "../state/threads";

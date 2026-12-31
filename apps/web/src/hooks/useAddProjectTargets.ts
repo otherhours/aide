@@ -1,7 +1,7 @@
-import { canCreateProjectInEnvironment } from "@aide/client-runtime/operations/projects";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { AuthSourceControlWriteScope } from "@aide/contracts/auth";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { canCreateProjectInEnvironment } from "@diffy/client-runtime/operations/projects";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import { AuthSourceControlWriteScope } from "@diffy/contracts/auth";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { composerRequiresModifier } from "@aide/client-runtime/composer-shortcut-context";
+import { composerRequiresModifier } from "@diffy/client-runtime/composer-shortcut-context";
 import { useAtomValue } from "@effect/atom-react";
 import { mSource, useMessages } from "gt-react";
 import { SettingsIcon } from "lucide-react";

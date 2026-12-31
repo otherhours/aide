@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 
 const environmentsByWork = new Map<string | symbol, ReadonlySet<EnvironmentId>>();
 const listeners = new Set<() => void>();

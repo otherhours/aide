@@ -1,6 +1,6 @@
-import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {

@@ -2,19 +2,19 @@ import {
   SourceControlProviderKind,
   SourceControlProviderError,
   type ChangeRequest,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import {
   parseGitRemoteHost,
   unknownRemoteProvider as unknownHostProvider,
-} from "@aide/source-control-core/shared/definition";
+} from "@diffy/source-control-core/shared/definition";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import * as GitLabChangeRequestTemplate from "./gitLabChangeRequestTemplate.ts";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
+import * as SourceControlProvider from "@diffy/source-control-core/server/SourceControlProvider";
 import {
   combinedAuthOutput,
   firstSafeAuthLine,
@@ -24,7 +24,7 @@ import {
   type SourceControlAuthProbeInput,
   type SourceControlCliDiscoverySpec,
   type SourceControlUnknownRemoteRefinementInput,
-} from "@aide/source-control-core/server/discovery";
+} from "@diffy/source-control-core/server/discovery";
 import {
   HOST_LINE_PATTERN,
   findAuthenticatedGitLabHost,

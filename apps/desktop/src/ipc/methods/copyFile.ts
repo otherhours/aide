@@ -1,4 +1,4 @@
-import { DesktopCopyFileInputSchema, DesktopCopyFileResultSchema } from "@aide/contracts/ipc";
+import { DesktopCopyFileInputSchema, DesktopCopyFileResultSchema } from "@diffy/contracts/ipc";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -85,7 +85,7 @@ const download = Effect.fn("desktop.copyFile.download")(function* (url: string, 
     catch: failWith("fetch-failed"),
   });
   if (!response.ok) return yield* new CopyFileError({ reason: "fetch-failed" });
-  // An expired link answers with a sign-in page. aide never serves a file for download as HTML.
+  // An expired link answers with a sign-in page. diffy never serves a file for download as HTML.
   if (/^text\/html\b/i.test(response.headers.get("content-type") ?? "")) {
     return yield* new CopyFileError({ reason: "web-page" });
   }
@@ -105,7 +105,7 @@ const markDownloaded = Effect.fn("desktop.copyFile.markDownloaded")(function* (f
   } else if (platform === "darwin") {
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
     const seconds = Math.floor((yield* Clock.currentTimeMillis) / 1000);
-    const flags = `0081;${seconds.toString(16)};aide;`;
+    const flags = `0081;${seconds.toString(16)};diffy;`;
     yield* spawner.exitCode(
       ChildProcess.make("/usr/bin/xattr", ["-w", "com.apple.quarantine", flags, file], {
         stdin: "ignore",

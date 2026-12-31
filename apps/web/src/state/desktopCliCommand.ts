@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopCliCommandState } from "@aide/contracts/ipc";
+import type { DesktopBridge, DesktopCliCommandState } from "@diffy/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
@@ -6,7 +6,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { msg } from "gt-react";
 
-import { markedTextEnglish, type MarkedText } from "@aide/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@diffy/client-runtime/errors";
 
 type DesktopCliCommandBridge = DesktopBridge["cliCommand"];
 
@@ -19,7 +19,7 @@ class DesktopCliCommandUnavailableError extends Schema.TaggedError<DesktopCliCom
   }
 
   get i18nMessage(): MarkedText {
-    return [msg("The aide command is unavailable.")];
+    return [msg("The diffy command is unavailable.")];
   }
 }
 
@@ -32,7 +32,7 @@ class DesktopCliCommandLoadError extends Schema.TaggedError<DesktopCliCommandLoa
   }
 
   get i18nMessage(): MarkedText {
-    return [msg("Failed to load the aide command state.")];
+    return [msg("Failed to load the diffy command state.")];
   }
 }
 

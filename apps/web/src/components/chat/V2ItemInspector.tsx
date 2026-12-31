@@ -1,13 +1,13 @@
 import { T, Var, useGT, useMessages } from "gt-react";
-import { systemNoticeLabel } from "@aide/client-runtime/contract-labels";
-import { providerErrorPresentation } from "@aide/client-runtime/work-log/presentation";
+import { systemNoticeLabel } from "@diffy/client-runtime/contract-labels";
+import { providerErrorPresentation } from "@diffy/client-runtime/work-log/presentation";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   fileReadExcerpt,
   fileSearchFailureText,
@@ -18,7 +18,7 @@ import {
   turnItemNeedsDetailFetch,
   turnItemOutputImages,
   turnItemOutputText,
-} from "@aide/client-runtime/work-log/item-detail";
+} from "@diffy/client-runtime/work-log/item-detail";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { ExternalLinkIcon } from "lucide-react";
 import { memo, type ReactNode, Suspense, use } from "react";

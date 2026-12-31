@@ -1,12 +1,12 @@
 /// <reference lib="dom" />
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_TERMINAL_ID, TERMINAL_WRITE_MAX_LENGTH } from "@aide/contracts/terminal";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
+import { DEFAULT_TERMINAL_ID, TERMINAL_WRITE_MAX_LENGTH } from "@diffy/contracts/terminal";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const PROBE = String.raw`import { writeFileSync } from "node:fs";
 process.stdin.on("data", (chunk) => {
@@ -27,9 +27,9 @@ process.stdout.write("Continue startup? [y/n] ", () => {
 test(
   "Ctrl+C interrupts a terminal startup prompt with a long paste pending",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const cwd = await aide.project("demo", { "startup.mjs": PROBE });
-    const thread = await aide.thread({
+  async ({ diffy, app, browser, screen }) => {
+    const cwd = await diffy.project("demo", { "startup.mjs": PROBE });
+    const thread = await diffy.thread({
       project: cwd,
       title: "Startup prompt",
       messages: ["hello"],
@@ -48,13 +48,13 @@ test(
         .pipe(Effect.andThen(fs.chmod(shell, 0o755))),
     );
     await runPromise(
-      rpcClient(AIDE_HOME, app.baseUrl ?? "").pipe(
+      rpcClient(DIFFY_HOME, app.baseUrl ?? "").pipe(
         Effect.flatMap((client) =>
           client["terminal.open"]({
             threadId: ThreadId.make(thread.threadId),
             terminalId: DEFAULT_TERMINAL_ID,
             cwd,
-            env: { AIDE_TERMINAL_SHELL: shell },
+            env: { DIFFY_TERMINAL_SHELL: shell },
           }),
         ),
         Effect.scoped,
@@ -73,7 +73,7 @@ test(
         }
       };
     });
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     const terminal = screen.getByLabel("Terminal input");
     await terminal.focus();

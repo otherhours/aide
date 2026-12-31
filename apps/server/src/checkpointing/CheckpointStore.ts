@@ -1,4 +1,4 @@
-import type { CheckpointRef } from "@aide/contracts/baseSchemas";
+import type { CheckpointRef } from "@diffy/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -137,7 +137,7 @@ export class CheckpointStore extends Context.Service<
       input: DeleteCheckpointRefsInput,
     ) => Effect.Effect<void, CheckpointStoreError>;
   }
->()("aide/checkpointing/CheckpointStore") {}
+>()("diffy/checkpointing/CheckpointStore") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

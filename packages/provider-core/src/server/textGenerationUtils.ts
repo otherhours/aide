@@ -1,6 +1,6 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 
-import { TextGenerationError } from "@aide/contracts/git";
+import { TextGenerationError } from "@diffy/contracts/git";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

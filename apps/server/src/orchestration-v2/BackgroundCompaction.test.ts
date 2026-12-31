@@ -10,14 +10,14 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderTurnTokenUsage,
   OrchestrationV2Run,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -349,7 +349,7 @@ describe("providerThreadUsageByRun", () => {
             turn("t2a", "attempt-2", usage(40_000, 2)),
             turn("t2b", "attempt-2", usage(45_000, 3)),
             turn("other", "attempt-2", usage(1_000, 4), ProviderThreadId.make("other")),
-            turn("aide", "attempt-3", usage(46_000, 5)),
+            turn("diffy", "attempt-3", usage(46_000, 5)),
           ],
           turnItems: [],
         },

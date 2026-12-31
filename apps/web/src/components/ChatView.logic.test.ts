@@ -1,6 +1,6 @@
 import { deriveRevertTurnCountByUserMessageId } from "../session-logic";
-import { findRevertCheckpoint } from "@aide/client-runtime/state/thread-checkpoints";
-import { rewindFileRestore } from "@aide/client-runtime/state/thread-repositories";
+import { findRevertCheckpoint } from "@diffy/client-runtime/state/thread-checkpoints";
+import { rewindFileRestore } from "@diffy/client-runtime/state/thread-repositories";
 import { rewindToMessage } from "./chat/chatViewSend";
 import * as session from "../state/session";
 import {
@@ -18,7 +18,7 @@ import {
 import {
   environmentContextRecord,
   threadContextRecord,
-} from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextReferences";
 import {
   planComposerTurn,
   deriveAvailableRevertTurnCounts,
@@ -45,18 +45,18 @@ import {
   ProviderThreadId,
   ThreadId,
   RunId,
-} from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
-import { ComposerContextId } from "@aide/contracts/composerContext";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@diffy/contracts/baseSchemas";
+import { ChatAttachmentId } from "@diffy/contracts/chatAttachment";
+import { ComposerContextId } from "@diffy/contracts/composerContext";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as DateTime from "effect/DateTime";
 import { resolveThreadErrorBanner } from "./ChatView.logic";
 import { deriveProviderInstanceEntries } from "../providerInstances";
 import {
   ensureInlineContextReferences,
   formatInlineContextReference,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@diffy/client-runtime/composer-editor/inline-context-references";
 import * as Option from "effect/Option";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

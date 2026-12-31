@@ -1,15 +1,15 @@
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import {
   getNewProjectRepository,
   type NewProjectPublishTarget,
-} from "@aide/client-runtime/operations/projects";
+} from "@diffy/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
 import { type M, msg, useMessages } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";

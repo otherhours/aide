@@ -8,12 +8,12 @@ import * as TestClock from "effect/testing/TestClock";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import { DEFAULT_SERVER_SETTINGS, SecretProviderKind } from "@aide/contracts/settings";
-import { VcsProcessTimeoutError } from "@aide/contracts/vcs";
-import type * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
+import { DEFAULT_SERVER_SETTINGS, SecretProviderKind } from "@diffy/contracts/settings";
+import { VcsProcessTimeoutError } from "@diffy/contracts/vcs";
+import type * as SourceControlHost from "@diffy/source-control-core/server/SourceControlHost";
+import { applyServerSettingsPatch } from "@diffy/shared/serverSettings";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 
 const TOKEN_VARIABLES = [

@@ -1,4 +1,4 @@
-import { fileDisplayName } from "@aide/shared/path";
+import { fileDisplayName } from "@diffy/shared/path";
 import type { SidebarProjectSnapshot } from "../../sidebarProjectGrouping";
 import type { EnvironmentPresentation } from "../../state/environments";
 import type { ResolvedSettingsScope, SettingsScopeSearch } from "./settingsScope";

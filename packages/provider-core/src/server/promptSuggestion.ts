@@ -1,6 +1,6 @@
-import { isCompactionCommandMessage, isDelegatedAppThread } from "@aide/contracts/orchestrationV2";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@aide/shared/composerContextReferences";
-import { causeErrorTag } from "@aide/shared/observability";
+import { isCompactionCommandMessage, isDelegatedAppThread } from "@diffy/contracts/orchestrationV2";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@diffy/shared/composerContextReferences";
+import { causeErrorTag } from "@diffy/shared/observability";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import type * as Scope from "effect/Scope";

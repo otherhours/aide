@@ -5,18 +5,18 @@ import {
   REVIEW_GUIDE_INSTRUCTIONS_PLACEHOLDER,
   SOURCE_CONTROL_WRITING_STYLES,
   uniformWritingStyle,
-} from "@aide/client-runtime/source-control-writing";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { isProviderCheckoutInvestigationCapable } from "@aide/contracts/server";
+} from "@diffy/client-runtime/source-control-writing";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { isProviderCheckoutInvestigationCapable } from "@diffy/contracts/server";
 import {
   type SourceControlWritingStyleMode,
   DEFAULT_UNIFIED_SETTINGS,
-} from "@aide/contracts/settings";
-import { createModelSelection, pickModelSelection } from "@aide/shared/model";
+} from "@diffy/contracts/settings";
+import { createModelSelection, pickModelSelection } from "@diffy/shared/model";
 import {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@aide/shared/serverSettings";
+} from "@diffy/shared/serverSettings";
 import { T, useGT, useMessages } from "gt-react";
 
 import {

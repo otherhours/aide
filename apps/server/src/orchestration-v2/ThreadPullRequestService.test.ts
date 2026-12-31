@@ -8,17 +8,17 @@ import {
   ProjectId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+} from "@diffy/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2CheckpointScope,
   OrchestrationV2Run,
   OrchestrationV2DomainEvent,
   OrchestrationV2ServerCommand,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { describe, expect, it } from "@effect/vitest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -118,7 +118,7 @@ describe("ThreadPullRequestServiceV2 reads", () => {
       parentCheckpointId: null,
       ordinalWithinScope: 1,
       appRunOrdinal: 1,
-      ref: CheckpointRef.make("refs/aide/checkpoints/1"),
+      ref: CheckpointRef.make("refs/diffy/checkpoints/1"),
       status,
       files: [],
       capturedAt: NOW,

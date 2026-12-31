@@ -10,8 +10,8 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2ProviderThread,
@@ -19,12 +19,12 @@ import type {
   OrchestrationV2RuntimeRequest,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { RuntimeMode, ProviderInteractionMode } from "@aide/contracts/providerPolicy";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { RuntimeMode, ProviderInteractionMode } from "@diffy/contracts/providerPolicy";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

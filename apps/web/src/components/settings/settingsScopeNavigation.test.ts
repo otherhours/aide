@@ -1,5 +1,5 @@
-import { EnvironmentId, ScheduledTaskId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId, ScheduledTaskId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -19,9 +19,9 @@ import { Route as ProvidersRoute } from "../../routes/_chat.settings.providers";
 import { validateScheduledTasksSearch } from "./scheduledTasksSettings.logic";
 
 const checkoutSearch = {
-  project: "repository:aide",
+  project: "repository:diffy",
   machine: "remote-server",
-  checkout: "remote-server:/home/user/aide",
+  checkout: "remote-server:/home/user/diffy",
 };
 
 function createSettingsRouter(initialEntry = "/settings/general") {
@@ -144,7 +144,7 @@ describe("settings scope navigation", () => {
       const router = createSettingsRouter();
       await router.navigate({ to, search: checkoutSearch });
 
-      const regroupedCheckout = { ...checkoutSearch, project: "separate:aide" };
+      const regroupedCheckout = { ...checkoutSearch, project: "separate:diffy" };
       await router.navigate({
         from: "/settings",
         to: router.state.location.pathname,

@@ -1,7 +1,7 @@
 /// <reference types="vite-plus/client" />
 
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { DesktopBridge } from "@aide/contracts/ipc";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { DesktopBridge } from "@diffy/contracts/ipc";
 
 interface ImportMetaEnv {
   readonly VITE_HTTP_URL: string;
@@ -12,11 +12,11 @@ interface ImportMetaEnv {
   readonly VITE_CLERK_PUBLISHABLE_KEY: string;
   readonly VITE_CLERK_JWT_TEMPLATE: string;
   readonly VITE_CLERK_CLI_OAUTH_CLIENT_ID: string;
-  readonly VITE_AIDE_RELAY_URL: string;
+  readonly VITE_DIFFY_RELAY_URL: string;
   readonly VITE_RELAY_OTLP_TRACES_URL: string;
   readonly VITE_RELAY_OTLP_TRACES_DATASET: string;
   readonly VITE_RELAY_OTLP_TRACES_TOKEN: string;
-  readonly AIDE_DESKTOP_UPDATE_REPOSITORY: string;
+  readonly DIFFY_DESKTOP_UPDATE_REPOSITORY: string;
   readonly APP_VERSION: string;
 }
 
@@ -28,7 +28,7 @@ declare global {
   interface Window {
     desktopBridge?: DesktopBridge;
     /** Dev builds only, from DevReplayHost. Agents call these from the browser console. */
-    aidedev?: {
+    diffydev?: {
       readonly replayScenarios: () => ReadonlyArray<string>;
       readonly replay: (scenario?: string) => Promise<ThreadId>;
     };

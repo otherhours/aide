@@ -1,15 +1,15 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { DuoViewer } from "@aide/client-runtime/device/duo-viewer";
-import type { DeviceModelSource } from "@aide/client-runtime/device/model";
-import type { createPhoneInteraction } from "@aide/client-runtime/device/phone-interaction";
-import { createCanvasFrameSink } from "@aide/client-runtime/device/frame";
-import type { DeviceScreenSize, DeviceStreamClient } from "@aide/client-runtime/device/stream";
-import { createDuoPinch } from "@aide/client-runtime/device/duo-control";
+import type { DuoViewer } from "@diffy/client-runtime/device/duo-viewer";
+import type { DeviceModelSource } from "@diffy/client-runtime/device/model";
+import type { createPhoneInteraction } from "@diffy/client-runtime/device/phone-interaction";
+import { createCanvasFrameSink } from "@diffy/client-runtime/device/frame";
+import type { DeviceScreenSize, DeviceStreamClient } from "@diffy/client-runtime/device/stream";
+import { createDuoPinch } from "@diffy/client-runtime/device/duo-control";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 import { isPressMove } from "~/lib/pressPointer";
 
-const loadDuoViewer = () => import("@aide/client-runtime/device/duo-viewer");
+const loadDuoViewer = () => import("@diffy/client-runtime/device/duo-viewer");
 
 export function DeviceDuoViewport(props: {
   readonly model: DeviceModelSource;
@@ -43,7 +43,7 @@ export function DeviceDuoViewport(props: {
     onFrameListener,
   } = props;
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- stores screen and model in refs, ends any active interaction, and pushes the screen into the 3D Duo viewer
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- stores screen and model in refs, ends any active interaction, and pushes the screen into the 3D Duo viewer
   useEffect(() => {
     screenRef.current = props.screen;
     modelRef.current = props.model;
@@ -51,7 +51,7 @@ export function DeviceDuoViewport(props: {
     viewerRef.current?.setScreen(props.screen);
   }, [props.screen, props.model]);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- pushes the hinge preview into the imperative 3D Duo viewer unless a pinch is active
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- pushes the hinge preview into the imperative 3D Duo viewer unless a pinch is active
   useEffect(() => {
     previewRef.current = props.hingePreview;
     if (!pinchRef.current?.active) viewerRef.current?.setHingePreview(props.hingePreview);

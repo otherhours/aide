@@ -1,5 +1,5 @@
-import { projectComposerContextForProvider } from "@aide/shared/composerContextReferences";
-import { Quiescence } from "@aide/shared/Quiescence";
+import { projectComposerContextForProvider } from "@diffy/shared/composerContextReferences";
+import { Quiescence } from "@diffy/shared/Quiescence";
 import {
   MessageId,
   ProviderSessionId,
@@ -8,9 +8,9 @@ import {
   RunAttemptId,
   ThreadId,
   type NodeId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { withMessageSenderNote } from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/baseSchemas";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { withMessageSenderNote } from "@diffy/contracts/orchestrationV2";
 import type * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -19,7 +19,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import * as McpAppModelContext from "../mcpApps/McpAppModelContext.ts";
 import * as EventSink from "./EventSink.ts";
 import { isLaunchCompletion, withMessageReferences } from "./NotificationMailbox.ts";
@@ -102,7 +102,7 @@ export interface ProviderTurnControlServiceV2Shape {
 export class ProviderTurnControlServiceV2 extends Context.Service<
   ProviderTurnControlServiceV2,
   ProviderTurnControlServiceV2Shape
->()("aide/orchestration-v2/ProviderTurnControlService/ProviderTurnControlServiceV2") {}
+>()("diffy/orchestration-v2/ProviderTurnControlService/ProviderTurnControlServiceV2") {}
 
 export const layer: Layer.Layer<
   ProviderTurnControlServiceV2,

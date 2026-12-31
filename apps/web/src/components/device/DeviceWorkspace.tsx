@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import * as Schema from "effect/Schema";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DeviceHostSummary, DeviceSummary } from "@aide/contracts/device";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DeviceHostSummary, DeviceSummary } from "@diffy/contracts/device";
 import { useMessages, useGT } from "gt-react";
 import { useRef, useState } from "react";
 import {
   captureDeviceScreenshot,
   DeviceScreenshotError,
-} from "@aide/client-runtime/device/screenshot";
+} from "@diffy/client-runtime/device/screenshot";
 import { refreshDeviceHubAccess, useDeviceHubAccess } from "~/state/device";
 import { DeviceControlsRail } from "./DeviceControlsRail";
 import { DeviceStreamView } from "./DeviceStreamView";

@@ -1,15 +1,15 @@
 import { RegistryContext } from "@effect/atom-react";
-import type { DeleteProjectInput, UpdateProjectInput } from "@aide/client-runtime/state/projects";
+import type { DeleteProjectInput, UpdateProjectInput } from "@diffy/client-runtime/state/projects";
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
   type AuthEnvironmentScope,
   type AuthSessionState,
-} from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS, DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
+} from "@diffy/contracts/auth";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, DEFAULT_CLIENT_SETTINGS } from "@diffy/contracts/settings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@diffy/shared/keybindings";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -52,7 +52,7 @@ const state = vi.hoisted(() => ({
 }));
 
 // Session grants come from the server; each test drives them through these atoms.
-vi.mock(import("@aide/client-runtime/state/session"), async (original) => {
+vi.mock(import("@diffy/client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -142,7 +142,7 @@ vi.mock(import("../files/projectFilesQueryState"), async (original) => ({
   getProjectFileQueryAtom: () => missingProjectFile,
 }));
 
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { buildSidebarProjectSnapshots } from "../../sidebarProjectGrouping";
@@ -172,7 +172,7 @@ const session = (scopes: ReadonlyArray<AuthEnvironmentScope>): AuthSessionState 
     policy: "remote-reachable",
     bootstrapMethods: ["one-time-token"],
     sessionMethods: ["bearer-access-token"],
-    sessionCookieName: "aide_session",
+    sessionCookieName: "diffy_session",
   },
 });
 const writable = () => AsyncResult.success(session([AuthOrchestrationOperateScope]));

@@ -1,6 +1,6 @@
 import type { InteractionUpdate } from "@cursor/sdk";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as AdapterContract from "@aide/provider-testing/adapterContract";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import * as AdapterContract from "@diffy/provider-testing/adapterContract";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 

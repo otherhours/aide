@@ -2,8 +2,8 @@
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 
-import { GitCommandError } from "@aide/contracts/git";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { GitCommandError } from "@diffy/contracts/git";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -363,7 +363,7 @@ export const makeWorktreeCheckoutCache = Effect.fn("WorktreeCheckoutCache.make")
   });
 
   const writeIndex = (target: string, index: Uint8Array) => {
-    const temporary = `${target}.aide-${NodeCrypto.randomUUID()}`;
+    const temporary = `${target}.diffy-${NodeCrypto.randomUUID()}`;
     return Effect.uninterruptible(
       fileSystem
         .writeFile(temporary, index)

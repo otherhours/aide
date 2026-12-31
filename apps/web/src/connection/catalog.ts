@@ -1,4 +1,4 @@
-import { createEnvironmentCatalogAtoms } from "@aide/client-runtime/state/connections";
+import { createEnvironmentCatalogAtoms } from "@diffy/client-runtime/state/connections";
 
 import { connectionAtomRuntime } from "./runtime";
 

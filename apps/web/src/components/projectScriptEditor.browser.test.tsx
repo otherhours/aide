@@ -1,6 +1,6 @@
 import { act, render, type Screen } from "../../test/render";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProjectScript } from "@aide/contracts/project";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProjectScript } from "@diffy/contracts/project";
 import { StrictMode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

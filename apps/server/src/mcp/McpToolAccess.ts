@@ -1,10 +1,10 @@
-import type { EnvironmentId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2LinkOrigin } from "@aide/contracts/orchestrationV2";
+import type { EnvironmentId, RunId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2LinkOrigin } from "@diffy/contracts/orchestrationV2";
 import {
   OrchestratorMcpEnvironmentTarget,
   OrchestratorMcpFailure,
-} from "@aide/contracts/orchestratorMcp";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@diffy/contracts/orchestratorMcp";
+import type { ProviderInteractionMode, RuntimeMode } from "@diffy/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -22,7 +22,7 @@ import {
   DispatchModeLimit,
   type DispatchModeRefusal,
 } from "../orchestration-v2/DispatchModeLimit.ts";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+import * as ProviderContinuationRequests from "@diffy/provider-core/server/ProviderContinuationRequests";
 import * as PeerForwarding from "../peer/PeerForwarding.ts";
 import * as ToolFailures from "./ToolFailures.ts";
 import {
@@ -45,7 +45,7 @@ import {
 } from "./threadAccess.ts";
 
 /** Private constructors only enforce types; the token also blocks runtime construction. */
-const builtHere: unique symbol = Symbol("aide/mcp/McpToolAccess/builtHere");
+const builtHere: unique symbol = Symbol("diffy/mcp/McpToolAccess/builtHere");
 
 const refuseOutsideConstruction = (token: symbol) => {
   if (token !== builtHere) {
@@ -91,7 +91,7 @@ let handlersLayer: <Tools extends Record<string, Tool.Any>, EX, RX>(
   layer: Layer.Layer<Tool.HandlersFor<Tools>, EX, RX>,
 ) => HandlersLayer<Tools, EX, RX>;
 
-/** aide/no-raw-mcp-registration confines Effect's unchecked registration API to McpHttpServer. */
+/** diffy/no-raw-mcp-registration confines Effect's unchecked registration API to McpHttpServer. */
 export class Declaration<out Handler> {
   readonly #handle: Handler;
   readonly #remote: RemoteCheck<never> | undefined;
@@ -543,8 +543,8 @@ const routed = Effect.fn("McpToolAccess.routed")(function* <Tools extends Record
             failure.code = code;
             if (
               code === "orchestration_error" &&
-              (name === "aide_thread_read" ||
-                name === "aide_thread_send" ||
+              (name === "diffy_thread_read" ||
+                name === "diffy_thread_send" ||
                 name === "html_preview")
             ) {
               failure.stage = ToolFailures.orchestrationStage(error);

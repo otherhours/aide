@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { EventId, MessageId, ProjectId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2AppThread, OrchestrationV2Run } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EventId, MessageId, ProjectId, RunId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2AppThread, OrchestrationV2Run } from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";

@@ -1,8 +1,8 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { parsePullRequestAnchor } from "@aide/shared/pullRequestAnchor";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { parsePullRequestAnchor } from "@diffy/shared/pullRequestAnchor";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { type MouseEvent } from "react";
@@ -11,9 +11,9 @@ import { useMessages, msg } from "gt-react";
 import {
   resolveChangeRequestLinkTarget,
   resolvePullRequestPreviewTarget,
-} from "@aide/client-runtime/change-request-links";
+} from "@diffy/client-runtime/change-request-links";
 
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 
 import { canOpenLinksInApp } from "../browser/browserLinkTarget";
 import { useOpenLink } from "../browser/useOpenLink";

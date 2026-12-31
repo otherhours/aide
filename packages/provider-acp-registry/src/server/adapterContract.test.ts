@@ -1,7 +1,7 @@
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { makeAcpContractDriver } from "@aide/provider-acp/testing";
-import * as AdapterContract from "@aide/provider-testing/adapterContract";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { makeAcpContractDriver } from "@diffy/provider-acp/testing";
+import * as AdapterContract from "@diffy/provider-testing/adapterContract";
+import { resolveSelfInvocation } from "@diffy/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";

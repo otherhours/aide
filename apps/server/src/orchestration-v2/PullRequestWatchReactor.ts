@@ -1,20 +1,20 @@
-import { CommandId, MessageId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, MessageId, type ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2Notification,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import type {
   PullRequestComment,
   PullRequestDetail,
   PullRequestRef,
   PullRequestThreadCommentsResult,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 import type {
   ThreadPullRequestLink,
   ThreadPullRequestWatch,
-} from "@aide/contracts/threadPullRequest";
-import { resolveAideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
-import { commandIndicatesFailure, compactDynamicToolOutput } from "@aide/shared/toolOutput";
+} from "@diffy/contracts/threadPullRequest";
+import { resolveDiffyMcpToolId } from "@diffy/shared/diffyMcpToolPresentation";
+import { commandIndicatesFailure, compactDynamicToolOutput } from "@diffy/shared/toolOutput";
 import {
   changeRequestsClosedBy,
   isChangeRequestCloseCommand,
@@ -45,7 +45,7 @@ import {
   type ProviderChangeRequestWatchFingerprint,
   type ProviderRemarkCursor,
   PullRequestProviderError,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@diffy/source-control-core/server/PullRequestProvider";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import { forkParked } from "../serverActivation.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
@@ -69,7 +69,7 @@ const changeRequestsMergedByTool = (
   toolName: string | null,
   input: unknown,
 ): ReadonlySet<number> | "any" | undefined => {
-  if (resolveAideMcpToolId(toolName) !== "pull_request_merge") return undefined;
+  if (resolveDiffyMcpToolId(toolName) !== "pull_request_merge") return undefined;
   const fields = Predicate.isObject(input)
     ? Predicate.isObject(input.args)
       ? input.args
@@ -301,7 +301,7 @@ export class PullRequestWatchReactor extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly sweep: Effect.Effect<void>;
   }
->()("aide/orchestration-v2/PullRequestWatchReactor") {}
+>()("diffy/orchestration-v2/PullRequestWatchReactor") {}
 
 export class PullRequestWatchSource extends Context.Service<
   PullRequestWatchSource,
@@ -317,7 +317,7 @@ export class PullRequestWatchSource extends Context.Service<
     | "changes"
     | "withSharedProjectReads"
   >
->()("aide/orchestration-v2/PullRequestWatchReactor/PullRequestWatchSource") {}
+>()("diffy/orchestration-v2/PullRequestWatchReactor/PullRequestWatchSource") {}
 
 /** @public */
 export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource")(function* (
@@ -440,8 +440,8 @@ export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource"
     return record(target, null, {
       text:
         unusable === null
-          ? `aide stopped watching pull request #${target.link.number} (${target.link.url}) because it failed to read it from the host ${READ_FAILURE_LIMIT} times in a row. Check it yourself, and call watch_pull_request only if it is still open.`
-          : `aide stopped watching pull request #${target.link.number} (${target.link.url}) because the aide server cannot use the host: ${unusable} Fix that on the server, then call watch_pull_request only if it is still open.`,
+          ? `diffy stopped watching pull request #${target.link.number} (${target.link.url}) because it failed to read it from the host ${READ_FAILURE_LIMIT} times in a row. Check it yourself, and call watch_pull_request only if it is still open.`
+          : `diffy stopped watching pull request #${target.link.number} (${target.link.url}) because the diffy server cannot use the host: ${unusable} Fix that on the server, then call watch_pull_request only if it is still open.`,
       notification: {
         source: { kind: "monitor" },
         outcome: "failed",

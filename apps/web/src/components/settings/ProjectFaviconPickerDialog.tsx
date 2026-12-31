@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isWindowsAbsolutePath } from "@aide/shared/path";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { isWindowsAbsolutePath } from "@diffy/shared/path";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

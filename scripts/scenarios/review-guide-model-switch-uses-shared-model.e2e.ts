@@ -1,10 +1,10 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const claude = ProviderInstanceId.make("claudeAgent");
 const codex = ProviderInstanceId.make("codex");
@@ -56,22 +56,22 @@ const reviewGuideProvider = (home: string, origin: string) =>
 test(
   "The review guide model switch saves a model every selected environment has",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("demo");
+  async ({ diffy, app, screen }) => {
+    await diffy.project("demo");
     const origin = app.baseUrl ?? "";
     const server = startSecondServer(origin);
     try {
       const { host, token } = await server.ready;
-      await setProviders(AIDE_HOME, origin, true);
+      await setProviders(DIFFY_HOME, origin, true);
       await setProviders(SECOND_HOME, host, false);
       await expect
-        .poll(() => usableProviders(AIDE_HOME, origin), { timeout: 60_000 })
+        .poll(() => usableProviders(DIFFY_HOME, origin), { timeout: 60_000 })
         .toEqual([claude, codex]);
       await expect
         .poll(() => usableProviders(SECOND_HOME, host), { timeout: 60_000 })
         .toEqual([claude]);
 
-      await aide.open("/settings/connections");
+      await diffy.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog", "Add Environment", { exact: true });
       await dialog.getByPlaceholder("backend.example.com").fill(host);
@@ -79,7 +79,7 @@ test(
       await dialog.getByRole("button", "Add environment", { exact: true }).tap();
       await dialog.waitFor({ state: "hidden" });
 
-      await aide.open("/settings/source-control");
+      await diffy.open("/settings/source-control");
       const guides = screen.getByRole("switch", "Review guides", { exact: true });
       await guides.waitFor({ timeout: 60_000 });
       await guides.tap();
@@ -89,11 +89,11 @@ test(
       await app.screenshot("before-switch");
       await modelSwitch.tap();
       await expect
-        .poll(() => reviewGuideProvider(AIDE_HOME, origin), { timeout: 15_000 })
+        .poll(() => reviewGuideProvider(DIFFY_HOME, origin), { timeout: 15_000 })
         .not.toBe(null);
       await app.screenshot("after-switch");
       expect([
-        await reviewGuideProvider(AIDE_HOME, origin),
+        await reviewGuideProvider(DIFFY_HOME, origin),
         await reviewGuideProvider(SECOND_HOME, host),
       ]).toEqual([claude, claude]);
       await expect(modelSwitch).toBeChecked();

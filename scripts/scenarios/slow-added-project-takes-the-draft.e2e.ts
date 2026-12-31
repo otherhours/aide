@@ -1,13 +1,13 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A newly added project takes the draft when the project list updates late",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const workspace = await aide.project("demo", { "next/README.md": "" });
+  async ({ diffy, app, screen, browser }) => {
+    const workspace = await diffy.project("demo", { "next/README.md": "" });
     await browser.addInitScript(() => {
       let creating: { requestId: string; projectId: string } | undefined;
       const reply = Promise.withResolvers<void>();
@@ -84,7 +84,7 @@ test(
       } as typeof WebSocket.prototype.addEventListener;
     });
 
-    await aide.open();
+    await diffy.open();
     const composer = screen.getByRole("textbox");
     const draftText = "Plan the next project";
     await composer.fill(draftText);
@@ -96,7 +96,7 @@ test(
 
     const created = browser.locator("html[data-created-project]");
     await created.waitFor();
-    aide.trackProject((await created.getAttribute("data-created-project"))!);
+    diffy.trackProject((await created.getAttribute("data-created-project"))!);
     await browser.locator("[data-command-palette]").waitFor({ state: "hidden" });
     await browser.evaluate(() => {
       document.dispatchEvent(new Event("release-project-update"));

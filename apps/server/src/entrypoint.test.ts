@@ -6,7 +6,7 @@ import * as NodePath from "node:path";
 import * as NodeSqlite from "node:sqlite";
 import * as NodeURL from "node:url";
 
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import { describe, expect, it, onTestFinished } from "vite-plus/test";
 
 import { renderBootServiceUnit } from "./cloud/bootService.ts";
@@ -15,14 +15,14 @@ const binPath = NodeURL.fileURLToPath(new URL("./bin.ts", import.meta.url));
 const isLinux = HostProcess.Platform.defaultValue() === "linux";
 
 const makeTempDir = () => {
-  const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-entrypoint-test-"));
+  const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "diffy-entrypoint-test-"));
   onTestFinished(() => NodeFS.rmSync(dir, { recursive: true, force: true }));
   return dir;
 };
 
-describe("aide CLI", () => {
+describe("diffy CLI", () => {
   it.skipIf(!isLinux)(
-    "sets /proc/<pid>/comm to aide without overwriting /proc/<pid>/cmdline",
+    "sets /proc/<pid>/comm to diffy without overwriting /proc/<pid>/cmdline",
     () => {
       const dir = makeTempDir();
       const probePath = NodePath.join(dir, "probe.mjs");
@@ -33,7 +33,7 @@ describe("aide CLI", () => {
           'import * as NodeFS from "node:fs";',
           'process.on("exit", () => {',
           "  NodeFS.writeFileSync(",
-          "    process.env.AIDE_ENTRYPOINT_PROBE_OUT,",
+          "    process.env.DIFFY_ENTRYPOINT_PROBE_OUT,",
           "    JSON.stringify({",
           '      comm: NodeFS.readFileSync(`/proc/${process.pid}/comm`, "utf8").trim(),',
           '      cmdline: NodeFS.readFileSync(`/proc/${process.pid}/cmdline`, "utf8")',
@@ -53,7 +53,7 @@ describe("aide CLI", () => {
           encoding: "utf8",
           env: {
             ...process.env,
-            AIDE_ENTRYPOINT_PROBE_OUT: outputPath,
+            DIFFY_ENTRYPOINT_PROBE_OUT: outputPath,
           },
         },
       );
@@ -63,7 +63,7 @@ describe("aide CLI", () => {
         comm: string;
         cmdline: string[];
       };
-      expect(proc.comm).toBe("aide");
+      expect(proc.comm).toBe("diffy");
       expect(proc.cmdline.slice(-cliArgs.length - 1)).toEqual([binPath, ...cliArgs]);
       expect(proc.cmdline.join(" ")).toMatch(/ serve --host 127\.0\.0\.1 --port \d+/);
     },
@@ -72,10 +72,10 @@ describe("aide CLI", () => {
   // regression: #62813
   it.skipIf(!isLinux)("doctor restarts the service when its terminal hangs up", () => {
     const dir = makeTempDir();
-    const baseDir = NodePath.join(dir, "aide-home");
+    const baseDir = NodePath.join(dir, "diffy-home");
     const stateDir = NodePath.join(baseDir, "userdata");
     const binDir = NodePath.join(dir, "bin");
-    const unitPath = NodePath.join(dir, ".config", "systemd", "user", "aide.service");
+    const unitPath = NodePath.join(dir, ".config", "systemd", "user", "diffy.service");
     const calls = NodePath.join(dir, "calls.log");
     for (const path of [stateDir, binDir, NodePath.dirname(unitPath)]) {
       NodeFS.mkdirSync(path, { recursive: true });
@@ -86,7 +86,7 @@ describe("aide CLI", () => {
     NodeFS.writeFileSync(
       unitPath,
       renderBootServiceUnit({
-        program: ["/usr/bin/aide", "__service-launcher"],
+        program: ["/usr/bin/diffy", "__service-launcher"],
         baseDir,
         logPath: NodePath.join(dir, "boot-service.log"),
         unitPath,
@@ -117,7 +117,7 @@ describe("aide CLI", () => {
     const result = NodeChildProcess.spawnSync(
       process.execPath,
       [binPath, "thread", "list", "--json", "--base-dir", makeTempDir()],
-      { encoding: "utf8", env: { ...process.env, AIDE_PORT: "not-a-port" } },
+      { encoding: "utf8", env: { ...process.env, DIFFY_PORT: "not-a-port" } },
     );
 
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(1);

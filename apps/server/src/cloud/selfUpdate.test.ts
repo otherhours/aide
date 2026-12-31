@@ -1,10 +1,10 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE } from "@aide/contracts/desktopBootstrap";
-import type { ManagedPolicyDocument } from "@aide/contracts/managedPolicy";
-import type { ServerUpdateRefusal } from "@aide/contracts/server";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE } from "@diffy/contracts/desktopBootstrap";
+import type { ManagedPolicyDocument } from "@diffy/contracts/managedPolicy";
+import type { ServerUpdateRefusal } from "@diffy/contracts/server";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -78,7 +78,7 @@ const releaseHttpClient = (
         return HttpClientResponse.fromWeb(
           request,
           new Response(
-            versions.map((version) => `${hex}  aide-${version}-linux-x64.tar.gz\n`).join(""),
+            versions.map((version) => `${hex}  diffy-${version}-linux-x64.tar.gz\n`).join(""),
           ),
         );
       }
@@ -93,7 +93,7 @@ const makeHarness = Effect.fn("test.make_self_update_harness")(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-self-update-test-" });
+  const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-self-update-test-" });
   const order: string[] = [];
   const urls: string[] = [];
   const preflightProtocols: Array<string | undefined> = [];
@@ -118,7 +118,7 @@ const makeHarness = Effect.fn("test.make_self_update_harness")(function* (
           const stagingDir = input.args[input.args.indexOf("-C") + 1];
           if (stagingDir === undefined) return yield* Effect.die("missing tar target");
           yield* fs
-            .writeFileString(path.join(stagingDir, "aide"), "#!/bin/sh\n")
+            .writeFileString(path.join(stagingDir, "diffy"), "#!/bin/sh\n")
             .pipe(Effect.orDie);
           return {
             stdout: "",
@@ -247,7 +247,7 @@ it.layer(NodeServices.layer)("server self update", (it) => {
         yield* TestClock.adjust("14 seconds");
         const error = yield* Fiber.join(failing);
         expect(error.reason).toBe(
-          `Could not prepare aide@1.1.0 while downloading the aide release ${asset} (HTTP ${status} from cdn.example).`,
+          `Could not prepare diffy@1.1.0 while downloading the diffy release ${asset} (HTTP ${status} from cdn.example).`,
         );
         expect(order).toEqual([]);
         const fs = yield* FileSystem.FileSystem;
@@ -299,7 +299,7 @@ it.layer(NodeServices.layer)("server self update", (it) => {
       for (const harness of [service, desktop]) {
         expect(
           (yield* harness.selfUpdate.update({ targetVersion: "1.1.0" }).pipe(Effect.flip)).reason,
-        ).toBe("Example Corp manages aide updates.");
+        ).toBe("Example Corp manages diffy updates.");
       }
       yield* TestClock.adjust("1 hour");
       expect([...service.urls, ...desktop.urls]).toEqual([]);
@@ -317,7 +317,7 @@ it.layer(NodeServices.layer)("server self update", (it) => {
             updates: {
               mode: "auto",
               allowNightly: false,
-              feedUrl: "https://updates.example.com/aide/",
+              feedUrl: "https://updates.example.com/diffy/",
             },
           },
         },
@@ -325,17 +325,17 @@ it.layer(NodeServices.layer)("server self update", (it) => {
       expect(
         (yield* selfUpdate.update({ targetVersion: "1.2.0-nightly.20261028.1" }).pipe(Effect.flip))
           .reason,
-      ).toBe("Example Corp manages aide updates. Only stable releases can be installed.");
+      ).toBe("Example Corp manages diffy updates. Only stable releases can be installed.");
       expect(order).toEqual([]);
       // The mirror lists only 1.1.0's archive.
       expect((yield* selfUpdate.update({ targetVersion: "1.2.0" }).pipe(Effect.flip)).reason).toBe(
-        "Example Corp's update mirror has no aide@1.2.0 for this machine.",
+        "Example Corp's update mirror has no diffy@1.2.0 for this machine.",
       );
       expect((yield* selfUpdate.update({ targetVersion: "1.1.0" })).updateId).toBe("launcher-id");
       // The release comes from the policy's mirror, not GitHub.
       expect(urls.length).toBeGreaterThan(0);
       for (const url of urls)
-        expect(url).toMatch(/^https:\/\/updates\.example\.com\/aide\/v1\.[12]\.0\//);
+        expect(url).toMatch(/^https:\/\/updates\.example\.com\/diffy\/v1\.[12]\.0\//);
     }),
   );
 
@@ -607,7 +607,7 @@ it.layer(NodeServices.layer)("pruning runtimes on start", (it) => {
   }) {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-prune-on-start-" });
+    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-prune-on-start-" });
     const realHome = path.join(tempDir, "home");
     const baseDir = input.symlinkedHome ? path.join(tempDir, "linked-home") : realHome;
     const versionsDir = path.join(baseDir, "runtime", "versions");
@@ -619,7 +619,7 @@ it.layer(NodeServices.layer)("pruning runtimes on start", (it) => {
     ]) {
       const directory = path.join(realHome, "runtime", "versions", version);
       yield* fs.makeDirectory(directory, { recursive: true });
-      yield* fs.writeFileString(path.join(directory, "aide"), "");
+      yield* fs.writeFileString(path.join(directory, "diffy"), "");
       const sentinel = path.join(directory, ".install-complete");
       yield* fs.writeFileString(sentinel, `${version}\n`);
       yield* fs.utimes(sentinel, 0, 0);
@@ -638,17 +638,17 @@ it.layer(NodeServices.layer)("pruning runtimes on start", (it) => {
         "runtime",
         "versions",
         input.servicePlistStarts,
-        "aide",
+        "diffy",
       );
       yield* fs.writeFileString(
-        path.join(agentsDir, "io.github.otherhours.aide.service.plist"),
+        path.join(agentsDir, "io.github.otherhours.diffy.service.plist"),
         `<plist><dict>\n<key>ProgramArguments</key>\n<array>\n<string>${program}</string>\n<string>__service-launcher</string>\n</array>\n</dict></plist>\n`,
       );
     }
     // Like `process.execPath`, the running runtime is reported by its real path.
     const executablePath =
       input.executable === "own runtime"
-        ? yield* fs.realPath(path.join(versionsDir, packageJson.version, "aide"))
+        ? yield* fs.realPath(path.join(versionsDir, packageJson.version, "diffy"))
         : "/usr/local/bin/node";
     const removed = yield* ServerSelfUpdate.pruneRuntimes({
       baseDir,
@@ -663,7 +663,7 @@ it.layer(NodeServices.layer)("pruning runtimes on start", (it) => {
     return { removed, remaining: (yield* fs.readDirectory(versionsDir)).toSorted() };
   });
 
-  // The SSH launcher runs `aide serve` straight from the pinned runtime, with no boot service.
+  // The SSH launcher runs `diffy serve` straight from the pinned runtime, with no boot service.
   it.effect("prunes for a server started from its home's pinned runtime", () =>
     Effect.gen(function* () {
       const { removed, remaining } = yield* pruneOnStart({ executable: "own runtime" });

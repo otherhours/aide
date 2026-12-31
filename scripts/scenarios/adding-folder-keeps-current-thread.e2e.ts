@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Adding a folder does not take over the thread opened while it was pending",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { "next/README.md": "" });
-    const thread = await aide.thread({ project, title: "Current work", messages: ["Start"] });
-    const other = await aide.thread({
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", { "next/README.md": "" });
+    const thread = await diffy.thread({ project, title: "Current work", messages: ["Start"] });
+    const other = await diffy.thread({
       project,
       title: "Other work",
       messages: ["Keep this thread open"],
@@ -73,7 +73,7 @@ test(
       } as typeof WebSocket.prototype.addEventListener;
     });
 
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByText("Start", { exact: true }).waitFor({ timeout: 30_000 });
     const palette = screen.getByRole("dialog", "Command palette");
     await browser.keyboard.press("Control+k");
@@ -84,7 +84,7 @@ test(
     await browser.keyboard.press("Enter");
     const reply = browser.locator("html[data-scenario-create-reply=ready]");
     await reply.waitFor();
-    aide.trackProject((await reply.getAttribute("data-scenario-create-project-id"))!);
+    diffy.trackProject((await reply.getAttribute("data-scenario-create-project-id"))!);
     await browser.keyboard.press("Escape");
     await palette.waitFor({ state: "hidden" });
     await browser.keyboard.press("Control+k");

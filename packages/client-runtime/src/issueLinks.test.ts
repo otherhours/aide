@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { IssueTrackerAccountId, IssueTrackerKind } from "@aide/contracts/issue";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { IssueTrackerAccountId, IssueTrackerKind } from "@diffy/contracts/issue";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mayContainStandaloneIssueLink, resolveIssueLinkTarget } from "./issueLinks.ts";

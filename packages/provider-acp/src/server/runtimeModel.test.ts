@@ -1115,42 +1115,42 @@ describe("extractMcpToolCallIdentity", () => {
       sessionUpdate: "tool_call",
       toolCallId: "exec-f4591587-0754-4bb4-990b-f2767894ba93",
       kind: "execute",
-      title: "mcp.aide-code.orchestrator_capabilities",
+      title: "mcp.diffy-code.orchestrator_capabilities",
       status: "in_progress",
-      rawInput: { server: "aide", tool: "orchestrator_capabilities", arguments: {} },
+      rawInput: { server: "diffy", tool: "orchestrator_capabilities", arguments: {} },
       _meta: { is_mcp_tool_call: true },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "aide",
+      server: "diffy",
       tool: "orchestrator_capabilities",
     });
   });
 
-  it("recovers aide identity from fx calls titled with a display name", () => {
+  it("recovers diffy identity from fx calls titled with a display name", () => {
     // fx 0.0.20 names the call in `name` and `_meta.fx.toolCall.mcp`; `title` is for display.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
-      toolCallId: "mcp_aide_html_render-1796988930686612895-11",
-      name: "mcp_aide_html_render",
+      toolCallId: "mcp_diffy_html_render-1796988930686612895-11",
+      name: "mcp_diffy_html_render",
       kind: "other",
       title: "Render HTML",
       status: "pending",
       rawInput: { path: "/tmp/demo.html", height: 720, title: "Demo" },
       _meta: {
-        fx: { toolCall: { internal: false, mcp: { server: "aide", tool: "html_render" } } },
+        fx: { toolCall: { internal: false, mcp: { server: "diffy", tool: "html_render" } } },
       },
     } as EffectAcpSchema.SessionNotification["update"]);
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "aide",
+      server: "diffy",
       tool: "html_render",
     });
   });
 
   // regression: #61476 omp runs the deferred tool_call proxy as a bash command.
   it("unwraps the tool_call proxy when omp runs it as a shell command", () => {
-    const command = `mcp__aide_code_tool_call html_render --arguments '{"title":"GenUI test card","height":97,"html":"<div>hi</div>"}'`;
+    const command = `mcp__diffy_code_tool_call html_render --arguments '{"title":"GenUI test card","height":97,"html":"<div>hi</div>"}'`;
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "toolu_omp_proxy",
@@ -1161,18 +1161,18 @@ describe("extractMcpToolCallIdentity", () => {
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "aide",
+      server: "diffy",
       tool: "html_render",
       input: { title: "GenUI test card", height: 97, html: "<div>hi</div>" },
     });
   });
 
-  it("unwraps fx tool_call proxy calls to the aide tool they run", () => {
-    // Captured from fx 0.0.20 when it loads aide's tools lazily through tool_search.
+  it("unwraps fx tool_call proxy calls to the diffy tool they run", () => {
+    // Captured from fx 0.0.20 when it loads diffy's tools lazily through tool_search.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
-      toolCallId: "mcp_aide_tool_call-1796988930686612895-11",
-      name: "mcp_aide_tool_call",
+      toolCallId: "mcp_diffy_tool_call-1796988930686612895-11",
+      name: "mcp_diffy_tool_call",
       kind: "other",
       title: "tool_call",
       status: "pending",
@@ -1181,12 +1181,12 @@ describe("extractMcpToolCallIdentity", () => {
         name: "html_render",
       },
       _meta: {
-        fx: { toolCall: { internal: false, mcp: { server: "aide", tool: "tool_call" } } },
+        fx: { toolCall: { internal: false, mcp: { server: "diffy", tool: "tool_call" } } },
       },
     } as EffectAcpSchema.SessionNotification["update"]);
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "aide",
+      server: "diffy",
       tool: "html_render",
       input: { height: 109, title: "Counter Demo 2", path: "/tmp/demo2.html" },
     });
@@ -1214,7 +1214,7 @@ describe("extractMcpToolCallIdentity", () => {
     });
   });
 
-  it("recovers aide identity from acp-mcp-call fallback commands", () => {
+  it("recovers diffy identity from acp-mcp-call fallback commands", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "exec-1",
@@ -1223,13 +1223,13 @@ describe("extractMcpToolCallIdentity", () => {
       status: "in_progress",
     });
 
-    const call = '"$AIDE_ACP_MCP_NODE" acp-mcp-call';
+    const call = '"$DIFFY_ACP_MCP_NODE" acp-mcp-call';
     const page = { path: "/tmp/p.html" };
-    const render = { server: "aide", tool: "html_render" };
+    const render = { server: "diffy", tool: "html_render" };
     const rows: ReadonlyArray<readonly [string, unknown]> = [
       [
-        '/usr/bin/node /srv/aide/bin.ts acp-mcp-call delegate_task {"task":"x"}',
-        { server: "aide", tool: "delegate_task", input: { task: "x" } },
+        '/usr/bin/node /srv/diffy/bin.ts acp-mcp-call delegate_task {"task":"x"}',
+        { server: "diffy", tool: "delegate_task", input: { task: "x" } },
       ],
       [`${call} html_render - <<'EOF'\n{"path":"/tmp/p.html"}\nEOF`, { ...render, input: page }],
       [
@@ -1247,7 +1247,7 @@ describe("extractMcpToolCallIdentity", () => {
       ],
       [
         `${call} orchestrator_capabilities '{}'\n${call} html_render '{}'`,
-        { server: "aide", tool: "orchestrator_capabilities", input: {} },
+        { server: "diffy", tool: "orchestrator_capabilities", input: {} },
       ],
       [
         `cat > p.html <<'END-HTML'\n<p>hi</p>\nEND-HTML\n${call} html_render '{"path":"p.html"}'`,
@@ -1275,13 +1275,13 @@ describe("extractMcpToolCallIdentity", () => {
     }
   });
 
-  it("recovers aide identity from pi-acp title-only fallback execs", () => {
+  it("recovers diffy identity from pi-acp title-only fallback execs", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "call_JdxnvzjHHrbvyASTLVekLYWV|fc_08f5a805a7159aa6016a7ec4afad548191",
       kind: "execute",
       title:
-        '"$AIDE_ACP_MCP_NODE" "$AIDE_ACP_MCP_ENTRYPOINT" acp-mcp-call orchestrator_capabilities \'{}\'',
+        '"$DIFFY_ACP_MCP_NODE" "$DIFFY_ACP_MCP_ENTRYPOINT" acp-mcp-call orchestrator_capabilities \'{}\'',
       status: "in_progress",
       rawInput: null,
       content: [
@@ -1294,20 +1294,20 @@ describe("extractMcpToolCallIdentity", () => {
 
     expect(toolCall.title).toBe("Ran command");
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "aide",
+      server: "diffy",
       tool: "orchestrator_capabilities",
       input: {},
     });
   });
 
-  it("recovers aide identity across the registry agents' naming conventions", () => {
+  it("recovers diffy identity across the registry agents' naming conventions", () => {
     for (const title of [
-      "aide-code___delegate_task",
-      "aide-code-delegate_task",
-      'mcp__aide__delegate_task: {"mode":"async"}',
-      'aide-code__delegate_task: {"mode":"async"}',
-      "delegate_task_aide",
-      "aide-code/delegate_task",
+      "diffy-code___delegate_task",
+      "diffy-code-delegate_task",
+      'mcp__diffy__delegate_task: {"mode":"async"}',
+      'diffy-code__delegate_task: {"mode":"async"}',
+      "delegate_task_diffy",
+      "diffy-code/delegate_task",
       "delegate_task",
       'delegate_task: {"mode":"async"}',
       // Kimi retitles with partial JSON and middle-truncates args over 50 characters.
@@ -1315,8 +1315,8 @@ describe("extractMcpToolCallIdentity", () => {
       'delegate_task: {"mode":"async","task":"Ru...cho child-result-42\'"}',
       // Antigravity: "Running <tool>" before agy 1.5.8, "Run mcp_<server>_<tool>" since, "?" on prompts.
       "Running delegate_task",
-      "Run mcp_aide_delegate_task",
-      "Run mcp_aide_delegate_task?",
+      "Run mcp_diffy_delegate_task",
+      "Run mcp_diffy_delegate_task?",
     ]) {
       const toolCall = toolCallFromUpdate({
         sessionUpdate: "tool_call",
@@ -1326,13 +1326,13 @@ describe("extractMcpToolCallIdentity", () => {
         status: "pending",
       });
       expect(extractMcpToolCallIdentity(toolCall), title).toEqual({
-        server: "aide",
+        server: "diffy",
         tool: "delegate_task",
       });
     }
   });
 
-  it("unwraps aide tool_call proxy invocations to the target tool and arguments", () => {
+  it("unwraps diffy tool_call proxy invocations to the target tool and arguments", () => {
     const htmlArgs = { title: "Chart", html: "<p>hi</p>", height: 320 };
     expect(
       extractMcpToolCallIdentity(
@@ -1340,13 +1340,13 @@ describe("extractMcpToolCallIdentity", () => {
           sessionUpdate: "tool_call",
           toolCallId: "proxy-1",
           kind: "other",
-          title: "Run mcp_aide_tool_call",
+          title: "Run mcp_diffy_tool_call",
           status: "pending",
           rawInput: { name: "html_render", arguments: htmlArgs },
         }),
       ),
     ).toEqual({
-      server: "aide",
+      server: "diffy",
       tool: "html_render",
       input: htmlArgs,
     });
@@ -1360,16 +1360,16 @@ describe("extractMcpToolCallIdentity", () => {
           title: "Running tool_call",
           status: "pending",
           rawInput: {
-            server: "aide",
+            server: "diffy",
             tool: "tool_call",
-            arguments: { name: "aide_thread_read", arguments: { threadId: "thread-1" } },
+            arguments: { name: "diffy_thread_read", arguments: { threadId: "thread-1" } },
           },
           _meta: { is_mcp_tool_call: true },
         }),
       ),
     ).toEqual({
-      server: "aide",
-      tool: "aide_thread_read",
+      server: "diffy",
+      tool: "diffy_thread_read",
       input: { threadId: "thread-1" },
     });
 
@@ -1380,21 +1380,21 @@ describe("extractMcpToolCallIdentity", () => {
           sessionUpdate: "tool_call_update",
           toolCallId: "toolu_015qVT6pRqPiJ5Q9ajFsmvjB",
           kind: "other",
-          title: "aide-code__tool_call",
+          title: "diffy-code__tool_call",
           rawInput: {
             variant: "UseTool",
-            tool_name: "aide-code__tool_call",
+            tool_name: "diffy-code__tool_call",
             tool_input: { name: "html_render", arguments: htmlArgs },
           },
         }),
       ),
     ).toEqual({
-      server: "aide",
+      server: "diffy",
       tool: "html_render",
       input: htmlArgs,
     });
 
-    // A bare non-aide `tool_call` title must not be misclassified as a aide proxy call.
+    // A bare non-diffy `tool_call` title must not be misclassified as a diffy proxy call.
     expect(
       extractMcpToolCallIdentity(
         toolCallFromUpdate({
@@ -1409,17 +1409,17 @@ describe("extractMcpToolCallIdentity", () => {
     ).toBeUndefined();
   });
 
-  it("recovers aide identity from Kiro's @-scoped titles", () => {
-    for (const tool of ["html_render", "aide_thread_read", "delegate_task"]) {
+  it("recovers diffy identity from Kiro's @-scoped titles", () => {
+    for (const tool of ["html_render", "diffy_thread_read", "delegate_task"]) {
       const toolCall = toolCallFromUpdate({
         sessionUpdate: "tool_call",
         toolCallId: "kiro-1",
         kind: "other",
-        title: `@aide-code/${tool}`,
+        title: `@diffy-code/${tool}`,
         status: "pending",
-        rawInput: { tool_id: `aide-code::${tool}`, arguments: { threadId: "thread-1" } },
+        rawInput: { tool_id: `diffy-code::${tool}`, arguments: { threadId: "thread-1" } },
       });
-      expect(extractMcpToolCallIdentity(toolCall), tool).toEqual({ server: "aide", tool });
+      expect(extractMcpToolCallIdentity(toolCall), tool).toEqual({ server: "diffy", tool });
     }
   });
 
@@ -1456,7 +1456,7 @@ describe("extractMcpToolCallIdentity", () => {
     ).toBeUndefined();
   });
 
-  it("unwraps aide tool_call when Antigravity routes it through call_mcp_tool", () => {
+  it("unwraps diffy tool_call when Antigravity routes it through call_mcp_tool", () => {
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
       toolCallId: "call-mcp-proxy-1",
@@ -1464,7 +1464,7 @@ describe("extractMcpToolCallIdentity", () => {
       title: "MCP Tool tool_call",
       status: "completed",
       rawInput: {
-        ServerName: "aide",
+        ServerName: "diffy",
         ToolName: "tool_call",
         Arguments: {
           name: "html_render",
@@ -1474,7 +1474,7 @@ describe("extractMcpToolCallIdentity", () => {
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "aide",
+      server: "diffy",
       tool: "html_render",
       input: { title: "Chart", html: "<p>hi</p>", height: 240 },
     });

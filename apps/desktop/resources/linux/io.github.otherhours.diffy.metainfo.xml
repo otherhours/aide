@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.otherhours.diffy</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>diffy</name>
+  <summary>Desktop GUI for coding agents</summary>
+  <developer id="io.github.otherhours">
+    <name>otherhours</name>
+  </developer>
+  <description>
+    <p>
+      diffy is an unofficial, MIT-licensed desktop app for coding agents based on
+      the T3 Code source code. It is not affiliated with, endorsed by, or
+      maintained by T3 Tools, Inc.
+    </p>
+  </description>
+  <launchable type="desktop-id">diffy.desktop</launchable>
+  <icon type="stock">diffy</icon>
+  <provides>
+    <binary>diffy</binary>
+  </provides>
+  <categories>
+    <category>Development</category>
+  </categories>
+  <url type="homepage">https://github.com/otherhours/diffy</url>
+  <url type="bugtracker">https://github.com/otherhours/diffy/issues</url>
+  <url type="vcs-browser">https://github.com/otherhours/diffy</url>
+</component>

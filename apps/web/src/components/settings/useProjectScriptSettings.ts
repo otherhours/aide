@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
-import type { ServerSettings } from "@aide/contracts/settings";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
+import type { ProjectScript } from "@diffy/contracts/project";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import { readEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
-import { resolveProjectScripts } from "@aide/shared/projectScripts";
-import { clearProjectSettingsOverrides } from "@aide/shared/projectSettings";
+} from "@diffy/client-runtime/state/runtime";
+import { resolveProjectScripts } from "@diffy/shared/projectScripts";
+import { clearProjectSettingsOverrides } from "@diffy/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type M, useMessages, msg } from "gt-react";

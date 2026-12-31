@@ -1,5 +1,5 @@
-import { type LinkedThreadOpen, resolveLinkedThreadOpen } from "@aide/client-runtime/linked-thread";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { type LinkedThreadOpen, resolveLinkedThreadOpen } from "@diffy/client-runtime/linked-thread";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 
 import { useConnectedEnvironmentIds, useEnvironmentLabel } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";

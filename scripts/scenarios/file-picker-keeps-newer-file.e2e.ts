@@ -1,12 +1,12 @@
 /// <reference lib="dom" />
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProjectSearchEntriesInput } from "@aide/contracts/project";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProjectSearchEntriesInput } from "@diffy/contracts/project";
 import { expect } from "e2e";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const CITED = "cited-note.txt";
 const PICKED = "picker-note.txt";
@@ -14,12 +14,12 @@ const PICKED = "picker-note.txt";
 test(
   "A slow citation leaves the newer file picker choice active",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", {
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", {
       [`notes/${CITED}`]: "Text from the earlier citation",
       [PICKED]: "Text from the newer choice",
     });
-    const thread = await aide.thread({
+    const thread = await diffy.thread({
       project,
       title: "File preview order",
       messages: [`See :codex-file-citation{path="${CITED}" line_range_start="1"}`],
@@ -73,7 +73,7 @@ test(
     }, CITED);
 
     const activeTab = browser.locator('[data-active-tab="true"]');
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^cited-note\.txt/).tap();
     await browser.evaluate(async () => {

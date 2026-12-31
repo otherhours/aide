@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadTranscript } from "@aide/contracts/orchestrationV2";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import { toKindScopedComposerContextId } from "@aide/shared/composerContextReferences";
-import { threadTranscriptHeader } from "@aide/shared/threadTranscript";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadTranscript } from "@diffy/contracts/orchestrationV2";
+import { splitsSurrogatePair } from "@diffy/shared/assistantCitations";
+import { toKindScopedComposerContextId } from "@diffy/shared/composerContextReferences";
+import { threadTranscriptHeader } from "@diffy/shared/threadTranscript";
 import * as DateTime from "effect/DateTime";
 
 export function threadContextAttachment(

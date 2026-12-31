@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 
 interface FilterProject {
   readonly id: ProjectId;

@@ -1,9 +1,9 @@
 import { assert, describe, it } from "@effect/vitest";
-import { EnvironmentId, RuntimeRequestId, ScheduledTaskId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId, RuntimeRequestId, ScheduledTaskId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 
 describe("Spec: Steering & Completion Races", () => {
@@ -520,7 +520,7 @@ describe("Spec: Steering & Completion Races", () => {
     return skillStory(
       Story.runningTurn(t1, "first"),
       Story.when(
-        Thread.queue(t1, "[$review was blocked](aide-context://v1/response/response_m1) Why?"),
+        Thread.queue(t1, "[$review was blocked](diffy-context://v1/response/response_m1) Why?"),
       ),
       Story.when(Thread.promoteQueued(t1, 0)),
       Story.call(Provider.steerTurn, { threadId: t1 }),
@@ -927,12 +927,12 @@ describe("Regressions: Steering & Stop Safety", () => {
       return story(
         Story.runningTurn(t, "first"),
         ...steer("update one", /update one$/),
-        ...steer("long update ".repeat(200), /aide_thread_read .*"itemId":"turn-item:message:/),
+        ...steer("long update ".repeat(200), /diffy_thread_read .*"itemId":"turn-item:message:/),
         Story.when(Thread.restart(t, "replacement")),
         Story.turnInterrupts(t),
         Story.turnStarts(
           t,
-          /worker[^\n]*\n\nupdate one\n\n[^\n]*worker[^\n]*\n\n[^\n]*aide_thread_read [^\n]*\n\nUser message:\nreplacement$/,
+          /worker[^\n]*\n\nupdate one\n\n[^\n]*worker[^\n]*\n\n[^\n]*diffy_thread_read [^\n]*\n\nUser message:\nreplacement$/,
         ),
         Story.emit(Provider.restartPromptRecorded(t)),
         Story.emit(Provider.turnCompleted(t)),

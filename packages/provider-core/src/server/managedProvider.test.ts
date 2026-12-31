@@ -1,8 +1,8 @@
 import { describe, it, assert } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@aide/contracts/settings";
-import { createModelCapabilities } from "@aide/shared/model";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@diffy/contracts/settings";
+import { createModelCapabilities } from "@diffy/shared/model";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -104,10 +104,10 @@ function layerProviderHost(input: {
       compatibility: () => Effect.undefined,
       paths: {
         cwd: process.cwd(),
-        baseDir: "/aide",
-        stateDir: "/aide/userdata",
-        providerStatusCacheDir: "/aide/caches",
-        attachmentsDir: "/aide/userdata/attachments",
+        baseDir: "/diffy",
+        stateDir: "/diffy/userdata",
+        providerStatusCacheDir: "/diffy/caches",
+        attachmentsDir: "/diffy/userdata/attachments",
       },
       settings: input.settings ?? {
         get: Effect.succeed(DEFAULT_SERVER_SETTINGS),
@@ -449,7 +449,7 @@ describe("makeManagedServerProvider", () => {
                 : count === 2
                   ? Effect.fail(
                       new ServerSettingsError({
-                        settingsPath: "/aide/userdata/settings.json",
+                        settingsPath: "/diffy/userdata/settings.json",
                         operation: "read-file",
                       }),
                     )

@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { useRouter } from "@tanstack/react-router";
 import { type M, useMessages, msg } from "gt-react";
 
@@ -18,7 +18,7 @@ import { writeTextToClipboard } from "./useCopyToClipboard";
 import { useNewThreadHandler } from "./useHandleNewThread";
 import { useScratchProject } from "./useScratchProject";
 
-export const TRIAGE_CLI_COMMAND = "npx aide triage";
+export const TRIAGE_CLI_COMMAND = "npx diffy triage";
 
 const copyTriageCliCommand = (m: M) =>
   writeTextToClipboard(TRIAGE_CLI_COMMAND, {
@@ -33,7 +33,7 @@ const copyTriageCliCommand = (m: M) =>
   );
 
 /**
- * In-app `aide triage`: the server writes the session files and starts cloning
+ * In-app `diffy triage`: the server writes the session files and starts cloning
  * the matching source, then a No project draft opens with the playbook linked.
  * The draft hero explains the rest; the user picks a provider and describes
  * the problem.
@@ -86,7 +86,7 @@ export function useStartTriage() {
     // A null result means the user went elsewhere; only a throw is a failure.
     await handleNewThread(scopeProjectRef(project.value.environmentId, project.value.id), {
       prompt: prepared.value.prompt,
-    }).catch(() => fail(m(msg("aide could not open a new thread."))));
+    }).catch(() => fail(m(msg("diffy could not open a new thread."))));
   };
 
   return async (environmentId: EnvironmentId) => {

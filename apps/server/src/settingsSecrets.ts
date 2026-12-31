@@ -1,5 +1,5 @@
-import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@aide/contracts/device";
-import type { ProviderInstanceConfig, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@diffy/contracts/device";
+import type { ProviderInstanceConfig, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   AntigravitySettings,
   ClaudeSettings,
@@ -9,16 +9,16 @@ import {
   UsageLimitSourceConfig,
   secretSettingsFields,
   type ServerSettings,
-} from "@aide/contracts/settings";
-import { type SettingsSecretValue, isSecretReference } from "@aide/contracts/settingsSecretValue";
-import type { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@diffy/contracts/settings";
+import { type SettingsSecretValue, isSecretReference } from "@diffy/contracts/settingsSecretValue";
+import type { UsageLimitSourceId } from "@diffy/contracts/usageLimitSourceId";
 import * as Predicate from "effect/Predicate";
-import { acpRegistryClient } from "@aide/provider-acp-registry/client";
-import { cursorClient } from "@aide/provider-cursor/client";
-import { kiroClient } from "@aide/provider-kiro/client";
-import { museClient } from "@aide/provider-muse/client";
-import { openCodeClient } from "@aide/provider-opencode/client";
-import { piClient } from "@aide/provider-pi/client";
+import { acpRegistryClient } from "@diffy/provider-acp-registry/client";
+import { cursorClient } from "@diffy/provider-cursor/client";
+import { kiroClient } from "@diffy/provider-kiro/client";
+import { museClient } from "@diffy/provider-muse/client";
+import { openCodeClient } from "@diffy/provider-opencode/client";
+import { piClient } from "@diffy/provider-pi/client";
 import {
   readSecretFieldValues,
   SOURCE_CONTROL_HOST_SECRET_FIELDS,

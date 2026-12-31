@@ -2,7 +2,7 @@ import * as NodeDnsPromises from "node:dns/promises";
 import * as NodeNet from "node:net";
 import type * as NodeOS from "node:os";
 
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 
 const LOCAL_ADDRESSES = new NodeNet.BlockList();

@@ -1,5 +1,5 @@
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
-import { readCodexAuthDelivery } from "@aide/shared/codexAuthHandoff";
+import { runAtomCommand } from "@diffy/client-runtime/state/runtime";
+import { readCodexAuthDelivery } from "@diffy/shared/codexAuthHandoff";
 import * as Atom from "effect/reactivity/Atom";
 import { getMessages, msg } from "gt-react";
 

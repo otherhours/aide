@@ -4,24 +4,24 @@ import type {
   AtomCommandFailure,
   AtomCommandResult,
   AtomCommandSuccess,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import {
   VcsActionUnavailableError,
   type VcsActionOperation,
   type RunVcsStackedActionInput,
-} from "@aide/client-runtime/state/vcs";
+} from "@diffy/client-runtime/state/vcs";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   EnvironmentAuthorizationError,
-} from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { GitResolvePullRequestResult } from "@aide/contracts/git";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { GitResolvePullRequestResult } from "@diffy/contracts/git";
 import type {
   SourceControlCloneProtocol,
   SourceControlProviderKind,
   SourceControlRepositoryVisibility,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 

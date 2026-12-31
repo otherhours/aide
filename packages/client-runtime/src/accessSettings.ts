@@ -2,20 +2,20 @@ import {
   AuthRelayConfigureScope,
   AuthRelayReadScope,
   AuthRelayWriteScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   connectReachabilityHelpUrl,
   type EnvironmentCloudLinkStateResult,
-} from "@aide/contracts/environmentHttp";
+} from "@diffy/contracts/environmentHttp";
 import {
   allowsPreviewTunnel,
   isManagedSettingPath,
   managedCapabilityDenial,
   type ManagedPolicySummary,
-} from "@aide/contracts/managedPolicy";
-import type { RelayManagedEndpointProviderKind } from "@aide/contracts/relay";
-import type { ServerSettingsPatch } from "@aide/contracts/settings";
+} from "@diffy/contracts/managedPolicy";
+import type { RelayManagedEndpointProviderKind } from "@diffy/contracts/relay";
+import type { ServerSettingsPatch } from "@diffy/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

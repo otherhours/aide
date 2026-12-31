@@ -1,5 +1,5 @@
-import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
-import { sortChecks } from "@aide/source-control-core/server/pullRequestChecks";
+import { quoteGitPatchPath } from "@diffy/shared/gitPatchPath";
+import { sortChecks } from "@diffy/source-control-core/server/pullRequestChecks";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import {
@@ -7,7 +7,7 @@ import {
   NonNegativeInt,
   PositiveInt,
   TrimmedNonEmptyString,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestCheck,
@@ -18,13 +18,13 @@ import type {
   PullRequestReviewerCandidate,
   PullRequestReviewThread,
   PullRequestViewerPermissions,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 import type {
   ProviderChangeRequest,
   ProviderChangeRequestActivity,
   ProviderChangeRequestStack,
   ProviderDiffSlice,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@diffy/source-control-core/server/PullRequestProvider";
 
 export const Actor = Schema.Union([
   Schema.Struct({

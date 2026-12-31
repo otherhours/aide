@@ -1,4 +1,4 @@
-import type { AuthEnvironmentScope } from "@aide/contracts/auth";
+import type { AuthEnvironmentScope } from "@diffy/contracts/auth";
 import {
   AuthSessionId,
   CheckpointId,
@@ -12,17 +12,17 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aide/contracts/chatAttachment";
+} from "@diffy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@diffy/contracts/chatAttachment";
 import {
   ORCHESTRATION_PROTOCOL_HEADER,
   ORCHESTRATION_PROTOCOL_VERSION_TEXT,
-} from "@aide/contracts/environment";
+} from "@diffy/contracts/environment";
 import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-} from "@aide/contracts/environmentHttp";
+} from "@diffy/contracts/environmentHttp";
 import {
   OrchestrationV2AppThread,
   OrchestrationV2ConversationMessage,
@@ -35,12 +35,12 @@ import {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2TurnItem,
   OrchestrationV2ThreadTranscript,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { expect, it } from "@effect/vitest";
-import { boundedSnapshotProjection } from "@aide/shared/orchestrationV2BoundedSnapshot";
-import { restoreHistoryPageBodies } from "@aide/shared/orchestrationV2DedupedBodies";
-import { threadTranscriptHeader } from "@aide/shared/threadTranscript";
+import { boundedSnapshotProjection } from "@diffy/shared/orchestrationV2BoundedSnapshot";
+import { restoreHistoryPageBodies } from "@diffy/shared/orchestrationV2DedupedBodies";
+import { threadTranscriptHeader } from "@diffy/shared/threadTranscript";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -788,7 +788,7 @@ it.effect(
               parentCheckpointId: null,
               ordinalWithinScope: 1,
               appRunOrdinal: 1,
-              ref: CheckpointRef.make("refs/aide/checkpoints/new"),
+              ref: CheckpointRef.make("refs/diffy/checkpoints/new"),
               status: "ready" as const,
               files: checkpointFiles,
               capturedAt: now,

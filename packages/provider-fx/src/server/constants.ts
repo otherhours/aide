@@ -1,11 +1,11 @@
-import type { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { OrchestrationV2ProviderCapabilities } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import { AcpProviderCapabilities } from "@aide/provider-acp/server/capabilities";
+import type { ProviderOptionDescriptor } from "@diffy/contracts/model";
+import type { OrchestrationV2ProviderCapabilities } from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { RuntimeMode } from "@diffy/contracts/providerPolicy";
+import { AcpProviderCapabilities } from "@diffy/provider-acp/server/capabilities";
 
 export const FX_DRIVER_KIND = ProviderDriverKind.make("fx");
-/** aide's slug for "Default": the model `fx status` reports, never an fx model id. */
+/** diffy's slug for "Default": the model `fx status` reports, never an fx model id. */
 export const FX_DEFAULT_MODEL_SLUG = "default";
 export const FX_MODE_CONFIG_ID = "mode";
 export const FX_EFFORT_CONFIG_ID = "effort";

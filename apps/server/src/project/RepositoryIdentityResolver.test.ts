@@ -29,11 +29,11 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-test-",
+        prefix: "diffy-repository-identity-test-",
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@github.com:otherhours/aide.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@github.com:otherhours/diffy.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
@@ -42,12 +42,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         identity?.rootPath === undefined ? "" : NodeFS.realpathSync.native(identity.rootPath);
       const resolvedCwd = NodeFS.realpathSync.native(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/otherhours/aide");
+      expect(identity?.canonicalKey).toBe("github.com/otherhours/diffy");
       expect(normalizeResolvedPath(resolvedIdentityRoot)).toBe(normalizeResolvedPath(resolvedCwd));
-      expect(identity?.displayName).toBe("otherhours/aide");
+      expect(identity?.displayName).toBe("otherhours/diffy");
       expect(identity?.provider).toBe("github");
       expect(identity?.owner).toBe("otherhours");
-      expect(identity?.name).toBe("aide");
+      expect(identity?.name).toBe("diffy");
       expect(yield* resolver.resolve(path.join(cwd, ".git"))).toBeNull();
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -56,10 +56,10 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const aliasDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-ssh-alias-test-",
+        prefix: "diffy-repository-identity-ssh-alias-test-",
       });
       const plainDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-ssh-plain-test-",
+        prefix: "diffy-repository-identity-ssh-plain-test-",
       });
 
       yield* git(aliasDir, ["init"]);
@@ -102,7 +102,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-credentials-test-",
+        prefix: "diffy-repository-identity-credentials-test-",
       });
 
       yield* git(cwd, ["init"]);
@@ -110,19 +110,19 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         "remote",
         "add",
         "origin",
-        "https://me:origin-secret@github.com/me/aide.git",
+        "https://me:origin-secret@github.com/me/diffy.git",
       ]);
       yield* git(cwd, [
         "remote",
         "add",
         "upstream",
-        "https://x-access-token:upstream-secret@github.com/otherhours/aide.git?token=query-secret",
+        "https://x-access-token:upstream-secret@github.com/otherhours/diffy.git?token=query-secret",
       ]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
-      expect(identity?.locator.remoteUrl).toBe("https://github.com/otherhours/aide.git");
-      expect(identity?.origin?.remoteUrl).toBe("https://github.com/me/aide.git");
+      expect(identity?.locator.remoteUrl).toBe("https://github.com/otherhours/diffy.git");
+      expect(identity?.origin?.remoteUrl).toBe("https://github.com/me/diffy.git");
       expect(JSON.stringify(identity)).not.toContain("secret");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -131,7 +131,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-cleared-url-test-",
+        prefix: "diffy-repository-identity-cleared-url-test-",
       });
 
       yield* git(cwd, ["init"]);
@@ -141,7 +141,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         "config",
         "--add",
         "remote.origin.url",
-        "https://github.com/otherhours/aide.git",
+        "https://github.com/otherhours/diffy.git",
       ]);
       yield* git(cwd, ["config", "url.https://mirror.example/.insteadOf", "https://github.com/"]);
       // Git 2.46+ treats the empty value as a reset; older Git still fetches from the first URL.
@@ -152,7 +152,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       expect(identity?.canonicalKey).toBe(
         fetchUrl.includes("/old-owner/")
           ? "github.com/old-owner/old-repo"
-          : "github.com/otherhours/aide",
+          : "github.com/otherhours/diffy",
       );
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -162,14 +162,14 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const tempDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-nested-root-test-",
+        prefix: "diffy-repository-identity-nested-root-test-",
       });
       const repoRoot = path.join(tempDir, "repo");
       const nestedWorkspace = path.join(repoRoot, "packages", "web");
 
       yield* fileSystem.makeDirectory(nestedWorkspace, { recursive: true });
       yield* git(repoRoot, ["init"]);
-      yield* git(repoRoot, ["remote", "add", "origin", "git@github.com:otherhours/aide.git"]);
+      yield* git(repoRoot, ["remote", "add", "origin", "git@github.com:otherhours/diffy.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(nestedWorkspace);
@@ -177,7 +177,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         identity?.rootPath === undefined ? "" : NodeFS.realpathSync.native(identity.rootPath);
       const resolvedRepoRoot = NodeFS.realpathSync.native(repoRoot);
 
-      expect(identity?.canonicalKey).toBe("github.com/otherhours/aide");
+      expect(identity?.canonicalKey).toBe("github.com/otherhours/diffy");
       expect(normalizeResolvedPath(resolvedIdentityRoot)).toBe(
         normalizeResolvedPath(resolvedRepoRoot),
       );
@@ -191,10 +191,10 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const nonGitDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-repository-identity-non-git-",
+          prefix: "diffy-repository-identity-non-git-",
         });
         const gitDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-repository-identity-no-remote-",
+          prefix: "diffy-repository-identity-no-remote-",
         });
 
         yield* git(gitDir, ["init"]);
@@ -250,7 +250,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const path = yield* Path.Path;
       const makeRepository = Effect.fnUntraced(function* (name: string) {
         const dir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: `aide-repository-identity-${name}-`,
+          prefix: `diffy-repository-identity-${name}-`,
         });
         yield* git(dir, ["init"]);
         return dir;
@@ -292,12 +292,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       expect(yield* sweep).toEqual([null, null, null, null]);
       expect(runs.map((args) => args[2])).toEqual(["remote", "config"]);
 
-      yield* git(localDir, ["remote", "add", "origin", "git@github.com:Aide/local.git"]);
+      yield* git(localDir, ["remote", "add", "origin", "git@github.com:Diffy/local.git"]);
       yield* git(worktreeConfigDir, [
         "config",
         "--worktree",
         "remote.origin.url",
-        "git@github.com:Aide/worktree.git",
+        "git@github.com:Diffy/worktree.git",
       ]);
       yield* git(globalDir, [
         "config",
@@ -311,14 +311,14 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         "--file",
         includedConfig,
         "remote.origin.url",
-        "git@github.com:Aide/included.git",
+        "git@github.com:Diffy/included.git",
       ]);
       yield* TestClock.adjust("2 minutes");
       expect((yield* sweep).map((identity) => identity?.canonicalKey)).toEqual([
-        "github.com/aide/local",
-        "github.com/aide/worktree",
-        "github.com/aide/included",
-        "github.com/aide/included",
+        "github.com/diffy/local",
+        "github.com/diffy/worktree",
+        "github.com/diffy/included",
+        "github.com/diffy/included",
       ]);
     }).pipe(Effect.provide(ProcessRunner.layer)),
   );
@@ -327,7 +327,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-relative-global-",
+        prefix: "diffy-repository-identity-relative-global-",
       });
       yield* git(cwd, ["init"]);
 
@@ -349,12 +349,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
           "config",
           "--global",
           "remote.origin.url",
-          "git@github.com:otherhours/aide.git",
+          "git@github.com:otherhours/diffy.git",
         ],
         env: { ...process.env, ...env },
       });
       yield* TestClock.adjust("2 minutes");
-      expect((yield* resolver.resolve(cwd))?.canonicalKey).toBe("github.com/otherhours/aide");
+      expect((yield* resolver.resolve(cwd))?.canonicalKey).toBe("github.com/otherhours/diffy");
     }).pipe(Effect.provide(ProcessRunner.layer)),
   );
 
@@ -364,33 +364,33 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const cwd = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-repository-identity-upstream-test-",
+          prefix: "diffy-repository-identity-upstream-test-",
         });
 
         yield* git(cwd, ["init"]);
-        yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/aide.git"]);
+        yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/diffy.git"]);
         if (change === "replace") {
-          yield* git(cwd, ["remote", "add", "upstream", "git@github.com:Aide/previous.git"]);
+          yield* git(cwd, ["remote", "add", "upstream", "git@github.com:Diffy/previous.git"]);
         }
 
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
         const initialIdentity = yield* resolver.resolve(cwd);
         expect(initialIdentity?.canonicalKey).toBe(
-          change === "add" ? "github.com/julius/aide" : "github.com/aide/previous",
+          change === "add" ? "github.com/julius/diffy" : "github.com/diffy/previous",
         );
 
         yield* git(cwd, [
           "remote",
           change === "add" ? "add" : "set-url",
           "upstream",
-          "git@github.com:otherhours/aide.git",
+          "git@github.com:otherhours/diffy.git",
         ]);
         expect(yield* resolver.resolve(cwd)).toEqual(initialIdentity);
         const identity = yield* resolver.resolve(cwd, { refresh: true });
 
         expect(identity?.locator.remoteName).toBe("upstream");
-        expect(identity?.canonicalKey).toBe("github.com/otherhours/aide");
-        expect(identity?.displayName).toBe("otherhours/aide");
+        expect(identity?.canonicalKey).toBe("github.com/otherhours/diffy");
+        expect(identity?.displayName).toBe("otherhours/diffy");
         expect(yield* resolver.resolve(cwd)).toEqual(identity);
       }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -399,22 +399,22 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-fork-test-",
+        prefix: "diffy-repository-identity-fork-test-",
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/aide-fork.git"]);
-      yield* git(cwd, ["remote", "add", "upstream", "git@github.com:otherhours/aide.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/diffy-fork.git"]);
+      yield* git(cwd, ["remote", "add", "upstream", "git@github.com:otherhours/diffy.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/otherhours/aide");
-      expect(identity?.displayName).toBe("otherhours/aide");
+      expect(identity?.canonicalKey).toBe("github.com/otherhours/diffy");
+      expect(identity?.displayName).toBe("otherhours/diffy");
       expect(identity?.origin).toEqual({
-        canonicalKey: "github.com/julius/aide-fork",
-        remoteUrl: "git@github.com:julius/aide-fork.git",
-        displayName: "julius/aide-fork",
+        canonicalKey: "github.com/julius/diffy-fork",
+        remoteUrl: "git@github.com:julius/diffy-fork.git",
+        displayName: "julius/diffy-fork",
       });
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -423,18 +423,18 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-gh-default-test-",
+        prefix: "diffy-repository-identity-gh-default-test-",
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/aide-fork.git"]);
-      yield* git(cwd, ["remote", "add", "upstream", "git@github.com:otherhours/aide.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/diffy-fork.git"]);
+      yield* git(cwd, ["remote", "add", "upstream", "git@github.com:otherhours/diffy.git"]);
       yield* git(cwd, ["config", "remote.origin.gh-resolved", "base"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/julius/aide-fork");
+      expect(identity?.canonicalKey).toBe("github.com/julius/diffy-fork");
       expect(identity?.locator.remoteName).toBe("origin");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -443,19 +443,19 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const cwd = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-repository-identity-nested-group-test-",
+        prefix: "diffy-repository-identity-nested-group-test-",
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@gitlab.com:Aide/platform/aide.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@gitlab.com:Diffy/platform/diffy.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("gitlab.com/aide/platform/aide");
-      expect(identity?.displayName).toBe("Aide/platform/aide");
-      expect(identity?.owner).toBe("Aide");
-      expect(identity?.name).toBe("aide");
+      expect(identity?.canonicalKey).toBe("gitlab.com/diffy/platform/diffy");
+      expect(identity?.displayName).toBe("Diffy/platform/diffy");
+      expect(identity?.owner).toBe("Diffy");
+      expect(identity?.name).toBe("diffy");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
 
@@ -467,10 +467,10 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const cwd = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-repository-identity-timeout-test-",
+          prefix: "diffy-repository-identity-timeout-test-",
         });
         yield* git(cwd, ["init"]);
-        yield* git(cwd, ["remote", "add", "origin", "git@github.com:otherhours/aide.git"]);
+        yield* git(cwd, ["remote", "add", "origin", "git@github.com:otherhours/diffy.git"]);
 
         const runner = yield* ProcessRunner.ProcessRunner;
         let stalled = false;
@@ -493,7 +493,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         );
 
         const resolved = yield* resolver.resolve(cwd);
-        expect(resolved?.canonicalKey).toBe("github.com/otherhours/aide");
+        expect(resolved?.canonicalKey).toBe("github.com/otherhours/diffy");
 
         stalled = true;
         const exit = yield* Effect.exit(resolver.resolve(cwd, { refresh: true }));

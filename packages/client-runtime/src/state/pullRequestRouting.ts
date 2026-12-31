@@ -1,6 +1,6 @@
 import { msg } from "gt-i18n";
 import { translatableMessage } from "../errors/translatable.ts";
-import { ProjectId, type EnvironmentId } from "@aide/contracts/baseSchemas";
+import { ProjectId, type EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   PullRequestRef,
   PullRequestInvalidateInput,
@@ -8,8 +8,8 @@ import {
   PullRequestUnavailableError,
   type PullRequestRoutingResult,
   type PullRequestRoutingIdentityResult,
-} from "@aide/contracts/pullRequest";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/contracts/pullRequest";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import * as Effect from "effect/Effect";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";

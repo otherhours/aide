@@ -64,8 +64,8 @@ export const ActorOther = Schema.Struct({
 })
 export interface ActorOther extends Schema.Struct.Type<typeof ActorOther.fields> {}
 
-/** `query AideExpoViewer` */
-export const AideExpoViewer = GraphQL.query("AideExpoViewer", {
+/** `query DiffyExpoViewer` */
+export const DiffyExpoViewer = GraphQL.query("DiffyExpoViewer", {
   document: {
     variables: [],
     selections: [
@@ -86,9 +86,9 @@ export const AideExpoViewer = GraphQL.query("AideExpoViewer", {
     ]))
   })
 })
-export declare namespace AideExpoViewer {
-  export type Variables = typeof AideExpoViewer.variables.Type
-  export type Result = typeof AideExpoViewer.result.Type
+export declare namespace DiffyExpoViewer {
+  export type Variables = typeof DiffyExpoViewer.variables.Type
+  export type Result = typeof DiffyExpoViewer.result.Type
 }
 
 export const CreateDeviceRunSessionDeviceRunSession = Schema.Struct({
@@ -96,14 +96,14 @@ export const CreateDeviceRunSessionDeviceRunSession = Schema.Struct({
 })
 export interface CreateDeviceRunSessionDeviceRunSession extends Schema.Struct.Type<typeof CreateDeviceRunSessionDeviceRunSession.fields> {}
 
-export const AideCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
+export const DiffyCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
   /** Create a device run session */
   createDeviceRunSession: CreateDeviceRunSessionDeviceRunSession
 })
-export interface AideCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof AideCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
+export interface DiffyCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof DiffyCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
 
-/** `mutation AideCreateEasSimulatorSession` */
-export const AideCreateEasSimulatorSession = GraphQL.mutation("AideCreateEasSimulatorSession", {
+/** `mutation DiffyCreateEasSimulatorSession` */
+export const DiffyCreateEasSimulatorSession = GraphQL.mutation("DiffyCreateEasSimulatorSession", {
   document: {
     variables: [
       { name: "input", body: "CreateDeviceRunSessionInput!" }
@@ -118,12 +118,12 @@ export const AideCreateEasSimulatorSession = GraphQL.mutation("AideCreateEasSimu
   },
   result: Schema.Struct({
     /** Mutations that create, stop, update, and delete device run sessions */
-    deviceRunSession: AideCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
+    deviceRunSession: DiffyCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
   })
 })
-export declare namespace AideCreateEasSimulatorSession {
-  export type Variables = typeof AideCreateEasSimulatorSession.variables.Type
-  export type Result = typeof AideCreateEasSimulatorSession.result.Type
+export declare namespace DiffyCreateEasSimulatorSession {
+  export type Variables = typeof DiffyCreateEasSimulatorSession.variables.Type
+  export type Result = typeof DiffyCreateEasSimulatorSession.result.Type
 }
 
 export const AgentDeviceRunSessionRemoteConfig = Schema.Struct({
@@ -157,8 +157,8 @@ export const DeviceRunSessionQuery = Schema.Struct({
 })
 export interface DeviceRunSessionQuery extends Schema.Struct.Type<typeof DeviceRunSessionQuery.fields> {}
 
-/** `query AideEasSimulatorSession` */
-export const AideEasSimulatorSession = GraphQL.query("AideEasSimulatorSession", {
+/** `query DiffyEasSimulatorSession` */
+export const DiffyEasSimulatorSession = GraphQL.query("DiffyEasSimulatorSession", {
   document: {
     variables: [
       { name: "id", body: "ID!" }
@@ -175,9 +175,9 @@ export const AideEasSimulatorSession = GraphQL.query("AideEasSimulatorSession", 
     deviceRunSessions: DeviceRunSessionQuery
   })
 })
-export declare namespace AideEasSimulatorSession {
-  export type Variables = typeof AideEasSimulatorSession.variables.Type
-  export type Result = typeof AideEasSimulatorSession.result.Type
+export declare namespace DiffyEasSimulatorSession {
+  export type Variables = typeof DiffyEasSimulatorSession.variables.Type
+  export type Result = typeof DiffyEasSimulatorSession.result.Type
 }
 
 export const NodeDeviceRunSession = Schema.Struct({
@@ -213,8 +213,8 @@ export const AppQuery = Schema.Struct({
 })
 export interface AppQuery extends Schema.Struct.Type<typeof AppQuery.fields> {}
 
-/** `query AideActiveEasSimulatorSessions` */
-export const AideActiveEasSimulatorSessions = GraphQL.query("AideActiveEasSimulatorSessions", {
+/** `query DiffyActiveEasSimulatorSessions` */
+export const DiffyActiveEasSimulatorSessions = GraphQL.query("DiffyActiveEasSimulatorSessions", {
   document: {
     variables: [
       { name: "appId", body: "String!" },
@@ -233,9 +233,9 @@ export const AideActiveEasSimulatorSessions = GraphQL.query("AideActiveEasSimula
     app: AppQuery
   })
 })
-export declare namespace AideActiveEasSimulatorSessions {
-  export type Variables = typeof AideActiveEasSimulatorSessions.variables.Type
-  export type Result = typeof AideActiveEasSimulatorSessions.result.Type
+export declare namespace DiffyActiveEasSimulatorSessions {
+  export type Variables = typeof DiffyActiveEasSimulatorSessions.variables.Type
+  export type Result = typeof DiffyActiveEasSimulatorSessions.result.Type
 }
 
 export const EnsureDeviceRunSessionStoppedDeviceRunSession = Schema.Struct({
@@ -244,7 +244,7 @@ export const EnsureDeviceRunSessionStoppedDeviceRunSession = Schema.Struct({
 })
 export interface EnsureDeviceRunSessionStoppedDeviceRunSession extends Schema.Struct.Type<typeof EnsureDeviceRunSessionStoppedDeviceRunSession.fields> {}
 
-export const AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
+export const DiffyStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
   /**
    * Ensure a device run session is stopped. Idempotent: if the session has already
    * finished, the existing session is returned unchanged (an ERRORED session stays
@@ -252,10 +252,10 @@ export const AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
    */
   ensureDeviceRunSessionStopped: EnsureDeviceRunSessionStoppedDeviceRunSession
 })
-export interface AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
+export interface DiffyStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof DiffyStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
 
-/** `mutation AideStopEasSimulatorSession` */
-export const AideStopEasSimulatorSession = GraphQL.mutation("AideStopEasSimulatorSession", {
+/** `mutation DiffyStopEasSimulatorSession` */
+export const DiffyStopEasSimulatorSession = GraphQL.mutation("DiffyStopEasSimulatorSession", {
   document: {
     variables: [
       { name: "id", body: "ID!" }
@@ -270,13 +270,13 @@ export const AideStopEasSimulatorSession = GraphQL.mutation("AideStopEasSimulato
   },
   result: Schema.Struct({
     /** Mutations that create, stop, update, and delete device run sessions */
-    deviceRunSession: AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
+    deviceRunSession: DiffyStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
   })
 })
-export declare namespace AideStopEasSimulatorSession {
-  export type Variables = typeof AideStopEasSimulatorSession.variables.Type
-  export type Result = typeof AideStopEasSimulatorSession.result.Type
+export declare namespace DiffyStopEasSimulatorSession {
+  export type Variables = typeof DiffyStopEasSimulatorSession.variables.Type
+  export type Result = typeof DiffyStopEasSimulatorSession.result.Type
 }
 
 /** Every operation in ExpoApi.graphql. */
-export const ExpoApiGraphQLGroup = GraphQLGroup.make(AideExpoViewer, AideCreateEasSimulatorSession, AideEasSimulatorSession, AideActiveEasSimulatorSessions, AideStopEasSimulatorSession)
+export const ExpoApiGraphQLGroup = GraphQLGroup.make(DiffyExpoViewer, DiffyCreateEasSimulatorSession, DiffyEasSimulatorSession, DiffyActiveEasSimulatorSessions, DiffyStopEasSimulatorSession)

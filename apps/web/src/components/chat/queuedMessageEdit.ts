@@ -1,10 +1,10 @@
-import { resolveQueuedEditExit } from "@aide/client-runtime/queued-run-edit";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { resolveQueuedEditExit } from "@diffy/client-runtime/queued-run-edit";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   ChatAttachment,
   ChatFileAttachment,
   ChatImageAttachment,
-} from "@aide/contracts/chatAttachment";
+} from "@diffy/contracts/chatAttachment";
 import type {
   ComposerContextId,
   ComposerContextRecord,
@@ -13,22 +13,22 @@ import type {
   PreviewAnnotationContextRecord,
   ResponseContextRecord,
   ThreadContextRecord,
-} from "@aide/contracts/composerContext";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { collectComposerPromptInlineTokens } from "@aide/client-runtime/composer-editor/mentions";
+} from "@diffy/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@diffy/contracts/ipc";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import { collectComposerPromptInlineTokens } from "@diffy/client-runtime/composer-editor/mentions";
 import {
   collectInlineContextIds,
   formatInlineContextReference,
   producerIdFromComposerContextId,
   removeInlineContextReference,
   type ComposerContextReference,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@diffy/client-runtime/composer-editor/inline-context-references";
 import {
   replaceComposerContextReferences,
   toComposerContextId,
-} from "@aide/shared/composerContextReferences";
-import { restoreTrailingTokenSpace } from "@aide/shared/composerInlineTokens";
+} from "@diffy/shared/composerContextReferences";
+import { restoreTrailingTokenSpace } from "@diffy/shared/composerInlineTokens";
 import * as Equal from "effect/Equal";
 import {
   composerDraftHasUserContent,

@@ -128,7 +128,7 @@ describe("observability", () => {
         const span = yield* Effect.makeSpan(name).pipe(
           Effect.provideService(Tracer.Tracer, tracer),
         );
-        if (name === "routine") span.attribute("aide.trace.routine", true);
+        if (name === "routine") span.attribute("diffy.trace.routine", true);
         else if (name !== "other") span.attribute("db.system.name", "sqlite");
         if (name === "logged") span.event("diagnostic", span.status.startTime);
         span.end(
@@ -176,7 +176,7 @@ describe("observability", () => {
           const fs = yield* FileSystem.FileSystem;
           const path = yield* Path.Path;
           const directory = yield* fs.makeTempDirectoryScoped({
-            prefix: "aide-trace-backpressure-",
+            prefix: "diffy-trace-backpressure-",
           });
           const tracePath = path.join(directory, "trace.ndjson");
           const started = yield* Deferred.make<void>();
@@ -225,7 +225,7 @@ describe("observability", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-trace-sink-" });
+        const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-trace-sink-" });
         const tracePath = path.join(tempDir, "exit.trace.ndjson");
         const sink = yield* makeTraceSink({
           filePath: tracePath,
@@ -250,7 +250,7 @@ describe("observability", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-trace-sink-" });
+        const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-trace-sink-" });
         const tracePath = path.join(tempDir, "shared.trace.ndjson");
         const maxBytes = 1_024;
 
@@ -281,7 +281,7 @@ describe("observability", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-trace-sink-" });
+        const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-trace-sink-" });
         const tracePath = path.join(tempDir, "shared.trace.ndjson");
         const sink = yield* makeTraceSink({
           filePath: tracePath,
@@ -346,7 +346,7 @@ describe("observability", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-local-tracer-" });
+        const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-local-tracer-" });
         const tracePath = path.join(tempDir, "shared.trace.ndjson");
 
         yield* Effect.scoped(
@@ -406,8 +406,8 @@ describe("OtlpHeadersFromString", () => {
   it.each([
     {
       name: "decodes percent-encoded values",
-      input: "authorization=Basic%20abc%3D%3D,x-tenant=aide",
-      expected: { authorization: "Basic abc==", "x-tenant": "aide" },
+      input: "authorization=Basic%20abc%3D%3D,x-tenant=diffy",
+      expected: { authorization: "Basic abc==", "x-tenant": "diffy" },
     },
     {
       name: "keeps literal equals signs inside a value",

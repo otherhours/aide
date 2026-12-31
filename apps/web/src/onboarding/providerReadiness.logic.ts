@@ -1,7 +1,7 @@
-import { isProviderCheckPending } from "@aide/client-runtime/state/provider-instance-display";
-import type { ExecutionEnvironmentPlatformOs } from "@aide/contracts/environment";
-import type { ServerProvider } from "@aide/contracts/server";
-import { ClaudeSettings, CodexSettings, type ServerSettings } from "@aide/contracts/settings";
+import { isProviderCheckPending } from "@diffy/client-runtime/state/provider-instance-display";
+import type { ExecutionEnvironmentPlatformOs } from "@diffy/contracts/environment";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { ClaudeSettings, CodexSettings, type ServerSettings } from "@diffy/contracts/settings";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

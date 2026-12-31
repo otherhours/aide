@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const LABEL = "Setup guide";
 const URL = "https://example.com/setup";
@@ -10,10 +10,10 @@ const PREFIX = "See the ";
 test(
   "A hyperlink pasted into the composer keeps its destination",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Rich text paste", messages: ["first"] });
-    await aide.open(thread);
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Rich text paste", messages: ["first"] });
+    await diffy.open(thread);
     await screen.getByRole("textbox").tap();
 
     await browser.evaluate(

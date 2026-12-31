@@ -1,6 +1,6 @@
-import { Persistence } from "@aide/client-runtime/platform";
-import { EnvironmentQueryStore } from "@aide/client-runtime/state/query-persistence";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { Persistence } from "@diffy/client-runtime/platform";
+import { EnvironmentQueryStore } from "@diffy/client-runtime/state/query-persistence";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

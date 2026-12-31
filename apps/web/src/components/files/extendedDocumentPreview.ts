@@ -1,6 +1,6 @@
-import { scriptNumber } from "@aide/shared/scriptNumber";
+import { scriptNumber } from "@diffy/shared/scriptNumber";
 import * as Function from "effect/Function";
-import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@aide/shared/imageDimensions";
+import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@diffy/shared/imageDimensions";
 import {
   RTF_CHARACTERS,
   RTF_LIST_BULLETS,
@@ -16,10 +16,10 @@ import {
   type RtfCharacterStyle,
   type RtfDecoder,
   type RtfParagraph,
-} from "@aide/shared/rtf";
-import { rtfFormFieldChoices } from "@aide/shared/rtfFormField";
-import { notebookOutputGroups } from "@aide/shared/notebookOutput";
-import { terminalOutputPlainText } from "@aide/shared/terminalOutput";
+} from "@diffy/shared/rtf";
+import { rtfFormFieldChoices } from "@diffy/shared/rtfFormField";
+import { notebookOutputGroups } from "@diffy/shared/notebookOutput";
+import { terminalOutputPlainText } from "@diffy/shared/terminalOutput";
 import { decodeHTMLAttribute } from "entities";
 import type JSZip from "jszip";
 
@@ -33,8 +33,8 @@ import {
   notebookImage,
   notebookJsonText,
   notebookRecord as record,
-} from "@aide/client-runtime/notebook-images";
-import { isSignedNumberDisplay } from "@aide/client-runtime/signed-number";
+} from "@diffy/client-runtime/notebook-images";
+import { isSignedNumberDisplay } from "@diffy/client-runtime/signed-number";
 import {
   archivePath,
   escape,

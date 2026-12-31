@@ -4,14 +4,14 @@ import {
   scopeProject,
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@aide/client-runtime/state/shell";
+} from "@diffy/client-runtime/state/shell";
 import {
   type ArchivedSnapshotEntry,
   createArchivedThreadSnapshotsAtomFamily,
   makeArchivedThreadsEnvironmentKey,
-} from "@aide/client-runtime/state/threads";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/state/threads";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@diffy/contracts/environment";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { orchestrationEnvironment } from "../state/orchestration";

@@ -1,26 +1,26 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const FILE = "handoff.txt";
 
 test(
   "A bare citation leaves the file unresolved when other projects contain several matches",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("planning");
-    await aide.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
-    await aide.project("support", {
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("planning");
+    await diffy.project("reports", { "notes/HANDOFF.txt": "Report handoff" });
+    await diffy.project("support", {
       "current/Handoff.txt": "Current support handoff",
       "archive/HANDOFF.txt": "Archived support handoff",
     });
-    const thread = await aide.thread({
+    const thread = await diffy.thread({
       project,
       title: "Find the handoff",
       messages: [`See :codex-file-citation{path="${FILE}" line_range_start="1"}`],
     });
 
-    await aide.open(thread);
+    await diffy.open(thread);
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^handoff\.txt/).tap();
 

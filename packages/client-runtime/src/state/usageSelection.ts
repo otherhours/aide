@@ -1,13 +1,13 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   USAGE_CONTRACT_VERSION,
   type UsageAccessRequest,
   type UsageBucket,
   type UsageProviderKind,
   type UsageSummary,
-} from "@aide/contracts/usage";
+} from "@diffy/contracts/usage";
 import { withoutUsageProviders } from "./usage.ts";
-import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@aide/shared/usageMerge";
+import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@diffy/shared/usageMerge";
 
 /** One environment's answer for a usage window, as a usage page lists it. */
 export interface EnvironmentUsageStatus {

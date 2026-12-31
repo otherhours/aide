@@ -1,4 +1,4 @@
-import type { ProjectScript } from "@aide/contracts/project";
+import type { ProjectScript } from "@diffy/contracts/project";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

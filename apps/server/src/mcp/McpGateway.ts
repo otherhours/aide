@@ -1,11 +1,11 @@
-// Agents reach the HTTP MCP servers aide signed in to through aide's own endpoint,
-// /mcp/up/<name>. Provider config holds only that URL and the session's aide bearer; aide adds
+// Agents reach the HTTP MCP servers diffy signed in to through diffy's own endpoint,
+// /mcp/up/<name>. Provider config holds only that URL and the session's diffy bearer; diffy adds
 // the upstream's token on the last hop (McpGatewayHttp).
-import type { McpHttpTransport, ResolvedMcpServer } from "@aide/contracts/agentTools";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerSettings } from "@aide/contracts/settings";
-import type { McpProviderSessionTools } from "@aide/provider-core/server/mcpSession";
+import type { McpHttpTransport, ResolvedMcpServer } from "@diffy/contracts/agentTools";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerSettings } from "@diffy/contracts/settings";
+import type { McpProviderSessionTools } from "@diffy/provider-core/server/mcpSession";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -38,7 +38,7 @@ interface ThreadBinding {
   readonly routed: ReadonlySet<string>;
   /** Upstream MCP session ids each routed server issued to this credential. */
   readonly sessions: Map<string, Set<string>>;
-  /** Routed servers aide holds no usable grant for, as the relay last found. */
+  /** Routed servers diffy holds no usable grant for, as the relay last found. */
   readonly signInRequired: Set<string>;
   /** Done once the binding is replaced or revoked; open relays end with it. */
   readonly revoked: Deferred.Deferred<void>;
@@ -49,7 +49,7 @@ export interface McpGatewayRouteInput {
   readonly providerInstanceId: ProviderInstanceId;
   readonly threadId: ThreadId;
   readonly credentialId: string;
-  /** aide's own MCP endpoint, `…/mcp`, as the session reaches it. */
+  /** diffy's own MCP endpoint, `…/mcp`, as the session reaches it. */
   readonly endpoint: string;
   readonly authorizationHeader: string;
   readonly tools: McpProviderSessionTools;
@@ -63,7 +63,7 @@ export interface McpGatewayRoute {
   readonly active: Effect.Effect<boolean>;
   readonly ownsSession: (sessionId: string) => boolean;
   readonly claimSession: (sessionId: string) => void;
-  /** Records whether the upstream needs aide to sign it in again. */
+  /** Records whether the upstream needs diffy to sign it in again. */
   readonly setSignInRequired: (required: boolean) => void;
   readonly dropSession: (sessionId: string) => void;
 }
@@ -72,7 +72,7 @@ export class McpGateway extends Context.Service<
   McpGateway,
   {
     /**
-     * Records the thread's upstreams and returns its tools with every server aide holds a sign-in
+     * Records the thread's upstreams and returns its tools with every server diffy holds a sign-in
      * for pointed at the gateway. Off, or for another provider, the tools come back unchanged.
      */
     readonly route: (input: McpGatewayRouteInput) => Effect.Effect<McpProviderSessionTools>;
@@ -81,7 +81,7 @@ export class McpGateway extends Context.Service<
       threadId: ThreadId,
       credentialId: string,
     ) => Effect.Effect<StdioRoutes | undefined>;
-    /** A server aide itself signs in to for this thread's gateway sessions on this provider. */
+    /** A server diffy itself signs in to for this thread's gateway sessions on this provider. */
     readonly signInTarget: (
       threadId: ThreadId,
       providerInstanceId: ProviderInstanceId,
@@ -92,7 +92,7 @@ export class McpGateway extends Context.Service<
       scope: McpThreadInvocationScope,
       name: string,
     ) => Effect.Effect<McpGatewayRoute | undefined>;
-    /** Whether the thread's routed server waits on a aide sign-in. */
+    /** Whether the thread's routed server waits on a diffy sign-in. */
     readonly signInRequired: (threadId: ThreadId, name: string) => Effect.Effect<boolean>;
     /** Whether the thread's current route sends this server through the gateway. */
     readonly routes: (threadId: ThreadId, name: string) => Effect.Effect<boolean>;
@@ -102,12 +102,12 @@ export class McpGateway extends Context.Service<
     readonly policyChanged: (
       settings: ServerSettings,
     ) => Effect.Effect<void, never, ProjectionStore.ProjectionStoreV2>;
-    /** Ends open relays to one server, such as after aide signs out of it; others keep running. */
+    /** Ends open relays to one server, such as after diffy signs out of it; others keep running. */
     readonly serverChanged: (name: string) => Effect.Effect<void>;
-    /** Threads whose current route offers this server, routed through aide or not yet. */
+    /** Threads whose current route offers this server, routed through diffy or not yet. */
     readonly threadsOffering: (name: string) => Effect.Effect<ReadonlyArray<ThreadId>>;
   }
->()("aide/mcp/McpGateway") {}
+>()("diffy/mcp/McpGateway") {}
 
 const asUpstream = (server: ResolvedMcpServer): McpGatewayUpstream | undefined =>
   server.transport.type === "http" && parseCredentialDestination(server.transport.url) !== undefined
@@ -116,7 +116,7 @@ const asUpstream = (server: ResolvedMcpServer): McpGatewayUpstream | undefined =
 
 /**
  * With the gateway on, every server the provider keeps for itself still loses a client secret
- * from settings: aide alone decides where that may be sent, whatever the address or sign-in state.
+ * from settings: diffy alone decides where that may be sent, whatever the address or sign-in state.
  */
 const withoutConfiguredSecret = (server: ResolvedMcpServer): ResolvedMcpServer => {
   if (server.transport.type !== "http" || server.transport.oauth?.clientSecret === undefined) {

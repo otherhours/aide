@@ -1,5 +1,5 @@
-import { listensOnLoopback } from "@aide/shared/hostClassification";
-import * as NetService from "@aide/shared/Net";
+import { listensOnLoopback } from "@diffy/shared/hostClassification";
+import * as NetService from "@diffy/shared/Net";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -65,7 +65,7 @@ export const make = Effect.gen(function* () {
     }
     return yield* new CliError.UserError({
       cause:
-        "Windows is already using every port aide tried. Pass --port or set AIDE_PORT to a port Windows is not using.",
+        "Windows is already using every port diffy tried. Pass --port or set DIFFY_PORT to a port Windows is not using.",
     });
   });
 });

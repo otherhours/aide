@@ -1,21 +1,21 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentProject } from "@aide/client-runtime/state/models";
-import { createEnvironmentProjectAtoms } from "@aide/client-runtime/state/projects";
-import { createProjectEnvironmentAtoms } from "@aide/client-runtime/state/projects";
-import { createEnvironmentRpcQueryAtomFamily } from "@aide/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/models";
+import { createEnvironmentProjectAtoms } from "@diffy/client-runtime/state/projects";
+import { createProjectEnvironmentAtoms } from "@diffy/client-runtime/state/projects";
+import { createEnvironmentRpcQueryAtomFamily } from "@diffy/client-runtime/state/runtime";
 import {
   buildProjectGroups,
   memberIconFallbacks,
   sameProjects,
   type ProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@diffy/client-runtime/state/project-grouping";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell, environmentSnapshotAtom, expectsPrimaryEnvironment } from "./shell";
-import { parseScopedProjectKey } from "@aide/client-runtime/environment";
-import { AVAILABLE_CONNECTION_STATE } from "@aide/client-runtime/connection";
+import { parseScopedProjectKey } from "@diffy/client-runtime/environment";
+import { AVAILABLE_CONNECTION_STATE } from "@diffy/client-runtime/connection";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

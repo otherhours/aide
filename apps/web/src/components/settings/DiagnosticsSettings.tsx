@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { isStaleProcessSignalMessage } from "@aide/client-runtime/process-signal";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { isStaleProcessSignalMessage } from "@diffy/client-runtime/process-signal";
 
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { resolveUsageAccess } from "@aide/client-runtime/state/usage-access";
+import { resolveUsageAccess } from "@diffy/client-runtime/state/usage-access";
 import { environmentSession } from "../../state/session";
-import { AuthOrchestrationOperateScope, AuthEnvironmentMaintainScope } from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, AuthEnvironmentMaintainScope } from "@diffy/contracts/auth";
 import type {
   ServerProcessDiagnosticsEntry,
   ServerProcessResourceHistorySummary,
   ServerProcessSignal,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
@@ -23,7 +23,7 @@ import {
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { useRef, useState, type ReactNode } from "react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useFormattingLocale } from "../../i18n/I18nProvider";
@@ -937,7 +937,7 @@ function DiagnosticsSettingsBody() {
         toastManager.add({
           type: "info",
           title: gt`Process already exited`,
-          description: gt`The process is not a child of the aide Server. It might already have exited.`,
+          description: gt`The process is not a child of the diffy Server. It might already have exited.`,
         });
         return;
       }
@@ -1068,7 +1068,7 @@ function DiagnosticsSettingsBody() {
           <StatBlock
             label={gt`CPU Time`}
             value={resourceData ? formatCpuTime(resourceData.totalCpuSecondsApprox, m) : "..."}
-            tooltip={gt`Approximate active CPU time for the aide server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.`}
+            tooltip={gt`Approximate active CPU time for the diffy server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.`}
           />
           <StatBlock
             label={gt`Samples`}

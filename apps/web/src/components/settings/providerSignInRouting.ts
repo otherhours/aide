@@ -1,6 +1,6 @@
-import type { PreparedConnection } from "@aide/client-runtime/connection";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isLoopbackHost } from "@aide/shared/preview";
+import type { PreparedConnection } from "@diffy/client-runtime/connection";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { isLoopbackHost } from "@diffy/shared/preview";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { environmentPresentations } from "../../state/presentation";

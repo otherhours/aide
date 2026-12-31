@@ -1,6 +1,6 @@
-import type { RuntimeSubagent } from "@aide/client-runtime/state/subagentRuntime";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { RuntimeSubagent } from "@diffy/client-runtime/state/subagentRuntime";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { useState } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { commands, page, userEvent } from "vite-plus/test/browser";

@@ -8,10 +8,10 @@ import {
   EnvironmentThemeFile,
   EnvironmentThemeId,
   environmentThemeFileHasColors,
-} from "@aide/contracts/server";
-import { fromJsonStringPretty, fromLenientJson } from "@aide/shared/schemaJson";
-import { themeCssLoadsRemoteFiles } from "@aide/shared/themeCss";
-import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@aide/shared/themePalettes";
+} from "@diffy/contracts/server";
+import { fromJsonStringPretty, fromLenientJson } from "@diffy/shared/schemaJson";
+import { themeCssLoadsRemoteFiles } from "@diffy/shared/themeCss";
+import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@diffy/shared/themePalettes";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -26,9 +26,9 @@ import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 import { lock } from "proper-lockfile";
 
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import { resolveSymlinkTarget } from "@aide/shared/symlink";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
+import { resolveSymlinkTarget } from "@diffy/shared/symlink";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as ServerConfig from "../config.ts";
 import {
   acquireThemePublishLock,
@@ -102,7 +102,7 @@ export class ThemeFileInvalidError extends Schema.TaggedError<ThemeFileInvalidEr
   { filePath: Schema.String, cause: Schema.Defect() },
 ) {
   override get message(): string {
-    return `${this.filePath} is not a valid theme file. Use a theme exported from aide, or a seeded file with name, appearance, canvas, and accent.`;
+    return `${this.filePath} is not a valid theme file. Use a theme exported from diffy, or a seeded file with name, appearance, canvas, and accent.`;
   }
 }
 
@@ -192,7 +192,7 @@ export class ThemeTargetMissingError extends Schema.TaggedError<ThemeTargetMissi
   }
 }
 
-const envAideHome = Config.String("AIDE_HOME").pipe(Config.option);
+const envDiffyHome = Config.String("DIFFY_HOME").pipe(Config.option);
 const DEV_STATE_PLACEHOLDER_URL = new URL("http://localhost");
 
 const hasLiveServer = (statePath: string) =>
@@ -202,14 +202,14 @@ const hasLiveServer = (statePath: string) =>
   );
 
 export const resolveSettingsPaths = Effect.fn(function* (explicitBaseDir: Option.Option<string>) {
-  const envHome = Option.filter(yield* envAideHome, (value) => value.trim().length > 0);
+  const envHome = Option.filter(yield* envDiffyHome, (value) => value.trim().length > 0);
   const configuredBaseDir = Option.orElse(explicitBaseDir, () => envHome);
   const baseDir = yield* resolveBaseDir(Option.getOrUndefined(configuredBaseDir));
   const userdataPaths = yield* ServerConfig.deriveServerPaths(baseDir, undefined, {
     baseDirIsExplicit: Option.isSome(configuredBaseDir),
   });
   // A dev server with an implicit home keeps its state in `dev`; follow it unless a
-  // `userdata` server is running too, the same order `aide pair` checks.
+  // `userdata` server is running too, the same order `diffy pair` checks.
   let derivedPaths = userdataPaths;
   if (
     Option.isNone(configuredBaseDir) &&

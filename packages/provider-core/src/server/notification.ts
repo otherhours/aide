@@ -1,5 +1,5 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import { graphemePrefix } from "@diffy/shared/graphemes";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2ConversationMessage,
   OrchestrationV2Notification,
@@ -7,7 +7,7 @@ import type {
   OrchestrationV2Subagent,
   OrchestrationV2ThreadReference,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 
 type NotificationOutcome = OrchestrationV2Notification["outcome"];
 

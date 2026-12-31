@@ -1,12 +1,12 @@
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
 import {
   isCompactionCommandMessage,
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
-} from "@aide/contracts/orchestrationV2";
-import { assistantCitationsToPlainText } from "@aide/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@aide/shared/composerContextReferences";
-import { voiceMessageDuration } from "@aide/shared/speech";
+} from "@diffy/contracts/orchestrationV2";
+import { assistantCitationsToPlainText } from "@diffy/shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@diffy/shared/composerContextReferences";
+import { voiceMessageDuration } from "@diffy/shared/speech";
 
 export type ThreadTitleMessage = {
   readonly role: "user" | "assistant" | "system" | "reasoning";

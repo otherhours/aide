@@ -1,10 +1,10 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ClaudeSettings } from "@aide/contracts/settings";
-import { DEFAULT_SPEECH_POST_PROCESSING_PROMPT } from "@aide/contracts/speech";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { createModelSelection } from "@aide/shared/model";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { ClaudeSettings } from "@diffy/contracts/settings";
+import { DEFAULT_SPEECH_POST_PROCESSING_PROMPT } from "@diffy/contracts/speech";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { createModelSelection } from "@diffy/shared/model";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -19,14 +19,14 @@ import {
   SYNTHETIC_CLAUDE_STANDARD_MODEL,
 } from "../provider/ClaudeModelCatalog.testFixtures.ts";
 import * as TextGeneration from "./TextGeneration.ts";
-import { sanitizeThreadTitle } from "@aide/provider-core/server/textGenerationUtils";
+import { sanitizeThreadTitle } from "@diffy/provider-core/server/textGenerationUtils";
 import { makeClaudeTextGeneration } from "./ClaudeTextGeneration.ts";
 import { buildTranscriptionPostProcessingPrompt } from "./TranscriptionPostProcessing.ts";
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@diffy/provider-testing/fakeCli";
 const decodeClaudeSettings = Schema.decodeSync(ClaudeSettings);
 
 const layerClaudeTextGenerationTest = ServerConfig.ServerConfig.layerTest(process.cwd(), {
-  prefix: "aide-claude-text-generation-test-",
+  prefix: "diffy-claude-text-generation-test-",
 }).pipe(Layer.provideMerge(NodeServices.layer));
 
 // The stub behaviour lives in Node so the same implementation runs on Windows,
@@ -73,28 +73,28 @@ function withFakeClaudeEnv<A, E, R>(
 ) {
   return Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-claude-text-" });
+    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-claude-text-" });
     const binDir = yield* makeFakeClaudeBinary(tempDir);
     const pathDelimiter = (yield* HostProcess.isWindows) ? ";" : ":";
     const hostEnv = yield* HostProcess.Environment;
     const fakeClaudeEnv: Record<string, string | undefined> = {
-      AIDE_FAKE_CLAUDE_OUTPUT: input.output,
-      AIDE_FAKE_CLAUDE_EXIT_CODE: input.exitCode === undefined ? undefined : String(input.exitCode),
-      AIDE_FAKE_CLAUDE_STDERR: input.stderr,
-      AIDE_FAKE_CLAUDE_EXPECTED_TOOLS: input.expectedTools,
-      AIDE_FAKE_CLAUDE_ARGS_MUST_CONTAIN: input.argsMustContain,
-      AIDE_FAKE_CLAUDE_ARGS_MUST_NOT_CONTAIN: input.argsMustNotContain,
-      AIDE_FAKE_CLAUDE_STDIN_MUST_CONTAIN: input.stdinMustContain,
-      AIDE_FAKE_CLAUDE_STDIN_MUST_NOT_CONTAIN: input.stdinMustNotContain,
-      AIDE_FAKE_CLAUDE_IMAGE_REJECTION: input.imageRejection,
-      AIDE_FAKE_CLAUDE_IMAGE_ATTEMPT_LOG: input.imageAttemptLog,
-      AIDE_FAKE_CLAUDE_CWD_MUST_NOT_BE: input.cwdMustNotBe,
-      AIDE_FAKE_CLAUDE_SETTINGS_LOG: input.settingsLog,
-      AIDE_FAKE_CLAUDE_CONFIG_DIR_MUST_BE: input.configDirMustBe,
+      DIFFY_FAKE_CLAUDE_OUTPUT: input.output,
+      DIFFY_FAKE_CLAUDE_EXIT_CODE: input.exitCode === undefined ? undefined : String(input.exitCode),
+      DIFFY_FAKE_CLAUDE_STDERR: input.stderr,
+      DIFFY_FAKE_CLAUDE_EXPECTED_TOOLS: input.expectedTools,
+      DIFFY_FAKE_CLAUDE_ARGS_MUST_CONTAIN: input.argsMustContain,
+      DIFFY_FAKE_CLAUDE_ARGS_MUST_NOT_CONTAIN: input.argsMustNotContain,
+      DIFFY_FAKE_CLAUDE_STDIN_MUST_CONTAIN: input.stdinMustContain,
+      DIFFY_FAKE_CLAUDE_STDIN_MUST_NOT_CONTAIN: input.stdinMustNotContain,
+      DIFFY_FAKE_CLAUDE_IMAGE_REJECTION: input.imageRejection,
+      DIFFY_FAKE_CLAUDE_IMAGE_ATTEMPT_LOG: input.imageAttemptLog,
+      DIFFY_FAKE_CLAUDE_CWD_MUST_NOT_BE: input.cwdMustNotBe,
+      DIFFY_FAKE_CLAUDE_SETTINGS_LOG: input.settingsLog,
+      DIFFY_FAKE_CLAUDE_CONFIG_DIR_MUST_BE: input.configDirMustBe,
     };
     const environment: NodeJS.ProcessEnv = {
       ...Object.fromEntries(
-        Object.entries(hostEnv).filter(([name]) => !name.startsWith("AIDE_FAKE_CLAUDE_")),
+        Object.entries(hostEnv).filter(([name]) => !name.startsWith("DIFFY_FAKE_CLAUDE_")),
       ),
       ...Object.fromEntries(
         Object.entries(fakeClaudeEnv).filter(([, value]) => value !== undefined),
@@ -130,7 +130,7 @@ it.layer(layerClaudeTextGenerationTest)("ClaudeTextGeneration", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-claude-guide-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-claude-guide-" });
       const home = path.join(root, "home");
       yield* fs.makeDirectory(home);
       yield* fs.writeFileString(
@@ -240,7 +240,7 @@ it.layer(layerClaudeTextGenerationTest)("ClaudeTextGeneration", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const logDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-claude-image-log-" });
+      const logDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-claude-image-log-" });
       const imageAttemptLog = path.join(logDir, "image-attempts.log");
       return yield* withFakeClaudeEnv(
         {

@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { useRouter } from "@tanstack/react-router";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { ScopedProjectRef } from "@diffy/contracts/environment";
 import { useMessages, msg } from "gt-react";
 
 import { DraftId, useComposerDraftStore } from "../composerDraftStore";

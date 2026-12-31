@@ -1,4 +1,4 @@
-import { isProviderSendTurnSupportedImageMimeType } from "@aide/contracts/chatAttachment";
+import { isProviderSendTurnSupportedImageMimeType } from "@diffy/contracts/chatAttachment";
 import {
   GUEST_ATTACHMENT_ROUTE,
   GUEST_COMMAND_OUTPUT_ROUTE,
@@ -14,13 +14,13 @@ import {
   GuestRedeemRequest,
   GuestSubmitRequest,
   guestSessionCookieName,
-} from "@aide/contracts/guestShare";
-import { GuestStreamEvent } from "@aide/contracts/guestStream";
+} from "@diffy/contracts/guestShare";
+import { GuestStreamEvent } from "@diffy/contracts/guestStream";
 import {
   OrchestrationV2CommandOutputFrame,
   OrchestrationV2GetTurnItemResult,
   OrchestrationV2ThreadHistoryPage,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as ByteSize from "effect/ByteSize";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -32,7 +32,7 @@ import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as Multipart from "effect/http/Multipart";
 import * as HttpIncomingMessage from "effect/http/HttpIncomingMessage";
 
-import { htmlRenderFileName } from "@aide/shared/htmlRender";
+import { htmlRenderFileName } from "@diffy/shared/htmlRender";
 
 import { eventStreamResponse } from "../eventStreamResponse.ts";
 import { assetFileResponse, downloadContentDisposition } from "../http.ts";

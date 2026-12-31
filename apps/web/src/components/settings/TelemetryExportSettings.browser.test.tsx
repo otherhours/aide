@@ -1,6 +1,6 @@
 import { render } from "../../../test/render";
-import type { ServerObservability } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import type { ServerObservability } from "@diffy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
 import { setLocale } from "gt-react";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";

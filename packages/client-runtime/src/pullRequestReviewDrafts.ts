@@ -1,7 +1,7 @@
 import {
   type PullRequestReviewCommentDraft,
   PullRequestReviewCommentDraft as CommentSchema,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 import * as Schema from "effect/Schema";
 
 export type PendingReviewComment = PullRequestReviewCommentDraft & {

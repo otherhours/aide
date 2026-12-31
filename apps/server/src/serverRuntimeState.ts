@@ -4,8 +4,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import { formatHostForUrl, isWildcardHost } from "@aide/shared/hostClassification";
+import { writeFileStringAtomically } from "@diffy/shared/atomicWrite";
+import { formatHostForUrl, isWildcardHost } from "@diffy/shared/hostClassification";
 import packageJson from "../package.json" with { type: "json" };
 import type * as ServerConfig from "./config.ts";
 

@@ -34,10 +34,10 @@ interface JsonRpcMessage {
   readonly headers?: ReadonlyArray<unknown>;
 }
 
-const encodedTranscript = process.env.AIDE_ACP_REPLAY_TRANSCRIPT;
-const transcriptPath = process.env.AIDE_ACP_REPLAY_TRANSCRIPT_PATH;
-const statusPath = process.env.AIDE_ACP_REPLAY_STATUS_PATH;
-const replayWorkspace = process.env.AIDE_ACP_REPLAY_WORKSPACE ?? process.cwd();
+const encodedTranscript = process.env.DIFFY_ACP_REPLAY_TRANSCRIPT;
+const transcriptPath = process.env.DIFFY_ACP_REPLAY_TRANSCRIPT_PATH;
+const statusPath = process.env.DIFFY_ACP_REPLAY_STATUS_PATH;
+const replayWorkspace = process.env.DIFFY_ACP_REPLAY_WORKSPACE ?? process.cwd();
 
 if ((encodedTranscript === undefined && transcriptPath === undefined) || statusPath === undefined) {
   process.stderr.write("ACP replay requires transcript and status environment variables.\n");
@@ -243,7 +243,7 @@ function inboundMessage(recorded: LogicalFrame): JsonRpcMessage | undefined {
   }
 }
 
-// aide may kill the agent after its last reply. Record the batch, including trailing
+// diffy may kill the agent after its last reply. Record the batch, including trailing
 // runtime exits, before publishing any frames.
 function flushInbound(): void {
   const messages: Array<JsonRpcMessage> = [];

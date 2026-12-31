@@ -2,7 +2,7 @@ import { expect, it } from "@effect/vitest";
 
 import { parsePiDiscoveredCommands } from "./commands.ts";
 
-it("maps current Pi skill metadata to aide's user and project skill scopes", () => {
+it("maps current Pi skill metadata to diffy's user and project skill scopes", () => {
   expect(
     parsePiDiscoveredCommands({
       commands: [

@@ -1,7 +1,7 @@
 import {
   commandHighlightLanguage,
   withVisibleControlCharacters,
-} from "@aide/client-runtime/work-log/command-label";
+} from "@diffy/client-runtime/work-log/command-label";
 import { msg, useGT, useMessages } from "gt-react";
 import { Suspense, use, useId, useState, type ReactNode } from "react";
 
@@ -15,10 +15,10 @@ import { HighlightedTokens } from "./HighlightedTokens";
 const WORD_CLASS_NAME = "[overflow-wrap:anywhere]";
 
 let embeddedScriptsModule:
-  | Promise<typeof import("@aide/client-runtime/work-log/embedded-scripts")>
+  | Promise<typeof import("@diffy/client-runtime/work-log/embedded-scripts")>
   | undefined;
 function loadEmbeddedScripts() {
-  embeddedScriptsModule ??= import("@aide/client-runtime/work-log/embedded-scripts");
+  embeddedScriptsModule ??= import("@diffy/client-runtime/work-log/embedded-scripts");
   return embeddedScriptsModule;
 }
 

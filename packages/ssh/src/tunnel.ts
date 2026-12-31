@@ -1,24 +1,24 @@
 import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@aide/contracts/desktopBootstrap";
+} from "@diffy/contracts/desktopBootstrap";
 import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentEnsureOptions,
   DesktopSshEnvironmentTarget,
-} from "@aide/contracts/ipc";
-import { waitForHttpReady as waitForHttpReadyShared } from "@aide/shared/httpReadiness";
-import { cliReleaseDownloadBaseUrl } from "@aide/shared/cliRelease";
+} from "@diffy/contracts/ipc";
+import { waitForHttpReady as waitForHttpReadyShared } from "@diffy/shared/httpReadiness";
+import { cliReleaseDownloadBaseUrl } from "@diffy/shared/cliRelease";
 import {
   DATABASE_MIGRATION_PROGRESS_MESSAGE,
   DATABASE_MIGRATIONS_FINISHED_MESSAGE,
   DATABASE_MIGRATIONS_STARTED_MESSAGE,
-} from "@aide/shared/databaseMigrationLog";
-import { redactConfiguredUrl } from "@aide/shared/httpObservability";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import * as NetService from "@aide/shared/Net";
-import { extractJsonObject, fromLenientJson } from "@aide/shared/schemaJson";
-import { satisfiesSemverRange } from "@aide/shared/semver";
+} from "@diffy/shared/databaseMigrationLog";
+import { redactConfiguredUrl } from "@diffy/shared/httpObservability";
+import * as KeyedLock from "@diffy/shared/KeyedLock";
+import * as NetService from "@diffy/shared/Net";
+import { extractJsonObject, fromLenientJson } from "@diffy/shared/schemaJson";
+import { satisfiesSemverRange } from "@diffy/shared/semver";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -119,7 +119,7 @@ const REMOTE_LAUNCH_TIMEOUT_MS =
   REMOTE_MIGRATION_GRACE_MS +
   REMOTE_LAUNCH_BASE_TIMEOUT_MS;
 
-export interface RemoteAideRunnerOptions {
+export interface RemoteDiffyRunnerOptions {
   readonly nodeScriptPath?: string | null;
   readonly nodeEngineRange?: string | null;
   readonly archiveVersion?: string | null;
@@ -127,7 +127,7 @@ export interface RemoteAideRunnerOptions {
 }
 
 export interface SshEnvironmentManagerOptions {
-  readonly resolveCliRunner?: Effect.Effect<RemoteAideRunnerOptions>;
+  readonly resolveCliRunner?: Effect.Effect<RemoteDiffyRunnerOptions>;
   // Identifies this install to the remote across edits of a connection; null when unknown.
   readonly resolveLauncherId?: Effect.Effect<string | null>;
 }
@@ -163,11 +163,11 @@ type SshEnvironmentEffectError =
   | SshPasswordPromptError
   | NetService.NetError;
 
-function isNodeScriptRunner(runner: RemoteAideRunnerOptions | undefined): boolean {
+function isNodeScriptRunner(runner: RemoteDiffyRunnerOptions | undefined): boolean {
   return Boolean(runner?.nodeScriptPath?.trim());
 }
 
-function sshRunnerLogFields(runner: RemoteAideRunnerOptions | undefined) {
+function sshRunnerLogFields(runner: RemoteDiffyRunnerOptions | undefined) {
   if (runner?.nodeScriptPath?.trim()) {
     return { runner: "node-script", nodeScriptPath: runner.nodeScriptPath.trim() };
   }
@@ -404,12 +404,12 @@ const REMOTE_NODE_ENV_SCRIPT = `prepend_path_if_dir() {
 }
 
 remote_node_satisfies_engine() {
-  AIDE_NODE_ENGINE_RANGE=@@AIDE_NODE_ENGINE_RANGE@@
-  if [ -z "$AIDE_NODE_ENGINE_RANGE" ]; then
+  DIFFY_NODE_ENGINE_RANGE=@@DIFFY_NODE_ENGINE_RANGE@@
+  if [ -z "$DIFFY_NODE_ENGINE_RANGE" ]; then
     return 0
   fi
-  node - "$AIDE_NODE_ENGINE_RANGE" <<'NODE'
-@@AIDE_NODE_ENGINE_CHECK_SCRIPT@@
+  node - "$DIFFY_NODE_ENGINE_RANGE" <<'NODE'
+@@DIFFY_NODE_ENGINE_CHECK_SCRIPT@@
 NODE
 }
 
@@ -476,9 +476,9 @@ ensure_remote_node_path() {
   fi
 
   if ! command -v node >/dev/null 2>&1 && [ -d "$NVM_DIR/versions/node" ]; then
-    for AIDE_NODE_BIN in "$NVM_DIR"/versions/node/*/bin; do
-      if [ -x "$AIDE_NODE_BIN/node" ]; then
-        PATH="$AIDE_NODE_BIN:$PATH"
+    for DIFFY_NODE_BIN in "$NVM_DIR"/versions/node/*/bin; do
+      if [ -x "$DIFFY_NODE_BIN/node" ]; then
+        PATH="$DIFFY_NODE_BIN:$PATH"
         export PATH
       fi
     done
@@ -488,7 +488,7 @@ ensure_remote_node_path() {
 }
 `;
 
-const REMOTE_LOCK_SCRIPT = `aide_claim_guard() {
+const REMOTE_LOCK_SCRIPT = `diffy_claim_guard() {
   if command -v flock >/dev/null 2>&1; then
     flock -n 9
   elif command -v perl >/dev/null 2>&1; then
@@ -498,14 +498,14 @@ const REMOTE_LOCK_SCRIPT = `aide_claim_guard() {
       die "Failed to lock $ARGV[0]: $!\\n";
     }' "$1" >&9
   else
-    AIDE_GUARDED=0
+    DIFFY_GUARDED=0
   fi
 }
-AIDE_LOCK_HELD=0
-AIDE_BREAK_HELD=0
-aide_release_lock() {
-  if [ "$AIDE_LOCK_HELD" = 1 ] && [ "$(cat "$1" 2>/dev/null || true)" = "$$" ]; then
-    if [ "$AIDE_GUARDED" = 1 ]; then
+DIFFY_LOCK_HELD=0
+DIFFY_BREAK_HELD=0
+diffy_release_lock() {
+  if [ "$DIFFY_LOCK_HELD" = 1 ] && [ "$(cat "$1" 2>/dev/null || true)" = "$$" ]; then
+    if [ "$DIFFY_GUARDED" = 1 ]; then
       rm -f "$1"
     else
       # A waiter with a different PATH may have flock. Keep it from
@@ -515,151 +515,151 @@ aide_release_lock() {
       rm -f "$1.releasing.$$"
     fi
   fi
-  AIDE_LOCK_HELD=0
-  if [ "$AIDE_BREAK_HELD" = 1 ]; then
+  DIFFY_LOCK_HELD=0
+  if [ "$DIFFY_BREAK_HELD" = 1 ]; then
     rm -f "$1.break"
-    AIDE_BREAK_HELD=0
+    DIFFY_BREAK_HELD=0
   fi
   exec 9>&-
 }
-aide_pid_alive() {
+diffy_pid_alive() {
   case "$1" in "" | 0* | *[!0-9]*) return 1 ;; esac
   kill -0 "$1" 2>/dev/null
 }
-aide_acquire_lock() {
+diffy_acquire_lock() {
   # Keep the guard inode in place. Even if the shell dies mid-release, its
   # rm inherits fd 9 and excludes the next owner until the unlink completes.
   exec 9>>"$1.guard"
-  AIDE_GUARDED=1
-  AIDE_LOCK_WAITED=0
-  AIDE_LOCK_UNOWNED=0
-  AIDE_BREAK_UNOWNED=0
-  AIDE_WRITE_FAILURES=0
+  DIFFY_GUARDED=1
+  DIFFY_LOCK_WAITED=0
+  DIFFY_LOCK_UNOWNED=0
+  DIFFY_BREAK_UNOWNED=0
+  DIFFY_WRITE_FAILURES=0
   while true; do
-    AIDE_RC=0
-    aide_claim_guard "$1" || AIDE_RC=$?
-    if [ "$AIDE_RC" -gt 1 ]; then exit 1; fi
+    DIFFY_RC=0
+    diffy_claim_guard "$1" || DIFFY_RC=$?
+    if [ "$DIFFY_RC" -gt 1 ]; then exit 1; fi
     # Older launchers serialize stale removal only on .break. Claim it
     # before reading the PID, or leave an abandoned marker in place.
-    if [ "$AIDE_RC" = 0 ] && [ "$AIDE_BREAK_HELD" = 0 ]; then
+    if [ "$DIFFY_RC" = 0 ] && [ "$DIFFY_BREAK_HELD" = 0 ]; then
       if (umask 077; set -C; { printf '%s\\n' "$$" || { rm -f "$1.break"; exit 3; }; } >"$1.break") 2>/dev/null; then
-        AIDE_BREAK_HELD=1
-      elif [ "$?" = 3 ] || ! AIDE_BREAK_OWNER="$(cat "$1.break" 2>/dev/null)"; then
-        AIDE_RC=3
-        AIDE_WRITE_PATH="$1.break"
-      elif [ -z "$AIDE_BREAK_OWNER" ]; then
-        AIDE_BREAK_UNOWNED=$((AIDE_BREAK_UNOWNED + 1))
-        if [ "$AIDE_BREAK_UNOWNED" -lt 5 ]; then AIDE_RC=1; fi
+        DIFFY_BREAK_HELD=1
+      elif [ "$?" = 3 ] || ! DIFFY_BREAK_OWNER="$(cat "$1.break" 2>/dev/null)"; then
+        DIFFY_RC=3
+        DIFFY_WRITE_PATH="$1.break"
+      elif [ -z "$DIFFY_BREAK_OWNER" ]; then
+        DIFFY_BREAK_UNOWNED=$((DIFFY_BREAK_UNOWNED + 1))
+        if [ "$DIFFY_BREAK_UNOWNED" -lt 5 ]; then DIFFY_RC=1; fi
       else
-        AIDE_BREAK_UNOWNED=0
-        if aide_pid_alive "$AIDE_BREAK_OWNER"; then AIDE_RC=1; fi
+        DIFFY_BREAK_UNOWNED=0
+        if diffy_pid_alive "$DIFFY_BREAK_OWNER"; then DIFFY_RC=1; fi
       fi
     fi
-    if [ "$AIDE_RC" = 0 ]; then
-      if [ "$AIDE_GUARDED" = 0 ] && [ "$AIDE_BREAK_HELD" = 0 ]; then
+    if [ "$DIFFY_RC" = 0 ]; then
+      if [ "$DIFFY_GUARDED" = 0 ] && [ "$DIFFY_BREAK_HELD" = 0 ]; then
         printf 'Cannot safely recover %s.break. If no %s is running, remove %s.break and retry.\\n' "$1" "$4" "$1" >&2
         exit 1
       fi
-      AIDE_UNSAFE=0
+      DIFFY_UNSAFE=0
       if [ -d "$1" ] && [ ! -L "$1" ] && [ "$4" = installation ]; then
         # Older installers rename pid.tmp to pid and never take the guard.
-        AIDE_ENTRY=
-        if [ -e "$1/pid" ]; then AIDE_ENTRY=pid
-        elif [ -e "$1/pid.tmp" ]; then AIDE_ENTRY=pid.tmp
+        DIFFY_ENTRY=
+        if [ -e "$1/pid" ]; then DIFFY_ENTRY=pid
+        elif [ -e "$1/pid.tmp" ]; then DIFFY_ENTRY=pid.tmp
         fi
-        AIDE_OWNER=
-        AIDE_STALE=0
-        if [ -n "$AIDE_ENTRY" ] && { [ ! -f "$1/$AIDE_ENTRY" ] ||
-          ! AIDE_OWNER="$(cat "$1/$AIDE_ENTRY" 2>/dev/null)" || aide_pid_alive "$AIDE_OWNER"; }; then
-          AIDE_LOCK_UNOWNED=0
-        elif [ "$AIDE_ENTRY" != pid ]; then
-          AIDE_LOCK_UNOWNED=$((AIDE_LOCK_UNOWNED + 1))
-          if [ "$AIDE_LOCK_UNOWNED" -ge 5 ]; then AIDE_STALE=1; fi
+        DIFFY_OWNER=
+        DIFFY_STALE=0
+        if [ -n "$DIFFY_ENTRY" ] && { [ ! -f "$1/$DIFFY_ENTRY" ] ||
+          ! DIFFY_OWNER="$(cat "$1/$DIFFY_ENTRY" 2>/dev/null)" || diffy_pid_alive "$DIFFY_OWNER"; }; then
+          DIFFY_LOCK_UNOWNED=0
+        elif [ "$DIFFY_ENTRY" != pid ]; then
+          DIFFY_LOCK_UNOWNED=$((DIFFY_LOCK_UNOWNED + 1))
+          if [ "$DIFFY_LOCK_UNOWNED" -ge 5 ]; then DIFFY_STALE=1; fi
         else
-          AIDE_LOCK_UNOWNED=0
-          case "$AIDE_OWNER" in "" | 0* | *[!0-9]*) ;; *) AIDE_STALE=1 ;; esac
+          DIFFY_LOCK_UNOWNED=0
+          case "$DIFFY_OWNER" in "" | 0* | *[!0-9]*) ;; *) DIFFY_STALE=1 ;; esac
         fi
-        if [ "$AIDE_STALE" = 1 ]; then
-          if [ "$AIDE_GUARDED" = 0 ]; then
-            AIDE_UNSAFE=1
+        if [ "$DIFFY_STALE" = 1 ]; then
+          if [ "$DIFFY_GUARDED" = 0 ]; then
+            DIFFY_UNSAFE=1
           else
             # Pin the directory across the reread and unlink. A replacement
             # directory keeps its own pid, and rmdir refuses a late publication.
             (
               cd "$1" 2>/dev/null || exit 0
-              if [ "$AIDE_ENTRY" != pid ] && [ -e pid ]; then exit 0; fi
-              if [ -f "$AIDE_ENTRY" ] && AIDE_CURRENT_OWNER="$(cat "$AIDE_ENTRY" 2>/dev/null)" &&
-                [ "$AIDE_CURRENT_OWNER" = "$AIDE_OWNER" ] && ! aide_pid_alive "$AIDE_CURRENT_OWNER"; then
-                rm -f "$AIDE_ENTRY"
+              if [ "$DIFFY_ENTRY" != pid ] && [ -e pid ]; then exit 0; fi
+              if [ -f "$DIFFY_ENTRY" ] && DIFFY_CURRENT_OWNER="$(cat "$DIFFY_ENTRY" 2>/dev/null)" &&
+                [ "$DIFFY_CURRENT_OWNER" = "$DIFFY_OWNER" ] && ! diffy_pid_alive "$DIFFY_CURRENT_OWNER"; then
+                rm -f "$DIFFY_ENTRY"
               fi
               if [ . -ef "$1" ]; then rmdir "$1" 2>/dev/null || true; fi
             )
           fi
         fi
-      elif [ -f "$1" ] && AIDE_OWNER="$(cat "$1" 2>/dev/null)"; then
-        if [ -z "$AIDE_OWNER" ]; then
-          AIDE_LOCK_UNOWNED=$((AIDE_LOCK_UNOWNED + 1))
+      elif [ -f "$1" ] && DIFFY_OWNER="$(cat "$1" 2>/dev/null)"; then
+        if [ -z "$DIFFY_OWNER" ]; then
+          DIFFY_LOCK_UNOWNED=$((DIFFY_LOCK_UNOWNED + 1))
         else
-          AIDE_LOCK_UNOWNED=0
+          DIFFY_LOCK_UNOWNED=0
         fi
-        if { [ -n "$AIDE_OWNER" ] || [ "$AIDE_LOCK_UNOWNED" -ge 5 ]; } && ! aide_pid_alive "$AIDE_OWNER"; then
-          if [ "$AIDE_GUARDED" = 0 ] || [ -e "$1.releasing.$AIDE_OWNER" ]; then AIDE_UNSAFE=1; fi
-          if ! AIDE_CURRENT_OWNER="$(cat "$1" 2>/dev/null)" || [ "$AIDE_CURRENT_OWNER" != "$AIDE_OWNER" ]; then
-            AIDE_UNSAFE=0
-          elif [ "$AIDE_UNSAFE" = 0 ] && [ "$4" = installation ]; then
+        if { [ -n "$DIFFY_OWNER" ] || [ "$DIFFY_LOCK_UNOWNED" -ge 5 ]; } && ! diffy_pid_alive "$DIFFY_OWNER"; then
+          if [ "$DIFFY_GUARDED" = 0 ] || [ -e "$1.releasing.$DIFFY_OWNER" ]; then DIFFY_UNSAFE=1; fi
+          if ! DIFFY_CURRENT_OWNER="$(cat "$1" 2>/dev/null)" || [ "$DIFFY_CURRENT_OWNER" != "$DIFFY_OWNER" ]; then
+            DIFFY_UNSAFE=0
+          elif [ "$DIFFY_UNSAFE" = 0 ] && [ "$4" = installation ]; then
             # Old installers can replace the file without taking either guard.
             # Update the opened inode only. Trailing newlines cover a longer old PID.
             if [ ! -L "$1" ] && (
-              [ "$(cat "$1" 2>/dev/null)" = "$AIDE_OWNER" ] || exit 1
+              [ "$(cat "$1" 2>/dev/null)" = "$DIFFY_OWNER" ] || exit 1
               printf '%s\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n' "$$" >&8 || exit 3
             ) 8<>"$1"; then
               if [ "$(cat "$1" 2>/dev/null)" = "$$" ]; then
-                AIDE_LOCK_HELD=1
+                DIFFY_LOCK_HELD=1
                 return 0
               fi
             elif [ "$?" = 3 ]; then
-              AIDE_RC=3
-              AIDE_WRITE_PATH="$1"
+              DIFFY_RC=3
+              DIFFY_WRITE_PATH="$1"
             fi
-          elif [ "$AIDE_UNSAFE" = 0 ]; then
+          elif [ "$DIFFY_UNSAFE" = 0 ]; then
             rm -f "$1"
           fi
         fi
       else
-        AIDE_LOCK_UNOWNED=0
+        DIFFY_LOCK_UNOWNED=0
       fi
-      if [ "$AIDE_UNSAFE" = 1 ]; then
+      if [ "$DIFFY_UNSAFE" = 1 ]; then
         printf 'Cannot safely recover %s. If no %s is running, remove %s and retry.\\n' "$1" "$4" "$1" >&2
         exit 1
       fi
       # Desktop also claims the PID file with exclusive create.
       if [ ! -e "$1" ]; then
         if (umask 077; set -C; { printf '%s\\n' "$$" || exit 3; } >"$1") 2>/dev/null; then
-          AIDE_LOCK_HELD=1
+          DIFFY_LOCK_HELD=1
           return 0
         elif [ "$?" = 3 ]; then
-          if [ "$AIDE_GUARDED" = 0 ]; then
+          if [ "$DIFFY_GUARDED" = 0 ]; then
             printf 'Failed to write lock %s. If no %s is running, remove %s and retry.\\n' "$1" "$4" "$1" >&2
             exit 1
           fi
           rm -f "$1"
-          AIDE_RC=3
+          DIFFY_RC=3
         elif [ ! -e "$1" ]; then
-          AIDE_RC=3
+          DIFFY_RC=3
         fi
-        AIDE_WRITE_PATH="$1"
+        DIFFY_WRITE_PATH="$1"
       fi
     fi
-    if [ "$AIDE_RC" = 3 ]; then
-      AIDE_WRITE_FAILURES=$((AIDE_WRITE_FAILURES + 1))
-      if [ "$AIDE_WRITE_FAILURES" -gt 5 ] || [ "$AIDE_LOCK_WAITED" -ge "$2" ]; then
-        printf 'Failed to write lock %s.\\n' "$AIDE_WRITE_PATH" >&2
+    if [ "$DIFFY_RC" = 3 ]; then
+      DIFFY_WRITE_FAILURES=$((DIFFY_WRITE_FAILURES + 1))
+      if [ "$DIFFY_WRITE_FAILURES" -gt 5 ] || [ "$DIFFY_LOCK_WAITED" -ge "$2" ]; then
+        printf 'Failed to write lock %s.\\n' "$DIFFY_WRITE_PATH" >&2
         exit 1
       fi
     fi
-    if [ "$AIDE_LOCK_WAITED" -ge "$2" ]; then break; fi
+    if [ "$DIFFY_LOCK_WAITED" -ge "$2" ]; then break; fi
     sleep 1
-    AIDE_LOCK_WAITED=$((AIDE_LOCK_WAITED + 1))
+    DIFFY_LOCK_WAITED=$((DIFFY_LOCK_WAITED + 1))
   done
   printf 'Another %s %s has held %s for too long.\\n' "$3" "$4" "$1" >&2
   exit 1
@@ -667,9 +667,9 @@ aide_acquire_lock() {
 
 const REMOTE_RUNNER_SCRIPT = `#!/bin/sh
 set -eu
-@@AIDE_NODE_ENV_SCRIPT@@
-AIDE_NODE_SCRIPT_PATH=@@AIDE_NODE_SCRIPT_PATH@@
-if [ -n "$AIDE_NODE_SCRIPT_PATH" ]; then
+@@DIFFY_NODE_ENV_SCRIPT@@
+DIFFY_NODE_SCRIPT_PATH=@@DIFFY_NODE_SCRIPT_PATH@@
+if [ -n "$DIFFY_NODE_SCRIPT_PATH" ]; then
   # Dev mode: a source checkout on the remote. This is the only path that
   # needs Node, so Node discovery runs here and nowhere else.
   ensure_remote_node_path || true
@@ -677,93 +677,93 @@ if [ -n "$AIDE_NODE_SCRIPT_PATH" ]; then
     printf 'Remote host is missing node on PATH. Install Node or configure a supported version manager for non-interactive shells.\\n' >&2
     exit 1
   fi
-  exec node "$AIDE_NODE_SCRIPT_PATH" "$@"
+  exec node "$DIFFY_NODE_SCRIPT_PATH" "$@"
 fi
-AIDE_ARCHIVE_VERSION=@@AIDE_ARCHIVE_VERSION@@
-if [ -z "$AIDE_ARCHIVE_VERSION" ]; then
-  printf 'No aide release version was provided for the remote runtime.\\n' >&2
+DIFFY_ARCHIVE_VERSION=@@DIFFY_ARCHIVE_VERSION@@
+if [ -z "$DIFFY_ARCHIVE_VERSION" ]; then
+  printf 'No diffy release version was provided for the remote runtime.\\n' >&2
   exit 1
 fi
-AIDE_SYSTEM_EXECUTABLE="$(command -v aide 2>/dev/null || true)"
-if [ -n "$AIDE_SYSTEM_EXECUTABLE" ] && AIDE_SYSTEM_VERSION="$("$AIDE_SYSTEM_EXECUTABLE" --version 2>/dev/null)" && [ "$AIDE_SYSTEM_VERSION" = "aide v$AIDE_ARCHIVE_VERSION" ]; then
+DIFFY_SYSTEM_EXECUTABLE="$(command -v diffy 2>/dev/null || true)"
+if [ -n "$DIFFY_SYSTEM_EXECUTABLE" ] && DIFFY_SYSTEM_VERSION="$("$DIFFY_SYSTEM_EXECUTABLE" --version 2>/dev/null)" && [ "$DIFFY_SYSTEM_VERSION" = "diffy v$DIFFY_ARCHIVE_VERSION" ]; then
   # A matching host-provided runtime supports platforms such as musl Linux,
   # where the portable release archive cannot run.
-  exec "$AIDE_SYSTEM_EXECUTABLE" "$@"
+  exec "$DIFFY_SYSTEM_EXECUTABLE" "$@"
 fi
 # Self-contained release archive: no Node, npm, or compiler on the remote.
-# Unpacked into the pinned-runtime layout so \`aide service install\` reuses it.
-AIDE_RELEASE_BASE_URL=@@AIDE_RELEASE_BASE_URL@@
-AIDE_RELEASE_BASE_URL_SHOWN=@@AIDE_RELEASE_BASE_URL_SHOWN@@
-AIDE_RUNTIME_DIR="$HOME/.aide/runtime/versions/$AIDE_ARCHIVE_VERSION"
-aide_runtime_ready() {
-  [ -x "$AIDE_RUNTIME_DIR/aide" ] && [ "$(cat "$AIDE_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$AIDE_ARCHIVE_VERSION" ]
+# Unpacked into the pinned-runtime layout so \`diffy service install\` reuses it.
+DIFFY_RELEASE_BASE_URL=@@DIFFY_RELEASE_BASE_URL@@
+DIFFY_RELEASE_BASE_URL_SHOWN=@@DIFFY_RELEASE_BASE_URL_SHOWN@@
+DIFFY_RUNTIME_DIR="$HOME/.diffy/runtime/versions/$DIFFY_ARCHIVE_VERSION"
+diffy_runtime_ready() {
+  [ -x "$DIFFY_RUNTIME_DIR/diffy" ] && [ "$(cat "$DIFFY_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$DIFFY_ARCHIVE_VERSION" ]
 }
-if aide_runtime_ready; then exec "$AIDE_RUNTIME_DIR/aide" "$@"; fi
-mkdir -p "$HOME/.aide/runtime/versions"
-AIDE_LOCK="$HOME/.aide/runtime/versions/.$AIDE_ARCHIVE_VERSION.install.lock"
-AIDE_STAGING=
+if diffy_runtime_ready; then exec "$DIFFY_RUNTIME_DIR/diffy" "$@"; fi
+mkdir -p "$HOME/.diffy/runtime/versions"
+DIFFY_LOCK="$HOME/.diffy/runtime/versions/.$DIFFY_ARCHIVE_VERSION.install.lock"
+DIFFY_STAGING=
 ${REMOTE_LOCK_SCRIPT}
-aide_cleanup_install() {
-  if [ -n "$AIDE_STAGING" ]; then rm -rf "$AIDE_STAGING"; fi
-  aide_release_lock "$AIDE_LOCK"
+diffy_cleanup_install() {
+  if [ -n "$DIFFY_STAGING" ]; then rm -rf "$DIFFY_STAGING"; fi
+  diffy_release_lock "$DIFFY_LOCK"
 }
-trap aide_cleanup_install EXIT
+trap diffy_cleanup_install EXIT
 trap 'exit 1' HUP INT PIPE TERM
-aide_acquire_lock "$AIDE_LOCK" @@AIDE_ARCHIVE_LOCK_WAIT_SECONDS@@ "aide $AIDE_ARCHIVE_VERSION" installation
-if ! aide_runtime_ready; then
+diffy_acquire_lock "$DIFFY_LOCK" @@DIFFY_ARCHIVE_LOCK_WAIT_SECONDS@@ "diffy $DIFFY_ARCHIVE_VERSION" installation
+if ! diffy_runtime_ready; then
   # Keep aligned with CLI_ARCHIVE_PLATFORM_KEYS in packages/shared/src/cliRelease.ts.
   case "$(uname -s) $(uname -m)" in
-    "Darwin arm64") AIDE_PLATFORM_KEY="darwin-arm64" ;;
-    "Linux arm64" | "Linux aarch64") AIDE_PLATFORM_KEY="linux-arm64" ;;
-    "Linux x86_64" | "Linux amd64") AIDE_PLATFORM_KEY="linux-x64" ;;
-    *) printf 'Remote host %s has no aide release archive.\\n' "$(uname -s) $(uname -m)" >&2; exit 1 ;;
+    "Darwin arm64") DIFFY_PLATFORM_KEY="darwin-arm64" ;;
+    "Linux arm64" | "Linux aarch64") DIFFY_PLATFORM_KEY="linux-arm64" ;;
+    "Linux x86_64" | "Linux amd64") DIFFY_PLATFORM_KEY="linux-x64" ;;
+    *) printf 'Remote host %s has no diffy release archive.\\n' "$(uname -s) $(uname -m)" >&2; exit 1 ;;
   esac
-  AIDE_ARCHIVE="aide-$AIDE_ARCHIVE_VERSION-$AIDE_PLATFORM_KEY.tar.gz"
+  DIFFY_ARCHIVE="diffy-$DIFFY_ARCHIVE_VERSION-$DIFFY_PLATFORM_KEY.tar.gz"
   if ! command -v tar >/dev/null 2>&1; then
-    printf 'Remote host needs tar to unpack %s. Install tar on it and try again.\\n' "$AIDE_ARCHIVE" >&2
+    printf 'Remote host needs tar to unpack %s. Install tar on it and try again.\\n' "$DIFFY_ARCHIVE" >&2
     exit 1
   fi
-  AIDE_STAGING="$(mktemp -d "$HOME/.aide/runtime/versions/.staging-XXXXXX")"
-  aide_fetch() {
+  DIFFY_STAGING="$(mktemp -d "$HOME/.diffy/runtime/versions/.staging-XXXXXX")"
+  diffy_fetch() {
     if command -v curl >/dev/null 2>&1; then curl -fsSL --connect-timeout 30 --max-time "$3" "$1" -o "$2"
     elif command -v wget >/dev/null 2>&1; then wget -q --timeout=30 --tries=1 "$1" -O "$2"
-    else printf 'Remote host needs curl or wget to download %s.\\n' "$AIDE_ARCHIVE" >&2; exit 1
+    else printf 'Remote host needs curl or wget to download %s.\\n' "$DIFFY_ARCHIVE" >&2; exit 1
     fi || {
-      printf 'Could not download aide %s from %s. If this host cannot reach it, install aide %s on it with https://github.com/otherhours/aide (AIDE_VERSION=%s; AIDE_RELEASE_BASE_URL selects a mirror).\\n' "$AIDE_ARCHIVE_VERSION" "$AIDE_RELEASE_BASE_URL_SHOWN" "$AIDE_ARCHIVE_VERSION" "$AIDE_ARCHIVE_VERSION" >&2
+      printf 'Could not download diffy %s from %s. If this host cannot reach it, install diffy %s on it with https://github.com/otherhours/diffy (DIFFY_VERSION=%s; DIFFY_RELEASE_BASE_URL selects a mirror).\\n' "$DIFFY_ARCHIVE_VERSION" "$DIFFY_RELEASE_BASE_URL_SHOWN" "$DIFFY_ARCHIVE_VERSION" "$DIFFY_ARCHIVE_VERSION" >&2
       exit 1
     }
   }
-  aide_fetch "$AIDE_RELEASE_BASE_URL/v$AIDE_ARCHIVE_VERSION/SHA256SUMS" "$AIDE_STAGING/SHA256SUMS" @@AIDE_ARCHIVE_CHECKSUMS_SECONDS@@
-  aide_fetch "$AIDE_RELEASE_BASE_URL/v$AIDE_ARCHIVE_VERSION/$AIDE_ARCHIVE" "$AIDE_STAGING/$AIDE_ARCHIVE" @@AIDE_ARCHIVE_DOWNLOAD_SECONDS@@
-  AIDE_EXPECTED="$(grep " \\*\\{0,1\\}$AIDE_ARCHIVE$" "$AIDE_STAGING/SHA256SUMS" | cut -d' ' -f1)"
+  diffy_fetch "$DIFFY_RELEASE_BASE_URL/v$DIFFY_ARCHIVE_VERSION/SHA256SUMS" "$DIFFY_STAGING/SHA256SUMS" @@DIFFY_ARCHIVE_CHECKSUMS_SECONDS@@
+  diffy_fetch "$DIFFY_RELEASE_BASE_URL/v$DIFFY_ARCHIVE_VERSION/$DIFFY_ARCHIVE" "$DIFFY_STAGING/$DIFFY_ARCHIVE" @@DIFFY_ARCHIVE_DOWNLOAD_SECONDS@@
+  DIFFY_EXPECTED="$(grep " \\*\\{0,1\\}$DIFFY_ARCHIVE$" "$DIFFY_STAGING/SHA256SUMS" | cut -d' ' -f1)"
   if command -v sha256sum >/dev/null 2>&1; then
-    AIDE_ACTUAL="$(sha256sum < "$AIDE_STAGING/$AIDE_ARCHIVE" | cut -d' ' -f1)"
+    DIFFY_ACTUAL="$(sha256sum < "$DIFFY_STAGING/$DIFFY_ARCHIVE" | cut -d' ' -f1)"
   else
-    AIDE_ACTUAL="$(shasum -a 256 < "$AIDE_STAGING/$AIDE_ARCHIVE" | cut -d' ' -f1)"
+    DIFFY_ACTUAL="$(shasum -a 256 < "$DIFFY_STAGING/$DIFFY_ARCHIVE" | cut -d' ' -f1)"
   fi
-  if [ -z "$AIDE_EXPECTED" ] || [ "$AIDE_ACTUAL" != "$AIDE_EXPECTED" ]; then
-    printf 'Checksum mismatch for %s.\\n' "$AIDE_ARCHIVE" >&2; exit 1
+  if [ -z "$DIFFY_EXPECTED" ] || [ "$DIFFY_ACTUAL" != "$DIFFY_EXPECTED" ]; then
+    printf 'Checksum mismatch for %s.\\n' "$DIFFY_ARCHIVE" >&2; exit 1
   fi
-  if ! AIDE_TAR_ERROR="$(tar -xzf "$AIDE_STAGING/$AIDE_ARCHIVE" -C "$AIDE_STAGING" --strip-components=1 2>&1)"; then
+  if ! DIFFY_TAR_ERROR="$(tar -xzf "$DIFFY_STAGING/$DIFFY_ARCHIVE" -C "$DIFFY_STAGING" --strip-components=1 2>&1)"; then
     # Some tars (BusyBox) gunzip internally, so gzip is only blamed once extraction fails.
-    if command -v gzip >/dev/null 2>&1; then printf '%s\\n' "$AIDE_TAR_ERROR" >&2
-    else printf 'Remote host needs gzip to unpack %s. Install gzip on it and try again.\\n' "$AIDE_ARCHIVE" >&2
+    if command -v gzip >/dev/null 2>&1; then printf '%s\\n' "$DIFFY_TAR_ERROR" >&2
+    else printf 'Remote host needs gzip to unpack %s. Install gzip on it and try again.\\n' "$DIFFY_ARCHIVE" >&2
     fi
     exit 1
   fi
-  rm -f "$AIDE_STAGING/$AIDE_ARCHIVE" "$AIDE_STAGING/SHA256SUMS"
+  rm -f "$DIFFY_STAGING/$DIFFY_ARCHIVE" "$DIFFY_STAGING/SHA256SUMS"
   # Prove the binary runs here (libc, arch) before marking it ready, or every
   # later launch would exec a broken install instead of retrying.
-  if ! "$AIDE_STAGING/aide" --version >/dev/null 2>&1; then
-    printf 'The aide %s executable does not run on this host.\\n' "$AIDE_ARCHIVE_VERSION" >&2; exit 1
+  if ! "$DIFFY_STAGING/diffy" --version >/dev/null 2>&1; then
+    printf 'The diffy %s executable does not run on this host.\\n' "$DIFFY_ARCHIVE_VERSION" >&2; exit 1
   fi
-  printf '%s\\n' "$AIDE_ARCHIVE_VERSION" > "$AIDE_STAGING/.install-complete"
-  rm -rf "$AIDE_RUNTIME_DIR"
-  mv "$AIDE_STAGING" "$AIDE_RUNTIME_DIR"
+  printf '%s\\n' "$DIFFY_ARCHIVE_VERSION" > "$DIFFY_STAGING/.install-complete"
+  rm -rf "$DIFFY_RUNTIME_DIR"
+  mv "$DIFFY_STAGING" "$DIFFY_RUNTIME_DIR"
 fi
-aide_release_lock "$AIDE_LOCK"
+diffy_release_lock "$DIFFY_LOCK"
 trap - EXIT HUP INT PIPE TERM
-exec "$AIDE_RUNTIME_DIR/aide" "$@"
+exec "$DIFFY_RUNTIME_DIR/diffy" "$@"
 `;
 
 // kill -0 also passes for a zombie, a thread ID, and for root any account's process, so a PID
@@ -802,10 +802,10 @@ managed_server_running() {
   ! ps -ww -o args= -p "$$" >/dev/null 2>&1
 }`;
 
-// NFS-shared homes can link ~/.aide to a directory that does not exist yet, and
+// NFS-shared homes can link ~/.diffy to a directory that does not exist yet, and
 // mkdir -p fails with EEXIST on a dangling symlink, so create its target first.
-const REMOTE_ENSURE_AIDE_HOME_SCRIPT = `if [ -L "$HOME/.aide" ] && [ ! -e "$HOME/.aide" ]; then
-  (cd "$HOME" && mkdir -p "$(readlink .aide)")
+const REMOTE_ENSURE_DIFFY_HOME_SCRIPT = `if [ -L "$HOME/.diffy" ] && [ ! -e "$HOME/.diffy" ]; then
+  (cd "$HOME" && mkdir -p "$(readlink .diffy)")
 fi`;
 
 // The desktop app on the host also takes .launch.lock while it takes the home back from a managed server (DesktopHomeOwner.ts).
@@ -813,38 +813,38 @@ const REMOTE_LAUNCH_SCRIPT = `set -eu
 # sh -s executes complete commands as they arrive. Parse the entire launch before
 # taking the lock, then exit without waiting for SSH to deliver EOF.
 {
-@@AIDE_NODE_ENV_SCRIPT@@
+@@DIFFY_NODE_ENV_SCRIPT@@
 STATE_KEY="$1"
 LAUNCHER_ID="\${2:-}"
-STATE_DIR="$HOME/.aide/ssh-launch/$STATE_KEY"
-DEFAULT_SERVER_HOME="$HOME/.aide"
+STATE_DIR="$HOME/.diffy/ssh-launch/$STATE_KEY"
+DEFAULT_SERVER_HOME="$HOME/.diffy"
 DEFAULT_RUNTIME_FILE="$DEFAULT_SERVER_HOME/userdata/server-runtime.json"
 PORT_FILE="$STATE_DIR/port"
 PID_FILE="$STATE_DIR/pid"
 MANAGED_FILE="$STATE_DIR/managed"
 LOG_FILE="$STATE_DIR/server.log"
-RUNNER_FILE="$STATE_DIR/run-aide.sh"
-RUNNER_NEXT="$STATE_DIR/run-aide.next.$$"
+RUNNER_FILE="$STATE_DIR/run-diffy.sh"
+RUNNER_NEXT="$STATE_DIR/run-diffy.next.$$"
 LAUNCH_LOCK="$DEFAULT_SERVER_HOME/ssh-launch/.launch.lock"
 ${REMOTE_LOCK_SCRIPT}
-@@AIDE_ENSURE_AIDE_HOME_SCRIPT@@
+@@DIFFY_ENSURE_DIFFY_HOME_SCRIPT@@
 mkdir -p "$STATE_DIR"
 # The state directory and log are for their owner only. A umask set here would reach the server.
 chmod 700 "$STATE_DIR"
 cleanup_launch() {
   rm -f "$RUNNER_NEXT"
-  aide_release_lock "$LAUNCH_LOCK"
+  diffy_release_lock "$LAUNCH_LOCK"
 }
 trap cleanup_launch EXIT
 # A dropped SSH session signals the launch (PIPE on its next write); exit so
 # the lock is released.
 trap 'exit 1' HUP INT PIPE TERM
 cat >"$RUNNER_NEXT" <<'SH'
-@@AIDE_RUNNER_SCRIPT@@
+@@DIFFY_RUNNER_SCRIPT@@
 SH
 chmod 700 "$RUNNER_NEXT"
-AIDE_ARCHIVE_MODE=@@AIDE_ARCHIVE_MODE@@
-if [ "$AIDE_ARCHIVE_MODE" = "1" ]; then
+DIFFY_ARCHIVE_MODE=@@DIFFY_ARCHIVE_MODE@@
+if [ "$DIFFY_ARCHIVE_MODE" = "1" ]; then
   # The archive ships the helpers below inside the executable; the remote
   # needs no Node at all. Resolving the runner once here also downloads the
   # archive before the port and readiness probes rely on it.
@@ -856,7 +856,7 @@ elif ! ensure_remote_node_path; then
   exit 1
 fi
 # Hold the home lock until the server is recorded and ready for other launches to reuse.
-aide_acquire_lock "$LAUNCH_LOCK" @@AIDE_LAUNCH_LOCK_WAIT_SECONDS@@ "aide server" launch
+diffy_acquire_lock "$LAUNCH_LOCK" @@DIFFY_LAUNCH_LOCK_WAIT_SECONDS@@ "diffy server" launch
 RUNNER_CHANGED=0
 if [ ! -f "$RUNNER_FILE" ] || ! cmp -s "$RUNNER_NEXT" "$RUNNER_FILE"; then
   RUNNER_CHANGED=1
@@ -873,27 +873,27 @@ elif [ -n "$LAUNCHER_ID" ]; then
   printf '%s\\n' "$LAUNCHER_ID" >"$STATE_DIR/launcher"
 fi
 pick_port() {
-  if [ "$AIDE_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper pick-port "$PORT_FILE" "@@AIDE_DEFAULT_REMOTE_PORT@@" "@@AIDE_REMOTE_PORT_SCAN_WINDOW@@"
+  if [ "$DIFFY_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper pick-port "$PORT_FILE" "@@DIFFY_DEFAULT_REMOTE_PORT@@" "@@DIFFY_REMOTE_PORT_SCAN_WINDOW@@"
     return
   fi
-  node - "$PORT_FILE" "@@AIDE_DEFAULT_REMOTE_PORT@@" "@@AIDE_REMOTE_PORT_SCAN_WINDOW@@" <<'NODE'
-@@AIDE_PICK_PORT_SCRIPT@@
+  node - "$PORT_FILE" "@@DIFFY_DEFAULT_REMOTE_PORT@@" "@@DIFFY_REMOTE_PORT_SCAN_WINDOW@@" <<'NODE'
+@@DIFFY_PICK_PORT_SCRIPT@@
 NODE
 }
 wait_ready() {
-  if [ "$AIDE_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper wait-ready "$REMOTE_PORT" "$1" "@@AIDE_READY_PROBE_TIMEOUT_MS@@" "$REMOTE_HOST"
+  if [ "$DIFFY_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper wait-ready "$REMOTE_PORT" "$1" "@@DIFFY_READY_PROBE_TIMEOUT_MS@@" "$REMOTE_HOST"
     return
   fi
-  node - "$REMOTE_PORT" "$1" "@@AIDE_READY_PROBE_TIMEOUT_MS@@" "$REMOTE_HOST" <<'NODE'
-@@AIDE_WAIT_READY_SCRIPT@@
+  node - "$REMOTE_PORT" "$1" "@@DIFFY_READY_PROBE_TIMEOUT_MS@@" "$REMOTE_HOST" <<'NODE'
+@@DIFFY_WAIT_READY_SCRIPT@@
 NODE
 }
 wait_for_pid_exit() {
   PID_TO_WAIT="$1"
   WAIT_COUNT=0
-  while kill -0 "$PID_TO_WAIT" 2>/dev/null && [ "$WAIT_COUNT" -lt @@AIDE_PID_EXIT_WAIT_TICKS@@ ]; do
+  while kill -0 "$PID_TO_WAIT" 2>/dev/null && [ "$WAIT_COUNT" -lt @@DIFFY_PID_EXIT_WAIT_TICKS@@ ]; do
     WAIT_COUNT=$((WAIT_COUNT + 1))
     sleep 0.1
   done
@@ -913,15 +913,15 @@ server_migrating() {
     ! grep -Fq ${shellSingleQuote(DATABASE_MIGRATIONS_FINISHED_MESSAGE)} "$LOG_FILE"
 }
 wait_for_new_server() {
-  wait_ready "@@AIDE_READY_TIMEOUT_MS@@" && return 0
-  server_migrating && wait_ready "@@AIDE_MIGRATION_GRACE_MS@@"
+  wait_ready "@@DIFFY_READY_TIMEOUT_MS@@" && return 0
+  server_migrating && wait_ready "@@DIFFY_MIGRATION_GRACE_MS@@"
 }
 # An older client replacing a same-or-newer server would run below the database's migrations.
 keeps_running_server() {
-  [ "$AIDE_ARCHIVE_MODE" = "1" ] &&
+  [ "$DIFFY_ARCHIVE_MODE" = "1" ] &&
     "$RUNNER_FILE" __ssh-helper keep-server "$DEFAULT_RUNTIME_FILE" "$REMOTE_PID" >/dev/null 2>&1
 }
-@@AIDE_MANAGED_SERVER_RUNNING_SCRIPT@@
+@@DIFFY_MANAGED_SERVER_RUNNING_SCRIPT@@
 # The server publishes its runtime record only after it answers, so one that
 # has published and now refuses every connection has closed its listener to
 # shut down; a starting server has not published yet. Exit 2 means refused.
@@ -930,7 +930,7 @@ managed_server_stopping() {
   READY_STATUS=1
   [ "$DEFAULT_RUNTIME_PID" = "$REMOTE_PID" ] || return 1
   READY_STATUS=0
-  wait_ready "@@AIDE_REUSE_READY_TIMEOUT_MS@@" || READY_STATUS=$?
+  wait_ready "@@DIFFY_REUSE_READY_TIMEOUT_MS@@" || READY_STATUS=$?
   [ "$READY_STATUS" -eq 2 ]
 }
 # Both are SQLite locks the OS drops with their holder: a server holds
@@ -938,7 +938,7 @@ managed_server_stopping() {
 # before it starts a server, between two of them during its own update, until
 # it stops or idles behind another server.
 home_owned() {
-  if [ "$AIDE_ARCHIVE_MODE" = "1" ]; then
+  if [ "$DIFFY_ARCHIVE_MODE" = "1" ]; then
     "$RUNNER_FILE" __ssh-helper home-owned "$DEFAULT_SERVER_HOME" 2>/dev/null
     return
   fi
@@ -971,7 +971,7 @@ NODE
 # so one held under another machine's name is a server that no PID or loopback
 # port here reaches. Prints that hostname. Linux only.
 owner_elsewhere() {
-  if [ "$AIDE_ARCHIVE_MODE" = "1" ]; then
+  if [ "$DIFFY_ARCHIVE_MODE" = "1" ]; then
     "$RUNNER_FILE" __ssh-helper owner-elsewhere "$DEFAULT_SERVER_HOME" 2>/dev/null
     return
   fi
@@ -1004,7 +1004,7 @@ for (const entry of fs.readdirSync(dir)) {
 NODE
 }
 resolve_default_runtime_port() {
-  if [ "$AIDE_ARCHIVE_MODE" = "1" ]; then
+  if [ "$DIFFY_ARCHIVE_MODE" = "1" ]; then
     "$RUNNER_FILE" __ssh-helper runtime-port "$DEFAULT_RUNTIME_FILE"
     return
   fi
@@ -1037,11 +1037,11 @@ NODE
 }
 # This script ships with the SSH client; older clients do not honor this marker.
 update_remaining() {
-  if [ "$AIDE_ARCHIVE_MODE" = "1" ]; then
-    "$RUNNER_FILE" __ssh-helper update-remaining "$DEFAULT_SERVER_HOME/runtime/@@AIDE_UPDATE_MARKER_FILE@@"
+  if [ "$DIFFY_ARCHIVE_MODE" = "1" ]; then
+    "$RUNNER_FILE" __ssh-helper update-remaining "$DEFAULT_SERVER_HOME/runtime/@@DIFFY_UPDATE_MARKER_FILE@@"
     return
   fi
-  node - "$DEFAULT_SERVER_HOME/runtime/@@AIDE_UPDATE_MARKER_FILE@@" <<'NODE'
+  node - "$DEFAULT_SERVER_HOME/runtime/@@DIFFY_UPDATE_MARKER_FILE@@" <<'NODE'
 const fs = require("node:fs");
 const path = process.argv[2];
 try {
@@ -1049,7 +1049,7 @@ try {
   const now = Date.now();
   if (Number.isFinite(startedAt) && Number.isFinite(expiresAt) &&
       startedAt <= now && expiresAt > now && expiresAt > startedAt) {
-    process.stdout.write(String(Math.min(expiresAt - now, @@AIDE_UPDATE_TTL_MS@@)));
+    process.stdout.write(String(Math.min(expiresAt - now, @@DIFFY_UPDATE_TTL_MS@@)));
   }
 } catch {}
 NODE
@@ -1089,7 +1089,7 @@ if [ -n "$DEFAULT_REMOTE_PORT" ] && [ "$REMOTE_MANAGED" = "managed" ] && [ "$DEF
   return 0
 elif [ -n "$DEFAULT_REMOTE_PORT" ]; then
   REMOTE_PORT="$DEFAULT_REMOTE_PORT"
-  if wait_ready "@@AIDE_REUSE_READY_TIMEOUT_MS@@"; then
+  if wait_ready "@@DIFFY_REUSE_READY_TIMEOUT_MS@@"; then
     ADOPTED_PID="$DEFAULT_RUNTIME_PID"
     if [ "$REMOTE_MANAGED" = "managed" ]; then
       if managed_server_running "$REMOTE_PID"; then
@@ -1137,7 +1137,7 @@ if adopt_default_server && [ -n "$ADOPTED_PID" ] && [ -n "$LAUNCHER_ID" ]; then
     printf '%s\\n' "$LAUNCHER_ID" >"$STATE_DIR/launcher"
     FOREIGN_LAUNCHER=0
     RUNNER_CHANGED=1
-    if cmp -s "$RUNNER_FILE" "$SIBLING_DIR/run-aide.sh"; then
+    if cmp -s "$RUNNER_FILE" "$SIBLING_DIR/run-diffy.sh"; then
       RUNNER_CHANGED=0
     fi
     break
@@ -1172,14 +1172,14 @@ elif [ -n "$REMOTE_PORT" ] && managed_server_running "$REMOTE_PID"; then
       wait_for_pid_exit "$REMOTE_PID"
     fi
     if managed_server_running "$REMOTE_PID"; then
-      printf 'The previous remote aide server (PID %s) is still shutting down. Retry once it has exited.\\n' "$REMOTE_PID" >&2
+      printf 'The previous remote diffy server (PID %s) is still shutting down. Retry once it has exited.\\n' "$REMOTE_PID" >&2
       exit 1
     fi
     REMOTE_PID=""
     REMOTE_PORT=""
     REMOTE_MANAGED=""
-  elif [ "$READY_STATUS" -ne 0 ] && ! wait_ready "@@AIDE_READY_TIMEOUT_MS@@"; then
-    printf 'Remote aide server is still running but did not become ready. Retry the connection; the server was left running.\\n' >&2
+  elif [ "$READY_STATUS" -ne 0 ] && ! wait_ready "@@DIFFY_READY_TIMEOUT_MS@@"; then
+    printf 'Remote diffy server is still running but did not become ready. Retry the connection; the server was left running.\\n' >&2
     exit 1
   elif [ "$FOREIGN_LAUNCHER" -eq 1 ]; then
     REMOTE_MANAGED="external"
@@ -1198,7 +1198,7 @@ if [ -z "$REMOTE_PORT" ] && [ -z "$DEFAULT_RUNTIME_INFO" ]; then
     managed_server_running "$(cat "$SIBLING_DIR/pid" 2>/dev/null || true)" || continue
     REMOTE_PORT="$(cat "$SIBLING_DIR/port" 2>/dev/null || true)"
     REMOTE_HOST="127.0.0.1"
-    if [ -n "$REMOTE_PORT" ] && wait_ready "@@AIDE_REUSE_READY_TIMEOUT_MS@@"; then
+    if [ -n "$REMOTE_PORT" ] && wait_ready "@@DIFFY_REUSE_READY_TIMEOUT_MS@@"; then
       REMOTE_MANAGED="external"
       rm -f "$PID_FILE"
       printf '%s\\n' "$REMOTE_PORT" >"$PORT_FILE"
@@ -1213,11 +1213,11 @@ if [ -z "$REMOTE_PORT" ]; then
   # The sleep count bounds a host clock that stops advancing.
   UPDATE_WAITED=0
   UPDATE_SAW_MARKER=0
-  while [ "$UPDATE_WAITED" -le @@AIDE_UPDATE_TTL_SECONDS@@ ]; do
+  while [ "$UPDATE_WAITED" -le @@DIFFY_UPDATE_TTL_SECONDS@@ ]; do
     UPDATE_REMAINING="$(update_remaining 2>/dev/null || true)"
     [ -n "$UPDATE_REMAINING" ] || break
     UPDATE_SAW_MARKER=1
-    [ "$UPDATE_WAITED" -lt @@AIDE_UPDATE_TTL_SECONDS@@ ] || break
+    [ "$UPDATE_WAITED" -lt @@DIFFY_UPDATE_TTL_SECONDS@@ ] || break
     if adopt_default_server; then break; fi
     REMOTE_PID=""
     REMOTE_PORT=""
@@ -1239,7 +1239,7 @@ fi
 # held and start one only once it is free. The managed server an update just
 # stopped may still be exiting. The sleep count bounds a host clock that stops.
 OWNER_WAITED=0
-OWNER_DEADLINE=$(($(date +%s) + @@AIDE_READY_TIMEOUT_SECONDS@@))
+OWNER_DEADLINE=$(($(date +%s) + @@DIFFY_READY_TIMEOUT_SECONDS@@))
 while [ -z "$REMOTE_PORT" ] && ! managed_server_running "$(cat "$PID_FILE" 2>/dev/null || true)" && home_owned; do
   if adopt_default_server; then break; fi
   REMOTE_PID=""
@@ -1247,11 +1247,11 @@ while [ -z "$REMOTE_PORT" ] && ! managed_server_running "$(cat "$PID_FILE" 2>/de
   REMOTE_MANAGED=""
   OWNER_HOST="$(owner_elsewhere || true)"
   if [ -n "$OWNER_HOST" ]; then
-    printf 'The aide server that holds %s runs on %s, which shares this home directory, so no server was started here. To use aide on both machines, stop that server and replace %s with a symlink to a directory on a disk the machines do not share. Each machine then has its own aide home.\\n' "$DEFAULT_SERVER_HOME" "$OWNER_HOST" "$DEFAULT_SERVER_HOME" >&2
+    printf 'The diffy server that holds %s runs on %s, which shares this home directory, so no server was started here. To use diffy on both machines, stop that server and replace %s with a symlink to a directory on a disk the machines do not share. Each machine then has its own diffy home.\\n' "$DEFAULT_SERVER_HOME" "$OWNER_HOST" "$DEFAULT_SERVER_HOME" >&2
     exit 1
   fi
-  if [ "$OWNER_WAITED" -ge @@AIDE_READY_TIMEOUT_SECONDS@@ ] || [ "$(date +%s)" -ge "$OWNER_DEADLINE" ]; then
-    printf 'A aide server or boot service holds %s but did not become ready, so no second server was started. Retry once it has started.\\n' "$DEFAULT_SERVER_HOME" >&2
+  if [ "$OWNER_WAITED" -ge @@DIFFY_READY_TIMEOUT_SECONDS@@ ] || [ "$(date +%s)" -ge "$OWNER_DEADLINE" ]; then
+    printf 'A diffy server or boot service holds %s but did not become ready, so no second server was started. Retry once it has started.\\n' "$DEFAULT_SERVER_HOME" >&2
     exit 1
   fi
   sleep 1
@@ -1261,7 +1261,7 @@ if [ -z "$REMOTE_PORT" ]; then
   REMOTE_HOST="127.0.0.1"
   REMOTE_PORT="$(pick_port)" || true
   if [ -z "$REMOTE_PORT" ]; then
-    if [ "$AIDE_ARCHIVE_MODE" = "1" ]; then
+    if [ "$DIFFY_ARCHIVE_MODE" = "1" ]; then
       printf 'Failed to find an available port on the remote host.\\n' >&2
     else
       printf 'Failed to find an available port on the remote host. Ensure node is available on PATH.\\n' >&2
@@ -1272,7 +1272,7 @@ if [ -z "$REMOTE_PORT" ]; then
   # earlier launch can still hold the old log open and keep writing to it.
   rm -f "$LOG_FILE"
   (umask 077 && : >"$LOG_FILE")
-  nohup env AIDE_NO_BROWSER=1 "$RUNNER_FILE" serve --host 127.0.0.1 --port "$REMOTE_PORT" --base-dir "$DEFAULT_SERVER_HOME" 9>&- >>"$LOG_FILE" 2>&1 < /dev/null &
+  nohup env DIFFY_NO_BROWSER=1 "$RUNNER_FILE" serve --host 127.0.0.1 --port "$REMOTE_PORT" --base-dir "$DEFAULT_SERVER_HOME" 9>&- >>"$LOG_FILE" 2>&1 < /dev/null &
   REMOTE_PID="$!"
   printf '%s\\n' "$REMOTE_PID" >"$PID_FILE"
   printf '%s\\n' "$REMOTE_PORT" >"$PORT_FILE"
@@ -1285,10 +1285,10 @@ if [ -z "$REMOTE_PORT" ]; then
   fi
   if ! wait_for_new_server; then
     if server_migrating; then
-      printf 'The remote aide server is still upgrading its database. It was left running. Retry the connection later.\\n' >&2
+      printf 'The remote diffy server is still upgrading its database. It was left running. Retry the connection later.\\n' >&2
       exit 1
     fi
-    printf 'Remote aide server did not become ready on 127.0.0.1:%s.\\n' "$REMOTE_PORT" >&2
+    printf 'Remote diffy server did not become ready on 127.0.0.1:%s.\\n' "$REMOTE_PORT" >&2
     if [ -s "$LOG_FILE" ]; then
       tail -n 80 "$LOG_FILE" >&2 2>/dev/null || true
     else
@@ -1301,7 +1301,7 @@ if [ -z "$REMOTE_PORT" ]; then
   fi
   # Keep the lock until another alias's launch can find this server, or it
   # would start a second one that loses the home's owner lock.
-  RECORD_DEADLINE=$(($(date +%s) + @@AIDE_RUNTIME_RECORD_WAIT_SECONDS@@))
+  RECORD_DEADLINE=$(($(date +%s) + @@DIFFY_RUNTIME_RECORD_WAIT_SECONDS@@))
   while [ "$(date +%s)" -lt "$RECORD_DEADLINE" ]; do
     DEFAULT_RUNTIME_INFO="$(resolve_default_runtime_port 2>/dev/null || true)"
     [ "\${DEFAULT_RUNTIME_INFO%% *}" = "$REMOTE_PID" ] && break
@@ -1332,13 +1332,13 @@ exit 0
 `;
 
 const REMOTE_PAIRING_SCRIPT = `set -eu
-STATE_DIR="$HOME/.aide/ssh-launch/@@AIDE_STATE_KEY@@"
-DEFAULT_SERVER_HOME="$HOME/.aide"
-RUNNER_FILE="$STATE_DIR/run-aide.sh"
-@@AIDE_ENSURE_AIDE_HOME_SCRIPT@@
+STATE_DIR="$HOME/.diffy/ssh-launch/@@DIFFY_STATE_KEY@@"
+DEFAULT_SERVER_HOME="$HOME/.diffy"
+RUNNER_FILE="$STATE_DIR/run-diffy.sh"
+@@DIFFY_ENSURE_DIFFY_HOME_SCRIPT@@
 mkdir -p "$STATE_DIR"
 cat >"$RUNNER_FILE" <<'SH'
-@@AIDE_RUNNER_SCRIPT@@
+@@DIFFY_RUNNER_SCRIPT@@
 SH
 chmod 700 "$RUNNER_FILE"
 PAIRING_BASE_DIR="$DEFAULT_SERVER_HOME"
@@ -1346,11 +1346,11 @@ PAIRING_BASE_DIR="$DEFAULT_SERVER_HOME"
 `;
 
 const REMOTE_STOP_SCRIPT = `set -eu
-STATE_DIR="$HOME/.aide/ssh-launch/@@AIDE_STATE_KEY@@"
+STATE_DIR="$HOME/.diffy/ssh-launch/@@DIFFY_STATE_KEY@@"
 PID_FILE="$STATE_DIR/pid"
 PORT_FILE="$STATE_DIR/port"
 MANAGED_FILE="$STATE_DIR/managed"
-LAUNCHER_ID="@@AIDE_LAUNCHER_ID@@"
+LAUNCHER_ID="@@DIFFY_LAUNCHER_ID@@"
 RECORDED_LAUNCHER="$(cat "$STATE_DIR/launcher" 2>/dev/null || true)"
 # Another desktop with the same connection details launched this server.
 if [ -n "$LAUNCHER_ID" ] && [ -n "$RECORDED_LAUNCHER" ] && [ "$RECORDED_LAUNCHER" != "$LAUNCHER_ID" ]; then
@@ -1359,7 +1359,7 @@ if [ -n "$LAUNCHER_ID" ] && [ -n "$RECORDED_LAUNCHER" ] && [ "$RECORDED_LAUNCHER
 fi
 REMOTE_MANAGED="$(cat "$MANAGED_FILE" 2>/dev/null || true)"
 REMOTE_PID="$(cat "$PID_FILE" 2>/dev/null || true)"
-@@AIDE_MANAGED_SERVER_RUNNING_SCRIPT@@
+@@DIFFY_MANAGED_SERVER_RUNNING_SCRIPT@@
 if [ "$REMOTE_MANAGED" != "external" ] && managed_server_running "$REMOTE_PID"; then
   kill "$REMOTE_PID" 2>/dev/null || true
   WAIT_COUNT=0
@@ -1369,7 +1369,7 @@ if [ "$REMOTE_MANAGED" != "external" ] && managed_server_running "$REMOTE_PID"; 
     sleep 0.1
   done
   if managed_server_running "$REMOTE_PID"; then
-    printf 'Remote aide server with PID %s did not stop within 2 seconds. Its ownership files were kept.\\n' "$REMOTE_PID" >&2
+    printf 'Remote diffy server with PID %s did not stop within 2 seconds. Its ownership files were kept.\\n' "$REMOTE_PID" >&2
     exit 1
   fi
 fi
@@ -1378,7 +1378,7 @@ printf '{"stopped":true}\\n'
 `;
 
 const REMOTE_LOG_TAIL_SCRIPT = `set -eu
-STATE_DIR="$HOME/.aide/ssh-launch/@@AIDE_STATE_KEY@@"
+STATE_DIR="$HOME/.diffy/ssh-launch/@@DIFFY_STATE_KEY@@"
 LOG_FILE="$STATE_DIR/server.log"
 if [ -f "$LOG_FILE" ]; then
   tail -n 80 "$LOG_FILE" 2>/dev/null || true
@@ -1390,7 +1390,7 @@ export class SshInvalidArchiveVersionError extends Schema.TaggedError<SshInvalid
   { archiveVersion: Schema.String },
 ) {
   override get message(): string {
-    return `'${this.archiveVersion}' is not an exact aide version and cannot name a runtime directory.`;
+    return `'${this.archiveVersion}' is not an exact diffy version and cannot name a runtime directory.`;
   }
 }
 
@@ -1405,11 +1405,11 @@ export class SshMissingRunnerError extends Schema.TaggedError<SshMissingRunnerEr
   {},
 ) {
   override get message(): string {
-    return "A remote aide runner needs an archive version or a node script path.";
+    return "A remote diffy runner needs an archive version or a node script path.";
   }
 }
 
-export function buildRemoteAideRunnerScript(input?: RemoteAideRunnerOptions): string {
+export function buildRemoteDiffyRunnerScript(input?: RemoteDiffyRunnerOptions): string {
   const nodeScriptPath = input?.nodeScriptPath?.trim() || "";
   const archiveVersion = input?.archiveVersion?.trim() || "";
   if (nodeScriptPath === "" && archiveVersion === "") {
@@ -1424,59 +1424,59 @@ export function buildRemoteAideRunnerScript(input?: RemoteAideRunnerOptions): st
   );
   return stripTrailingNewlines(
     applyScriptPlaceholders(REMOTE_RUNNER_SCRIPT, {
-      AIDE_NODE_SCRIPT_PATH: shellSingleQuote(nodeScriptPath),
-      AIDE_ARCHIVE_VERSION: shellSingleQuote(archiveVersion),
-      AIDE_RELEASE_BASE_URL: shellSingleQuote(releaseBaseUrl),
+      DIFFY_NODE_SCRIPT_PATH: shellSingleQuote(nodeScriptPath),
+      DIFFY_ARCHIVE_VERSION: shellSingleQuote(archiveVersion),
+      DIFFY_RELEASE_BASE_URL: shellSingleQuote(releaseBaseUrl),
       // The download error reaches the desktop's error and trace, so it names the mirror
       // without its credentials.
-      AIDE_RELEASE_BASE_URL_SHOWN: shellSingleQuote(redactConfiguredUrl(releaseBaseUrl)),
-      AIDE_ARCHIVE_LOCK_WAIT_SECONDS: String(REMOTE_ARCHIVE_LOCK_WAIT_SECONDS),
-      AIDE_ARCHIVE_DOWNLOAD_SECONDS: String(REMOTE_ARCHIVE_DOWNLOAD_SECONDS),
-      AIDE_ARCHIVE_CHECKSUMS_SECONDS: String(REMOTE_ARCHIVE_CHECKSUMS_SECONDS),
-      AIDE_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
+      DIFFY_RELEASE_BASE_URL_SHOWN: shellSingleQuote(redactConfiguredUrl(releaseBaseUrl)),
+      DIFFY_ARCHIVE_LOCK_WAIT_SECONDS: String(REMOTE_ARCHIVE_LOCK_WAIT_SECONDS),
+      DIFFY_ARCHIVE_DOWNLOAD_SECONDS: String(REMOTE_ARCHIVE_DOWNLOAD_SECONDS),
+      DIFFY_ARCHIVE_CHECKSUMS_SECONDS: String(REMOTE_ARCHIVE_CHECKSUMS_SECONDS),
+      DIFFY_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
     }),
   );
 }
 
-export function buildRemoteNodeEnvScript(input?: RemoteAideRunnerOptions): string {
+export function buildRemoteNodeEnvScript(input?: RemoteDiffyRunnerOptions): string {
   return stripTrailingNewlines(
     applyScriptPlaceholders(REMOTE_NODE_ENV_SCRIPT, {
-      AIDE_NODE_ENGINE_RANGE: shellSingleQuote(input?.nodeEngineRange?.trim() || ""),
-      AIDE_NODE_ENGINE_CHECK_SCRIPT: stripTrailingNewlines(buildRemoteNodeEngineCheckScript()),
+      DIFFY_NODE_ENGINE_RANGE: shellSingleQuote(input?.nodeEngineRange?.trim() || ""),
+      DIFFY_NODE_ENGINE_CHECK_SCRIPT: stripTrailingNewlines(buildRemoteNodeEngineCheckScript()),
     }),
   );
 }
 
-export function buildRemoteLaunchScript(input?: RemoteAideRunnerOptions): string {
+export function buildRemoteLaunchScript(input?: RemoteDiffyRunnerOptions): string {
   return applyScriptPlaceholders(REMOTE_LAUNCH_SCRIPT, {
-    AIDE_UPDATE_MARKER_FILE: DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
-    AIDE_UPDATE_TTL_MS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS),
-    AIDE_UPDATE_TTL_SECONDS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS / 1000),
-    AIDE_ARCHIVE_MODE: isNodeScriptRunner(input) ? "0" : "1",
-    AIDE_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
-    AIDE_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteAideRunnerScript(input)),
-    AIDE_PICK_PORT_SCRIPT: stripTrailingNewlines(REMOTE_PICK_PORT_SCRIPT),
-    AIDE_WAIT_READY_SCRIPT: stripTrailingNewlines(REMOTE_WAIT_READY_SCRIPT),
-    AIDE_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
-    AIDE_ENSURE_AIDE_HOME_SCRIPT: REMOTE_ENSURE_AIDE_HOME_SCRIPT,
-    AIDE_DEFAULT_REMOTE_PORT: String(DEFAULT_REMOTE_PORT),
-    AIDE_REMOTE_PORT_SCAN_WINDOW: String(REMOTE_PORT_SCAN_WINDOW),
-    AIDE_READY_TIMEOUT_MS: String(REMOTE_READY_TIMEOUT_MS),
-    AIDE_MIGRATION_GRACE_MS: String(REMOTE_MIGRATION_GRACE_MS),
-    AIDE_READY_TIMEOUT_SECONDS: String(REMOTE_READY_TIMEOUT_MS / 1000),
-    AIDE_REUSE_READY_TIMEOUT_MS: String(REMOTE_REUSE_READY_TIMEOUT_MS),
-    AIDE_READY_PROBE_TIMEOUT_MS: String(SSH_READY_PROBE_TIMEOUT_MS),
-    AIDE_PID_EXIT_WAIT_TICKS: String(REMOTE_PID_EXIT_WAIT_MS / 100),
-    AIDE_LAUNCH_LOCK_WAIT_SECONDS: String(REMOTE_LAUNCH_LOCK_WAIT_SECONDS),
-    AIDE_RUNTIME_RECORD_WAIT_SECONDS: String(REMOTE_RUNTIME_RECORD_WAIT_SECONDS),
+    DIFFY_UPDATE_MARKER_FILE: DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
+    DIFFY_UPDATE_TTL_MS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS),
+    DIFFY_UPDATE_TTL_SECONDS: String(DESKTOP_UPDATE_IN_PROGRESS_TTL_MS / 1000),
+    DIFFY_ARCHIVE_MODE: isNodeScriptRunner(input) ? "0" : "1",
+    DIFFY_NODE_ENV_SCRIPT: buildRemoteNodeEnvScript(input),
+    DIFFY_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteDiffyRunnerScript(input)),
+    DIFFY_PICK_PORT_SCRIPT: stripTrailingNewlines(REMOTE_PICK_PORT_SCRIPT),
+    DIFFY_WAIT_READY_SCRIPT: stripTrailingNewlines(REMOTE_WAIT_READY_SCRIPT),
+    DIFFY_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
+    DIFFY_ENSURE_DIFFY_HOME_SCRIPT: REMOTE_ENSURE_DIFFY_HOME_SCRIPT,
+    DIFFY_DEFAULT_REMOTE_PORT: String(DEFAULT_REMOTE_PORT),
+    DIFFY_REMOTE_PORT_SCAN_WINDOW: String(REMOTE_PORT_SCAN_WINDOW),
+    DIFFY_READY_TIMEOUT_MS: String(REMOTE_READY_TIMEOUT_MS),
+    DIFFY_MIGRATION_GRACE_MS: String(REMOTE_MIGRATION_GRACE_MS),
+    DIFFY_READY_TIMEOUT_SECONDS: String(REMOTE_READY_TIMEOUT_MS / 1000),
+    DIFFY_REUSE_READY_TIMEOUT_MS: String(REMOTE_REUSE_READY_TIMEOUT_MS),
+    DIFFY_READY_PROBE_TIMEOUT_MS: String(SSH_READY_PROBE_TIMEOUT_MS),
+    DIFFY_PID_EXIT_WAIT_TICKS: String(REMOTE_PID_EXIT_WAIT_MS / 100),
+    DIFFY_LAUNCH_LOCK_WAIT_SECONDS: String(REMOTE_LAUNCH_LOCK_WAIT_SECONDS),
+    DIFFY_RUNTIME_RECORD_WAIT_SECONDS: String(REMOTE_RUNTIME_RECORD_WAIT_SECONDS),
   });
 }
 
-function buildRemotePairingScript(stateKey: string, input?: RemoteAideRunnerOptions): string {
+function buildRemotePairingScript(stateKey: string, input?: RemoteDiffyRunnerOptions): string {
   return applyScriptPlaceholders(REMOTE_PAIRING_SCRIPT, {
-    AIDE_STATE_KEY: stateKey,
-    AIDE_ENSURE_AIDE_HOME_SCRIPT: REMOTE_ENSURE_AIDE_HOME_SCRIPT,
-    AIDE_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteAideRunnerScript(input)),
+    DIFFY_STATE_KEY: stateKey,
+    DIFFY_ENSURE_DIFFY_HOME_SCRIPT: REMOTE_ENSURE_DIFFY_HOME_SCRIPT,
+    DIFFY_RUNNER_SCRIPT: stripTrailingNewlines(buildRemoteDiffyRunnerScript(input)),
   });
 }
 
@@ -1486,15 +1486,15 @@ const validLauncherId = (launcherId: string | null | undefined) =>
 
 function buildRemoteStopScript(stateKey: string, launcherId: string | null): string {
   return applyScriptPlaceholders(REMOTE_STOP_SCRIPT, {
-    AIDE_STATE_KEY: stateKey,
-    AIDE_LAUNCHER_ID: launcherId ?? "",
-    AIDE_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
+    DIFFY_STATE_KEY: stateKey,
+    DIFFY_LAUNCHER_ID: launcherId ?? "",
+    DIFFY_MANAGED_SERVER_RUNNING_SCRIPT: REMOTE_MANAGED_SERVER_RUNNING_SCRIPT,
   });
 }
 
 function buildRemoteLogTailScript(stateKey: string): string {
   return applyScriptPlaceholders(REMOTE_LOG_TAIL_SCRIPT, {
-    AIDE_STATE_KEY: stateKey,
+    DIFFY_STATE_KEY: stateKey,
   });
 }
 
@@ -1512,7 +1512,7 @@ export const launchOrReuseRemoteServer = Effect.fn("ssh/tunnel.launchOrReuseRemo
   function* (
     target: DesktopSshEnvironmentTarget,
     input?: SshAuth.SshAuthOptions,
-    runner?: RemoteAideRunnerOptions,
+    runner?: RemoteDiffyRunnerOptions,
     launcherId?: string | null,
   ): Effect.fn.Return<
     {
@@ -1581,7 +1581,7 @@ export const launchOrReuseRemoteServer = Effect.fn("ssh/tunnel.launchOrReuseRemo
 export const issueRemotePairingToken = Effect.fn("ssh/tunnel.issueRemotePairingToken")(function* (
   target: DesktopSshEnvironmentTarget,
   input?: SshAuth.SshAuthOptions,
-  runner?: RemoteAideRunnerOptions,
+  runner?: RemoteDiffyRunnerOptions,
 ): Effect.fn.Return<
   {
     readonly credential: string;
@@ -2281,7 +2281,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
   const createTunnelEntry = Effect.fn("ssh/tunnel.ensureTunnelEntry.create")(function* (input: {
     readonly key: string;
     readonly resolvedTarget: DesktopSshEnvironmentTarget;
-    readonly runner?: RemoteAideRunnerOptions;
+    readonly runner?: RemoteDiffyRunnerOptions;
   }): Effect.fn.Return<SshTunnelEntry, SshEnvironmentEffectError, SshEnvironmentEffectContext> {
     yield* Effect.logDebug("ssh.environment.tunnel.create.start", {
       ...sshTargetLogFields(input.resolvedTarget),
@@ -2417,7 +2417,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
   const ensureTunnelEntry = Effect.fn("ssh/tunnel.ensureTunnelEntry")(function* (
     key: string,
     resolvedTarget: DesktopSshEnvironmentTarget,
-    runner?: RemoteAideRunnerOptions,
+    runner?: RemoteDiffyRunnerOptions,
   ): Effect.fn.Return<SshTunnelEntry, SshEnvironmentEffectError, SshEnvironmentEffectContext> {
     const entry = tunnels.get(key) ?? null;
 
@@ -2656,7 +2656,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
 export class SshEnvironmentManager extends Context.Service<
   SshEnvironmentManager,
   SshEnvironmentManagerShape
->()("@aide/ssh/tunnel/SshEnvironmentManager") {
+>()("@diffy/ssh/tunnel/SshEnvironmentManager") {
   static readonly layer = (options: SshEnvironmentManagerOptions = {}) =>
     Layer.effect(SshEnvironmentManager, makeSshEnvironmentManager(options));
 }

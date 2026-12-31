@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { threadContextRecord } from "@aide/shared/composerContextReferences";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { threadContextRecord } from "@diffy/shared/composerContextReferences";
 
 export type ThreadContextDropRef = ScopedThreadRef & { readonly title?: string };
 

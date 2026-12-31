@@ -1,7 +1,7 @@
-import { elevenLabsIcon, openRouterIcon, xaiIcon } from "@aide/client-runtime/provider-clients";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ReadAloudSettings } from "@aide/contracts/readAloud";
-import { CLOUD_SPEECH_LABELS, type CloudSpeechProvider } from "@aide/contracts/speech";
+import { elevenLabsIcon, openRouterIcon, xaiIcon } from "@diffy/client-runtime/provider-clients";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import type { ReadAloudSettings } from "@diffy/contracts/readAloud";
+import { CLOUD_SPEECH_LABELS, type CloudSpeechProvider } from "@diffy/contracts/speech";
 import { CpuIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { ProviderPackageIcon } from "../chat/ProviderPackageIcon";

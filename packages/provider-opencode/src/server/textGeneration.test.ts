@@ -1,6 +1,6 @@
-import { TextGenerationError } from "@aide/contracts/git";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { settingsSecretLiteral } from "@aide/contracts/settingsSecretValue";
+import { TextGenerationError } from "@diffy/contracts/git";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { settingsSecretLiteral } from "@diffy/contracts/settingsSecretValue";
 import { OpenCodeSettings } from "../settings.ts";
 import type { OpencodeClient } from "@opencode-ai/sdk/v2";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -14,13 +14,13 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
-import * as NetService from "@aide/shared/Net";
+import * as NetService from "@diffy/shared/Net";
 import { beforeEach, expect } from "vite-plus/test";
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import * as OpenCodeServerOwner from "./OpenCodeServerOwner.ts";
 import * as OpenCodeTextGeneration from "./textGeneration.ts";
-import type { ProviderTextGeneration } from "@aide/provider-core/server/textGeneration";
+import type { ProviderTextGeneration } from "@diffy/provider-core/server/textGeneration";
 
 const runtimeMock = {
   state: {

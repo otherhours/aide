@@ -1,4 +1,4 @@
-import type { AuthConnectDevice } from "@aide/contracts/auth";
+import type { AuthConnectDevice } from "@diffy/contracts/auth";
 
 /**
  * remote relay device keys first seen on a host after `seenThrough`, a host-clock watermark each

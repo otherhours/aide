@@ -1,4 +1,4 @@
-import { readImageDimensions } from "@aide/shared/imageDimensions";
+import { readImageDimensions } from "@diffy/shared/imageDimensions";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { decodeHTMLStrict as decodeEntities } from "entities";
 import { PreviewError } from "./previewFailure";
@@ -8,7 +8,7 @@ import {
   MAX_XML_NODES,
   tryParseXmlFast,
   type XmlNode,
-} from "@aide/client-runtime/xml-document";
+} from "@diffy/client-runtime/xml-document";
 
 export type { XmlNode };
 

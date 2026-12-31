@@ -1,11 +1,11 @@
-import { PullRequestContextMetadata } from "@aide/contracts/composerContext";
-import { serializeComposerFileLink } from "@aide/shared/composerTrigger";
+import { PullRequestContextMetadata } from "@diffy/contracts/composerContext";
+import { serializeComposerFileLink } from "@diffy/shared/composerTrigger";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-export const COMPOSER_MENTION_DRAG_TYPE = "application/x-aide-composer-mention";
+export const COMPOSER_MENTION_DRAG_TYPE = "application/x-diffy-composer-mention";
 
-export const COMPOSER_PULL_REQUEST_DRAG_TYPE = "application/x-aide-pull-request";
+export const COMPOSER_PULL_REQUEST_DRAG_TYPE = "application/x-diffy-pull-request";
 
 const PullRequestDragPayload = Schema.fromJsonString(PullRequestContextMetadata);
 const decodePullRequestPayload = Schema.decodeUnknownOption(PullRequestDragPayload);

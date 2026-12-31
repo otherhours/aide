@@ -1,17 +1,17 @@
-import { collectComposerModelMentions } from "@aide/client-runtime/composer-model-mentions";
-import { pastedSecretReferenceFiles } from "@aide/client-runtime/secret-request";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import { collectAssistantCitations } from "@aide/shared/assistantCitations";
+import { collectComposerModelMentions } from "@diffy/client-runtime/composer-model-mentions";
+import { pastedSecretReferenceFiles } from "@diffy/client-runtime/secret-request";
+import type { AssistantCitation } from "@diffy/contracts/assistantCitations";
+import { collectAssistantCitations } from "@diffy/shared/assistantCitations";
 import {
   collectComposerContextReferences,
   type ComposerContextReferenceOccurrence,
-} from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   excludeOverlappingRanges,
   type ComposerInlineToken,
-} from "@aide/shared/composerInlineTokens";
+} from "@diffy/shared/composerInlineTokens";
 import { markdownMathRanges } from "./markdownMath.ts";
 
 export type ComposerPromptSegment =

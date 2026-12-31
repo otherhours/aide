@@ -1,27 +1,27 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@aide/contracts/chatAttachment";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@diffy/contracts/chatAttachment";
+import type { ServerConfig } from "@diffy/contracts/server";
 import {
   indirectUploadRoute,
   type IndirectUploadRoute,
   isDirectUploadConnection,
   type PreparedConnection,
-} from "@aide/client-runtime/connection";
+} from "@diffy/client-runtime/connection";
 import {
   directFileAttachmentUploadBytes,
   uploadTooLargeMessage,
-} from "@aide/client-runtime/state/attachments";
+} from "@diffy/client-runtime/state/attachments";
 import { mSource, msg } from "gt-react";
 
 import type { ComposerFileAttachment, ComposerImageAttachment } from "../../composerDraftStore";
 import type { MessageResolver } from "../../i18n/messages";
 import { isHeicImageFile } from "../../lib/imageCompression";
 import { isVideoAttachment, videoMimeType } from "../../types";
-import { GENERIC_MIME_TYPES, imageMimeType, isSvgAttachment } from "@aide/shared/image";
-import { isWorkspaceImagePreviewPath } from "@aide/shared/mediaPreview";
+import { GENERIC_MIME_TYPES, imageMimeType, isSvgAttachment } from "@diffy/shared/image";
+import { isWorkspaceImagePreviewPath } from "@diffy/shared/mediaPreview";
 
 type ComposerAttachmentFileKind = "image" | "file" | "unsupported-image";
 

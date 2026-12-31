@@ -1,15 +1,15 @@
 import { errorDisplayMessage } from "./errors/translatable.ts";
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { AuthMcpClientAccess } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@diffy/contracts/environment";
+import type { OrchestrationV2TurnItem } from "@diffy/contracts/orchestrationV2";
 import type {
   PeerLinkRequestAnswerInput,
   PeerLinkName,
   PeerLinkSummary,
-} from "@aide/contracts/peerLink";
-import { resolveEnvironmentMachineKind, type ServerConfig } from "@aide/contracts/server";
-import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
+} from "@diffy/contracts/peerLink";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@diffy/contracts/server";
+import { isLocalLoopbackHost } from "@diffy/shared/hostClassification";
 import * as Option from "effect/Option";
 
 import {
@@ -124,7 +124,7 @@ const isLoopbackUrl = (url: string) => {
 };
 
 /**
- * The catalog's machines other than the thread's own, in catalog order, then those only aide
+ * The catalog's machines other than the thread's own, in catalog order, then those only diffy
  * Connect knows. `links` are the thread environment's; an expired one no longer counts as
  * linked. `connect` is what relay discovery found, and a server reaches a machine there as a
  * browser does, so its Connect address is usable.
@@ -425,8 +425,8 @@ export function linkPairingNotice(
       };
     case "offline":
       return {
-        title: resolve(msg`${{ target }} is not online in aide.`),
-        detail: resolve(msg("Start aide there, then reconnect to link without a pairing code.")),
+        title: resolve(msg`${{ target }} is not online in diffy.`),
+        detail: resolve(msg("Start diffy there, then reconnect to link without a pairing code.")),
         reconnect: true,
       };
   }

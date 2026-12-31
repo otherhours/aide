@@ -2,12 +2,12 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import type { VcsInitInput } from "@aide/contracts/git";
+import type { VcsInitInput } from "@diffy/contracts/git";
 import {
   type VcsDriverKind,
   type VcsError,
   VcsUnsupportedOperationError,
-} from "@aide/contracts/vcs";
+} from "@diffy/contracts/vcs";
 import * as VcsDriverRegistry from "./VcsDriverRegistry.ts";
 
 export class VcsProvisioningService extends Context.Service<
@@ -15,7 +15,7 @@ export class VcsProvisioningService extends Context.Service<
   {
     readonly initRepository: (input: VcsInitInput) => Effect.Effect<void, VcsError>;
   }
->()("aide/vcs/VcsProvisioningService") {}
+>()("diffy/vcs/VcsProvisioningService") {}
 
 function resolveRequestedKind(
   kind: VcsDriverKind | undefined,

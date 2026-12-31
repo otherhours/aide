@@ -1,7 +1,7 @@
-import type { ProviderOptionSelection } from "@aide/contracts/model";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
-import { createModelCapabilities } from "@aide/shared/model";
+import type { ProviderOptionSelection } from "@diffy/contracts/model";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProviderModel } from "@diffy/contracts/server";
+import { createModelCapabilities } from "@diffy/shared/model";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { expect, it } from "vite-plus/test";

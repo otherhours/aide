@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@aide/contracts/project";
+import type { ProjectIconColor } from "@diffy/contracts/project";
 import { projectIconColorClassName } from "../projectIconColors";
 import { cn } from "~/lib/utils";
 

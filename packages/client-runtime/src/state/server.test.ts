@@ -1,7 +1,7 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerConfig, ServerConfigStreamEvent } from "@aide/contracts/server";
-import { UsageDay, type UsageSummary } from "@aide/contracts/usage";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerConfig, ServerConfigStreamEvent } from "@diffy/contracts/server";
+import { UsageDay, type UsageSummary } from "@diffy/contracts/usage";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -239,9 +239,9 @@ describe("server state projection", () => {
     }),
   );
 
-  it("splits a trailing aide docs More info link and rejects other or unsafe URLs", () => {
+  it("splits a trailing diffy docs More info link and rejects other or unsafe URLs", () => {
     const url =
-      "https://github.com/otherhours/aide/blob/main/docs/user/updating.md#update-refused-old-service-launcher";
+      "https://github.com/otherhours/diffy/blob/main/docs/user/updating.md#update-refused-old-service-launcher";
     expect(splitMoreInfoLink(`Server update failed: Restart first. More info: ${url}`)).toEqual({
       text: "Server update failed: Restart first.",
       moreInfoUrl: url,
@@ -260,10 +260,10 @@ describe("server state projection", () => {
     });
     expect(
       splitMoreInfoLink(
-        "Failed. More info: https://github.com/otherhours/aide/blob/main/docs/../../evil",
+        "Failed. More info: https://github.com/otherhours/diffy/blob/main/docs/../../evil",
       ),
     ).toEqual({
-      text: "Failed. More info: https://github.com/otherhours/aide/blob/main/docs/../../evil",
+      text: "Failed. More info: https://github.com/otherhours/diffy/blob/main/docs/../../evil",
       moreInfoUrl: null,
     });
   });

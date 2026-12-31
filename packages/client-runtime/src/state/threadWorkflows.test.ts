@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { RunId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
+import { RunId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@diffy/contracts/orchestrationV2";
 
 import {
   canForkProjectedAssistantItem,
@@ -105,7 +105,7 @@ describe("thread workflows", () => {
   });
 
   it("keeps provider switching after the next-turn selection moved to another provider", () => {
-    // aide_thread_configure saves the new provider before any turn runs on it.
+    // diffy_thread_configure saves the new provider before any turn runs on it.
     const projection = {
       thread: {
         id: "thread",

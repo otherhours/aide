@@ -3,25 +3,25 @@ import {
   markedTextEnglish,
   type MarkedText,
   thrownErrorMessage,
-} from "@aide/client-runtime/errors";
+} from "@diffy/client-runtime/errors";
 import {
   parseScopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
-} from "@aide/client-runtime/environment";
-import { settlePromise, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { canSnooze, threadWokeAt } from "@aide/client-runtime/state/thread-settled";
-import { threadRuntimeCanArchive } from "@aide/client-runtime/state/models";
+} from "@diffy/client-runtime/environment";
+import { settlePromise, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import { canSnooze, threadWokeAt } from "@diffy/client-runtime/state/thread-settled";
+import { threadRuntimeCanArchive } from "@diffy/client-runtime/state/models";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   EnvironmentAuthorizationError,
   sessionGrantsScope,
-} from "@aide/contracts/auth";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { resolveWorktreeCleanup } from "@aide/shared/projectSettings";
+} from "@diffy/contracts/auth";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { resolveWorktreeCleanup } from "@diffy/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -33,7 +33,7 @@ import { useComposerDraftStore } from "../composerDraftStore";
 import { environmentSession, readEnvironmentScope } from "../state/session";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentServerConfigsAtom } from "../state/server";
-import { isScratchProject } from "@aide/client-runtime/state/projects";
+import { isScratchProject } from "@diffy/client-runtime/state/projects";
 import { orchestrationEnvironment } from "../state/orchestration";
 import { projectEnvironment } from "../state/projects";
 import { threadEnvironment } from "../state/threads";
@@ -72,7 +72,7 @@ import { buildThreadRouteParams, resolveThreadRouteRef } from "../threadRoutes";
 import { formatWorktreePathForDisplay, getOrphanedWorktreePathForThread } from "../worktreeCleanup";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useClientSettings } from "./useSettings";
-import * as ThreadUndo from "@aide/client-runtime/state/thread-undo";
+import * as ThreadUndo from "@diffy/client-runtime/state/thread-undo";
 import { showThreadUndoNotice } from "./showThreadUndoNotice";
 import { useAtomCommand } from "../state/use-atom-command";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";

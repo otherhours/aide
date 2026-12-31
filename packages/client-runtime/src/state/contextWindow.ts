@@ -1,17 +1,17 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
 import type {
   OrchestrationV2ProviderTurn,
   OrchestrationV2ProviderTurnTokenUsage,
   OrchestrationV2ProviderThread,
-} from "@aide/contracts/orchestrationV2";
-import type { ThreadTokenUsageSnapshot } from "@aide/contracts/providerRuntime";
-import type { ServerProvider } from "@aide/contracts/server";
-import { resolveIdleCompaction, type ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/orchestrationV2";
+import type { ThreadTokenUsageSnapshot } from "@diffy/contracts/providerRuntime";
+import type { ServerProvider } from "@diffy/contracts/server";
+import { resolveIdleCompaction, type ServerSettings } from "@diffy/contracts/settings";
 import {
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
   isClaudeResumeCompactionQuestion,
   resumeCompactionAvailableAtMs,
-} from "@aide/shared/claudeCompaction";
+} from "@diffy/shared/claudeCompaction";
 import * as DateTime from "effect/DateTime";
 
 import { resolvePendingHandoff } from "../handoff.ts";

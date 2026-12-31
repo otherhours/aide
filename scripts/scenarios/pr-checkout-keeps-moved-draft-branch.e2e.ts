@@ -1,9 +1,9 @@
 /// <reference lib="dom" />
-import type { GitPreparePullRequestThreadResult } from "@aide/contracts/git";
+import type { GitPreparePullRequestThreadResult } from "@diffy/contracts/git";
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 declare global {
   interface Window {
@@ -17,9 +17,9 @@ declare global {
 test(
   "A pull request checkout cannot change the branch after the draft moves to another project",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", {
-      "aide.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", {
+      "diffy.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     await runPromise(
       run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], {
@@ -27,8 +27,8 @@ test(
       }),
     );
 
-    await aide.project("other-project", {
-      "aide.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+    await diffy.project("other-project", {
+      "diffy.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const worktree = `${project}-review`;
     await runPromise(
@@ -79,7 +79,7 @@ test(
       };
     }, prepared);
 
-    await aide.open("/new?pr=example/demo/42");
+    await diffy.open("/new?pr=example/demo/42");
     await screen.getByRole("button", "Check out", { exact: true }).tap();
     const composer = screen.getByRole("textbox");
     const prompt = "Explain the pull request changes";

@@ -1,17 +1,17 @@
 /**
  * Records an fx ACP replay transcript through the real orchestrator and FxAdapter.
- * Run from apps/server with fx on PATH (or AIDE_FX_BIN), signed in under HOME:
+ * Run from apps/server with fx on PATH (or DIFFY_FX_BIN), signed in under HOME:
  *   node scripts/record-fx-acp-replay-fixture.ts --scenario simple
  * fx 0.0.14+ saves each recorded mode as the default in ~/.fx/settings.json; restore it after.
  */
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ProviderReplayEntry } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { FxSettings } from "@aide/provider-fx/settings";
-import { FX_DRIVER_KIND, makeFxAcpRuntime, makeFxAdapter } from "@aide/provider-fx/testing";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+import type { ProviderReplayEntry } from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { FxSettings } from "@diffy/provider-fx/settings";
+import { FX_DRIVER_KIND, makeFxAcpRuntime, makeFxAdapter } from "@diffy/provider-fx/testing";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveSelfInvocation } from "@diffy/shared/nodeRuntime";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Config from "effect/Config";
@@ -24,11 +24,11 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 
-import { ACP_PROTOCOL } from "@aide/provider-acp/server/adapter";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
-import { checkpointWorkspace } from "@aide/provider-testing/replayWorkspace";
+import { ACP_PROTOCOL } from "@diffy/provider-acp/server/adapter";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
+import { checkpointWorkspace } from "@diffy/provider-testing/replayWorkspace";
 import * as ProviderAdapterRegistry from "../src/orchestration-v2/ProviderAdapterRegistry.ts";
 import { provideDeterministicTestRuntime } from "../testkit/DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "../testkit/fixtures/index.ts";
@@ -42,7 +42,7 @@ const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 const HOME_PLACEHOLDER = "/home/fx-replay";
 const FX_INSTANCE_ID = ProviderInstanceId.make("fx");
-const AIDE_INSTRUCTIONS_BODY = /<aide_code_instructions>\n[\s\S]*?\n<\/aide_code_instructions>/u;
+const DIFFY_INSTRUCTIONS_BODY = /<diffy_code_instructions>\n[\s\S]*?\n<\/diffy_code_instructions>/u;
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/giu;
 const TOKEN = /\b(?:sk-|gho_|ghp_|xai-|vercel_)[A-Za-z0-9_-]{8,}\b/gu;
 
@@ -133,7 +133,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   readonly droppedFrames: number;
 } {
   const entries: Array<ProviderReplayEntry> = [];
-  const aideRequests = new Map<string, string>();
+  const diffyRequests = new Map<string, string>();
   const agentRequests = new Map<string, string>();
   let droppedFrames = 0;
   for (const { direction, message } of wire) {
@@ -141,7 +141,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
     if (typeof message.method === "string") {
       const isRequest = message.id !== undefined && message.id !== null;
       if (isRequest) {
-        (direction === "outgoing" ? aideRequests : agentRequests).set(
+        (direction === "outgoing" ? diffyRequests : agentRequests).set(
           String(message.id),
           message.method,
         );
@@ -158,7 +158,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
       });
       continue;
     }
-    const pending = direction === "outgoing" ? agentRequests : aideRequests;
+    const pending = direction === "outgoing" ? agentRequests : diffyRequests;
     const method = pending.get(String(message.id));
     if (method === undefined) {
       droppedFrames += 1;
@@ -179,7 +179,7 @@ function wireToEntries(wire: ReadonlyArray<WireMessage>): {
   return { entries, droppedFrames };
 }
 
-/** Replaces aide-owned request content. User prompt text, clientCapabilities, and _meta stay. */
+/** Replaces diffy-owned request content. User prompt text, clientCapabilities, and _meta stay. */
 function normalizeOutboundFrame(frame: Record<string, unknown>) {
   const params = isRecord(frame.params) ? frame.params : undefined;
   if (params === undefined) return frame;
@@ -221,8 +221,8 @@ function normalizeOutboundFrame(frame: Record<string, unknown>) {
               ? {
                   ...part,
                   text: part.text.replace(
-                    AIDE_INSTRUCTIONS_BODY,
-                    "<aide_code_instructions>\n<any>\n</aide_code_instructions>",
+                    DIFFY_INSTRUCTIONS_BODY,
+                    "<diffy_code_instructions>\n<any>\n</diffy_code_instructions>",
                   ),
                 }
               : part,
@@ -333,7 +333,7 @@ function normalizeEntries(input: {
 const DEFAULT_FX_SETTINGS = Schema.decodeSync(FxSettings)({});
 
 const RecorderEnv = Config.all({
-  AIDE_FX_BIN: Config.String("AIDE_FX_BIN").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  DIFFY_FX_BIN: Config.String("DIFFY_FX_BIN").pipe(Config.option, Config.map(Option.getOrUndefined)),
   HOME: Config.String("HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
   USER: Config.String("USER").pipe(Config.option, Config.map(Option.getOrUndefined)),
   AI_GATEWAY_API_KEY: Config.Redacted("AI_GATEWAY_API_KEY").pipe(
@@ -381,7 +381,7 @@ const recordScenario = Effect.fn("recordFxScenario")(function* (fixtureName: str
   };
 
   const tee = makeWireTee();
-  const settings = { ...DEFAULT_FX_SETTINGS, binaryPath: recorderEnv.AIDE_FX_BIN ?? "fx" };
+  const settings = { ...DEFAULT_FX_SETTINGS, binaryPath: recorderEnv.DIFFY_FX_BIN ?? "fx" };
   const layerRegistry = ProviderAdapterRegistry.layerFromAdaptersEffect(
     Effect.gen(function* () {
       const environment = yield* HostProcess.Environment;
@@ -480,7 +480,7 @@ const recordScenario = Effect.fn("recordFxScenario")(function* (fixtureName: str
       generatedBy: "live-fx-recorder",
       fxVersion: initializeAgent.version ?? "unknown",
       normalization:
-        "Session ids are fx-session-NN, the workspace is <workspace>, HOME is /home/fx-replay and the recording user is fx-replay. aide-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. User skill names, emails and token-shaped strings are removed. Timestamps are kept as recorded.",
+        "Session ids are fx-session-NN, the workspace is <workspace>, HOME is /home/fx-replay and the recording user is fx-replay. diffy-owned prompt text, MCP servers and initialize params other than clientCapabilities and _meta are <any>. User skill names, emails and token-shaped strings are removed. Timestamps are kept as recorded.",
       droppedFrames,
     },
     entries: [

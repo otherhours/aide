@@ -1,21 +1,21 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Typing after Quote in a line comment on a file opened in the chat lands in the message box",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", {
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", {
       "src/sample.ts": "const alpha = 1;\nconst beta = 2;\nconst gamma = 3;\n",
     });
-    const thread = await aide.thread({
+    const thread = await diffy.thread({
       project,
       title: "Sample",
       messages: ["See [sample.ts](./src/sample.ts)."],
     });
-    await aide.open(thread);
+    await diffy.open(thread);
     // A message sent through the CLI shows collapsed under its sender.
     await screen.getByRole("button", /^Agent See/).tap();
     await screen

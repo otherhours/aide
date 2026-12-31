@@ -1,46 +1,46 @@
-import type { AssetImageDimensions, AssetResource } from "@aide/contracts/assets";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { AssetImageDimensions, AssetResource } from "@diffy/contracts/assets";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   isToolLifecycleItemType,
   type RuntimeItemStatus,
   type ToolActivitySource,
   type ToolActivitySurface,
   type ToolActivityIcon,
-} from "@aide/contracts/providerRuntime";
-import type { ToolCallVisibility } from "@aide/contracts/settings";
+} from "@diffy/contracts/providerRuntime";
+import type { ToolCallVisibility } from "@diffy/contracts/settings";
 import {
-  resolveAideMcpSummaryAction,
-  resolveAideMcpToolDefinition,
-  type AideMcpToolDefinition,
-  type AideMcpToolSummaryAction,
-} from "@aide/shared/aideMcpToolPresentation";
-import { classifyMarkdownImageSource } from "@aide/client-runtime/markdown-images";
-import { formatConjunctionList } from "@aide/client-runtime/list-format";
-import { resolveMediaSource } from "@aide/client-runtime/media-source";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { viewedImageMarkdownSource } from "@aide/shared/markdownLinks";
-import { viewedImagePreviewPath } from "@aide/shared/mediaPreview";
-import { formatTokens } from "@aide/shared/usageFormat";
+  resolveDiffyMcpSummaryAction,
+  resolveDiffyMcpToolDefinition,
+  type DiffyMcpToolDefinition,
+  type DiffyMcpToolSummaryAction,
+} from "@diffy/shared/diffyMcpToolPresentation";
+import { classifyMarkdownImageSource } from "@diffy/client-runtime/markdown-images";
+import { formatConjunctionList } from "@diffy/client-runtime/list-format";
+import { resolveMediaSource } from "@diffy/client-runtime/media-source";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
+import { viewedImageMarkdownSource } from "@diffy/shared/markdownLinks";
+import { viewedImagePreviewPath } from "@diffy/shared/mediaPreview";
+import { formatTokens } from "@diffy/shared/usageFormat";
 import {
   classifyToolActivity,
   collectToolFilePaths,
   fileChangeOperation,
   formatSearchToolLabel,
-} from "@aide/shared/toolActivity";
-import { toolOutputIndicatesFailure } from "@aide/shared/toolOutput";
+} from "@diffy/shared/toolActivity";
+import { toolOutputIndicatesFailure } from "@diffy/shared/toolOutput";
 
 import {
-  summarizeAideToolCalls,
-  aideToolOutcomeLabel,
-  aideToolResultIndicatesFailure,
-  type AideToolSummaryCall,
-} from "@aide/client-runtime/aideToolSummary";
+  summarizeDiffyToolCalls,
+  diffyToolOutcomeLabel,
+  diffyToolResultIndicatesFailure,
+  type DiffyToolSummaryCall,
+} from "@diffy/client-runtime/diffyToolSummary";
 import { mSource, msg, plural, part } from "gt-i18n";
-import { aideToolSentence } from "./aideToolSentences.ts";
+import { diffyToolSentence } from "./diffyToolSentences.ts";
 import type { M } from "gt-i18n";
 
 export type WorkLogToolLifecycleStatus = RuntimeItemStatus | "stopped" | "idle";
@@ -171,7 +171,7 @@ export function providerErrorPresentation(
 }
 
 export interface WorkLogPresentationEntry {
-  readonly questionAnswer?: import("@aide/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@diffy/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly label: string;
@@ -233,7 +233,7 @@ function workEntryToolName(
     return `${data.server}.${data.tool}`;
   }
   if (typeof data?.toolName === "string") return data.toolName;
-  return resolveAideMcpToolDefinition(entry.toolTitle) ? entry.toolTitle : entry.label;
+  return resolveDiffyMcpToolDefinition(entry.toolTitle) ? entry.toolTitle : entry.label;
 }
 
 function workEntryToolInput(
@@ -256,7 +256,7 @@ function workEntryToolOutput(
     : (data?.output ?? data?.result ?? data?.rawOutput ?? data?.content);
 }
 
-function aideToolStatusKey(status: string | undefined) {
+function diffyToolStatusKey(status: string | undefined) {
   return status === "inProgress" ||
     status === "completed" ||
     status === "failed" ||
@@ -266,11 +266,11 @@ function aideToolStatusKey(status: string | undefined) {
     : "other";
 }
 
-function resolveAideMcpToolPresentation(
-  definition: AideMcpToolDefinition | null,
+function resolveDiffyMcpToolPresentation(
+  definition: DiffyMcpToolDefinition | null,
   status: string | undefined,
   data: unknown,
-  call: AideToolSummaryCall,
+  call: DiffyToolSummaryCall,
   resolve: M,
 ) {
   if (!definition) return null;
@@ -300,9 +300,9 @@ function resolveAideMcpToolPresentation(
     number > 0
       ? number
       : null;
-  const sentence = aideToolSentence(definition.labels);
-  const statusKey = aideToolStatusKey(status);
-  // A tool added to the shared table after `aideToolSentences.ts` was generated.
+  const sentence = diffyToolSentence(definition.labels);
+  const statusKey = diffyToolStatusKey(status);
+  // A tool added to the shared table after `diffyToolSentences.ts` was generated.
   const [action, running, completed] = definition.labels;
   const fallbackVerb =
     status === "inProgress"
@@ -318,7 +318,7 @@ function resolveAideMcpToolPresentation(
               : running;
   const outcomeLabel =
     status === "completed"
-      ? aideToolOutcomeLabel(
+      ? diffyToolOutcomeLabel(
           definition.summaryAction,
           call,
           resolve,
@@ -417,14 +417,14 @@ export function resolveWorkEntryToolPresentation(
   fallbackStatus?: "inProgress" | "completed",
   resolve: M = mSource,
 ) {
-  const definition = resolveAideMcpToolDefinition(
+  const definition = resolveDiffyMcpToolDefinition(
     workEntryToolName(entry),
     workEntryToolInput(entry),
   );
   const output = workEntryToolOutput(entry);
-  const failed = definition !== null && aideToolResultIndicatesFailure(output);
+  const failed = definition !== null && diffyToolResultIndicatesFailure(output);
   const status = entry.toolLifecycleStatus ?? fallbackStatus;
-  return resolveAideMcpToolPresentation(
+  return resolveDiffyMcpToolPresentation(
     definition,
     failed ? "failed" : status,
     entry.toolData,
@@ -462,8 +462,8 @@ function workEntryIndicatesToolFailureFromOutput(
   // "that exit code 2 is expected" as a failed tool.
   if (!workLogEntryIsToolLike(entry) || entry.itemType === "reasoning") return false;
   if (
-    resolveAideMcpToolDefinition(workEntryToolName(entry)) &&
-    aideToolResultIndicatesFailure(workEntryToolOutput(entry))
+    resolveDiffyMcpToolDefinition(workEntryToolName(entry)) &&
+    diffyToolResultIndicatesFailure(workEntryToolOutput(entry))
   ) {
     return true;
   }
@@ -991,7 +991,7 @@ function joinClauses(items: ReadonlyArray<string>, resolve: M, locale = "en"): s
   return formatConjunctionList(items, locale, resolve);
 }
 
-function aideToolSummaryCall(entry: WorkLogPresentationEntry): AideToolSummaryCall {
+function diffyToolSummaryCall(entry: WorkLogPresentationEntry): DiffyToolSummaryCall {
   return {
     input: workEntryToolInput(entry),
     output: workEntryToolOutput(entry),
@@ -1006,7 +1006,7 @@ function aideToolSummaryCall(entry: WorkLogPresentationEntry): AideToolSummaryCa
   };
 }
 
-function summaryActionPriority(action: ToolGroupAction | AideMcpToolSummaryAction): number {
+function summaryActionPriority(action: ToolGroupAction | DiffyMcpToolSummaryAction): number {
   switch (action) {
     case "command":
     case "edit":
@@ -1085,35 +1085,35 @@ export function summarizeToolGroup(
   }
   entries = summarizedSteps(toolEntries);
   const groups = new Map<
-    ToolGroupAction | AideMcpToolSummaryAction,
+    ToolGroupAction | DiffyMcpToolSummaryAction,
     {
       action: ToolGroupAction;
-      aideAction: AideMcpToolSummaryAction | null;
+      diffyAction: DiffyMcpToolSummaryAction | null;
       entries: WorkLogPresentationEntry[];
     }
   >();
   const sources = new Map<string, ToolActivitySource>();
   for (const entry of entries) {
-    const aideAction = resolveAideMcpSummaryAction(
+    const diffyAction = resolveDiffyMcpSummaryAction(
       workEntryToolName(entry),
-      aideToolSummaryCall(entry).input,
+      diffyToolSummaryCall(entry).input,
     );
-    if (entry.toolSource && aideAction === null) {
+    if (entry.toolSource && diffyAction === null) {
       sources.set(entry.toolSource.key, entry.toolSource);
       continue;
     }
     const action = toolGroupAction(entry);
-    const key = aideAction ?? action;
+    const key = diffyAction ?? action;
     const group = groups.get(key);
     if (group) group.entries.push(entry);
-    else groups.set(key, { action, aideAction, entries: [entry] });
+    else groups.set(key, { action, diffyAction, entries: [entry] });
   }
   const summaries = [...groups].map(([action, group], index) => ({
     index,
     count: group.entries.length,
     priority: summaryActionPriority(action),
-    ...(group.aideAction
-      ? summarizeAideToolCalls(group.aideAction, group.entries.map(aideToolSummaryCall), resolve)
+    ...(group.diffyAction
+      ? summarizeDiffyToolCalls(group.diffyAction, group.entries.map(diffyToolSummaryCall), resolve)
       : {
           label: summarizeToolGroupAction(group.action, group.entries, resolve),
           failedCount: group.entries.filter(workEntryDisplayIndicatesToolFailure).length,
@@ -1149,7 +1149,7 @@ export function summarizeToolGroup(
   const sourcedCount = entries.filter(
     (entry) =>
       entry.toolSource !== undefined &&
-      resolveAideMcpToolDefinition(workEntryToolName(entry)) === null,
+      resolveDiffyMcpToolDefinition(workEntryToolName(entry)) === null,
   ).length;
   const remainingCount =
     entries.length - sourcedCount - selected.reduce((count, group) => count + group.count, 0);

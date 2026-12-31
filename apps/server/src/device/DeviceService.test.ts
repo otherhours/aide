@@ -1,23 +1,23 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   DeviceId,
   DeviceOperationError,
   LOCAL_DEVICE_HOST_ID,
   type DeviceSummary,
   type SshDeviceHostConfig,
-} from "@aide/contracts/device";
-import type { ServerSettings as Settings } from "@aide/contracts/settings";
+} from "@diffy/contracts/device";
+import type { ServerSettings as Settings } from "@diffy/contracts/settings";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@aide/shared/Net";
+import * as NetService from "@diffy/shared/Net";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
@@ -35,7 +35,7 @@ import * as ProcessRunner from "../processRunner.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as DeviceHost from "./DeviceHost.ts";
 import { makeDeviceHubOperations } from "./DeviceHubOperations.ts";
-import { NodeRuntimeUnavailableError } from "@aide/shared/nodeRuntime";
+import { NodeRuntimeUnavailableError } from "@diffy/shared/nodeRuntime";
 
 import * as DeviceService from "./DeviceService.ts";
 import { agentDeviceSession, releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";
@@ -919,7 +919,7 @@ it.effect.each(["shutdown", "close"] as const)(
         stopAgent: Effect.void,
         stop: Effect.void,
       };
-      const launchers = new Set(["aide-from-a-previous-run"]);
+      const launchers = new Set(["diffy-from-a-previous-run"]);
       const released: Array<[string, boolean]> = [];
       // Whether the device was still on when each session was released.
       const releasedWhileBooted: Array<boolean> = [];
@@ -1280,7 +1280,7 @@ it.effect(
 it.effect("reconciles SSH host settings without publishing no-op changes", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-device-reconcile-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-device-reconcile-" });
     const settings = yield* ServerSettings.ServerSettingsService;
     // Each change is acknowledged after reconciliation consumed it, so no-ops are observable.
     const changes = yield* Queue.unbounded<{ value: Settings; done: Deferred.Deferred<void> }>();
@@ -1448,7 +1448,7 @@ it.effect("a failed tool update reports a safe exit failure", () =>
       Layer.mergeAll(
         ServerSettings.layerTest({ enableDeviceSupport: true }),
         layerSecretResolver,
-        ServerConfig.layerTest(process.cwd(), { prefix: "aide-device-update-" }),
+        ServerConfig.layerTest(process.cwd(), { prefix: "diffy-device-update-" }),
         NodeCrypto.layer,
         NetService.layer,
       ).pipe(Layer.provideMerge(NodeServices.layer)),
@@ -1734,13 +1734,13 @@ describe("locating a device id across hosts", () => {
 
   it.effect("opens a running emulator by its AVD name when it booted before open refreshed", () =>
     withHosts(
-      [listingHost(macMini, [{ id: "emulator-5554", name: "AIDE_Agent_Fold_API37" }])],
+      [listingHost(macMini, [{ id: "emulator-5554", name: "DIFFY_Agent_Fold_API37" }])],
       (service) =>
         Effect.gen(function* () {
           const opened = yield* service.open({
             threadId,
             hostId: "mac-mini",
-            deviceId: DeviceId.make("AIDE_Agent_Fold_API37"),
+            deviceId: DeviceId.make("DIFFY_Agent_Fold_API37"),
             platform: "android",
           });
           expect(opened).toMatchObject({

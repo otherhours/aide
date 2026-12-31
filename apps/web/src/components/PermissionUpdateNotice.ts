@@ -1,5 +1,5 @@
-import { sessionHasLegacyPermissions } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { sessionHasLegacyPermissions } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type { AnyRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 import * as Schema from "effect/Schema";
@@ -37,7 +37,7 @@ const unscopedEnvironmentIdsAtom = Atom.make((get) =>
   }),
 ).pipe(Atom.withLabel("web-unscoped-permission-environment-ids"));
 
-const dismissalKey = (environmentId: EnvironmentId) => `aide:permission-update:v1:${environmentId}`;
+const dismissalKey = (environmentId: EnvironmentId) => `diffy:permission-update:v1:${environmentId}`;
 
 /** Shows the notice and returns a withdraw that closes it without recording a dismissal. */
 function showPermissionNotice(

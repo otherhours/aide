@@ -1,7 +1,7 @@
 import { expect, it } from "vite-plus/test";
 
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { IssueListInput } from "@aide/contracts/issue";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { IssueListInput } from "@diffy/contracts/issue";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 

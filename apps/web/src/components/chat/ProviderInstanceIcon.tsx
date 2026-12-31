@@ -6,9 +6,9 @@ import {
   providerInstanceGlyphs,
   providerInstanceInitials,
   providerInstanceTabMetrics,
-} from "@aide/client-runtime/state/provider-instance-display";
+} from "@diffy/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import {
   AnthropicIcon,
   AntigravityIcon,

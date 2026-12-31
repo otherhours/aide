@@ -1,14 +1,14 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 
 // The GitHub star prompt's rules, shared by every client: when to ask, what counts as a
 // dismissal, and which servers still need one written.
 
-const GITHUB_STAR_PROMPT_REPOSITORY = "otherhours/aide";
+const GITHUB_STAR_PROMPT_REPOSITORY = "otherhours/diffy";
 export const GITHUB_STAR_PROMPT_URL = `https://github.com/${GITHUB_STAR_PROMPT_REPOSITORY}`;
 // Separate keys so a count written by another tab can never undo a dismissal.
-export const GITHUB_STAR_PROMPT_SENT_KEY = "aide:github-star-prompt:sent";
-export const GITHUB_STAR_PROMPT_DISMISSED_KEY = "aide:github-star-prompt:dismissed";
+export const GITHUB_STAR_PROMPT_SENT_KEY = "diffy:github-star-prompt:sent";
+export const GITHUB_STAR_PROMPT_DISMISSED_KEY = "diffy:github-star-prompt:dismissed";
 /** How long the focused page must go without input before asking. */
 export const GITHUB_STAR_PROMPT_IDLE_MS = 30_000;
 const PROMPTS_BEFORE_ASKING = 5;

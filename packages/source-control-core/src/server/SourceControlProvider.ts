@@ -1,7 +1,7 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
 import type {
   ChangeRequest,
   ChangeRequestState,
@@ -10,7 +10,7 @@ import type {
   SourceControlProviderKind,
   SourceControlRepositoryCloneUrls,
   SourceControlRepositoryVisibility,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 
 export interface SourceControlLinkSubject {
   readonly title: string;
@@ -142,7 +142,7 @@ export interface CreatedChangeRequest extends ChangeRequest {
  * the listing that follows in the same lookup; null means every call reads git itself.
  */
 export const BranchLookup = Context.Reference<object | null>(
-  "@aide/source-control-core/server/SourceControlProvider/BranchLookup",
+  "@diffy/source-control-core/server/SourceControlProvider/BranchLookup",
   { defaultValue: () => null },
 );
 
@@ -200,7 +200,7 @@ export class SourceControlProvider extends Context.Service<
       readonly repository: string | null;
     }) => Effect.Effect<boolean>;
     /**
-     * Told when aide records `baseBranch`, a branch name on the host, as the base `branch` was cut
+     * Told when diffy records `baseBranch`, a branch name on the host, as the base `branch` was cut
      * from, for a host whose own tools keep that in git config of their own.
      */
     readonly recordBranchBase?: (input: {
@@ -286,4 +286,4 @@ export class SourceControlProvider extends Context.Service<
       readonly force?: boolean;
     }) => Effect.Effect<void, SourceControlProviderError>;
   }
->()("@aide/source-control-core/server/SourceControlProvider") {}
+>()("@diffy/source-control-core/server/SourceControlProvider") {}

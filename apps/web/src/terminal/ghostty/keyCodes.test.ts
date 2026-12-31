@@ -5,7 +5,7 @@ import {
   ghosttyConsumedMods,
   ghosttyKeyForCode,
   ghosttyUnshiftedCodepoint,
-} from "@aide/terminal-ghostty/keyCodes";
+} from "@diffy/terminal-ghostty/keyCodes";
 
 describe("ghosttyKeyForCode", () => {
   it("matches the pinned native key enum after the function keys", () => {

@@ -1,5 +1,5 @@
 import { applyThreadPullRequestLinkUpdate } from "../threadPullRequests.ts";
-import type { MessageId, PlanId, TurnItemId } from "@aide/contracts/baseSchemas";
+import type { MessageId, PlanId, TurnItemId } from "@diffy/contracts/baseSchemas";
 import {
   applyOrchestrationV2ThreadVisit,
   isQueuedProviderThreadPlaceholder,
@@ -8,18 +8,18 @@ import {
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadTextDelta,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import type * as DateTime from "effect/DateTime";
 import {
   restoreSubagentBodies,
   restoreTurnItemBodies,
   type DedupedBodySource,
-} from "@aide/shared/orchestrationV2DedupedBodies";
+} from "@diffy/shared/orchestrationV2DedupedBodies";
 import {
   createOrchestrationV2TurnItemVisibility,
   isOrchestrationV2TurnItemVisible,
   withPreviousProviderTurnUsage,
-} from "@aide/shared/orchestrationV2Timeline";
+} from "@diffy/shared/orchestrationV2Timeline";
 
 export type ApplyOrchestrationV2ProjectionEventOptions = {
   readonly partialTimeline?: boolean;

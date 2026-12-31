@@ -1,26 +1,26 @@
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerConfig } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ServerConfig } from "@diffy/contracts/server";
+import type { ServerSettings } from "@diffy/contracts/settings";
 import {
   type SourceControlDiscoveryResult,
   type SourceControlRepositoryInfo,
   SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/sourceControl";
 import {
   cloneUrlProtocol,
   cloneUrlRepositoryPath,
   isScpLikeCloneUrl,
   withoutScpQuery,
-} from "@aide/shared/cloneUrl";
+} from "@diffy/shared/cloneUrl";
 import {
   isAbsolutePath,
   isExplicitRelativePath,
   isHostPath,
   newProjectFolderName,
-} from "@aide/shared/path";
-import { parseUrl } from "@aide/shared/url";
-import { parseGitRemoteHost } from "@aide/source-control-core/shared/definition";
+} from "@diffy/shared/path";
+import { parseUrl } from "@diffy/shared/url";
+import { parseGitRemoteHost } from "@diffy/source-control-core/shared/definition";
 import * as Arr from "effect/Array";
 import * as Option from "effect/Option";
 import * as Order from "effect/Order";

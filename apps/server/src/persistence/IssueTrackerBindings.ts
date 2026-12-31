@@ -4,12 +4,12 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
-import { ProjectId } from "@aide/contracts/baseSchemas";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
 import {
   IssueTrackerAccountId,
   IssueTrackerKind,
   IssueTrackerProjectBinding,
-} from "@aide/contracts/issue";
+} from "@diffy/contracts/issue";
 
 import {
   PersistenceDecodeError,
@@ -75,7 +75,7 @@ export class IssueTrackerBindingsRepository extends Context.Service<
       readonly createdAt: string;
     }) => Effect.Effect<void, IssueTrackerBindingsRepositoryError>;
   }
->()("aide/persistence/IssueTrackerBindings/IssueTrackerBindingsRepository") {}
+>()("diffy/persistence/IssueTrackerBindings/IssueTrackerBindingsRepository") {}
 
 const encodeAdditionalScopes = Schema.encodeEffect(BindingRow.fields.additionalScopes);
 

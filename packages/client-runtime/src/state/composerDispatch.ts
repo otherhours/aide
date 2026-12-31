@@ -2,8 +2,8 @@ import {
   isClearComposerCommand,
   isForkComposerCommand,
   parseSideChatCommand,
-} from "@aide/shared/composerTrigger";
-import { isUsageLimitsCommand } from "@aide/shared/usageLimits";
+} from "@diffy/shared/composerTrigger";
+import { isUsageLimitsCommand } from "@diffy/shared/usageLimits";
 import { msg } from "gt-i18n";
 
 import { parseCodexFeedbackCommand } from "./threadFeedback.ts";

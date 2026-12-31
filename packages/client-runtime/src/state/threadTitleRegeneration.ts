@@ -1,6 +1,6 @@
-import type { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ShellSnapshot } from "@aide/contracts/orchestrationV2";
-import type { ThreadTitleRegenerationOutcome } from "@aide/contracts/threadTitle";
+import type { CommandId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ShellSnapshot } from "@diffy/contracts/orchestrationV2";
+import type { ThreadTitleRegenerationOutcome } from "@diffy/contracts/threadTitle";
 import * as Effect from "effect/Effect";
 import type * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

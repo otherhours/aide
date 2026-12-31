@@ -1,11 +1,11 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, expect, it } from "@effect/vitest";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
-import type { SourceControlDriverInstance } from "@aide/source-control-core/server/driver";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
+import * as FeatureFlags from "@diffy/shared/FeatureFlags";
+import * as SourceControlRateLimit from "@diffy/source-control-core/server/SourceControlRateLimit";
+import type { SourceControlDriverInstance } from "@diffy/source-control-core/server/driver";
+import * as TestSourceControlHost from "@diffy/source-control-testing/TestSourceControlHost";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";

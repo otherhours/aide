@@ -1,4 +1,4 @@
-// oxlint-disable aide/no-global-process-runtime -- This script runs on the device host without aide dependencies.
+// oxlint-disable diffy/no-global-process-runtime -- This script runs on the device host without diffy dependencies.
 const maintenanceFs = require("node:fs");
 const maintenancePath = require("node:path");
 const maintenanceAlive = (pid) => {

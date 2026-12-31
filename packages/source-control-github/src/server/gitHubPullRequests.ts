@@ -1,4 +1,4 @@
-import { trimOptionalString } from "@aide/source-control-core/server/pullRequestUtils";
+import { trimOptionalString } from "@diffy/source-control-core/server/pullRequestUtils";
 import type * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 

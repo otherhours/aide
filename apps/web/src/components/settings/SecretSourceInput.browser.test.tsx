@@ -1,5 +1,5 @@
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import { SecretProviderKind } from "@aide/contracts/settings";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
+import { SecretProviderKind } from "@diffy/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

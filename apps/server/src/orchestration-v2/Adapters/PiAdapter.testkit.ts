@@ -4,11 +4,11 @@ import {
   ProviderReplayEntry,
   type ProviderReplayTranscript,
   type ProviderReplayEntry as ProviderReplayEntryType,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import {
   ProviderInstanceId,
   type ResolvedProviderInstanceEnvironment,
-} from "@aide/contracts/providerInstance";
+} from "@diffy/contracts/providerInstance";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -19,14 +19,14 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type { ProviderReplayGate } from "@aide/provider-testing/replayGate";
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { ProviderAdapterDriverCreateError } from "@aide/provider-core/server/adapterDriver";
+import type { ProviderReplayGate } from "@diffy/provider-testing/replayGate";
+import * as TestProviderHost from "@diffy/provider-testing/TestProviderHost";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import { ProviderAdapterDriverCreateError } from "@diffy/provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/ProviderReplayHarness.ts";
-import { PI_PROVIDER, PiAdapterDriver } from "@aide/provider-pi/server";
-import { PiDriver } from "@aide/provider-pi/server/driver";
+import { PI_PROVIDER, PiAdapterDriver } from "@diffy/provider-pi/server";
+import { PiDriver } from "@diffy/provider-pi/server/driver";
 
 export const PI_RPC_REPLAY_PROTOCOL = "pi.rpc-jsonl";
 export const PI_REPLAY_ANY = "<any>";
@@ -119,7 +119,7 @@ function replayValueMatches(expected: unknown, actual: unknown): boolean {
   return Object.is(expected, actual);
 }
 
-const ADAPTER_REQUEST_ID = /^aide-(?:prompt-)?\d+$/u;
+const ADAPTER_REQUEST_ID = /^diffy-(?:prompt-)?\d+$/u;
 
 function adapterRequestId(frame: unknown): string | undefined {
   const id = isRecord(frame) ? frame.id : undefined;

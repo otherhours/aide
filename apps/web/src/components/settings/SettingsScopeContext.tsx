@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { AIDE_PROJECT_FILE_NAME, type AideProjectFile } from "@aide/contracts/aideProjectFile";
-import { parseAideProjectFile } from "@aide/shared/aideProjectFile";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { DIFFY_PROJECT_FILE_NAME, type DiffyProjectFile } from "@diffy/contracts/diffyProjectFile";
+import { parseDiffyProjectFile } from "@diffy/shared/diffyProjectFile";
 import { useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -30,20 +30,20 @@ type ProjectFileMember = readonly [
 const memberProjectFilesAtom = Atom.family((membersKey: string) => {
   const members = JSON.parse(membersKey) as ReadonlyArray<ProjectFileMember>;
   return Atom.make((get) => {
-    const files = new Map<string, AideProjectFile | null>();
+    const files = new Map<string, DiffyProjectFile | null>();
     for (const [environmentId, workspaceRoot, physicalProjectKey] of members) {
       const result = get(
-        getProjectFileQueryAtom(environmentId, workspaceRoot, AIDE_PROJECT_FILE_NAME),
+        getProjectFileQueryAtom(environmentId, workspaceRoot, DIFFY_PROJECT_FILE_NAME),
       );
       if (result.waiting) continue;
       const data =
-        get(optimisticFileAtom(environmentId, workspaceRoot, AIDE_PROJECT_FILE_NAME))?.data ??
+        get(optimisticFileAtom(environmentId, workspaceRoot, DIFFY_PROJECT_FILE_NAME))?.data ??
         AsyncResult.getOrElse(result, () => null);
       files.set(
         physicalProjectKey,
         data === null || data.exists === false || data.truncated
           ? null
-          : parseAideProjectFile(data.contents),
+          : parseDiffyProjectFile(data.contents),
       );
     }
     return files;

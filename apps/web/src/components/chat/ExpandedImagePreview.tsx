@@ -1,20 +1,20 @@
-import type { AssetCreateUrlResult, AssetResource } from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SnapShotSource } from "@aide/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { AssetCreateUrlResult, AssetResource } from "@diffy/contracts/assets";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { SnapShotSource } from "@diffy/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 
 import type { ComposerFileAttachment } from "../../composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../types";
-import { imageMimeType } from "@aide/shared/image";
-import { videoMimeType } from "@aide/shared/video";
+import { imageMimeType } from "@diffy/shared/image";
+import { videoMimeType } from "@diffy/shared/video";
 import { getMessages, msg } from "gt-react";
 
-import { resolveMediaSource } from "@aide/client-runtime/media-source";
-import { resolveAssetUrl } from "@aide/client-runtime/state/assets";
+import { resolveMediaSource } from "@diffy/client-runtime/media-source";
+import { resolveAssetUrl } from "@diffy/client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import type { MediaActionSource } from "../media/MediaActions";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

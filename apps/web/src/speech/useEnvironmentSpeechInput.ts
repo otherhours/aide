@@ -10,26 +10,26 @@ import {
   speechModelDownloadErrorDetail,
   VoiceTranscriptionError,
   voiceInputBlocksSubmission,
-} from "@aide/client-runtime/voice-input";
+} from "@diffy/client-runtime/voice-input";
 import type {
   EnvironmentPresentation as BaseEnvironmentPresentation,
   PreparedConnection,
-} from "@aide/client-runtime/connection";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/connection";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import {
   CLOUD_SPEECH_LABELS,
   type EnvironmentSpeechModel,
   type EnvironmentSpeechStatus,
   type SpeechBenchmarkTier,
-} from "@aide/contracts/speech";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { chooseSetupSpeechModel } from "@aide/shared/speech";
+} from "@diffy/contracts/speech";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
+import { chooseSetupSpeechModel } from "@diffy/shared/speech";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
-import { translatableMessage } from "@aide/client-runtime/errors";
-import type { AttachmentAddition } from "@aide/client-runtime/state/attachments";
+import { translatableMessage } from "@diffy/client-runtime/errors";
+import type { AttachmentAddition } from "@diffy/client-runtime/state/attachments";
 import { useMessages, msg, useGT } from "gt-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
@@ -316,7 +316,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
     rawAudio,
   };
   const latestRef = useRef(latest);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- publishes committed props before an async completion can read them through the session
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- publishes committed props before an async completion can read them through the session
   useLayoutEffect(() => {
     // Let a download or an already open setup dialog finish loading in the background.
     if (rawAudio && !latestRef.current.rawAudio && !setup.downloading && !setup.open)
@@ -325,7 +325,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
     latestSetupRef.current = setup;
   });
   const mountedRef = useRef(false);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- invalidate setup requests when their transcription destination changes or the editor unmounts
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- invalidate setup requests when their transcription destination changes or the editor unmounts
   useEffect(() => {
     mountedRef.current = true;
     return () => {
@@ -334,15 +334,15 @@ export function useEnvironmentSpeechInput(input: HookInput) {
     };
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- a new destination runs the cleanup, which drops setup requests for the old one
   }, [destinationSession]);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- release a recording that cannot outlive its editor, even when it belongs to a previous destination
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- release a recording that cannot outlive its editor, even when it belongs to a previous destination
   useEffect(() => () => session?.ownerChanged(latestRef.current.input.ownerKey), [session]);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- tells the global indicator this draft is on screen
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- tells the global indicator this draft is on screen
   useEffect(
     () => (input.presented === false ? undefined : presentVoiceOwner(input.ownerKey)),
     [input.ownerKey, input.presented],
   );
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- probes the chosen environment's speech status once its connection is available
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- probes the chosen environment's speech status once its connection is available
   useEffect(() => {
     if (rawAudio || !prepared || cloudProvider) return;
     let disposed = false;
@@ -360,7 +360,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
   const currentStatus = !cloudProvider && status?.prepared === prepared ? status.value : null;
   const setupModelId = setup.model?.id;
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- polls download progress while setup owns an active model download
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- polls download progress while setup owns an active model download
   useEffect(() => {
     if (!(setup.open || setup.inline) || !setup.downloading || !prepared || !setupModelId) return;
     let disposed = false;
@@ -390,7 +390,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
   }, [prepared, setup.downloading, setup.inline, setup.open, setupModelId]);
 
   const previousOwnerRef = useRef(input.ownerKey);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- abandons a recording that cannot outlive its editor when the draft's owner changes
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- abandons a recording that cannot outlive its editor when the draft's owner changes
   useEffect(() => {
     const previous = previousOwnerRef.current;
     if (previous === input.ownerKey && !input.disabled) return;
@@ -471,7 +471,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
     };
   });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- a remounted editor takes over its draft's running recording so a queued Send still sees the transcript
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- a remounted editor takes over its draft's running recording so a queued Send still sees the transcript
   useEffect(() => {
     if (session?.ownerKey === input.ownerKey && voiceInputBlocksSubmission(session.state))
       session.adopt(createTarget());
@@ -708,7 +708,7 @@ export function useEnvironmentSpeechInput(input: HookInput) {
     );
   });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- continues the mic press that granted this machine as the destination once that grant's session and connection exist
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- continues the mic press that granted this machine as the destination once that grant's session and connection exist
   useEffect(() => {
     const press = grantedPressRef.current;
     if (!press) return;

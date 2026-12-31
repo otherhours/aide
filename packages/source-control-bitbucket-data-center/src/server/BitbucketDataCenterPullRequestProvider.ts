@@ -6,18 +6,18 @@ import {
   type PullRequestMergeMethod,
   type PullRequestReviewPosition,
   type PullRequestViewerPermissions,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 import {
   rollupCheckStatuses,
   sortChecks,
-} from "@aide/source-control-core/server/pullRequestChecks";
+} from "@diffy/source-control-core/server/pullRequestChecks";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@aide/source-control-core/server/PullRequestProvider";
-import { isCommitSha } from "@aide/source-control-core/server/pullRequestUtils";
+} from "@diffy/source-control-core/server/PullRequestProvider";
+import { isCommitSha } from "@diffy/source-control-core/server/pullRequestUtils";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -249,7 +249,7 @@ export const make = Effect.gen(function* () {
     });
     const pullRequest = yield* decodePullRequest(body).pipe(
       Effect.mapError(() =>
-        failure("getPullRequest", "failed", "Bitbucket sent a pull request aide could not read."),
+        failure("getPullRequest", "failed", "Bitbucket sent a pull request diffy could not read."),
       ),
     );
     return { pullRequest, viewer };

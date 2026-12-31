@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@aide/contracts/project";
+import type { ProjectIconColor } from "@diffy/contracts/project";
 import { msg, type Msg } from "gt-react";
 
 export const PROJECT_ICON_COLORS: ReadonlyArray<{

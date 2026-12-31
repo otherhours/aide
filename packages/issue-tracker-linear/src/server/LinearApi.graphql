@@ -91,7 +91,7 @@ fragment LinearPageInfo on PageInfo {
   endCursor
 }
 
-query AideViewer {
+query DiffyViewer {
   viewer {
     ...LinearUser
   }
@@ -107,7 +107,7 @@ query AideViewer {
   }
 }
 
-query AideIssues(
+query DiffyIssues(
   $first: Int!
   $after: String
   $filter: IssueFilter!
@@ -123,7 +123,7 @@ query AideIssues(
   }
 }
 
-query AideIssue($id: String!, $comments: Int!) {
+query DiffyIssue($id: String!, $comments: Int!) {
   issue(id: $id) {
     ...LinearIssue
     # Linear's cursor over an issue's labels repeats labels, so read them as one page.
@@ -194,7 +194,7 @@ query AideIssue($id: String!, $comments: Int!) {
   }
 }
 
-query AideComments($id: String!, $first: Int!, $after: String) {
+query DiffyComments($id: String!, $first: Int!, $after: String) {
   issue(id: $id) {
     comments(first: $first, after: $after, orderBy: createdAt) {
       nodes {
@@ -207,7 +207,7 @@ query AideComments($id: String!, $first: Int!, $after: String) {
   }
 }
 
-query AideTeam($key: String!) {
+query DiffyTeam($key: String!) {
   teams(first: 1, filter: { key: { eq: $key } }) {
     nodes {
       id
@@ -260,7 +260,7 @@ query AideTeam($key: String!) {
   }
 }
 
-mutation AideIssueCreate($input: IssueCreateInput!) {
+mutation DiffyIssueCreate($input: IssueCreateInput!) {
   issueCreate(input: $input) {
     success
     issue {
@@ -270,31 +270,31 @@ mutation AideIssueCreate($input: IssueCreateInput!) {
   }
 }
 
-mutation AideIssueUpdate($id: String!, $input: IssueUpdateInput!) {
+mutation DiffyIssueUpdate($id: String!, $input: IssueUpdateInput!) {
   issueUpdate(id: $id, input: $input) {
     success
   }
 }
 
-mutation AideCommentCreate($input: CommentCreateInput!) {
+mutation DiffyCommentCreate($input: CommentCreateInput!) {
   commentCreate(input: $input) {
     success
   }
 }
 
-mutation AideReactionCreate($input: ReactionCreateInput!) {
+mutation DiffyReactionCreate($input: ReactionCreateInput!) {
   reactionCreate(input: $input) {
     success
   }
 }
 
-mutation AideReactionDelete($id: String!) {
+mutation DiffyReactionDelete($id: String!) {
   reactionDelete(id: $id) {
     success
   }
 }
 
-query AideIssueReactions($id: String!) {
+query DiffyIssueReactions($id: String!) {
   issue(id: $id) {
     reactions {
       ...LinearReaction
@@ -302,7 +302,7 @@ query AideIssueReactions($id: String!) {
   }
 }
 
-query AideCommentReactions($id: String!) {
+query DiffyCommentReactions($id: String!) {
   comment(id: $id) {
     issue {
       id

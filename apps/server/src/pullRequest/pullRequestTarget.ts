@@ -1,8 +1,8 @@
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { PullRequestRef, PullRequestSummary } from "@aide/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { canonicalizeGitCafePullRequestUrl } from "@aide/source-control-definitions/registry";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
+import type { OrchestrationV2ThreadShell } from "@diffy/contracts/orchestrationV2";
+import type { PullRequestRef, PullRequestSummary } from "@diffy/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
+import { canonicalizeGitCafePullRequestUrl } from "@diffy/source-control-definitions/registry";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

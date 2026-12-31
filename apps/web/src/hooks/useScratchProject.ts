@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { RegistryContext } from "@effect/atom-react";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { availableScratchWorkspaceRoot } from "@aide/client-runtime/operations/projects";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
+import { availableScratchWorkspaceRoot } from "@diffy/client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { getMessages, msg } from "gt-react";
 import { useContext } from "react";

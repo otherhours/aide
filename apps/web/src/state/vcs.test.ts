@@ -1,4 +1,4 @@
-import type { VcsStatusResult } from "@aide/contracts/git";
+import type { VcsStatusResult } from "@diffy/contracts/git";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { chatGitStatusAtom } from "./vcs";
 
 vi.mock("../connection/runtime", () => ({ connectionAtomRuntime: {} }));
-vi.mock("@aide/client-runtime/state/vcs", () => ({
+vi.mock("@diffy/client-runtime/state/vcs", () => ({
   createVcsActionManager: () => ({}),
   createVcsEnvironmentAtoms: () => ({}),
   createVcsStatusRevalidationAtomFamily: () => () => null,
@@ -53,7 +53,7 @@ describe("chatGitStatusAtom", () => {
     const pr = () => ({
       number: 42,
       title: "Feature PR",
-      url: "https://github.com/otherhours/aide/pull/42",
+      url: "https://github.com/otherhours/diffy/pull/42",
       baseRef: "main",
       headRef: "feature",
       state: "open" as const,

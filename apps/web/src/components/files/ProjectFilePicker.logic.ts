@@ -1,6 +1,6 @@
-import type { ProjectEntry } from "@aide/contracts/project";
-import { graphemeBounds } from "@aide/shared/graphemes";
-import { normalizeSearchQuery, PATH_QUERY_PREFIX_PATTERN } from "@aide/shared/searchRanking";
+import type { ProjectEntry } from "@diffy/contracts/project";
+import { graphemeBounds } from "@diffy/shared/graphemes";
+import { normalizeSearchQuery, PATH_QUERY_PREFIX_PATTERN } from "@diffy/shared/searchRanking";
 
 export const PROJECT_FILE_PICKER_RESULT_LIMIT = 200;
 

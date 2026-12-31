@@ -1,6 +1,6 @@
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { AuthFilesystemReadScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import { AuthFilesystemReadScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { useGT } from "gt-react";
 
 import { resolveAssetUrl } from "~/assets/assetUrls";

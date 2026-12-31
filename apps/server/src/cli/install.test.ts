@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -14,20 +14,20 @@ import { installCli, offerCliInstall } from "./install.ts";
 
 const VERSION = packageJson.version;
 
-/** A standalone runtime in a temp aide home, started by the npm launcher from an npx cache. */
+/** A standalone runtime in a temp diffy home, started by the npm launcher from an npx cache. */
 const setup = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-install-" });
-  const runtimeDir = path.join(root, ".aide/runtime");
-  const executable = path.join(runtimeDir, "versions", VERSION, "aide");
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-install-" });
+  const runtimeDir = path.join(root, ".diffy/runtime");
+  const executable = path.join(runtimeDir, "versions", VERSION, "diffy");
   yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
   yield* fs.writeFileString(executable, "");
-  const npmPackage = path.join(root, ".npm/_npx/abc/node_modules/aide");
+  const npmPackage = path.join(root, ".npm/_npx/abc/node_modules/diffy");
   yield* fs.makeDirectory(path.join(npmPackage, "bin"), { recursive: true });
   yield* fs.writeFileString(
     path.join(npmPackage, "package.json"),
-    JSON.stringify({ name: "aide", version: VERSION }),
+    JSON.stringify({ name: "diffy", version: VERSION }),
   );
   const binDir = path.join(root, "bin");
   const provide = <A, E, R>(effect: Effect.Effect<A, E, R>, env: NodeJS.ProcessEnv = {}) =>
@@ -39,22 +39,22 @@ const setup = Effect.gen(function* () {
       Effect.provideService(HostProcess.Environment, {
         PATH: "/usr/bin",
         SHELL: "/bin/zsh",
-        AIDE_INSTALL_BIN_DIR: binDir,
-        AIDE_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/aide.mjs"),
+        DIFFY_INSTALL_BIN_DIR: binDir,
+        DIFFY_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/diffy.mjs"),
         ...env,
       }),
     );
-  return { root, npmPackage, runtimeDir, executable, link: path.join(binDir, "aide"), provide };
+  return { root, npmPackage, runtimeDir, executable, link: path.join(binDir, "diffy"), provide };
 });
 
-it.layer(NodeServices.layer)("aide install", (it) => {
-  it.effect("installs the running runtime, records it, and never replaces another aide", () =>
+it.layer(NodeServices.layer)("diffy install", (it) => {
+  it.effect("installs the running runtime, records it, and never replaces another diffy", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const { root, runtimeDir, executable, link, provide } = yield* setup;
 
-      const older = path.join(runtimeDir, "versions/0.0.1/aide");
+      const older = path.join(runtimeDir, "versions/0.0.1/diffy");
       yield* fs.makeDirectory(path.dirname(link), { recursive: true });
       yield* fs.symlink(older, link);
       const installed = yield* provide(installCli());
@@ -62,25 +62,25 @@ it.layer(NodeServices.layer)("aide install", (it) => {
       assert.isFalse(installed.onPath);
       assert.include(installed.pathCommand, "$HOME/bin");
 
-      // A link written through a symlinked aide home is still ours.
+      // A link written through a symlinked diffy home is still ours.
       const alias = path.join(root, "alias");
-      yield* fs.symlink(path.join(root, ".aide"), alias);
+      yield* fs.symlink(path.join(root, ".diffy"), alias);
       yield* fs.remove(link);
-      yield* fs.symlink(path.join(alias, "runtime/versions", VERSION, "aide"), link);
+      yield* fs.symlink(path.join(alias, "runtime/versions", VERSION, "diffy"), link);
       const onPath = yield* provide(installCli(), { PATH: `/usr/bin:${path.join(root, "bin")}/` });
       assert.isTrue(onPath.onPath);
-      // Another aide earlier on PATH still runs first, so `aide` would not run this one.
+      // Another diffy earlier on PATH still runs first, so `diffy` would not run this one.
       const binDir = path.join(root, "bin");
       const otherBin = path.join(root, "other-bin");
       yield* fs.makeDirectory(otherBin);
-      yield* fs.writeFileString(path.join(otherBin, "aide"), "", { mode: 0o755 });
+      yield* fs.writeFileString(path.join(otherBin, "diffy"), "", { mode: 0o755 });
       const installIn = (cwd: string, PATH: string) =>
         provide(installCli().pipe(Effect.provideService(HostProcess.WorkingDirectory, cwd)), {
           PATH,
         });
       const assertShadowed = (result: Effect.Success<ReturnType<typeof installCli>>) => {
         assert.isFalse(result.onPath);
-        assert.equal(result.shadowedBy, path.join(otherBin, "aide"));
+        assert.equal(result.shadowedBy, path.join(otherBin, "diffy"));
         assert.isUndefined(result.pathCommand);
       };
       assertShadowed(yield* provide(installCli(), { PATH: `${otherBin}:${binDir}` }));
@@ -100,30 +100,30 @@ it.layer(NodeServices.layer)("aide install", (it) => {
         assert.isUndefined(installedOnPath.shadowedBy);
       }
       yield* fs.remove(alias);
-      yield* fs.remove(path.join(otherBin, "aide"));
-      yield* fs.makeDirectory(path.join(otherBin, "aide"));
+      yield* fs.remove(path.join(otherBin, "diffy"));
+      yield* fs.makeDirectory(path.join(otherBin, "diffy"));
       const directory = yield* provide(installCli(), {
         PATH: `${otherBin}:${path.join(root, "bin")}`,
       });
       assert.isTrue(directory.onPath);
       assert.isUndefined(directory.shadowedBy);
       const recorded = yield* fs.readFileString(path.join(runtimeDir, "launchers"));
-      assert.equal(recorded, `\n${yield* fs.realPath(path.join(root, "bin"))}/aide\n`);
+      assert.equal(recorded, `\n${yield* fs.realPath(path.join(root, "bin"))}/diffy\n`);
 
       yield* fs.remove(link);
       yield* fs.writeFileString(link, "#!/bin/sh\n");
       const error = yield* provide(installCli()).pipe(Effect.flip);
-      assert.include(error.message, "Another aide is already at");
+      assert.include(error.message, "Another diffy is already at");
       assert.equal(yield* fs.readFileString(link), "#!/bin/sh\n");
 
-      // Only `<version>/aide` is ours, not another program inside a version.
+      // Only `<version>/diffy` is ours, not another program inside a version.
       yield* fs.remove(link);
       yield* fs.symlink(path.join(runtimeDir, "versions/0.0.1/node"), link);
       const sibling = yield* provide(installCli()).pipe(Effect.flip);
-      assert.include(sibling.message, "Another aide is already at");
+      assert.include(sibling.message, "Another diffy is already at");
       // This home's desktop launcher is replaced, as install.sh does.
       yield* fs.remove(link);
-      yield* fs.symlink(path.join(root, ".aide/bin/aide"), link);
+      yield* fs.symlink(path.join(root, ".diffy/bin/diffy"), link);
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
 
@@ -132,13 +132,13 @@ it.layer(NodeServices.layer)("aide install", (it) => {
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
 
-      // install.sh can have written the script through a symlinked AIDE_HOME.
+      // install.sh can have written the script through a symlinked DIFFY_HOME.
       yield* fs.makeDirectory(path.dirname(older));
       yield* fs.writeFileString(older, "", { mode: 0o755 });
-      yield* fs.symlink(path.join(root, ".aide"), alias);
+      yield* fs.symlink(path.join(root, ".diffy"), alias);
       yield* fs.writeFileString(
         link,
-        posixLauncherScript(path.join(alias, "runtime/versions/0.0.1/aide")),
+        posixLauncherScript(path.join(alias, "runtime/versions/0.0.1/diffy")),
       );
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
@@ -158,17 +158,17 @@ it.layer(NodeServices.layer)("aide install", (it) => {
       assert.equal(yield* fs.readFileString(link), "#!/bin/sh\necho raced\n");
       yield* fs.remove(link);
 
-      // Windows writes a aide.cmd: only over its own, and only for paths cmd can run.
-      const shim = path.join(root, "bin", "aide.cmd");
+      // Windows writes a diffy.cmd: only over its own, and only for paths cmd can run.
+      const shim = path.join(root, "bin", "diffy.cmd");
       const windows = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
         provide(effect.pipe(Effect.provideService(HostProcess.Platform, "win32")));
-      const desktopShim = '@echo off\r\nrem Written by aide\r\n"C:\\aide\\aide.exe" "x" %*\r\n';
+      const desktopShim = '@echo off\r\nrem Written by diffy\r\n"C:\\diffy\\diffy.exe" "x" %*\r\n';
       yield* fs.writeFileString(shim, desktopShim);
       const foreignShim = yield* windows(installCli()).pipe(Effect.flip);
-      assert.include(foreignShim.message, "Another aide is already at");
+      assert.include(foreignShim.message, "Another diffy is already at");
       assert.equal(yield* fs.readFileString(shim), desktopShim);
-      // A user's wrapper that also runs a managed aide.exe is still theirs.
-      const wrapper = `@echo off\r\nset FOO=1\r\n"${path.join(runtimeDir, "versions/0.0.1/aide.exe")}" %*`;
+      // A user's wrapper that also runs a managed diffy.exe is still theirs.
+      const wrapper = `@echo off\r\nset FOO=1\r\n"${path.join(runtimeDir, "versions/0.0.1/diffy.exe")}" %*`;
       yield* fs.writeFileString(shim, wrapper);
       yield* windows(installCli()).pipe(Effect.flip);
       assert.equal(yield* fs.readFileString(shim), wrapper);
@@ -181,29 +181,29 @@ it.layer(NodeServices.layer)("aide install", (it) => {
       yield* fs.remove(shim);
       yield* fs.writeFileString(
         shim,
-        `@echo off\r\n"${path.join(runtimeDir, "versions/0.0.1/aide.exe")}" %*`,
+        `@echo off\r\n"${path.join(runtimeDir, "versions/0.0.1/diffy.exe")}" %*`,
       );
       const windowsInstalled = yield* windows(installCli());
       assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
       // A PowerShell command for this window; the saved PATH is left to the user.
       assert.equal(windowsInstalled.pathCommand, `$env:Path += ';${path.join(root, "bin")}'`);
-      // A shim written through a junctioned aide home is still ours.
-      const olderExe = path.join(runtimeDir, "versions/0.0.1/aide.exe");
+      // A shim written through a junctioned diffy home is still ours.
+      const olderExe = path.join(runtimeDir, "versions/0.0.1/diffy.exe");
       yield* fs.writeFileString(olderExe, "");
       const junction = path.join(root, "junction");
-      yield* fs.symlink(path.join(root, ".aide"), junction);
+      yield* fs.symlink(path.join(root, ".diffy"), junction);
       yield* fs.writeFileString(
         shim,
-        `@echo off\r\n"${path.join(junction, "runtime/versions/0.0.1/aide.exe")}" %*`,
+        `@echo off\r\n"${path.join(junction, "runtime/versions/0.0.1/diffy.exe")}" %*`,
       );
       yield* windows(installCli());
       assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${executable}" %*`);
-      // A junction to binDir on PATH is still this install; another aide still shadows it.
+      // A junction to binDir on PATH is still this install; another diffy still shadows it.
       const binJunction = path.join(root, "bin-junction");
       yield* fs.symlink(path.join(root, "bin"), binJunction);
       const otherWinBin = path.join(root, "other-win-bin");
       yield* fs.makeDirectory(otherWinBin);
-      yield* fs.writeFileString(path.join(otherWinBin, "aide.EXE"), "");
+      yield* fs.writeFileString(path.join(otherWinBin, "diffy.EXE"), "");
       const windowsOnPath = (PATH: string) =>
         provide(installCli().pipe(Effect.provideService(HostProcess.Platform, "win32")), { PATH });
       const viaJunction = yield* windowsOnPath(`${binJunction};${otherWinBin}`);
@@ -215,7 +215,7 @@ it.layer(NodeServices.layer)("aide install", (it) => {
           Effect.provideService(FileSystem.FileSystem, {
             ...fs,
             realPath: (target) =>
-              target === path.join(binJunction, "aide.cmd")
+              target === path.join(binJunction, "diffy.cmd")
                 ? fs.realPath(target).pipe(Effect.map((real) => real.toUpperCase()))
                 : fs.realPath(target),
           }),
@@ -226,15 +226,15 @@ it.layer(NodeServices.layer)("aide install", (it) => {
       assert.isUndefined(viaJunctionCased.shadowedBy);
       const shadowedWin = yield* windowsOnPath(`${otherWinBin};${binJunction}`);
       assert.isFalse(shadowedWin.onPath);
-      assert.equal(shadowedWin.shadowedBy, path.join(otherWinBin, "aide.EXE"));
-      // A higher-precedence aide.exe in binDir (direct or junctioned) still shadows aide.cmd.
+      assert.equal(shadowedWin.shadowedBy, path.join(otherWinBin, "diffy.EXE"));
+      // A higher-precedence diffy.exe in binDir (direct or junctioned) still shadows diffy.cmd.
       const directBinDir = path.join(root, "bin");
-      const sameDirExe = path.join(directBinDir, "aide.EXE");
+      const sameDirExe = path.join(directBinDir, "diffy.EXE");
       yield* fs.writeFileString(sameDirExe, "");
       for (const candidateDir of [binJunction, directBinDir]) {
         const shadowedSameDir = yield* windowsOnPath(`${candidateDir};${otherWinBin}`);
         assert.isFalse(shadowedSameDir.onPath);
-        assert.equal(shadowedSameDir.shadowedBy, path.join(candidateDir, "aide.EXE"));
+        assert.equal(shadowedSameDir.shadowedBy, path.join(candidateDir, "diffy.EXE"));
         const cmdFirst = yield* provide(
           installCli().pipe(Effect.provideService(HostProcess.Platform, "win32")),
           { PATH: `${candidateDir};${otherWinBin}`, PATHEXT: ".CMD;.EXE" },
@@ -250,7 +250,7 @@ it.layer(NodeServices.layer)("aide install", (it) => {
         installCli().pipe(
           Effect.provideService(
             HostProcess.ExecutablePath,
-            path.join(runtimeDir, "versions/100%/aide"),
+            path.join(runtimeDir, "versions/100%/diffy"),
           ),
         ),
       ).pipe(Effect.flip);
@@ -267,18 +267,18 @@ it.layer(NodeServices.layer)("aide install", (it) => {
         const { root, runtimeDir, executable, link, provide } = yield* setup;
         const alias = path.join(root, "alias");
         const binDir = path.dirname(link);
-        const pruned = path.join(alias, "runtime/versions/0.0.1/aide");
-        const desktop = path.join(alias, "bin/aide");
+        const pruned = path.join(alias, "runtime/versions/0.0.1/diffy");
+        const desktop = path.join(alias, "bin/diffy");
         const outside = path.join(root, "outside");
-        yield* fs.symlink(path.join(root, ".aide"), alias);
+        yield* fs.symlink(path.join(root, ".diffy"), alias);
         yield* fs.makeDirectory(binDir, { recursive: true });
         yield* fs.makeDirectory(path.join(outside, "d0/d1/d2"), { recursive: true });
         yield* fs.makeDirectory(path.join(outside, "bin"));
-        yield* fs.writeFileString(path.join(outside, "aide"), "", { mode: 0o755 });
-        yield* fs.writeFileString(path.join(outside, "bin/aide"), "", { mode: 0o755 });
+        yield* fs.writeFileString(path.join(outside, "diffy"), "", { mode: 0o755 });
+        yield* fs.writeFileString(path.join(outside, "bin/diffy"), "", { mode: 0o755 });
         yield* fs.symlink(path.join(outside, "d0/d1/d2"), path.join(runtimeDir, "versions/evil"));
         yield* fs.makeDirectory(path.join(runtimeDir, "versions/0.0.1\\tools"));
-        yield* fs.writeFileString(path.join(runtimeDir, "versions/0.0.1\\tools/aide"), "", {
+        yield* fs.writeFileString(path.join(runtimeDir, "versions/0.0.1\\tools/diffy"), "", {
           mode: 0o755,
         });
 
@@ -292,53 +292,53 @@ it.layer(NodeServices.layer)("aide install", (it) => {
         yield* replaced(fs.writeFileString(link, posixLauncherScript(pruned)));
         yield* replaced(fs.symlink(path.relative(binDir, pruned), link));
         yield* replaced(fs.symlink(desktop, link));
-        // install.sh writes `/cwd/./home/...` for a relative AIDE_HOME.
+        // install.sh writes `/cwd/./home/...` for a relative DIFFY_HOME.
         yield* replaced(
           fs.writeFileString(
             link,
-            posixLauncherScript(`${root}/./.aide/runtime/versions/${VERSION}/aide`),
+            posixLauncherScript(`${root}/./.diffy/runtime/versions/${VERSION}/diffy`),
           ),
         );
         yield* replaced(
           fs.writeFileString(
             link,
-            posixLauncherScript(`${root}/bin/../.aide/runtime/versions/${VERSION}/aide`),
+            posixLauncherScript(`${root}/bin/../.diffy/runtime/versions/${VERSION}/diffy`),
           ),
         );
-        yield* replaced(fs.symlink(`../alias/runtime/./versions/${VERSION}/aide`, link));
+        yield* replaced(fs.symlink(`../alias/runtime/./versions/${VERSION}/diffy`, link));
 
         const rejected = [
           // `..` after a symlinked directory leaves it in the kernel's walk, not the lexical one.
-          `${alias}/runtime/versions/evil/../0.0.1/aide`,
-          `${alias}/runtime/versions/evil/../${VERSION}/aide`,
-          `${alias}/runtime/versions/evil/../../../bin/aide`,
-          `${alias}/runtime/versions/missing/../0.0.1/aide`,
+          `${alias}/runtime/versions/evil/../0.0.1/diffy`,
+          `${alias}/runtime/versions/evil/../${VERSION}/diffy`,
+          `${alias}/runtime/versions/evil/../../../bin/diffy`,
+          `${alias}/runtime/versions/missing/../0.0.1/diffy`,
           // On POSIX this is one literal filename in binDir, not a path up to the runtime.
-          "..\\.aide\\runtime\\versions\\0.0.1\\aide",
-          "../alias/runtime/versions/0.0.1\\aide",
+          "..\\.diffy\\runtime\\versions\\0.0.1\\diffy",
+          "../alias/runtime/versions/0.0.1\\diffy",
           // A backslash inside the version directory, followed by a real separator.
-          "../alias/runtime/versions/0.0.1\\tools/aide",
-          path.join(outside, "aide"),
+          "../alias/runtime/versions/0.0.1\\tools/diffy",
+          path.join(outside, "diffy"),
         ];
         for (const bad of rejected) {
           yield* fs.remove(link, { force: true });
           yield* fs.symlink(bad, link);
           const error = yield* provide(installCli()).pipe(Effect.flip);
-          assert.include(error.message, "Another aide is already at", bad);
+          assert.include(error.message, "Another diffy is already at", bad);
         }
 
         // A desktop launcher that is itself a link to a foreign binary is not ours.
-        yield* fs.makeDirectory(path.join(root, ".aide/bin"));
-        yield* fs.symlink(path.join(outside, "aide"), path.join(root, ".aide/bin/aide"));
+        yield* fs.makeDirectory(path.join(root, ".diffy/bin"));
+        yield* fs.symlink(path.join(outside, "diffy"), path.join(root, ".diffy/bin/diffy"));
         yield* fs.remove(link);
         yield* fs.symlink(desktop, link);
         const hijacked = yield* provide(installCli()).pipe(Effect.flip);
-        assert.include(hijacked.message, "Another aide is already at");
+        assert.include(hijacked.message, "Another diffy is already at");
       }),
   );
 
   it.effect(
-    "asks npx users without a aide command once per minor release and installs on yes",
+    "asks npx users without a diffy command once per minor release and installs on yes",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -383,39 +383,39 @@ it.layer(NodeServices.layer)("aide install", (it) => {
         yield* offer(false, { args: ["auth", "session", "issue", "--token-only"] });
         const globalBin = path.join(root, "global-bin");
         yield* fs.makeDirectory(globalBin);
-        yield* fs.writeFileString(path.join(globalBin, "aide"), "");
-        yield* fs.chmod(path.join(globalBin, "aide"), 0o755);
+        yield* fs.writeFileString(path.join(globalBin, "diffy"), "");
+        yield* fs.chmod(path.join(globalBin, "diffy"), 0o755);
         yield* offer(false, { env: { PATH: globalBin } });
         assert.equal(asked, 0);
         assert.isFalse(yield* fs.exists(link));
 
-        // A directory or non-executable file named `aide` on PATH is not an installed aide.
+        // A directory or non-executable file named `diffy` on PATH is not an installed diffy.
         const dirBin = path.join(root, "dir-bin");
-        yield* fs.makeDirectory(path.join(dirBin, "aide"), { recursive: true });
+        yield* fs.makeDirectory(path.join(dirBin, "diffy"), { recursive: true });
         const nonExecBin = path.join(root, "non-exec-bin");
         yield* fs.makeDirectory(nonExecBin);
-        yield* fs.writeFileString(path.join(nonExecBin, "aide"), "");
+        yield* fs.writeFileString(path.join(nonExecBin, "diffy"), "");
         assert.isFalse(yield* offer(undefined, { env: { PATH: dirBin } }));
         assert.equal(asked, 1);
         assert.isFalse(yield* offer(undefined, { env: { PATH: nonExecBin } }));
         assert.equal(asked, 2);
         asked = 0;
 
-        // A runner's own .bin on PATH, even found through a bare launcher record, is not an installed aide.
+        // A runner's own .bin on PATH, even found through a bare launcher record, is not an installed diffy.
         const npxBin = path.join(npmPackage, "../.bin");
         const pnpmBin = path.join(root, ".cache/pnpm/dlx/abc/node_modules/.bin");
         for (const bin of [npxBin, pnpmBin]) {
           yield* fs.makeDirectory(bin, { recursive: true });
-          yield* fs.writeFileString(path.join(bin, "aide"), "");
-          yield* fs.chmod(path.join(bin, "aide"), 0o755);
+          yield* fs.writeFileString(path.join(bin, "diffy"), "");
+          yield* fs.chmod(path.join(bin, "diffy"), 0o755);
         }
-        yield* fs.writeFileString(path.join(runtimeDir, "launchers"), "aide\n");
+        yield* fs.writeFileString(path.join(runtimeDir, "launchers"), "diffy\n");
         assert.isFalse(yield* offer(undefined, { env: { PATH: `${npxBin}:${pnpmBin}` } }));
         assert.equal(asked, 1);
         assert.isFalse(yield* fs.exists(path.join(runtimeDir, "install-prompt-declined")));
         asked = 0;
 
-        // `service install` is not `aide install`; it still leaves the command unlinked.
+        // `service install` is not `diffy install`; it still leaves the command unlinked.
         yield* offer(false, { args: ["service", "install"] });
         assert.equal(asked, 1);
         yield* offer(false);

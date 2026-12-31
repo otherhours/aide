@@ -1,8 +1,8 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind, ScopedThreadRef } from "@aide/contracts/environment";
-import { isListedThreadLineage } from "@aide/contracts/orchestrationV2";
-import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@aide/shared/paletteSearch";
-import { fileBasename } from "@aide/shared/path";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@diffy/contracts/environment";
+import { isListedThreadLineage } from "@diffy/contracts/orchestrationV2";
+import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@diffy/shared/paletteSearch";
+import { fileBasename } from "@diffy/shared/path";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./state/models.ts";
 import {

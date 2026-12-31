@@ -1,8 +1,8 @@
-import type { ToolActivityIcon, ToolActivitySource } from "@aide/contracts/providerRuntime";
+import type { ToolActivityIcon, ToolActivitySource } from "@diffy/contracts/providerRuntime";
 import {
-  isAideMcpServerName,
-  resolveAideMcpToolDefinition,
-} from "@aide/shared/aideMcpToolPresentation";
+  isDiffyMcpServerName,
+  resolveDiffyMcpToolDefinition,
+} from "@diffy/shared/diffyMcpToolPresentation";
 
 export function normalizeMcpText(value: unknown, maxLength = 160): string | undefined {
   if (typeof value !== "string") return undefined;
@@ -41,12 +41,12 @@ export function mcpToolPresentation(input: {
     typeof input.toolName === "string" ? /^mcp__(.+?)__(.+)$/i.exec(input.toolName) : null;
   const server = normalizeMcpText(input.serverName ?? qualified?.[1] ?? input.serverDisplayName);
   const tool = normalizeMcpText(qualified?.[2] ?? input.toolName);
-  if (server && tool && resolveAideMcpToolDefinition(`${server}.${tool}`)) return {};
+  if (server && tool && resolveDiffyMcpToolDefinition(`${server}.${tool}`)) return {};
   const title =
     normalizeMcpText(input.title) ??
     (server && tool ? normalizeMcpText(tool.replace(/[_-]+/gu, " ")) : undefined);
-  // aide's own tools are never a third-party integration, even ones the summary registry lacks.
-  if (!server || isAideMcpServerName(server)) return title ? { title } : {};
+  // diffy's own tools are never a third-party integration, even ones the summary registry lacks.
+  if (!server || isDiffyMcpServerName(server)) return title ? { title } : {};
   const name =
     normalizeMcpText(input.serverDisplayName) ??
     normalizeMcpText(source && Reflect.get(source, "name")) ??

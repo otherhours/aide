@@ -1,8 +1,8 @@
-import type { AssetResource } from "@aide/contracts/assets";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ProjectReadFileError } from "@aide/contracts/project";
-import { mediaFileReference } from "@aide/client-runtime/media-reference";
-import { isHostPath, workspaceRelativeFilePath } from "@aide/shared/path";
+import type { AssetResource } from "@diffy/contracts/assets";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { ProjectReadFileError } from "@diffy/contracts/project";
+import { mediaFileReference } from "@diffy/client-runtime/media-reference";
+import { isHostPath, workspaceRelativeFilePath } from "@diffy/shared/path";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";
@@ -12,8 +12,8 @@ export function resolveFilePreviewPath(path: string | null, cwd: string): string
   return path === "." || workspaceRelativeFilePath(path, cwd) === "." ? null : path;
 }
 
-export const RENDER_MARKDOWN_STORAGE_KEY = "aide.renderMarkdown";
-export const RENDER_MARKDOWN_IN_DIALOG_STORAGE_KEY = "aide.renderMarkdownInDialog";
+export const RENDER_MARKDOWN_STORAGE_KEY = "diffy.renderMarkdown";
+export const RENDER_MARKDOWN_IN_DIALOG_STORAGE_KEY = "diffy.renderMarkdownInDialog";
 
 export const isMarkdownPreviewFile = (path: string): boolean =>
   /\.(?:md|mdx|markdown|mdown|mkd)$/i.test(path);

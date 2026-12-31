@@ -1,20 +1,20 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Quoted search finds messages with a decomposed accent inside a word",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    await aide.open("/");
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    await diffy.open("/");
     await screen.getByRole("button", "New thread in demo", { exact: true }).first().waitFor();
     for (const [title, message] of [
       ["First notes", "résumé draft"],
       ["Second notes", "re\u0301sume\u0301 draft"],
     ] as const) {
-      const thread = await aide.thread({ project, title, messages: ["Start"] });
-      await aide.open(thread);
+      const thread = await diffy.thread({ project, title, messages: ["Start"] });
+      await diffy.open(thread);
       await screen.getByText("first fixture turn complete").waitFor();
       const composer = screen.getByRole("textbox");
       await composer.fill(message);

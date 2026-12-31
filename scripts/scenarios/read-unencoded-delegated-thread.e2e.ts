@@ -1,20 +1,20 @@
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { CommandId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { ScenarioError } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 const readOverMcp = Effect.fn("scenario.readOverMcp")(function* (
   baseUrl: string,
   threadId: string,
 ) {
-  const { cli } = makeState(AIDE_HOME);
+  const { cli } = makeState(DIFFY_HOME);
   const { stdout } = yield* cli([
     "auth",
     "session",
@@ -58,18 +58,18 @@ const readOverMcp = Effect.fn("scenario.readOverMcp")(function* (
   return yield* send({
     id: 2,
     method: "tools/call",
-    params: { name: "aide_thread_read", arguments: { threadId } },
+    params: { name: "diffy_thread_read", arguments: { threadId } },
   });
 }, Effect.provide(FetchHttpClient.layer));
 
-test("MCP reads a delegated thread copied with raw colons", WEB, async ({ aide, app }) => {
-  const project = await aide.project("delegated-read");
+test("MCP reads a delegated thread copied with raw colons", WEB, async ({ diffy, app }) => {
+  const project = await diffy.project("delegated-read");
   const raw = "thread:delegated-task:command:mcp:scenario:delegate-task:1";
   const encoded = ThreadId.make(
     `thread:delegated-task:${encodeURIComponent("command:mcp:scenario:delegate-task:1")}`,
   );
   await runPromise(
-    Effect.flatMap(rpcClient(AIDE_HOME, app.baseUrl ?? ""), (client) =>
+    Effect.flatMap(rpcClient(DIFFY_HOME, app.baseUrl ?? ""), (client) =>
       Effect.gen(function* () {
         const { projects } = yield* client["orchestration.getArchivedShellSnapshot"]({});
         const projectId = projects.find((entry) => entry.workspaceRoot === project)?.id;

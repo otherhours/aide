@@ -1,5 +1,5 @@
-import { wholeUploadPercent } from "@aide/client-runtime/upload-progress";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { wholeUploadPercent } from "@diffy/client-runtime/upload-progress";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { mSource, msg, type Msg } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";

@@ -2,15 +2,15 @@ import { useAtomValue } from "@effect/atom-react";
 import type {
   EnvironmentConnectionPresentation,
   EnvironmentPresentation,
-} from "@aide/client-runtime/connection";
+} from "@diffy/client-runtime/connection";
 import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
-} from "@aide/client-runtime/state/presentation";
-import { createMcpFailuresAtom } from "@aide/client-runtime/tools-settings";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { HostPressure } from "@aide/contracts/resourceTelemetry";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@diffy/client-runtime/state/presentation";
+import { createMcpFailuresAtom } from "@diffy/client-runtime/tools-settings";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { HostPressure } from "@diffy/contracts/resourceTelemetry";
+import type { ServerConfig } from "@diffy/contracts/server";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import { shallow } from "zustand/shallow";

@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { McpServerName } from "@aide/contracts/agentTools";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { McpServerName } from "@diffy/contracts/agentTools";
+import { DEFAULT_SERVER_SETTINGS } from "@diffy/contracts/settings";
 
 import { gatewayStillAllows } from "./mcpGatewayPolicy.ts";
 

@@ -6,10 +6,10 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as OtlpExporter from "effect/observability/OtlpExporter";
 import * as OtlpSerialization from "effect/observability/OtlpSerialization";
 
-import { settleAsyncResult, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@aide/client-runtime/errors";
+import { settleAsyncResult, squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@diffy/client-runtime/errors";
 import { resolvePrimaryEnvironmentHttpUrl } from "../environments/primary";
-import { releaseChannelOf, releaseResourceAttributes } from "@aide/shared/releaseResource";
+import { releaseChannelOf, releaseResourceAttributes } from "@diffy/shared/releaseResource";
 import { browserTraceUploadAtom } from "../state/browserTraceUpload";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { makeBrowserTraceExporter } from "./browserTraceExporter";
@@ -53,13 +53,13 @@ const RELEASE_CHANNEL =
       ? "preview"
       : releaseChannelOf(APP_VERSION);
 const CLIENT_TRACING_RESOURCE = {
-  serviceName: "aide-web",
+  serviceName: "diffy-web",
   attributes: {
-    "service.namespace": "aide",
+    "service.namespace": "diffy",
     "service.instance.id": ClientTracer.serviceInstanceId,
     ...releaseResourceAttributes(RELEASE_CHANNEL),
-    "service.runtime": "aide-web",
-    "aide.client.surface": isElectron ? "desktop" : "web",
+    "service.runtime": "diffy-web",
+    "diffy.client.surface": isElectron ? "desktop" : "web",
     "service.version": APP_VERSION,
     ...browserResourceAttributes(),
   },

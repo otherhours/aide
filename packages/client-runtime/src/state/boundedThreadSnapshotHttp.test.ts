@@ -1,5 +1,5 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { OrchestrationV2ThreadBoundedSnapshot } from "@aide/contracts/orchestrationV2";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
+import { OrchestrationV2ThreadBoundedSnapshot } from "@diffy/contracts/orchestrationV2";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

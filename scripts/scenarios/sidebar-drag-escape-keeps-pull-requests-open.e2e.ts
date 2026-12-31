@@ -1,19 +1,19 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Escape cancels a sidebar thread drag without leaving Pull Requests",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    await aide.open();
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo");
+    await diffy.open();
     await browser.locator("[data-chat-provider-model-picker-label]").first().tap();
     await screen.getByRole("option", /Multi turn/).waitFor();
     await browser.keyboard.press("Escape");
-    const thread = await aide.thread({ project, title: "Release checklist", messages: ["Start"] });
-    await aide.open("/pull-requests");
+    const thread = await diffy.thread({ project, title: "Release checklist", messages: ["Start"] });
+    await diffy.open("/pull-requests");
     const row = `[data-sidebar-row$=":${thread.threadId}"]`;
     await browser.locator(row).waitFor();
     const start = await browser.evaluate((selector) => {

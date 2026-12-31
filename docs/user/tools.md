@@ -1,10 +1,10 @@
 # MCP servers and skills
 
-aide can add MCP servers to the agent sessions on an environment and hide skills from its
+diffy can add MCP servers to the agent sessions on an environment and hide skills from its
 agents. Add, edit and remove servers in **Settings → Tools**, or ask an agent to add one: it asks you
-for any key in a private card. Either way, a value marked **Secret** goes to aide's secret store,
-never into settings.json. You can also edit the environment's `<aide-home>/userdata/settings.json`
-(`~/.aide/userdata/settings.json` by default) yourself. aide reads the file as soon as it's saved.
+for any key in a private card. Either way, a value marked **Secret** goes to diffy's secret store,
+never into settings.json. You can also edit the environment's `<diffy-home>/userdata/settings.json`
+(`~/.diffy/userdata/settings.json` by default) yourself. diffy reads the file as soon as it's saved.
 Agent sessions get the change when they next start.
 
 The mobile app lists each server once for all your environments. Tap one to sign in, change it, or add
@@ -13,11 +13,11 @@ to another one asks for them again.
 
 **Found in your agents** lists the servers Claude, Codex, Grok Build, Kiro,
 GitHub Copilot, Antigravity and fx load from their own config files on that environment. **Add** copies one
-into aide's list, so every agent gets it. `${NAME}` references come along; keys and other values
-written into the agent's config don't, so the form asks for them again. aide never changes those
-files. A server that signs in with OAuth needs signing in again in aide.
+into diffy's list, so every agent gets it. `${NAME}` references come along; keys and other values
+written into the agent's config don't, so the form asks for them again. diffy never changes those
+files. A server that signs in with OAuth needs signing in again in diffy.
 
-If the file isn't valid JSON or holds a value aide can't read, aide runs on default settings
+If the file isn't valid JSON or holds a value diffy can't read, diffy runs on default settings
 until the file is fixed. The server log says what it couldn't read.
 
 ## MCP servers
@@ -39,14 +39,14 @@ works as written. Never put a key or token in this file. Name an environment var
 }
 ```
 
-aide fills in variables when an agent session starts, from the environment aide runs in. On
+diffy fills in variables when an agent session starts, from the environment diffy runs in. On
 macOS and Linux it also reads them from your login shell, so an `export` in your shell profile works
 for the desktop app too. A server that names a variable that isn't set is left out of the session,
 and the server log says which variable.
 
 A key an agent saved shows in the file as an empty value with `"valueRedacted": true`. Leave that
 line as it is to keep the key. Keys are stored under the server's name, so after renaming a server,
-ask an agent to set its keys again. aide reads a value you write as written: a key typed into the
+ask an agent to set its keys again. diffy reads a value you write as written: a key typed into the
 file reaches the server as written. Header values and OAuth client secrets show hidden in the app,
 and the next settings save moves them to the secret store.
 
@@ -70,12 +70,12 @@ agent like any other key:
 }
 ```
 
-aide signs in to such servers itself through its MCP gateway, and every agent that gets your
-servers reaches them through aide, which keeps the sign-in out of the agent's config. If an agent
-was already signed in to a server you added here, sign in once more in aide. To leave sign-in to
+diffy signs in to such servers itself through its MCP gateway, and every agent that gets your
+servers reaches them through diffy, which keeps the sign-in out of the agent's config. If an agent
+was already signed in to a server you added here, sign in once more in diffy. To leave sign-in to
 an agent, keep the server in that agent's own config instead.
 
-The gateway also starts your aide command servers on demand, for every agent that gets them. The
+The gateway also starts your diffy command servers on demand, for every agent that gets them. The
 first session starts the server and saves the tool list the agent receives. Later sessions in the same project,
 including other worktrees, see those tools immediately and start the server on first use.
 Changing the server or its environment can require a new list. Servers that return a list
@@ -88,7 +88,7 @@ to get a new list. Each session has its own process, so the server can ask for c
 when it starts. If a connected server exits, the next call starts a new process. If startup
 fails, open the command palette and select **Restart agent session**, or start a new thread.
 
-A server stops soon after the agent that used it disconnects, or after about ten minutes if aide
+A server stops soon after the agent that used it disconnects, or after about ten minutes if diffy
 can't tell, and starts again on the next call. Changing or switching off a server stops it in open sessions too.
 Codex picks up changes to servers in **Settings → Tools** on your next message in the same thread.
 If the thread has background work, Codex waits until the first new message after that work finishes.
@@ -97,8 +97,8 @@ For other agents, select **Restart agent session** if the change hasn't taken ef
 An OpenCode 2 server set by URL starts command servers itself, with every session, and Codex starts
 them itself when an administrator manages its settings.
 
-Servers an agent loads from its own config start as that agent starts them; add one to aide to
-start it on demand. Claude also handles startup for aide's servers if an administrator manages MCP servers,
+Servers an agent loads from its own config start as that agent starts them; add one to diffy to
+start it on demand. Claude also handles startup for diffy's servers if an administrator manages MCP servers,
 your settings allow or deny specific servers, your project sets `env` in Claude settings, or launch
 flags change which servers or settings Claude loads.
 
@@ -106,14 +106,14 @@ If a server must start right away, such as to watch files or open a port, edit i
 and turn on **Start with every session**. A server only one project uses has its
 own choice; select the project first.
 
-Set `"enabled": false` on a server to switch it off without removing it. The names `aide-code` and
-`aide-code-direct` are taken by aide's own servers.
+Set `"enabled": false` on a server to switch it off without removing it. The names `diffy-code` and
+`diffy-code-direct` are taken by diffy's own servers.
 
-These servers come on top of the ones each agent loads from its own config, which aide never
+These servers come on top of the ones each agent loads from its own config, which diffy never
 edits. Claude, Codex, Grok Build, OpenCode, GitHub Copilot and the ACP agents (such as Kiro and Antigravity) get
 them. An ACP agent that doesn't support URL servers gets only the command ones, plus the servers
-aide signed in to through the MCP gateway. OpenCode 1.x gets
-them only when aide starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
+diffy signed in to through the MCP gateway. OpenCode 1.x gets
+them only when diffy starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
 supported yet.
 
 ## Skills

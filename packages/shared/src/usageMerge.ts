@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   USAGE_MERGE_COMPATIBLE_SINCE,
   type UsageBucket,
@@ -7,7 +7,7 @@ import {
   type UsageSourceFingerprint,
   type UsageSummary,
   type UsageTokenTotals,
-} from "@aide/contracts/usage";
+} from "@diffy/contracts/usage";
 
 export interface EnvironmentUsage {
   readonly environmentId: EnvironmentId;
@@ -344,13 +344,13 @@ export function isCompatibleUsageContractVersion(version: number, expected: numb
 
 interface ProviderSpend {
   readonly usd: number;
-  readonly aideUsd: number;
+  readonly diffyUsd: number;
 }
 
 /** What one computer's own history adds up to. Environments that read the same folder are one. */
 export interface ComputerUsage {
   readonly environmentIds: ReadonlyArray<EnvironmentId>;
-  /** Only providers whose history could be read, even if there was none, and the part aide ran. */
+  /** Only providers whose history could be read, even if there was none, and the part diffy ran. */
   readonly spend: ReadonlyMap<UsageProviderKind, ProviderSpend>;
 }
 

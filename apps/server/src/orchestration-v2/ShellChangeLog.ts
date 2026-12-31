@@ -1,5 +1,5 @@
-import type { ApplicationStoredEvent } from "@aide/contracts/applicationEvent";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ApplicationStoredEvent } from "@diffy/contracts/applicationEvent";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
 
 import {
   isNonShellThreadEvent,

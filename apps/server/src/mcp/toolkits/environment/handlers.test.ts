@@ -7,11 +7,11 @@ import {
   RunId,
   SecretRef,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+} from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@diffy/contracts/settings";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -107,7 +107,7 @@ const layerEnvironment = (
   } = {},
 ) => {
   const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-    prefix: "aide-mcp-environment-",
+    prefix: "diffy-mcp-environment-",
     name: "mcp-environment",
     environmentDescriptor: {
       environmentId,
@@ -165,14 +165,14 @@ const layerEnvironment = (
   );
 };
 
-it.effect("aide_mcp_server_update saves a secretRef as a secret and never shows it back", () => {
+it.effect("diffy_mcp_server_update saves a secretRef as a secret and never shows it back", () => {
   const ref = SecretRef.make("secret-ref:linear");
   const clientRef = SecretRef.make("secret-ref:linear-client");
   return Effect.gen(function* () {
     const toolkit = yield* EnvironmentToolkit;
     const settings = yield* Settings.ServerSettingsService;
     const result = yield* toolkit
-      .handle("aide_mcp_server_update", {
+      .handle("diffy_mcp_server_update", {
         name: "linear",
         server: {
           url: "https://mcp.linear.app/mcp",
@@ -227,7 +227,7 @@ it.effect("aide_mcp_server_update saves a secretRef as a secret and never shows 
   );
 });
 
-it.effect("aide_mcp_server_update refuses to keep a secret across a change of transport", () => {
+it.effect("diffy_mcp_server_update refuses to keep a secret across a change of transport", () => {
   const existing = {
     enabled: true,
     transport: {
@@ -240,7 +240,7 @@ it.effect("aide_mcp_server_update refuses to keep a secret across a change of tr
     const toolkit = yield* EnvironmentToolkit;
     const settings = yield* Settings.ServerSettingsService;
     const result = yield* toolkit
-      .handle("aide_mcp_server_update", {
+      .handle("diffy_mcp_server_update", {
         name: "linear",
         server: { command: "linear-mcp", env: { Authorization: { stored: true } } },
       })
@@ -258,7 +258,7 @@ it.effect("aide_mcp_server_update refuses to keep a secret across a change of tr
   );
 });
 
-it.effect("aide_mcp_server_update with projectId switches the environment's server there", () => {
+it.effect("diffy_mcp_server_update with projectId switches the environment's server there", () => {
   const linear = {
     enabled: true,
     transport: {
@@ -271,7 +271,7 @@ it.effect("aide_mcp_server_update with projectId switches the environment's serv
     const toolkit = yield* EnvironmentToolkit;
     const settings = yield* Settings.ServerSettingsService;
     const result = yield* toolkit
-      .handle("aide_mcp_server_update", { projectId, name: "docs", server: { enabled: false } })
+      .handle("diffy_mcp_server_update", { projectId, name: "docs", server: { enabled: false } })
       .pipe(Stream.unwrap, Stream.runCollect);
 
     const saved = yield* settings.getSettings;
@@ -308,7 +308,7 @@ it.effect("aide_mcp_server_update with projectId switches the environment's serv
   );
 });
 
-it.effect("aide_mcp_server_update sets how a command server starts, in its own scope", () =>
+it.effect("diffy_mcp_server_update sets how a command server starts, in its own scope", () =>
   Effect.gen(function* () {
     const toolkit = yield* EnvironmentToolkit;
     const settings = yield* Settings.ServerSettingsService;
@@ -317,7 +317,7 @@ it.effect("aide_mcp_server_update sets how a command server starts, in its own s
       readonly server: { readonly command: string; readonly eager?: boolean };
     }) {
       const result = yield* toolkit
-        .handle("aide_mcp_server_update", { name: "watcher", ...input })
+        .handle("diffy_mcp_server_update", { name: "watcher", ...input })
         .pipe(Stream.unwrap, Stream.runCollect);
       return result.at(-1)?.result;
     });

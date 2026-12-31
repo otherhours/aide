@@ -3,7 +3,7 @@ import {
   type AccessEnvironment,
   permissionRows,
   permissionsSummary,
-} from "@aide/client-runtime/access-matrix";
+} from "@diffy/client-runtime/access-matrix";
 import {
   ACCESS_SETTINGS,
   type AccessSettingId,
@@ -15,16 +15,16 @@ import {
   isAccessSettingSaving,
   tunnelOffQuestion,
   tunnelProblems,
-} from "@aide/client-runtime/access-settings";
+} from "@diffy/client-runtime/access-settings";
 import {
   environmentWriteFailure,
   matrixState,
   matrixStateLabel,
-} from "@aide/client-runtime/environment-matrix";
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import { managedRelaySessionAtom } from "@aide/client-runtime/relay";
-import { scopedSwitch } from "@aide/client-runtime/scoped-switch";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/environment-matrix";
+import { errorDisplayMessage } from "@diffy/client-runtime/errors";
+import { managedRelaySessionAtom } from "@diffy/client-runtime/relay";
+import { scopedSwitch } from "@diffy/client-runtime/scoped-switch";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

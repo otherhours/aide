@@ -1,4 +1,4 @@
-import type { VcsStatusResult } from "@aide/contracts/git";
+import type { VcsStatusResult } from "@diffy/contracts/git";
 import { describe, expect, it } from "vite-plus/test";
 import { buildMenuItems, getGitActionDisabledReason, resolveQuickAction } from "./gitActions.ts";
 

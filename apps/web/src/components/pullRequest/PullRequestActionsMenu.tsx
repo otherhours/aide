@@ -3,17 +3,17 @@ import {
   canEditPullRequestMaintainerEdits,
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@aide/client-runtime/pull-request-editing";
-import type { ChangeRequestTerminology } from "@aide/client-runtime/source-control-clients";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@diffy/client-runtime/pull-request-editing";
+import type { ChangeRequestTerminology } from "@diffy/client-runtime/source-control-clients";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import type {
   PullRequestAction,
   PullRequestDetail,
   PullRequestMergeMethod,
   PullRequestRef,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 import {
   ArrowUpRightIcon,
   BookOpenIcon,

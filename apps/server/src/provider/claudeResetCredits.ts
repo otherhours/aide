@@ -2,8 +2,8 @@ import type {
   ProviderConsumeResetCreditOutcome,
   ServerProviderResetCreditOption,
   ServerProviderResetCredits,
-} from "@aide/contracts/providerUsageLimits";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@diffy/contracts/providerUsageLimits";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

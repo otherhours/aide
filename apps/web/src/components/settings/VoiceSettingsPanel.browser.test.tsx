@@ -3,11 +3,11 @@ import {
   PrimaryConnectionTarget,
   RelayConnectionTarget,
   type PreparedConnection,
-} from "@aide/client-runtime/connection";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@aide/contracts/speech";
+} from "@diffy/client-runtime/connection";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentSpeechModel, EnvironmentSpeechStatus } from "@diffy/contracts/speech";
 import { useState } from "react";
-import type { VoiceInputState } from "@aide/client-runtime/voice-input";
+import type { VoiceInputState } from "@diffy/client-runtime/voice-input";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 import { render } from "../../../test/render";
@@ -35,9 +35,9 @@ vi.mock(import("./SettingsScopeContext"), { spy: true });
 vi.mock("../../connection/runtime", async () => {
   const [{ ManagedRelay }, rpc, { RemoteEnvironmentAuthorization }, { Atom }, Effect, Layer] =
     await Promise.all([
-      import("@aide/client-runtime/relay"),
-      import("@aide/client-runtime/rpc"),
-      import("@aide/client-runtime/authorization"),
+      import("@diffy/client-runtime/relay"),
+      import("@diffy/client-runtime/rpc"),
+      import("@diffy/client-runtime/authorization"),
       import("effect/reactivity"),
       import("effect/Effect"),
       import("effect/Layer"),

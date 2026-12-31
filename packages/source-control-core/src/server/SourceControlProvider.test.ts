@@ -15,9 +15,9 @@ it("removes URL credentials, query parameters, and fragments from error transpor
 });
 
 it.each([
-  ["git@github.com:otherhours/aide.git", "otherhours/aide"],
-  ["gitlab.com:AideTools/platform/aide", "AideTools/platform/aide"],
-  ["https://github.com/otherhours/aide.git", "otherhours/aide"],
+  ["git@github.com:otherhours/diffy.git", "otherhours/diffy"],
+  ["gitlab.com:DiffyTools/platform/diffy", "DiffyTools/platform/diffy"],
+  ["https://github.com/otherhours/diffy.git", "otherhours/diffy"],
   ["https://dev.azure.com/Acme/My Project/_git/My Repo", "Acme/My Project/_git/My Repo"],
   ["ssh://git@git.example.test/Team Repos/My App.git", "Team Repos/My App"],
   ["ssh://git@git.example.test/team#1/spec#2026.git", "team#1/spec#2026"],
@@ -25,8 +25,8 @@ it.each([
   ["https://dev azure.com/Acme/Repo", null],
   ["https://dev.azure.com/Acme/My\tProject/_git/My Repo", null],
   ["https://dev.azure.com/Acme/ /My Repo", null],
-  ["C:/repos/aide", null],
-  ["file:///tmp/otherhours/aide.git", null],
+  ["C:/repos/diffy", null],
+  ["file:///tmp/otherhours/diffy.git", null],
 ])("reads the repository path of %s", (remoteUrl, expected) => {
   assert.strictEqual(repositoryPathFromRemoteUrl(remoteUrl), expected);
 });

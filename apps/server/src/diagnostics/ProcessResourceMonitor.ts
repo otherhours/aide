@@ -1,8 +1,8 @@
-import type { ResourceTelemetryProcessCategory } from "@aide/contracts/resourceTelemetry";
+import type { ResourceTelemetryProcessCategory } from "@diffy/contracts/resourceTelemetry";
 import type {
   ServerProcessResourceHistoryInput,
   ServerProcessResourceHistoryResult,
-} from "@aide/contracts/server";
+} from "@diffy/contracts/server";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -17,7 +17,7 @@ export class ProcessResourceMonitor extends Context.Service<
       input: ServerProcessResourceHistoryInput,
     ) => Effect.Effect<ServerProcessResourceHistoryResult>;
   }
->()("aide/diagnostics/ProcessResourceMonitor") {}
+>()("diffy/diagnostics/ProcessResourceMonitor") {}
 
 function isLegacyBackendCategory(category: ResourceTelemetryProcessCategory): boolean {
   return (

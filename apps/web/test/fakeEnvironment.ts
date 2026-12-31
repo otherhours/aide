@@ -1,7 +1,7 @@
 // An in-process environment for app render scenarios: a fetch stub for its HTTP API and a
 // session that answers the shell, thread and config subscriptions from fixtures. Other RPCs
 // stay pending so nothing retries on timers. Everything above the wire is the app's own.
-import { AuthStandardClientScopes } from "@aide/contracts/auth";
+import { AuthStandardClientScopes } from "@diffy/contracts/auth";
 import {
   EnvironmentId,
   MessageId,
@@ -9,15 +9,15 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import {
   ExecutionEnvironmentDescriptor,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@aide/contracts/environment";
-import type { VcsStatusStreamEvent } from "@aide/contracts/git";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+} from "@diffy/contracts/environment";
+import type { VcsStatusStreamEvent } from "@diffy/contracts/git";
+import type { ResolvedKeybindingsConfig } from "@diffy/contracts/keybindings";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
 import {
   OrchestrationV2DispatchCommandError,
   ORCHESTRATION_V2_WS_METHODS,
@@ -31,19 +31,19 @@ import {
   type OrchestrationV2ThreadShell,
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { WS_METHODS, WsRpcGroup } from "@aide/contracts/rpc";
-import { ServerConfig } from "@aide/contracts/server";
-import type { TerminalMetadataStreamEvent } from "@aide/contracts/terminal";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { WS_METHODS, WsRpcGroup } from "@diffy/contracts/rpc";
+import { ServerConfig } from "@diffy/contracts/server";
+import type { TerminalMetadataStreamEvent } from "@diffy/contracts/terminal";
 import type {
   ConnectionAttemptError,
   ConnectionCatalogEntry,
   EnvironmentConnectionLease,
   RouteCheck,
-} from "@aide/client-runtime/connection";
-import type { WsRpcProtocolClient } from "@aide/client-runtime/rpc";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
+} from "@diffy/client-runtime/connection";
+import type { WsRpcProtocolClient } from "@diffy/client-runtime/rpc";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@diffy/shared/keybindings";
 import { APP_VERSION } from "~/branding";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -82,7 +82,7 @@ const auth = {
   policy: "loopback-browser",
   bootstrapMethods: ["one-time-token"],
   sessionMethods: ["browser-session-cookie"],
-  sessionCookieName: "aide_session",
+  sessionCookieName: "diffy_session",
 };
 
 const readyProvider = (
@@ -126,13 +126,13 @@ const makeServerConfig = (
     auth,
     cwd: "/workspace/render",
     ...(scratchWorkspaceRoot !== undefined ? { scratchWorkspaceRoot } : {}),
-    keybindingsConfigPath: "/workspace/.aide/keybindings.json",
+    keybindingsConfigPath: "/workspace/.diffy/keybindings.json",
     keybindings: [],
     issues: [],
     providers,
     availableEditors: [],
     observability: {
-      logsDirectoryPath: "/workspace/.aide/logs",
+      logsDirectoryPath: "/workspace/.diffy/logs",
       localTracingEnabled: false,
       otlpTracesEnabled: false,
       otlpMetricsEnabled: false,
@@ -610,7 +610,7 @@ let releaseFirstDiscovery = () => {};
 const firstInstall = new Promise<void>((resolve) => (releaseFirstDiscovery = resolve));
 globalThis.fetch = (input, init) =>
   new URL(input instanceof Request ? input.url : String(input), window.location.href).pathname ===
-  "/.well-known/aide/environment"
+  "/.well-known/diffy/environment"
     ? firstInstall.then(() => globalThis.fetch(input, init))
     : realFetch(input, init);
 const encodedDescriptor = Schema.encodeSync(ExecutionEnvironmentDescriptor)(
@@ -661,7 +661,7 @@ export function installFakeEnvironment(
   globalThis.fetch = async (input, init) => {
     const url = new URL(input instanceof Request ? input.url : String(input), window.location.href);
     if (url.origin !== window.location.origin) return realFetch(input, init);
-    if (url.pathname === "/.well-known/aide/environment") return json(encodedDescriptor);
+    if (url.pathname === "/.well-known/diffy/environment") return json(encodedDescriptor);
     if (url.pathname === "/api/auth/session") {
       return json({
         authenticated: true,

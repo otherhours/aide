@@ -3,14 +3,14 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "A failed partial commit keeps excluded files out of the retry",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Partial commit", messages: ["Start"] });
+  async ({ diffy, app, screen }) => {
+    const project = await diffy.project("demo");
+    const thread = await diffy.thread({ project, title: "Partial commit", messages: ["Start"] });
 
     await runPromise(
       Effect.gen(function* () {
@@ -26,7 +26,7 @@ test(
       }),
     );
 
-    await aide.open(thread, { threadDetailsItems: { gitActions: true } });
+    await diffy.open(thread, { threadDetailsItems: { gitActions: true } });
     const openCommit = async () => {
       await screen.getByRole("button", "Git action options").tap();
       await screen.getByRole("menuitem", "Commit", { exact: true }).tap();

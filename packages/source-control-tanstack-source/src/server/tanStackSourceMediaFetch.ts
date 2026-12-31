@@ -1,4 +1,4 @@
-import type { SourceControlMediaRequest } from "@aide/source-control-core/server/driver";
+import type { SourceControlMediaRequest } from "@diffy/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -36,7 +36,7 @@ export const make = Effect.gen(function* () {
               ...request.headers,
               // The bytes are streamed straight through, so never let an encoding layer in.
               "accept-encoding": "identity",
-              "user-agent": "aide",
+              "user-agent": "diffy",
             }),
             credential === null
               ? (built) => built

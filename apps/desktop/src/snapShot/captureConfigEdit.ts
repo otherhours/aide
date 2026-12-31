@@ -1,4 +1,4 @@
-import { parseKeybindingShortcut } from "@aide/shared/keybindings";
+import { parseKeybindingShortcut } from "@diffy/shared/keybindings";
 import { readKdlNodes, type KdlNode } from "./captureConfigKdl.ts";
 import { niriCaptureBinding } from "./linuxCaptureSession.ts";
 

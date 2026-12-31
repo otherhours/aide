@@ -1,6 +1,6 @@
-import type { ServerProviderUsageWindow } from "@aide/contracts/providerUsageLimits";
+import type { ServerProviderUsageWindow } from "@diffy/contracts/providerUsageLimits";
 import type { CursorSettings } from "../settings.ts";
-import { CURSOR_USAGE_WINDOWS } from "@aide/shared/usageLimits";
+import { CURSOR_USAGE_WINDOWS } from "@diffy/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -12,7 +12,7 @@ import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@aide/provider-core/server/usageLimits";
+} from "@diffy/provider-core/server/usageLimits";
 import { DEFAULT_CURSOR_API_ENDPOINT, exchangeCursorApiKey } from "./apiKey.ts";
 
 const CursorUsageResponse = Schema.Struct({

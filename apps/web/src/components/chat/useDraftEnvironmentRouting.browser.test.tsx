@@ -1,20 +1,20 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { PrimaryConnectionTarget } from "@aide/client-runtime/connection";
-import { chooseLoadBalancedEnvironment } from "@aide/client-runtime/load-balancing";
+import type { EnvironmentProject } from "@diffy/client-runtime/state/shell";
+import { PrimaryConnectionTarget } from "@diffy/client-runtime/connection";
+import { chooseLoadBalancedEnvironment } from "@diffy/client-runtime/load-balancing";
 import * as Option from "effect/Option";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { VcsListRefsInput, VcsRef } from "@aide/contracts/git";
-import type { ProjectReadFileResult } from "@aide/contracts/project";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { VcsListRefsInput, VcsRef } from "@diffy/contracts/git";
+import type { ProjectReadFileResult } from "@diffy/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import type { EnvironmentPresentation } from "../../state/environments";
-import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
-import { createModelSelection } from "@aide/shared/model";
-import { DEFAULT_UNIFIED_SETTINGS } from "@aide/contracts/settings";
-import { threadContextRecord } from "@aide/shared/composerContextReferences";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@diffy/client-runtime/environment";
+import { createModelSelection } from "@diffy/shared/model";
+import { DEFAULT_UNIFIED_SETTINGS } from "@diffy/contracts/settings";
+import { threadContextRecord } from "@diffy/shared/composerContextReferences";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";
@@ -140,7 +140,7 @@ vi.mock(import("../files/projectFilesQueryState"), async (original) => ({
 
 function projectFileResult(contents: string) {
   return AsyncResult.success<ProjectReadFileResult>({
-    relativePath: "aide.json",
+    relativePath: "diffy.json",
     byteLength: new TextEncoder().encode(contents).byteLength,
     contents,
     truncated: false,

@@ -4,8 +4,8 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import type * as PlatformError from "effect/PlatformError";
 import * as Result from "effect/Result";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSymlinkTarget } from "@aide/shared/symlink";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveSymlinkTarget } from "@diffy/shared/symlink";
 
 /** Windows open-file locks block renames; the same codes can mean permanent denial, so bound retries. */
 export const isWindowsRenameLock = (error: PlatformError.PlatformError) => {
@@ -18,7 +18,7 @@ const LOCKED_RENAME_RETRIES = 20;
 const LOCKED_RENAME_RETRY_DELAY = "100 millis";
 const CHUNK_WRITE_LENGTH = 1 << 20;
 
-export const ATOMIC_WRITE_TEMP_PREFIX = "aide-write-";
+export const ATOMIC_WRITE_TEMP_PREFIX = "diffy-write-";
 
 // Saves keep the replaced file's mode and create new files owner-only; chmod, since the umask narrows an open mode.
 const replacedMode = (fs: FileSystem.FileSystem, targetPath: string) =>

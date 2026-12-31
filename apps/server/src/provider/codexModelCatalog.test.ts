@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ServerProviderModel } from "@aide/contracts/server";
-import type * as ModelCatalog from "@aide/provider-core/server/ModelCatalog";
+import type { ServerProviderModel } from "@diffy/contracts/server";
+import type * as ModelCatalog from "@diffy/provider-core/server/ModelCatalog";
 
 import { applyCodexModelCatalog } from "./codexModelCatalog.ts";
 

@@ -1,8 +1,8 @@
-import type { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ProviderOptionDescriptor } from "@diffy/contracts/model";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ServerProviderModel } from "@diffy/contracts/server";
 import * as Schema from "effect/Schema";
-import { createModelCapabilities, getModelSelectionStringOptionValue } from "@aide/shared/model";
+import { createModelCapabilities, getModelSelectionStringOptionValue } from "@diffy/shared/model";
 
 import {
   needsExperimentalMode,

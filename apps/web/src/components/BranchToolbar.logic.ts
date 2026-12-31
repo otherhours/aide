@@ -1,16 +1,16 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind, WorktreeSubmodules } from "@aide/contracts/environment";
-import type { VcsRef } from "@aide/contracts/git";
-import { gitCommandErrorDetail, thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { ThreadStructureRuntime } from "@aide/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentMachineKind, WorktreeSubmodules } from "@diffy/contracts/environment";
+import type { VcsRef } from "@diffy/contracts/git";
+import { gitCommandErrorDetail, thrownErrorMessage } from "@diffy/client-runtime/errors";
+import type { ThreadStructureRuntime } from "@diffy/client-runtime/state/shell";
 import * as Schema from "effect/Schema";
 import { type M, mSource, msg } from "gt-react";
-import { refSearchMatches, sanitizeNewRefName } from "@aide/shared/git";
-import { workspaceRelativeFilePath } from "@aide/shared/path";
-import { toSortableTimestamp } from "@aide/client-runtime/state/thread-sort";
+import { refSearchMatches, sanitizeNewRefName } from "@diffy/shared/git";
+import { workspaceRelativeFilePath } from "@diffy/shared/path";
+import { toSortableTimestamp } from "@diffy/client-runtime/state/thread-sort";
 import type { MessageResolver } from "../i18n/messages";
 import { deriveCanInterruptRunningThread } from "../session-logic";
-export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@aide/shared/git";
+export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@diffy/shared/git";
 
 export function toBranchActionErrorMessage(error: unknown, m: M): string {
   return (

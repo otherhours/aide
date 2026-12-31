@@ -1,15 +1,15 @@
-import { isProviderDriverKind, ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@aide/contracts/settings";
-import { acpRegistryClient } from "@aide/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@aide/provider-core/client";
-import { modelShortName } from "@aide/provider-core/modelShortName";
-import { copilotClient } from "@aide/provider-copilot/client";
-import { cursorClient } from "@aide/provider-cursor/client";
-import { fxClient } from "@aide/provider-fx/client";
-import { kiroClient } from "@aide/provider-kiro/client";
-import { museClient } from "@aide/provider-muse/client";
-import { openCodeClient } from "@aide/provider-opencode/client";
-import { piClient } from "@aide/provider-pi/client";
+import { isProviderDriverKind, ProviderDriverKind } from "@diffy/contracts/providerInstance";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@diffy/contracts/settings";
+import { acpRegistryClient } from "@diffy/provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@diffy/provider-core/client";
+import { modelShortName } from "@diffy/provider-core/modelShortName";
+import { copilotClient } from "@diffy/provider-copilot/client";
+import { cursorClient } from "@diffy/provider-cursor/client";
+import { fxClient } from "@diffy/provider-fx/client";
+import { kiroClient } from "@diffy/provider-kiro/client";
+import { museClient } from "@diffy/provider-muse/client";
+import { openCodeClient } from "@diffy/provider-opencode/client";
+import { piClient } from "@diffy/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
 export const openRouterIcon: ProviderIcon = {

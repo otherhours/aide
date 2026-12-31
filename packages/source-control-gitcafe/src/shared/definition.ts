@@ -1,6 +1,6 @@
-import { makeProviderSettingsSchema } from "@aide/contracts/settings";
-import { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { makeProviderSettingsSchema } from "@diffy/contracts/settings";
+import { SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {
@@ -14,7 +14,7 @@ import {
   parseIssuePath,
   projectChangeRequestHost,
   repositoryUrlFromPagePath,
-} from "@aide/source-control-core/shared/definition";
+} from "@diffy/source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 
 /** GitCafe has no self-hosted installs: production and staging are its only hosts. */

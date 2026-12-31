@@ -8,11 +8,11 @@ import {
   AuthOrchestrationReadScope,
   AuthPreviewOperateScope,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
+} from "@diffy/contracts/auth";
 import {
   PREVIEW_STREAM_HOST_SETUP_CLOSE_CODE,
   PreviewStreamHostSetup,
-} from "@aide/contracts/preview";
+} from "@diffy/contracts/preview";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -40,7 +40,7 @@ const platformLayer = NodeHttpPlatform.layer.pipe(Layer.provideMerge(NodeService
 const makeRealAuthLayer = () => {
   const layerNode = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer);
   const layerConfig = ServerConfig.layerTest(process.cwd(), {
-    prefix: "aide-preview-stream-auth-",
+    prefix: "diffy-preview-stream-auth-",
   }).pipe(Layer.provide(layerNode));
   const layerDatabase = SqlitePersistence.layerMemory;
   const layerSecretStore = ServerSecretStore.layer.pipe(
@@ -360,7 +360,7 @@ it.effect.each([
     const response = yield* Effect.promise(() =>
       handler(
         new Request(
-          `http://aide.test/api/preview-stream/ws?threadId=thread&tabId=tab${ticketParam}`,
+          `http://diffy.test/api/preview-stream/ws?threadId=thread&tabId=tab${ticketParam}`,
           {
             headers: { upgrade: "websocket" },
           },
@@ -375,7 +375,7 @@ it.effect.each([
 it.effect("serves a tab's download only to an authorized session", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const path = `${yield* fs.makeTempDirectoryScoped({ prefix: "aide-download-" })}/file`;
+    const path = `${yield* fs.makeTempDirectoryScoped({ prefix: "diffy-download-" })}/file`;
     yield* fs.writeFileString(path, "report contents");
     const requests: Array<unknown> = [];
     const browser = ServerBrowser.ServerBrowser.of({
@@ -397,7 +397,7 @@ it.effect("serves a tab's download only to an authorized session", () =>
         const { ticket } = yield* issueMediaTicket(auth, scopes);
         return yield* Effect.promise(() => handler(new Request(`${url}&wsTicket=${ticket}`)));
       });
-    const base = "http://aide.test/api/preview-stream/download?threadId=thread&tabId=tab";
+    const base = "http://diffy.test/api/preview-stream/download?threadId=thread&tabId=tab";
     const denied = yield* serve([], `${base}&id=download-1`);
     expect(denied.status).toBe(403);
     expect(requests).toEqual([]);
@@ -452,7 +452,7 @@ it.effect("passes uploaded files to the page's open picker and needs operate sco
         return yield* Effect.promise(() =>
           handler(
             new Request(
-              `http://aide.test/api/preview-stream/upload?threadId=thread&tabId=tab&chooser=${chooser}&wsTicket=${ticket}`,
+              `http://diffy.test/api/preview-stream/upload?threadId=thread&tabId=tab&chooser=${chooser}&wsTicket=${ticket}`,
               { method: "POST", body },
             ),
           ),
@@ -486,13 +486,13 @@ const decodeHostSetup = Schema.decodeUnknownEffect(Schema.fromJsonString(Preview
 it.effect.each([
   {
     error: new PreviewBrowserHost.PreviewBrowserSandboxError({
-      setupCommand: "sudo aide browser setup",
+      setupCommand: "sudo diffy browser setup",
     }),
     need: "sandbox",
   },
   {
     error: new PreviewBrowserHost.PreviewBrowserLibrariesError({
-      setupCommand: "sudo aide browser setup",
+      setupCommand: "sudo diffy browser setup",
       libraries: ["libnss3.so"],
     }),
     need: "libraries",
@@ -500,11 +500,11 @@ it.effect.each([
   {
     error: new PreviewBrowserHost.PreviewBrowserLibrariesError({
       setupCommand:
-        "sudo /home/a-long-username/.local/share/aide/bin/aide browser setup --base-dir /home/a-long-username/.aide",
+        "sudo /home/a-long-username/.local/share/diffy/bin/diffy browser setup --base-dir /home/a-long-username/.diffy",
       libraries: ["libnss3.so"],
     }),
     need: "libraries",
-    command: "sudo npx aide browser setup",
+    command: "sudo npx diffy browser setup",
   },
 ])("tells viewers the command that sets up the host ($need)", ({ error, need, command }) =>
   Effect.gen(function* () {
@@ -547,7 +547,7 @@ it.effect.each([
     expect(code).toBe(PREVIEW_STREAM_HOST_SETUP_CLOSE_CODE);
     expect(yield* decodeHostSetup(reason)).toEqual({
       need,
-      command: command ?? "sudo aide browser setup",
+      command: command ?? "sudo diffy browser setup",
     });
     expect(messages.map((message) => JSON.parse(message))).toEqual([
       { type: "hostSetup", need, command: error.setupCommand },

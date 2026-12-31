@@ -1,9 +1,9 @@
-import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@aide/contracts/auth";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { isAtomCommandInterrupted } from "@aide/client-runtime/state/runtime";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@aide/shared/projectScripts";
-import { nextTerminalId } from "@aide/shared/terminalLabels";
+import { AuthTerminalOperateScope, AuthTerminalReadScope } from "@diffy/contracts/auth";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
+import { isAtomCommandInterrupted } from "@diffy/client-runtime/state/runtime";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@diffy/shared/projectScripts";
+import { nextTerminalId } from "@diffy/shared/terminalLabels";
 import { useComposerDraftStore } from "../../composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";

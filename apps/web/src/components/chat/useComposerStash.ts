@@ -1,12 +1,12 @@
 import { useMessages, msg, plural, part } from "gt-react";
 
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import { pastedSecretReferenceFiles } from "@aide/client-runtime/secret-request";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import { pastedSecretReferenceFiles } from "@diffy/client-runtime/secret-request";
 import type { ChatComposerProps } from "./ChatComposer";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import type { ComposerContextRecord, ThreadContextRecord } from "@aide/contracts/composerContext";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@diffy/contracts/chatAttachment";
+import type { ComposerContextRecord, ThreadContextRecord } from "@diffy/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@diffy/contracts/ipc";
 import {
   type ComposerFileAttachment,
   type ComposerThreadDraftState,
@@ -30,14 +30,14 @@ import type { PendingUserInputProgress } from "../../pendingUserInput";
 import { type PendingUserInput } from "../../session-logic";
 import { type ReviewCommentContext } from "../../reviewCommentContext";
 import { collapseExpandedComposerCursor } from "../../composer-logic";
-import { restoreTrailingTokenSpace } from "@aide/shared/composerInlineTokens";
-import { collectComposerPromptInlineTokens } from "@aide/client-runtime/composer-editor/mentions";
+import { restoreTrailingTokenSpace } from "@diffy/shared/composerInlineTokens";
+import { collectComposerPromptInlineTokens } from "@diffy/client-runtime/composer-editor/mentions";
 import { readResizeImageAttachments } from "../../hooks/useResizeImageAttachments";
 import { compressImageForStash } from "../../lib/imageCompression";
 import {
   formatInlineContextReference,
   removeInlineContextReference,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@diffy/client-runtime/composer-editor/inline-context-references";
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { isContextMenuOpen } from "../../contextMenuFallback";
 import { pendingDraftWork } from "./pendingDraftWork";
@@ -62,7 +62,7 @@ import { composerImageDedupKey } from "./composerAttachmentFiles";
 import {
   replaceComposerContextReferences,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextReferences";
 import { resizeSnapShotSource } from "../../lib/snapShotSource";
 import { registerCommands } from "../../shortcuts/dispatcher";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../terminalUiStateStore";
@@ -970,7 +970,7 @@ export function useComposerStash(input: {
       ).terminalOpen,
     ),
   }));
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- registers the capture-phase stash shortcut with the command registry while the composer is mounted
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- registers the capture-phase stash shortcut with the command registry while the composer is mounted
   useEffect(() => {
     if (hiddenThread) return;
     return registerCommands(

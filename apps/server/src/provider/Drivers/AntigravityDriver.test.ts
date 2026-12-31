@@ -10,19 +10,19 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
+} from "@diffy/contracts/baseSchemas";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@diffy/contracts/model";
 import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ProviderUsageAccess,
-} from "@aide/contracts/providerInstance";
-import type { ProviderInstallState } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { AntigravitySettings } from "@aide/contracts/settings";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { collectLimitNotices } from "@aide/shared/usageLimits";
+} from "@diffy/contracts/providerInstance";
+import type { ProviderInstallState } from "@diffy/contracts/providerSetup";
+import type { ServerProvider } from "@diffy/contracts/server";
+import type { AntigravitySettings } from "@diffy/contracts/settings";
+import * as SecretResolver from "@diffy/secret-provider-core/server/SecretResolver";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { collectLimitNotices } from "@diffy/shared/usageLimits";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -51,13 +51,13 @@ import {
   resolveProviderStatusCachePath,
   writeProviderStatusCache,
 } from "../providerStatusCache.ts";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ModelCatalog from "@aide/provider-core/server/ModelCatalog";
+import * as ProviderEventLoggers from "@diffy/provider-core/server/ProviderEventLoggers";
+import * as McpProviderSessions from "@diffy/provider-core/server/McpProviderSessions";
+import * as ModelCatalog from "@diffy/provider-core/server/ModelCatalog";
 import * as ModelManifest from "../ModelManifest.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import { knownProviderFailureMessage } from "@aide/provider-core/server/failure";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@diffy/provider-core/server/ProviderAdapter";
+import { knownProviderFailureMessage } from "@diffy/provider-core/server/failure";
 import { resolveProviderCompatibility } from "../providerCompatibility.ts";
 import { AntigravityDriver } from "./AntigravityDriver.ts";
 import * as ProviderHostLive from "../ProviderHostLive.ts";
@@ -138,7 +138,7 @@ const makeTestInstallation = (
 const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
   options: {
     readonly config?: Partial<AntigravitySettings>;
-    /** Extra instance variables, such as ones a parent aide turn already exported. */
+    /** Extra instance variables, such as ones a parent diffy turn already exported. */
     readonly environment?: ReadonlyArray<{ readonly name: string; readonly value: string }>;
     readonly installState?: ProviderInstallState;
     /** The states an install started by `start` passes through, the first one included. */
@@ -165,7 +165,7 @@ const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
   const nodePath = yield* HostProcess.ExecutablePath;
   const baseEnv = yield* HostProcess.Environment;
   const bundledCatalog = yield* ModelCatalog.ModelCatalog;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-antigravity-driver-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-antigravity-driver-" });
   const instanceId = ProviderInstanceId.make(path.basename(root));
   const mockAgentPath = yield* path.fromFileUrl(
     new URL("../../../scripts/acp-mock-agent.ts", import.meta.url),
@@ -205,12 +205,12 @@ const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
         ...(options.newSessionErrorData === undefined
           ? []
           : [
-              `export AIDE_ACP_NEW_SESSION_ERROR_DATA=${shellQuote(JSON.stringify(options.newSessionErrorData))}`,
+              `export DIFFY_ACP_NEW_SESSION_ERROR_DATA=${shellQuote(JSON.stringify(options.newSessionErrorData))}`,
             ]),
         ...(options.initialMode === undefined
           ? []
-          : [`export AIDE_ACP_INITIAL_MODE=${shellQuote(options.initialMode)}`]),
-        `export AIDE_ACP_AGENT_VERSION=${shellQuote(options.agentVersion ?? "1.5.12")}`,
+          : [`export DIFFY_ACP_INITIAL_MODE=${shellQuote(options.initialMode)}`]),
+        `export DIFFY_ACP_AGENT_VERSION=${shellQuote(options.agentVersion ?? "1.5.12")}`,
         `exec ${shellQuote(nodePath)} ${shellQuote(mockAgentPath)} "$@"`,
         "",
       ].join("\n"),
@@ -360,8 +360,8 @@ const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
     config: { ...AntigravityDriver.defaultConfig(), ...options.config },
     environment: [
       { name: "PATH", value: instancePath },
-      { name: "AIDE_ACP_ANTIGRAVITY", value: "1" },
-      { name: "AIDE_ACP_REQUEST_LOG_PATH", value: requestLog },
+      { name: "DIFFY_ACP_ANTIGRAVITY", value: "1" },
+      { name: "DIFFY_ACP_REQUEST_LOG_PATH", value: requestLog },
       { name: "GEMINI_API_KEY", value: "must-not-be-used" },
       { name: "google_api_key", value: "must-not-be-used" },
       { name: "GOOGLE_APPLICATION_CREDENTIALS", value: "/must-not-be-used.json" },
@@ -448,7 +448,7 @@ const makeHarness = Effect.fn("makeAntigravityDriverHarness")(function* (
 });
 
 const layerDeps = ServerConfig.layerTest(process.cwd(), {
-  prefix: "aide-antigravity-driver-config-",
+  prefix: "diffy-antigravity-driver-config-",
 }).pipe(
   Layer.provideMerge(
     BackgroundPolicy.layer.pipe(
@@ -558,7 +558,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
             modelSelection: { instanceId: h.instance.instanceId, model: "gemini-test-low" },
           })
           .pipe(Effect.ignore);
-        const workspace = yield* h.fs.makeTempDirectoryScoped({ prefix: "aide-ag-chat-" });
+        const workspace = yield* h.fs.makeTempDirectoryScoped({ prefix: "diffy-ag-chat-" });
         const threadId = ThreadId.make("thread-antigravity-capabilities");
         const runtimePolicy = ProviderAdapter.ProviderAdapterRuntimePolicy.make({
           runtimeMode: "approval-required",
@@ -615,7 +615,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         const workspace = yield* fs.makeTempDirectoryScoped();
         const modelSelection = { instanceId: h.instance.instanceId, model: "gemini-test-low" };
         const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
-        // The agy CLI rejects `yolo` and `auto_edit`; it stays in `default` and aide answers its requests.
+        // The agy CLI rejects `yolo` and `auto_edit`; it stays in `default` and diffy answers its requests.
         h.controls.selected = yield* h.makeExecutable("runtime cli", { initialMode: "auto_edit" });
         for (const runtimeMode of [
           "full-access",
@@ -663,7 +663,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
             "--app-data-dir",
             "antigravity-acp",
             "--log-file",
-            expect.stringMatching(/[/\\]antigravity-acp[/\\]log[/\\]acp-server-aide-[^/\\]+\.log$/),
+            expect.stringMatching(/[/\\]antigravity-acp[/\\]log[/\\]acp-server-diffy-[^/\\]+\.log$/),
           ]);
           expect(
             (yield* h.readRequests)
@@ -680,16 +680,16 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
   );
 
   it.effect.skipIf(windowsHost)(
-    "gives a thread session its own aide thread and MCP fallback environment",
+    "gives a thread session its own diffy thread and MCP fallback environment",
     () =>
       Effect.gen(function* () {
         const h = yield* makeHarness({
           environment: [
-            { name: "AIDE_THREAD_ID", value: "thread-antigravity-ambient" },
-            { name: "AIDE_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:9/ambient" },
-            { name: "AIDE_ACP_MCP_AUTHORIZATION", value: "Bearer ambient-token" },
-            { name: "AIDE_ACP_MCP_NODE", value: "/ambient/node" },
-            { name: "AIDE_ACP_MCP_ENTRYPOINT", value: "/ambient/entrypoint.mjs" },
+            { name: "DIFFY_THREAD_ID", value: "thread-antigravity-ambient" },
+            { name: "DIFFY_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:9/ambient" },
+            { name: "DIFFY_ACP_MCP_AUTHORIZATION", value: "Bearer ambient-token" },
+            { name: "DIFFY_ACP_MCP_NODE", value: "/ambient/node" },
+            { name: "DIFFY_ACP_MCP_ENTRYPOINT", value: "/ambient/entrypoint.mjs" },
           ],
         });
         yield* h.refresh();
@@ -709,7 +709,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         yield* Effect.scoped(
           Effect.gen(function* () {
             const workspace = yield* h.fs.makeTempDirectoryScoped({
-              prefix: "aide-ag-environment-",
+              prefix: "diffy-ag-environment-",
             });
             const runtimePolicy = ProviderAdapter.ProviderAdapterRuntimePolicy.make({
               runtimeMode: "approval-required",
@@ -736,19 +736,19 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         );
         expect(agentLaunches).toHaveLength(2);
         expect(agentLaunches[1]?.environment).toMatchObject({
-          AIDE_THREAD_ID: threadId,
-          AIDE_ACP_MCP_ENDPOINT: endpoint,
-          AIDE_ACP_MCP_AUTHORIZATION: "Bearer antigravity-thread-token",
-          AIDE_ACP_MCP_NODE: process.execPath,
-          AIDE_ACP_MCP_ENTRYPOINT: entrypoint,
+          DIFFY_THREAD_ID: threadId,
+          DIFFY_ACP_MCP_ENDPOINT: endpoint,
+          DIFFY_ACP_MCP_AUTHORIZATION: "Bearer antigravity-thread-token",
+          DIFFY_ACP_MCP_NODE: process.execPath,
+          DIFFY_ACP_MCP_ENTRYPOINT: entrypoint,
         });
         // Model refresh and sign-in launches are not part of a thread.
         expect(agentLaunches[0]?.environment).toMatchObject({
-          AIDE_THREAD_ID: "thread-antigravity-ambient",
-          AIDE_ACP_MCP_ENDPOINT: "http://127.0.0.1:9/ambient",
-          AIDE_ACP_MCP_AUTHORIZATION: "Bearer ambient-token",
-          AIDE_ACP_MCP_NODE: "/ambient/node",
-          AIDE_ACP_MCP_ENTRYPOINT: "/ambient/entrypoint.mjs",
+          DIFFY_THREAD_ID: "thread-antigravity-ambient",
+          DIFFY_ACP_MCP_ENDPOINT: "http://127.0.0.1:9/ambient",
+          DIFFY_ACP_MCP_AUTHORIZATION: "Bearer ambient-token",
+          DIFFY_ACP_MCP_NODE: "/ambient/node",
+          DIFFY_ACP_MCP_ENTRYPOINT: "/ambient/entrypoint.mjs",
         });
         yield* h.assertClosed;
       }),
@@ -794,7 +794,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
           const error = yield* Effect.scoped(
             Effect.gen(function* () {
               const workspace = yield* h.fs.makeTempDirectoryScoped({
-                prefix: "aide-ag-old-runtime-",
+                prefix: "diffy-ag-old-runtime-",
               });
               const runtimePolicy = ProviderAdapter.ProviderAdapterRuntimePolicy.make({
                 runtimeMode: "approval-required",
@@ -812,7 +812,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
               yield* session.ensureThread({ threadId, modelSelection, runtimePolicy });
             }),
           ).pipe(Effect.flip);
-          const message = `Antigravity ${agentVersion} does not work with this aide release. Update the Antigravity executable at ${old.executablePath} to >=1.5.22 <2, then retry.`;
+          const message = `Antigravity ${agentVersion} does not work with this diffy release. Update the Antigravity executable at ${old.executablePath} to >=1.5.22 <2, then retry.`;
           expect(knownProviderFailureMessage(error)).toBe(message);
           expect((yield* h.refresh().pipe(Effect.flip)).detail).toBe(message);
           const methods = (yield* h.readRequests).map((request) => request.method);
@@ -872,7 +872,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const fakeHome = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-home-" });
+        const fakeHome = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-home-" });
         const standalonePath = path.join(fakeHome, ".local", "bin", "agy");
         yield* fs.makeDirectory(path.dirname(standalonePath), { recursive: true });
         yield* fs.writeFileString(standalonePath, "\x7fELF-fake-agy", { mode: 0o755 });
@@ -999,7 +999,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const fakeHome = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-home-" });
+        const fakeHome = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-home-" });
         const skillDirectory = path.join(fakeHome, ".agents", "skills", "yagni");
         const configDirectory = path.join(fakeHome, ".gemini", "config");
         yield* fs.makeDirectory(skillDirectory, { recursive: true });
@@ -1033,7 +1033,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const fakeHome = yield* fs.makeTempDirectoryScoped({ prefix: "aide-agy-manual-home-" });
+        const fakeHome = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-agy-manual-home-" });
         const localBin = path.join(fakeHome, ".local", "bin");
         yield* fs.makeDirectory(localBin, { recursive: true });
 
@@ -1206,7 +1206,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
       Effect.gen(function* () {
         const h = yield* makeHarness({
           config: { authMethod: "gemini-api-key", apiKey: "test-key" },
-          environment: [{ name: "PATH", value: "/nonexistent-aide-node-free-bin" }],
+          environment: [{ name: "PATH", value: "/nonexistent-diffy-node-free-bin" }],
         });
         yield* h.instance.snapshot.refresh;
         const error = yield* h
@@ -1293,8 +1293,8 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
       Effect.gen(function* () {
         const h = yield* makeHarness({
           environment: [
-            { name: "AIDE_ACP_ANTIGRAVITY_THOUGHT_LEVEL", value: "1" },
-            { name: "AIDE_ACP_ANTIGRAVITY_DEFAULT_WITHOUT_THOUGHT_LEVEL", value: "1" },
+            { name: "DIFFY_ACP_ANTIGRAVITY_THOUGHT_LEVEL", value: "1" },
+            { name: "DIFFY_ACP_ANTIGRAVITY_DEFAULT_WITHOUT_THOUGHT_LEVEL", value: "1" },
           ],
         });
         yield* h.refresh();
@@ -1350,7 +1350,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         const runtimePolicy = ProviderAdapter.ProviderAdapterRuntimePolicy.make({
           runtimeMode: "approval-required",
           interactionMode: "default",
-          cwd: yield* h.fs.makeTempDirectoryScoped({ prefix: "aide-ag-default-" }),
+          cwd: yield* h.fs.makeTempDirectoryScoped({ prefix: "diffy-ag-default-" }),
         });
         const refreshRequestCount = (yield* h.readRequests).length;
         const session = yield* h.instance.orchestrationAdapter.openSession({
@@ -1385,8 +1385,8 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
       Effect.gen(function* () {
         const h = yield* makeHarness({
           environment: [
-            { name: "AIDE_ACP_ANTIGRAVITY_THOUGHT_LEVEL", value: "1" },
-            { name: "AIDE_ACP_RESUME_THOUGHT_LEVEL", value: "xhigh" },
+            { name: "DIFFY_ACP_ANTIGRAVITY_THOUGHT_LEVEL", value: "1" },
+            { name: "DIFFY_ACP_RESUME_THOUGHT_LEVEL", value: "xhigh" },
           ],
         });
         yield* h.refresh();
@@ -1411,7 +1411,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         };
         const nativeSessionId = yield* Effect.scoped(
           Effect.gen(function* () {
-            const workspace = yield* h.fs.makeTempDirectoryScoped({ prefix: "aide-ag-thought-" });
+            const workspace = yield* h.fs.makeTempDirectoryScoped({ prefix: "diffy-ag-thought-" });
             const runtimePolicy = ProviderAdapter.ProviderAdapterRuntimePolicy.make({
               runtimeMode: "approval-required",
               interactionMode: "default",
@@ -1508,7 +1508,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         yield* Effect.scoped(
           Effect.gen(function* () {
             const workspace = yield* h.fs.makeTempDirectoryScoped({
-              prefix: "aide-ag-thought-resume-",
+              prefix: "diffy-ag-thought-resume-",
             });
             const runtimePolicy = ProviderAdapter.ProviderAdapterRuntimePolicy.make({
               runtimeMode: "approval-required",

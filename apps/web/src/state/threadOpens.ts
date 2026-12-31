@@ -1,4 +1,4 @@
-import { appThreadOpens } from "@aide/client-runtime/state/thread-search";
+import { appThreadOpens } from "@diffy/client-runtime/state/thread-search";
 
 /** This client's own thread opens, shared by the palette, recents and the visit tracker. */
 export const threadOpens = appThreadOpens;

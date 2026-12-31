@@ -7,8 +7,8 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import type {
   IssueTrackerCredential,
   StandaloneIssueTrackerApi,
-} from "@aide/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@aide/source-control-core/server/IssueTrackerHost";
+} from "@diffy/source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@diffy/source-control-core/server/IssueTrackerHost";
 
 import * as JiraApi from "./JiraApi.ts";
 import * as JiraIssueTracker from "./JiraIssueTracker.ts";
@@ -424,7 +424,7 @@ describe("JiraIssueTracker", () => {
     }),
   );
 
-  // https://github.com/otherhours/aide/pull/38003#issuecomment-7101618257
+  // https://github.com/otherhours/diffy/pull/38003#issuecomment-7101618257
   it.effect(
     "posts a service desk comment as an internal note unless it replies to the customer",
     () =>

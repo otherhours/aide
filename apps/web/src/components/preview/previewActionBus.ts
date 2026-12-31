@@ -9,7 +9,7 @@ export type PreviewAction =
   | "reset-zoom"
   | "find";
 
-const EVENT_NAME = "aide:preview-action";
+const EVENT_NAME = "diffy:preview-action";
 
 /**
  * An action for the right panel of one window: `view`, which is this page's unless a thread

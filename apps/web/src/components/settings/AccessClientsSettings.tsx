@@ -22,22 +22,22 @@ import {
   otherClientsTargets,
   sessionRevocationCopy,
   withUnansweredPlaces,
-} from "@aide/client-runtime/access-matrix";
-import { toServerClock } from "@aide/client-runtime/clock";
+} from "@diffy/client-runtime/access-matrix";
+import { toServerClock } from "@diffy/client-runtime/clock";
 import {
   isConnectClientSession,
   revokesConnectDevices,
-} from "@aide/client-runtime/environment-access";
+} from "@diffy/client-runtime/environment-access";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type AuthEnvironmentScope } from "@aide/contracts/auth";
-import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
-import { matrixState, matrixStateLabel } from "@aide/client-runtime/environment-matrix";
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/runtime";
+import { AuthAccessWriteScope, type AuthEnvironmentScope } from "@diffy/contracts/auth";
+import type { AdvertisedEndpoint } from "@diffy/contracts/remoteAccess";
+import { matrixState, matrixStateLabel } from "@diffy/client-runtime/environment-matrix";
+import { errorDisplayMessage } from "@diffy/client-runtime/errors";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import {
   BotIcon,

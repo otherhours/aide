@@ -1,6 +1,6 @@
-import { offersLinkedEnvironments } from "@aide/client-runtime/link-request";
-import { createThreadHandoffEnvironmentAtoms } from "@aide/client-runtime/state/peerLinks";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { offersLinkedEnvironments } from "@diffy/client-runtime/link-request";
+import { createThreadHandoffEnvironmentAtoms } from "@diffy/client-runtime/state/peerLinks";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { createThreadDialog } from "../components/chat/threadOverlayRetention";

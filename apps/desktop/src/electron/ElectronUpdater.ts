@@ -202,7 +202,7 @@ export class ElectronUpdater extends Context.Service<
       listener: (...args: Args) => void,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@aide/desktop/electron/ElectronUpdater") {}
+>()("@diffy/desktop/electron/ElectronUpdater") {}
 
 const prepareInstall = (() => {
   type Preparation = Deferred.Deferred<void, ElectronUpdaterQuitAndInstallError>;

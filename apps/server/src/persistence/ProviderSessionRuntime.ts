@@ -1,5 +1,5 @@
 import * as Arr from "effect/Array";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -10,10 +10,10 @@ import * as Struct from "effect/Struct";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 
-import { AgentSessionImportSource } from "@aide/contracts/agentSessions";
-import { IsoDateTime, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { RuntimeMode } from "@aide/contracts/providerPolicy";
+import { AgentSessionImportSource } from "@diffy/contracts/agentSessions";
+import { IsoDateTime, ThreadId } from "@diffy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { RuntimeMode } from "@diffy/contracts/providerPolicy";
 
 import {
   PersistenceDecodeError,
@@ -60,7 +60,7 @@ export class ProviderSessionRuntimeRepository extends Context.Service<
       ProviderSessionRuntimeRepositoryError
     >;
   }
->()("aide/persistence/ProviderSessionRuntime/ProviderSessionRuntimeRepository") {}
+>()("diffy/persistence/ProviderSessionRuntime/ProviderSessionRuntimeRepository") {}
 
 const ProviderSessionRuntimeDbRowSchema = ProviderSessionRuntime.mapFields(
   Struct.assign({

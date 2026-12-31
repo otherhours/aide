@@ -6,10 +6,10 @@ import {
   type McpServerConfig,
   type Settings,
 } from "@anthropic-ai/claude-agent-sdk";
-import { mcpServerVariableRecord } from "@aide/contracts/agentTools";
-import type { McpProviderSessionConfig } from "@aide/provider-core/server/mcpSession";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import { mcpServerVariableRecord } from "@diffy/contracts/agentTools";
+import type { McpProviderSessionConfig } from "@diffy/provider-core/server/mcpSession";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { resolveSpawnCommand } from "@diffy/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -65,7 +65,7 @@ const claudeEnvironment = Effect.fn("ClaudeAdapter.claudeEnvironment")(function*
   }
   // The SDK resolves managed files, drop-ins, remote settings and OS policy in CLI order.
   const resolved = yield* Effect.tryPromise({
-    // The CLI may use a different home from the aide process. Read its user files below.
+    // The CLI may use a different home from the diffy process. Read its user files below.
     try: () =>
       resolveSettings({
         cwd,
@@ -199,7 +199,7 @@ export const prepareClaudeStdio = Effect.fn("ClaudeAdapter.prepareStdio")(
         ...source.environment,
         CLAUDE_CODE_SESSION_ID: options.sessionId ?? options.resume,
         ...mcpServerVariableRecord(transport.env),
-        ...(input.cliMarker && { AIDE_CLAUDE_CLI: input.cliMarker }),
+        ...(input.cliMarker && { DIFFY_CLAUDE_CLI: input.cliMarker }),
       };
       const command = yield* resolveSpawnCommand(transport.command, transport.args, {
         env: environment,
@@ -219,7 +219,7 @@ export const prepareClaudeStdio = Effect.fn("ClaudeAdapter.prepareStdio")(
                   ? [
                       "-c",
                       joinScope,
-                      "aide-mcp",
+                      "diffy-mcp",
                       String(input.pid()),
                       unit,
                       command.command,

@@ -5,7 +5,7 @@ import type {
   PullRequestListEntry,
   PullRequestReferenceCandidate,
   PullRequestReferenceSigil,
-} from "@aide/contracts/pullRequest";
+} from "@diffy/contracts/pullRequest";
 
 import { replaceTextRange } from "./composerTrigger.ts";
 import { SCRIPT_PUNCTUATION } from "./markdownLinks.ts";

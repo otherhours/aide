@@ -2,7 +2,7 @@ import {
   workflowRunState,
   type WorkflowRunNode,
   type WorkflowRunTone,
-} from "@aide/client-runtime/workflows";
+} from "@diffy/client-runtime/workflows";
 import { useGT, useMessages } from "gt-react";
 
 import { cn } from "../../lib/utils";

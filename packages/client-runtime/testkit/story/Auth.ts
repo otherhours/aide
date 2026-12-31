@@ -1,4 +1,4 @@
-import { EnvironmentId, type ClientConnectionMethod } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, type ClientConnectionMethod } from "@diffy/contracts/baseSchemas";
 import { expect } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
@@ -81,7 +81,7 @@ const takeCountSnapshot = (state: ClientStoryState, ref: HostRef): CountSnapshot
   const host = state.host(ref);
   const byPath = (path: string) => host.httpRequests.filter((r) => r.pathname === path).length;
   return {
-    descriptorFetches: byPath("/.well-known/aide/environment"),
+    descriptorFetches: byPath("/.well-known/diffy/environment"),
     wsTicketFetches: byPath("/api/auth/websocket-ticket/rpc"),
     tokenExchanges: byPath("/oauth/token"),
     hostHttpRequests: host.httpRequests.length,

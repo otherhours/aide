@@ -18,13 +18,13 @@ import * as Schema from "effect/Schema";
 import {
   DesktopBackendBootstrap,
   type DesktopBackendBootstrap as DesktopBackendBootstrapValue,
-} from "@aide/contracts/desktopBootstrap";
-import * as NetService from "@aide/shared/Net";
-import { DEFAULT_SIGNAL_EXPORT } from "@aide/shared/observability";
-import * as OtelEnvironment from "@aide/shared/otelEnvironment";
+} from "@diffy/contracts/desktopBootstrap";
+import * as NetService from "@diffy/shared/Net";
+import { DEFAULT_SIGNAL_EXPORT } from "@diffy/shared/observability";
+import * as OtelEnvironment from "@diffy/shared/otelEnvironment";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import packageJson from "../../package.json" with { type: "json" };
 import { ServiceLauncherHostProcess } from "../cloud/serviceLauncherClient.ts";
 import {
@@ -49,7 +49,7 @@ const makeDesktopBootstrap = (
   mode: "desktop",
   noBrowser: true,
   port: 4888,
-  aideHome: "/tmp/aide-bootstrap-home",
+  diffyHome: "/tmp/diffy-bootstrap-home",
   host: "127.0.0.1",
   desktopBootstrapToken: "desktop-bootstrap-token",
   tailscaleServeEnabled: false,
@@ -92,7 +92,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
 
   const openBootstrapFd = Effect.fn(function* (payload: DesktopBackendBootstrapValue) {
     const fs = yield* FileSystem.FileSystem;
-    const filePath = yield* fs.makeTempFileScoped({ prefix: "aide-bootstrap-", suffix: ".ndjson" });
+    const filePath = yield* fs.makeTempFileScoped({ prefix: "diffy-bootstrap-", suffix: ".ndjson" });
     const encoded = yield* encodeDesktopBootstrap(payload);
     yield* fs.writeFileString(filePath, `${encoded}\n`);
     return yield* Effect.acquireRelease(
@@ -113,7 +113,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cli-preflight-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-cli-preflight-" });
       const child = yield* liveProcess;
       assert(child.pid !== undefined);
       for (const [name, pid, mode, rejectRunningServer] of [
@@ -179,11 +179,11 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       Effect.result,
     );
 
-  it.effect("refuses a manual web launch while a lock-aware server owns the aide home", () =>
+  it.effect("refuses a manual web launch while a lock-aware server owns the diffy home", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cli-preflight-live-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-cli-preflight-live-" });
       const child = yield* liveProcess;
       assert(child.pid !== undefined);
       const owner = yield* acquireOwnership(baseDir);
@@ -197,7 +197,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       const cwd = path.join(baseDir, "project");
       const result = yield* resolveManualWebLaunch(baseDir, cwd);
       assert(Result.isFailure(result));
-      expect(result.failure).toContain("A aide server is already running");
+      expect(result.failure).toContain("A diffy server is already running");
       expect(result.failure).toContain(`pid ${child.pid}`);
       expect(yield* fs.exists(cwd)).toBe(false);
     }),
@@ -209,7 +209,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cli-preflight-reused-" });
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-cli-preflight-reused-" });
         const child = yield* liveProcess;
         assert(child.pid !== undefined);
         // The killed server's lock file stays behind, released.
@@ -236,7 +236,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       const secret = "short-secret";
       const baseDir = yield* FileSystem.FileSystem.pipe(
         Effect.flatMap((fs) =>
-          fs.makeTempDirectoryScoped({ prefix: "aide-cli-dev-auth-invalid-" }),
+          fs.makeTempDirectoryScoped({ prefix: "diffy-cli-dev-auth-invalid-" }),
         ),
       );
       const flags = {
@@ -255,7 +255,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         lan: Option.none<boolean>(),
       };
       const layerConfig = ConfigProvider.layer(
-        ConfigProvider.fromEnv({ env: { AIDE_DEV_AUTH_TOKEN: secret } }),
+        ConfigProvider.fromEnv({ env: { DIFFY_DEV_AUTH_TOKEN: secret } }),
       );
       const error = yield* resolveServerConfig(flags, Option.none()).pipe(
         Effect.provide(Layer.mergeAll(layerConfig, NetService.layer)),
@@ -281,12 +281,12 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
   it.effect("applies flag then env precedence over bootstrap envelope values", () =>
     Effect.gen(function* () {
       const { join } = yield* Path.Path;
-      const baseDir = join(NodeOS.tmpdir(), "aide-cli-config-env-wins");
+      const baseDir = join(NodeOS.tmpdir(), "diffy-cli-config-env-wins");
       const fd = yield* openBootstrapFd(
         makeDesktopBootstrap({
           port: 4888,
           host: "127.0.0.2",
-          aideHome: "/tmp/aide-bootstrap-home",
+          diffyHome: "/tmp/diffy-bootstrap-home",
           noBrowser: false,
           desktopBootstrapToken: "desktop-token",
           tailscaleServeEnabled: false,
@@ -321,12 +321,12 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
             ConfigProvider.layer(
               ConfigProvider.fromEnv({
                 env: {
-                  AIDE_MODE: "web",
-                  AIDE_BOOTSTRAP_FD: String(fd),
-                  AIDE_HOME: baseDir,
-                  AIDE_NO_BROWSER: "true",
-                  AIDE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "true",
-                  AIDE_LOG_WS_EVENTS: "true",
+                  DIFFY_MODE: "web",
+                  DIFFY_BOOTSTRAP_FD: String(fd),
+                  DIFFY_HOME: baseDir,
+                  DIFFY_NO_BROWSER: "true",
+                  DIFFY_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "true",
+                  DIFFY_LOG_WS_EVENTS: "true",
                 },
               }),
             ),
@@ -359,7 +359,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
 
   it.effect("keeps trailing whitespace in the startup directory", () =>
     Effect.gen(function* () {
-      const startupDir = NodePath.join(NodeOS.tmpdir(), "aide-cli-config-trailing-space ");
+      const startupDir = NodePath.join(NodeOS.tmpdir(), "diffy-cli-config-trailing-space ");
       const cwdSpy = vi.spyOn(process, "cwd").mockReturnValue(startupDir);
       yield* Effect.addFinalizer(() => Effect.sync(() => cwdSpy.mockRestore()));
 
@@ -368,7 +368,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
           mode: Option.some("web"),
           port: Option.some(3773),
           host: Option.none(),
-          baseDir: Option.some(NodePath.join(NodeOS.tmpdir(), "aide-cli-config-trailing-base")),
+          baseDir: Option.some(NodePath.join(NodeOS.tmpdir(), "diffy-cli-config-trailing-base")),
           cwd: Option.none(),
           devUrl: Option.none(),
           noBrowser: Option.some(true),
@@ -396,7 +396,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
   it.effect("forces noBrowser and disables auto-bootstrap for headless startup presentation", () =>
     Effect.gen(function* () {
       const { join } = yield* Path.Path;
-      const baseDir = join(NodeOS.tmpdir(), "aide-cli-config-headless-base");
+      const baseDir = join(NodeOS.tmpdir(), "diffy-cli-config-headless-base");
       const derivedPaths = yield* deriveExplicitServerPaths(baseDir, undefined);
 
       const resolved = yield* resolveServerConfig(
@@ -425,8 +425,8 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
             ConfigProvider.layer(
               ConfigProvider.fromEnv({
                 env: {
-                  AIDE_NO_BROWSER: "false",
-                  AIDE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "true",
+                  DIFFY_NO_BROWSER: "false",
+                  DIFFY_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "true",
                 },
               }),
             ),
@@ -477,7 +477,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
   it.effect("binds, selects a port for and announces 127.0.0.1 when the host is localhost", () =>
     Effect.gen(function* () {
       const baseDir = yield* FileSystem.FileSystem.pipe(
-        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "aide-cli-localhost-host-" })),
+        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "diffy-cli-localhost-host-" })),
       );
       const selected: Array<string | undefined> = [];
       const config = yield* resolveServerConfig(
@@ -505,7 +505,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
   it.effect("binds, selects a port for and announces an unwrapped bracketed IPv6 host", () =>
     Effect.gen(function* () {
       const baseDir = yield* FileSystem.FileSystem.pipe(
-        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "aide-cli-ipv6-host-" })),
+        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "diffy-cli-ipv6-host-" })),
       );
       const cases: ReadonlyArray<readonly [string, string]> = [
         ["[::1]", "::1"],
@@ -540,7 +540,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
   it.effect("reads env log levels in the spellings --log-level accepts", () =>
     Effect.gen(function* () {
       const baseDir = yield* FileSystem.FileSystem.pipe(
-        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "aide-cli-log-level-" })),
+        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "diffy-cli-log-level-" })),
       );
       const resolveLevels = (env: Record<string, string>) =>
         resolveServerConfig(minimalWebFlags(baseDir), Option.none()).pipe(
@@ -558,11 +558,11 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         [" trace ", "Trace"],
       ] as const) {
         expect(
-          yield* resolveLevels({ AIDE_LOG_LEVEL: value, AIDE_TRACE_MIN_LEVEL: value }),
+          yield* resolveLevels({ DIFFY_LOG_LEVEL: value, DIFFY_TRACE_MIN_LEVEL: value }),
         ).toEqual([level, level]);
       }
 
-      const error = yield* resolveLevels({ AIDE_LOG_LEVEL: "bogus" }).pipe(Effect.flip);
+      const error = yield* resolveLevels({ DIFFY_LOG_LEVEL: "bogus" }).pipe(Effect.flip);
       expect(String(error)).toContain("Invalid log level. Use one of:");
     }),
   );
@@ -570,7 +570,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
   it.effect("uses the automatic port selector only when no port is configured", () =>
     Effect.gen(function* () {
       const baseDir = yield* FileSystem.FileSystem.pipe(
-        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "aide-cli-auto-port-" })),
+        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "diffy-cli-auto-port-" })),
       );
       const selected: Array<readonly [number, string | undefined]> = [];
       const selectAutomaticPort = (preferred: number, host: string | undefined) =>
@@ -612,13 +612,13 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
   );
 
   it.effect(
-    "resolves each signal's endpoint through AIDE_OTLP_*_URL, an OTEL endpoint, the bootstrap envelope, and persisted Settings, in that order",
+    "resolves each signal's endpoint through DIFFY_OTLP_*_URL, an OTEL endpoint, the bootstrap envelope, and persisted Settings, in that order",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const baseDir = yield* fs.makeTempDirectoryScoped({
-          prefix: "aide-cli-config-otel-precedence-",
+          prefix: "diffy-cli-config-otel-precedence-",
         });
         const derivedPaths = yield* deriveExplicitServerPaths(baseDir, undefined);
         yield* fs.makeDirectory(path.dirname(derivedPaths.settingsPath), { recursive: true });
@@ -648,8 +648,8 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
               ConfigProvider.layer(
                 ConfigProvider.fromEnv({
                   env: {
-                    AIDE_OTLP_TRACES_URL: "http://aide:4318/v1/traces",
-                    AIDE_OTLP_HEADERS: "x-key=secret",
+                    DIFFY_OTLP_TRACES_URL: "http://diffy:4318/v1/traces",
+                    DIFFY_OTLP_HEADERS: "x-key=secret",
                     OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "http://otel-traces:4318/custom",
                     OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: "http://otel-metrics:4318/custom",
                     OTEL_EXPORTER_OTLP_HEADERS: "x-key=otel",
@@ -661,7 +661,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
           ),
         );
 
-        expect(resolved.otlpTracesUrl).toBe("http://aide:4318/v1/traces");
+        expect(resolved.otlpTracesUrl).toBe("http://diffy:4318/v1/traces");
         expect(resolved.otlpTracesExport.headers).toEqual({ "x-key": "secret" });
         expect(resolved.otlpMetricsUrl).toBe("http://otel-metrics:4318/custom");
         expect(resolved.otlpMetricsExport).toEqual({
@@ -672,17 +672,17 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         expect(resolved.otlpLogsUrl).toBe("http://settings:4318/v1/logs");
         expect(resolved.otlpLogsExport.headers).toBeUndefined();
         expect(resolved).toMatchObject({
-          otlpTracesVariable: "AIDE_OTLP_TRACES_URL",
+          otlpTracesVariable: "DIFFY_OTLP_TRACES_URL",
           otlpMetricsVariable: "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT",
         });
         expect(resolved.otlpLogsVariable).toBeUndefined();
       }),
   );
 
-  it.effect("listens on private networks per AIDE_LAN, else under the service launcher", () =>
+  it.effect("listens on private networks per DIFFY_LAN, else under the service launcher", () =>
     Effect.gen(function* () {
       const { join } = yield* Path.Path;
-      const baseDir = join(NodeOS.tmpdir(), "aide-cli-config-service-host");
+      const baseDir = join(NodeOS.tmpdir(), "diffy-cli-config-service-host");
       const resolveHost = (input: {
         readonly connected: boolean;
         readonly env?: Record<string, string>;
@@ -713,30 +713,30 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
           }),
         );
 
-      // A service installed before AIDE_LAN existed.
+      // A service installed before DIFFY_LAN existed.
       expect(yield* resolveHost({ connected: true })).toEqual({
         host: "0.0.0.0",
         privateNetworkOnly: true,
         loopbackByDefault: undefined,
       });
       // `service.env` reaches the server as its environment.
-      expect(yield* resolveHost({ connected: true, env: { AIDE_HOST: "127.0.0.1" } })).toEqual({
+      expect(yield* resolveHost({ connected: true, env: { DIFFY_HOST: "127.0.0.1" } })).toEqual({
         host: "127.0.0.1",
         privateNetworkOnly: undefined,
         loopbackByDefault: undefined,
       });
-      expect(yield* resolveHost({ connected: true, env: { AIDE_LAN: "false" } })).toEqual({
+      expect(yield* resolveHost({ connected: true, env: { DIFFY_LAN: "false" } })).toEqual({
         host: undefined,
         privateNetworkOnly: undefined,
         loopbackByDefault: true,
       });
-      expect(yield* resolveHost({ connected: false, env: { AIDE_LAN: "true" } })).toEqual({
+      expect(yield* resolveHost({ connected: false, env: { DIFFY_LAN: "true" } })).toEqual({
         host: "0.0.0.0",
         privateNetworkOnly: true,
         loopbackByDefault: undefined,
       });
       // Without the launcher's IPC channel the context was inherited, e.g. by
-      // `aide serve` started from an agent inside the service.
+      // `diffy serve` started from an agent inside the service.
       expect(yield* resolveHost({ connected: false })).toEqual({
         host: undefined,
         privateNetworkOnly: undefined,

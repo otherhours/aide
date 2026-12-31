@@ -1,7 +1,7 @@
-import { TrimmedString } from "@aide/contracts/baseSchemas";
-import { makeProviderSettingsSchema } from "@aide/contracts/settings";
-import { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { TrimmedString } from "@diffy/contracts/baseSchemas";
+import { makeProviderSettingsSchema } from "@diffy/contracts/settings";
+import { SettingsSecretValue } from "@diffy/contracts/settingsSecretValue";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -13,8 +13,8 @@ import {
   isChangeRequestAuthorityOfProject,
   type ParsedChangeRequestUrl,
   projectChangeRequestHost,
-} from "@aide/source-control-core/shared/definition";
-import { parseUrl } from "@aide/shared/url";
+} from "@diffy/source-control-core/shared/definition";
+import { parseUrl } from "@diffy/shared/url";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

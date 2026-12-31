@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { UsageLimitsReport } from "@aide/contracts/providerUsageLimits";
-import type { TimestampFormat } from "@aide/contracts/settings";
-import { limitsNotice } from "@aide/shared/usageLimitsCopy";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { UsageLimitsReport } from "@diffy/contracts/providerUsageLimits";
+import type { TimestampFormat } from "@diffy/contracts/settings";
+import { limitsNotice } from "@diffy/shared/usageLimitsCopy";
 import { mSource, msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { GaugeIcon } from "lucide-react";
 

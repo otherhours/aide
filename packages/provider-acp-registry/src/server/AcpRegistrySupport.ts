@@ -9,23 +9,23 @@ import {
   type AcpRegistrySearchInput,
   type AcpRegistrySearchResult,
   type AcpRegistryDistribution as AcpRegistryDistributionKind,
-} from "@aide/contracts/acpRegistry";
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/acpRegistry";
+import { TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
 import type { AcpRegistryDistributionPreference } from "../settings.ts";
 import type { AcpRegistrySettings } from "../settings.ts";
-import { cliArchiveTarCommand } from "@aide/shared/cliRelease";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { cliArchiveTarCommand } from "@diffy/shared/cliRelease";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import {
   mergePathEntries,
   resolveSpawnCommand,
   SpawnExecutableResolution,
-} from "@aide/shared/shell";
+} from "@diffy/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+import { directoryCandidateNames } from "@diffy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Hex from "effect/encoding/Hex";
@@ -48,10 +48,10 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
+import { collectUint8StreamText } from "@diffy/provider-core/server/collectStreamText";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
+import type * as AcpSessionRuntime from "@diffy/provider-acp/server/AcpSessionRuntime";
 
 const ACP_REGISTRY_URL = "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json";
 
@@ -595,7 +595,7 @@ export class AcpRegistryCatalog extends Context.Service<
       input: AcpRegistryManagedBinaryUninstallInput,
     ) => Effect.Effect<AcpRegistryManagedBinaryUninstallResult, AcpRegistryError>;
   }
->()("@aide/provider-acp-registry/server/AcpRegistrySupport/AcpRegistryCatalog") {}
+>()("@diffy/provider-acp-registry/server/AcpRegistrySupport/AcpRegistryCatalog") {}
 
 const layer = (options: AcpRegistryCatalogOptions) =>
   Layer.effect(AcpRegistryCatalog, makeAcpRegistryCatalog(options));
@@ -1482,7 +1482,7 @@ export const makeAcpRegistryCatalog = Effect.fn("AcpRegistryCatalog.make")(funct
       if (!(yield* isSamePath(globalPrefix, managedPrefix))) {
         return yield* new AcpRegistryError({
           reason: "install_failed",
-          detail: `'${managerPath}' reported global prefix ${globalPrefix} instead of aide's managed prefix ${managedPrefix}. It may be a shim that ignores --prefix; put a real npm first on PATH.`,
+          detail: `'${managerPath}' reported global prefix ${globalPrefix} instead of diffy's managed prefix ${managedPrefix}. It may be a shim that ignores --prefix; put a real npm first on PATH.`,
         });
       }
       const packageRoot = path.join(globalRoot, ...packageIdentity.name.split("/"));
@@ -1701,7 +1701,7 @@ export const makeAcpRegistryCatalog = Effect.fn("AcpRegistryCatalog.make")(funct
         ) {
           return yield* new AcpRegistryError({
             reason: "install_failed",
-            detail: `Did not reinstall ACP Registry agent ${agent.id} because a session, terminal or another aide server may be using it.`,
+            detail: `Did not reinstall ACP Registry agent ${agent.id} because a session, terminal or another diffy server may be using it.`,
           });
         }
       });

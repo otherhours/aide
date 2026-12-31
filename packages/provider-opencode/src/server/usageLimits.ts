@@ -1,6 +1,6 @@
 import * as NodeSqlite from "node:sqlite";
 
-import type { ServerProviderUsageWindow } from "@aide/contracts/providerUsageLimits";
+import type { ServerProviderUsageWindow } from "@diffy/contracts/providerUsageLimits";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -18,8 +18,8 @@ import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@aide/provider-core/server/usageLimits";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@diffy/provider-core/server/usageLimits";
+import * as HostProcess from "@diffy/shared/HostProcess";
 
 const AuthFile = Schema.Struct({ "opencode-go": Schema.optionalKey(Schema.Unknown) });
 const ApiAuth = Schema.Struct({ type: Schema.Literal("api"), key: Schema.String });
@@ -165,7 +165,7 @@ export const readOpenCodeGoUsageLimits = Effect.fn("readOpenCodeGoUsageLimits")(
       Effect.option,
     );
     if (Option.isNone(decoded))
-      return failed("aide could not read the OpenCode Go usage response.");
+      return failed("diffy could not read the OpenCode Go usage response.");
     const body = decoded.value;
     const windows: ServerProviderUsageWindow[] = [
       {

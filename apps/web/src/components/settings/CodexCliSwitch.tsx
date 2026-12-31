@@ -1,7 +1,7 @@
-import { chatGptSwitchBack, codexCliSwitch } from "@aide/client-runtime/codex-cli-switch";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceConfig, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { chatGptSwitchBack, codexCliSwitch } from "@diffy/client-runtime/codex-cli-switch";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceConfig, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerProvider } from "@diffy/contracts/server";
 import { useMessages } from "gt-react";
 import { AlertTriangleIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";

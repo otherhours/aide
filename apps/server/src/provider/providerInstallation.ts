@@ -1,13 +1,13 @@
-import { ProviderDriverKind, type ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, type ProviderInstanceId } from "@diffy/contracts/providerInstance";
 import {
   type ProviderInstallCancelInput,
   type ProviderInstallState,
   type ProviderSetupInput,
   ProviderSetupError,
-} from "@aide/contracts/providerSetup";
-import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@aide/contracts/settings";
-import { resolveCommandPath } from "@aide/shared/shell";
-import type { VendorCliInstallDriver } from "@aide/shared/vendorCliInstall";
+} from "@diffy/contracts/providerSetup";
+import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@diffy/contracts/settings";
+import { resolveCommandPath } from "@diffy/shared/shell";
+import type { VendorCliInstallDriver } from "@diffy/shared/vendorCliInstall";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -27,7 +27,7 @@ import * as VendorCliInstallation from "./VendorCliInstallation.ts";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@aide/provider-core/server/instanceEnvironment";
+} from "@diffy/provider-core/server/instanceEnvironment";
 
 const ANTIGRAVITY = ProviderDriverKind.make("antigravity");
 const CODEX = ProviderDriverKind.make("codex");
@@ -55,14 +55,14 @@ export class ProviderInstallation extends Context.Service<
       input: ProviderSetupInput,
     ) => Effect.Effect<ProviderInstallState, ProviderSetupError>;
   }
->()("aide/provider/providerInstallation") {}
+>()("diffy/provider/providerInstallation") {}
 
 type InstallationError =
   | AntigravityInstallation.AntigravityInstallationError
   | CodexInstallation.CodexInstallationError
   | VendorCliInstallation.VendorCliInstallationError;
 
-/** One instance's installer: aide's managed download, or the vendor's own script. */
+/** One instance's installer: diffy's managed download, or the vendor's own script. */
 interface InstallRoute {
   readonly start: Effect.Effect<ProviderInstallState, InstallationError>;
   readonly cancel: (operationId: string) => Effect.Effect<ProviderInstallState, InstallationError>;
@@ -218,7 +218,7 @@ const make = Effect.fn("makeProviderInstallation")(function* () {
         instanceId,
         operation,
         detail:
-          "This provider runs a custom executable. Clear Command in its settings to manage installation in aide.",
+          "This provider runs a custom executable. Clear Command in its settings to manage installation in diffy.",
       });
     // The vendor scripts install into these folders, so their verify step must look there too.
     const env = yield* withVendorCliInstallPath(
@@ -232,7 +232,7 @@ const make = Effect.fn("makeProviderInstallation")(function* () {
       if (refuseCustomExecutable && binaryPath && binaryPath !== "codex") {
         return yield* customExecutable();
       }
-      // Managed setup keeps aide's private download; any other Codex uses OpenAI's script.
+      // Managed setup keeps diffy's private download; any other Codex uses OpenAI's script.
       return config.setupMode === "managed"
         ? { driver, route: managedRoute(codexInstallation) }
         : { driver, route: vendorRoute("codex", env) };
@@ -357,7 +357,7 @@ const make = Effect.fn("makeProviderInstallation")(function* () {
         instanceId: input.instanceId,
         operation: "remove-install",
         detail:
-          "aide did not install this CLI, so it cannot remove it. Use the vendor's uninstall steps.",
+          "diffy did not install this CLI, so it cannot remove it. Use the vendor's uninstall steps.",
       });
     }
     const entries = yield* readEntries(input.instanceId, "remove-install");

@@ -1,16 +1,16 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const CONTENT = String.raw`"Theme preview: \"ready\""`;
 
 test(
   "A theme renders custom text containing quotation marks",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
-    await aide.open("/settings/appearance");
+  async ({ diffy, app, screen, browser }) => {
+    await diffy.project("demo");
+    await diffy.open("/settings/appearance");
     await screen.getByRole("button", "Add theme", { exact: true }).tap();
     const dialog = screen.getByRole("dialog", "Add a theme");
     await dialog.getByRole("textbox", "Theme JSON").fill(

@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@diffy/contracts/environment";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import {
   ServerLifecycleStreamEvent,
   ServerSelfUpdateError,
@@ -10,8 +10,8 @@ import {
   type ServerLifecycleStreamEvent as ServerLifecycleStreamEventType,
   type ServerLifecycleStreamReadyEvent,
   type ServerSelfUpdateOutcome,
-} from "@aide/contracts/server";
-import { ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/server";
+import { ServerSettings } from "@diffy/contracts/settings";
 import {
   USAGE_CONTRACT_VERSION,
   UsageDay,
@@ -20,7 +20,7 @@ import {
   UsageSummary,
   UsageSummaryInput,
   type UsageSource,
-} from "@aide/contracts/usage";
+} from "@diffy/contracts/usage";
 import { expect } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";

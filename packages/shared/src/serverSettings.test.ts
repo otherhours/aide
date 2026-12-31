@@ -1,13 +1,13 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import type { ServerProvider } from "@aide/contracts/server";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { SecretProviderId } from "@diffy/contracts/secretReference";
+import type { ServerProvider } from "@diffy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   SecretProviderKind,
   ServerSettings,
   ServerSettingsPatch,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 import * as Duration from "effect/Duration";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";

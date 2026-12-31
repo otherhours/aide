@@ -39,7 +39,7 @@ const layerTest = () =>
   ServerSecretStore.layer.pipe(
     Layer.provide(
       ServerConfig.layerTest(process.cwd(), {
-        prefix: "aide-cloud-cli-state-test-",
+        prefix: "diffy-cloud-cli-state-test-",
       }),
     ),
   );

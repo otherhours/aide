@@ -1,7 +1,7 @@
-import { type AtomCommandResult, runAtomCommand } from "@aide/client-runtime/state/runtime";
-import { AuthPreviewOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ClientSettings } from "@aide/contracts/settings";
+import { type AtomCommandResult, runAtomCommand } from "@diffy/client-runtime/state/runtime";
+import { AuthPreviewOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ClientSettings } from "@diffy/contracts/settings";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "~/connection/catalog";

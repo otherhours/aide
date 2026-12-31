@@ -1,4 +1,4 @@
-import { CommandId, EventId, ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, EventId, ProviderSessionId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { assert, it } from "@effect/vitest";
 import * as Arr from "effect/Array";
 import * as Context from "effect/Context";

@@ -1,5 +1,5 @@
-import type { AgentSessionProjectCandidate } from "@aide/contracts/agentSessions";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { AgentSessionProjectCandidate } from "@diffy/contracts/agentSessions";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -48,13 +48,13 @@ describe("partitionOnboardingProjects", () => {
 
 describe("groupOnboardingProjects", () => {
   it("groups clones by origin, keeps local repos separate, and folds non-git folders away", () => {
-    const main = candidate("/code/aide", {
-      git: github("otherhours/aide"),
+    const main = candidate("/code/diffy", {
+      git: github("otherhours/diffy"),
       threadCount: 79,
       lastActiveAt: "2026-08-21T12:00:00.000Z",
     });
-    const clone = candidate("/code/clones/aide-2", {
-      git: github("otherhours/aide"),
+    const clone = candidate("/code/clones/diffy-2", {
+      git: github("otherhours/diffy"),
       threadCount: 13,
       lastActiveAt: "2026-08-10T12:00:00.000Z",
     });
@@ -84,8 +84,8 @@ describe("groupOnboardingProjects", () => {
         lastActiveAt: "2026-08-22T00:00:00.000Z",
       },
       {
-        label: "otherhours/aide",
-        paths: ["/code/aide", "/code/clones/aide-2"],
+        label: "otherhours/diffy",
+        paths: ["/code/diffy", "/code/clones/diffy-2"],
         threadCount: 92,
         lastActiveAt: "2026-08-21T12:00:00.000Z",
       },

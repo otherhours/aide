@@ -5,8 +5,8 @@ import {
   resolvePullRequestAuthorFilter,
   type PullRequestListEntry,
   type PullRequestListResult,
-} from "@aide/contracts/pullRequest";
-import { foldPullRequestCompletionSearch } from "@aide/shared/pullRequestComposerTrigger";
+} from "@diffy/contracts/pullRequest";
+import { foldPullRequestCompletionSearch } from "@diffy/shared/pullRequestComposerTrigger";
 import * as Schema from "effect/Schema";
 
 import { combinePullRequestFilters, parsePullRequestQuery } from "./pullRequestQuery.ts";

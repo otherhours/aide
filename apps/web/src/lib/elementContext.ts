@@ -3,13 +3,13 @@ import {
   COMPOSER_CONTEXT_PAGE_URL_MAX_CHARS,
   COMPOSER_CONTEXT_SHORT_STRING_MAX_CHARS,
   COMPOSER_CONTEXT_TAG_NAME_MAX_CHARS,
-} from "@aide/contracts/composerContext";
+} from "@diffy/contracts/composerContext";
 import type {
   PickedElementPayload,
   PickedElementStackFrame,
   PreviewAnnotationPayload,
-} from "@aide/contracts/ipc";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
+} from "@diffy/contracts/ipc";
+import { splitsSurrogatePair } from "@diffy/shared/assistantCitations";
 
 const ELEMENT_CONTEXT_HTML_PREVIEW_LIMIT = 4000;
 const ELEMENT_CONTEXT_STYLES_LIMIT = 4000;

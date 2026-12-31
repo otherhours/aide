@@ -1,4 +1,4 @@
-import { type MilestoneEvent, MilestoneId } from "@aide/contracts/milestones";
+import { type MilestoneEvent, MilestoneId } from "@diffy/contracts/milestones";
 import {
   type WorkflowCounts,
   type WorkflowRunProgress,
@@ -8,7 +8,7 @@ import {
   WorkflowRun,
   WorkflowRunStatus,
   WorkflowStep,
-} from "@aide/contracts/workflow";
+} from "@diffy/contracts/workflow";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -18,10 +18,10 @@ import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 
 import * as MilestoneHub from "../milestones/MilestoneHub.ts";
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@diffy/shared/graphemes";
 
 export { WorkflowRun, WorkflowRunStatus, WorkflowStep };
 
@@ -582,7 +582,7 @@ export class WorkflowStore extends Context.Service<
      */
     readonly placesUnwoken: Effect.Effect<ReadonlyArray<PlaceRow>>;
   }
->()("aide/workflows/WorkflowStore") {}
+>()("diffy/workflows/WorkflowStore") {}
 
 /** A place in a pool as it was given: `state` is what it was before, `queued` or `returning`. */
 export interface PlaceRow {

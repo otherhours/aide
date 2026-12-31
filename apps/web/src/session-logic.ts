@@ -1,8 +1,8 @@
-import type { ThreadStructure, ThreadStructureRuntime } from "@aide/client-runtime/state/shell";
+import type { ThreadStructure, ThreadStructureRuntime } from "@diffy/client-runtime/state/shell";
 import { mSource, msg, plural, part } from "gt-react";
-import { resolveThreadWorkingStartedAt } from "@aide/client-runtime/state/models";
-import type { AssetResource } from "@aide/contracts/assets";
-import type { RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { resolveThreadWorkingStartedAt } from "@diffy/client-runtime/state/models";
+import type { AssetResource } from "@diffy/contracts/assets";
+import type { RunId, ThreadId, TurnItemId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2ExecutionNode,
@@ -11,43 +11,43 @@ import type {
   OrchestrationV2RunAttempt,
   OrchestrationV2TurnItem,
   OrchestrationV2RunStatus,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import type {
   ToolActivitySurface,
   ToolActivityIcon,
   ToolActivitySource,
-} from "@aide/contracts/providerRuntime";
-import { systemNoticeLabel } from "@aide/client-runtime/contract-labels";
-import { extractToolActivityPresentation } from "@aide/client-runtime/work-log/tool-presentation";
-import { classifyToolActivity, collectToolFilePaths } from "@aide/shared/toolActivity";
-import { formatReadToolLabel, formatSearchToolLabel } from "@aide/shared/toolActivityCopy";
-import type { HtmlRenderReference } from "@aide/shared/htmlRender";
-import { nodesKeepAttempts } from "@aide/client-runtime/work-log/attempt-nodes";
-import { turnItemDetailRevision } from "@aide/client-runtime/work-log/item-detail";
-import type { McpAppReference } from "@aide/shared/mcpApp";
+} from "@diffy/contracts/providerRuntime";
+import { systemNoticeLabel } from "@diffy/client-runtime/contract-labels";
+import { extractToolActivityPresentation } from "@diffy/client-runtime/work-log/tool-presentation";
+import { classifyToolActivity, collectToolFilePaths } from "@diffy/shared/toolActivity";
+import { formatReadToolLabel, formatSearchToolLabel } from "@diffy/shared/toolActivityCopy";
+import type { HtmlRenderReference } from "@diffy/shared/htmlRender";
+import { nodesKeepAttempts } from "@diffy/client-runtime/work-log/attempt-nodes";
+import { turnItemDetailRevision } from "@diffy/client-runtime/work-log/item-detail";
+import type { McpAppReference } from "@diffy/shared/mcpApp";
 import {
   homeWidgetIdFromToolItem,
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   sentMessageFromToolItem,
-} from "@aide/shared/toolOutput";
+} from "@diffy/shared/toolOutput";
 import {
   contextCompactionLabel,
   providerErrorPresentation,
   workEntryIndicatesToolFailure,
-} from "@aide/client-runtime/work-log/presentation";
-import type { ThreadCheckpointSummary } from "@aide/client-runtime/state/thread-checkpoints";
-import type { ThreadHistoryGapSeam } from "@aide/client-runtime/state/threads";
+} from "@diffy/client-runtime/work-log/presentation";
+import type { ThreadCheckpointSummary } from "@diffy/client-runtime/state/thread-checkpoints";
+import type { ThreadHistoryGapSeam } from "@diffy/client-runtime/state/threads";
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@aide/client-runtime/state/thread-requests";
-import type { ThreadRunSummary, ThreadRuntimeSummary } from "@aide/client-runtime/state/shell";
-import { threadRuntimeHasInterruptibleRun } from "@aide/client-runtime/state/thread-execution";
+} from "@diffy/client-runtime/state/thread-requests";
+import type { ThreadRunSummary, ThreadRuntimeSummary } from "@diffy/client-runtime/state/shell";
+import { threadRuntimeHasInterruptibleRun } from "@diffy/client-runtime/state/thread-execution";
 import {
   turnItemIsWithdrawnReply,
   turnItemIsWorkspacePreparation,
-} from "@aide/client-runtime/state/turn-item-presentation";
+} from "@diffy/client-runtime/state/turn-item-presentation";
 
 import {
   isImageAttachment,
@@ -62,7 +62,7 @@ import * as DateTime from "effect/DateTime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
 
-export { workEntryDisplayIndicatesToolFailure } from "@aide/client-runtime/work-log/presentation";
+export { workEntryDisplayIndicatesToolFailure } from "@diffy/client-runtime/work-log/presentation";
 
 export type WorkLogToolLifecycleStatus =
   | "idle"
@@ -73,7 +73,7 @@ export type WorkLogToolLifecycleStatus =
   | "stopped";
 
 export interface WorkLogEntry {
-  readonly questionAnswer?: import("@aide/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@diffy/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly runId?: RunId | null;

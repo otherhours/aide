@@ -1,13 +1,13 @@
-import * as ClientState from "@aide/client-runtime/state/client-state";
-import { Connection, type ConnectionTarget } from "@aide/client-runtime/connection";
-import { ClientCapabilities } from "@aide/client-runtime/platform";
-import type { ServerConfigSubscriptionOptions } from "@aide/client-runtime/state/server";
-import { ShellSnapshotLoader } from "@aide/client-runtime/state/shell";
+import * as ClientState from "@diffy/client-runtime/state/client-state";
+import { Connection, type ConnectionTarget } from "@diffy/client-runtime/connection";
+import { ClientCapabilities } from "@diffy/client-runtime/platform";
+import type { ServerConfigSubscriptionOptions } from "@diffy/client-runtime/state/server";
+import { ShellSnapshotLoader } from "@diffy/client-runtime/state/shell";
 import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
-} from "@aide/client-runtime/state/threads";
-import { PullRequestDiffLoader } from "@aide/client-runtime/state/pull-requests";
+} from "@diffy/client-runtime/state/threads";
+import { PullRequestDiffLoader } from "@diffy/client-runtime/state/pull-requests";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Atom from "effect/reactivity/Atom";

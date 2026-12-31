@@ -1,19 +1,19 @@
-import { ComposerContextId, type ComposerContextRecord } from "@aide/contracts/composerContext";
-import type { ComposerContextClipboardFragment } from "@aide/contracts/composerContextClipboard";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { ComposerContextId, type ComposerContextRecord } from "@diffy/contracts/composerContext";
+import type { ComposerContextClipboardFragment } from "@diffy/contracts/composerContextClipboard";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
   decodeComposerContextClipboardHtml,
-} from "@aide/shared/composerContextClipboard";
+} from "@diffy/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
   replaceComposerContextReferences,
   threadLinkContextReferences,
-} from "@aide/shared/composerContextReferences";
+} from "@diffy/shared/composerContextReferences";
 
-import { restorePastedMarkdownLinks } from "@aide/shared/markdownClipboard";
+import { restorePastedMarkdownLinks } from "@diffy/shared/markdownClipboard";
 import { readThreadShell } from "~/state/entities";
 
 const threadTitle = (ref: ScopedThreadRef) => readThreadShell(ref)?.title;

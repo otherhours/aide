@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 const CHAPTERS = String.raw`{\rtf1\ansi\pard Introduction\par
 {\pagebb}Chapter opening\par
@@ -9,9 +9,9 @@ Closing note\par}`;
 test(
   "An empty RTF formatting group does not start another page",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo", { "chapters.rtf": CHAPTERS });
-    await aide.open();
+  async ({ diffy, app, screen, browser }) => {
+    await diffy.project("demo", { "chapters.rtf": CHAPTERS });
+    await diffy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("chapters.rtf");

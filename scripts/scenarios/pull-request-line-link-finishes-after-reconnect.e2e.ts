@@ -1,26 +1,26 @@
 /// <reference lib="dom" />
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- The scenario computes GitHub's file anchor digest.
 import * as NodeCrypto from "node:crypto";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
+import { EnvironmentHttpApi } from "@diffy/contracts/environmentHttp";
 import type {
   PullRequestActivity,
   PullRequestDetail,
   PullRequestDiffResult,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./aide.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "A pull request line link finishes jumping after the connection returns",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const path = "notes.txt";
     const original = Array.from({ length: 60 }, (_, index) => `Note ${index + 1}`);
     const changed = original.with(0, "Edited first note").with(59, "Edited last note");
@@ -46,7 +46,7 @@ test(
       "+Edited last note",
       "",
     ].join("\n");
-    const workspace = await aide.project("demo", { [path]: contents.oldContents });
+    const workspace = await diffy.project("demo", { [path]: contents.oldContents });
     await runPromise(
       run("git", ["remote", "add", "origin", "https://github.com/scenario/demo.git"], {
         cwd: workspace,
@@ -56,7 +56,7 @@ test(
     const environment = await runPromise(environmentId(origin));
     const project = await runPromise(
       Effect.gen(function* () {
-        const { stdout } = yield* makeState(AIDE_HOME).cli([
+        const { stdout } = yield* makeState(DIFFY_HOME).cli([
           "auth",
           "session",
           "issue",
@@ -199,7 +199,7 @@ test(
       selectedHost: "github.com",
       selectedUrl: `${detail.url}/files#diff-${digest}R30`,
     });
-    await aide.open(`/pull-requests?${query}`);
+    await diffy.open(`/pull-requests?${query}`);
     await browser
       .locator("html[data-pr-connected-again][data-pr-patch-reloaded]")
       .waitFor({ state: "attached" });

@@ -1,5 +1,5 @@
 import type { MouseEvent as ReactMouseEvent } from "react";
-import { githubHeadingSlug } from "@aide/shared/markdownStreamBlocks";
+import { githubHeadingSlug } from "@diffy/shared/markdownStreamBlocks";
 
 const SANITIZED_FRAGMENT_PREFIX = "user-content-";
 

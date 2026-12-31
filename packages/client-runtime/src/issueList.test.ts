@@ -1,10 +1,10 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import type {
   IssueListEntry,
   IssueListResult,
   IssueTrackerKind,
   IssueTrackerSummary,
-} from "@aide/contracts/issue";
+} from "@diffy/contracts/issue";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

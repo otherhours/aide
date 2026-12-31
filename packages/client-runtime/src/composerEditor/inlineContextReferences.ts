@@ -1,13 +1,13 @@
-import type { ComposerContextId, ComposerContextKind } from "@aide/contracts/composerContext";
-import { assistantCitationsToPlainText } from "@aide/shared/assistantCitations";
+import type { ComposerContextId, ComposerContextKind } from "@diffy/contracts/composerContext";
+import { assistantCitationsToPlainText } from "@diffy/shared/assistantCitations";
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
   isInsideMarkdownCode,
   replaceComposerContextReferences,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@aide/shared/composerInlineTokens";
+} from "@diffy/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@diffy/shared/composerInlineTokens";
 import { composerModelMentionsToPlainText } from "../composerModelMentions.ts";
 import { flanksPunctuation, inlineMarkdownUnitMarks, RULE_LINE } from "./richText.ts";
 

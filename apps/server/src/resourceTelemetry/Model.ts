@@ -1,4 +1,4 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   HostPressureAgent,
   DesktopElectronProcessMetric,
@@ -9,8 +9,8 @@ import type {
   ResourceTelemetryAggregate,
   ResourceTelemetryProcess,
   ResourceTelemetryProcessCategory,
-} from "@aide/contracts/resourceTelemetry";
-import type { AgentProcess } from "@aide/shared/AgentScope";
+} from "@diffy/contracts/resourceTelemetry";
+import type { AgentProcess } from "@diffy/shared/AgentScope";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 
@@ -99,7 +99,7 @@ export interface TelemetryCounters {
   readonly backend: GroupCounters;
   readonly electron: GroupCounters;
   readonly monitor: GroupCounters;
-  readonly allAide: GroupCounters;
+  readonly allDiffy: GroupCounters;
 }
 
 export interface ProcessDelta {
@@ -134,7 +134,7 @@ export interface MergeProcessesResult {
     readonly backend: ResourceTelemetryAggregate;
     readonly electron: ResourceTelemetryAggregate;
     readonly monitor: ResourceTelemetryAggregate;
-    readonly allAide: ResourceTelemetryAggregate;
+    readonly allDiffy: ResourceTelemetryAggregate;
   };
   readonly deltas: ReadonlyArray<ProcessDelta>;
 }
@@ -151,7 +151,7 @@ export const emptyTelemetryCounters = (): TelemetryCounters => ({
   backend: emptyGroupCounters(),
   electron: emptyGroupCounters(),
   monitor: emptyGroupCounters(),
-  allAide: emptyGroupCounters(),
+  allDiffy: emptyGroupCounters(),
 });
 
 export function processIdentityKey(pid: number, startTimeMs: number): string {
@@ -381,7 +381,7 @@ function applyLifecycleCounters(input: {
   let backend = input.counters.backend;
   let electron = input.counters.electron;
   let monitor = input.counters.monitor;
-  let allAide = input.counters.allAide;
+  let allDiffy = input.counters.allDiffy;
   for (const processDelta of input.deltas) {
     const group = categoryGroup(processDelta.category);
     switch (group) {
@@ -395,7 +395,7 @@ function applyLifecycleCounters(input: {
         monitor = incrementCounters(monitor, processDelta);
         break;
     }
-    allAide = incrementCounters(allAide, processDelta);
+    allDiffy = incrementCounters(allDiffy, processDelta);
   }
 
   for (const [identityKey, current] of input.current) {
@@ -412,7 +412,7 @@ function applyLifecycleCounters(input: {
         monitor = incrementCounters(monitor, { processStarts: 1 });
         break;
     }
-    allAide = incrementCounters(allAide, { processStarts: 1 });
+    allDiffy = incrementCounters(allDiffy, { processStarts: 1 });
   }
 
   for (const [identityKey, previous] of input.previous) {
@@ -429,10 +429,10 @@ function applyLifecycleCounters(input: {
         monitor = incrementCounters(monitor, { processExits: 1 });
         break;
     }
-    allAide = incrementCounters(allAide, { processExits: 1 });
+    allDiffy = incrementCounters(allDiffy, { processExits: 1 });
   }
 
-  return { backend, electron, monitor, allAide };
+  return { backend, electron, monitor, allDiffy };
 }
 
 function aggregate(
@@ -795,7 +795,7 @@ export function mergeProcesses(input: MergeProcessesInput): MergeProcessesResult
       backend: aggregate(backendProcesses, counters.backend),
       electron: aggregate(electronProcesses, counters.electron),
       monitor: aggregate(monitorProcesses, counters.monitor),
-      allAide: aggregate(ordered, counters.allAide),
+      allDiffy: aggregate(ordered, counters.allDiffy),
     },
     deltas: orderedDeltas,
   };

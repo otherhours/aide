@@ -1,10 +1,10 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { CommandId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { GitRunStackedActionResult } from "@aide/contracts/git";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { CommandId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
+import type { GitRunStackedActionResult } from "@diffy/contracts/git";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -128,7 +128,7 @@ describe("linkCreatedPullRequest", () => {
         result: prResult({
           status: "created",
           number: 42,
-          url: "https://github.com/otherhours/aide/pull/42",
+          url: "https://github.com/otherhours/diffy/pull/42",
         }),
         cwd: "/work/project",
         commandId: Effect.succeed(CommandId.make("server:pr-created-link:1")),
@@ -142,12 +142,12 @@ describe("linkCreatedPullRequest", () => {
       });
 
       const linked = (yield* orchestrator.getThreadShell(THREAD_ID))?.pullRequests ?? [];
-      expect(linked.map((pr) => pr.repository)).toEqual(["otherhours/aide", "platform/tracked"]);
+      expect(linked.map((pr) => pr.repository)).toEqual(["otherhours/diffy", "platform/tracked"]);
       expect(linked[0]).toMatchObject({
         host: "github.com",
-        repository: "otherhours/aide",
+        repository: "otherhours/diffy",
         number: 42,
-        url: "https://github.com/otherhours/aide/pull/42",
+        url: "https://github.com/otherhours/diffy/pull/42",
         source: "created",
       });
       expect(linked[1]).toMatchObject({
@@ -225,7 +225,7 @@ describe("linkCreatedPullRequest", () => {
       expect(lookups).toEqual({ thread: 0, identity: 0 });
 
       yield* link(
-        { status: "created", number: 42, url: "https://github.com/otherhours/aide/pull/42" },
+        { status: "created", number: 42, url: "https://github.com/otherhours/diffy/pull/42" },
         "/work/tracked",
       );
       expect(lookups).toEqual({ thread: 1, identity: 0 });
@@ -238,7 +238,7 @@ describe("linkCreatedPullRequest", () => {
 
       const linked = (yield* orchestrator.getThreadShell(THREAD_ID))?.pullRequests ?? [];
       expect(linked.map((pr) => [pr.repository, pr.number])).toEqual([
-        ["otherhours/aide", 42],
+        ["otherhours/diffy", 42],
         ["platform/tracked", 7],
       ]);
     }).pipe(Effect.provide(makeTestLayer())),

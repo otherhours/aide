@@ -1,8 +1,8 @@
-import type { RemoteOpenTarget } from "@aide/contracts/editor";
-import { isLocalLoopbackHost, isTailnetHost } from "@aide/shared/hostClassification";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
-import { readTailscaleSshEnabled, readTailscaleStatus } from "@aide/tailscale";
+import type { RemoteOpenTarget } from "@diffy/contracts/editor";
+import { isLocalLoopbackHost, isTailnetHost } from "@diffy/shared/hostClassification";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as NetService from "@diffy/shared/Net";
+import { readTailscaleSshEnabled, readTailscaleStatus } from "@diffy/tailscale";
 import * as Arr from "effect/Array";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -28,7 +28,7 @@ export class RemoteOpenTargets extends Context.Service<
     /** Waits for an expired value's refresh instead of answering stale. */
     readonly resolveSettledTargets: () => Effect.Effect<ReadonlyArray<RemoteOpenTarget>>;
   }
->()("aide/environment/RemoteOpenTargets") {}
+>()("diffy/environment/RemoteOpenTargets") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

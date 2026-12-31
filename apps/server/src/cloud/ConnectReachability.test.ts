@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution, type SpawnExecutableResolver } from "@aide/shared/shell";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { SpawnExecutableResolution, type SpawnExecutableResolver } from "@diffy/shared/shell";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
 import {
   isMoveThreadTarget,
   pickableProjectGroups,
-} from "@aide/client-runtime/state/project-grouping";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/state/project-grouping";
+import type { ProjectId } from "@diffy/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import { FolderIcon } from "lucide-react";
 import { useState } from "react";

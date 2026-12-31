@@ -1,11 +1,11 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import type {
   PullRequestAction,
   PullRequestMergeMethod,
   PullRequestRef,
   PullRequestUpdateMethod,
-} from "@aide/contracts/pullRequest";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+} from "@diffy/contracts/pullRequest";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
 import {
   CheckIcon,
   ChevronDownIcon,

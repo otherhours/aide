@@ -1,4 +1,4 @@
-import type { DevicePlatform } from "@aide/contracts/device";
+import type { DevicePlatform } from "@diffy/contracts/device";
 
 export interface DeviceShapeProfile {
   readonly id: "ios-phone" | "ios-tablet" | "android-phone" | "android-tablet";

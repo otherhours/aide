@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 async function documentWithContents() {
   const opening =
@@ -34,8 +34,8 @@ async function documentWithContents() {
 test(
   "A slow DOCX contents link jumps to the appendix only if the reader has stayed put",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo", { "guide.docx": await documentWithContents() });
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo", { "guide.docx": await documentWithContents() });
     await browser.addInitScript(() => {
       const postMessage = Worker.prototype.postMessage;
       Worker.prototype.postMessage = function (
@@ -57,7 +57,7 @@ test(
         Reflect.apply(postMessage, this, [request, options]);
       };
     });
-    await aide.open();
+    await diffy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("guide.docx");
@@ -87,7 +87,7 @@ test(
       await app.screenshot("position-after-following-the-contents-link");
     }
 
-    await aide.open();
+    await diffy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("guide.docx");

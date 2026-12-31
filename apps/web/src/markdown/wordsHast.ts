@@ -7,36 +7,36 @@ import {
 import wordsWasm from "@pierre/words/wasm";
 import { decodeHTML, decodeHTMLAttribute } from "entities";
 import { find, html as htmlSchema, svg as svgSchema } from "property-information";
-import { resolveCodexArtifactTemplate } from "@aide/shared/codexArtifactTemplates";
-import { resolveCodexFileCitationLink } from "@aide/shared/codexFileCitations";
-import { blankCodexQuestionFences } from "@aide/shared/codexQuestionBlocks";
-import type { ReferenceAutolink } from "@aide/client-runtime/source-control-clients";
-import { expandGithubEmojiAliases } from "@aide/client-runtime/pull-request-markdown";
-import { resolveChangeRequestMediaUrl } from "@aide/client-runtime/pull-request-references";
-import { markdownWithWholeDisplayMath, mayContainMath } from "@aide/shared/markdownDisplayMath";
-import { expandIndentedCodeTabs } from "@aide/shared/markdownListIndentation";
-import { ascendingRangeLookup, type MarkdownRange } from "@aide/shared/markdownRanges";
-import { taskListMarkerOffset } from "@aide/shared/markdownTaskEdits";
-import { GITHUB_ALERT_MARKER, GITHUB_ALERT_MARKER_PREFIX } from "@aide/shared/markdownGithubAlerts";
-import { parseUrl } from "@aide/shared/url";
-import { isWindowsDrivePath } from "@aide/shared/path";
-import { absoluteFilePathMatches, literalFileLinkLabel } from "@aide/shared/markdownLinks";
+import { resolveCodexArtifactTemplate } from "@diffy/shared/codexArtifactTemplates";
+import { resolveCodexFileCitationLink } from "@diffy/shared/codexFileCitations";
+import { blankCodexQuestionFences } from "@diffy/shared/codexQuestionBlocks";
+import type { ReferenceAutolink } from "@diffy/client-runtime/source-control-clients";
+import { expandGithubEmojiAliases } from "@diffy/client-runtime/pull-request-markdown";
+import { resolveChangeRequestMediaUrl } from "@diffy/client-runtime/pull-request-references";
+import { markdownWithWholeDisplayMath, mayContainMath } from "@diffy/shared/markdownDisplayMath";
+import { expandIndentedCodeTabs } from "@diffy/shared/markdownListIndentation";
+import { ascendingRangeLookup, type MarkdownRange } from "@diffy/shared/markdownRanges";
+import { taskListMarkerOffset } from "@diffy/shared/markdownTaskEdits";
+import { GITHUB_ALERT_MARKER, GITHUB_ALERT_MARKER_PREFIX } from "@diffy/shared/markdownGithubAlerts";
+import { parseUrl } from "@diffy/shared/url";
+import { isWindowsDrivePath } from "@diffy/shared/path";
+import { absoluteFilePathMatches, literalFileLinkLabel } from "@diffy/shared/markdownLinks";
 import {
   rehypeNormalizeLocalFileLinks,
   rehypePreserveImageSourceMeta,
   sanitizeChatHast,
-} from "@aide/shared/markdownHast";
+} from "@diffy/shared/markdownHast";
 
 import { rehypeChipPunctuation } from "../components/chat/markdownChipPunctuation";
 import { createHeadingIds, rehypeHeadingIds } from "../components/chat/markdownFragments";
 import { rehypeTextDirection } from "../components/chat/markdownTextDirection";
-import { setBareLinkMeasure } from "@aide/shared/markdownClipboard";
+import { setBareLinkMeasure } from "@diffy/shared/markdownClipboard";
 import {
   bareThreadLinkMatches,
   bareThreadLinkUnderscores,
   THREAD_LINK_PROTOCOL,
-} from "@aide/shared/threadLinks";
-import { THREAD_FIND_BLOCK_TAGS } from "@aide/shared/threadFindBlockTags";
+} from "@diffy/shared/threadLinks";
+import { THREAD_FIND_BLOCK_TAGS } from "@diffy/shared/threadFindBlockTags";
 import { CLOSES_PARAGRAPH, hastSize, type HtmlBlock, htmlBlocks, TAG, VOID } from "./htmlBlocks";
 
 /** What a kind of message adds to chat Markdown. Pass a stable object: renderers cache by it. */
@@ -538,7 +538,7 @@ function markdownHtml(markdown: string, options: RenderOptions): MarkdownHtml {
   };
 }
 
-const RAW_BREAK_TAG = `<br data-aide-raw-br-${Math.random().toString(36).slice(2)} />`;
+const RAW_BREAK_TAG = `<br data-diffy-raw-br-${Math.random().toString(36).slice(2)} />`;
 const tagRawBreaks = (markdown: string) => markdown.replaceAll("<br />", RAW_BREAK_TAG);
 const respellAlerts = (markdown: string) => markdown.replace(WRITTEN_ALERT_MARKER, "[\uE000");
 
@@ -874,7 +874,7 @@ function codexDirective(node: Element, walk: Walk, inLink: boolean): ElementCont
   };
 }
 
-const INLINE_PREFIX = "aide-markdown-inline-prefix ";
+const INLINE_PREFIX = "diffy-markdown-inline-prefix ";
 
 function stripPositions(node: ElementContent) {
   delete node.position;
@@ -1698,8 +1698,8 @@ function insightSource(text: string, options: RenderOptions): InsightSource | nu
   // Footnotes are the last elements, wherever the message defines them.
   code.sort((a, b) => a[0] - b[0]);
   const nonce = Math.random().toString(36).slice(2);
-  const marker = new RegExp(String.raw`^\[!aide-INSIGHT-${nonce}-(\d+)\](?:\r?\n)?`);
-  const anywhere = new RegExp(String.raw`\[!aide-INSIGHT-${nonce}-(\d+)\]`, "g");
+  const marker = new RegExp(String.raw`^\[!diffy-INSIGHT-${nonce}-(\d+)\](?:\r?\n)?`);
+  const anywhere = new RegExp(String.raw`\[!diffy-INSIGHT-${nonce}-(\d+)\]`, "g");
   const lines = text.split(/(?<=\n)|(?<=\r)(?!\n)/u);
   const skipped = new Set<number>();
   for (;;) {
@@ -1725,7 +1725,7 @@ function insightSource(text: string, options: RenderOptions): InsightSource | nu
             indent = opening[1] ?? "";
             opened++;
             unopened.add(lineIndex);
-            output = `> [!aide-INSIGHT-${nonce}-${lineIndex}]${ending}`;
+            output = `> [!diffy-INSIGHT-${nonce}-${lineIndex}]${ending}`;
           }
         } else {
           const closing = inCode ? null : INSIGHT_CLOSING.exec(value);
@@ -2050,7 +2050,7 @@ function walks(
     mathEnabled: renderOptions.math === true,
     math: new Map(),
     mathEntries: [],
-    mathKey: `aide-math-${Math.random().toString(36).slice(2)}`,
+    mathKey: `diffy-math-${Math.random().toString(36).slice(2)}`,
     insightMarker,
     breakHeadings,
   });

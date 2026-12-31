@@ -1,4 +1,4 @@
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import {
   buildEnvironmentCaptureCommand,
   extractEnvironmentValues,
@@ -16,7 +16,7 @@ import {
   setWindowsPath,
   WindowsPathRegistry,
   WindowsShellEnvironment,
-} from "@aide/shared/shell";
+} from "@diffy/shared/shell";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -49,17 +49,17 @@ const LOGIN_SHELL_ENV_NAMES = [
   "__MISE_DIFF",
   "FNM_MULTISHELL_PATH",
   "JAVA_HOME",
-  "AIDE_FEATURE_FLAGS",
+  "DIFFY_FEATURE_FLAGS",
 ] as const;
 const LOGIN_SHELL_TIMEOUT = Duration.seconds(5);
 const SLOW_LOGIN_SHELL_TIMEOUT = Duration.seconds(20);
 
-export const PosixShellProbe = Context.Reference<PosixProbe>("aide/os-jank/PosixShellProbe", {
+export const PosixShellProbe = Context.Reference<PosixProbe>("diffy/os-jank/PosixShellProbe", {
   defaultValue: () => runPosixProbe,
 });
 
 export const PosixAccountShell = Context.Reference<() => string | undefined>(
-  "aide/os-jank/PosixAccountShell",
+  "diffy/os-jank/PosixAccountShell",
   { defaultValue: () => readUserLoginShell },
 );
 
@@ -101,8 +101,8 @@ function applyLoginShellEnvironment(
     env.JAVA_HOME = shellEnvironment.JAVA_HOME;
   }
   // A headless server (systemd, launchd) reads no profile, yet flags belong where users export them.
-  if (env.AIDE_FEATURE_FLAGS === undefined && shellEnvironment.AIDE_FEATURE_FLAGS) {
-    env.AIDE_FEATURE_FLAGS = shellEnvironment.AIDE_FEATURE_FLAGS;
+  if (env.DIFFY_FEATURE_FLAGS === undefined && shellEnvironment.DIFFY_FEATURE_FLAGS) {
+    env.DIFFY_FEATURE_FLAGS = shellEnvironment.DIFFY_FEATURE_FLAGS;
   }
 }
 
@@ -346,7 +346,7 @@ export const expandHomePath = Effect.fn(function* (input: string) {
 export const resolveBaseDir = Effect.fn(function* (raw: string | undefined) {
   const { join, resolve } = yield* Path.Path;
   if (!raw || raw.trim().length === 0) {
-    return join(yield* HostProcess.HomeDirectory, ".aide");
+    return join(yield* HostProcess.HomeDirectory, ".diffy");
   }
   return resolve(yield* expandHomePath(raw.trim()));
 });

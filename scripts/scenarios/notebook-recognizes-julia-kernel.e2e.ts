@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "A notebook with a Julia kernelspec shows Julia code cells",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ diffy, app, browser, screen }) => {
     const notebook = {
       nbformat: 4,
       nbformat_minor: 5,
@@ -21,8 +21,8 @@ test(
         },
       ],
     };
-    await aide.project("demo", { "calculations.ipynb": JSON.stringify(notebook) });
-    await aide.open();
+    await diffy.project("demo", { "calculations.ipynb": JSON.stringify(notebook) });
+    await diffy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await screen.getByTestId("composer-editor").waitFor();
     await browser.keyboard.press("Control+p");

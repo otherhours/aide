@@ -1,8 +1,8 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { OrchestrationV2ShellHttpSnapshot } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import { ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { OrchestrationV2ShellHttpSnapshot } from "@diffy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -126,9 +126,9 @@ describe("applyShellStreamEvent", () => {
 describe("reuseUnchangedThreadShells", () => {
   const link: ThreadPullRequestLink = {
     host: "github.com",
-    repository: "otherhours/aide",
+    repository: "otherhours/diffy",
     number: 3,
-    url: "https://github.com/otherhours/aide/pull/3",
+    url: "https://github.com/otherhours/diffy/pull/3",
     source: "agent",
     linkedAt: "2026-06-20T00:00:00.000Z",
     snapshot: null,
@@ -360,9 +360,9 @@ describe("decodeShellSnapshotDeferringPullRequests with compact wire", () => {
   const decodeHttp = Schema.decodeUnknownSync(Schema.toCodecJson(OrchestrationV2ShellHttpSnapshot));
   const link: ThreadPullRequestLink = {
     host: "github.com",
-    repository: "otherhours/aide",
+    repository: "otherhours/diffy",
     number: 99,
-    url: "https://github.com/otherhours/aide/pull/99",
+    url: "https://github.com/otherhours/diffy/pull/99",
     source: "agent",
     linkedAt: "2026-06-20T00:00:00.000Z",
     snapshot: null,

@@ -1,4 +1,4 @@
-import { ClientSettingsSchema } from "@aide/contracts/settings";
+import { ClientSettingsSchema } from "@diffy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

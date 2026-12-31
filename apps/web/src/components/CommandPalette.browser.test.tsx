@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -27,8 +27,8 @@ vi.mock("./chat/rightPanelSurfacePreload", async (original) => ({
 vi.mock("../state/server", async (original) => {
   const actual = await original<typeof import("../state/server")>();
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@aide/shared/keybindings");
-  const { THREAD_JUMP_KEYBINDING_COMMANDS } = await import("@aide/contracts/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@diffy/shared/keybindings");
+  const { THREAD_JUMP_KEYBINDING_COMMANDS } = await import("@diffy/contracts/keybindings");
   // The default jump bindings are desktop-only; these hold in the browser too.
   const jumpBindings = compileResolvedKeybindingsConfig(
     THREAD_JUMP_KEYBINDING_COMMANDS.map((command, index) => ({

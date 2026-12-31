@@ -6,10 +6,10 @@ import {
   linkBatchSummary,
   linkListState,
   runLinkBatch,
-} from "@aide/client-runtime/link-batch";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@diffy/client-runtime/link-batch";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import * as Result from "effect/Result";
 import { T, useGT, useMessages, plural, part, n } from "gt-react";
 import { useId, useRef, useState } from "react";

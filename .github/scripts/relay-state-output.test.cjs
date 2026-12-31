@@ -21,7 +21,7 @@ const config = {
 const json = JSON.stringify(config, null, 2);
 
 function runStep(stdout, exitCode = 0) {
-  const runnerTemp = mkdtempSync(join(tmpdir(), "aide-relay-state-test-"));
+  const runnerTemp = mkdtempSync(join(tmpdir(), "diffy-relay-state-test-"));
   try {
     const result = spawnSync(
       "bash",
@@ -57,9 +57,9 @@ for (const prefix of [
     assert.equal(result.stdout, "::add-mask::fixture-token\n");
     assert.equal(
       result.envFile,
-      "AIDE_RELAY_CLIENT_OTLP_TRACES_URL=https://example.invalid/traces\n" +
-        "AIDE_RELAY_CLIENT_OTLP_TRACES_DATASET=fixture-dataset\n" +
-        "AIDE_RELAY_CLIENT_OTLP_TRACES_TOKEN=fixture-token\n",
+      "DIFFY_RELAY_CLIENT_OTLP_TRACES_URL=https://example.invalid/traces\n" +
+        "DIFFY_RELAY_CLIENT_OTLP_TRACES_DATASET=fixture-dataset\n" +
+        "DIFFY_RELAY_CLIENT_OTLP_TRACES_TOKEN=fixture-token\n",
     );
   });
 }

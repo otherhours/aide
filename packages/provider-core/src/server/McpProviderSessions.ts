@@ -1,15 +1,15 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Pure synchronous hashing keeps page matching bounded without a runtime dependency.
 import * as NodeCrypto from "node:crypto";
-import type { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderApprovalPushHooks } from "@aide/contracts/providerPolicy";
-import type { McpStartupFailure } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { applyThreadToolOverrides, isAgentMcpServerOff } from "@aide/shared/agentTools";
-import type { HtmlRenderReference } from "@aide/shared/htmlRender";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { stableStringify } from "@aide/shared/relaySigning";
-import { resolveAideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
+import type { ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ProviderApprovalPushHooks } from "@diffy/contracts/providerPolicy";
+import type { McpStartupFailure } from "@diffy/contracts/server";
+import type { ServerSettings } from "@diffy/contracts/settings";
+import { applyThreadToolOverrides, isAgentMcpServerOff } from "@diffy/shared/agentTools";
+import type { HtmlRenderReference } from "@diffy/shared/htmlRender";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
+import { stableStringify } from "@diffy/shared/relaySigning";
+import { resolveDiffyMcpToolId } from "@diffy/shared/diffyMcpToolPresentation";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -51,8 +51,8 @@ interface KeptToolResult {
   readonly output: Record<string, unknown>;
 }
 
-/** What one of aide's own MCP tools is asking the person behind a thread to approve. */
-export interface AideApprovalRequest {
+/** What one of diffy's own MCP tools is asking the person behind a thread to approve. */
+export interface DiffyApprovalRequest {
   /** The whole question, as the provider's client hands it on. */
   readonly message: string;
   readonly pushHooks?: ProviderApprovalPushHooks | undefined;
@@ -60,8 +60,8 @@ export interface AideApprovalRequest {
   readonly state?: string | undefined;
 }
 
-/** A request aide is waiting on, and what the person answered once an adapter has shown it. */
-export interface KeptApprovalRequest extends AideApprovalRequest {
+/** A request diffy is waiting on, and what the person answered once an adapter has shown it. */
+export interface KeptApprovalRequest extends DiffyApprovalRequest {
   readonly id: string;
   readonly approved?: boolean | undefined;
 }
@@ -195,24 +195,24 @@ export class McpProviderSessions extends Context.Service<
     ) => Effect.Effect<Record<string, unknown> | undefined>;
     readonly clearToolResults: (threadId: ThreadId) => Effect.Effect<void>;
     // The provider's client hands an adapter a server name and the message. This is how the
-    // adapter learns a request is aide's own, and what it names, from aide itself: kept from when
-    // aide asks until it has the answer. Recording returns the request's own id, and only that id
+    // adapter learns a request is diffy's own, and what it names, from diffy itself: kept from when
+    // diffy asks until it has the answer. Recording returns the request's own id, and only that id
     // forgets it: two calls may ask the same thing at once, and one may outlive its session.
     readonly recordApprovalRequest: (
       threadId: ThreadId,
-      request: AideApprovalRequest,
+      request: DiffyApprovalRequest,
     ) => Effect.Effect<string>;
     readonly findApprovalRequest: (
       threadId: ThreadId,
       message: string,
     ) => Effect.Effect<KeptApprovalRequest | undefined>;
     readonly forgetApprovalRequest: (threadId: ThreadId, id: string) => Effect.Effect<void>;
-    // An adapter that shows aide's own requests says so for its provider instance and passes on
+    // An adapter that shows diffy's own requests says so for its provider instance and passes on
     // each answer the person gave in the app. It is handed the message and no id, so the answer
     // counts for every request of the thread asking `message` that has none yet. For those
-    // instances that answer, not the client's reply, is what aide goes by.
+    // instances that answer, not the client's reply, is what diffy goes by.
     readonly showsApprovalRequests: (providerInstanceId: ProviderInstanceId) => Effect.Effect<void>;
-    // An adapter that recovers aide tool results says so for its provider instance, so screenshot
+    // An adapter that recovers diffy tool results says so for its provider instance, so screenshot
     // results are kept only where something will take them back out.
     readonly recoversToolResultImages: (
       providerInstanceId: ProviderInstanceId,
@@ -234,7 +234,7 @@ export class McpProviderSessions extends Context.Service<
       id: string,
     ) => Effect.Effect<KeptApprovalRequest | undefined>;
   }
->()("@aide/provider-core/server/McpProviderSessions") {}
+>()("@diffy/provider-core/server/McpProviderSessions") {}
 
 interface PageInput {
   readonly html?: unknown;
@@ -619,7 +619,7 @@ const make = Effect.gen(function* () {
     recordToolResult: Effect.fn("McpProviderSessions.recordToolResult")(
       function (threadId, toolName, input, output, options) {
         const providerSessionId = options?.providerSessionId;
-        const canonicalTool = resolveAideMcpToolId(toolName) ?? toolName;
+        const canonicalTool = resolveDiffyMcpToolId(toolName) ?? toolName;
         const entry: KeptToolResult = {
           toolName: canonicalTool,
           inputHash: hashToolInput(input),
@@ -651,7 +651,7 @@ const make = Effect.gen(function* () {
     ),
     takeToolResult: Effect.fn("McpProviderSessions.takeToolResult")(
       function (threadId, toolName, input, reported) {
-        const canonicalTool = resolveAideMcpToolId(toolName) ?? toolName;
+        const canonicalTool = resolveDiffyMcpToolId(toolName) ?? toolName;
         return Ref.modify(store, (current) => {
           const state = current.toolResultState;
           const kept = state.entries.get(threadId) ?? [];

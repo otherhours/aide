@@ -1,8 +1,8 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import type { EnvironmentShellStatus } from "@aide/client-runtime/state/shell";
-import type { EnvironmentThreadState } from "@aide/client-runtime/state/threads";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import type { EnvironmentShellStatus } from "@diffy/client-runtime/state/shell";
+import type { EnvironmentThreadState } from "@diffy/client-runtime/state/threads";
+import type { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import * as Option from "effect/Option";
 import type { DraftId } from "./composerDraftStore";
 

@@ -2,11 +2,11 @@ import type {
   ProviderAuthInteraction,
   ProviderAuthState,
   ProviderInstallState,
-} from "@aide/contracts/providerSetup";
-import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/providerSetup";
+import { isProviderAvailable, type ServerProvider } from "@diffy/contracts/server";
+import type { ServerSettings } from "@diffy/contracts/settings";
 
-import { readCodexSetupMode } from "@aide/client-runtime/provider-instance-settings";
+import { readCodexSetupMode } from "@diffy/client-runtime/provider-instance-settings";
 import { isBrokenVersion, welcomeAgentState } from "./welcomePage.logic";
 
 type ComputerSettings = Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides">;

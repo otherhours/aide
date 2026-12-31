@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, expect, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -52,7 +52,7 @@ it.effect("upgrades an existing database on a read-write worker connection", () 
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-sqlite-upgrade-" });
+    const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: "diffy-sqlite-upgrade-" });
     const dbPath = path.join(tempDir, "state.sqlite");
     const recorded = makeRecordingSqliteClientLayer();
 
@@ -103,7 +103,7 @@ it.effect("upgrades an existing database on a read-write worker connection", () 
   }).pipe(Effect.provide(NodeServices.layer)),
 );
 
-const ownAideHome = Effect.fn(function* () {
+const ownDiffyHome = Effect.fn(function* () {
   const { serverRuntimeStatePath } = yield* ServerConfig.ServerConfig;
   // An empty home, so no boot service installed on this machine is read.
   const home = yield* (yield* FileSystem.FileSystem).makeTempDirectoryScoped();
@@ -133,14 +133,14 @@ const latestRecordedMigrationId = Effect.gen(function* () {
   return rows[0]?.id;
 });
 
-const layerAideHome = ServerConfig.layerTest(process.cwd(), { prefix: "aide-sqlite-cli-" });
+const layerDiffyHome = ServerConfig.layerTest(process.cwd(), { prefix: "diffy-sqlite-cli-" });
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("layerCliConfig", (it) => {
-  it.effect("does not migrate a aide home a running server owns", () =>
+  it.effect("does not migrate a diffy home a running server owns", () =>
     Effect.gen(function* () {
       const recorded = BUILD_MIGRATION_HEAD - 1;
       yield* migrateTo(recorded);
-      yield* ownAideHome();
+      yield* ownDiffyHome();
 
       const opened = yield* Effect.void.pipe(
         Effect.provide(SqlitePersistence.layerCliConfig),
@@ -153,7 +153,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("layerCliConfig",
         assert.instanceOf(opened.failure, SqlitePersistence.ServerOwnsDatabaseError);
         assert.equal(CliError.getUserMessage(opened.failure), opened.failure.message);
       }
-    }).pipe(Effect.scoped, Effect.provide(layerAideHome)),
+    }).pipe(Effect.scoped, Effect.provide(layerDiffyHome)),
   );
 
   it.effect("rejects a newer schema before changing the journal mode or clearing statistics", () =>
@@ -175,7 +175,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("layerCliConfig",
       );
       assert.include(failure.message, "FutureLayout");
       assert.deepEqual(yield* fs.readFile(dbPath), before);
-    }).pipe(Effect.provide(layerAideHome)),
+    }).pipe(Effect.provide(layerDiffyHome)),
   );
 
   it.effect("refuses a migration committed only in the WAL without checkpointing it", () =>
@@ -207,15 +207,15 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("layerCliConfig",
       expect(recorded.opened.some((config) => !config.readonly)).toBe(false);
       assert.deepEqual(yield* fs.readFile(dbPath), main);
       assert.deepEqual(yield* fs.readFile(`${dbPath}-wal`), wal);
-    }).pipe(Effect.provide(layerAideHome)),
+    }).pipe(Effect.provide(layerDiffyHome)),
   );
 
-  it.effect("opens a current aide home while a running server owns it", () =>
+  it.effect("opens a current diffy home while a running server owns it", () =>
     Effect.gen(function* () {
       yield* migrateTo();
-      yield* ownAideHome();
+      yield* ownDiffyHome();
 
       yield* Effect.void.pipe(Effect.provide(SqlitePersistence.layerCliConfig));
-    }).pipe(Effect.scoped, Effect.provide(layerAideHome)),
+    }).pipe(Effect.scoped, Effect.provide(layerDiffyHome)),
   );
 });

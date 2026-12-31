@@ -1,20 +1,20 @@
 {
-  "name": "@aide/source-control-definitions",
+  "name": "@diffy/source-control-definitions",
   "private": true,
   "type": "module",
   "exports": {
     "./registry": "./src/registry.ts"
   },
   "dependencies": {
-    "@aide/source-control-azure-devops": "workspace:*",
-    "@aide/source-control-bitbucket": "workspace:*",
-    "@aide/source-control-bitbucket-data-center": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
-    "@aide/source-control-cursor-origin": "workspace:*",
-    "@aide/source-control-forgejo": "workspace:*",
-    "@aide/source-control-gitcafe": "workspace:*",
-    "@aide/source-control-github": "workspace:*",
-    "@aide/source-control-gitlab": "workspace:*",
-    "@aide/source-control-tanstack-source": "workspace:*"
+    "@diffy/source-control-azure-devops": "workspace:*",
+    "@diffy/source-control-bitbucket": "workspace:*",
+    "@diffy/source-control-bitbucket-data-center": "workspace:*",
+    "@diffy/source-control-core": "workspace:*",
+    "@diffy/source-control-cursor-origin": "workspace:*",
+    "@diffy/source-control-forgejo": "workspace:*",
+    "@diffy/source-control-gitcafe": "workspace:*",
+    "@diffy/source-control-github": "workspace:*",
+    "@diffy/source-control-gitlab": "workspace:*",
+    "@diffy/source-control-tanstack-source": "workspace:*"
   }
 }

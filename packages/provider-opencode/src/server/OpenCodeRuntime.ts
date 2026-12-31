@@ -1,9 +1,9 @@
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@diffy/provider-core/server/snapshotProbe";
 import * as NodeURL from "node:url";
 
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderApprovalDecision } from "@aide/contracts/providerPolicy";
+import type { ChatAttachment } from "@diffy/contracts/chatAttachment";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { ProviderApprovalDecision } from "@diffy/contracts/providerPolicy";
 import type {
   Agent,
   Command,
@@ -34,18 +34,18 @@ import * as Base64Url from "effect/encoding/Base64Url";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { isProviderNativeImageAttachment } from "@aide/provider-core/server/attachmentPrompt";
-import { signalProcessGroup } from "@aide/provider-core/server/processGroup";
-import { isWindowsCommandNotFound } from "@aide/provider-core/server/snapshotProbe";
+import { isProviderNativeImageAttachment } from "@diffy/provider-core/server/attachmentPrompt";
+import { signalProcessGroup } from "@diffy/provider-core/server/processGroup";
+import { isWindowsCommandNotFound } from "@diffy/provider-core/server/snapshotProbe";
 import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
-import { collectStreamAsString } from "@aide/provider-core/server/snapshotProbe";
-import * as NetService from "@aide/shared/Net";
-import { trackAgentProcess, AgentScope } from "@aide/shared/AgentScope";
-import { imageMimeTypeFromBytes } from "@aide/shared/image";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { DEFAULT_VARIANT_CHOICE_ID, getModelSelectionStringOptionValue } from "@aide/shared/model";
-import { parseSemver } from "@aide/shared/semver";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import { collectStreamAsString } from "@diffy/provider-core/server/snapshotProbe";
+import * as NetService from "@diffy/shared/Net";
+import { trackAgentProcess, AgentScope } from "@diffy/shared/AgentScope";
+import { imageMimeTypeFromBytes } from "@diffy/shared/image";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { DEFAULT_VARIANT_CHOICE_ID, getModelSelectionStringOptionValue } from "@diffy/shared/model";
+import { parseSemver } from "@diffy/shared/semver";
+import { resolveSpawnCommand } from "@diffy/shared/shell";
 const encodeUnknownJsonStringExit = Schema.encodeUnknownExit(Schema.fromJsonString(Schema.Unknown));
 const OPENCODE_EMPTY_CONFIG_CONTENT = "{}";
 
@@ -374,7 +374,7 @@ export class OpenCodeRuntime extends Context.Service<
       client: OpencodeClient,
     ) => Effect.Effect<ReadonlyArray<OpenCodeSkill>, OpenCodeRuntimeError>;
   }
->()("@aide/provider-opencode/server/OpenCodeRuntime") {}
+>()("@diffy/provider-opencode/server/OpenCodeRuntime") {}
 
 export function parseServerUrlFromOutput(output: string): string | null {
   // The last element is an unfinished line; a chunk can end mid-URL.
@@ -648,7 +648,7 @@ const makeOpenCodeRuntime = Effect.gen(function* () {
       shared: true,
     });
     const spawnCommand = yield* resolveCommand(launch.command, launch.args, input.environment);
-    // A server aide starts always has a password; without a configured one it is generated and
+    // A server diffy starts always has a password; without a configured one it is generated and
     // kept in memory.
     const serverPassword =
       resolveOpenCodeServerPassword({

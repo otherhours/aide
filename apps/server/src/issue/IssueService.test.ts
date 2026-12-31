@@ -1,26 +1,26 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { EventId, type ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import { EventId, type ProjectId } from "@diffy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@diffy/contracts/environment";
 import {
   IssueTrackerAccountId,
   IssueTrackerKind,
   type IssueTrackerProjectBinding,
-} from "@aide/contracts/issue";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/issue";
+import type { OrchestrationProjectShell } from "@diffy/contracts/orchestrationProject";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import {
   IssueTrackerError,
   type IssueTrackerApi,
   type StandaloneIssueTrackerApi,
   type TrackerIssueDetail,
-} from "@aide/source-control-core/server/IssueTracker";
-import { IssueTrackerAccount } from "@aide/source-control-core/server/IssueTrackerHost";
+} from "@diffy/source-control-core/server/IssueTracker";
+import { IssueTrackerAccount } from "@diffy/source-control-core/server/IssueTrackerHost";
 
 import * as ServerConfig from "../config.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
@@ -30,12 +30,12 @@ import IssueTrackerBindingsMigration from "../persistence/Migrations/097_IssueTr
 import IssueTrackerAdditionalScopesMigration from "../persistence/Migrations/103_IssueTrackerAdditionalScopes.ts";
 import IssueTrackerAccountsMigration from "../persistence/Migrations/109_IssueTrackerAccounts.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import { normalizeGitRemoteUrl } from "@aide/shared/git";
+import { normalizeGitRemoteUrl } from "@diffy/shared/git";
 
 import * as ProjectEnrichmentService from "../project/ProjectEnrichmentService.ts";
 import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
-import * as AideProjectFileLoader from "../project/AideProjectFileLoader.ts";
+import * as DiffyProjectFileLoader from "../project/DiffyProjectFileLoader.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
 import * as IssueService from "./IssueService.ts";
@@ -192,7 +192,7 @@ function projectServiceLayer(projects: ReadonlyArray<OrchestrationProjectShell>)
           Layer.provide(
             Layer.mergeAll(
               workspacePaths,
-              AideProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
+              DiffyProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
               NodeServices.layer,
             ),
           ),
@@ -203,7 +203,7 @@ function projectServiceLayer(projects: ReadonlyArray<OrchestrationProjectShell>)
   const projectDeps = Layer.mergeAll(
     ProjectStore.layer,
     enrichmentLayer,
-    ServerConfig.layerTest("/w", { prefix: "aide-issue-service-" }),
+    ServerConfig.layerTest("/w", { prefix: "diffy-issue-service-" }),
     ServerSettings.layerTest(),
     workspacePaths,
   ).pipe(Layer.provideMerge(database), Layer.provideMerge(node));

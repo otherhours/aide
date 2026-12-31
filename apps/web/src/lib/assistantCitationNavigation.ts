@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { parseThreadKey, threadKey } from "@aide/client-runtime/state/entities";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
+import { parseThreadKey, threadKey } from "@diffy/client-runtime/state/entities";
 import * as Function from "effect/Function";
 import * as Atom from "effect/reactivity/Atom";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
+import type { AssistantCitation } from "@diffy/contracts/assistantCitations";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { OrchestrationV2ThreadShell } from "@diffy/contracts/orchestrationV2";
 import {
   useRouter,
   type AnyRouter,
@@ -17,7 +17,7 @@ import {
   formatAssistantCitationHref,
   MAX_CITATION_HREF_LENGTH,
   parseAssistantCitationHref,
-} from "@aide/shared/assistantCitations";
+} from "@diffy/shared/assistantCitations";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Result from "effect/Result";
 import { useEffect } from "react";
@@ -212,7 +212,7 @@ export function useSideChatCitationReveal(
   const environmentId = routeThreadRef?.environmentId;
   const threadId = routeThreadRef?.threadId;
   const sideChatThreadId = sourceRef?.threadId;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- moves a side chat quote's router location and parent right panel once per activation, including after its shell loads
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- moves a side chat quote's router location and parent right panel once per activation, including after its shell loads
   useEffect(() => {
     if (
       environmentId === undefined ||

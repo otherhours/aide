@@ -1,5 +1,5 @@
-import { ProjectId, type EnvironmentId } from "@aide/contracts/baseSchemas";
-import { IssueLinkedThreadsResult } from "@aide/contracts/issue";
+import { ProjectId, type EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { IssueLinkedThreadsResult } from "@diffy/contracts/issue";
 import {
   PullRequestActivity,
   PullRequestChecks,
@@ -24,9 +24,9 @@ import {
   type PullRequestRef,
   type PullRequestRefreshSignal as PullRequestRefreshSignalType,
   type PullRequestUpdateInput,
-} from "@aide/contracts/pullRequest";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@diffy/contracts/pullRequest";
+import { WS_METHODS } from "@diffy/contracts/rpc";
+import { SourceControlProviderKind } from "@diffy/contracts/sourceControl";
 import { expect } from "@effect/vitest";
 import { vi } from "vite-plus/test";
 import * as PullRequestRefreshes from "../../src/state/pullRequestRefreshes.ts";
@@ -57,7 +57,7 @@ import {
 } from "../../src/connection/pullRequestRoutingPermissions.ts";
 import type * as EnvironmentRegistry from "../../src/connection/registry.ts";
 import type * as EnvironmentSupervisor from "../../src/connection/supervisor.ts";
-// oxlint-disable-next-line aide/no-rpc-permission-bypass -- testkit wires real command permission guard for direct router stories
+// oxlint-disable-next-line diffy/no-rpc-permission-bypass -- testkit wires real command permission guard for direct router stories
 import { RpcPermissionGuard } from "../../src/rpc/client.ts";
 import { createCommandPermissions } from "../../src/state/commandPermissions.ts";
 import { createIssueEnvironmentAtoms } from "../../src/state/issues.ts";

@@ -1,11 +1,11 @@
 import {
   GUEST_MESSAGE_MAX_ATTACHMENT_BYTES,
   GUEST_MESSAGE_MAX_ATTACHMENTS,
-} from "@aide/contracts/guestShare";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import { imageMimeType } from "@aide/shared/image";
-import { markdownDestinationHostPath } from "@aide/shared/markdownLinks";
-import { isAbsolutePath, isNetworkPath } from "@aide/shared/path";
+} from "@diffy/contracts/guestShare";
+import { splitsSurrogatePair } from "@diffy/shared/assistantCitations";
+import { imageMimeType } from "@diffy/shared/image";
+import { markdownDestinationHostPath } from "@diffy/shared/markdownLinks";
+import { isAbsolutePath, isNetworkPath } from "@diffy/shared/path";
 
 /** A file from a guest's message request, saved by the multipart parser to a temporary path. */
 export interface GuestUpload {

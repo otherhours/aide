@@ -1,8 +1,8 @@
-import type { RunId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { RunId, ThreadId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2Run,
   OrchestrationV2StoredEvent,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

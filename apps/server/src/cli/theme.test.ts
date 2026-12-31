@@ -4,7 +4,7 @@ import * as NodePath from "node:path";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@aide/shared/Net";
+import * as NetService from "@diffy/shared/Net";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -16,7 +16,7 @@ import { check } from "proper-lockfile";
 import { runCliWith } from "../binCli.ts";
 import { resolveHostCliCommand } from "./invocation.ts";
 import { updateSettingsFile } from "./theme.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@diffy/shared/HostProcess";
 
 // Windows chmod cannot force these directory or file permission failures.
 const windowsHost = HostProcess.Platform.defaultValue() === "win32";
@@ -35,7 +35,7 @@ const runCli = (args: ReadonlyArray<string>) =>
   );
 
 const makeBaseDir = FileSystem.FileSystem.pipe(
-  Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "aide-theme-cli-" })),
+  Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "diffy-theme-cli-" })),
   Effect.provide(NodeServices.layer),
 );
 
@@ -59,7 +59,7 @@ const writeSettings = (baseDir: string, settings: Record<string, unknown>) => {
   NodeFS.writeFileSync(settingsPathFor(baseDir), `${JSON.stringify(settings, null, 2)}\n`);
 };
 
-describe("aide theme", () => {
+describe("diffy theme", () => {
   it.effect("preserves settings it does not recognise", () =>
     Effect.gen(function* () {
       const baseDir = yield* makeBaseDir;

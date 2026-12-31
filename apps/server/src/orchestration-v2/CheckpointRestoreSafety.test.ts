@@ -13,13 +13,13 @@ import {
   ThreadId,
   TrimmedNonEmptyString,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2Subagent,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@diffy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import * as IdAllocator from "@diffy/provider-core/server/IdAllocator";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -182,7 +182,7 @@ const makeRealGitRollbackLayer = (options: {
       worktreesDir: options.worktreesDir,
     })),
   ).pipe(
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-restore-safety-" })),
+    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "diffy-restore-safety-" })),
     Layer.provide(NodeServices.layer),
   );
   const vcsProcessLayer = VcsProcess.layer.pipe(Layer.provide(NodeServices.layer));
@@ -371,7 +371,7 @@ it.effect.each([
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fs.realPath(
-      yield* fs.makeTempDirectoryScoped({ prefix: "aide-v2-restore-" }),
+      yield* fs.makeTempDirectoryScoped({ prefix: "diffy-v2-restore-" }),
     );
     const repoDir = path.join(parent, "repo");
     const worktreesDir = path.join(parent, "worktrees");
@@ -517,7 +517,7 @@ it.effect.each([
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fs.realPath(
-      yield* fs.makeTempDirectoryScoped({ prefix: "aide-v2-restore-kept-" }),
+      yield* fs.makeTempDirectoryScoped({ prefix: "diffy-v2-restore-kept-" }),
     );
     const repoDir = path.join(parent, "repo");
     const worktreesDir = path.join(parent, "worktrees");
@@ -610,7 +610,7 @@ it.effect("lets rollback recreate a worktree storage cleanup removed", () =>
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "aide-v2-restore-removed-",
+      prefix: "diffy-v2-restore-removed-",
     });
     const worktreePath = path.join(parent, "worktree");
     const isolated = yield* checkIsolated(
@@ -627,7 +627,7 @@ it.effect("counts a task folder's repository worktrees as part of what a restore
     const path = yield* Path.Path;
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const parent = yield* fileSystem.realPath(
-      yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-v2-restore-task-folder-" }),
+      yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-v2-restore-task-folder-" }),
     );
     // The worktrees directory is reached through a symlink; the other thread holds the real path.
     const real = path.join(parent, "real", "task");
@@ -670,7 +670,7 @@ it.effect("counts another thread's checkpoint scope folders as shared", () =>
     const path = yield* Path.Path;
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const parent = yield* fileSystem.realPath(
-      yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-v2-restore-scope-cwd-" }),
+      yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-v2-restore-scope-cwd-" }),
     );
     const restored = path.join(parent, "restored");
     const otherWorktree = path.join(parent, "other");
@@ -712,7 +712,7 @@ it.effect("builds full thread shells only for threads in the restored worktree",
     const path = yield* Path.Path;
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const parent = yield* fileSystem.realPath(
-      yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-v2-restore-shells-" }),
+      yield* fileSystem.makeTempDirectoryScoped({ prefix: "diffy-v2-restore-shells-" }),
     );
     const worktreePath = path.join(parent, "restored");
     yield* fileSystem.makeDirectory(worktreePath);
@@ -790,7 +790,7 @@ it.effect.each([
       const fileSystem = yield* FileSystem.FileSystem;
       const projections = yield* ProjectionStore.ProjectionStoreV2;
       const worktreePath = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-v2-restore-side-chat-",
+        prefix: "diffy-v2-restore-side-chat-",
       });
       const parentId = ThreadId.make("restore-side-chat-parent");
       const sideChatId = ThreadId.make("restore-side-chat");
@@ -866,7 +866,7 @@ it.effect.each([
     const fileSystem = yield* FileSystem.FileSystem;
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const worktreePath = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "aide-restore-child-",
+      prefix: "diffy-restore-child-",
     });
     const projectId = ProjectId.make("restore-project");
     const parentId = ThreadId.make("restore-parent");
@@ -1042,7 +1042,7 @@ it.effect(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const parent = yield* fs.realPath(
-        yield* fs.makeTempDirectoryScoped({ prefix: "aide-v2-restore-leftover-" }),
+        yield* fs.makeTempDirectoryScoped({ prefix: "diffy-v2-restore-leftover-" }),
       );
       const repoDir = path.join(parent, "repo");
       const worktreesDir = path.join(parent, "worktrees");
@@ -1114,7 +1114,7 @@ it.effect.each([
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const parent = yield* fs.realPath(
-        yield* fs.makeTempDirectoryScoped({ prefix: `aide-v2-restore-${mode}-` }),
+        yield* fs.makeTempDirectoryScoped({ prefix: `diffy-v2-restore-${mode}-` }),
       );
       const repoDir = path.join(parent, "repo");
       const worktreesDir = path.join(parent, "worktrees");

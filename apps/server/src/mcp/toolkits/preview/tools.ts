@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@diffy/contracts/orchestratorMcp";
 import {
   BrowserNavigationTarget,
   PreviewAutomationActInput,
@@ -20,8 +20,8 @@ import {
   PreviewAutomationStatus,
   PreviewAutomationTabTargetInput,
   PreviewAutomationWaitForInput,
-} from "@aide/contracts/previewAutomation";
-import { ToolActivityIcon } from "@aide/contracts/providerRuntime";
+} from "@diffy/contracts/previewAutomation";
+import { ToolActivityIcon } from "@diffy/contracts/providerRuntime";
 import * as Schema from "effect/Schema";
 import * as FileSystem from "effect/FileSystem";
 import * as McpSchema from "effect/ai/McpSchema";

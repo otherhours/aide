@@ -4,7 +4,7 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import * as NodeUtil from "node:util";
 
-export interface AideCodePublicConfig {
+export interface DiffyCodePublicConfig {
   readonly clerkPublishableKey: string | undefined;
   readonly clerkJwtTemplate: string | undefined;
   readonly clerkCliOAuthClientId: string | undefined;
@@ -35,76 +35,76 @@ export function loadRepoEnv({
     ...baseEnv,
     ...(config.clerkPublishableKey
       ? {
-          AIDE_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
+          DIFFY_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
           VITE_CLERK_PUBLISHABLE_KEY: config.clerkPublishableKey,
         }
       : {}),
     ...(config.clerkJwtTemplate
       ? {
-          AIDE_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
+          DIFFY_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
           VITE_CLERK_JWT_TEMPLATE: config.clerkJwtTemplate,
         }
       : {}),
     ...(config.clerkCliOAuthClientId
       ? {
-          AIDE_CLERK_CLI_OAUTH_CLIENT_ID: config.clerkCliOAuthClientId,
+          DIFFY_CLERK_CLI_OAUTH_CLIENT_ID: config.clerkCliOAuthClientId,
           VITE_CLERK_CLI_OAUTH_CLIENT_ID: config.clerkCliOAuthClientId,
         }
       : {}),
     ...(config.relayUrl
       ? {
-          AIDE_RELAY_URL: config.relayUrl,
-          VITE_AIDE_RELAY_URL: config.relayUrl,
+          DIFFY_RELAY_URL: config.relayUrl,
+          VITE_DIFFY_RELAY_URL: config.relayUrl,
         }
       : {}),
     ...(config.relayClientOtlpTracesUrl
       ? {
-          AIDE_RELAY_CLIENT_OTLP_TRACES_URL: config.relayClientOtlpTracesUrl,
+          DIFFY_RELAY_CLIENT_OTLP_TRACES_URL: config.relayClientOtlpTracesUrl,
           VITE_RELAY_OTLP_TRACES_URL: config.relayClientOtlpTracesUrl,
         }
       : {}),
     ...(config.relayClientOtlpTracesDataset
       ? {
-          AIDE_RELAY_CLIENT_OTLP_TRACES_DATASET: config.relayClientOtlpTracesDataset,
+          DIFFY_RELAY_CLIENT_OTLP_TRACES_DATASET: config.relayClientOtlpTracesDataset,
           VITE_RELAY_OTLP_TRACES_DATASET: config.relayClientOtlpTracesDataset,
         }
       : {}),
     ...(config.relayClientOtlpTracesToken
       ? {
-          AIDE_RELAY_CLIENT_OTLP_TRACES_TOKEN: config.relayClientOtlpTracesToken,
+          DIFFY_RELAY_CLIENT_OTLP_TRACES_TOKEN: config.relayClientOtlpTracesToken,
           VITE_RELAY_OTLP_TRACES_TOKEN: config.relayClientOtlpTracesToken,
         }
       : {}),
   };
 }
 
-function resolvePublicConfig(...sources: readonly Environment[]): AideCodePublicConfig {
+function resolvePublicConfig(...sources: readonly Environment[]): DiffyCodePublicConfig {
   return {
     clerkPublishableKey: firstNonEmpty(
       sources,
-      "AIDE_CLERK_PUBLISHABLE_KEY",
+      "DIFFY_CLERK_PUBLISHABLE_KEY",
       "VITE_CLERK_PUBLISHABLE_KEY",
     ),
-    clerkJwtTemplate: firstNonEmpty(sources, "AIDE_CLERK_JWT_TEMPLATE", "VITE_CLERK_JWT_TEMPLATE"),
+    clerkJwtTemplate: firstNonEmpty(sources, "DIFFY_CLERK_JWT_TEMPLATE", "VITE_CLERK_JWT_TEMPLATE"),
     clerkCliOAuthClientId: firstNonEmpty(
       sources,
-      "AIDE_CLERK_CLI_OAUTH_CLIENT_ID",
+      "DIFFY_CLERK_CLI_OAUTH_CLIENT_ID",
       "VITE_CLERK_CLI_OAUTH_CLIENT_ID",
     ),
-    relayUrl: firstNonEmpty(sources, "AIDE_RELAY_URL", "VITE_AIDE_RELAY_URL"),
+    relayUrl: firstNonEmpty(sources, "DIFFY_RELAY_URL", "VITE_DIFFY_RELAY_URL"),
     relayClientOtlpTracesUrl: firstNonEmpty(
       sources,
-      "AIDE_RELAY_CLIENT_OTLP_TRACES_URL",
+      "DIFFY_RELAY_CLIENT_OTLP_TRACES_URL",
       "VITE_RELAY_OTLP_TRACES_URL",
     ),
     relayClientOtlpTracesDataset: firstNonEmpty(
       sources,
-      "AIDE_RELAY_CLIENT_OTLP_TRACES_DATASET",
+      "DIFFY_RELAY_CLIENT_OTLP_TRACES_DATASET",
       "VITE_RELAY_OTLP_TRACES_DATASET",
     ),
     relayClientOtlpTracesToken: firstNonEmpty(
       sources,
-      "AIDE_RELAY_CLIENT_OTLP_TRACES_TOKEN",
+      "DIFFY_RELAY_CLIENT_OTLP_TRACES_TOKEN",
       "VITE_RELAY_OTLP_TRACES_TOKEN",
     ),
   };

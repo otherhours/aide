@@ -1,5 +1,5 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadDetailSnapshot } from "@aide/contracts/orchestrationV2";
+import type { ThreadId } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadDetailSnapshot } from "@diffy/contracts/orchestrationV2";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -36,4 +36,4 @@ export class ThreadSnapshotLoader extends Context.Service<
       options?: ThreadSnapshotLoadOptions,
     ) => Effect.Effect<ThreadSnapshotLoadResult>;
   }
->()("@aide/client-runtime/state/threadSnapshotHttp/ThreadSnapshotLoader") {}
+>()("@diffy/client-runtime/state/threadSnapshotHttp/ThreadSnapshotLoader") {}

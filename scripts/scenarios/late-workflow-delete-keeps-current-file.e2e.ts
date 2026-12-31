@@ -3,8 +3,8 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { DIFFY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./diffy.ts";
 
 declare global {
   interface Window {
@@ -17,15 +17,15 @@ declare global {
 
 const definition = (
   name: string,
-) => `export default aide.workflow("${name}", { version: 1, payload: Schema.Struct({}) },
+) => `export default diffy.workflow("${name}", { version: 1, payload: Schema.Struct({}) },
   Effect.fn(function* () { return "${name}"; }));
 `;
 
 test(
   "Deleting one workflow file leaves the next file open",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo");
     let previous: boolean | undefined;
     await using _cleanup = {
       [Symbol.asyncDispose]: () =>
@@ -33,10 +33,10 @@ test(
           Effect.gen(function* () {
             const fs = yield* FileSystem.FileSystem;
             for (const name of ["archive", "release"]) {
-              yield* fs.remove(`${AIDE_HOME}/workflows/${name}.ts`, { force: true });
+              yield* fs.remove(`${DIFFY_HOME}/workflows/${name}.ts`, { force: true });
             }
             if (previous === undefined) return;
-            const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+            const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
             yield* client["server.updateSettings"]({ patch: { workflowsEnabled: previous } });
           }).pipe(Effect.scoped),
         ),
@@ -44,11 +44,11 @@ test(
     await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        yield* fs.makeDirectory(`${AIDE_HOME}/workflows`, { recursive: true });
+        yield* fs.makeDirectory(`${DIFFY_HOME}/workflows`, { recursive: true });
         for (const name of ["archive", "release"]) {
-          yield* fs.writeFileString(`${AIDE_HOME}/workflows/${name}.ts`, definition(name));
+          yield* fs.writeFileString(`${DIFFY_HOME}/workflows/${name}.ts`, definition(name));
         }
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(DIFFY_HOME, app.baseUrl ?? "");
         previous = (yield* client["server.getSettings"]({})).workflowsEnabled;
         yield* client["server.updateSettings"]({ patch: { workflowsEnabled: true } });
       }).pipe(Effect.scoped),
@@ -82,7 +82,7 @@ test(
       };
     });
 
-    await aide.open("/workflows?definitions=true&file=archive.ts");
+    await diffy.open("/workflows?definitions=true&file=archive.ts");
     await screen.getByRole("button", "Delete", { exact: true }).tap();
     await screen.getByRole("alertdialog").getByRole("button", "Confirm", { exact: true }).tap();
     await browser.evaluate(() => window.pendingWorkflowDelete.requested.then(() => null));
@@ -93,7 +93,7 @@ test(
     const result = await browser.evaluate(() => window.pendingWorkflowDelete.release());
     if (result !== "Success") throw new Error(`The delete returned ${result}`);
     const archiveExists = FileSystem.FileSystem.use((fs) =>
-      fs.exists(`${AIDE_HOME}/workflows/archive.ts`),
+      fs.exists(`${DIFFY_HOME}/workflows/archive.ts`),
     );
     if (await runPromise(archiveExists)) throw new Error("archive.ts was not deleted");
     // A change on disk after the delete reached the client: once the open editor shows it, the
@@ -102,7 +102,7 @@ test(
     await runPromise(
       FileSystem.FileSystem.use((fs) =>
         fs.writeFileString(
-          `${AIDE_HOME}/workflows/release.ts`,
+          `${DIFFY_HOME}/workflows/release.ts`,
           `${definition("release")}${marker}\n`,
         ),
       ),

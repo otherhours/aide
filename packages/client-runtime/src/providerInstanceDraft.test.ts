@@ -1,5 +1,5 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerConfig } from "@aide/contracts/server";
+import { ProviderDriverKind, ProviderInstanceId } from "@diffy/contracts/providerInstance";
+import type { ServerConfig } from "@diffy/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

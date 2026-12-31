@@ -2,14 +2,14 @@
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./diffy.ts";
 
 test(
   "An open branch picker can find a branch the background fetch downloaded",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", {
-      "aide.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+  async ({ diffy, app, browser, screen }) => {
+    const project = await diffy.project("demo", {
+      "diffy.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const upstream = `${project}-upstream.git`;
     const updater = `${project}-updater`;
@@ -57,7 +57,7 @@ test(
       };
     });
 
-    await aide.open();
+    await diffy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).first().tap();
     await browser.locator('html[data-behind="0"]').waitFor({ state: "attached" });
     await browser

@@ -1,6 +1,6 @@
-import { CommandId } from "@aide/contracts/baseSchemas";
-import { randomUuidV4 } from "@aide/provider-core/server/randomUuid";
-import * as KeyedLock from "@aide/shared/KeyedLock";
+import { CommandId } from "@diffy/contracts/baseSchemas";
+import { randomUuidV4 } from "@diffy/provider-core/server/randomUuid";
+import * as KeyedLock from "@diffy/shared/KeyedLock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

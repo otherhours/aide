@@ -1,7 +1,7 @@
-import type { PullRequestAction } from "@aide/contracts/pullRequest";
-import { type EnvironmentPullRequestEntry } from "@aide/client-runtime/pull-request-list-merge";
+import type { PullRequestAction } from "@diffy/contracts/pullRequest";
+import { type EnvironmentPullRequestEntry } from "@diffy/client-runtime/pull-request-list-merge";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
 import { T, useMessages } from "gt-react";
 import { EyeIcon, SearchIcon, type LucideIcon } from "lucide-react";
 import { PullRequestChangeBreakdownStat } from "./PullRequestChangeBreakdownStat";

@@ -1,17 +1,17 @@
-import { trimUnescapedCliArgEdges } from "@aide/contracts/baseSchemas";
-import { tokenizeCliArgs } from "@aide/shared/cliArgs";
+import { trimUnescapedCliArgEdges } from "@diffy/contracts/baseSchemas";
+import { tokenizeCliArgs } from "@diffy/shared/cliArgs";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import type { McpProviderSessionConfig } from "@aide/provider-core/server/mcpSession";
+import type { McpProviderSessionConfig } from "@diffy/provider-core/server/mcpSession";
 import {
-  PI_AIDE_MCP_EXTENSION_FILENAME,
-  PI_AIDE_MCP_EXTENSION_SOURCE,
-  AIDE_MCP_BEARER_ENV,
-  AIDE_MCP_BROWSER_TOOLS_ENV,
-  AIDE_MCP_URL_ENV,
-  AIDE_PI_RUNTIME_MODE_ENV,
-  AIDE_PI_MCP_EXTENSION_PATH_ENV,
+  PI_DIFFY_MCP_EXTENSION_FILENAME,
+  PI_DIFFY_MCP_EXTENSION_SOURCE,
+  DIFFY_MCP_BEARER_ENV,
+  DIFFY_MCP_BROWSER_TOOLS_ENV,
+  DIFFY_MCP_URL_ENV,
+  DIFFY_PI_RUNTIME_MODE_ENV,
+  DIFFY_PI_MCP_EXTENSION_PATH_ENV,
 } from "./mcpExtensionSource.ts";
 
 const RESERVED_PI_LAUNCH_ARGUMENTS = new Set([
@@ -117,7 +117,7 @@ export function resolvePiLaunchArgs(launchArgs: string): PiLaunchArgsResolution 
     if (reserved !== undefined) {
       return {
         ok: false,
-        message: `Pi launch argument '${reserved}' is controlled by aide and cannot be overridden.`,
+        message: `Pi launch argument '${reserved}' is controlled by diffy and cannot be overridden.`,
       };
     }
     if (arg === "--") {
@@ -151,7 +151,7 @@ export function resolvePiLaunchArgs(launchArgs: string): PiLaunchArgsResolution 
       continue;
     }
     if (arg.startsWith("-")) {
-      return { ok: false, message: `Pi launch argument '${arg}' is not supported by aide.` };
+      return { ok: false, message: `Pi launch argument '${arg}' is not supported by diffy.` };
     }
     return {
       ok: false,
@@ -225,25 +225,25 @@ function withoutToolSelectionArgs(args: ReadonlyArray<string>): ReadonlyArray<st
   return filtered;
 }
 
-function piAideMcpExtensionDestPath(cacheDir: string): string {
-  return `${cacheDir.replace(/\\/g, "/")}/${PI_AIDE_MCP_EXTENSION_FILENAME}`;
+function piDiffyMcpExtensionDestPath(cacheDir: string): string {
+  return `${cacheDir.replace(/\\/g, "/")}/${PI_DIFFY_MCP_EXTENSION_FILENAME}`;
 }
 
-export const materializePiAideMcpExtension = Effect.fn("materializePiAideMcpExtension")(function* (
+export const materializePiDiffyMcpExtension = Effect.fn("materializePiDiffyMcpExtension")(function* (
   cacheDir: string,
 ) {
   const fs = yield* FileSystem.FileSystem;
   yield* fs.makeDirectory(cacheDir, { recursive: true });
-  const dest = piAideMcpExtensionDestPath(cacheDir);
+  const dest = piDiffyMcpExtensionDestPath(cacheDir);
   const existing = yield* fs.readFileString(dest).pipe(Effect.orElseSucceed(() => ""));
-  if (existing !== PI_AIDE_MCP_EXTENSION_SOURCE) {
+  if (existing !== PI_DIFFY_MCP_EXTENSION_SOURCE) {
     // Concurrent pi launches read this file: stage it in a per-call directory
     // and rename so readers and other writers never see a partial file.
     yield* Effect.scoped(
       Effect.gen(function* () {
         const stagingDir = yield* fs.makeTempDirectoryScoped({ directory: cacheDir });
-        const staging = `${stagingDir.replace(/\\/g, "/")}/${PI_AIDE_MCP_EXTENSION_FILENAME}`;
-        yield* fs.writeFileString(staging, PI_AIDE_MCP_EXTENSION_SOURCE);
+        const staging = `${stagingDir.replace(/\\/g, "/")}/${PI_DIFFY_MCP_EXTENSION_FILENAME}`;
+        yield* fs.writeFileString(staging, PI_DIFFY_MCP_EXTENSION_SOURCE);
         yield* fs.rename(staging, dest).pipe(Effect.retry({ times: 3 }));
       }),
     );
@@ -258,7 +258,7 @@ export function buildPiRpcLaunch(input: {
   readonly extensionPath: string | undefined;
   readonly sessionPath?: string | undefined;
   readonly ephemeral?: boolean;
-  // aide stops these processes as soon as they answer. They run --offline because Pi's startup
+  // diffy stops these processes as soon as they answer. They run --offline because Pi's startup
   // catalog refresh renews expired OAuth tokens, and a stop mid-request loses the rotated one.
   readonly shortLived?: boolean;
   readonly disableExtensions?: boolean;
@@ -268,8 +268,8 @@ export function buildPiRpcLaunch(input: {
   readonly args: ReadonlyArray<string>;
   readonly env: NodeJS.ProcessEnv;
 } {
-  const hasAideExtension = input.disableExtensions !== true && input.extensionPath !== undefined;
-  const hasAideMcp = hasAideExtension && input.mcpSession !== undefined;
+  const hasDiffyExtension = input.disableExtensions !== true && input.extensionPath !== undefined;
+  const hasDiffyMcp = hasDiffyExtension && input.mcpSession !== undefined;
   const extensionSafeArgs =
     input.disableExtensions === true
       ? withoutExplicitExtensions(input.launchArgs)
@@ -291,38 +291,38 @@ export function buildPiRpcLaunch(input: {
     ...(input.disableTools === true ? ["--no-tools"] : []),
   ];
   if (
-    hasAideExtension &&
+    hasDiffyExtension &&
     input.extensionPath !== undefined &&
     !hasExplicitExtension(args, input.extensionPath)
   ) {
     args.push("--extension", input.extensionPath);
   }
   const environment = { ...input.environment };
-  // MCP credentials belong to this aide session; discard inherited server/parent credentials.
-  delete environment[AIDE_MCP_URL_ENV];
-  delete environment[AIDE_MCP_BEARER_ENV];
-  delete environment[AIDE_MCP_BROWSER_TOOLS_ENV];
-  delete environment[AIDE_PI_MCP_EXTENSION_PATH_ENV];
+  // MCP credentials belong to this diffy session; discard inherited server/parent credentials.
+  delete environment[DIFFY_MCP_URL_ENV];
+  delete environment[DIFFY_MCP_BEARER_ENV];
+  delete environment[DIFFY_MCP_BROWSER_TOOLS_ENV];
+  delete environment[DIFFY_PI_MCP_EXTENSION_PATH_ENV];
 
   return {
     args,
     env: {
       ...environment,
-      ...(hasAideExtension && input.extensionPath !== undefined
-        ? { [AIDE_PI_MCP_EXTENSION_PATH_ENV]: input.extensionPath }
+      ...(hasDiffyExtension && input.extensionPath !== undefined
+        ? { [DIFFY_PI_MCP_EXTENSION_PATH_ENV]: input.extensionPath }
         : {}),
-      ...(hasAideExtension && input.runtimeMode !== undefined
+      ...(hasDiffyExtension && input.runtimeMode !== undefined
         ? {
-            [AIDE_PI_RUNTIME_MODE_ENV]:
+            [DIFFY_PI_RUNTIME_MODE_ENV]:
               input.runtimeMode === "auto" ? "approval-required" : input.runtimeMode,
           }
         : {}),
-      ...(hasAideMcp && input.mcpSession !== undefined
+      ...(hasDiffyMcp && input.mcpSession !== undefined
         ? {
-            [AIDE_MCP_URL_ENV]: input.mcpSession.endpoint,
-            [AIDE_MCP_BROWSER_TOOLS_ENV]:
+            [DIFFY_MCP_URL_ENV]: input.mcpSession.endpoint,
+            [DIFFY_MCP_BROWSER_TOOLS_ENV]:
               input.mcpSession.capabilities?.has("preview") === true ? "1" : "0",
-            [AIDE_MCP_BEARER_ENV]: bearerTokenFromAuthorizationHeader(
+            [DIFFY_MCP_BEARER_ENV]: bearerTokenFromAuthorizationHeader(
               input.mcpSession.authorizationHeader,
             ),
           }

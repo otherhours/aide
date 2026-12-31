@@ -8,8 +8,8 @@ import type {
   McpServerOAuth,
   McpServerProjectOverride,
   McpServerVariable,
-} from "@aide/contracts/agentTools";
-import type { ProjectSettingsOverrides, ServerSettings } from "@aide/contracts/settings";
+} from "@diffy/contracts/agentTools";
+import type { ProjectSettingsOverrides, ServerSettings } from "@diffy/contracts/settings";
 
 /** Where a server lives: the environment, or one project's overrides. */
 type McpServerOwner = { readonly kind: "environment" } | { readonly kind: "project"; id: string };

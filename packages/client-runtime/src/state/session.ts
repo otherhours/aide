@@ -3,14 +3,14 @@ import {
   type AuthEnvironmentScope,
   AuthSessionState,
   sessionGrantsScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { EnvironmentScopeRequiredError } from "@aide/contracts/environmentConnectHttp";
+} from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { EnvironmentScopeRequiredError } from "@diffy/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentOperationForbiddenError,
-} from "@aide/contracts/environmentHttp";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@diffy/contracts/environmentHttp";
+import type { ServerConfig } from "@diffy/contracts/server";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

@@ -1,5 +1,5 @@
 {
-  "name": "@aide/source-control-testing",
+  "name": "@diffy/source-control-testing",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,9 +7,9 @@
     "./TestSourceControlHost": "./src/TestSourceControlHost.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/shared": "workspace:*",
+    "@diffy/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
     "effect": "catalog:"
   },

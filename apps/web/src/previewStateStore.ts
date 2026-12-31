@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { DesktopPreviewColorScheme, DesktopPreviewFavicon } from "@aide/contracts/ipc";
+import { scopedThreadKey } from "@diffy/client-runtime/environment";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
+import type { DesktopPreviewColorScheme, DesktopPreviewFavicon } from "@diffy/contracts/ipc";
 import type {
   PreviewEvent,
   PreviewListResult,
   PreviewSessionSnapshot,
-} from "@aide/contracts/preview";
+} from "@diffy/contracts/preview";
 import * as Atom from "effect/reactivity/Atom";
 
 import { PREVIEW_RECENT_URL_LIMIT } from "./components/preview/previewConstants";

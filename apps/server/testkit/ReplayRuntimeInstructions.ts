@@ -1,7 +1,7 @@
-import type { ProviderReplayTranscript } from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { ProviderReplayTranscript } from "@diffy/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
+import { buildRuntimeInstructions } from "@diffy/provider-core/server/runtimeInstructions";
 
 export function materializeReplayTranscriptRuntimeInstructions(
   transcript: ProviderReplayTranscript,

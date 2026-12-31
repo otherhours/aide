@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { WindowsPathRegistry, type WindowsPathReader } from "@aide/shared/shell";
+import * as HostProcess from "@diffy/shared/HostProcess";
+import { WindowsPathRegistry, type WindowsPathReader } from "@diffy/shared/shell";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -39,7 +39,7 @@ const decodeCache = Schema.decodeUnknownEffect(cacheCodec);
 
 function envOutput(values: Readonly<Record<string, string>>): string {
   return Object.entries(values)
-    .flatMap(([name, value]) => [`__AIDE_ENV_${name}_START__`, value, `__AIDE_ENV_${name}_END__`])
+    .flatMap(([name, value]) => [`__DIFFY_ENV_${name}_START__`, value, `__DIFFY_ENV_${name}_END__`])
     .join("\n");
 }
 
@@ -184,12 +184,12 @@ describe("DesktopShellEnvironment", () => {
       const stateDir = yield* fs.makeTempDirectoryScoped();
       const cachePath = `${stateDir}/shell-environment-cache.json`;
       const inheritedPath =
-        "/tmp/.mount_Aide-Codold123/usr/bin:/launcher/bin:/opt/aide.AppDir/usr/bin";
-      const cachedPath = "/cached/bin:/tmp/.mount_Aide-Codcache1/usr/bin";
-      const discoveredPath = "/fresh/bin:/tmp/.mount_Aide-Codprobe1/usr/bin";
-      const retainedPath = "/tmp/tools:/tmp/.mount_Other123/usr/bin:/opt/aide.AppDir-backup/bin";
+        "/tmp/.mount_Diffy-Codold123/usr/bin:/launcher/bin:/opt/diffy.AppDir/usr/bin";
+      const cachedPath = "/cached/bin:/tmp/.mount_Diffy-Codcache1/usr/bin";
+      const discoveredPath = "/fresh/bin:/tmp/.mount_Diffy-Codprobe1/usr/bin";
+      const retainedPath = "/tmp/tools:/tmp/.mount_Other123/usr/bin:/opt/diffy.AppDir-backup/bin";
       const env: NodeJS.ProcessEnv = {
-        APPDIR: "/opt/aide.AppDir/",
+        APPDIR: "/opt/diffy.AppDir/",
         SHELL: "/bin/bash",
         PATH: `${inheritedPath}:${retainedPath}`,
       };
@@ -327,7 +327,7 @@ describe("DesktopShellEnvironment", () => {
         const source = [
           "const values = { PATH: '/fresh/bin:' + process.env.PATH, __MISE_DIFF: 'fresh-mise', JAVA_HOME: process.env.JAVA_HOME, SSL_CERT_FILE: process.env.SSL_CERT_FILE };",
           "for (const [name, value] of Object.entries(values)) {",
-          "  if (value !== undefined) process.stdout.write('__AIDE_ENV_' + name + '_START__\\n' + value + '\\n__AIDE_ENV_' + name + '_END__\\n');",
+          "  if (value !== undefined) process.stdout.write('__DIFFY_ENV_' + name + '_START__\\n' + value + '\\n__DIFFY_ENV_' + name + '_END__\\n');",
           "}",
         ].join("\n");
         let calls = 0;
@@ -433,7 +433,7 @@ describe("DesktopShellEnvironment", () => {
           NODE_EXTRA_CA_CERTS: "/cached/ca.pem",
           SSL_CERT_FILE: "/cached/cert.pem",
           SSL_CERT_DIR: "/cached/certs",
-          AIDE_TELEMETRY_ENABLED: "false",
+          DIFFY_TELEMETRY_ENABLED: "false",
           SSH_AUTH_SOCK: "/stale.sock",
           NODE_OPTIONS: "--bad",
         },
@@ -480,7 +480,7 @@ describe("DesktopShellEnvironment", () => {
       assert.equal(env.NODE_EXTRA_CA_CERTS, "/launcher/ca.pem");
       assert.equal(env.SSL_CERT_FILE, "");
       assert.equal(env.SSL_CERT_DIR, "/cached/certs");
-      assert.equal(env.AIDE_TELEMETRY_ENABLED, "false");
+      assert.equal(env.DIFFY_TELEMETRY_ENABLED, "false");
       assert.equal(env.SSH_AUTH_SOCK, "/current.sock");
       assert.isUndefined(env.NODE_OPTIONS);
       assert.equal(yield* fs.readFileString(cachePath), contents);
@@ -965,16 +965,16 @@ describe("DesktopShellEnvironment", () => {
         platform: "win32",
         handler: (command) =>
           command._tag === "StandardCommand" &&
-          String(command.args.at(-1)).includes("AIDE_TELEMETRY_ENABLED")
+          String(command.args.at(-1)).includes("DIFFY_TELEMETRY_ENABLED")
             ? envOutput({
                 PATH: "C:\\Windows\\System32",
-                AIDE_TELEMETRY_ENABLED: "false",
+                DIFFY_TELEMETRY_ENABLED: "false",
                 DO_NOT_TRACK: "1",
               })
             : envOutput({ PATH: "C:\\Windows\\System32" }),
       });
 
-      assert.equal(env.AIDE_TELEMETRY_ENABLED, "false");
+      assert.equal(env.DIFFY_TELEMETRY_ENABLED, "false");
       assert.equal(env.DO_NOT_TRACK, "1");
     }),
   );

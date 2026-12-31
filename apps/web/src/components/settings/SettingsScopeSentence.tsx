@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
-import { fileDisplayName, foldSearchText } from "@aide/shared/path";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@diffy/contracts/server";
+import { fileDisplayName, foldSearchText } from "@diffy/shared/path";
 import { CheckIcon, ChevronDownIcon, FolderIcon, LayersIcon } from "lucide-react";
 import { Fragment, useState, type ReactNode } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

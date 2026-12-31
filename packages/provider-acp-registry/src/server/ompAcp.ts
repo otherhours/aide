@@ -1,6 +1,6 @@
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2UserInputQuestion } from "@aide/contracts/orchestrationV2";
-import type { AcpAdapterFlavor } from "@aide/provider-acp/server/adapter";
+import { TrimmedNonEmptyString } from "@diffy/contracts/baseSchemas";
+import type { OrchestrationV2UserInputQuestion } from "@diffy/contracts/orchestrationV2";
+import type { AcpAdapterFlavor } from "@diffy/provider-acp/server/adapter";
 import * as Schema from "effect/Schema";
 
 const isForm = Schema.is(

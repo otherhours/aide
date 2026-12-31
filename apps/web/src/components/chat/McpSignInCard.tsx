@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProviderThreadId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProviderThreadId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { CheckIcon } from "lucide-react";
@@ -14,7 +14,7 @@ import { WorkLogRow } from "./WorkLog";
 
 /**
  * The sign-in that finishes a server an agent just added for the user: a card with the server's
- * icon and address, settling into a quiet row once aide holds the sign-in.
+ * icon and address, settling into a quiet row once diffy holds the sign-in.
  */
 export function McpSignInCard({
   environmentId,
@@ -42,7 +42,7 @@ export function McpSignInCard({
     m,
   ).data;
   const listed = gateway?.servers.find((candidate) => candidate.name === server);
-  // Another client may have signed aide in. That grant serves this thread only through the gateway.
+  // Another client may have signed diffy in. That grant serves this thread only through the gateway.
   const signedIn = signedInHere || (gateway?.enabled === true && listed?.signIn === "signed-in");
   const start = useAtomCommand(threadEnvironment.mcpSignInStart, { reportFailure: false });
   const complete = useAtomCommand(threadEnvironment.mcpSignInComplete, { reportFailure: false });
@@ -74,7 +74,7 @@ export function McpSignInCard({
             <span className="truncate">
               {signedIn
                 ? gt`Signed in to ${{ server }}`
-                : gt`${{ server }} needs a sign-in in aide`}
+                : gt`${{ server }} needs a sign-in in diffy`}
             </span>
             {signedIn ? (
               <CheckIcon aria-hidden className="size-3.5 shrink-0 text-success-foreground" />

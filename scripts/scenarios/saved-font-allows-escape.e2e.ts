@@ -1,12 +1,12 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 test(
   "Escape closes settings after a padded font name saves",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.open("/settings/appearance");
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.open("/settings/appearance");
 
     await screen.getByRole("textbox", "Interface font family").fill("  monospace  ");
     await screen.getByRole("button", "Reset interface font to default").waitFor();

@@ -1,4 +1,4 @@
-import { createPhoneInteraction } from "@aide/client-runtime/device/phone-interaction";
+import { createPhoneInteraction } from "@diffy/client-runtime/device/phone-interaction";
 import { observeResize } from "../../lib/observeResize";
 import { bindPhoneTrackpad } from "./phoneTrackpad";
 

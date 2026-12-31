@@ -1,12 +1,12 @@
-import { runRanAfter } from "@aide/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { CommandId, MessageId, type RunId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { runRanAfter } from "@diffy/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@diffy/shared/projectSettings";
+import { CommandId, MessageId, type RunId, type ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   idleCompactionOf,
   isCompactionCommandMessage,
   isOrchestrationV2WorkActive,
   type OrchestrationV2Run,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import type {
@@ -327,8 +327,8 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
                 input.cause === "provider_exit"
                   ? "The agent runtime exited and stopped background work"
                   : note.settled
-                    ? "aide restarted and stopped background work"
-                    : "aide restarted and resumed this turn",
+                    ? "diffy restarted and stopped background work"
+                    : "diffy restarted and resumed this turn",
               detail: text,
             },
         attachments: [],

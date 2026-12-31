@@ -1,9 +1,9 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import {
   type HostPressure,
   HostPressureKind,
   hostPressureWarningKinds,
-} from "@aide/contracts/resourceTelemetry";
+} from "@diffy/contracts/resourceTelemetry";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-i18n";
 
@@ -54,7 +54,7 @@ export function hostPressureExplanation(
     case "disk":
       return pressure === null || pressure.diskFreeBytes === null
         ? msg("Agents fail once the disk is full. Remove worktrees you no longer need.")
-        : msg`${{ free: formatBytes(pressure.diskFreeBytes) }} left where aide keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`;
+        : msg`${{ free: formatBytes(pressure.diskFreeBytes) }} left where diffy keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need.`;
     case "cpu":
       return msg("Some tasks are waiting for a free CPU.");
     case "io":
@@ -67,8 +67,8 @@ export function macOSMemoryMessage(
   formatBytes: (bytes: number) => string,
 ) {
   return memory.agentBytes === null
-    ? msg("macOS can include local agents and their tools in aide’s memory total.")
-    : msg`Local agents and their tools use about ${{ usage: formatBytes(memory.agentBytes) }}. macOS can include this in aide’s memory total.`;
+    ? msg("macOS can include local agents and their tools in diffy’s memory total.")
+    : msg`Local agents and their tools use about ${{ usage: formatBytes(memory.agentBytes) }}. macOS can include this in diffy’s memory total.`;
 }
 
 /** One machine's warning of one kind, hidden on this device. */

@@ -1,4 +1,4 @@
-import "@aide/client-runtime/highlighting-extensions";
+import "@diffy/client-runtime/highlighting-extensions";
 import {
   getSharedHighlighter,
   type DiffsHighlighter,

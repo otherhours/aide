@@ -1,6 +1,6 @@
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import type { AssetResource } from "@aide/contracts/assets";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
+import type { AssetResource } from "@diffy/contracts/assets";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
 import { expect, it, vi } from "vite-plus/test";
 
 import { render } from "../../../test/render";

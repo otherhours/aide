@@ -3,15 +3,15 @@ import type {
   AssetCreateUrlResult,
   AssetImageDimensions,
   AssetResource,
-} from "@aide/contracts/assets";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProjectCloneSnapshot } from "@aide/contracts/projectClone";
-import { mediaMimeTypeFromExtension } from "@aide/shared/mediaPreview";
-import { isWindowsAbsolutePath } from "@aide/shared/path";
+} from "@diffy/contracts/assets";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ProjectCloneSnapshot } from "@diffy/contracts/projectClone";
+import { mediaMimeTypeFromExtension } from "@diffy/shared/mediaPreview";
+import { isWindowsAbsolutePath } from "@diffy/shared/path";
 import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@aide/shared/projectFavicon";
+} from "@diffy/shared/projectFavicon";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

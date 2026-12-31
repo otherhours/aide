@@ -1,10 +1,10 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's Digest is effectful; a sync hash keeps agentMessageId a plain function.
 import * as NodeCrypto from "node:crypto";
 
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2ThreadLaunchWorkspaceStrategy } from "@aide/contracts/orchestrationV2";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import { isWindowsDrivePath } from "@aide/shared/path";
+import type { ModelSelection } from "@diffy/contracts/modelSelection";
+import type { OrchestrationV2ThreadLaunchWorkspaceStrategy } from "@diffy/contracts/orchestrationV2";
+import type { ProviderInteractionMode, RuntimeMode } from "@diffy/contracts/providerPolicy";
+import { isWindowsDrivePath } from "@diffy/shared/path";
 import * as Context from "effect/Context";
 import type * as Duration from "effect/Duration";
 import type * as Effect from "effect/Effect";
@@ -33,7 +33,7 @@ export interface AgentModel {
   readonly options?: ModelSelection["options"];
 }
 
-/** How a new thread starts, as `aide_thread_launch` takes it. Unset fields follow the project. */
+/** How a new thread starts, as `diffy_thread_launch` takes it. Unset fields follow the project. */
 export interface AgentLaunch {
   /** Where its files are: the project's checkout by default, or a worktree of its own. */
   readonly workspace?: OrchestrationV2ThreadLaunchWorkspaceStrategy | undefined;
@@ -136,4 +136,4 @@ export class WorkflowAgents extends Context.Service<
       options?: { readonly once?: boolean; readonly reason?: string },
     ) => Effect.Effect<"stopped" | "ended", WorkflowAgentError>;
   }
->()("aide/workflows/WorkflowAgents") {}
+>()("diffy/workflows/WorkflowAgents") {}

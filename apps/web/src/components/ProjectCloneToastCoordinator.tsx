@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 import { useParams } from "@tanstack/react-router";
-import { scopedProjectKey, scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopedProjectKey, scopeProjectRef } from "@diffy/client-runtime/environment";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@aide/contracts/projectClone";
-import { projectCloneProgressSummary } from "@aide/client-runtime/contract-labels";
+} from "@diffy/client-runtime/state/runtime";
+import type { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
+import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@diffy/contracts/projectClone";
+import { projectCloneProgressSummary } from "@diffy/client-runtime/contract-labels";
 import { useEffect, useRef } from "react";
 import { getMessages, useLocale, useMessages, msg } from "gt-react";
 
@@ -92,7 +92,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
     void handleNewThread(scopeProjectRef(environmentId, projectId));
   };
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- opens, updates and closes imperative toastManager toasts to match the current project clones
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- opens, updates and closes imperative toastManager toasts to match the current project clones
   useEffect(() => {
     const seen = new Set<ProjectId>();
     liveClones.current = seen;
@@ -246,7 +246,7 @@ function EnvironmentCloneToasts({ environmentId }: { environmentId: EnvironmentI
     toastHolds,
   ]);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- closes every tracked clone toast in toastManager when the coordinator unmounts
+  // oxlint-disable-next-line diffy/no-unreasoned-state-sync -- closes every tracked clone toast in toastManager when the coordinator unmounts
   useEffect(
     () => () => {
       for (const tracked of toasts.current.values()) toastManager.close(tracked.toastId);

@@ -4,7 +4,7 @@ import {
   DEFAULT_SNOOZE_PRESETS,
   INDEFINITE_SNOOZE_UNTIL,
   type SnoozePresetSetting,
-} from "@aide/contracts/settings";
+} from "@diffy/contracts/settings";
 
 import type { EnvironmentThreadShell, PendingSubagentRequest, ThreadRunSummary } from "./models.ts";
 import { mSource, msg, plural, part } from "gt-i18n";

@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ServerConfigIssue } from "@aide/contracts/server";
-import { keybindingIssueReason } from "@aide/client-runtime/keybinding-issues";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { AuthOrchestrationOperateScope } from "@diffy/contracts/auth";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EditorId } from "@diffy/contracts/editor";
+import type { ServerConfigIssue } from "@diffy/contracts/server";
+import { keybindingIssueReason } from "@diffy/client-runtime/keybinding-issues";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
 import { useMessages, T, useGT, Var } from "gt-react";
 
 import { useOpenInPreferredEditor } from "../editorPreferences";

@@ -1,6 +1,6 @@
 import { expect, it } from "vite-plus/test";
-import { AuthMcpClientAccess } from "@aide/contracts/auth";
-import { RuntimeMode } from "@aide/contracts/providerPolicy";
+import { AuthMcpClientAccess } from "@diffy/contracts/auth";
+import { RuntimeMode } from "@diffy/contracts/providerPolicy";
 
 import {
   agentRedirectUrl,
@@ -21,7 +21,7 @@ it("checks a typed code even in a signed-in browser, and approves without one at
   const signedOut = {
     clientName: "Poke",
     redirectHost: "poke.com",
-    environmentHost: "prod-a1.aiderelay.invalid",
+    environmentHost: "prod-a1.diffyrelay.invalid",
   };
   const details = { ...signedOut, csrfToken: "csrf", oneClickAccess: AuthMcpClientAccess.literals };
   const access = resolveMcpAccess(null, undefined, false);

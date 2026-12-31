@@ -1,5 +1,5 @@
-import type { PullRequestRef, PullRequestStack } from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import type { PullRequestRef, PullRequestStack } from "@diffy/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@diffy/contracts/threadPullRequest";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 
 /** Why a stack cannot merge through a layer; each client words it. */

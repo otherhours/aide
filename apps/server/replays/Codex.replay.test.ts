@@ -5,8 +5,8 @@ import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Predicate from "effect/Predicate";
 
-import type { ProviderReplayTranscript } from "@aide/contracts/orchestrationV2";
-import { materializeReplayTranscriptWorkspace } from "@aide/provider-testing/replayTranscript";
+import type { ProviderReplayTranscript } from "@diffy/contracts/orchestrationV2";
+import { materializeReplayTranscriptWorkspace } from "@diffy/provider-testing/replayTranscript";
 import soundWire from "../src/provider/testFixtures/codexSoundWire.json" with { type: "json" };
 import { projectionFor } from "../testkit/fixtures/shared.ts";
 import { CodexOrchestratorReplayHarness } from "../src/orchestration-v2/Adapters/CodexAdapter.testkit.ts";

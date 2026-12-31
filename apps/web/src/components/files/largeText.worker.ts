@@ -1,11 +1,11 @@
-import { filePreviewResponseSize } from "@aide/client-runtime/file-preview";
-import { createCsvPreviewDetector, parseDelimitedPreview } from "@aide/shared/delimitedPreview";
+import { filePreviewResponseSize } from "@diffy/client-runtime/file-preview";
+import { createCsvPreviewDetector, parseDelimitedPreview } from "@diffy/shared/delimitedPreview";
 import {
   createLegacyTextEncodingDetector,
   FILE_TEXT_SAMPLE_BYTES,
   filePreviewEncoding,
   type LegacyTextEncoding,
-} from "@aide/shared/filePreview";
+} from "@diffy/shared/filePreview";
 import {
   LARGE_TEXT_MAX_BYTES,
   LARGE_TEXT_MAX_ROWS,

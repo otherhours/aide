@@ -10,7 +10,7 @@ import { makeComponentLogger } from "./DesktopObservability.ts";
 // AppImage mounts change each run; the launcher must mount the image itself.
 const { logInfo, logWarning } = makeComponentLogger("desktop-cli-shim");
 
-export const MARKER = "Written by aide: runs the desktop app's bundled aide CLI.";
+export const MARKER = "Written by diffy: runs the desktop app's bundled diffy CLI.";
 
 const SERVER_ENTRY = "apps/server/dist/bin.mjs";
 
@@ -19,7 +19,7 @@ const shellWord = (value: string) => `'${value.replaceAll("'", `'"'"'`)}'`;
 const cmdText = (value: string) => value.replaceAll("%", "%%");
 const cmdWord = (value: string) => `"${cmdText(value)}"`;
 
-const MOVED = "aide has moved or been removed. Open the app once to update this command.";
+const MOVED = "diffy has moved or been removed. Open the app once to update this command.";
 
 export type CliShimTarget =
   | { readonly kind: "appimage"; readonly appImage: string; readonly executableName: string }
@@ -30,14 +30,14 @@ export type CliShimTarget =
 export const renderCliShim = (input: {
   readonly target: CliShimTarget;
   readonly shimPath: string;
-  readonly aideHome: string;
+  readonly diffyHome: string;
 }) => {
   const { target } = input;
   if (target.kind === "windows") {
-    const utf8 = [target.executable, target.entry, input.shimPath, input.aideHome].some((value) =>
+    const utf8 = [target.executable, target.entry, input.shimPath, input.diffyHome].some((value) =>
       [...value].some((character) => character.codePointAt(0)! > 0x7f),
     );
-    const restore = utf8 ? ["chcp %aide_codepage% >nul"] : [];
+    const restore = utf8 ? ["chcp %diffy_codepage% >nul"] : [];
     return [
       "@echo off",
       `rem ${MARKER}`,
@@ -46,15 +46,15 @@ export const renderCliShim = (input: {
       // Ctrl-C skips codepage restoration, so switch to UTF-8 only for non-ASCII install paths.
       ...(utf8
         ? [
-            `for /f "tokens=2 delims=:." %%c in ('chcp') do set "aide_codepage=%%c"`,
+            `for /f "tokens=2 delims=:." %%c in ('chcp') do set "diffy_codepage=%%c"`,
             "chcp 65001 >nul",
           ]
         : []),
-      `set "AIDE_CLI_PATH=${cmdText(input.shimPath)}"`,
-      `if not defined AIDE_HOME set "AIDE_HOME=${cmdText(input.aideHome)}"`,
+      `set "DIFFY_CLI_PATH=${cmdText(input.shimPath)}"`,
+      `if not defined DIFFY_HOME set "DIFFY_HOME=${cmdText(input.diffyHome)}"`,
       'set "ELECTRON_RUN_AS_NODE=1"',
       // Electron's Windows executable starts without stdin; this tells the CLI to reopen the console.
-      'set "AIDE_DESKTOP_CLI_LAUNCHER=1"',
+      'set "DIFFY_DESKTOP_CLI_LAUNCHER=1"',
       // A goto, not a parenthesized block: "Program Files (x86)" would close the block early.
       `if exist ${cmdWord(target.executable)} goto run`,
       ...restore,
@@ -62,18 +62,18 @@ export const renderCliShim = (input: {
       "exit /b 127",
       ":run",
       `${cmdWord(target.executable)} ${cmdWord(target.entry)} %*`,
-      'set "aide_exit=%ERRORLEVEL%"',
+      'set "diffy_exit=%ERRORLEVEL%"',
       ...restore,
-      "exit /b %aide_exit%",
+      "exit /b %diffy_exit%",
       "",
     ].join("\r\n");
   }
   const header = [
     "#!/bin/sh",
     `# ${MARKER}`,
-    `export AIDE_CLI_PATH=${shellWord(input.shimPath)}`,
-    `home=${shellWord(input.aideHome)}`,
-    'export AIDE_HOME="${AIDE_HOME:-$home}"',
+    `export DIFFY_CLI_PATH=${shellWord(input.shimPath)}`,
+    `home=${shellWord(input.diffyHome)}`,
+    'export DIFFY_HOME="${DIFFY_HOME:-$home}"',
     "export ELECTRON_RUN_AS_NODE=1",
     `app=${shellWord(target.kind === "appimage" ? target.appImage : target.executable)}`,
     'if [ ! -x "$app" ]; then',
@@ -164,7 +164,7 @@ export const launcherPath = (environment: DesktopEnvironment.DesktopEnvironment[
   environment.path.join(
     environment.baseDir,
     "bin",
-    environment.platform === "win32" ? "aide.cmd" : "aide",
+    environment.platform === "win32" ? "diffy.cmd" : "diffy",
   );
 
 export const install = Effect.gen(function* () {
@@ -185,12 +185,12 @@ export const install = Effect.gen(function* () {
         }),
         onNone: () => ({ kind: "direct" as const, executable: process.execPath, entry }),
       });
-  const content = renderCliShim({ target, shimPath, aideHome: environment.baseDir });
+  const content = renderCliShim({ target, shimPath, diffyHome: environment.baseDir });
 
   return yield* Effect.gen(function* () {
     const existing = yield* fs.readFileString(shimPath).pipe(Effect.option);
     if (Option.isSome(existing) && !existing.value.includes(MARKER)) {
-      yield* logWarning("leaving a aide launcher the app did not write", { shimPath });
+      yield* logWarning("leaving a diffy launcher the app did not write", { shimPath });
       return Option.none<string>();
     }
     if (Option.getOrUndefined(existing) !== content) {
@@ -199,12 +199,12 @@ export const install = Effect.gen(function* () {
       const staging = `${shimPath}.${process.pid}.${yield* Random.nextIntBetween(0, 0xffffff)}.tmp`;
       yield* fs.writeFileString(staging, content, { mode: 0o755 });
       yield* fs.rename(staging, shimPath);
-      yield* logInfo("installed aide launcher", { shimPath });
+      yield* logInfo("installed diffy launcher", { shimPath });
     }
     return Option.some(shimPath);
   }).pipe(
     Effect.catchCause((cause) =>
-      logWarning("could not install aide launcher", { shimPath, cause: Cause.pretty(cause) }).pipe(
+      logWarning("could not install diffy launcher", { shimPath, cause: Cause.pretty(cause) }).pipe(
         Effect.as(Option.none<string>()),
       ),
     ),

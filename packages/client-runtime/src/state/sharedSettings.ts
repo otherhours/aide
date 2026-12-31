@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
 import { msg } from "gt-i18n";
 import type { ProjectGroup } from "./projectGrouping.ts";
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
@@ -58,5 +58,5 @@ export function isSettingsScopeConfigPending(
   return isSettingsConfigPending(inScope);
 }
 
-export const AIDE_TOOLS_TITLE = msg("aide tools");
+export const DIFFY_TOOLS_TITLE = msg("diffy tools");
 export const alwaysAllowedCount = (count: number) => msg`${{ count }} always allowed`;

@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
-import type { ServerConfigStreamEvent } from "@aide/contracts/server";
+import { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@diffy/contracts/environment";
+import type { ServerConfigStreamEvent } from "@diffy/contracts/server";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
 import { randomUUID } from "../lib/utils";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { enabledEnvironmentIds } from "@aide/client-runtime/state/connections";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/models";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
+import { enabledEnvironmentIds } from "@diffy/client-runtime/state/connections";
+import type { EnvironmentThreadShell } from "@diffy/client-runtime/state/models";
+import { squashAtomCommandFailure } from "@diffy/client-runtime/state/runtime";
 import {
   searchableThreadGroups,
   threadGroupName,
   threadGroupSearch,
-} from "@aide/client-runtime/state/thread-groups";
-import { filterVisibleThreadListThreads } from "@aide/client-runtime/state/thread-list";
-import type { ThreadGroup } from "@aide/contracts/orchestrationV2";
+} from "@diffy/client-runtime/state/thread-groups";
+import { filterVisibleThreadListThreads } from "@diffy/client-runtime/state/thread-list";
+import type { ThreadGroup } from "@diffy/contracts/orchestrationV2";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import { T, useGT, useMessages } from "gt-react";

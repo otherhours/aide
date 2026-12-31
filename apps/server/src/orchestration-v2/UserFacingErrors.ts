@@ -1,6 +1,6 @@
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
-import { ORCHESTRATION_V2_BACKGROUND_WORK_RUNNING_CODE } from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { PROVIDER_DISPLAY_NAMES } from "@diffy/contracts/model";
+import { ORCHESTRATION_V2_BACKGROUND_WORK_RUNNING_CODE } from "@diffy/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@diffy/contracts/providerInstance";
 import * as Predicate from "effect/Predicate";
 import * as SqlError from "effect/sql/SqlError";
 
@@ -31,14 +31,14 @@ export function dispatchErrorCode(detail: string | undefined): string | undefine
 }
 
 const SQLITE_RECOVERY_MESSAGES: Readonly<Record<number, string>> = {
-  5: "The aide server database is busy (SQLITE_BUSY). Wait a moment, then retry. If this keeps happening, check for another aide process using the same data directory on the server.",
-  6: "The aide server database is locked (SQLITE_LOCKED). Wait a moment, then retry. If this keeps happening, check the server logs for the process holding the database lock.",
-  8: "The aide server database is read-only (SQLITE_READONLY). On the machine running the server, check that its data directory is writable and its disk is mounted read-write, then retry.",
-  10: "The aide server could not read or write its database (SQLITE_IOERR). On the machine running the server, check free disk space and disk health, then retry. If it still fails, check the server logs.",
-  11: "The aide server database appears damaged (SQLITE_CORRUPT). Preserve the server data directory and check the server logs before restoring a database backup.",
-  13: "The aide server could not save this change because its database or disk is full (SQLITE_FULL). Free space on the machine running the server, then retry. If space is available, check the server logs for a database size limit.",
-  14: "The aide server could not open a database file (SQLITE_CANTOPEN). On the machine running the server, check free disk space and that its data and temporary directories exist and are writable, then retry. If it still fails, check the server logs.",
-  26: "The aide server could not read its database file (SQLITE_NOTADB). Preserve the server data directory and check the configured database path and server logs before restoring a database backup.",
+  5: "The diffy server database is busy (SQLITE_BUSY). Wait a moment, then retry. If this keeps happening, check for another diffy process using the same data directory on the server.",
+  6: "The diffy server database is locked (SQLITE_LOCKED). Wait a moment, then retry. If this keeps happening, check the server logs for the process holding the database lock.",
+  8: "The diffy server database is read-only (SQLITE_READONLY). On the machine running the server, check that its data directory is writable and its disk is mounted read-write, then retry.",
+  10: "The diffy server could not read or write its database (SQLITE_IOERR). On the machine running the server, check free disk space and disk health, then retry. If it still fails, check the server logs.",
+  11: "The diffy server database appears damaged (SQLITE_CORRUPT). Preserve the server data directory and check the server logs before restoring a database backup.",
+  13: "The diffy server could not save this change because its database or disk is full (SQLITE_FULL). Free space on the machine running the server, then retry. If space is available, check the server logs for a database size limit.",
+  14: "The diffy server could not open a database file (SQLITE_CANTOPEN). On the machine running the server, check free disk space and that its data and temporary directories exist and are writable, then retry. If it still fails, check the server logs.",
+  26: "The diffy server could not read its database file (SQLITE_NOTADB). Preserve the server data directory and check the configured database path and server logs before restoring a database backup.",
 };
 
 function databaseErrorMessage(value: unknown): string | undefined {
@@ -56,7 +56,7 @@ function databaseErrorMessage(value: unknown): string | undefined {
     cause = cause.cause;
   }
 
-  return "The aide server could not complete this database request. Retry once; if it still fails, check the server logs for the database error.";
+  return "The diffy server could not complete this database request. Retry once; if it still fails, check the server logs for the database error.";
 }
 
 export function userFacingDatabaseErrorMessage(cause: unknown): string | undefined {

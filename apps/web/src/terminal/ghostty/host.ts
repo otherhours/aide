@@ -1,4 +1,4 @@
-import type { GhosttyHost } from "@aide/terminal-ghostty/host";
+import type { GhosttyHost } from "@diffy/terminal-ghostty/host";
 import { getLocale, getMessages, type M, mSource, msg, onLocaleChange } from "gt-react";
 
 import { isMonospaceFamily } from "../../appearanceFonts";

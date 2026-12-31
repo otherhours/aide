@@ -1,14 +1,14 @@
 import type {
   ProviderApprovalOption,
   ProviderUserInputAnswers,
-} from "@aide/contracts/providerPolicy";
-import type { UserInputQuestion } from "@aide/contracts/providerRuntime";
-import { isWorkspaceImagePreviewPath } from "@aide/shared/filePreview";
-import { resolveAideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
+} from "@diffy/contracts/providerPolicy";
+import type { UserInputQuestion } from "@diffy/contracts/providerRuntime";
+import { isWorkspaceImagePreviewPath } from "@diffy/shared/filePreview";
+import { resolveDiffyMcpToolId } from "@diffy/shared/diffyMcpToolPresentation";
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
-} from "@aide/shared/toolOutput";
+} from "@diffy/shared/toolOutput";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
@@ -18,19 +18,19 @@ import * as AcpWireSchema from "effect-acp/schema-v1";
 import {
   ACP_RAW_INPUT_PATH_KEYS,
   acpChangedPathsOfToolCall,
-} from "@aide/provider-acp/server/clientPolicy";
+} from "@diffy/provider-acp/server/clientPolicy";
 import type {
   AcpAdapterFlavor,
   AcpApprovalPresentation,
   AcpPromptSteerBoundary,
-} from "@aide/provider-acp/server/adapter";
-import { parseElicitationForm } from "@aide/provider-acp/server/elicitationForm";
+} from "@diffy/provider-acp/server/adapter";
+import { parseElicitationForm } from "@diffy/provider-acp/server/elicitationForm";
 import {
   extractMcpToolCallIdentity,
   extractPermissionFilePaths,
   type AcpPermissionRequest,
   type AcpToolCallState,
-} from "@aide/provider-acp/server/runtimeModel";
+} from "@diffy/provider-acp/server/runtimeModel";
 
 import {
   ANTIGRAVITY_EDIT_DIFF_OMITTED,
@@ -618,7 +618,7 @@ function antigravityClientReadPath(update: {
 
 /**
  * The agent never completes a subagent's `client_view_file` call, then fails every open call
- * with the next unrelated step error. Report reads aide served as completed instead.
+ * with the next unrelated step error. Report reads diffy served as completed instead.
  */
 export function makeAntigravityReadRepair() {
   type Outcome = "served" | "refused";
@@ -636,7 +636,7 @@ export function makeAntigravityReadRepair() {
     },
     /**
      * Each `fs/read_text_file` request answers the oldest open read of its path, in order.
-     * Returns the call a served read completes, so aide can report it without waiting.
+     * Returns the call a served read completes, so diffy can report it without waiting.
      */
     attempted: (path: string, served: boolean) => {
       const outcome = served ? "served" : "refused";
@@ -717,11 +717,11 @@ function stripAntigravityToolSummary(value: unknown): unknown {
 }
 
 /**
- * agy adds its own `toolSummary` to MCP call arguments. aide records its MCP results under the
+ * agy adds its own `toolSummary` to MCP call arguments. diffy records its MCP results under the
  * arguments it received, so the summary is dropped before the shared adapter matches them.
- * Untitled updates cannot be identified and are stripped too; titled non-aide calls keep it.
+ * Untitled updates cannot be identified and are stripped too; titled non-diffy calls keep it.
  */
-function withoutAideMcpToolSummary(
+function withoutDiffyMcpToolSummary(
   update: Extract<
     EffectAcpSchema.SessionNotification["update"],
     { readonly sessionUpdate: "tool_call" | "tool_call_update" }
@@ -741,7 +741,7 @@ function withoutAideMcpToolSummary(
     });
     if (
       identity === undefined ||
-      resolveAideMcpToolId(`${identity.server}.${identity.tool}`) === null
+      resolveDiffyMcpToolId(`${identity.server}.${identity.tool}`) === null
     ) {
       return rawInput;
     }
@@ -750,7 +750,7 @@ function withoutAideMcpToolSummary(
 }
 
 /** Stands in for a content entry the size limits removed or cut, so its paths read as unknown. */
-const UNREAD_TOOL_CONTENT = { type: "_aide_unknown", originalType: "unread", raw: null } as const;
+const UNREAD_TOOL_CONTENT = { type: "_diffy_unknown", originalType: "unread", raw: null } as const;
 
 function namesSamePaths(
   sent: { readonly content: ReadonlyArray<unknown> },
@@ -832,7 +832,7 @@ export function normalizeAntigravitySessionUpdate(
               update.rawInput,
               withSentRawInputPaths(
                 update.rawInput,
-                sanitizeAntigravityToolPayload(withoutAideMcpToolSummary(update)),
+                sanitizeAntigravityToolPayload(withoutDiffyMcpToolSummary(update)),
               ),
               update.status,
             ),

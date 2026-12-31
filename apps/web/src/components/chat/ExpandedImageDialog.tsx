@@ -40,8 +40,8 @@ import * as Atom from "effect/reactivity/Atom";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { expandedImageKey } from "./ExpandedImagePreview";
 import { registerChatOverlay } from "./threadOverlayRetention";
-import { mediaReferenceFileName } from "@aide/client-runtime/media-reference";
-import { mediaMimeType, mediaMimeTypeFromExtension } from "@aide/shared/mediaPreview";
+import { mediaReferenceFileName } from "@diffy/client-runtime/media-reference";
+import { mediaMimeType, mediaMimeTypeFromExtension } from "@diffy/shared/mediaPreview";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useOwnerWindow } from "../../lib/ownerWindow";
 

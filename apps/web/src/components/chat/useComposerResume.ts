@@ -1,14 +1,14 @@
 import { useMessages, msg } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@diffy/client-runtime/errors";
 
-import type { EnvironmentId, RunId } from "@aide/contracts/baseSchemas";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import type { EnvironmentId, RunId } from "@diffy/contracts/baseSchemas";
+import type { ProviderInteractionMode, RuntimeMode } from "@diffy/contracts/providerPolicy";
+import type { EnvironmentThreadShell } from "@diffy/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@diffy/client-runtime/state/runtime";
 import { useState } from "react";
 import { newMessageId } from "~/lib/utils";
 import type { ComposerHandleRef } from "../../composerHandleContext";

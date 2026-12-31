@@ -1,5 +1,5 @@
-import type { ScheduledTaskWebhookEndpoint } from "@aide/contracts/scheduledTask";
-import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
+import type { ScheduledTaskWebhookEndpoint } from "@diffy/contracts/scheduledTask";
+import { isLocalLoopbackHost } from "@diffy/shared/hostClassification";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

@@ -1,9 +1,9 @@
-import type { ApplicationStoredEvent } from "@aide/contracts/applicationEvent";
-import type { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { ApplicationStoredEvent } from "@diffy/contracts/applicationEvent";
+import type { ProjectId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   type OrchestrationProjectShell,
   OrchestrationProjectShell as ProjectShellSchema,
-} from "@aide/contracts/orchestrationProject";
+} from "@diffy/contracts/orchestrationProject";
 import {
   type OrchestrationV2OlderSettledCount,
   type OrchestrationV2OlderSettledThreads,
@@ -17,9 +17,9 @@ import {
   isLiveSubagentShell,
   isMovedThreadId,
   isOlderSettledThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import { turnItemCanChangeUserWait } from "@aide/shared/agentAwareness";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+} from "@diffy/contracts/orchestrationV2";
+import { turnItemCanChangeUserWait } from "@diffy/shared/agentAwareness";
+import * as NodeSqliteClient from "@diffy/shared/nodeSqliteClient";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- a synchronous digest of a few project rows.
 import * as NodeCrypto from "node:crypto";
 import type * as Arr from "effect/Array";

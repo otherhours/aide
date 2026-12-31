@@ -1,6 +1,6 @@
-import { projectEntryPath, projectPanelPath } from "@aide/client-runtime/project-entry-path";
-import type { ProjectEntry } from "@aide/contracts/project";
-import { isWindowsAbsolutePath, isHostPath } from "@aide/shared/path";
+import { projectEntryPath, projectPanelPath } from "@diffy/client-runtime/project-entry-path";
+import type { ProjectEntry } from "@diffy/contracts/project";
+import { isWindowsAbsolutePath, isHostPath } from "@diffy/shared/path";
 
 export interface FileBreadcrumb {
   label: string;

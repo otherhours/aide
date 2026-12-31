@@ -1,4 +1,4 @@
-import type { GuestMessageId } from "@aide/contracts/baseSchemas";
+import type { GuestMessageId } from "@diffy/contracts/baseSchemas";
 import {
   GUEST_ATTACHMENT_ROUTE,
   GUEST_MEDIA_ROUTE,
@@ -6,15 +6,15 @@ import {
   GUEST_MESSAGE_MAX_ATTACHMENTS,
   GUEST_SHARE_PARAM,
   type ThreadGuestMessage,
-} from "@aide/contracts/guestShare";
-import { GuestStreamEvent, type GuestShareView } from "@aide/contracts/guestStream";
+} from "@diffy/contracts/guestShare";
+import { GuestStreamEvent, type GuestShareView } from "@diffy/contracts/guestStream";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { imageMimeType } from "@aide/shared/image";
+} from "@diffy/contracts/orchestrationV2";
+import { imageMimeType } from "@diffy/shared/image";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";
@@ -23,7 +23,7 @@ import {
   applyThreadStreamItem,
   initialThreadStreamState,
   type ThreadStreamState,
-} from "@aide/client-runtime/state/thread-stream";
+} from "@diffy/client-runtime/state/thread-stream";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

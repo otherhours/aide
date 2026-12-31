@@ -1,11 +1,11 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { SecretReference, type SecretProviderId } from "@aide/contracts/secretReference";
-import type { SecretProviderConfig, SecretProviderKind } from "@aide/contracts/settings";
-import { builtInSecretProviderDefinitions } from "@aide/secret-provider-definitions/registry";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import { SecretReference, type SecretProviderId } from "@diffy/contracts/secretReference";
+import type { SecretProviderConfig, SecretProviderKind } from "@diffy/contracts/settings";
+import { builtInSecretProviderDefinitions } from "@diffy/secret-provider-definitions/registry";
 import {
   invalidSecretReferenceText,
   supportsSecretReferences,
-} from "@aide/client-runtime/secret-request";
+} from "@diffy/client-runtime/secret-request";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

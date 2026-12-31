@@ -1,13 +1,13 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@diffy/contracts/environment";
 import {
   isMovedThreadId,
   linkOriginIsFenced,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { PeerLinkSummary, PeerLinkThreadInput } from "@aide/contracts/peerLink";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@diffy/contracts/orchestrationV2";
+import type { PeerLinkSummary, PeerLinkThreadInput } from "@diffy/contracts/peerLink";
+import { WS_METHODS } from "@diffy/contracts/rpc";
+import type { ServerConfig } from "@diffy/contracts/server";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

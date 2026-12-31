@@ -1,14 +1,14 @@
-import { createCanvasFrameSink } from "@aide/client-runtime/device/frame";
-import type { DuoControlState } from "@aide/client-runtime/device/duo-control";
+import { createCanvasFrameSink } from "@diffy/client-runtime/device/frame";
+import type { DuoControlState } from "@diffy/client-runtime/device/duo-control";
 import {
   createDeviceStreamClient,
   type DeviceScreenSize,
   type DeviceStreamClient,
   type DeviceStreamStatus,
-} from "@aide/client-runtime/device/stream";
-import type { DeviceHubAccess } from "@aide/client-runtime/state/deviceHubAccess";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DevicePlatform } from "@aide/contracts/device";
+} from "@diffy/client-runtime/device/stream";
+import type { DeviceHubAccess } from "@diffy/client-runtime/state/deviceHubAccess";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { DevicePlatform } from "@diffy/contracts/device";
 import type { M } from "gt-react";
 import * as Atom from "effect/reactivity/Atom";
 

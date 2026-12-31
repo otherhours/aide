@@ -1,9 +1,9 @@
-import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH } from "@aide/contracts/assistantCitations";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
+import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH } from "@diffy/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@aide/shared/assistantCitations";
+} from "@diffy/shared/assistantCitations";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,7 +1,7 @@
 import * as NodeZlib from "node:zlib";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./diffy.ts";
 
 // A GPT disk with a fresh HFS+ volume and demo.dmg's HFS+ volume, both checked with fsck.hfsplus.
 const disk =
@@ -15,7 +15,7 @@ const disk =
   "FAOQFg/Wqz7YykYkZHQWQg4AeGd8BvD0IgA5yA5PBKjuuwD+S78K4DDY3k4Kugjk5scgR2NAj0/xD6kfexV9kT97b15pv/Sl" +
   "YssFJxaTK+el0kr5/8EJhNrZbqJBMrhuNGHIovqvB8MDgOwnqMghAABxFZQfzILIOwCC7i0AK3IIAIOgFS13kfcKiwG6twIs" +
   "7RAAHFG1VygPACooIRZDWEMtovkMW/n5CqaYaLIADUg9s2jsHK9FAIi/QYUlP7OJJlw7EACn7I4vb38kbSbaj0gsmpDnxCWL" +
-  "uYFA755ZdCHE47oKvSY2VsGJ4t8bkAFYDJIBJlpt5V/VYJuFDGeEKQTLGUIKCfOEbgTLEUZKQgFQ7KmAgAvUS8tOAAideXU5tN" +
+  "uYFA755ZdCHE47oKvSY2VsGJ4t8bkAFYDJIBJlpt5V/VYJuFDGeEKQTLGUIKCfOEbgTLEUZKQgFQ7KmAgAvUS8tOADiffyXU5tN" +
   "TACe5AORtFvC57MZJIQZPK5IXAL06nTASCG+2PsXTrpWqJMPgyXQAQjiIwR4Cy8i6VDDPj5fSPAlfIgcknWYmoiTe7IKICoB" +
   "YhGQaKGgu8X22kYUkNFb3o2TilUr9N6to5bKnBzekwlfGm8Zj4spXCyCZyeUqflOaUQZGR0fv4KyVmu4VJ6GtzqqCIu7Baj1" +
   "mIiItjdfoab2gT2e6fL4EAcvoKzBBkTy7d8bybtCzba6ERVkdDZrGRW5GAVMkPumCqTC5fEBtqoRVeSMFO+KpFp5Bdm7Rmqv" +
@@ -97,9 +97,9 @@ ${table.toString("base64")}
 test(
   "A disk image preview finds files after an empty HFS+ volume",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo", { "installer.dmg": diskImage() });
-    await aide.open();
+  async ({ diffy, app, browser, screen }) => {
+    await diffy.project("demo", { "installer.dmg": diskImage() });
+    await diffy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("installer.dmg");

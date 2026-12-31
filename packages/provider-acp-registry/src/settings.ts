@@ -1,6 +1,6 @@
-import { TrimmedString } from "@aide/contracts/baseSchemas";
-import { CustomModelSetting } from "@aide/contracts/model";
-import { makeProviderSettingsSchema } from "@aide/contracts/settings";
+import { TrimmedString } from "@diffy/contracts/baseSchemas";
+import { CustomModelSetting } from "@diffy/contracts/model";
+import { makeProviderSettingsSchema } from "@diffy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

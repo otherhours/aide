@@ -1,15 +1,15 @@
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { SecretReference } from "@aide/contracts/secretReference";
+import type { SecretReference } from "@diffy/contracts/secretReference";
 import {
   isSecretSetting,
   type ProviderSettingsFormAnnotation,
   type ProviderSettingsFormControl,
   type ProviderSettingsFormOption,
   type ProviderSettingsFormSchemaAnnotation,
-} from "@aide/contracts/settings";
-import { acceptsSecretReference } from "@aide/contracts/settingsSecretValue";
-import type { ProviderClientDefinition } from "@aide/provider-core/client";
+} from "@diffy/contracts/settings";
+import { acceptsSecretReference } from "@diffy/contracts/settingsSecretValue";
+import type { ProviderClientDefinition } from "@diffy/provider-core/client";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 import { type ArgumentRow, newArgumentRow } from "./argumentRows.ts";
@@ -134,7 +134,7 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
   ["From the ACP Registry, such as devin.", msg("From the ACP Registry, such as devin.")],
   ["Runs instead of the registry's program.", msg("Runs instead of the registry's program.")],
   ["ID of a sign-in method the agent offers.", msg("ID of a sign-in method the agent offers.")],
-  ["Leave empty and aide starts one.", msg("Leave empty and aide starts one.")],
+  ["Leave empty and diffy starts one.", msg("Leave empty and diffy starts one.")],
   ["Only if that server asks for one.", msg("Only if that server asks for one.")],
   ["Extra arguments for pi --mode rpc.", msg("Extra arguments for pi --mode rpc.")],
   ["Needs Kiro Pro or higher.", msg("Needs Kiro Pro or higher.")],

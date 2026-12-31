@@ -1,6 +1,6 @@
-import type { ClientConnectionMethod, EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentAuthInvalidError } from "@aide/contracts/environmentHttp";
-import type { RelayProtectedError } from "@aide/contracts/relay";
+import type { ClientConnectionMethod, EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { EnvironmentAuthInvalidError } from "@diffy/contracts/environmentHttp";
+import type { RelayProtectedError } from "@diffy/contracts/relay";
 import type { ManagedRelayClientError } from "../relay/managedRelay.ts";
 import { msg } from "gt-i18n";
 import { dpopFailureText, relayProtectedErrorText } from "../relay/errorPresentation.ts";
@@ -51,7 +51,7 @@ export function environmentMismatchError(input: {
   return new ConnectionBlockedError({
     reason: "configuration",
     ...translatableDetail(
-      msg`This address now runs a different aide install (${{ actual: input.actual }}, not ${{ expected: input.expected }}). Remove this connection and add it again.`,
+      msg`This address now runs a different diffy install (${{ actual: input.actual }}, not ${{ expected: input.expected }}). Remove this connection and add it again.`,
     ),
   });
 }
@@ -156,7 +156,7 @@ function relayProtectedError(error: RelayProtectedError): ConnectionAttemptError
         detail,
         i18nMessage,
         traceId,
-        // The tunnel carried the request when aide is what failed to answer.
+        // The tunnel carried the request when diffy is what failed to answer.
         hop:
           endpointFailure === "origin_unreachable" || endpointFailure === "invalid_response"
             ? "server"

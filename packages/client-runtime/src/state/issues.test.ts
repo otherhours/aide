@@ -1,11 +1,11 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@diffy/contracts/baseSchemas";
 import {
   IssueTrackerKind,
   type IssueComment,
   type IssueCommentsPage,
   type IssueListEntry,
   type IssueListResult,
-} from "@aide/contracts/issue";
+} from "@diffy/contracts/issue";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

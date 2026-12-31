@@ -1,6 +1,6 @@
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestDetailView, PullRequestRef } from "@aide/contracts/pullRequest";
+import { sourceControlClients } from "@diffy/client-runtime/source-control-clients";
+import type { EnvironmentId } from "@diffy/contracts/baseSchemas";
+import type { PullRequestDetailView, PullRequestRef } from "@diffy/contracts/pullRequest";
 import { MessageSquareIcon, Trash2Icon, XIcon } from "lucide-react";
 import { T, useGT, plural, part, select } from "gt-react";
 import { useRef, useState } from "react";

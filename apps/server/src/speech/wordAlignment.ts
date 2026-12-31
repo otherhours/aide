@@ -1,4 +1,4 @@
-import type { SpeechSynthesisWord } from "@aide/contracts/readAloud";
+import type { SpeechSynthesisWord } from "@diffy/contracts/readAloud";
 
 /** The whitespace-separated words of `text`, as UTF-16 offsets. */
 export function textWords(text: string) {

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ASSISTANT_CITATION_CONTEXT_LENGTH } from "@aide/contracts/assistantCitations";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
+import { ASSISTANT_CITATION_CONTEXT_LENGTH } from "@diffy/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@diffy/contracts/baseSchemas";
 import {
   formatAssistantCitationHref,
   parseAssistantCitationHref,
-} from "@aide/shared/assistantCitations";
+} from "@diffy/shared/assistantCitations";
 
 import {
   type AssistantTextSelector,

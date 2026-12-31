@@ -117,13 +117,13 @@ export const appImageUrlHandlerPath = (
   join: (...segments: ReadonlyArray<string>) => string,
 ): string => join(applicationsDir, "..", desktopEntryName.replace(/\.desktop$/u, ""), "open-url");
 
-// The .deb installs into "/opt/aide", so its entry names this symlink to the executable.
+// The .deb installs into "/opt/diffy", so its entry names this symlink to the executable.
 // A script here would not run from a home directory mounted noexec.
 export const executableLinkPath = (
   applicationsDir: string,
   desktopEntryName: string,
   join: (...segments: ReadonlyArray<string>) => string,
-): string => join(applicationsDir, "..", desktopEntryName.replace(/\.desktop$/u, ""), "aide");
+): string => join(applicationsDir, "..", desktopEntryName.replace(/\.desktop$/u, ""), "diffy");
 
 const shellWord = (value: string) => `'${value.replaceAll("'", `'"'"'`)}'`;
 
@@ -135,16 +135,16 @@ export function renderAppImageUrlHandler(input: {
   readonly appImagePath: string;
   readonly executablePath: string;
   readonly pid: number;
-  readonly aideHome: Option.Option<string>;
+  readonly diffyHome: Option.Option<string>;
 }): string {
   return [
     "#!/bin/sh",
-    "# Written by aide: opens links in the AppImage without mounting it again.",
+    "# Written by diffy: opens links in the AppImage without mounting it again.",
     `app=${shellWord(input.appImagePath)}`,
     `exe=${shellWord(input.executablePath)}`,
     `pid=${input.pid}`,
-    ...(Option.isSome(input.aideHome)
-      ? [`[ -n "$AIDE_HOME" ] || export AIDE_HOME=${shellWord(input.aideHome.value)}`]
+    ...(Option.isSome(input.diffyHome)
+      ? [`[ -n "$DIFFY_HOME" ] || export DIFFY_HOME=${shellWord(input.diffyHome.value)}`]
       : []),
     'if [ -O "/proc/$pid" ] && [ "$(readlink "/proc/$pid/exe")" = "$exe" ]; then',
     '  mount="/proc/$pid/root${exe%/*}"',
@@ -201,7 +201,7 @@ export class DesktopLinuxUrlHandler extends Context.Service<
   {
     readonly register: Effect.Effect<void>;
   }
->()("@aide/desktop/app/DesktopLinuxUrlHandler") {}
+>()("@diffy/desktop/app/DesktopLinuxUrlHandler") {}
 
 /** @public */
 export const make = Effect.gen(function* () {
@@ -248,7 +248,7 @@ export const make = Effect.gen(function* () {
 
   const writeDesktopEntry = Effect.gen(function* () {
     // Distribution packages that run on a shared Electron set
-    // AIDE_DESKTOP_LAUNCHER_PATH, because process.execPath is that Electron.
+    // DIFFY_DESKTOP_LAUNCHER_PATH, because process.execPath is that Electron.
     // Inside the mounted AppImage, process.execPath points at a transient
     // /tmp/.mount_* path — the handler must reach the AppImage itself.
     const launcherPath = Option.getOrUndefined(environment.desktopLauncherPath);
@@ -259,7 +259,7 @@ export const make = Effect.gen(function* () {
         appImagePath,
         executablePath: process.execPath,
         pid: process.pid,
-        aideHome: Option.map(environment.configuredAideHome, environment.path.resolve),
+        diffyHome: Option.map(environment.configuredDiffyHome, environment.path.resolve),
       });
       const currentScript = yield* fileSystem
         .readFileString(appImageHandlerPath)

@@ -1,31 +1,31 @@
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ServerProvider } from "@diffy/contracts/server";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
+} from "@diffy/provider-core/server/driver";
+import { ProviderDriverError } from "@diffy/provider-core/server/errors";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@aide/provider-core/server/lazyAdapter";
+} from "@diffy/provider-core/server/lazyAdapter";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@aide/provider-core/server/maintenanceResolver";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
-import type { ServerProviderDraft } from "@aide/provider-core/server/snapshotProbe";
+} from "@diffy/provider-core/server/maintenanceResolver";
+import { makeManagedServerProvider } from "@diffy/provider-core/server/managedProvider";
+import { expandHomePath } from "@diffy/provider-core/server/pathExpansion";
+import * as ProviderHost from "@diffy/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@diffy/provider-core/server/ProviderLatestVersions";
+import { turnScopedSelectionTransition } from "@diffy/provider-core/server/selectionTransition";
+import type { ServerProviderDraft } from "@diffy/provider-core/server/snapshotProbe";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
-import { AgentScope } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@diffy/provider-core/server/snapshotSettings";
+import { AgentScope } from "@diffy/shared/AgentScope";
+import * as HostProcess from "@diffy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Equal from "effect/Equal";

@@ -1,11 +1,11 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef } from "@diffy/client-runtime/environment";
 import {
   beginAttachmentAddition,
   endAttachmentAddition,
-} from "@aide/client-runtime/state/attachments";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { collectComposerContextReferences } from "@aide/shared/composerContextReferences";
-import { encodeSpeechWav } from "@aide/shared/speech";
+} from "@diffy/client-runtime/state/attachments";
+import { EnvironmentId, ThreadId } from "@diffy/contracts/baseSchemas";
+import { collectComposerContextReferences } from "@diffy/shared/composerContextReferences";
+import { encodeSpeechWav } from "@diffy/shared/speech";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 
 import {
@@ -15,7 +15,7 @@ import {
   useComposerDraftStore,
 } from "../../composerDraftStore";
 import { fileContextReference, imageContextReference } from "../../lib/composerContextRecords";
-import { ensureInlineContextReferences } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { ensureInlineContextReferences } from "@diffy/client-runtime/composer-editor/inline-context-references";
 import { insertAttachmentReferencesForDraft } from "./composerAttachmentReferences";
 import { attachStoredVoiceRecording } from "./attachStoredVoiceRecording";
 

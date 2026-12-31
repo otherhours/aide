@@ -1,6 +1,6 @@
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { scopeProjectRef } from "@diffy/client-runtime/environment";
+import { ProjectId } from "@diffy/contracts/baseSchemas";
+import { WS_METHODS } from "@diffy/contracts/rpc";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import { expect, it, vi } from "vite-plus/test";

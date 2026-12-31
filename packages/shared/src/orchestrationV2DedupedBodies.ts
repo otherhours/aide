@@ -1,11 +1,11 @@
-import type { CheckpointId, MessageId, NodeId } from "@aide/contracts/baseSchemas";
+import type { CheckpointId, MessageId, NodeId } from "@diffy/contracts/baseSchemas";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2Subagent,
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@diffy/contracts/orchestrationV2";
 
 /**
  * For clients that opt in, the server blanks a turn item's body that its record already carries

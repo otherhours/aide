@@ -1,5 +1,5 @@
 {
-  "name": "@aide/source-control-github",
+  "name": "@diffy/source-control-github",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,16 +10,16 @@
     "generate": "graphqlgen"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
+    "@diffy/contracts": "workspace:*",
+    "@diffy/provider-core": "workspace:*",
+    "@diffy/shared": "workspace:*",
+    "@diffy/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
     "effect": "catalog:",
     "yaml": "catalog:"
   },
   "devDependencies": {
-    "@aide/source-control-testing": "workspace:*",
+    "@diffy/source-control-testing": "workspace:*",
     "@effect/graphql-generator": "catalog:",
     "@effect/vitest": "catalog:",
     "@types/node": "catalog:",
