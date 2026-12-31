@@ -1,0 +1,13 @@
+# Time-bounded vulnerability ignores for ./pnpm-lock.yaml.
+# Auto-loaded by osv-scanner only for lockfiles in the repository root.
+# Re-evaluate before effectiveUntil or when apps/docs dependencies upgrade.
+
+[[IgnoredVulns]]
+id = "CVE-2026-145164"
+effectiveUntil = 2027-03-31
+reason = "Docs-build-only via apps/docs -> blume@2.3.2 (domutils 2.8.0 via epub-gen-memory@1.1.2, 3.2.2 via node-html-parser and svgo). getFeed() is not reached on untrusted feeds, and no 2.x/3.x backport exists."
+
+[[IgnoredVulns]]
+id = "CVE-2026-145165"
+effectiveUntil = 2027-03-31
+reason = "Docs-build-only via apps/docs -> blume@2.3.2 (domutils 2.8.0 via epub-gen-memory@1.1.2, 3.2.2 via node-html-parser and svgo). removeSubsets() runs only during trusted first-party docs builds, and no 2.x/3.x backport exists."

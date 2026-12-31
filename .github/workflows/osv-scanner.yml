@@ -9,6 +9,7 @@ on:
       - native/resource-monitor/Cargo.lock
       - native/kde-snap-shot/Cargo.lock
       - native/hyprland-snap-shot/Cargo.lock
+      - osv-scanner.toml
       - .github/workflows/osv-scanner.yml
   schedule:
     - cron: "0 9 * * 1"
