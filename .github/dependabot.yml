@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      js-dependencies:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "cargo"
+    directories:
+      - "/native/resource-monitor"
+      - "/native/kde-snap-shot"
+      - "/native/hyprland-snap-shot"
+    schedule:
+      interval: "weekly"
+    groups:
+      rust-dependencies:
+        update-types: ["minor", "patch"]
