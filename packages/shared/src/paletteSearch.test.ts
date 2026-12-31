@@ -231,9 +231,9 @@ describe("scoreThreadSearch", () => {
           branch: "aide/diagnose-connect",
           projectTitle: "aide",
         }),
-        thread("remote relay Tunnel Lifecycle Review", { projectTitle: "aide" }),
+        thread("aide Connect Tunnel Lifecycle Review", { projectTitle: "aide" }),
       ])[0],
-    ).toBe("remote relay Tunnel Lifecycle Review");
+    ).toBe("aide Connect Tunnel Lifecycle Review");
     expect(
       rankTitles("aide", [
         thread("Fix sidebar lag", { ...busy, projectTitle: "aide", branch: "aide/sidebar" }),
@@ -265,8 +265,8 @@ describe("scoreThreadSearch", () => {
       [],
     );
     // Words with digits still forgive one.
-    expect(rankTitles("t3coed", [thread("aide perf audit"), thread("Other")])).toEqual([
-      "aide perf audit",
+    expect(rankTitles("aied2", [thread("aide2 perf audit"), thread("Other")])).toEqual([
+      "aide2 perf audit",
     ]);
     expect(rankTitles("oath2", [thread("Fix oauth2 redirect")])).toEqual(["Fix oauth2 redirect"]);
     // A typo beats a mid-word accident: "ilde" is "idle", not the middle of "Builder".

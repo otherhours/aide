@@ -47,10 +47,7 @@ import {
   makeAcpReplayCompletenessAssertion,
   makeAcpReplayRuntime,
 } from "./AcpAdapter.testkit.ts";
-import {
-  makeProviderReplayGate,
-  type ProviderReplayGate,
-} from "@aide/provider-testing/replayGate";
+import { makeProviderReplayGate, type ProviderReplayGate } from "@aide/provider-testing/replayGate";
 import { readProviderReplayTranscript } from "@aide/provider-testing/replayTranscript";
 import { KiroSettings } from "@aide/provider-kiro/settings";
 import {
@@ -1069,7 +1066,7 @@ describe("KiroAdapter MCP tools", () => {
             const completed = items.at(-1);
             assert.deepEqual(
               items.map((item) => item.toolName),
-              items.map(() => "aide-code.html_render"),
+              items.map(() => "aide.html_render"),
             );
             assert.equal(completed?.status, "completed");
             assert.deepEqual(completed?.input, args);

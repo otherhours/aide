@@ -343,7 +343,9 @@ describe("CodexAdapter runtime policy", () => {
       assert.deepEqual((yield* build("approval-required")).sandboxPolicy, { type: "readOnly" });
       assert.deepEqual((yield* build("full-access")).sandboxPolicy, { type: "dangerFullAccess" });
       // The folder list reaches the model without aide's MCP tools.
-      assert.deepEqual(Object.keys(autoAcceptEdits.additionalContext ?? {}), ["aide_code_workspace"]);
+      assert.deepEqual(Object.keys(autoAcceptEdits.additionalContext ?? {}), [
+        "aide_code_workspace",
+      ]);
       assert.include(
         autoAcceptEdits.additionalContext?.["aide_code_workspace"]?.value,
         "- api (Git repository): /work/api",
@@ -667,7 +669,8 @@ const CODEX_TEST_RUNTIME_POLICY = ProviderAdapter.ProviderAdapterRuntimePolicy.m
 });
 const AIDE_THREAD_ENV_KEY = "shell_environment_policy.set.AIDE_THREAD_ID";
 const threadEnvOf = (params: unknown) =>
-  Predicate.hasProperty(params, "config") && Predicate.hasProperty(params.config, AIDE_THREAD_ENV_KEY)
+  Predicate.hasProperty(params, "config") &&
+  Predicate.hasProperty(params.config, AIDE_THREAD_ENV_KEY)
     ? params.config[AIDE_THREAD_ENV_KEY]
     : undefined;
 
@@ -2189,7 +2192,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       });
       assert.isUndefined(config.mcp_servers);
       assert.deepEqual(config.skills, { config: [{ name: "grill-me", enabled: false }] });
-      assert.deepEqual(config["mcp_servers.aide-code"], {
+      assert.deepEqual(config["mcp_servers.aide"], {
         url: "http://127.0.0.1:43123/mcp",
         tool_timeout_sec: 3_900,
         http_headers: { Authorization: "Bearer secret-codex-token" },

@@ -1,11 +1,5 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import {
-  EnvironmentId,
-  GitRefName,
-  ProjectId,
-  RunId,
-  ThreadId,
-} from "@aide/contracts/baseSchemas";
+import { EnvironmentId, GitRefName, ProjectId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
 import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
 import type { OrchestrationV2ServerCommand as OrchestrationCommand } from "@aide/contracts/orchestrationV2";
 import { ProviderInstanceId } from "@aide/contracts/providerInstance";
@@ -2214,7 +2208,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
             "0\t0\trun (mode 100644 => 100755)",
             "0\t0\told => new",
             "-\t-\tlogo (binary)",
-            "12\aide\told.csv => new.csv (not in the patch)",
+            "12\t3\told.csv => new.csv (not in the patch)",
             "7\t5\thuge.json (not in the patch)",
           ].join("\n"),
           truncated: true,

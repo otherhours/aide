@@ -2249,7 +2249,7 @@ describe("AcpAdapter", () => {
           (i) =>
             i.threadId === task?.childThreadId &&
             i.type === "dynamic_tool" &&
-            i.toolName === "aide-code.task_status",
+            i.toolName === "aide.task_status",
         ),
       );
       for (const tid of [acp.threadId, task?.childThreadId]) {
@@ -2869,8 +2869,8 @@ describe("AcpAdapter", () => {
                     type: "search",
                     query: "aide code",
                     sources: [
-                      { type: "url", url: "https://github.com/otherhours/aide" },
-                      { type: "url", url: "https://github.com/otherhours/aide" },
+                      { type: "url", url: "https://aide.invalid" },
+                      { type: "url", url: "https://aide.invalid" },
                       { type: "url", url: "https://github.com/otherhours/aide" },
                     ],
                   },
@@ -3048,7 +3048,7 @@ describe("AcpAdapter", () => {
           "completed",
           "Web search: aide code",
           ["aide code"],
-          [{ url: "https://github.com/otherhours/aide" }, { url: "https://github.com/otherhours/aide" }],
+          [{ url: "https://aide.invalid" }, { url: "https://github.com/otherhours/aide" }],
         ],
         [
           "antigravity-web-search",

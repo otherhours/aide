@@ -272,7 +272,7 @@ describe("DesktopLifecycle", () => {
         Effect.provideService(HostProcess.Arguments, [
           "/opt/aide/aide",
           "--no-sandbox",
-          "AideCODE://pair?token=spent",
+          "AIDE://pair?token=spent",
           "aide://new?prompt=hello",
         ]),
       );

@@ -1,16 +1,4 @@
 {
-  "aba00bc39c08e837": [
-    "Ya añadido en ",
-    [
-      "environments"
-    ]
-  ],
-  "6b938dd7b55e7e27": [
-    "No disponible en ",
-    [
-      "environments"
-    ]
-  ],
   "a412efdadf33bfca": "Este modelo admite audio. Puedes activar el audio original en los ajustes de voz.",
   "86e2b95d33827ca8": "Ajustes de voz",
   "fb3692e31c480e22": "Grabar audio",
@@ -668,13 +656,6 @@
   "77ce0bd6f40f4c08": "Ponle un nombre sin espacios.",
   "ea8581ebb8f9741b": "Este nombre ya se usa arriba.",
   "053e2daa6d09b84c": "Escribe un valor o quítalo.",
-  "d0ac7748c5bef346": [
-    "Escribe ",
-    [
-      "reference"
-    ],
-    " para leer un valor de las variables del entorno en lugar de guardarlo aquí."
-  ],
   "ecc6d3027eee509d": "Normal",
   "4d4fa2e9cff279f9": [
     [
@@ -1024,65 +1005,7 @@
     ],
     "."
   ],
-  "6e0ac92f285866e9": [
-    "No disponible en este servidor: ",
-    [
-      "hint"
-    ]
-  ],
-  "a033a865a7861bfe": [
-    "Autenticado como ",
-    [
-      "account"
-    ],
-    " · ",
-    [
-      "detail"
-    ]
-  ],
-  "c0012a8eed24d513": [
-    "Autenticado como ",
-    [
-      "account"
-    ]
-  ],
-  "2dd1b3ac133792fd": [
-    "Autenticado · ",
-    [
-      "detail"
-    ]
-  ],
   "ba513bd51a61d626": "Autenticado",
-  "c00323370f90cbca": [
-    "Disponible. ",
-    [
-      "hint"
-    ]
-  ],
-  "42ea98e35c9634c1": [
-    "Todos los hosts de ",
-    [
-      "provider"
-    ],
-    " están desactivados."
-  ],
-  "b614bcadc63db44f": [
-    "No autenticado en este servidor. Inicia sesión con la herramienta ",
-    [
-      "tool"
-    ],
-    " en el host del servidor o guarda un token aquí."
-  ],
-  "98ab3de98919a4ea": [
-    "No se pudo verificar ",
-    [
-      "provider"
-    ],
-    ". ",
-    [
-      "detail"
-    ]
-  ],
   "449bdf8b5897d197": [
     [
       "count",
@@ -5810,43 +5733,7 @@
   "b069ded57ef01684": "Revisar los textos de bienvenida",
   "01f591cca48d38b4": "Actualizar el editor a la nueva API",
   "10205cfa484b5416": "Averiguar por qué la barra lateral salta al cambiar el tamaño de la ventana en vista dividida",
-  "2cc08647bf57a097": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " entorno"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " entornos"
-        ]
-      }
-    ]
-  ],
-  "68df1c5eb917d58a": "These are in the agents' own configs, which aide never changes.",
-  "be76cdbc306079a9": [
-    "La pasarela MCP está desactivada en: ",
-    [
-      "environments"
-    ],
-    ". Los inicios de sesión no se usan allí."
-  ],
-  "8deba54eb5e045d1": "No se pudieron leer las configuraciones de tus agentes",
-  "01d3bf21b276a7dc": "No se pudieron comprobar tus servidores MCP",
   "8453e6eb2289fe26": "Agents in aide will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
-  "fa08b2e229482baf": [
-    "Se mantiene en: ",
-    [
-      "environments"
-    ]
-  ],
   "1a1e0823b4c8f102": "aide signs out unless another configuration uses this sign-in.",
   "cbf47c59b0ae22c4": "Sesión iniciada",
   "a41f942a5d5544d7": "Requiere inicio de sesión",
@@ -6345,9 +6232,6 @@
   "41fc7348cf720a15": "Reconectando...",
   "3f7a4f552eb9ee75": "Conectado",
   "3cfa4620b84de811": "Cliente no compatible",
-  "cecfa113874fcc15": "Disponible · Relay en línea",
-  "239a8083dfb963d2": "No está en este dispositivo",
-  "f2435b5aff67d882": "El relay está sin conexión.",
   "783fe8721ae775b4": [
     "Falló la conexión. Motivo: ",
     [
@@ -6825,47 +6709,14 @@
     " GB."
   ],
   "b4761d662bed1fc9": "No se puede bifurcar desde la última respuesta.",
+  "af466d18268b6280": [
+    "The connection dropped, so this command may have run: ",
+    [
+      "command"
+    ]
+  ],
   "7564214c6289dd10": "Could not reach that environment through remote relay with this account.",
-  "2cab5cc58b8bf952": "No se han comprobado las versiones de las herramientas del dispositivo.",
   "faf9a54c3da0cfa0": "Device hub",
-  "dd60f32ec278b01d": "Herramientas del agente",
-  "59d37f458cb2ba37": "ninguna",
-  "6953d289ea04ff15": [
-    [
-      "name"
-    ],
-    ": instalada ",
-    [
-      "installed"
-    ],
-    "; requerida ",
-    [
-      "required"
-    ],
-    "; en ejecución ",
-    [
-      "running"
-    ],
-    "."
-  ],
-  "ad0ab5d36745a22b": [
-    [
-      "name"
-    ],
-    ": instalada ",
-    [
-      "installed"
-    ],
-    "; requerida ",
-    [
-      "required"
-    ],
-    "."
-  ],
-  "805d4132c9755233": "No se han comprobado las versiones. Vuelve a conectar el host y comprueba las versiones.",
-  "ee8f10f9673d9aa2": "Actualización pendiente. Las herramientas requeridas se instalarán automáticamente la próxima vez que se usen. El host necesita acceso a la red; no se usa una instalación anterior como alternativa.",
-  "97ecf466ac79272d": "Las herramientas requeridas se instalan automáticamente cuando hacen falta. Comprobar las versiones no instala ni inicia nada.",
-  "ea454836d11e36ba": "This environment's aide server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "No hay ningún firmante DPoP disponible para autorizar la solicitud al entorno.",
   "1cc3606699b32265": "No se pudo crear la prueba de autorización de la solicitud al entorno.",
   "80f2e896f90df81a": "El entorno no está conectado.",
@@ -6876,7 +6727,6 @@
       "detail"
     ]
   ],
-  "e284e166130fb6fb": "Elige al menos un entorno.",
   "b99d23b1147d1483": "No hay ningún servicio de autorización del relay disponible para la solicitud al entorno.",
   "4e2c7d3a46bfc1a4": "No se pudo autorizar la solicitud al entorno.",
   "a38602a0ece3f34d": "El entorno rechazó la autorización de sesión renovada.",
@@ -7044,132 +6894,16 @@
     ],
     " no está disponible en este momento."
   ],
-  "bc98e8d56c68de29": "¿Hacer commit y push a la rama predeterminada?",
-  "7421576012c25066": [
-    "Esta acción hará commit y push de los cambios en \"",
-    [
-      "branch"
-    ],
-    "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-  ],
   "cf48122cc0de72b7": [
     "Commit y push a ",
     [
       "branch"
     ]
   ],
-  "c6a62a801b7b9054": "¿Hacer push a la rama predeterminada?",
-  "01717a8c21b9b8f8": [
-    "Esta acción hará push de los commits locales en \"",
-    [
-      "branch"
-    ],
-    "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-  ],
   "3e12875cfcd4c782": [
     "Push a ",
     [
       "branch"
-    ]
-  ],
-  "f4f6ceda3c10578f": [
-    "¿Hacer commit, push y crear ",
-    [
-      "shortLabel"
-    ],
-    " desde la rama predeterminada?"
-  ],
-  "4680723b6d1db669": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Esta acción hará commit, push y creará una solicitud de cambios en \"",
-          [
-            "branch"
-          ],
-          "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-        ],
-        "mr": [
-          "Esta acción hará commit, push y creará una MR en \"",
-          [
-            "branch"
-          ],
-          "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-        ],
-        "other": [
-          "Esta acción hará commit, push y creará ",
-          [
-            "changeRequest"
-          ],
-          " en \"",
-          [
-            "branch"
-          ],
-          "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-        ],
-        "pr": [
-          "Esta acción hará commit, push y creará una PR en \"",
-          [
-            "branch"
-          ],
-          "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-        ]
-      }
-    ]
-  ],
-  "736e4e2ee18a6b47": [
-    "Commit, push y crear ",
-    [
-      "shortLabel"
-    ]
-  ],
-  "5fa8f1eec56e4cc5": [
-    "¿Hacer push y crear ",
-    [
-      "shortLabel"
-    ],
-    " desde la rama predeterminada?"
-  ],
-  "6d3dd673a2fcb218": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Esta acción hará push de los commits locales y creará una solicitud de cambios en \"",
-          [
-            "branch"
-          ],
-          "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-        ],
-        "mr": [
-          "Esta acción hará push de los commits locales y creará una MR en \"",
-          [
-            "branch"
-          ],
-          "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-        ],
-        "other": [
-          "Esta acción hará push de los commits locales y creará ",
-          [
-            "changeRequest"
-          ],
-          " en \"",
-          [
-            "branch"
-          ],
-          "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-        ],
-        "pr": [
-          "Esta acción hará push de los commits locales y creará una PR en \"",
-          [
-            "branch"
-          ],
-          "\". Puedes continuar en esta rama o crear una rama de funcionalidad y ejecutar allí la misma acción."
-        ]
-      }
     ]
   ],
   "12ebc88b678d7a97": "Todavía no se pueden explorar las issues de este host.",
@@ -7775,12 +7509,6 @@
   ],
   "4b4347a583a51a97": "Te necesita",
   "2b33fbdee40824e8": "Te necesita",
-  "94d9357656f20c22": [
-    "Esperándote · ",
-    [
-      "tasks"
-    ]
-  ],
   "d0a56145cb89b208": "Esperando a un subagente",
   "b20c254fc4f4c948": "Ejecutando un subagente",
   "70e182db5b885c48": "Esperando a un comando",
@@ -7856,13 +7584,6 @@
   ],
   "4f6f8b15315d1da7": "Se produjo un error.",
   "24d9cbd49d4a3685": "La conexión se cortó antes de que esto terminara.",
-  "99176868269d7231": "Más",
-  "768276567a03861e": "Resolver",
-  "9d8419ae066f8832": "Reordenar",
-  "a0e3354bdf2fe7d5": "Fijar",
-  "08a29ac62ed7b44d": "Desfijar",
-  "912fa18b4e5bb780": "Quitar de resueltos",
-  "1fd83569bffef27c": "Cancelar posposición",
   "0311ad49db915a1c": "Repositorios",
   "ffb70d35dc17a8fa": "Elegir repositorios",
   "3b547051bce84063": "Sin repositorios",
@@ -8190,20 +7911,6 @@
   ],
   "c0c720add533e30c": "Actualizando…",
   "503092fc40f40583": "Faltan archivos en su instalación.",
-  "8f1d27e2eb919df2": [
-    "Actualizando ",
-    [
-      "environment"
-    ],
-    "…"
-  ],
-  "08450a53b35a1bec": [
-    "Actualizando ",
-    [
-      "count"
-    ],
-    " entornos…"
-  ],
   "e47bff1f4fec4e62": [
     "La operación de control de versiones '",
     [
@@ -8278,27 +7985,8 @@
   ],
   "db330a304b3c7a17": "Sin conexión",
   "c8b24d4dfd6623cf": "No conectado. Puede que el último guardado haya llegado.",
-  "846d77f0e8c8d837": "Los datos no cambian hasta que todos los entornos elegidos los tengan. Edítalos después.",
-  "c68c3eb6b02115cb": "Puede que el último guardado haya llegado a un entorno que no está conectado. Desmárcalo para cambiar los datos.",
-  "76533165ad41b82e": [
-    "Aún no se puede guardar en: ",
-    [
-      "environments"
-    ]
-  ],
-  "5bd53cc3c8ecec50": "Cargando entornos",
-  "06a6837ef2355d03": "Comprobando los entornos guardados en este dispositivo.",
-  "476fd625ccf17b09": "No hay entornos conectados",
-  "e5739bec88e46560": "Añade un entorno para cargar proyectos e iniciar sesiones de código.",
   "b0a2aea74890dbd9": "Entorno no disponible",
-  "a1b1ad7638c27b05": "El entorno guardado está sin conexión. Revisa la URL o inicia el entorno y vuelve a intentarlo.",
-  "4232ec1946495fe2": "Cargando hilos",
   "45309e4e87cd56db": "Conectando con el entorno",
-  "552e6bb504844616": "Cargando proyectos e hilos del entorno guardado.",
-  "78ae0b1006dcefe8": "No se encontraron proyectos",
-  "f5fc4bc69775b43d": "El entorno conectado no informó de ningún proyecto.",
-  "2451a27fb2dd15e8": "Aún no hay hilos",
-  "7c2012f984145017": "Crea una tarea para iniciar un nuevo entorno de código en uno de tus proyectos conectados.",
   "693b52d94887fcc3": "La entrada de voz necesita acceso al micrófono. Permite el acceso en los ajustes del navegador o del sistema y vuelve a intentarlo.",
   "32797e6594b78e39": "La transcripción de voz aún está terminando. Vuelve a intentarlo en breve.",
   "e0296e22375fb2af": "La transcripción de voz no está disponible para este idioma.",
@@ -11939,9 +11627,6 @@
   "1c7a3992dd8e38af": "Copiar archivos ignorados",
   "7d4bb884e519b298": "Los archivos se copian cuando termina la clonación. Las carpetas que git ignora por completo, como node_modules, se omiten.",
   "10da7d087cc8511f": "Cerrar",
-  "1019f7f4e0084b01": "¿Descartar los cambios?",
-  "93ba9bd4e6aea7c1": "Se perderán los cambios sin guardar.",
-  "30276660969a337e": "Seguir editando",
   "68c3fc91482c027e": "Cerrar (Esc)",
   "cfbdf75fdb0c8102": "Frontend personalizado",
   "3fe91fa543770231": "Configurar…",
@@ -12273,6 +11958,9 @@
   "04c97ae61f290b83": "Los chats laterales empiezan después del primer mensaje.",
   "48b6684ebd5e0190": "Disponible cuando el worktree del hilo esté configurado.",
   "f8abce94738017ae": "No se pudo compactar el contexto.",
+  "c7833cf9956f8ca1": "Running…",
+  "705f8370441f21fa": "The command ran, but its output was not sent.",
+  "de5dd95927ea9cdb": "Send again",
   "b5c3bd0f05b3cde3": "El chat no está listo para aceptar entradas ahora mismo.",
   "a4207f6bc2774754": [
     [
@@ -16760,15 +16448,6 @@
     ],
     " is installed once you add it."
   ],
-  "50a7509fbd1ffd51": "¿Cerrar mientras se añade?",
-  "aa2eaad62af67d7b": "Se añadirá igualmente cuando termine.",
-  "d6e51caf0bf1df54": "Guardado",
-  "964bf1f1730cb384": [
-    [
-      "provider"
-    ],
-    " no está instalado"
-  ],
   "32fc030f2962f0cf": "Conéctate a este servidor para comprobar las versiones.",
   "14cba9a2080ebbc9": "Este servidor no permite consultas al registro. Actualízalo antes de cambiar de canal.",
   "5d381e48fec89417": "No se pudo comprobar el registro npm de este entorno. Revisa la conexión y los ajustes del registro.",
@@ -16822,21 +16501,6 @@
       "environments"
     ]
   ],
-  "7dd7ebedf9658ef7": "Conectado en este dispositivo",
-  "1825aab22014131b": [
-    "Conectado por ",
-    [
-      "route"
-    ]
-  ],
-  "936b3b33d7e0c544": [
-    "Sin conexión · reintento en ",
-    [
-      "seconds"
-    ],
-    " s"
-  ],
-  "9f8126f4ba0d14c7": "Sin usar",
   "aaef714545c093db": "Inicializando el repositorio",
   "19002185afc9bed1": "Publicando el repositorio",
   "a77f3a8c8a54e566": "Preparando el hilo de la pull request",
@@ -17203,6 +16867,8 @@
   ],
   "4735b9b3b4d00deb": "Respondiendo a",
   "10f20fe7ed18a8e2": "Cancelar respuesta",
+  "c5fd725d273051b1": "Shell command",
+  "7fbcf6f10a21e8c8": "Sending runs it in this thread's folder and shares the output with the agent.",
   "c2ed9fa66ed5d5c6": [
     "No se pudo obtener la ruta de \"",
     [
@@ -17556,6 +17222,7 @@
   "786e36352b17e2bf": "Anterior",
   "1c536540feb64924": "Actualizar mensaje en cola",
   "1649ccefd902d891": "Compactar y enviar",
+  "a1bf6d612ebc74ab": "Run command",
   "cafb1572aed1f86a": "Poner mensaje en cola",
   "5021defe00a6ff4a": "Redirigir con el mensaje",
   "e192542627d83ad6": "Enviar mensaje",
@@ -18168,7 +17835,7 @@
   "7680872380257a67": "Ajustar líneas",
   "7e1af7e45a4afe12": "Copiar código",
   "66b65f235fdd01aa": "Acciones del bloque de código",
-  "c68470373c7ae380": "Ejecutar en la terminal",
+  "7d3c708ca05ffb17": "Run and send output",
   "f8c4463601e2eb2e": "Detalles",
   "5a3d31f639231275": "Ruta completa",
   "a8d56811af708de0": "Copiar ruta relativa",
@@ -19945,26 +19612,9 @@
     ]
   ],
   "82bae19370780d87": "Volver a comprobar",
-  "cac3341dbb652e58": "Add",
-  "d75da1327d7c4b27": "Añadir la copia propia de los agentes",
-  "0019e97b2f3494a0": "Activar",
-  "d9490cd0395a943f": "Desactivar",
-  "be53fcb88a74fd09": "Editar",
   "505a2a9deaa8fa0e": "Cerrar sesión",
-  "b270daa51cf1d73d": [
-    "Quitar de ",
-    [
-      "environment"
-    ]
-  ],
   "795f6b613f378165": "Quitar",
   "e5898d81e5421df5": "Este servidor MCP ya no existe.",
-  "c372405c9b02c6d2": [
-    "Se quita de: ",
-    [
-      "environments"
-    ]
-  ],
   "247d2ab5c7549c71": "Agents stop getting it from aide.",
   "0ee67c40e79362f8": "Falta la carpeta de trabajo",
   "32cfc1bf9dd250a7": "Cambiar la carpeta del proyecto",
@@ -20848,7 +20498,6 @@
     "\"."
   ],
   "0a58171324dc365f": "No se pudo abrir la vista previa",
-  "d20f79d41609a48e": "Bloque de código del chat",
   "31b60d3150b19482": "Esta pregunta no admite adjuntos.",
   "ae7c801438d57a3c": [
     "'",
@@ -23081,9 +22730,6 @@
   ],
   "8997cba2abc2b94f": "Solo las apps que apruebes pueden usarla. Puedes desactivarla en Ajustes.",
   "e0ba31a8b02bd1a8": "Activar",
-  "10213058d2bbcf19": "Copiar URL de MCP",
-  "6f84ddbca3a40eed": "Copiar diagnóstico",
-  "c58aa238eb28e2e4": "Quitar de este dispositivo",
   "caff9e960d27a0aa": [
     "Administrado por ",
     [
@@ -23299,46 +22945,6 @@
   "4591b4cd227d043e": "Instalado · a continuación",
   "0275eb1124b6ad4a": "A continuación",
   "8eacea665a81477b": "Sin configurar",
-  "6d57d44e56da252c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " requiere atención"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " requieren atención"
-        ]
-      }
-    ]
-  ],
-  "c48010c7d9c100a0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " requiere inicio de sesión"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " requieren inicio de sesión"
-        ]
-      }
-    ]
-  ],
   "2fd5c6bab62300f4": "Actualizar",
   "c1e424b1544bf550": "Detalles",
   "5104a3fd52b9baa2": [
@@ -27220,6 +26826,9 @@
   "1c8dbd99150e8f2e": "Restablecer el ancho de la vista previa HTML al valor predeterminado",
   "42f01328ce4aba60": "Ancho de la vista previa HTML",
   "c940675f5257fa3a": "Igual que el chat (predeterminado)",
+  "58b7b16215c6e911": "Show the thread details card in threads where you haven't toggled it. The header button still toggles it in any thread.",
+  "dab9aea4c2b8b0af": "Reset show thread details to default",
+  "6599b1e09cad2bc5": "Show thread details by default",
   "00364d9cedf7c909": "Muestra el esfuerzo de razonamiento en el cuadro de mensaje por su nombre, como Alto, o con barras.",
   "8945d4f46f6f548f": "Restablecer la visualización del esfuerzo al valor predeterminado",
   "ed11c79aa6b8865d": "Visualización del esfuerzo",
@@ -27231,6 +26840,8 @@
   "433177f68d0a7245": "popout emergente separar flotante independiente hilo ventana",
   "3316bb0d8b606d50": "contraer ocultar subagente revisión pull request seguimiento estado respuestas chat",
   "742e09370bcf1022": "Renderizar matemáticas",
+  "10b816c8da726f85": "Show Cite, Ask in side chat, and Read from here when you select text in an agent's reply. When off, they stay hidden: the Cite shortcut still works, and Tab shows them for a selection in a reply.",
+  "b2fda02e0dbdd3a9": "Reset selection actions to default",
   "d63c0bde4186681f": "Define la rapidez con la que se abren y cierran los paneles.",
   "a7bf434e6b31c8fd": "Duración de la animación de los paneles",
   "2d88cd7fbd517a40": "Restablecer las animaciones de paneles al valor predeterminado",
@@ -27990,7 +27601,6 @@
     ],
     " en OpenAI."
   ],
-  "72bff84855a3fcba": "Disconnect aide in ChatGPT's settings too.",
   "505101204c4bea25": "En OpenAI, inicia sesión con la cuenta que elijas aquí.",
   "ed66a38561f3551f": "Mostrar u ocultar el correo de la cuenta",
   "b7dfcbdfda54b4e4": "Clic para mostrar el correo",
@@ -29051,10 +28661,6 @@
   "34592a8c83a457e2": "En espera",
   "ac1779e153e2402e": "Sin usar",
   "40f2237f3d34185f": "Inicio de sesión rechazado",
-  "9f7959b0f74fd04c": "Listo",
-  "57a22d22bafcb893": "Sin respuesta",
-  "58781dc210c29b9b": "Fijar",
-  "3627518da68c5083": "Desfijar",
   "6cf4ef73b9286a55": [
     [
       "count",
@@ -30960,12 +30566,6 @@
     ],
     ", pero no cambiar sus ajustes."
   ],
-  "fe670bac1732e300": [
-    "Esta sesión puede ver los proveedores, pero no cambiar sus ajustes en: ",
-    [
-      "environments"
-    ]
-  ],
   "caba0d2991f8a230": "Avanzado",
   "f3198ade4e95d5ae": "Este intervalo se configura aquí y después la política compartida de actividad en segundo plano decide si las comprobaciones del proveedor pueden ejecutarse cuando vence el temporizador. Los intervalos personalizados aparecen como Avanzado en los ajustes de Mantenimiento.",
   "77332cc497e36943": "Actualiza en segundo plano el estado, las versiones y los modelos de los proveedores. Pon 0 para desactivarlo.",
@@ -31927,7 +31527,6 @@
   "a64cd4ce499fb678": "Activado",
   "a8fad08ceff4e04f": "Las tareas desactivadas siguen guardadas, pero no se ejecutan.",
   "baae238d32303934": "Sin definir",
-  "e3e4e4e98806b070": "Introduce un valor.",
   "7b421fa00833aeca": "Introduce un nombre.",
   "879040429e36136f": [
     "aide uses the name ",
@@ -32256,6 +31855,7 @@
   "ce4c1599719b5fd0": "Ajuste de línea",
   "50ae4184e50fc9f0": "Contexto del cuadro de mensaje",
   "5b0e2687bc15a535": "Filas de hilos de la barra lateral",
+  "9b6cf113432ce154": "Show thread details",
   "7ab7e47220db2448": "Estado predeterminado de los archivos del diff",
   "705185649eb930eb": "Cambios de espacios en blanco en el diff",
   "086390aaf8ac8864": "Mostrar skills en el menú de barra",
@@ -32384,6 +31984,7 @@
   "f1cf825eb937c677": "Dónde se abre un archivo al hacer clic en él en el chat. El cuadro de diálogo deja el panel lateral como está.",
   "39e88767c80a4321": "Restablecer dónde se abren los enlaces de archivos al valor predeterminado",
   "50abca311e4884c6": "Cuadro de diálogo",
+  "c3f2b2c1de8d49a8": "Editor",
   "67ade6d93560c517": "Lector de pantalla",
   "f81a46ae2bdf1781": "Oculta los comandos, ediciones y búsquedas que ejecutan los agentes. Ocultar las correctas mantiene los fallos. Zen solo muestra las respuestas finales. Las aprobaciones, preguntas y errores siempre se muestran.",
   "d9507e2ba61f5d8a": "Restablecer las llamadas a herramientas en el chat al valor predeterminado",
@@ -32480,6 +32081,7 @@
   "e79128045796685d": "Panel lateral",
   "d81dc62319ba223e": "Vista principal",
   "fd95adc37a0f38d4": "Cuadro de diálogo",
+  "ab9e6624e953a84b": "Editor",
   "54139af0114a2729": "Rojo y verde (predeterminado)",
   "8d4a851d370639e4": "Azul y naranja",
   "b1d7c1ea891b7db5": "Expandidos",
@@ -33235,8 +32837,6 @@
   "d15cc7522e8d9637": "Gestionar en GitHub",
   "70a1cf200c5e035f": "No autenticado",
   "4a9aafccd5a90045": "Estado desconocido",
-  "8c90379238e33099": "Disponible · Comprobando el estado del relay...",
-  "55d3e5896e6959d2": "Disponible · Estado del relay desconocido",
   "00d2c8feec6306fc": [
     "Alternar detalles de ",
     [
@@ -33337,7 +32937,6 @@
       "host"
     ]
   ],
-  "cb1afbe8d2d7f549": "Guardado",
   "e35363e1e444e3b5": [
     "No hay token guardado; el servidor usa ",
     [
@@ -34492,8 +34091,6 @@
   "1ed037385c0ab77b": "Servidores de este proyecto",
   "c05d6d0dace18dc4": "Solo los agentes que trabajan en este proyecto los reciben.",
   "a9a28873cfcc18bd": "Estos servidores se aplican a todo el entorno. Selecciona Todos los proyectos para cambiarlos.",
-  "a41fb26933aa649e": "Activar la copia propia de los agentes",
-  "9a0aa0b29b94b524": "Desactivar la copia propia de los agentes",
   "87fb3f6be3f8e816": [
     "Revocar la aprobación de ",
     [
@@ -34587,51 +34184,6 @@
     "No se pudo iniciar en ",
     [
       "provider"
-    ]
-  ],
-  "4cb6713c457f6d35": [
-    "Inaccesible en ",
-    [
-      "environment"
-    ]
-  ],
-  "b965ada8a9c8bad5": [
-    "No se pudo iniciar en ",
-    [
-      "environment"
-    ]
-  ],
-  "70816a739305477f": [
-    "Inaccesible en ",
-    [
-      "count"
-    ],
-    " entornos"
-  ],
-  "9fad101f09918244": [
-    "No se pudo iniciar en ",
-    [
-      "count"
-    ],
-    " entornos"
-  ],
-  "0e3fe0755dea4902": [
-    "Requiere inicio de sesión en ",
-    [
-      "environment"
-    ]
-  ],
-  "54028c4f8c1efe1e": [
-    "Requiere inicio de sesión en ",
-    [
-      "count"
-    ],
-    " entornos"
-  ],
-  "6da62d67c035a71b": [
-    "No se pudo comprobar ",
-    [
-      "environments"
     ]
   ],
   "ed16b7112186fcee": "Encontrados en tus agentes",
@@ -35432,10 +34984,12 @@
   "621bd3cfb98d4ac9": "rojo verde azul naranja adiciones eliminaciones cambios recuentos paleta daltonismo",
   "a85e5014889a9732": "ancho ancho completo columna diseño mensajes cuadro mensaje compositor monitor",
   "43641551d79f7e37": "ancho ancho completo en línea página renderizar gráfico panel artefacto centrado",
+  "3235c53959bacf7d": "thread details card panel hide hidden default new threads space",
   "817c75fd131771b6": "personalizar mostrar ocultar panel tarjeta entorno editor scripts rama pull request git cambios servidores automatizaciones linaje uso límites 5 horas semanal cuota tokens ventana de contexto",
   "b5c67211f1634ede": "personalizar diseño barra lateral hilo fila tarjeta línea rama worktree entorno máquina proyecto pull request incidencias terminales agentes ocultar mover",
   "a9c3ac6e1ee4a822": "esfuerzo de razonamiento pensamiento barras gráfico palabra etiqueta nivel cuadro mensaje compositor",
   "d588ba32a73e7116": "latex tex katex ecuaciones fórmulas markdown",
+  "6c7f99e5fe49029c": "cite quote side chat read aloud select text double click popup toolbar",
   "083607c9731cf2e5": "dev nightly latest canal ilustración píldora etiqueta ocultar ninguno",
   "d63f5cf5fed19b5b": "tipografía familia tamaño sistema sans",
   "12133f2f0cd67b83": "tipografía familia tamaño cuadro mensaje compositor entrada",
@@ -35501,7 +35055,7 @@
   "6aa85bf2d9d5f5e1": "enter intro comando ctrl multilínea prompt nueva línea cuadro mensaje compositor",
   "f4746c09bca05263": "cola redirigir turno en ejecución enviar comportamiento predeterminado cuadro mensaje compositor",
   "638e14382e89a758": "subagente chat lateral hilo vinculado clic panel derecho panel lateral vista principal comando ctrl clic central",
-  "9c14669e3cb7e075": "clic archivo ruta chip vista previa diálogo ventana emergente modal panel derecho panel lateral",
+  "250a8535a7c9792f": "click file path chip preview dialog popup modal right panel side panel editor vs code",
   "e53f6cbec5550e10": "reanudar en ejecución activo interrumpido trabajo reiniciar máquina fallo actualización de escritorio automáticamente",
   "613eaeb9848690c9": "caffeinate reposo evitar mantener activo energía portátil tapa inhibir",
   "97da9f198299a802": "equilibrado rendimiento ahorro de batería avanzado git fetch proveedor estado actualizar host energía monitor inactivo política",
@@ -36385,32 +35939,6 @@
   "f938bb483eb3d189": "se reinicia el último",
   "4a537961b4c9ed6d": "sin conexión",
   "b65827a0bb2842d9": "requiere una actualización manual",
-  "d240222a428cc3e9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " equipo se puede actualizar"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " equipos se pueden actualizar"
-        ]
-      }
-    ]
-  ],
-  "907b91a97e105bf0": [
-    "A ",
-    [
-      "version"
-    ]
-  ],
   "034c3b83bc55849a": [
     "en el canal ",
     [
@@ -39222,8 +38750,6 @@
       "count"
     ]
   ],
-  "41c31c6ea26aba37": "Organizar",
-  "cdba86ce40c29852": "Transferir",
   "1957ad8996a70911": [
     "En cola (#",
     [
@@ -39591,292 +39117,6 @@
   "8077d6efcae6cf94": "Cargando issues",
   "cd87cdd348f8dc82": "No se pudieron cargar las issues",
   "8d152cc8a5489b5d": "Valor",
-  "9f42ea1a264a99bd": [
-    "Abierto ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [
-          "hace ",
-          [
-            "count"
-          ],
-          " h"
-        ],
-        "minutes": [
-          "hace ",
-          [
-            "count"
-          ],
-          " min"
-        ],
-        "now": "ahora mismo",
-        "other": [
-          "hace ",
-          [
-            "count"
-          ],
-          " d"
-        ]
-      }
-    ]
-  ],
-  "dd64ea6549b72a54": [
-    "Cerrado ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [
-          "hace ",
-          [
-            "count"
-          ],
-          " h"
-        ],
-        "minutes": [
-          "hace ",
-          [
-            "count"
-          ],
-          " min"
-        ],
-        "now": "ahora mismo",
-        "other": [
-          "hace ",
-          [
-            "count"
-          ],
-          " d"
-        ]
-      }
-    ]
-  ],
-  "0ae5631a48a3f69f": [
-    "Actualizado ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [
-          "hace ",
-          [
-            "count"
-          ],
-          " h"
-        ],
-        "minutes": [
-          "hace ",
-          [
-            "count"
-          ],
-          " min"
-        ],
-        "now": "ahora mismo",
-        "other": [
-          "hace ",
-          [
-            "count"
-          ],
-          " d"
-        ]
-      }
-    ]
-  ],
-  "9da2c420fd6b4f71": [
-    "Solicitado ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [
-          "hace ",
-          [
-            "count"
-          ],
-          " h"
-        ],
-        "minutes": [
-          "hace ",
-          [
-            "count"
-          ],
-          " min"
-        ],
-        "now": "ahora mismo",
-        "other": [
-          "hace ",
-          [
-            "count"
-          ],
-          " d"
-        ]
-      }
-    ]
-  ],
-  "6788f89a9d8b676d": [
-    "preguntado ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [
-          "hace ",
-          [
-            "count"
-          ],
-          " h"
-        ],
-        "minutes": [
-          "hace ",
-          [
-            "count"
-          ],
-          " min"
-        ],
-        "now": "ahora mismo",
-        "other": [
-          "hace ",
-          [
-            "count"
-          ],
-          " d"
-        ]
-      }
-    ]
-  ],
-  "82db057fe2984d62": [
-    "respondido ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [
-          "hace ",
-          [
-            "count"
-          ],
-          " h"
-        ],
-        "minutes": [
-          "hace ",
-          [
-            "count"
-          ],
-          " min"
-        ],
-        "now": "ahora mismo",
-        "other": [
-          "hace ",
-          [
-            "count"
-          ],
-          " d"
-        ]
-      }
-    ]
-  ],
-  "87b26e723e2264c4": [
-    "por ti, ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [
-          "hace ",
-          [
-            "count"
-          ],
-          " h"
-        ],
-        "minutes": [
-          "hace ",
-          [
-            "count"
-          ],
-          " min"
-        ],
-        "now": "ahora mismo",
-        "other": [
-          "hace ",
-          [
-            "count"
-          ],
-          " d"
-        ]
-      }
-    ]
-  ],
-  "f1acf6250b2122a1": [
-    "por ",
-    [
-      "who"
-    ],
-    ", ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [
-          "hace ",
-          [
-            "count"
-          ],
-          " h"
-        ],
-        "minutes": [
-          "hace ",
-          [
-            "count"
-          ],
-          " min"
-        ],
-        "now": "ahora mismo",
-        "other": [
-          "hace ",
-          [
-            "count"
-          ],
-          " d"
-        ]
-      }
-    ]
-  ],
-  "0423fedc1a75d222": [
-    [
-      "workflow"
-    ],
-    " · iniciado ",
-    [
-      "unit",
-      "select",
-      {
-        "hours": [
-          "hace ",
-          [
-            "count"
-          ],
-          " h"
-        ],
-        "minutes": [
-          "hace ",
-          [
-            "count"
-          ],
-          " min"
-        ],
-        "now": "ahora mismo",
-        "other": [
-          "hace ",
-          [
-            "count"
-          ],
-          " d"
-        ]
-      }
-    ]
-  ],
   "945d51eefb352167": "Un invitado envió un mensaje a este hilo. Revísalo antes de posponer el hilo.",
   "1e7db752035af50b": "Este hilo aún está iniciando un turno. Vuelve a intentarlo cuando esté en ejecución.",
   "af82430ae1f4707a": "Recibe una notificación cuando una máquina solicite unirse. Si descartas la notificación o rechazas la solicitud, se silenciarán las notificaciones durante 24 horas.",
@@ -39914,7 +39154,6 @@
   ],
   "80fc2800a419891f": "Activado en algunos checkouts de este proyecto y desactivado en otros.",
   "d94faa282a751961": "Este cliente puede crear o revocar el acceso de otros dispositivos.",
-  "2a2edb6abfed5ac8": "Conecta este entorno para gestionar quién puede acceder a él.",
   "084c575a3deafc62": "Esta conexión no tiene permiso para gestionar el acceso.",
   "05eafb32f5469017": "Se revocó el acceso de todos los demás dispositivos",
   "7a3fbaac3170fbda": [
@@ -40047,8 +39286,6 @@
     " dio una respuesta inesperada."
   ],
   "506dde8d68833380": "Desconocido",
-  "e48527440345225c": "Este entorno ya no pide aprobación, así que un dispositivo en espera entrará la próxima vez que se conecte.",
-  "d13c145e3c4c55a2": "Solo puede aprobarlo un dispositivo que pueda gestionar el acceso a este entorno.",
   "00b07ccfc441a061": "Clientes",
   "4448aefa25b4f40a": "Todos los dispositivos y navegadores que pueden conectarse, y cuándo los vio cada entorno por última vez.",
   "8056ab028242a2bd": "No se pudo comprobar quién tiene acceso",
@@ -40132,8 +39369,6 @@
       }
     ]
   ],
-  "0252bf89fc49c890": "Apagado",
-  "8429b8325dd012e1": "Sin conexión · reintentando",
   "9b85cddd49582738": [
     "Modelo no disponible en ",
     [
@@ -40143,20 +39378,9 @@
   ],
   "627edeaa6c3ac7d9": "Estas bases de datos aún ocupan el espacio liberado al limpiar el historial. Si una máquina muestra un comando, ejecútalo allí. Reinicia el servicio en segundo plano. Si la app de escritorio aloja el entorno, ciérrala primero.",
   "e52765b6de6e856c": "Aplicar a todos",
-  "f5416717675d12c3": "Vinculado",
-  "334e3eabe5154891": "Este entorno ya no está guardado en este dispositivo.",
-  "7f5cfe1a85fac4f2": "Conecta este entorno para gestionarlo.",
-  "3506f333d9e42368": "Esta conexión no tiene permiso para gestionar el entorno.",
-  "0cfed793dfcdcda3": "Los entornos vinculados no están disponibles en este entorno.",
   "c0c0088eed04bdaa": "Mantiene las solicitudes al control de versiones en este entorno.",
   "ee277fa06d5b661e": "Comparte datos de PR con otros entornos habilitados.",
   "50b9cb99643f1b8c": "Las acciones pueden usar permisos de control de versiones más amplios que los del entorno original.",
-  "82df9f0ab72e3080": [
-    "Activos: ",
-    [
-      "count"
-    ]
-  ],
   "f8f6f073d678ce29": "Punto de control omitido: más de 256 MB de datos nuevos en una carpeta del proyecto. Sus cambios de este turno no se pueden mostrar como diff y es posible que no se restaure al volver atrás. Para volver a guardar puntos de control, añade a .gitignore las carpetas grandes de compilación o caché.",
   "671c73d3ed8f966e": "Añade la URL de tu servidor de Bitbucket y un token de acceso HTTP en Ajustes → Control de versiones e issues.",
   "89070b90c828c15d": [
@@ -40231,7 +39455,6 @@
       }
     ]
   ],
-  "169e4fc028407576": "Al desactivarlo en un entorno, Claude, Codex y GitHub Copilot dejan de cargarlo allí. Los demás agentes siguen haciéndolo.",
   "b75cd15ebeeef2b5": "Última versión conocida del host",
   "e48dba0e71d104c4": [
     [
@@ -40318,63 +39541,6 @@
   "91a95e69a4d05127": "La clave guardada no se envía a una URL nueva. Introdúcela de nuevo si esta la necesita.",
   "2440f2872d96a896": "Este generador de texto ya no existe.",
   "9ec134e05179b9f0": "No se pudo cargar la conversación",
-  "ee259f524d89c2a9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " actualización en ",
-          [
-            "environment"
-          ],
-          "."
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " actualizaciones en ",
-          [
-            "environment"
-          ],
-          "."
-        ]
-      }
-    ]
-  ],
-  "a2dc6f9019170ad9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " actualización en ",
-          [
-            "environments"
-          ],
-          " entornos."
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " actualizaciones en ",
-          [
-            "environments"
-          ],
-          " entornos."
-        ]
-      }
-    ]
-  ],
-  "95b073613e3f05cc": "Sesión sin título",
   "850ba6fd38377f70": "No se pudo dejar de compartir",
   "5dd2d5fdf0a8b7c2": [
     "Inicia sesión para usarlo en ",
@@ -40857,49 +40023,7 @@
     ],
     " caracteres o menos."
   ],
-  "14ce896054d6b8ed": "¿Cerrar mientras se guarda?",
-  "6d742512a8304825": "Cerrar no lo detiene. Verás un mensaje si falla.",
   "88a0640fe7a05a52": "Estos modelos se aplican a todo el entorno. Selecciona Todos los proyectos para cambiarlos.",
-  "4cdc2d7b7cd5c7bb": "Ninguno aún",
-  "0e59aa604cecfd47": [
-    [
-      "shown"
-    ],
-    " de ",
-    [
-      "total"
-    ],
-    " visibles"
-  ],
-  "c2d0e4704ad13ae2": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "¿Ocultar ",
-          [
-            "count"
-          ],
-          " modelo?"
-        ],
-        "other": [
-          "¿Ocultar los ",
-          [
-            "count"
-          ],
-          " modelos?"
-        ]
-      }
-    ]
-  ],
-  "806253588c3c3610": [
-    "Desaparecen del selector de modelos en ",
-    [
-      "environment"
-    ],
-    ". No se guarda cuáles tenías ocultos antes."
-  ],
   "6635869734a8b102": [
     "Mostrar las ",
     [
@@ -41007,14 +40131,6 @@
       "command"
     ],
     "."
-  ],
-  "2b31a6cfb4988b01": "Mantén pulsado y arrastra para reordenar.",
-  "506a52049f391bdb": [
-    "Guardado en ",
-    [
-      "environment"
-    ],
-    " para todos tus dispositivos."
   ],
   "676ecb4db84abd47": [
     "Usa la CURSOR_API_KEY definida en ",
@@ -41338,52 +40454,6 @@
   ],
   "29a6a6d521123af2": "Hub de CLIProxyAPI",
   "a7176246592abe76": "Solo lectura",
-  "12be08143e973c23": "Desactivado",
-  "e057f123111a678b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Cada ",
-          [
-            "count"
-          ],
-          " minuto"
-        ],
-        "other": [
-          "Cada ",
-          [
-            "count"
-          ],
-          " minutos"
-        ]
-      }
-    ]
-  ],
-  "f0dc72d44eabad5a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Cada ",
-          [
-            "count"
-          ],
-          " segundo"
-        ],
-        "other": [
-          "Cada ",
-          [
-            "count"
-          ],
-          " segundos"
-        ]
-      }
-    ]
-  ],
-  "bed764f3d7060bcc": "Antes de caducar la caché",
   "f20ee2c76af24213": "Introduce la dirección.",
   "c020430e7b7833a0": "Introduce una URL http:// o https:// sin nombre de usuario ni contraseña.",
   "d28936354d61e983": [
@@ -41464,8 +40534,6 @@
     },
     ": Ajustes → Compartir y acceso → Clientes → Crear enlace, y pega aquí su código."
   ],
-  "c91ec63c9409a518": "Mover al principio",
-  "9d72616168a15185": "Mover al final",
   "b0147a5f9ad9ba7e": [
     "En caché: ",
     [
@@ -41487,8 +40555,6 @@
   "9fe2138f65f17c92": "Personalizados",
   "e72c1b0a9ef2ff0c": "Completos",
   "327e882f6ded4e7d": "Este enlace de emparejamiento se ha usado, revocado o ha caducado.",
-  "bfd1e67fefb16ecf": "Puede leer y cambiar archivos",
-  "708b84cb718f782b": "Puede dar acceso a otros dispositivos",
   "fa905b6d79cee6b4": "queda <1 min",
   "0e3706ce246e062c": [
     [
@@ -41650,7 +40716,6 @@
       "total"
     ]
   ],
-  "71f3883411c73c52": "Activa el túnel una vez en ese ordenador para que instale lo que necesita.",
   "029063c683ffe8dd": "Descartar el aviso de la CLI de Codex",
   "df47f8b785fa87e8": "Update aide on this environment to switch to the Codex CLI.",
   "40215cd776297d87": "Cambiar a la CLI de Codex",
@@ -41731,19 +40796,6 @@
   "078f435792420947": "Entregarlos cuando vuelva",
   "c8b9f4a676c2c21e": "Equipo vinculado",
   "0e814c9db0cce5b4": "Cerrar los demás clientes",
-  "6c4164f24180e0ec": [
-    "En ",
-    [
-      "environment"
-    ]
-  ],
-  "bb1270b2126e33f3": [
-    "En ",
-    [
-      "count"
-    ],
-    " entornos"
-  ],
   "7411bdeb7cecff5d": [
     "¿Cerrar la sesión de los demás clientes en ",
     [
@@ -41772,67 +40824,9 @@
     ],
     " they can sign back in through remote relay, because approval is off."
   ],
-  "679d363a6d7ea46a": "Carpeta base",
-  "eff7084a512aa140": [
-    "Añadir proyecto empieza en esta carpeta. Déjalo vacío para usar ",
-    [
-      "path"
-    ],
-    "."
-  ],
-  "f40146e8bbf3761e": "Ninguna",
-  "3eb70b43b74b6b09": "Personalizadas",
-  "20a81e67862a0c7b": "Instrucciones de títulos",
   "3a8efe91af5691da": "Incluye los archivos ignorados, excepto node_modules.",
   "1076a32182269155": "Conserva las ediciones y los archivos sin seguimiento. Elimina los archivos ignorados, incluido .env.",
   "57b6da999c6ba69d": "Elimina los archivos sin seguimiento e ignorados, incluido .env.",
-  "9a3b1725b04145eb": "Desactivado",
-  "5558452323257b22": "De inmediato",
-  "69753ecd20aba656": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Tras ",
-          [
-            "count"
-          ],
-          " día"
-        ],
-        "other": [
-          "Tras ",
-          [
-            "count"
-          ],
-          " días"
-        ]
-      }
-    ]
-  ],
-  "e7431ee50141e23a": "Elige Todos los proyectos para cambiarlo",
-  "9b0330fdb23be18a": [
-    "El modelo no está disponible en ",
-    [
-      "environments"
-    ],
-    "."
-  ],
-  "9c8ace2d70d93be6": [
-    [
-      "variable"
-    ],
-    " está definida en el servidor y anula esta elección."
-  ],
-  "db250ece72d9837f": [
-    "La cuenta elegida ha cerrado sesión, así que se usa la sesión activa de ",
-    [
-      "cli"
-    ],
-    "."
-  ],
-  "0e943684150dec45": "Próximamente",
-  "693ea2b78c273b2a": "Instalado",
   "102ba515b100d817": "Link this environment to remote relay for a public URL.",
   "30e6912ebb13fdd3": "Only this computer can call this address. Link remote relay for a public URL.",
   "41b8b3a79cb4f051": "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy. Link remote relay for a public URL.",
@@ -41931,6 +40925,5 @@
       "total"
     ]
   ],
-  "e093287cf174e3bb": "Sin permiso para cambiarlo",
   "2b2a670d42a82cb0": "Desactivado"
 }
