@@ -4684,7 +4684,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           ["active", "completed", "completed", "completed", "active"],
         );
         const all = harness.eventsOf("turn_item.updated").map((e) => e.turnItem);
-        const edit = all.filter((i) => i.nativeItemRef?.nativeId === "call-edit");
+        const edit = all.filter((i) => i.nativeItemRef?.nativeId?.endsWith(":call-edit"));
         assert.deepEqual(
           edit.map((i) => i.type),
           ["dynamic_tool", "file_change", "file_change"],
@@ -5209,7 +5209,9 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
   it.effect("runs a turn without an attached image OpenCode cannot decode", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-oc2-damaged-image-" });
+      const attachmentsDir = yield* fs.makeTempDirectoryScoped({
+        prefix: "aide-oc2-damaged-image-",
+      });
       const good = imgAttach("12345678", "good.png");
       const damaged = imgAttach("abcdefab", "damaged.png");
       const paste = imgAttach("23456789", "image.png");
@@ -6837,6 +6839,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             id,
             name: "edit",
             input: { filePath: `${WORK}/a.ts`, oldString: "a", newString: "b" },
+            executed: false,
           }),
         ];
         const editAsk = (id: string, toolId: string) => ({

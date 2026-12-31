@@ -1,16 +1,10 @@
 import { errorDisplayMessage } from "./errors/translatable.ts";
 import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
 import { SecretReference, type SecretProviderId } from "@aide/contracts/secretReference";
-import {
-  secretRequestPageUrl,
-  type SecretRequestAnswerInput,
-} from "@aide/contracts/secretRequest";
+import { secretRequestPageUrl, type SecretRequestAnswerInput } from "@aide/contracts/secretRequest";
 import type { ServerConfig } from "@aide/contracts/server";
 import type { ServerSettings } from "@aide/contracts/settings";
-import {
-  isSecretReference,
-  type SettingsSecretValue,
-} from "@aide/contracts/settingsSecretValue";
+import { isSecretReference, type SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
 import { builtInSecretProviderDefinitions } from "@aide/secret-provider-definitions/registry";
 import {
   formatComposerContextHref,
@@ -622,16 +616,6 @@ export function detectPastedSecrets(text: string, formatted = text) {
 export function pastedSecretNameProblem(name: string, taken: readonly string[]) {
   if (!/^[A-Za-z_][A-Za-z0-9_]{0,63}$/.test(name) || detectPastedSecret(name)) return "invalid";
   return taken.includes(name) ? "taken" : null;
-}
-
-/** `name`, or `name_2`, `name_3`… trimmed to stay within the 64 characters a reference allows. */
-export function uniquePastedSecretName(name: string, taken: ReadonlySet<string>) {
-  let candidate = name;
-  for (let index = 2; taken.has(candidate); index += 1) {
-    const suffix = `_${index}`;
-    candidate = name.slice(0, 64 - suffix.length) + suffix;
-  }
-  return candidate;
 }
 
 /** What `secrets.storePasted` saves: a typed key, or one read through a secret provider. */

@@ -9,7 +9,7 @@ import { PI_AIDE_MCP_EXTENSION_SOURCE } from "./mcpExtensionSource.ts";
 const source = NodeModule.stripTypeScriptTypes(PI_AIDE_MCP_EXTENSION_SOURCE)
   .replace(/^import [^;]+ from "(?:node:[^"]+|@earendil-works\/pi-coding-agent|typebox)";/gm, "")
   .replace("export default async function", "async function");
-export const mcpExtensionScript = new NodeVM.Script(`${source}\nt3McpExtension(pi)`);
+export const mcpExtensionScript = new NodeVM.Script(`${source}\naideMcpExtension(pi)`);
 
 interface RegisteredTool {
   readonly name: string;

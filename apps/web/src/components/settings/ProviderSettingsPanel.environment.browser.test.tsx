@@ -337,7 +337,8 @@ describe("EnvironmentProviderSettings routing", () => {
         displayName: "Antigravity",
       },
     ]);
-    await using _screen = await render(panel());
+    // Fork hides unallowlisted drivers unless explicitly opened by instanceId.
+    await using _screen = await render(panel({ openInstanceId: instanceId }));
     const rows = page.getByRole("navigation").getByRole("button", { name: /Antigravity/ });
     await expect.element(rows.first()).toBeVisible();
 

@@ -46,7 +46,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       expect(normalizeResolvedPath(resolvedIdentityRoot)).toBe(normalizeResolvedPath(resolvedCwd));
       expect(identity?.displayName).toBe("otherhours/aide");
       expect(identity?.provider).toBe("github");
-      expect(identity?.owner).toBe("AideTools");
+      expect(identity?.owner).toBe("otherhours");
       expect(identity?.name).toBe("aide");
       expect(yield* resolver.resolve(path.join(cwd, ".git"))).toBeNull();
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
@@ -292,12 +292,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       expect(yield* sweep).toEqual([null, null, null, null]);
       expect(runs.map((args) => args[2])).toEqual(["remote", "config"]);
 
-      yield* git(localDir, ["remote", "add", "origin", "git@github.com:AideTools/local.git"]);
+      yield* git(localDir, ["remote", "add", "origin", "git@github.com:Aide/local.git"]);
       yield* git(worktreeConfigDir, [
         "config",
         "--worktree",
         "remote.origin.url",
-        "git@github.com:AideTools/worktree.git",
+        "git@github.com:Aide/worktree.git",
       ]);
       yield* git(globalDir, [
         "config",
@@ -311,7 +311,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         "--file",
         includedConfig,
         "remote.origin.url",
-        "git@github.com:AideTools/included.git",
+        "git@github.com:Aide/included.git",
       ]);
       yield* TestClock.adjust("2 minutes");
       expect((yield* sweep).map((identity) => identity?.canonicalKey)).toEqual([
@@ -370,7 +370,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         yield* git(cwd, ["init"]);
         yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/aide.git"]);
         if (change === "replace") {
-          yield* git(cwd, ["remote", "add", "upstream", "git@github.com:AideTools/previous.git"]);
+          yield* git(cwd, ["remote", "add", "upstream", "git@github.com:Aide/previous.git"]);
         }
 
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
@@ -447,14 +447,14 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@gitlab.com:AideTools/platform/aide.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@gitlab.com:Aide/platform/aide.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
       expect(identity?.canonicalKey).toBe("gitlab.com/aide/platform/aide");
-      expect(identity?.displayName).toBe("AideTools/platform/aide");
-      expect(identity?.owner).toBe("AideTools");
+      expect(identity?.displayName).toBe("Aide/platform/aide");
+      expect(identity?.owner).toBe("Aide");
       expect(identity?.name).toBe("aide");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );

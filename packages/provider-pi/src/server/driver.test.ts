@@ -121,12 +121,19 @@ const makePiSpawner = Effect.fnUntraced(function* (
   return { spawner, launches, pendingCommand };
 });
 
-const create = (config: Partial<PiSettings> = {}, enabled = true) =>
+const create = (
+  config: Partial<PiSettings> = {},
+  enabled = true,
+  extraEnvironment: ReadonlyArray<{ name: string; value: string; sensitive: boolean }> = [],
+) =>
   PiDriver.create({
     instanceId: ProviderInstanceId.make("pi-workspace-test"),
     displayName: "My Pi",
     accentColor: "#abcdef",
-    environment: [{ name: "PI_CODING_AGENT_DIR", value: "/isolated-pi", sensitive: false }],
+    environment: [
+      { name: "PI_CODING_AGENT_DIR", value: "/isolated-pi", sensitive: false },
+      ...extraEnvironment,
+    ],
     enabled,
     config: { ...PiDriver.defaultConfig(), binaryPath: "custom-pi", ...config },
   });
@@ -255,9 +262,9 @@ it.layer(layerTest)("PiDriver maintenance", (it) => {
         );
         yield* fileSystem.chmod(wrapper, 0o755);
         const { spawner } = yield* makePiSpawner();
-        const instance = yield* create({ binaryPath: wrapper }).pipe(
-          Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
-        );
+        const instance = yield* create({ binaryPath: wrapper }, true, [
+          { name: "PATH", value: "", sensitive: false },
+        ]).pipe(Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner));
 
         const capabilities = yield* instance.snapshot.resolveMaintenance();
 

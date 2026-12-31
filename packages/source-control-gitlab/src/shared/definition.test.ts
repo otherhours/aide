@@ -13,7 +13,7 @@ describe("GitLab change request URLs", () => {
   it("reads a merge request on any host, nested groups and all", () => {
     expect(parse("https://gitlab.com/aide/platform/aide/-/merge_requests/42")).toEqual({
       host: "gitlab.com",
-      repository: "otherhours/platform/aide",
+      repository: "aide/platform/aide",
       number: 42,
       repositoryUrl: "https://gitlab.com/aide/platform/aide",
     });

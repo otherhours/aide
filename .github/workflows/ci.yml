@@ -318,7 +318,7 @@ jobs:
           restore-keys: vitest-modules-server-${{ matrix.shard }}-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
 
       - name: Test
-        run: vp run --filter aide test -- --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: vp run --filter aide test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Save Vitest module cache
         if: github.event_name == 'push'

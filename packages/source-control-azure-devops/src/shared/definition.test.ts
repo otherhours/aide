@@ -18,9 +18,7 @@ describe("Azure DevOps change request URLs", () => {
       number: 17,
       repositoryUrl: "https://dev.azure.com/acme/platform/_git/aide",
     });
-    expect(
-      parse("https://acme.visualstudio.com/platform/_git/aide/pullrequest/17"),
-    ).toMatchObject({
+    expect(parse("https://acme.visualstudio.com/platform/_git/aide/pullrequest/17")).toMatchObject({
       host: "acme.visualstudio.com",
       repository: "platform/_git/aide",
       number: 17,
@@ -92,9 +90,9 @@ describe("Azure DevOps repository keys", () => {
 
   it("gives a repository the same key over SSH as over HTTPS", () => {
     for (const remote of [
-      "git@ssh.dev.azure.com:v3/AideTools/Platform/AideCode",
-      "ssh://git@ssh.dev.azure.com:22/v3/AideTools/Platform/AideCode",
-      "https://AideTools@dev.azure.com/AideTools/Platform/_git/AideCode",
+      "git@ssh.dev.azure.com:v3/Aide/Platform/Aide",
+      "ssh://git@ssh.dev.azure.com:22/v3/Aide/Platform/Aide",
+      "https://Aide@dev.azure.com/Aide/Platform/_git/Aide",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
         "dev.azure.com/aide/platform/_git/aide",

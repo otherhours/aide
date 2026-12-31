@@ -22,7 +22,8 @@ describe("hasCloudPublicConfig", () => {
 
     vi.stubGlobal("window", { desktopBridge: { connectConfig } });
     expect(resolveCloudPublicConfig()).toMatchObject(connectConfig);
-    expect(hasCloudPublicConfig()).toBe(true);
+    // Hard-disabled in this personal fork regardless of bundled desktop config.
+    expect(hasCloudPublicConfig()).toBe(false);
 
     vi.stubEnv("VITE_AIDE_RELAY_URL", "https://self-hosted.example.test");
     expect(hasCloudPublicConfig()).toBe(false);
@@ -53,11 +54,11 @@ describe("hasCloudPublicConfig", () => {
     });
 
     it.each(["https://example.com", "https://nightly.app.example.com:443"])(
-      "enables production auth on the configured root and subdomains: %s",
+      "keeps production auth disabled in this fork on %s",
       (origin) => {
         vi.stubGlobal("window", { location: new URL(origin) });
 
-        expect(hasCloudPublicConfig()).toBe(true);
+        expect(hasCloudPublicConfig()).toBe(false);
       },
     );
 
@@ -70,10 +71,10 @@ describe("hasCloudPublicConfig", () => {
       },
     );
 
-    it("keeps production keys available in the Electron auth shell", () => {
+    it("keeps production keys disabled in this fork in the Electron auth shell", () => {
       vi.stubGlobal("window", { location: new URL("file:///app/index.html"), desktopBridge: {} });
 
-      expect(hasCloudPublicConfig()).toBe(true);
+      expect(hasCloudPublicConfig()).toBe(false);
     });
   });
 });
