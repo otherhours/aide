@@ -93,7 +93,7 @@ catalog:
   react-dom: 19.3.0
   tailwindcss: 4.3.3
   tldts: 7.4.2
-  undici: 8.12.4
+  undici: 8.14.1
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0
   ws: 8.22.0
@@ -146,9 +146,9 @@ overrides:
   # @cloudflare/unenv-preset peers on this exact version, but alchemy's runtime
   # takes a caret range, so lockfile-free installs drift to a newer prerelease.
   unenv: 2.0.0-rc.24
-  # Blume 2.2.7 takes MDX ^8.0.2 beside markdown-satteri ^0.4.1, but MDX 8.2 peers on
+  # Blume 2.3.2 takes MDX ^8.0.2 beside markdown-satteri ^0.4.3, but MDX 8.2 peers on
   # markdown-satteri 0.5, so lockfile-free installs fail the strict peer check.
-  "blume@2.2.7>@astrojs/mdx": 8.1.6
+  "blume@2.3.2>@astrojs/mdx": 8.1.6
   # The dbus-next patch drops usocket from the package, but pnpm resolves from the
   # registry manifest, so the edge has to be cut here as well.
   "dbus-next>usocket": "-"
@@ -223,6 +223,13 @@ overrides:
   # zod 3 has a high advisory (GHSA-mrhx-c7xc-m3w5) fixed only in 4.6.6. @vercel/config only
   # builds a z.object of z.string().regex() and calls parse, which zod 4 keeps unchanged.
   "@vercel/config>zod": 4.6.7
+  # cross-spawn 7.0.6 has a Windows command injection advisory (CVE-2026-137197), fixed in 7.1.1.
+  # 7.1.2 is already in the lockfile; pin all ^7 consumers to it.
+  "cross-spawn@^7": "7.1.2"
+  # undici 7.30.2 and 6.29.1 are vulnerable to the Dec 2026 TLS/redirect advisories
+  # (CVE-2026-141996, CVE-2026-139849, and CVE-2026-133890 on 7.x).
+  "undici@^7": "7.30.4"
+  "undici@^6": "6.29.2"
 
 packageExtensions:
   # Our patch makes @effect/vitest import vite-plus/test. A catalog: spec here
@@ -306,13 +313,15 @@ peerDependencyRules:
     - vite
   allowedVersions:
     vite: "*"
-    # blume 2.2.7 pins oxc-transform-react 0.145 beside a plugin-react that asks for 0.152+.
+    # blume 2.3.2 pins oxc-transform-react ^0.145.0 beside a plugin-react that asks for 0.152+.
     "@vitejs/plugin-react>oxc-transform-react": "0.145"
 
 # pnpm 12 links agent skills that dependencies ship into .claude/skills once
 # approved. We curate our own skills, so deny these to keep installs quiet.
 permissions:
   "@tanstack/router-plugin":
+    skills: false
+  blume:
     skills: false
   drizzle-kit:
     skills: false
