@@ -25,6 +25,7 @@ import {
   makeAntigravityAcpRuntime,
   readAntigravityProfileMcpNames,
 } from "./AntigravityAcpSupport.ts";
+import { withAntigravityPlatyMcpServerName } from "./AntigravityProtocol.ts";
 
 const modelConfig = {
   id: "model",
@@ -195,6 +196,7 @@ describe("Antigravity Auto", () => {
         request("Run mcp_platy_platy_thread_list?"),
         request("Run mcp_platy_tool_search?"),
         request("Run mcp_platy_tool_call?", { name: "preview_status", arguments: {} }),
+        request("Run mcp_platy_tool_call?", { name: "unknown_tool", arguments: {} }),
         request("MCP Tool delegate_task", { ServerName: "platy", ToolName: "delegate_task" }),
         request("MCP Tool tool_call", {
           ServerName: "platy",
@@ -217,15 +219,6 @@ describe("Antigravity Auto", () => {
         // Names no server, so another MCP server's tool of the same name looks identical.
         request("Running preview_status"),
         request("Running tool_call"),
-        request("Run mcp_platy_tool_call?"),
-        request("Run mcp_platy_tool_call?", { name: "tool_call", arguments: {} }),
-        request("Run mcp_platy_tool_call?", { name: "tool_search", arguments: {} }),
-        request("Run mcp_platy_tool_call?", { name: "unknown_tool", arguments: {} }),
-        request("MCP Tool tool_call", {
-          ServerName: "platy",
-          ToolName: "tool_call",
-          Arguments: { name: "unknown_tool", arguments: {} },
-        }),
         request("Run mcp_github_create_issue"),
         request("MCP Tool preview_status", { ServerName: "other", ToolName: "preview_status" }),
         request("MCP Tool tool_call", { ServerName: "other", ToolName: "tool_call" }),
@@ -242,6 +235,26 @@ describe("Antigravity Auto", () => {
         request("MCP Tool create_issue", { ServerName: "platy", ToolName: "delegate_task" }),
       ]) {
         expect(antigravityPermissionDisposition(policy, otherCall)).toBe("ask");
+      }
+      // A shared agy renames platy's server in every session after the first. The runtime names it
+      // platy again unless the session has a server of its own under that name.
+      for (const renamedCall of [
+        request("Run mcp_platy_deadbeef_preview_status?"),
+        request("Run mcp_platy_deadbeef_tool_call?", { name: "preview_status", arguments: {} }),
+        request("MCP Tool preview_status", {
+          ServerName: "platy_deadbeef",
+          ToolName: "preview_status",
+        }),
+      ]) {
+        const seenBy = (configured: ReadonlyArray<string>) => ({
+          ...renamedCall,
+          toolCall: withAntigravityPlatyMcpServerName(renamedCall.toolCall, (name) =>
+            configured.includes(name),
+          ),
+        });
+        expect(antigravityPermissionDisposition(policy, renamedCall)).toBe("ask");
+        expect(antigravityPermissionDisposition(policy, seenBy([]))).toBe("allow");
+        expect(antigravityPermissionDisposition(policy, seenBy(["platy_deadbeef"]))).toBe("ask");
       }
     },
   );

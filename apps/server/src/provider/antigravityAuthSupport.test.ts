@@ -638,6 +638,8 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         yield* fs.makeDirectory(path.join(userGemini, "config", "rules"), { recursive: true });
         yield* fs.writeFileString(path.join(userGemini, "AGENTS.md"), "global agents rule");
         yield* fs.writeFileString(path.join(userGemini, "GEMINI.md"), "global gemini rule");
+        yield* fs.writeFileString(path.join(userGemini, "config", "AGENTS.md"), "config agents");
+        yield* fs.writeFileString(path.join(userGemini, "config", "GEMINI.md"), "config gemini");
         yield* fs.writeFileString(
           path.join(userGemini, "config", "rules", "custom.md"),
           "global custom rule",
@@ -646,6 +648,12 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         yield* prepareAntigravityProfile({ profileDirectory, userHome });
         expect(yield* fs.readLink(path.join(profileDirectory, "AGENTS.md"))).toBe(
           path.join(userGemini, "AGENTS.md"),
+        );
+        expect(yield* fs.readLink(path.join(profileDirectory, "config", "AGENTS.md"))).toBe(
+          path.join(userGemini, "config", "AGENTS.md"),
+        );
+        expect(yield* fs.readLink(path.join(profileDirectory, "config", "GEMINI.md"))).toBe(
+          path.join(userGemini, "config", "GEMINI.md"),
         );
         expect(yield* fs.readLink(path.join(profileDirectory, "GEMINI.md"))).toBe(
           path.join(userGemini, "GEMINI.md"),
@@ -729,6 +737,8 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         yield* fs.makeDirectory(path.join(userGemini, "config", "rules"), { recursive: true });
         yield* fs.writeFileString(path.join(userGemini, "AGENTS.md"), "global agents rule");
         yield* fs.writeFileString(path.join(userGemini, "GEMINI.md"), "global gemini rule");
+        yield* fs.writeFileString(path.join(userGemini, "config", "AGENTS.md"), "config agents");
+        yield* fs.writeFileString(path.join(userGemini, "config", "GEMINI.md"), "config gemini");
         yield* fs.writeFileString(
           path.join(userGemini, "config", "rules", "custom.md"),
           "global custom rule",
@@ -747,6 +757,9 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         yield* prepare;
         expect(yield* fs.readFileString(profileMcpConfig)).toBe("{}");
         expect(yield* fs.readFileString(profileAgents)).toBe("global agents rule");
+        expect(yield* fs.readFileString(path.join(profileDirectory, "config", "AGENTS.md"))).toBe(
+          "config agents",
+        );
         expect(yield* fs.readFileString(profileGemini)).toBe("global gemini rule");
         expect(
           yield* fs.readFileString(path.join(profileDirectory, "config", "rules", "custom.md")),
@@ -814,6 +827,35 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
       expect(decodeJson(yield* fs.readFileString(settingsPath))).toEqual({
         auth: { type: "oauth-personal" },
       });
+    }),
+  );
+
+  it.effect("keeps the user's own profile settings on every launch", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const temporaryDirectory = yield* fs.makeTempDirectoryScoped();
+      const profile = yield* prepareAntigravityProfile({ profileDirectory: temporaryDirectory });
+      const settingsPath = path.join(profile.acpDirectory, "settings.json");
+      const permissions = { allow: ["command(git status)"], deny: ["command(rm)"] };
+      yield* fs.writeFileString(
+        settingsPath,
+        JSON.stringify({ auth: { type: "oauth-personal" }, permissions }),
+      );
+
+      yield* prepareAntigravityProfile({ profileDirectory: temporaryDirectory });
+      expect(decodeJson(yield* fs.readFileString(settingsPath))).toEqual({
+        auth: { type: "oauth-personal" },
+        permissions,
+      });
+
+      const broken = '{"permissions":{"deny":["command(rm)"]}';
+      yield* fs.writeFileString(settingsPath, broken);
+      const error = yield* prepareAntigravityProfile({
+        profileDirectory: temporaryDirectory,
+      }).pipe(Effect.flip);
+      expect(error.message).toContain(settingsPath);
+      expect(yield* fs.readFileString(settingsPath)).toBe(broken);
     }),
   );
 });

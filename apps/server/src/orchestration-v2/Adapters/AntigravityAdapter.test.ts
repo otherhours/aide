@@ -1429,6 +1429,67 @@ describe("AntigravityAdapter silent prompts", () => {
 });
 
 describe("AntigravityAdapter html_render pages", () => {
+  it.effect("shows html_render pages from every thread that shares one agy process", () =>
+    Effect.gen(function* () {
+      const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
+      const instanceId = ProviderInstanceId.make("antigravity-shared-mcp-test");
+      const proxied = { html: "<p>Chart</p>", title: "Chart", height: 240 };
+      const names = new Set<string>();
+      const renderIn = Effect.fnUntraced(function* (name: string) {
+        const threadId = ThreadId.make(`thread-antigravity-shared-${name}`);
+        const page = { attachmentId: `${threadId}-html`, title: "Chart", height: 240 };
+        yield* mcpSessions.set({
+          environmentId: EnvironmentId.make("env-antigravity-shared-mcp"),
+          threadId,
+          providerSessionId: ProviderSessionId.make(`provider-session-antigravity-${name}`),
+          providerInstanceId: instanceId,
+          endpoint: "http://127.0.0.1:3773/mcp",
+          authorizationHeader: `Bearer ${name}`,
+          browserToolsAvailable: true,
+        });
+        const agy = yield* openAgyHarness({
+          instanceId,
+          threadId,
+          agentVersion: "1.6.6",
+          runtime: {
+            onPrompt: Effect.fnUntraced(function* (_p, _o, ctrl) {
+              const server = String(ctrl.attachedInput().httpMcpServers?.[0]?.name);
+              // agy 1.6.6 renames a server whose name another session of the process already uses.
+              const assigned = names.has(server) ? `${server}_4543bbcb` : server;
+              names.add(assigned);
+              yield* ctrl.emitSessionUpdate(
+                normalizeAntigravitySessionUpdate({
+                  sessionId: SESSION_ID,
+                  update: u.tc("render", `Run mcp_${assigned}_tool_call`, "other", "in_progress", {
+                    name: "html_render",
+                    arguments: proxied,
+                  }),
+                }).update,
+              );
+              yield* ctrl.emitSessionUpdate(
+                normalizeAntigravitySessionUpdate({
+                  sessionId: SESSION_ID,
+                  update: u.tcu("render", "completed", { rawOutput: { htmlRender: page } }),
+                }).update,
+              );
+              return END_TURN;
+            }),
+          },
+        });
+        yield* agy.thread.turn("chart the revenue");
+        const item = agy.harness.turnItems().find((i) => i.nativeItemRef?.nativeId === "render");
+        assert.deepEqual(
+          item?.type === "dynamic_tool"
+            ? { toolName: item.toolName, page: htmlRenderFromToolItem(item) }
+            : undefined,
+          { toolName: "platy.html_render", page },
+          name,
+        );
+      });
+      yield* renderIn("first");
+      yield* renderIn("second");
+    }).pipe(Effect.provide(layerSession)),
+  );
   it.effect("shows the page html_render published when the agent reports only a summary", () =>
     Effect.gen(function* () {
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
@@ -4737,6 +4798,134 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
         "completed",
       );
       assert.deepEqual(ops, [...expectedOps]);
+    }).pipe(Effect.provide(layerSession)),
+  );
+});
+
+describe("AntigravityAdapter declined actions", () => {
+  const childCall = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee:call_child";
+  // agy ends the prompt at a refused call: no model call, no reply, `end_turn`.
+  it.effect.each([
+    { name: "carries on after each decline", calls: ["call_1", "call_2"], prompts: 3 },
+    { name: "adds nothing once agy answered", calls: ["call_1"], prompts: 1, answers: true },
+    { name: "ends the turn on cancel", calls: ["call_1"], prompts: 1, decision: "cancel" },
+    { name: "leaves a subagent's call to it", calls: [childCall], prompts: 1 },
+  ] as ReadonlyArray<{
+    readonly name: string;
+    readonly calls: ReadonlyArray<string>;
+    readonly prompts: number;
+    readonly answers?: boolean;
+    readonly decision?: "cancel" | "decline";
+  }>)("$name", ({ calls, prompts, answers, decision = "decline" }) =>
+    Effect.gen(function* () {
+      const sent: Array<string> = [];
+      const agy = yield* openAgyHarness({
+        agentVersion: "1.6.5",
+        runtimeMode: "approval-required",
+        runtime: {
+          onPrompt: Effect.fn("declined.onPrompt")(function* (payload, _o, ctrl) {
+            sent.push(payload.prompt.map((b) => (b.type === "text" ? b.text : "")).join(""));
+            const toolCallId = calls[sent.length - 1];
+            if (toolCallId === undefined) {
+              yield* ctrl.emitSessionUpdate(u.msg("STEP TWO REACHED"));
+              return END_TURN;
+            }
+            const response = yield* ctrl
+              .requestPermission({
+                sessionId: SESSION_ID,
+                toolCall: { toolCallId, kind: "execute", title: "touch a", status: "pending" },
+                options: [
+                  { optionId: "allow", name: "Allow", kind: "allow_once" },
+                  { optionId: "deny", name: "Deny", kind: "reject_once" },
+                ],
+              })
+              .pipe(Effect.orDie);
+            assert.deepEqual(
+              response.outcome,
+              decision === "cancel"
+                ? { outcome: "cancelled" }
+                : { outcome: "selected", optionId: "deny" },
+            );
+            yield* ctrl.emitSessionUpdate(u.tcu(toolCallId, "failed"));
+            if (answers) yield* ctrl.emitSessionUpdate(u.msg("STEP TWO REACHED"));
+            return END_TURN;
+          }),
+        },
+      });
+
+      const turn = yield* agy.thread.startTurn("Do step 1, then step 2.");
+      for (const call of calls) {
+        const request = yield* turn.awaitRequest(
+          (r) => r.status === "pending" && r.nativeRequestRef?.nativeId === call,
+        );
+        yield* turn.respond({ requestId: request.id, decision });
+      }
+      assert.equal((yield* turn.awaitTerminal()).status, "completed");
+      assert.lengthOf(sent, prompts);
+      assert.isTrue(sent.slice(1).every((text) => text.startsWith("The user declined")));
+      assert.equal(
+        agy.harness.turnItems(turn).some((i) => i.type === "assistant_message"),
+        prompts > 1 || answers === true,
+      );
+    }).pipe(Effect.provide(layerSession)),
+  );
+
+  it.effect("lets a message sent as the declined prompt ends take the turn on", () =>
+    Effect.gen(function* () {
+      const sent: Array<string> = [];
+      const steering = yield* Deferred.make<void>();
+      const releaseSteer = yield* Deferred.make<void>();
+      const releaseDeclined = yield* Deferred.make<void>();
+      const releaseAnswer = yield* Deferred.make<void>();
+      let checks = 0;
+      const agy = yield* openAgyHarness({
+        agentVersion: "1.6.5",
+        runtimeMode: "approval-required",
+        flavorOverrides: {
+          // Holds the user's message after it takes the turn but before it is sent.
+          watchPromptOutcome: () =>
+            Effect.gen(function* () {
+              if (++checks === 2) {
+                yield* Deferred.succeed(steering, undefined);
+                yield* Deferred.await(releaseSteer);
+              }
+              return () => Effect.succeed("completed" as const);
+            }),
+        },
+        runtime: {
+          onPrompt: Effect.fn("declinedRace.onPrompt")(function* (payload, _o, ctrl) {
+            sent.push(payload.prompt.map((b) => (b.type === "text" ? b.text : "")).join(""));
+            if (sent.length > 1) {
+              yield* Deferred.await(releaseAnswer);
+              return END_TURN;
+            }
+            yield* ctrl
+              .requestPermission({
+                sessionId: SESSION_ID,
+                toolCall: { toolCallId: "call_1", kind: "execute", title: "touch a" },
+                options: [{ optionId: "deny", name: "Deny", kind: "reject_once" }],
+              })
+              .pipe(Effect.orDie);
+            yield* Deferred.await(releaseDeclined);
+            return END_TURN;
+          }),
+        },
+      });
+
+      const turn = yield* agy.thread.startTurn("Do step 1, then step 2.");
+      const request = yield* turn.awaitRequest((r) => r.status === "pending");
+      yield* turn.respond({ requestId: request.id, decision: "decline" });
+      const steer = yield* turn.steer("Skip to step 3.").pipe(Effect.forkScoped);
+      yield* Deferred.await(steering);
+      yield* Deferred.succeed(releaseDeclined, undefined);
+      yield* Queue.take(agy.promptCallbacks);
+      yield* Deferred.succeed(releaseSteer, undefined);
+      yield* Fiber.join(steer);
+      // Lets a follow-up queued behind the message go out before the message's prompt ends.
+      yield* TestClock.adjust("1 second");
+      yield* Deferred.succeed(releaseAnswer, undefined);
+      assert.equal((yield* turn.awaitTerminal()).status, "completed");
+      assert.deepEqual(sent.slice(1), ["Skip to step 3."]);
     }).pipe(Effect.provide(layerSession)),
   );
 });

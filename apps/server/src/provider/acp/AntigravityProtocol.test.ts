@@ -1045,6 +1045,60 @@ describe("Antigravity served reads", () => {
     });
   });
 
+  it("names platy's server platy when a shared agy renamed it, and leaves other servers alone", () => {
+    const normalized = (
+      title: string,
+      rawInput: Record<string, unknown>,
+      configured: ReadonlyArray<string> = [],
+    ) => {
+      const { update } = normalizeAntigravitySessionUpdate(
+        {
+          sessionId: "session-1",
+          update: {
+            sessionUpdate: "tool_call",
+            toolCallId: "call_renamed",
+            title,
+            kind: "other",
+            status: "in_progress",
+            rawInput,
+          },
+        },
+        (name) => configured.includes(name),
+      );
+      return update.sessionUpdate === "tool_call"
+        ? { title: update.title, rawInput: update.rawInput }
+        : undefined;
+    };
+    expect(
+      normalized("Run mcp_platy_304930ae_tool_call", {
+        name: "html_render",
+        arguments: { html: "<p>Chart</p>" },
+        toolSummary: "Render chart",
+      }),
+    ).toEqual({
+      title: "Run mcp_platy_tool_call",
+      rawInput: { name: "html_render", arguments: { html: "<p>Chart</p>" } },
+    });
+    const proxied = {
+      ServerName: "platy_304930ae",
+      ToolName: "html_render",
+      Arguments: { html: "<p>Chart</p>" },
+    };
+    expect(normalized("MCP Tool html_render", proxied)).toEqual({
+      title: "MCP Tool html_render",
+      rawInput: { ...proxied, ServerName: "platy" },
+    });
+    for (const [title, rawInput, configured] of [
+      ["Run mcp_platy_304930ae_html_render", { html: "<p>Chart</p>" }, ["platy_304930ae"]],
+      ["MCP Tool html_render", proxied, ["platy_304930ae"]],
+      ["Run mcp_platy-deadbeef_get_weather", { city: "Oslo" }, []],
+      ["Run mcp_platy_deadbeef_get_weather", { city: "Oslo" }, []],
+      ["MCP Tool get_weather", { ServerName: "platy_deadbeef", ToolName: "get_weather" }, []],
+    ] as const) {
+      expect(normalized(title, rawInput, configured)).toEqual({ title, rawInput });
+    }
+  });
+
   it("drops agy's toolSummary from platy MCP call arguments only", () => {
     const platyCall = normalizeAntigravityToolCall(
       parseToolUpdate(
