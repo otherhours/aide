@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/prod/platy-dark-web-icon-192x192.png" width="80" height="80" alt="platy logo" />
+  <img src="./assets/readme-hero.webp" width="860" alt="platy — a calm platypus with eyes closed dipping its bill into still slate water as quiet cyan-teal ripples radiate underneath" />
 </p>
 
 <h1 align="center">platy</h1>
