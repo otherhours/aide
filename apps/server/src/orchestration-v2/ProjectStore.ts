@@ -3,11 +3,7 @@ import { IsoDateTime, NonNegativeInt, ProjectId } from "@aide/contracts/baseSche
 import { ThreadEnvMode } from "@aide/contracts/environment";
 import { ModelSelection } from "@aide/contracts/modelSelection";
 import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import {
-  StoredProjectIcon,
-  ProjectScript,
-  ProjectTrackedFolders,
-} from "@aide/contracts/project";
+import { StoredProjectIcon, ProjectScript, ProjectTrackedFolders } from "@aide/contracts/project";
 import * as Context from "effect/Context";
 import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
 import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "@aide/shared/path";

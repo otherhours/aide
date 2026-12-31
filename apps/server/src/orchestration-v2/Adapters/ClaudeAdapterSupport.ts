@@ -13,10 +13,7 @@ import type {
   OrchestrationV2ProviderCapabilities,
   OrchestrationV2ProviderSession,
 } from "@aide/contracts/orchestrationV2";
-import {
-  defaultInstanceIdForDriver,
-  ProviderDriverKind,
-} from "@aide/contracts/providerInstance";
+import { defaultInstanceIdForDriver, ProviderDriverKind } from "@aide/contracts/providerInstance";
 import type * as IdAllocator from "@aide/provider-core/server/IdAllocator";
 import type * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
 import type { McpProviderSessionConfig } from "@aide/provider-core/server/mcpSession";

@@ -5,10 +5,7 @@ import { pastedSecretReferenceFiles } from "@aide/client-runtime/secret-request"
 import type { ChatComposerProps } from "./ChatComposer";
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import type {
-  ComposerContextRecord,
-  ThreadContextRecord,
-} from "@aide/contracts/composerContext";
+import type { ComposerContextRecord, ThreadContextRecord } from "@aide/contracts/composerContext";
 import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
 import {
   type ComposerFileAttachment,

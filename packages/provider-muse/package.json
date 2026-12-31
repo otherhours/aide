@@ -12,16 +12,16 @@
     "./testing": "./src/testing.ts"
   },
   "dependencies": {
-    "@muse-code/sdk": "1.4.6",
     "@aide/contracts": "workspace:*",
     "@aide/provider-core": "workspace:*",
     "@aide/shared": "workspace:*",
+    "@muse-code/sdk": "1.4.6",
     "effect": "catalog:"
   },
   "devDependencies": {
+    "@aide/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@aide/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

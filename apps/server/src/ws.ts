@@ -136,10 +136,7 @@ import * as NodeCrypto from "node:crypto";
 import * as FeatureFlags from "@aide/shared/FeatureFlags";
 import * as HostProcess from "@aide/shared/HostProcess";
 import * as HttpObservability from "@aide/shared/httpObservability";
-import {
-  KEYBINDINGS_DEFAULTS_DIGEST,
-  extractKeybindingOverrides,
-} from "@aide/shared/keybindings";
+import { KEYBINDINGS_DEFAULTS_DIGEST, extractKeybindingOverrides } from "@aide/shared/keybindings";
 import * as Context from "effect/Context";
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -378,10 +375,7 @@ import {
   splitLargeSocketFrames,
 } from "@aide/shared/socketFrameParts";
 import { isTelemetryIdHash } from "@aide/shared/telemetryId";
-import {
-  sameUsageLimitCommandCoverage,
-  withUsageLimitsCommands,
-} from "@aide/shared/usageLimits";
+import { sameUsageLimitCommandCoverage, withUsageLimitsCommands } from "@aide/shared/usageLimits";
 import * as AgentSessionScanner from "./project/AgentSessionScanner.ts";
 import * as AgentSessionImporter from "./project/AgentSessionImporter.ts";
 import * as UsageLimitSources from "./usage/UsageLimitSources.ts";

@@ -11,10 +11,7 @@ import {
 // The hub runs at origin root; aide strips its prefix and the Device panel derives stream URLs from it.
 import { waitForHttpReady } from "@aide/shared/httpReadiness";
 import * as HostProcess from "@aide/shared/HostProcess";
-import {
-  resolveNodeExecutable,
-  type NodeRuntimeUnavailableError,
-} from "@aide/shared/nodeRuntime";
+import { resolveNodeExecutable, type NodeRuntimeUnavailableError } from "@aide/shared/nodeRuntime";
 import * as NetService from "@aide/shared/Net";
 import { isCommandAvailable } from "@aide/shared/shell";
 import * as Clock from "effect/Clock";

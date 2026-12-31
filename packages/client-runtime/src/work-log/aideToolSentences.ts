@@ -17,7 +17,10 @@ export function aideToolSentence(labels: ReadonlyArray<string>): AideToolSentenc
   return AIDE_TOOL_SENTENCES.get(labels.join("\n"));
 }
 
-const AIDE_TOOL_SENTENCES: ReadonlyMap<string, AideToolSentence> = new Map<string, AideToolSentence>([
+const AIDE_TOOL_SENTENCES: ReadonlyMap<string, AideToolSentence> = new Map<
+  string,
+  AideToolSentence
+>([
   [
     "Link\nLinking\nLinked\na pull request",
     {

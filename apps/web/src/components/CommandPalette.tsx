@@ -5,11 +5,7 @@ import { promptLinkRepositoryOf } from "@aide/client-runtime/prompt-links";
 import { threadPullRequestLinkMode } from "@aide/client-runtime/thread-pull-request-compatibility";
 import { visibleThreadPullRequests } from "@aide/shared/threadPullRequests";
 
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@aide/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
 import {
   canCreateProjectInEnvironment,
   getCloneDestinationBrowsePath,

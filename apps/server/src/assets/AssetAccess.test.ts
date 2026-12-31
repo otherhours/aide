@@ -8,13 +8,7 @@ import {
   AssetPreviewTypeValidationError,
   SOURCE_CONTROL_MEDIA_ASSET,
 } from "@aide/contracts/assets";
-import {
-  CommandId,
-  EventId,
-  ProjectId,
-  ThreadId,
-  TurnItemId,
-} from "@aide/contracts/baseSchemas";
+import { CommandId, EventId, ProjectId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
 import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
 import { PROJECT_FAVICON_FALLBACK_MARKER } from "@aide/shared/projectFavicon";
@@ -703,7 +697,9 @@ it.layer(layerOrchestrator, { excludeTestServices: true })("AssetAccess", (it) =
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.realPath(yield* fs.makeTempDirectoryScoped({ prefix: "aide-link-" }));
+        const root = yield* fs.realPath(
+          yield* fs.makeTempDirectoryScoped({ prefix: "aide-link-" }),
+        );
         yield* fs.writeFileString(path.join(root, "page.xhtml"), "<html/>");
         yield* fs.writeFileString(path.join(root, "real.pdf"), "%PDF-1.4");
         const link = path.join(root, "report.pdf");

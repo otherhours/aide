@@ -1,8 +1,4 @@
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@aide/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
 import type { ScopedThreadRef } from "@aide/contracts/environment";
 import type { ClientSettings } from "@aide/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";

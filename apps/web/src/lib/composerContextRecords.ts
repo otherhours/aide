@@ -1,7 +1,4 @@
-import {
-  capitalizeTerm,
-  sourceControlClients,
-} from "@aide/client-runtime/source-control-clients";
+import { capitalizeTerm, sourceControlClients } from "@aide/client-runtime/source-control-clients";
 import type { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
 import type { ChatFileAttachment, ChatImageAttachment } from "@aide/contracts/chatAttachment";
 import {

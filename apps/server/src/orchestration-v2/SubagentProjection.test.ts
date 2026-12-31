@@ -12,10 +12,7 @@ import {
 } from "@aide/contracts/baseSchemas";
 import { IssueTrackerKind } from "@aide/contracts/issue";
 import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type {
-  OrchestrationV2Run,
-  OrchestrationV2AppThread,
-} from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2Run, OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
 import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 

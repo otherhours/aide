@@ -104,7 +104,9 @@ function layer(input: {
     Layer.provide(
       ServerConfig.layerTest(
         process.cwd(),
-        input.fileSystem ? "/tmp/aide-source-control-repos" : { prefix: "aide-source-control-repos-" },
+        input.fileSystem
+          ? "/tmp/aide-source-control-repos"
+          : { prefix: "aide-source-control-repos-" },
       ),
     ),
   );

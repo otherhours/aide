@@ -43,10 +43,7 @@ import * as NetService from "@aide/shared/Net";
 import { trackAgentProcess, AgentScope } from "@aide/shared/AgentScope";
 import { imageMimeTypeFromBytes } from "@aide/shared/image";
 import * as HostProcess from "@aide/shared/HostProcess";
-import {
-  DEFAULT_VARIANT_CHOICE_ID,
-  getModelSelectionStringOptionValue,
-} from "@aide/shared/model";
+import { DEFAULT_VARIANT_CHOICE_ID, getModelSelectionStringOptionValue } from "@aide/shared/model";
 import { parseSemver } from "@aide/shared/semver";
 import { resolveSpawnCommand } from "@aide/shared/shell";
 const encodeUnknownJsonStringExit = Schema.encodeUnknownExit(Schema.fromJsonString(Schema.Unknown));

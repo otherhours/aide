@@ -2,18 +2,10 @@
 // Consuming tools keep values out of transcripts, projections, clients and model context.
 // A `file` request instead moves its value to an owner-only file for the agent's own shell.
 // A secret the user pasted in chat goes straight to such a file, with no card.
-import {
-  CommandId,
-  SecretRef,
-  type ProjectId,
-  type ThreadId,
-} from "@aide/contracts/baseSchemas";
+import { CommandId, SecretRef, type ProjectId, type ThreadId } from "@aide/contracts/baseSchemas";
 import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
 import type { SecretReference } from "@aide/contracts/secretReference";
-import {
-  SecretRequestError,
-  type SecretRequestAnswerInput,
-} from "@aide/contracts/secretRequest";
+import { SecretRequestError, type SecretRequestAnswerInput } from "@aide/contracts/secretRequest";
 import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
 
 import * as Clock from "effect/Clock";

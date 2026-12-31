@@ -63,7 +63,10 @@ export interface aide extends AideState {
    * Opens the app, signed in, at a path or on a thread `aide.thread` returned. Opening the thread
    * by its link is the reliable way to reach it: a sidebar row covers its own title text.
    */
-  readonly open: (target?: string | AideThread, settings?: Partial<ClientSettings>) => Promise<void>;
+  readonly open: (
+    target?: string | AideThread,
+    settings?: Partial<ClientSettings>,
+  ) => Promise<void>;
 }
 
 /** e2e's fixtures are promise functions; this is the one place an Effect becomes a promise. */

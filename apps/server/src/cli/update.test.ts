@@ -259,7 +259,9 @@ it.layer(NodeServices.layer)("aide update launcher", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.realPath(yield* fs.makeTempDirectoryScoped({ prefix: "aide-update-" }));
+      const root = yield* fs.realPath(
+        yield* fs.makeTempDirectoryScoped({ prefix: "aide-update-" }),
+      );
       const home = path.join(root, "home");
       const alias = path.join(root, "home-link");
       const baseDir = symlinked ? alias : home;

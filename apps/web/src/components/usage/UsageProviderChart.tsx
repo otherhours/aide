@@ -4,12 +4,7 @@ import { T, useGT, useLocale, useMessages } from "gt-react";
 import { useLayoutEffect, useRef, useState } from "react";
 
 import type { DailyTotals, HourlyTotals } from "@aide/shared/usageMerge";
-import {
-  formatDayShort,
-  formatHourShort,
-  formatTokens,
-  formatUsd,
-} from "@aide/shared/usageFormat";
+import { formatDayShort, formatHourShort, formatTokens, formatUsd } from "@aide/shared/usageFormat";
 import { formatRelativeHourShort } from "@aide/shared/usageFormatCopy";
 import { cn } from "~/lib/utils";
 import { PROVIDER_ORDER, PROVIDER_PRESENTATION } from "./usageProviders";

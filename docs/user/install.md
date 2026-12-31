@@ -22,9 +22,9 @@ irm https://github.com/otherhours/aide | iex
 
 Set `AIDE_CHANNEL=nightly` for nightly builds or `AIDE_VERSION=<ver>` to pin a version. On macOS and Linux, if the desktop app already set up a newer `aide`, the script keeps it unless you set one of these. To try once without installing, run `npx aide@latest` (requires Node.js; always runs the latest stable release).
 
-| Task                          | Command                                                                 |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| Start server and open web app | `aide` (or `aide ./my-project`)                                             |
+| Task                          | Command                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| Start server and open web app | `aide` (or `aide ./my-project`)                                           |
 | Start server without browser  | `aide serve`                                                              |
 | Set up remote access          | `aide up` ([Remote access](./remote-access.md))                           |
 | Run in the background         | `aide service install` ([Background service](./background-service.md))    |
@@ -48,13 +48,13 @@ node apps/server/dist/bin.mjs
 
 Choose your installer on the [download page](https://github.com/otherhours/aide/releases) or install via a package manager:
 
-| Platform                | Command                                                          |
-| ----------------------- | ---------------------------------------------------------------- |
-| macOS                   | `brew install --cask aide-code`                                    |
+| Platform                | Command                                                         |
+| ----------------------- | --------------------------------------------------------------- |
+| macOS                   | `brew install --cask aide-code`                                 |
 | Windows                 | `winget install otherhours.aide` or `scoop install extras/aide` |
-| Debian / Ubuntu         | `sudo apt install ./aide-*.deb`                               |
-| Arch Linux              | `yay -S aide-bin` (or `yay -S aide-nightly-bin`)             |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#aide`     |
+| Debian / Ubuntu         | `sudo apt install ./aide-*.deb`                                 |
+| Arch Linux              | `yay -S aide-bin` (or `yay -S aide-nightly-bin`)                |
+| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#aide`      |
 
 If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
@@ -110,8 +110,8 @@ If a working CLI times out during aide's readiness check, increase its probe dea
 AIDE_CODEX_PROBE_TIMEOUT_MS=60000 AIDE_CLAUDE_PROBE_TIMEOUT_MS=60000 aide serve
 ```
 
-| Provider       | Environment variable                   |
-| -------------- | -------------------------------------- |
+| Provider       | Environment variable                 |
+| -------------- | ------------------------------------ |
 | Codex          | `AIDE_CODEX_PROBE_TIMEOUT_MS`        |
 | Claude         | `AIDE_CLAUDE_PROBE_TIMEOUT_MS`       |
 | Grok Build     | `AIDE_CURSOR_PROBE_TIMEOUT_MS`       |

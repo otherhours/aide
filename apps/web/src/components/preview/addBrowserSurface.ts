@@ -1,7 +1,4 @@
-import {
-  mapAtomCommandResult,
-  type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+import { mapAtomCommandResult, type AtomCommandResult } from "@aide/client-runtime/state/runtime";
 import type { ScopedThreadRef } from "@aide/contracts/environment";
 import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
 

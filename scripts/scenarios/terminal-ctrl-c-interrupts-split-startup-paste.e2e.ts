@@ -29,7 +29,11 @@ test(
   WEB,
   async ({ aide, app, browser, screen }) => {
     const cwd = await aide.project("demo", { "startup.mjs": PROBE });
-    const thread = await aide.thread({ project: cwd, title: "Startup prompt", messages: ["hello"] });
+    const thread = await aide.thread({
+      project: cwd,
+      title: "Startup prompt",
+      messages: ["hello"],
+    });
     const withFs = <A, E>(use: (fs: FileSystem.FileSystem) => Effect.Effect<A, E>) =>
       runPromise(Effect.flatMap(FileSystem.FileSystem, use));
     const read = (file: string) =>

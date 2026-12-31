@@ -7,11 +7,11 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@effect/platform-node": "catalog:",
     "@aide/contracts": "workspace:*",
     "@aide/provider-core": "workspace:*",
     "@aide/shared": "workspace:*",
     "@aide/source-control-core": "workspace:*",
+    "@effect/platform-node": "catalog:",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -1,7 +1,4 @@
-import type {
-  SourceControlDiscoveryResult,
-  VcsDiscoveryItem,
-} from "@aide/contracts/sourceControl";
+import type { SourceControlDiscoveryResult, VcsDiscoveryItem } from "@aide/contracts/sourceControl";
 import type { VcsDriverKind } from "@aide/contracts/vcs";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

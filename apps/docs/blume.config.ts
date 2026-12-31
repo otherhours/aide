@@ -31,8 +31,7 @@ function sidebarFromReadme() {
 
 export default defineConfig({
   title: "aide Docs",
-  description:
-    "Documentation for aide, an unofficial fork based on the aide source code.",
+  description: "Documentation for aide, an unofficial fork based on the aide source code.",
   logo: { image: "/logo.svg", text: "aide", href: "https://github.com/otherhours/aide" },
   github: { owner: "otherhours", repo: "aide", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },

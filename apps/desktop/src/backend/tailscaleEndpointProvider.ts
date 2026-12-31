@@ -1,9 +1,6 @@
 import { createAdvertisedEndpoint } from "@aide/shared/advertisedEndpoint";
 import { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
-import type {
-  AdvertisedEndpoint,
-  AdvertisedEndpointProvider,
-} from "@aide/contracts/remoteAccess";
+import type { AdvertisedEndpoint, AdvertisedEndpointProvider } from "@aide/contracts/remoteAccess";
 import {
   DEFAULT_TAILSCALE_SERVE_PORT,
   buildTailscaleHttpsBaseUrl,

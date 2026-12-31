@@ -1,7 +1,4 @@
-import {
-  AuthOrchestrationOperateScope,
-  EnvironmentAuthorizationError,
-} from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
 import { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { EDITORS, EditorId } from "@aide/contracts/editor";
 import {

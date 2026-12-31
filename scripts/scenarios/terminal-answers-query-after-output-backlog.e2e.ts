@@ -46,7 +46,11 @@ test(
   WEB,
   async ({ aide, app, browser, screen }) => {
     const cwd = await aide.project("demo", { "probe.mjs": PROBE });
-    const thread = await aide.thread({ project: cwd, title: "Terminal output", messages: ["hello"] });
+    const thread = await aide.thread({
+      project: cwd,
+      title: "Terminal output",
+      messages: ["hello"],
+    });
     const terminal = { threadId: ThreadId.make(thread.threadId), terminalId: DEFAULT_TERMINAL_ID };
     const connect = rpcClient(AIDE_HOME, app.baseUrl ?? "");
     await runPromise(

@@ -4,11 +4,7 @@ import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import type { RuntimeMode } from "@aide/contracts/providerPolicy";
 import { AcpScript, makeAcpContractDriver } from "@aide/provider-acp/testing";
 import { FxSettings } from "@aide/provider-fx/settings";
-import {
-  FX_ACP_CANCEL_BEHAVIOR,
-  FX_DRIVER_KIND,
-  makeFxAdapter,
-} from "@aide/provider-fx/testing";
+import { FX_ACP_CANCEL_BEHAVIOR, FX_DRIVER_KIND, makeFxAdapter } from "@aide/provider-fx/testing";
 import * as AdapterContract from "@aide/provider-testing/adapterContract";
 import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
 import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";

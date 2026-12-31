@@ -105,7 +105,8 @@ describe("DesktopPreReadyPlatform", () => {
       desktopName = name;
     });
     writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
-      if (path === "/xdg/applications/io.github.otherhours.aide.desktop") desktopEntry = String(contents);
+      if (path === "/xdg/applications/io.github.otherhours.aide.desktop")
+        desktopEntry = String(contents);
       if (path === "/xdg/io.github.otherhours.aide/open-url") handler = String(contents);
       if (path === iconPath) iconInstalled = Buffer.compare(Buffer.from(contents), iconBytes) === 0;
     });
@@ -133,7 +134,10 @@ describe("DesktopPreReadyPlatform", () => {
         );
         const identity = yield* Effect.promise(() => portalIdentity);
         assert.equal(identity.desktopName, "io.github.otherhours.aide.desktop");
-        assert.include(identity.desktopEntry ?? "", "Exec=/xdg/io.github.otherhours.aide/open-url %U");
+        assert.include(
+          identity.desktopEntry ?? "",
+          "Exec=/xdg/io.github.otherhours.aide/open-url %U",
+        );
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
         assert.include(identity.handler ?? "", "AIDE_HOME='/home/alice/.aide-desktop'");
         assert.include(identity.desktopEntry ?? "", "Name=aide\n");
@@ -181,9 +185,7 @@ describe("DesktopPreReadyPlatform", () => {
           );
           assert.deepEqual(
             symlinkSyncMock.mock.calls,
-            restored
-              ? [["aide-x86_64.AppImage", "/Applications/aide-0.1.8-x86_64.AppImage"]]
-              : [],
+            restored ? [["aide-x86_64.AppImage", "/Applications/aide-0.1.8-x86_64.AppImage"]] : [],
           );
           assert.include(
             files.get("/xdg/io.github.otherhours.aide/open-url"),
@@ -238,7 +240,10 @@ describe("DesktopPreReadyPlatform", () => {
         const entryPath = writeFileSyncMock.mock.calls.find(([path]) =>
           path.endsWith(".desktop"),
         )?.[0];
-        assert.equal(entryPath, "/home/alice/.local/share/applications/io.github.otherhours.aide.desktop");
+        assert.equal(
+          entryPath,
+          "/home/alice/.local/share/applications/io.github.otherhours.aide.desktop",
+        );
       }),
     ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
   });

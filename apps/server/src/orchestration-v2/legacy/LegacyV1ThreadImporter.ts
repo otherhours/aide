@@ -2,13 +2,7 @@ import {
   threadPullRequestKeysEqual,
   threadPullRequestsOf,
 } from "../../sourceControl/threadPullRequests.ts";
-import {
-  EventId,
-  MessageId,
-  ProjectId,
-  ThreadId,
-  TurnItemId,
-} from "@aide/contracts/baseSchemas";
+import { EventId, MessageId, ProjectId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
 import { ChatAttachment } from "@aide/contracts/chatAttachment";
 import { OrchestrationMessageContext } from "@aide/contracts/composerContext";
 import { DEFAULT_MODEL } from "@aide/contracts/model";
@@ -21,10 +15,7 @@ import {
   OrchestrationV2AppThreadJson,
 } from "@aide/contracts/orchestrationV2";
 import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import {
-  ThreadLinkedPullRequest,
-  ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
+import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
 import * as KeyedLock from "@aide/shared/KeyedLock";
 import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
 import * as Cause from "effect/Cause";
