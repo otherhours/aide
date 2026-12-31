@@ -16,20 +16,6 @@ const workspaceFiles = [
   "apps/server/package.json",
   "apps/desktop/package.json",
   "apps/web/package.json",
-  "apps/mobile/package.json",
-  "apps/mobile/modules/aide-highlights/package.json",
-  "apps/mobile/modules/aide-source-text/package.json",
-  "apps/mobile/modules/aide-review-diff/package.json",
-  "apps/mobile/modules/aide-terminal/package.json",
-  "apps/mobile-nitro/package.json",
-  "apps/mobile-nitro/Modules/AideClerk/package.json",
-  "apps/mobile-nitro/Modules/AideHighlights/package.json",
-  "apps/mobile-nitro/Modules/AideMarkdown/package.json",
-  "apps/mobile-nitro/Modules/AidePlatform/package.json",
-  "apps/mobile-nitro/Modules/AideReviewDiff/package.json",
-  "apps/mobile-nitro/Modules/AideTerminal/package.json",
-  "apps/mobile-nitro/Modules/AideUIKit/package.json",
-  "apps/mobile-nitro/Modules/AideVoice/package.json",
   "apps/docs/package.json",
   "oxlint-plugin-aide/package.json",
   "packages/audio-cpp/package.json",
@@ -81,7 +67,7 @@ function copyWorkspaceManifestFixture(targetRoot: string): void {
   }
 
   // Fork tarballs that file: dependencies install from.
-  for (const forks of ["apps/mobile/deps", "apps/web/deps"]) {
+  for (const forks of ["apps/web/deps"]) {
     const source = NodePath.resolve(repoRoot, forks);
     if (NodeFS.existsSync(source)) {
       NodeFS.cpSync(source, NodePath.resolve(targetRoot, forks), { recursive: true });
