@@ -1,12 +1,12 @@
 version: 2
 updates:
+  # Keep open-pull-requests-limit at 0 to disable routine version updates while
+  # allowing Dependabot security updates for vulnerability fixes.
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
-    groups:
-      js-dependencies:
-        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 0
 
   - package-ecosystem: "cargo"
     directories:
@@ -15,6 +15,4 @@ updates:
       - "/native/hyprland-snap-shot"
     schedule:
       interval: "weekly"
-    groups:
-      rust-dependencies:
-        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 0
