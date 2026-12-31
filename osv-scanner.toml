@@ -1,0 +1,123 @@
+# Time-bounded vulnerability ignores for ./pnpm-lock.yaml.
+# Auto-loaded by osv-scanner only for lockfiles in the repository root.
+# Re-evaluate before effectiveUntil or when apps/docs dependencies upgrade.
+
+[[IgnoredVulns]]
+id = "CVE-2026-145164"
+effectiveUntil = 2027-03-31
+reason = "Docs-build-only via apps/docs -> blume@2.3.2 (domutils 2.8.0 via epub-gen-memory@1.1.2, 3.2.2 via node-html-parser and svgo). getFeed() is not reached on untrusted feeds, and no 2.x/3.x backport exists."
+
+[[IgnoredVulns]]
+id = "CVE-2026-145165"
+effectiveUntil = 2027-03-31
+reason = "Docs-build-only via apps/docs -> blume@2.3.2 (domutils 2.8.0 via epub-gen-memory@1.1.2, 3.2.2 via node-html-parser and svgo). removeSubsets() runs only during trusted first-party docs builds, and no 2.x/3.x backport exists."
+
+# Temporary bridge for build-time-only tar@7.5.24 HIGH alerts (#115-#122, #124-#136).
+# Server runtime already uses tar@8.2.3. PR #38 removes the node-gyp chain.
+# Remove all entries below once electron-builder/app-builder-lib v27 GA and
+# @mapbox/node-pre-gyp@3 ship and "tar@^7": "7.5.24" is deleted from pnpm-workspace.yaml.
+
+[[IgnoredVulns]]
+id = "CVE-2026-140118"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140119"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140229"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140230"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140231"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140234"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140235"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140236"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140238"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140239"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140240"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140241"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140244"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140245"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140246"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140247"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140248"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140249"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140250"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140251"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
+
+[[IgnoredVulns]]
+id = "CVE-2026-140252"
+effectiveUntil = 2027-03-31
+reason = "Build-time-only via tar@7.5.24 (app-builder-lib@26.16.1 and @mapbox/node-pre-gyp@2.0.3); server runtime uses tar@8.2.3. Remove once v27 GA and @mapbox/node-pre-gyp@3 ship."
