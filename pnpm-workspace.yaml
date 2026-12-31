@@ -96,7 +96,7 @@ catalog:
   undici: 8.14.1
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0
-  ws: 8.22.0
+  ws: 8.23.4
   yaml: ^2.9.0
   # Markdown pipeline: the server counts find matches with the same parser the
   # web renders with, so both must resolve to one version.
@@ -223,6 +223,14 @@ overrides:
   # zod 3 has a high advisory (GHSA-mrhx-c7xc-m3w5) fixed only in 4.6.6. @vercel/config only
   # builds a z.object of z.string().regex() and calls parse, which zod 4 keeps unchanged.
   "@vercel/config>zod": 4.6.7
+  # js-yaml 3.15.2 and 4.3.2 have a high DoS advisory (CVE-2026-162278), fixed in 3.15.3 / 4.3.3.
+  "js-yaml@^3": "3.15.3"
+  "js-yaml@^4": "4.3.3"
+  # http-cache-semantics 4.2.0 has a high Vary wildcard advisory (CVE-2026-93750), fixed in 4.3.0.
+  "http-cache-semantics@^4": "4.3.0"
+  # apps/server uses tar 8.2.3 directly. Build-time consumers (app-builder-lib, @mapbox/node-pre-gyp,
+  # node-gyp) still declare tar ^7; pin them to the latest 7.x patch until they migrate to v8.
+  "tar@^7": "7.5.24"
   # cross-spawn 7.0.6 has a Windows command injection advisory (CVE-2026-137197), fixed in 7.1.1.
   # 7.1.2 is already in the lockfile; pin all ^7 consumers to it.
   "cross-spawn@^7": "7.1.2"
@@ -298,7 +306,7 @@ patchedDependencies:
   prosemirror-view@1.42.3: patches/prosemirror-view@1.42.3.patch
   # Small compressed messages skip libuv's thread pool, so slow file reads no longer hold up
   # pings and other short RPC messages.
-  ws@8.22.0: patches/ws@8.22.0.patch
+  ws@8.23.4: patches/ws@8.23.4.patch
   # A hover trigger whose `render` switches element (a disabled button in a span, a row that becomes a
   # button) moves its native hover listeners to the new node; its tooltip never opened again before.
   "@base-ui/react@1.9.0": patches/@base-ui__react@1.9.0.patch
