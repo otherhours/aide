@@ -12,11 +12,16 @@ test(
   async ({ aide, app, browser, screen }) => {
     const project = await aide.project("demo");
     const moved = await aide.thread({ project, title: "First pinned thread", messages: ["Start"] });
-    const other = await aide.thread({ project, title: "Second pinned thread", messages: ["Start"] });
+    const other = await aide.thread({
+      project,
+      title: "Second pinned thread",
+      messages: ["Start"],
+    });
 
     const withClient = <A, E>(
       use: (client: Effect.Success<ReturnType<typeof rpcClient>>) => Effect.Effect<A, E>,
-    ) => runPromise(rpcClient(AIDE_HOME, app.baseUrl ?? "").pipe(Effect.flatMap(use), Effect.scoped));
+    ) =>
+      runPromise(rpcClient(AIDE_HOME, app.baseUrl ?? "").pipe(Effect.flatMap(use), Effect.scoped));
 
     await withClient((client) =>
       Effect.gen(function* () {

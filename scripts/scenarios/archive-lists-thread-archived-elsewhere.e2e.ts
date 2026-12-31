@@ -99,7 +99,11 @@ test(
     try {
       await runPromise(settings.apply);
       const project = await aide.project("demo");
-      const thread = await aide.thread({ project, title: "Archived elsewhere", messages: ["first"] });
+      const thread = await aide.thread({
+        project,
+        title: "Archived elsewhere",
+        messages: ["first"],
+      });
       await aide.open("/settings/archived");
       await expect(screen.getByText("No archived threads")).toBeVisible();
 

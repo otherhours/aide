@@ -1,7 +1,4 @@
-import {
-  type LinkedThreadOpen,
-  resolveLinkedThreadOpen,
-} from "@aide/client-runtime/linked-thread";
+import { type LinkedThreadOpen, resolveLinkedThreadOpen } from "@aide/client-runtime/linked-thread";
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 
 import { useConnectedEnvironmentIds, useEnvironmentLabel } from "../../state/environments";

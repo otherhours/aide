@@ -10,43 +10,27 @@ const INERT = [
   /^\.(agents|cursor|vscode|devcontainer|macroscope|repos)\//,
   /^[^/]+\.md$/,
   /^LICENSE$/,
+  /^osv-scanner\.toml$/,
+  /^\.github\/workflows\/osv-scanner\.yml$/,
 ];
 
-// Shared test setup and vendored mobile dependencies affect every package.
+// Shared test setup affects every package.
 const RUNS_EVERYTHING = [
   /^packages\/shared\/src\/(HostProcess|testing\/(longTempDir|providerEnv|gitEnv|gitRepositoryEnv))\.ts$/,
-  /^apps\/mobile\/deps\//,
 ];
 
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@aide/desktop", "@aide/mobile", "@aide/web", "aide"]],
+  [/^scripts\/lib\//, ["@aide/desktop", "@aide/web", "aide"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
   [/^apps\/desktop\/gnome-extension\//, ["@aide/scripts"]],
   [/^native\/browser-secret\//, ["@aide/desktop"]],
   [/^native\/kde-snap-shot\//, ["@aide/desktop"]],
   [/^native\/mac-modifier-pair\//, ["@aide/desktop"]],
-  [/^native\/libghostty-vt\//, ["@aide/web", "@aide/mobile-nitro"]],
+  [/^native\/libghostty-vt\//, ["@aide/web"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
   [/^docs\/user\/remote-relay-troubleshooting\.md$/, ["aide"]],
-  // apps/mobile-nitro imports/bundles/symlinks shared catalogs, assets, browser streams, and native sources from apps/mobile.
-  [/^apps\/mobile\/gt\.config\.json$/, ["@aide/mobile-nitro"]],
-  [/^apps\/mobile\/src\/i18n\/translations\//, ["@aide/mobile-nitro"]],
-  [/^apps\/mobile\/assets\//, ["@aide/mobile-nitro"]],
-  [
-    /^apps\/mobile\/src\/features\/(browser\/preview-stream|devices\/device-stream)\.browser\.ts$/,
-    ["@aide/mobile-nitro"],
-  ],
-  [/^apps\/mobile\/modules\/(aide-highlights|aide-terminal)\//, ["@aide/mobile-nitro"]],
-  [
-    /^apps\/mobile\/modules\/aide-preview-tunnel\/ios\/AideSocksListener\.swift$/,
-    ["@aide/mobile-nitro"],
-  ],
-  [
-    /^apps\/mobile\/modules\/aide-native-controls\/android\/src\/main\/java\/com\/aide\/media\//,
-    ["@aide/mobile-nitro"],
-  ],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 
@@ -54,27 +38,12 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text, and each client's search
   // order to test where results land.
-  "@aide/evals": [
-    "aide",
-    "@aide/client-runtime",
-    "@aide/mobile",
-    "@aide/mobile-nitro",
-    "@aide/web",
-  ],
+  "@aide/evals": ["aide", "@aide/client-runtime", "@aide/web"],
   "@aide/provider-pi": ["@aide/client-runtime"],
-  "@aide/scripts": [
-    "@aide/desktop",
-    "@aide/mobile",
-    "@aide/web",
-    "aide",
-    "@aide/provider-cursor",
-  ],
+  "@aide/scripts": ["@aide/desktop", "@aide/web", "aide", "@aide/provider-cursor"],
 };
 // The server bundles the web build without importing it.
 const BUILD_ONLY_DEPS = { aide: ["@aide/web"] };
-
-const MOBILE_NATIVE =
-  /^apps\/mobile\/.*\.(swift|kt|kts)$|^apps\/mobile\/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts\/mobile-native-static-check\.ts$|^package\.json$|^\.github\/workflows\/ci\.yml$|^\.github\/scripts\/ci-changes\.cjs$|^\.github\/actions\/ci-changes\//s;
 
 // Startup, migration, settlement, and sidebar paths that decide whether an upgraded user's
 // threads show after launch. Build runs scripts/smoke-desktop-app.ts for them, so they do not
@@ -93,7 +62,7 @@ const DESKTOP_LAUNCH = [
 
 // The vendored terminal library, and what builds it or checks it.
 const GHOSTTY =
-  /^native\/libghostty-vt\/|^packages\/terminal-ghostty\/src\/vendor\/|^apps\/mobile\/modules\/aide-terminal\/(Vendor|scripts|android\/src\/main\/jniLibs)\/|^apps\/web\/scripts\/(build-libghostty-wasm\.sh|ghostty-write-pty\.zig)$|^\.github\/scripts\/ghostty-binaries\.sh$/;
+  /^native\/libghostty-vt\/|^packages\/terminal-ghostty\/src\/vendor\/|^apps\/web\/scripts\/(build-libghostty-wasm\.sh|ghostty-write-pty\.zig)$/;
 
 const OWN_TEST_JOB = new Set(["aide", "@aide/web", "@aide/monorepo"]);
 // Packages whose `test` task lives in vite.config.ts (for Vite+ caching) rather than package.json scripts.
@@ -104,7 +73,6 @@ const VITE_TASK_TEST_PACKAGES = new Set([
   "@aide/evals",
   "@aide/issue-tracker-jira",
   "@aide/issue-tracker-linear",
-  "@aide/mobile",
   "@aide/oxlint-plugin-aide",
   "@aide/provider-acp",
   "@aide/provider-acp-registry",
@@ -258,7 +226,6 @@ function decide(files, packages, full) {
       rust: everything || rust,
       release_smoke: scriptsChanged,
       ghostty: files === null || files.some((file) => GHOSTTY.test(file)),
-      mobile_native: files === null || files.some((file) => MOBILE_NATIVE.test(file)),
     },
   };
 }

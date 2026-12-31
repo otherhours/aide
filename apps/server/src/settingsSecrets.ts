@@ -1,8 +1,5 @@
 import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@aide/contracts/device";
-import type {
-  ProviderInstanceConfig,
-  ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
+import type { ProviderInstanceConfig, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import {
   AntigravitySettings,
   ClaudeSettings,
@@ -13,10 +10,7 @@ import {
   secretSettingsFields,
   type ServerSettings,
 } from "@aide/contracts/settings";
-import {
-  type SettingsSecretValue,
-  isSecretReference,
-} from "@aide/contracts/settingsSecretValue";
+import { type SettingsSecretValue, isSecretReference } from "@aide/contracts/settingsSecretValue";
 import type { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
 import * as Predicate from "effect/Predicate";
 import { acpRegistryClient } from "@aide/provider-acp-registry/client";

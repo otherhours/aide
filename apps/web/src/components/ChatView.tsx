@@ -95,10 +95,7 @@ import {
   type ThreadId,
 } from "@aide/contracts/baseSchemas";
 import type { ChatFileAttachment } from "@aide/contracts/chatAttachment";
-import type {
-  ResponseContextRecord,
-  ThreadContextRecord,
-} from "@aide/contracts/composerContext";
+import type { ResponseContextRecord, ThreadContextRecord } from "@aide/contracts/composerContext";
 import type { ScopedThreadRef } from "@aide/contracts/environment";
 import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
 import type { ModelSelection } from "@aide/contracts/modelSelection";

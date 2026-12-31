@@ -4,10 +4,7 @@ import {
   type ProviderInstanceEnvironment,
 } from "@aide/contracts/providerInstance";
 import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import {
-  parseCliVersionResult,
-  spawnAndCollect,
-} from "@aide/provider-core/server/snapshotProbe";
+import { parseCliVersionResult, spawnAndCollect } from "@aide/provider-core/server/snapshotProbe";
 import { AgentScope, createScopeStopper, trackAgentProcess } from "@aide/shared/AgentScope";
 import * as HostProcess from "@aide/shared/HostProcess";
 import { resolveCommandPath } from "@aide/shared/shell";

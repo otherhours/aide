@@ -87,7 +87,9 @@ const decodeLogEntry = Schema.decodeUnknownSync(
 );
 
 const emptySecretStoreLayer = ServerSecretStore.layer.pipe(
-  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-managed-endpoint-secrets-" })),
+  Layer.provide(
+    ServerConfig.layerTest(process.cwd(), { prefix: "aide-managed-endpoint-secrets-" }),
+  ),
   Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
   Layer.orDie,
 );
@@ -496,7 +498,9 @@ describe("CloudManagedEndpointRuntime", () => {
       Effect.gen(function* () {
         const context = yield* Layer.build(
           ServerSecretStore.layer.pipe(
-            Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-transport-test-" })),
+            Layer.provide(
+              ServerConfig.layerTest(process.cwd(), { prefix: "aide-transport-test-" }),
+            ),
             Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
           ),
         );

@@ -81,10 +81,7 @@ import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "./providerErrorMessage.ts";
 import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
 import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import {
-  makeProviderFailure,
-  makeProviderRetryTurnItem,
-} from "@aide/provider-core/server/failure";
+import { makeProviderFailure, makeProviderRetryTurnItem } from "@aide/provider-core/server/failure";
 import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
 import { providerMessageTextWithAttachmentPaths } from "@aide/provider-core/server/attachmentPrompt";
 import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";

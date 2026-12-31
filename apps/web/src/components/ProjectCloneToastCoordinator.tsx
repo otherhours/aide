@@ -7,10 +7,7 @@ import {
   squashAtomCommandFailure,
 } from "@aide/client-runtime/state/runtime";
 import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import {
-  projectCloneDisplayName,
-  type ProjectCloneSnapshot,
-} from "@aide/contracts/projectClone";
+import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@aide/contracts/projectClone";
 import { projectCloneProgressSummary } from "@aide/client-runtime/contract-labels";
 import { useEffect, useRef } from "react";
 import { getMessages, useLocale, useMessages, msg } from "gt-react";

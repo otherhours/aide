@@ -1,9 +1,6 @@
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type {
-  ProviderInstanceConfig,
-  ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
+import type { ProviderInstanceConfig, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
 import type { ServerSettings } from "@aide/contracts/settings";
 import { usesChatGptSharing } from "@aide/shared/usageLimits";

@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { ThreadStructureTurnItem } from "@aide/client-runtime/state/shell";
-import {
-  ContextTransferId,
-  ProviderThreadId,
-  RunId,
-  ThreadId,
-} from "@aide/contracts/baseSchemas";
+import { ContextTransferId, ProviderThreadId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
 import { OrchestrationV2ProviderTurnTokenUsage } from "@aide/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 import { formatContextWindowCompactionMessage } from "../components/chat/compaction.logic";

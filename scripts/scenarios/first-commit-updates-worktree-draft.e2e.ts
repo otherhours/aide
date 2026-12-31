@@ -19,7 +19,10 @@ test(
         const folder = yield* fs.makeTempDirectory({ directory: AIDE_HOME, prefix: "services-" });
         const repository = path.join(folder, "api");
         yield* fs.makeDirectory(repository);
-        yield* fs.writeFileString(path.join(folder, "aide.json"), '{"defaultThreadEnvMode":"local"}');
+        yield* fs.writeFileString(
+          path.join(folder, "aide.json"),
+          '{"defaultThreadEnvMode":"local"}',
+        );
         yield* run("git", ["init", "--initial-branch=main"], { cwd: repository });
         const { stdout } = yield* makeState(AIDE_HOME).cli(["project", "add", folder]);
         const projectId = /Added project (\S+) /.exec(stdout)?.[1];

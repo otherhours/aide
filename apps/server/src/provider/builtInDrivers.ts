@@ -11,10 +11,7 @@ import { FxDriver, type FxDriverEnv } from "@aide/provider-fx/server";
 import { OpenCodeDriver, type OpenCodeDriverEnv } from "@aide/provider-opencode/server/driver";
 import { MuseDriver, type MuseDriverEnv } from "@aide/provider-muse/server/driver";
 import { PiDriver, type PiDriverEnv } from "@aide/provider-pi/server/driver";
-import type {
-  AnyProviderDriver,
-  ProviderUsageReaderEnv,
-} from "@aide/provider-core/server/driver";
+import type { AnyProviderDriver, ProviderUsageReaderEnv } from "@aide/provider-core/server/driver";
 import { KiroDriver, type KiroDriverEnv } from "@aide/provider-kiro/server";
 
 export type BuiltInDriversEnv =

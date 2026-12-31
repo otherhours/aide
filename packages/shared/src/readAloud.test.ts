@@ -82,7 +82,7 @@ it("reads file chips as they show, and bare addresses as a person would say them
         "https://github.com/o/docs/blob/main/Release%20Notes.md",
         "https://gitlab.com/o/r/-/blob/main/a%0Ab.md",
         "https://gitlab.com/group/sub/proj/-/merge_requests/7",
-        "<https://github.com/otherhours/aide/docs>",
+        "<https://aide.invalid/docs>",
         "https://example.org/caf%C3%A9%20menu",
         "https://example.com/api/v2/users?filter=active",
         "[labeled](https://example.com/a/b/c)",
@@ -631,7 +631,8 @@ it("keeps words separate across raw HTML line breaks", () => {
 });
 
 it("reads a bare file path in prose as the chip it shows as, cued where the path holds it", () => {
-  const markdown = "See /home/me/.aide/app.ts:42, then **/home/me/b.ts#L4-L9** and /api/users.json.";
+  const markdown =
+    "See /home/me/.aide/app.ts:42, then **/home/me/b.ts#L4-L9** and /api/users.json.";
   const speech = readAloudSpeech(markdown, false);
   expect(speech.text).toBe("See app.ts line 42, then b.ts lines 4 to 9 and /api/users.json.");
   const word = (text: string) => {

@@ -11,7 +11,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const answers = (...values: Array<boolean | null>) => {
+const answers = (...values: Array<boolean | null>): (() => boolean | null) => {
   let call = 0;
   return () => values[Math.min(call++, values.length - 1)] ?? null;
 };
@@ -24,9 +24,10 @@ describe("web runtime relay telemetry policy", () => {
       exports: false,
     },
     {
+      // Personal fork hard-disables relay tracing regardless of desktop bridge opt-in.
       surface: "desktop enabled",
       desktopBridge: { getRelayTelemetryEnabled: () => true },
-      exports: true,
+      exports: false,
     },
     {
       surface: "desktop enabled while this device's level is still loading",
@@ -36,7 +37,7 @@ describe("web runtime relay telemetry policy", () => {
     },
     {
       surface: "desktop enabled with this device at Off",
-      desktopBridge: { getRelayTelemetryEnabled: () => true },
+      desktopBridge: { getRelayTelemetryEnabled: (): boolean => true },
       tier: "off" as const,
       exports: false,
     },

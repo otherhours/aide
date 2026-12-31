@@ -163,9 +163,9 @@ describe("thread links", () => {
     expect(relabelThreadLinks("[Old](aide-thread://v1/t1)", local, () => undefined)).toBe(
       "[Old](aide-thread://v1/t1)",
     );
-    expect(relabelThreadLinks("See <aide-thread://v1/gone>", local, () => undefined, japanese)).toBe(
-      "See スレッドは利用できなくなりました",
-    );
+    expect(
+      relabelThreadLinks("See <aide-thread://v1/gone>", local, () => undefined, japanese),
+    ).toBe("See スレッドは利用できなくなりました");
   });
 
   it("shows a title with square brackets as written", () => {
@@ -219,7 +219,10 @@ describe("thread links", () => {
       separated,
     );
     expect(labels).toEqual(["Label\u2028> > example"]);
-    for (const escaped of ["\\``<aide-thread://v2/env-1/t1>`", "\\```<aide-thread://v2/env-1/t1>``"]) {
+    for (const escaped of [
+      "\\``<aide-thread://v2/env-1/t1>`",
+      "\\```<aide-thread://v2/env-1/t1>``",
+    ]) {
       expect(threadLinkRefs(escaped, local)).toEqual([]);
     }
     const indented = "    <aide-thread://v2/local/demo>\n\nSee <aide-thread://v2/local/prose>";
@@ -233,9 +236,9 @@ describe("thread links", () => {
     expect(relabelThreadLinks(">     <aide-thread://v2/local/demo>", local, () => "New")).toBe(
       ">     <aide-thread://v2/local/demo>",
     );
-    expect(relabelThreadLinks("Intro\n    <aide-thread://v2/local/prose>", local, () => "New")).toBe(
-      "Intro\n    [New](aide-thread://v2/local/prose)",
-    );
+    expect(
+      relabelThreadLinks("Intro\n    <aide-thread://v2/local/prose>", local, () => "New"),
+    ).toBe("Intro\n    [New](aide-thread://v2/local/prose)");
     for (const eol of ["\n", "\r\n", "\r"]) {
       const unclosed = `Open \`tick${eol}${eol}See <aide-thread://v2/local/t1> \``;
       expect(threadLinkRefs(unclosed, local)).toEqual([ref("local", "t1")]);
@@ -296,9 +299,9 @@ describe("thread links", () => {
         return match;
       });
     });
-    expect(threadLinkRefs("<aide-thread://v2/local/t1> [a](aide-thread://v2/there/t2)", local)).toEqual(
-      [ref("local", "t1"), ref("there", "t2")],
-    );
+    expect(
+      threadLinkRefs("<aide-thread://v2/local/t1> [a](aide-thread://v2/there/t2)", local),
+    ).toEqual([ref("local", "t1"), ref("there", "t2")]);
   });
 
   it("keeps a title's backslashes and markup characters as written", () => {
@@ -390,7 +393,7 @@ describe("hosted thread links", () => {
     expect(link).toBe("https://aide.invalid/threads/env%2E1/thread%3Adelegated%2Fmcp%253A1%2E");
     expect(parseThreadLinkHref(link)).toEqual({ ...thread, hosted: true });
     expect(hostedThreadLink(thread, "https://preview.aide.invalid/")).toMatch(
-      /^https:\/\/preview\.aide\.codes\/threads\//,
+      /^https:\/\/preview\.aide\.invalid\/threads\//,
     );
 
     const literal = ref("local", "task%3A1");

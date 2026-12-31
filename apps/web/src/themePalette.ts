@@ -63,11 +63,7 @@ import {
   type ContextChipAccentKind,
 } from "./lib/contextChipAccents";
 
-import {
-  markedTextEnglish,
-  translatableError,
-  type MarkedText,
-} from "@aide/client-runtime/errors";
+import { markedTextEnglish, translatableError, type MarkedText } from "@aide/client-runtime/errors";
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { applyThemeBackground } from "./themeBackground";
 import { applyThemeCss } from "./themeCss";

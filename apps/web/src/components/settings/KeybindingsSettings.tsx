@@ -46,10 +46,7 @@ import {
   keybindingIssueReason,
   removableKeybindingIssueTarget,
 } from "@aide/client-runtime/keybinding-issues";
-import {
-  omitUnsetWhenConditions,
-  unsetWhenCondition,
-} from "@aide/client-runtime/keybinding-when";
+import { omitUnsetWhenConditions, unsetWhenCondition } from "@aide/client-runtime/keybinding-when";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,

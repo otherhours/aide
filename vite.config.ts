@@ -7,14 +7,7 @@ import legacyMockSoupAllowlist from "./oxlint-plugin-aide/legacy-mock-soup-allow
 
 // Directories whose tests belong to a package's own test config. desktop also
 // owns the kde-snap-shot tests through its `include`.
-const TEST_CONFIG_PACKAGES = [
-  "apps/desktop",
-  "apps/mobile",
-  "apps/mobile-nitro",
-  "apps/server",
-  "apps/web",
-  "packages/client-runtime",
-];
+const TEST_CONFIG_PACKAGES = ["apps/desktop", "apps/server", "apps/web", "packages/client-runtime"];
 
 // `vp test run <file>` from the repo root hands each file to its package's
 // config. Other directories that load this config, such as apps/server, keep one
@@ -36,12 +29,6 @@ const includesTestProject = (project: string) => ownedTestProjects?.has(project)
 
 const RESTRICTED_IMPORT_PATHS = [
   {
-    name: "react-native",
-    importNames: ["FlatList"],
-    message:
-      "Use LegendList from @legendapp/list/react-native, with renderScrollComponent={NativeScrollView} in a screen. Pass whatever renderItem reads through extraData: rows only re-render when their item or extraData changes.",
-  },
-  {
     name: "@aide/client-runtime",
     message:
       "Import from an explicit @aide/client-runtime/* subpath. The package has no root export.",
@@ -55,18 +42,6 @@ const RESTRICTED_IMPORT_PATHS = [
     name: "@pierre/diffs/react",
     importNames: ["CodeView"],
     message: "Use StyledDiffCodeView so web diff surfaces share styling and virtualized geometry.",
-  },
-  {
-    name: "react-native-screens",
-    importNames: ["ScrollViewMarker"],
-    message:
-      "Use NativeScrollViewMarker or NativeScrollView (src/native/NativeScrollViewMarker.tsx): they carry the header's scroll-edge blur under the Duo's vertical bar.",
-  },
-  {
-    name: "react-native",
-    importNames: ["RefreshControl"],
-    message:
-      "Use RefreshControl from src/components/ui/RefreshControl: Android bottom sheets own the pull at the top, so it steps aside there.",
   },
 ];
 
@@ -277,28 +252,17 @@ export const lintIgnorePatterns = [
   "**/*.graphql.ts",
   "packages/source-control-github/schema/**",
   "apps/server/schema/**",
-  "apps/mobile/android/**",
-  "apps/mobile/ios/**",
-  "apps/mobile/uniwind-types.d.ts",
-  // These re-export nitrogen output, which exists only after a native prepare.
-  "apps/mobile-nitro/Modules/**/*.nitro.ts",
 ];
 
 // Registered always so a disable comment for intentional English counts as used.
 // `vp run i18n:untranslated` runs it alone through vite.i18n-audit.config.ts.
 export const untranslatedCopy = {
-  files: [
-    "apps/web/src/**",
-    "apps/mobile/src/**",
-    "apps/mobile-nitro/src/**",
-    "packages/client-runtime/src/**",
-  ],
+  files: ["apps/web/src/**", "packages/client-runtime/src/**"],
   excludeFiles: [
     "**/*.{test,spec,story,bench}.{ts,tsx}",
     "**/{test,testkit,testing,fixtures}/**",
     "**/*.test-fixtures.ts",
     "**/{test-fixtures,*TestFixtures}.ts",
-    "apps/mobile/src/features/development/**",
     "packages/client-runtime/src/rpc/**",
   ],
   rules: { "aide/no-untranslated-copy": "error" as const },
@@ -356,15 +320,6 @@ export default defineConfig({
       "**/*.graphql.ts",
       "packages/source-control-github/schema/**",
       "apps/server/schema/**",
-      "apps/mobile/android/**",
-      "apps/mobile/ios/**",
-      "apps/mobile/uniwind-types.d.ts",
-      // Vendored and generated C.
-      "apps/mobile/modules/aide-highlights/Vendor/**",
-      "apps/mobile/modules/aide-highlights/cpp/generated/**",
-      "apps/mobile/modules/aide-highlights/nitrogen/generated/**",
-      "apps/mobile-nitro/Modules/AideHighlights/lexer/Vendor/**",
-      "apps/mobile-nitro/Modules/AideHighlights/lexer/generated/**",
       "*.icon/**",
     ],
     sortPackageJson: {},
@@ -531,12 +486,7 @@ export default defineConfig({
       },
       {
         // The clients have no Effect platform layer to supply these.
-        files: [
-          "apps/web/**",
-          "apps/mobile/**",
-          "apps/mobile-nitro/**",
-          "packages/terminal-ghostty/**",
-        ],
+        files: ["apps/web/**", "packages/terminal-ghostty/**"],
         rules: {
           "effecttsgo/global-console": "off",
           "effecttsgo/global-date": "off",
@@ -544,15 +494,6 @@ export default defineConfig({
           "effecttsgo/global-random": "off",
           "effecttsgo/global-timers": "off",
         },
-      },
-      {
-        files: [
-          "apps/mobile/scripts/*.{ts,mts}",
-          "apps/mobile/fingerprint.config.js",
-          "apps/mobile/**/*.test.{ts,tsx}",
-          "apps/mobile/**/*.test-support.ts",
-        ],
-        rules: { "effecttsgo/node-builtin-import": "off" },
       },
       {
         // Ban vi.mock / vi.doMock / Layer.mock / Proxy doubles / hand-rolled stub bags in tests and testkits; ratchet down the legacy allowlist as suites migrate to Story / scenarios.
@@ -564,7 +505,7 @@ export default defineConfig({
         rules: { "aide/no-mock-soup-in-tests": "error" },
       },
       {
-        files: ["apps/web/src/**", "apps/mobile/src/**", "apps/desktop/src/**"],
+        files: ["apps/web/src/**", "apps/desktop/src/**"],
         // Users still pick their own project icon from the full Lucide set.
         excludeFiles: ["apps/web/src/projectIconOptions.ts"],
         rules: { "aide/no-sparkles-icon": "error" },
@@ -582,7 +523,7 @@ export default defineConfig({
         rules: { "aide/no-dom-test-environment": "error" },
       },
       {
-        files: ["packages/client-runtime/src/state/**", "apps/{web,mobile,desktop}/src/**"],
+        files: ["packages/client-runtime/src/state/**", "apps/{web,desktop}/src/**"],
         rules: { "aide/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
       },
       {
@@ -600,7 +541,6 @@ export default defineConfig({
       {
         files: [
           "apps/web/src/components/settings/AuthorizedClientsSettings.tsx",
-          "apps/mobile/src/features/updates/app-updates.ts",
           "apps/web/src/components/device/DevicePhoneViewport.tsx",
           "apps/web/src/components/device/DeviceDuoViewport.tsx",
         ],
@@ -726,27 +666,6 @@ export default defineConfig({
         },
       },
       {
-        files: ["apps/mobile/src/**"],
-        rules: {
-          "aide/no-mobile-uniwind-theme-escape-hatches": "error",
-          "aide/require-registered-list-scroll": "error",
-        },
-      },
-      {
-        files: ["apps/mobile/src/**"],
-        excludeFiles: [
-          "apps/mobile/src/components/ui/AppSymbol.tsx",
-          "apps/mobile/src/components/ui/AppSymbol.android.tsx",
-          "apps/mobile/src/features/pull-requests/pullRequestGlyphs.ts",
-        ],
-        rules: { "aide/no-mobile-pull-request-glyph-literals": "error" },
-      },
-      {
-        files: ["apps/mobile/src/**"],
-        excludeFiles: ["**/*.test.{ts,tsx}"],
-        rules: { "aide/no-ambiguous-detail-navigation": "error" },
-      },
-      {
         // Raw ResizeObserver state commits miss the paint; observeResize flushes derived layout together.
         files: ["apps/web/src/**"],
         excludeFiles: [
@@ -854,60 +773,14 @@ export default defineConfig({
         },
       },
       {
-        // ESNext types allow APIs absent from Hermes; restrict shared client code, exempting Node tests.
-        files: [
-          "apps/mobile/src/**",
-          "packages/client-runtime/src/**",
-          "packages/contracts/src/**",
-          "packages/shared/src/**",
-        ],
-        excludeFiles: ["**/*.{test,story}.{ts,tsx}"],
-        rules: { "aide/no-hermes-unsupported-apis": "error" },
-      },
-      {
-        // Directives hide bailouts from mobile's compiler-coverage check; retain hooks until its allowlist is empty.
-        files: ["apps/mobile/src/**/*.{ts,tsx}"],
-        rules: { "aide/no-manual-memo": ["error", { allowMemoHooks: true }] },
-      },
-      {
-        files: ["apps/web/src/**", "apps/mobile/src/**", "packages/*/src/**"],
+        files: ["apps/web/src/**", "packages/*/src/**"],
         rules: { "aide/no-unreasoned-state-sync": "error" },
       },
       {
         // React Compiler caches use* functions only if they call a hook.
-        files: ["apps/web/src/**/*.{ts,tsx}", "apps/mobile/src/**/*.{ts,tsx}"],
+        files: ["apps/web/src/**/*.{ts,tsx}"],
         excludeFiles: ["**/*.{test,story}.{ts,tsx}"],
         rules: { "aide/no-hookless-use-function": "error" },
-      },
-      {
-        files: [
-          "apps/mobile/src/features/archive/ArchivedThreadsScreen.tsx",
-          "apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx",
-          "apps/mobile/src/features/files/FileMarkdownPreview.tsx",
-          "apps/mobile/src/features/files/SourceFileSurface.tsx",
-          "apps/mobile/src/features/files/AttachmentFileScreen.tsx",
-          "apps/mobile/src/features/files/ThreadFilesRouteScreen.tsx",
-          "apps/mobile/src/features/files/thread-file-navigator-pane.tsx",
-          "apps/mobile/src/features/layout/nested-stacks.tsx",
-          "apps/mobile/src/features/review/ReviewSheet.tsx",
-          "apps/mobile/src/features/review/useNativeReviewDiffBridge.ts",
-          "apps/mobile/src/features/settings/SettingsEnvironmentsRouteScreen.tsx",
-          "apps/mobile/src/features/threads/ThreadComposer.tsx",
-          "apps/mobile/src/components/ComposerSurface.tsx",
-          "apps/mobile/src/features/threads/ThreadFeed.tsx",
-          "apps/mobile/src/features/threads/ThreadQueueControl.tsx",
-          "apps/mobile/src/features/review/ReviewCommentCard.tsx",
-          "apps/mobile/src/features/threads/thread-list-items.tsx",
-          "apps/mobile/src/components/ui/SecretTextInput.android.tsx",
-          "apps/mobile/src/lib/useMobileNavigationTheme.ts",
-          "apps/mobile/src/native/AideComposerEditor.ios.tsx",
-          "apps/mobile/src/native/AideComposerEditor.native.tsx",
-          "apps/mobile/src/native/SelectableMarkdownText.tsx",
-          "apps/mobile/src/native/useEnrichedLinkVariants.ts",
-        ],
-        rules: {
-          "aide/no-mobile-uniwind-theme-escape-hatches": ["error", { allowUniwindTheme: true }],
-        },
       },
     ],
     options: {

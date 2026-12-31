@@ -18,10 +18,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@aide/client-runtime/state/runtime";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@aide/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
 import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import {
   type NewThreadLink,

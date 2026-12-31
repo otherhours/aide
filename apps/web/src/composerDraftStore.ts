@@ -32,10 +32,7 @@ import {
   EnvironmentContextRecord,
 } from "@aide/contracts/composerContext";
 import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
-import {
-  PreviewAnnotationPayloadSchema,
-  type PreviewAnnotationPayload,
-} from "@aide/contracts/ipc";
+import { PreviewAnnotationPayloadSchema, type PreviewAnnotationPayload } from "@aide/contracts/ipc";
 import {
   DEFAULT_MODEL,
   DEFAULT_MODEL_BY_PROVIDER,

@@ -1,10 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import {
-  type EnvironmentId,
-  type ThreadId,
-  RuntimeRequestId,
-} from "@aide/contracts/baseSchemas";
+import { type EnvironmentId, type ThreadId, RuntimeRequestId } from "@aide/contracts/baseSchemas";
 import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
 import type { Project } from "@aide/contracts/project";
 import { ProviderInstanceId } from "@aide/contracts/providerInstance";

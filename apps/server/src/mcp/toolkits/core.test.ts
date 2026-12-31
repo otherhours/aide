@@ -663,7 +663,11 @@ it.effect(
             Effect.provideService(McpSchema.McpServerClient, client),
           );
 
-      const untargeted = yield* call("aide_thread_organize", { action: "pin" }, clientScope("auto"));
+      const untargeted = yield* call(
+        "aide_thread_organize",
+        { action: "pin" },
+        clientScope("auto"),
+      );
       expect(declaredFailure(untargeted)).toMatchObject({ code: "target_required" });
 
       const pinned = yield* call(
@@ -1315,7 +1319,9 @@ it.effect("replays an attachment send after the client loses the reply", () => {
       message: expect.stringContaining("after expanding quotes"),
     });
     expect(declaredFailure(yield* send(tooLong))).toEqual(rejected);
-    expect((yield* call("aide_attachment_discard", { attachmentId: tooLongId })).isError).toBe(false);
+    expect((yield* call("aide_attachment_discard", { attachmentId: tooLongId })).isError).toBe(
+      false,
+    );
     expect(declaredFailure(yield* send(tooLong))).toEqual(rejected);
   }).pipe(
     Effect.provide(

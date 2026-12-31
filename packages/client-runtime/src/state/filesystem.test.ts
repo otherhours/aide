@@ -209,9 +209,9 @@ describe("browse entry filtering", () => {
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 
   it("matches substrings and subsequences, best match first", () => {
-    expect(names("code")).toEqual(["aide", "AideCode-old", "my-aide"]);
-    expect(names("t3c")).toEqual(["aide", "AideCode-old", "my-aide"]);
-    expect(names("tcd")).toEqual(["aide", "AideCode-old", "my-aide"]);
+    expect(names("ide")).toEqual(["aide", "AideCode-old", "my-aide"]);
+    expect(names("aid")).toEqual(["aide", "AideCode-old", "my-aide"]);
+    expect(names("ade")).toEqual(["aide", "AideCode-old", "my-aide"]);
     expect(names("xyz")).toEqual([]);
   });
 

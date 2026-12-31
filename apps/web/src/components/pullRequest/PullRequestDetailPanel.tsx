@@ -15,10 +15,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@aide/client-runtime/state/runtime";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aide/contracts/auth";
 import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aide/contracts/environment";
 import type {

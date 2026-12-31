@@ -2,10 +2,7 @@ import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@aide/client-runtime/state/pull-requests";
 import { scopedProjectKey } from "@aide/client-runtime/environment";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aide/contracts/auth";
 import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
 import type { PullRequestDetailView } from "@aide/contracts/pullRequest";
 import { SourceControlProviderKind } from "@aide/contracts/sourceControl";

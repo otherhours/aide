@@ -35,11 +35,11 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 
 Use **one** source per machine (having both a native policy and a policy file prevents aide from starting):
 
-| OS          | Native policy                                                                     | Policy file (admin-writable only)                 |
-| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **macOS**   | Device configuration profile for `io.github.otherhours.aide`                             | `/Library/Application Support/AideCode/policy.json` |
+| OS          | Native policy                                                                         | Policy file (admin-writable only)                   |
+| ----------- | ------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| **macOS**   | Device configuration profile for `io.github.otherhours.aide`                          | `/Library/Application Support/AideCode/policy.json` |
 | **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\AideTools\AideCode` | `C:\Program Files\AideCode\policy.json`             |
-| **Linux**   | —                                                                                 | `/etc/aide/policy.json`                         |
+| **Linux**   | —                                                                                     | `/etc/aide/policy.json`                             |
 
 - **macOS profile**: Generate `macos/aide.mobileconfig` with `aide policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o io.github.otherhours.aide.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
 - **Windows GPO**: Generate `windows/aide.admx` and `windows/en-US/aide.adml` with `aide policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → aide**, set **Organization**, run `gpupdate /target:computer /force`, and restart aide.

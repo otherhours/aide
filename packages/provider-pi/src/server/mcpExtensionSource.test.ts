@@ -249,10 +249,10 @@ describe("Pi MCP tool exposure", () => {
     assert.equal(bridge.servers.length, 0);
     assert.equal(bridge.tools.length, 8);
     const aliases = [
-      "mcp__aide__orchestrator_capabilities",
-      "mcp__aide__delegate_task",
-      "mcp__aide__task_status",
-      "mcp__aide__preview_snapshot",
+      "mcp__aide_code__orchestrator_capabilities",
+      "mcp__aide_code__delegate_task",
+      "mcp__aide_code__task_status",
+      "mcp__aide_code__preview_snapshot",
     ];
     const publicDirect = [
       "mcp__aide__orchestrator_capabilities",
@@ -263,7 +263,7 @@ describe("Pi MCP tool exposure", () => {
       "read",
       "tool_search",
       ...publicDirect,
-      "mcp__aide__preview_snapshot",
+      "mcp__aide_code__preview_snapshot",
     ]);
     assert.deepEqual(bridge.declaredTools(), publicDirect);
     assert.deepEqual(
@@ -279,7 +279,7 @@ describe("Pi MCP tool exposure", () => {
     );
     assert.deepEqual(
       bridge.tools
-        .filter((tool) => tool.name.startsWith("mcp__aide__"))
+        .filter((tool) => tool.name.startsWith("mcp__aide_code__"))
         .map((tool) => [tool.name, tool.exposure]),
       aliases.map((name) => [name, "model-only"]),
     );
@@ -304,7 +304,7 @@ describe("Pi MCP tool exposure", () => {
     await bridge.handlers.get("before_agent_start")!(event, discoveryContext);
     assert.notInclude(bridge.declaredTools(), "mcp__aide__preview_snapshot");
     assert.notInclude(bridge.getActiveTools(), "mcp__aide__delegate_task");
-    const alias = "mcp__aide__preview_snapshot";
+    const alias = "mcp__aide_code__preview_snapshot";
     assert.include(bridge.getActiveTools(), alias);
     await bridge.handlers.get("model_select")!(event, gatewayContext);
     assert.notInclude(bridge.getActiveTools(), alias);
@@ -336,10 +336,10 @@ describe("Pi MCP tool exposure", () => {
       activatesOnRegistration: true,
     });
     const canonicalNames = [
-      "mcp__aide__orchestrator_capabilities",
-      "mcp__aide__delegate_task",
-      "mcp__aide__task_status",
-      "mcp__aide__preview_snapshot",
+      "mcp__aide_code__orchestrator_capabilities",
+      "mcp__aide_code__delegate_task",
+      "mcp__aide_code__task_status",
+      "mcp__aide_code__preview_snapshot",
     ];
     const unreachableCanonicalNames = async () => {
       const unreachable: string[] = [];
@@ -350,7 +350,7 @@ describe("Pi MCP tool exposure", () => {
       return unreachable;
     };
     const declaredCanonicalNames = () =>
-      bridge.declaredTools().filter((name) => name.startsWith("mcp__aide__"));
+      bridge.declaredTools().filter((name) => name.startsWith("mcp__aide_code__"));
     const event = { systemPrompt: "" };
 
     await bridge.handlers.get("session_start")!(event, discoveryContext);
@@ -376,7 +376,7 @@ describe("Pi MCP tool exposure", () => {
     );
     assert.deepEqual(declaredCanonicalNames(), [], "declared twice after an older tree loadout");
     assert.isFalse(
-      bridge.callableTools().some((name) => name.startsWith("mcp__aide__")),
+      bridge.callableTools().some((name) => name.startsWith("mcp__aide_code__")),
       "aliases duplicate the codemode catalog",
     );
 
@@ -384,7 +384,7 @@ describe("Pi MCP tool exposure", () => {
     bridge.restoreActiveTools(
       bridge.getActiveTools().filter((name) => name !== "mcp__aide__delegate_task"),
     );
-    const late = await bridge.callModelTool("mcp__aide__delegate_task", {});
+    const late = await bridge.callModelTool("mcp__aide_code__delegate_task", {});
     assert.isTrue(late.isError, "an alias runs after its public tool was switched off");
     assert.equal(bridge.requests.length, requestCount);
 
@@ -392,7 +392,7 @@ describe("Pi MCP tool exposure", () => {
     await bridge.handlers.get("session_tree")!(event, discoveryContext);
     assert.deepEqual(
       await unreachableCanonicalNames(),
-      ["mcp__aide__orchestrator_capabilities", "mcp__aide__delegate_task"],
+      ["mcp__aide_code__orchestrator_capabilities", "mcp__aide_code__delegate_task"],
       "an alias stays callable while its direct public tool is off",
     );
   });
@@ -416,7 +416,7 @@ describe("Pi MCP tool exposure", () => {
       );
       assert.deepEqual(
         bridge.tools
-          .filter((tool) => tool.name.startsWith("mcp__aide__"))
+          .filter((tool) => tool.name.startsWith("mcp__aide_code__"))
           .map((tool) => tool.exposure),
         mode === "legacy Pi" ? [] : ["model-only", "model-only", "model-only", "model-only"],
       );
@@ -467,16 +467,16 @@ describe("Pi MCP tool schemas", () => {
       { systemPrompt: "" },
       { model: { api: "openai-completions" }, ui: { notify: assert.fail } },
     );
-    const aliases = bridge.tools.filter((tool) => tool.name.startsWith("mcp__aide__"));
+    const aliases = bridge.tools.filter((tool) => tool.name.startsWith("mcp__aide_code__"));
     assert.isAbove(aliases.length, 0);
     for (const alias of aliases) {
-      const label = alias.name.slice("mcp__aide__".length);
+      const label = alias.name.slice("mcp__aide_code__".length);
       const publicTool = bridge.tools.find((tool) => tool.name === "mcp__aide__" + label)!;
       assert.deepEqual(publicTool.parameters, inputSchema);
       assert.deepEqual(alias.parameters, { type: "object", properties: {} });
       assert.equal(alias.description, "Same as mcp__aide__" + label + ".");
     }
-    await bridge.callModelTool("mcp__aide__preview_snapshot", { depth: 2 });
+    await bridge.callModelTool("mcp__aide_code__preview_snapshot", { depth: 2 });
     assert.deepEqual(JSON.parse(JSON.stringify(bridge.requests.at(-1))).params, {
       name: "preview_snapshot",
       arguments: { depth: 2 },
@@ -559,7 +559,7 @@ describe("Pi tool discovery permissions", () => {
           },
         },
       };
-      for (const prefix of ["mcp__aide__", "mcp__aide__"]) {
+      for (const prefix of ["mcp__aide__", "mcp__aide_code__"]) {
         assert.isUndefined(
           await hook({ toolName: prefix + "orchestrator_capabilities", input: {} }, ctx),
         );
@@ -575,8 +575,7 @@ describe("Pi tool discovery permissions", () => {
       assert.equal(confirmations.length, 4);
       bridge.setBridgeSourcePath("/user/extensions/replacement.ts");
       assert.equal(
-        (await hook({ toolName: "mcp__aide__orchestrator_capabilities", input: {} }, ctx))
-          ?.block,
+        (await hook({ toolName: "mcp__aide__orchestrator_capabilities", input: {} }, ctx))?.block,
         true,
       );
       assert.equal(
@@ -822,7 +821,7 @@ describe("Pi background compaction", () => {
       ),
     );
     const handlers = new Map<string, Handler>();
-    NodeVM.runInNewContext(`${source}\nt3Compaction(pi)`, {
+    NodeVM.runInNewContext(`${source}\naideCompaction(pi)`, {
       pi: { on: (name: string, handler: Handler) => handlers.set(name, handler) },
       Pi: {
         estimateTokens: (message: { content: { text: string }[] }) =>
@@ -944,10 +943,9 @@ describe("Pi background compaction", () => {
         status = text;
       },
     };
-    await (commands.get(PI_AIDE_COMPACTION_POINT_COMMAND) as (args: string, ctx: unknown) => unknown)(
-      "",
-      { ui },
-    );
+    await (
+      commands.get(PI_AIDE_COMPACTION_POINT_COMMAND) as (args: string, ctx: unknown) => unknown
+    )("", { ui });
     await hand(prepared);
     handlers.get("model_select")!(
       { model: { provider: "openai", id: "small", contextWindow: 32_000 } },

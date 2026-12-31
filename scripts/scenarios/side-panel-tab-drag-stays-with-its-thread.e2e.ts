@@ -9,7 +9,11 @@ test(
   async ({ aide, app, browser, screen }) => {
     const project = await aide.project("demo");
     const first = await aide.thread({ project, title: "First panel thread", messages: ["Start"] });
-    const second = await aide.thread({ project, title: "Second panel thread", messages: ["Start"] });
+    const second = await aide.thread({
+      project,
+      title: "Second panel thread",
+      messages: ["Start"],
+    });
     await browser.setViewport({ width: 1440, height: 900 });
     await aide.open(first);
     const openTabs = async () => {

@@ -479,7 +479,8 @@ const REMOTE_RELAY_TROUBLESHOOTING_SECTIONS = [
   "the-host-runs-an-older-aide-code",
   "remote-relay-returned-an-error",
 ] as const;
-export type RemoteRelayTroubleshootingSection = (typeof REMOTE_RELAY_TROUBLESHOOTING_SECTIONS)[number];
+export type RemoteRelayTroubleshootingSection =
+  (typeof REMOTE_RELAY_TROUBLESHOOTING_SECTIONS)[number];
 
 /** Clients, the CLI, and server logs link here as "More info". */
 export function remoteRelayTroubleshootingUrl(section: RemoteRelayTroubleshootingSection): string {

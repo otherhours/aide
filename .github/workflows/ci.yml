@@ -36,7 +36,6 @@ jobs:
             /.github/actions/ci-changes/
             /*/package.json
             /*/*/package.json
-            /apps/mobile-nitro/Modules/*/package.json
             !/.repos/
           sparse-checkout-cone-mode: false
 
@@ -57,7 +56,6 @@ jobs:
           SPARSE_PATTERNS: |
             /*
             !/.repos/
-            !/apps/mobile/modules/aide-terminal/Vendor/**/*.a
         run: &shallow_checkout |
           export GIT_TERMINAL_PROMPT=0
           git init -q .
@@ -111,14 +109,6 @@ jobs:
           SPARSE_PATTERNS: |
             /*
             !/.repos/
-            !/apps/mobile/*
-            /apps/mobile/package.json
-            /apps/mobile/deps/
-            !/apps/mobile-nitro/*
-            /apps/mobile-nitro/package.json
-            /apps/mobile-nitro/Modules/
-            !/apps/mobile-nitro/Modules/*/*
-            /apps/mobile-nitro/Modules/*/package.json
             !/apps/docs/*
             /apps/docs/package.json
             !/assets/nightly/
@@ -171,7 +161,6 @@ jobs:
           SPARSE_PATTERNS: |
             /*
             !/.repos/
-            !/apps/mobile/modules/aide-terminal/Vendor/**/*.a
         run: *shallow_checkout
 
       - name: Install browser secret helper build libraries
@@ -197,18 +186,12 @@ jobs:
           TEST_PACKAGES: ${{ needs.changes.outputs.test_packages }}
         run: |
           set -o pipefail
-          filters=(--filter '!aide' --filter '!@aide/monorepo' --filter '!@aide/web' --filter '!@aide/mobile')
+          filters=(--filter '!aide' --filter '!@aide/monorepo' --filter '!@aide/web')
           if [[ -n "$TEST_PACKAGES" ]]; then
             filters=()
             for package in $TEST_PACKAGES; do
-              if [[ "$package" != "@aide/mobile" ]]; then
-                filters+=(--filter "$package")
-              fi
+              filters+=(--filter "$package")
             done
-          fi
-          if [[ "${#filters[@]}" -eq 0 ]]; then
-            echo "Only @aide/mobile was affected; skipping package tests."
-            exit 0
           fi
           vp run --parallel --concurrency-limit 4 "${filters[@]}" test
 
@@ -228,7 +211,6 @@ jobs:
           SPARSE_PATTERNS: |
             /*
             !/.repos/
-            !/apps/mobile/modules/aide-terminal/Vendor/**/*.a
         run: *shallow_checkout
 
       - name: Setup Vite+
@@ -286,14 +268,6 @@ jobs:
             !/apps/web/*
             /apps/web/package.json
             /apps/web/deps/
-            !/apps/mobile/*
-            /apps/mobile/package.json
-            /apps/mobile/deps/
-            !/apps/mobile-nitro/*
-            /apps/mobile-nitro/package.json
-            /apps/mobile-nitro/Modules/
-            !/apps/mobile-nitro/Modules/*/*
-            /apps/mobile-nitro/Modules/*/package.json
             !/apps/desktop/*
             /apps/desktop/package.json
             !/apps/docs/*
@@ -344,7 +318,7 @@ jobs:
           restore-keys: vitest-modules-server-${{ matrix.shard }}-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
 
       - name: Test
-        run: vp run --filter aide test -- --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: vp run --filter aide test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Save Vitest module cache
         if: github.event_name == 'push'

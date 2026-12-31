@@ -76,7 +76,8 @@ export function resolveProviderCompatibility(
   aideCodeVersion = packageJson.version,
 ): ServerProviderCompatibilityAdvisory | undefined {
   const policy = policies?.find(
-    (entry) => entry.driver === driver && satisfiesSemverRange(aideCodeVersion, entry.aideCodeRange),
+    (entry) =>
+      entry.driver === driver && satisfiesSemverRange(aideCodeVersion, entry.aideCodeRange),
   );
   if (!policy) return undefined;
   const unprefixed = version?.replace(/^v/, "");

@@ -191,7 +191,9 @@ const repointWindowsShims = Effect.fn("cloud.service_launcher_client.repoint_win
           .split(";")
           .filter((directory) => directory.trim().length > 0)
           .map((directory) => path.join(directory, "aide.cmd")),
-        ...recorded.split(/\r?\n/).filter((shim) => path.basename(shim).toLowerCase() === "aide.cmd"),
+        ...recorded
+          .split(/\r?\n/)
+          .filter((shim) => path.basename(shim).toLowerCase() === "aide.cmd"),
       ]
         .filter((shim) => path.isAbsolute(shim))
         .map((shim) => path.resolve(shim)),

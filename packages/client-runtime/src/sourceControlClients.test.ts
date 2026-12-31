@@ -75,7 +75,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   it("reads a GitLab merge request on any host, nested groups and all", () => {
     expect(parse("https://gitlab.com/aide/platform/aide/-/merge_requests/42")).toEqual({
       host: "gitlab.com",
-      repository: "otherhours/platform/aide",
+      repository: "aide/platform/aide",
       number: 42,
     });
     expect(parse("https://code.acme.test/team/project/-/merge_requests/9")).toEqual({
@@ -201,10 +201,7 @@ describe("sourceControlClients repository keys", () => {
   it.each([
     ["git@github.com:otherhours/aide.git", "github.com/otherhours/aide"],
     ["ssh://git@gitlab.company.com:2222/team/project.git", "gitlab.company.com/team/project"],
-    [
-      "git@ssh.dev.azure.com:v3/AideTools/Platform/AideCode",
-      "dev.azure.com/aide/platform/_git/aide",
-    ],
+    ["git@ssh.dev.azure.com:v3/Aide/Platform/Aide", "dev.azure.com/aide/platform/_git/aide"],
   ])("keys %s as %s", (remote, key) => {
     expect(sourceControlClients.repositoryKeyFromRemote(remote)).toBe(key);
   });

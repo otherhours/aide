@@ -89,10 +89,7 @@ import {
   type BackgroundWorkReport,
 } from "@aide/provider-core/server/notification";
 import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import {
-  makeProviderFailure,
-  makeProviderRetryTurnItem,
-} from "@aide/provider-core/server/failure";
+import { makeProviderFailure, makeProviderRetryTurnItem } from "@aide/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
@@ -1940,7 +1937,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
             ? {
                 mcpServers: {
                   // Muse's required default fails runs if aide tools are unreachable; make them optional.
-                  "aide": {
+                  aide: {
                     transport: "streamableHttp",
                     mode: "optional",
                     url: mcpSession.endpoint,

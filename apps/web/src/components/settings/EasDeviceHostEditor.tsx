@@ -6,10 +6,7 @@ import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type { DeviceEasAccount, EasDeviceHostConfig } from "@aide/contracts/device";
-import {
-  isSecretReference,
-  type SettingsSecretValue,
-} from "@aide/contracts/settingsSecretValue";
+import { isSecretReference, type SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
 import { XIcon } from "lucide-react";
 
 import { deviceEasAccountCheck, deviceEnvironment } from "../../state/device";

@@ -1,7 +1,4 @@
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aide/contracts/auth";
 import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aide/contracts/environment";
 import * as Cause from "effect/Cause";

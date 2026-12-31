@@ -1,8 +1,5 @@
 import type { ProjectId } from "@aide/contracts/baseSchemas";
-import {
-  isManagedDriverAllowed,
-  type ManagedPolicySummary,
-} from "@aide/contracts/managedPolicy";
+import { isManagedDriverAllowed, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
 import type { ModelSelection } from "@aide/contracts/modelSelection";
 import { isProviderDriverKind } from "@aide/contracts/providerInstance";
 import type { ServerProvider } from "@aide/contracts/server";

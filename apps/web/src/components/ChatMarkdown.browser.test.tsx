@@ -295,16 +295,17 @@ it("paints the block and the repeated word being read aloud, and clears them on 
   await act(() => readAloudWords.emit({ start: second, end: second + 3 }));
   expect(painted("aide-read-aloud-word")).toEqual(["cat"]);
   expect(
-    [...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0]?.startContainer.parentElement?.tagName,
+    [...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0]?.startContainer.parentElement
+      ?.tagName,
   ).toBe("STRONG");
   expect(painted("aide-read-aloud-block")).toEqual(["The cat saw the cat nap."]);
   // Only the list item has a range; its second paragraph must not light the first.
   const stops = spoken.indexOf("The server stops");
   await act(() => readAloudWords.emit({ start: stops, end: stops + 3 }));
   expect(painted("aide-read-aloud-block")).toEqual(["The server stops."]);
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0]?.startContainer.textContent).toBe(
-    "The server stops.",
-  );
+  expect(
+    [...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0]?.startContainer.textContent,
+  ).toBe("The server stops.");
   // A tight item shows its words bare, so a quote under it must not take them.
   const logs = spoken.indexOf("Check the logs");
   await act(() => readAloudWords.emit({ start: logs, end: logs + 5 }));
@@ -313,9 +314,9 @@ it("paints the block and the repeated word being read aloud, and clears them on 
   const docs = spoken.indexOf("Check the docs");
   await act(() => readAloudWords.emit({ start: docs, end: docs + 5 }));
   expect(painted("aide-read-aloud-block")).toEqual(["Check the docs."]);
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0]?.startContainer.textContent).toBe(
-    "Check the docs.",
-  );
+  expect(
+    [...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0]?.startContainer.textContent,
+  ).toBe("Check the docs.");
   // A link spoken by name shows no "on" or "GitHub"; the sublist under it must not take them.
   const on = spoken.indexOf("on GitHub");
   await act(() => readAloudWords.emit({ start: on, end: on + 2 }));
@@ -491,7 +492,9 @@ it("highlights an inline-code path inside a link label as written", async () => 
   expect(spoken).toBe("See /tmp/a.ts then a.ts.");
   const pathAt = spoken.indexOf("/tmp/a.ts");
   await act(() => readAloudWords.emit({ start: pathAt, end: pathAt + "/tmp/a.ts".length }));
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])].map(String)).toEqual(["/tmp/a.ts"]);
+  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])].map(String)).toEqual([
+    "/tmp/a.ts",
+  ]);
   const fileAt = spoken.lastIndexOf("a.ts");
   await act(() => readAloudWords.emit({ start: fileAt, end: fileAt + "a.ts".length }));
   expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])].map(String)).toEqual(["a.ts"]);

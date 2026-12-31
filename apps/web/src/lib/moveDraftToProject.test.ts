@@ -1,8 +1,4 @@
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@aide/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
 import { pastedSecretReference } from "@aide/client-runtime/secret-request";
 import {
   deriveLogicalProjectKeyFromSettings,

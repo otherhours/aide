@@ -9,7 +9,11 @@ test(
   WEB,
   async ({ aide, app, browser, screen }) => {
     const project = await aide.project("demo");
-    const target = await aide.thread({ project, title: "Target work", messages: ["Target prompt"] });
+    const target = await aide.thread({
+      project,
+      title: "Target work",
+      messages: ["Target prompt"],
+    });
     const second = makeState(SECOND_HOME);
     const server = startSecondServer(app.baseUrl ?? "");
     try {

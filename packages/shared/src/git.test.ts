@@ -53,10 +53,10 @@ describe("normalizeGitRemoteUrl", () => {
   });
 
   it("preserves nested group paths for providers like GitLab", () => {
-    expect(normalizeGitRemoteUrl("git@gitlab.com:AideTools/platform/AideCode.git")).toBe(
+    expect(normalizeGitRemoteUrl("git@gitlab.com:Aide/platform/Aide.git")).toBe(
       "gitlab.com/aide/platform/aide",
     );
-    expect(normalizeGitRemoteUrl("https://gitlab.com/AideTools/platform/AideCode.git")).toBe(
+    expect(normalizeGitRemoteUrl("https://gitlab.com/Aide/platform/Aide.git")).toBe(
       "gitlab.com/aide/platform/aide",
     );
   });

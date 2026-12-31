@@ -7,7 +7,7 @@ import type { ProjectScopedServerSettingKey, ServerSettings } from "./settings.t
 
 export const AIDE_PROJECT_FILE_NAME = "aide.json";
 
-export const AIDE_PROJECT_FILE_SCHEMA_URL = "https://github.com/otherhours/aide";
+const AIDE_PROJECT_FILE_SCHEMA_URL = "https://github.com/otherhours/aide";
 
 const AIDE_PROJECT_FILE_PATH_MAX_LENGTH = 512;
 const AIDE_PROJECT_FILE_COMMAND_MAX_LENGTH = 4096;

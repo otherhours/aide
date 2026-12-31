@@ -81,10 +81,7 @@ import * as McpProviderSession from "@aide/provider-core/server/mcpSession";
 import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
 import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
 import { aideOrchestrationSystemPrompt } from "@aide/provider-core/server/orchestrationInstructions";
-import {
-  splitsSurrogatePair,
-  userTextOfExpandedCitations,
-} from "@aide/shared/assistantCitations";
+import { splitsSurrogatePair, userTextOfExpandedCitations } from "@aide/shared/assistantCitations";
 import { SKILL_MENTION_PATTERN } from "@aide/shared/composerInlineTokens";
 import { HTML_RENDER_TOOL_NAME } from "@aide/shared/htmlRender";
 import {
@@ -836,7 +833,9 @@ type ModelRef = ReturnType<typeof Model.Ref.make>;
 // A restored aide database repeats attempt IDs, and OpenCode runs nothing for an ID it already holds,
 // so the ID also carries the time the turn was sent.
 const turnPromptId = (sessionId: string, attemptId: string, sentAt: DateTime.Utc) =>
-  SessionMessage.ID.make(`msg_aide_turn_${sessionId}:${attemptId}:${DateTime.toEpochMillis(sentAt)}`);
+  SessionMessage.ID.make(
+    `msg_aide_turn_${sessionId}:${attemptId}:${DateTime.toEpochMillis(sentAt)}`,
+  );
 const steerPromptId = (sessionId: string, messageId: string) =>
   SessionMessage.ID.make(`msg_aide_steer_${sessionId}:${messageId}`);
 const isOwnPrompt = (inboxId: string) => inboxId.startsWith("msg_aide_");
@@ -5792,8 +5791,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         if (operation === "fork" || prompt === undefined) {
           return yield* new ProviderAdapter.ProviderAdapterProtocolError({
             driver: OPENCODE_PROVIDER,
-            detail:
-              "aide could not locate the exact turn boundary in this OpenCode conversation.",
+            detail: "aide could not locate the exact turn boundary in this OpenCode conversation.",
           });
         }
       }

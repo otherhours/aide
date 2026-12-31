@@ -1,12 +1,6 @@
 import type { ThreadStructure } from "@aide/client-runtime/state/shell";
 import { scopedThreadKey } from "@aide/client-runtime/environment";
-import {
-  EnvironmentId,
-  MessageId,
-  RunId,
-  ThreadId,
-  TurnItemId,
-} from "@aide/contracts/baseSchemas";
+import { EnvironmentId, MessageId, RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
 import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
 import {
   ComposerContextId,

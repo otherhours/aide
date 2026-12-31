@@ -79,8 +79,8 @@ Update aide on the host machine ([Updating aide](./updating.md)).
 | Error                                            | Fix                                                                                                                           |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
 | `environment_link_limit_exceeded` / tunnel limit | Deregister an unused host, then restart the host.                                                                             |
-| `auth_invalid` / `invalid_bearer`                | Run `aide connect login` (or `aide connect logout && aide connect`), then restart the server.                                       |
-| Expired or invalid link proof                    | Sync system clock, update aide, and restart.                                                                               |
+| `auth_invalid` / `invalid_bearer`                | Run `aide connect login` (or `aide connect logout && aide connect`), then restart the server.                                 |
+| Expired or invalid link proof                    | Sync system clock, update aide, and restart.                                                                                  |
 | HTTP 403 (unrecognized)                          | If device approval is on, update the client and approve it; otherwise check proxies/firewalls and save any Cloudflare Ray ID. |
 | HTTP 408, 429, or 5xx                            | Temporary—wait a few minutes for automatic retry.                                                                             |
 

@@ -1,9 +1,4 @@
-import {
-  EnvironmentId,
-  ProjectId,
-  ScheduledTaskId,
-  ThreadId,
-} from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId, ScheduledTaskId, ThreadId } from "@aide/contracts/baseSchemas";
 import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import type { ScheduledTask } from "@aide/contracts/scheduledTask";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";

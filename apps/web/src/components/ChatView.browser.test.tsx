@@ -1,9 +1,5 @@
 import { recordServerClock } from "@aide/client-runtime/clock";
-import {
-  scopeProjectRef,
-  scopeThreadRef,
-  scopedThreadKey,
-} from "@aide/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
@@ -33,10 +29,7 @@ import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
 } from "@aide/shared/composerContextClipboard";
-import {
-  HTML_RENDER_SELECTION_SCRIPT,
-  injectHtmlRenderBootstrap,
-} from "@aide/shared/htmlRender";
+import { HTML_RENDER_SELECTION_SCRIPT, injectHtmlRenderBootstrap } from "@aide/shared/htmlRender";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
 import { formatComposerContextReference } from "@aide/shared/composerContextReferences";
 import type * as Context from "effect/Context";

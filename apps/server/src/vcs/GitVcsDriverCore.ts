@@ -5962,21 +5962,13 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     }
 
     // `git diff-index --numstat` skips untracked files, leaving them at +0 / -0.
-    // Count lines directly for bounded non-binary untracked text files.
+    // Count lines directly for bounded individual untracked text files without
+    // expanding collapsed directories (which breaks collapse and status perf invariants).
     if (includeNumstat && untrackedRoots.length > 0 && repositoryPaths?.worktreeRoot) {
       const untrackedRoot = repositoryPaths.worktreeRoot;
-      const expandedUntracked = yield* Effect.forEach(
-        untrackedRoots.slice(0, 200),
-        (entry) =>
-          entry.endsWith("/")
-            ? listUntrackedReviewPaths(untrackedRoot, [`:(top,literal)${entry}`], true).pipe(
-                Effect.orElseSucceed(() => [] as string[]),
-              )
-            : Effect.succeed([entry]),
-        { concurrency: 4 },
-      ).pipe(Effect.map((groups) => groups.flat().slice(0, 200)));
+      const untrackedFiles = untrackedRoots.filter((entry) => !entry.endsWith("/")).slice(0, 200);
       const counts = yield* Effect.forEach(
-        expandedUntracked,
+        untrackedFiles,
         (relPath) =>
           countUntrackedTextLines(untrackedRoot, relPath).pipe(
             Effect.map((lines) => [relPath, lines] as const),
@@ -11610,7 +11602,10 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     if (projectFile.exitCode !== 0) return null;
     const file = parseAideProjectFile(projectFile.stdout);
     if (file === null) {
-      yield* Effect.logWarning("aide.json is invalid; checking out the full worktree", { cwd, ref });
+      yield* Effect.logWarning("aide.json is invalid; checking out the full worktree", {
+        cwd,
+        ref,
+      });
       return null;
     }
     if (file.worktreeSparsePatternsPath === undefined) return null;
@@ -11825,9 +11820,12 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
                   if (result.exitCode !== 0) return Effect.succeed(null);
                   const file = parseAideProjectFile(result.stdout);
                   return file === null
-                    ? Effect.logWarning("aide.json is invalid; initializing submodules recursively", {
-                        worktreePath,
-                      }).pipe(Effect.as(null))
+                    ? Effect.logWarning(
+                        "aide.json is invalid; initializing submodules recursively",
+                        {
+                          worktreePath,
+                        },
+                      ).pipe(Effect.as(null))
                     : Effect.succeed(file);
                 }),
                 Effect.orElseSucceed(() => null),

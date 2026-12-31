@@ -58,10 +58,7 @@ import type {
 import type { SourceControlWritingStyleSettings } from "@aide/contracts/settings";
 import { SourceControlProviderError, type ChangeRequest } from "@aide/contracts/sourceControl";
 import type { ThreadPullRequestKey } from "@aide/contracts/threadPullRequest";
-import {
-  hasProjectSettingsOverrides,
-  resolveProjectSettings,
-} from "@aide/shared/projectSettings";
+import { hasProjectSettingsOverrides, resolveProjectSettings } from "@aide/shared/projectSettings";
 import {
   formatGeneratedBranchName,
   mergeGitStatusParts,
@@ -2879,7 +2876,10 @@ export const make = Effect.gen(function* () {
     upstreamRef: string | null,
     headContext: Pick<BranchHeadContext, "isCrossRepository" | "remoteName">,
   ) {
-    const configuredRef = yield* gitCore.readConfigValue(cwd, `branch.${branch}.aide-merge-base-ref`);
+    const configuredRef = yield* gitCore.readConfigValue(
+      cwd,
+      `branch.${branch}.aide-merge-base-ref`,
+    );
     if (configuredRef?.startsWith("refs/heads/") || configuredRef?.startsWith("refs/remotes/")) {
       const configuredBranch = yield* gitCore.resolveBranchName(cwd, configuredRef);
       if (configuredBranch) return { baseBranch: configuredBranch, baseRef: configuredRef };

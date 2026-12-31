@@ -2758,7 +2758,8 @@ export const layer: Layer.Layer<
                     isProviderEventStreamError(squashed.cause)
                       ? squashed.cause
                       : undefined;
-                  const runtimeLost = streamError !== undefined && streamError.raisedByAide !== true;
+                  const runtimeLost =
+                    streamError !== undefined && streamError.raisedByAide !== true;
                   if (yield* Ref.get(rootRunFinalized)) {
                     if (runtimeLost) yield* endWorkLostAfterRootRun(failureObservedAt);
                     return;

@@ -171,9 +171,13 @@ describe("ReviewService", () => {
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-workspace-" });
+        const workspaceRoot = yield* fs.makeTempDirectoryScoped({
+          prefix: "aide-review-workspace-",
+        });
         const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-base-" });
-        const previous = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-old-worktrees-" });
+        const previous = yield* fs.makeTempDirectoryScoped({
+          prefix: "aide-review-old-worktrees-",
+        });
         const outsideRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-outside-" });
 
         const result = yield* Effect.gen(function* () {
@@ -289,7 +293,9 @@ describe("ReviewService", () => {
       const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-workspace-" });
       const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-base-" });
       const project = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-project-" });
-      const worktreesParent = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-worktrees-" });
+      const worktreesParent = yield* fs.makeTempDirectoryScoped({
+        prefix: "aide-review-worktrees-",
+      });
       const bound = `${worktreesParent}/bound`;
       const deleted = `${worktreesParent}/deleted`;
       const unbound = yield* fs.makeTempDirectoryScoped({ prefix: "aide-review-unbound-" });

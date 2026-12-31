@@ -5,10 +5,7 @@ import {
   summarizeHostStorage,
 } from "@aide/client-runtime/host-storage";
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type {
-  HostPressureLevel,
-  HostResourcesSnapshot,
-} from "@aide/contracts/resourceTelemetry";
+import type { HostPressureLevel, HostResourcesSnapshot } from "@aide/contracts/resourceTelemetry";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { useGT, plural, part } from "gt-react";

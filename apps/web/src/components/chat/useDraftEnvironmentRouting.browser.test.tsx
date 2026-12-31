@@ -11,11 +11,7 @@ import type { ServerProvider } from "@aide/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import type { EnvironmentPresentation } from "../../state/environments";
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@aide/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
 import { createModelSelection } from "@aide/shared/model";
 import { DEFAULT_UNIFIED_SETTINGS } from "@aide/contracts/settings";
 import { threadContextRecord } from "@aide/shared/composerContextReferences";

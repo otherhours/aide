@@ -11,11 +11,7 @@ import type { ThreadContextRecord } from "@aide/contracts/composerContext";
 import type { ScopedProjectRef } from "@aide/contracts/environment";
 import { type ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import { resolveReportedProviderEnabled } from "@aide/contracts/settings";
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@aide/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
