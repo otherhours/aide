@@ -238,6 +238,10 @@ overrides:
   # (CVE-2026-141996, CVE-2026-139849, and CVE-2026-133890 on 7.x).
   "undici@^7": "7.30.4"
   "undici@^6": "6.29.2"
+  # CVE-2026-133245: remove once rehype-raw depends on hast-util-raw >= 9.2.2
+  "rehype-raw>hast-util-raw": "9.2.2"
+  # CVE-2026-133245: remove once all ^8 consumers require parse5 >= 8.1.1
+  "parse5@^8": "8.1.1"
 
 packageExtensions:
   # Our patch makes @effect/vitest import vite-plus/test. A catalog: spec here
