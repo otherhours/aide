@@ -1,0 +1,153 @@
+name: Version Bump
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    name: Plan and sync version bump
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: version-bump-main
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      action: ${{ steps.plan.outputs.action }}
+      release_version: ${{ steps.tag.outputs.release_version }}
+    steps:
+      # Sparse checkout skips orphaned gitlinks under .repos/ while keeping full git history for tags and commits.
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+          fetch-depth: 0
+          fetch-tags: true
+          sparse-checkout: |
+            /.github/scripts/version-bump.cjs
+            /apps/server/package.json
+            /apps/desktop/package.json
+            /apps/web/package.json
+            /packages/contracts/package.json
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Plan version action
+        id: plan
+        env:
+          BEFORE_SHA: ${{ github.event.before || '' }}
+        run: |
+          set -euo pipefail
+          args=(plan --github-output --body-file "${RUNNER_TEMP}/release-pr-body.md")
+          if [[ -n "$BEFORE_SHA" ]]; then
+            args+=(--before "$BEFORE_SHA")
+          fi
+          node .github/scripts/version-bump.cjs "${args[@]}"
+
+      - name: Create release tag
+        id: tag
+        if: steps.plan.outputs.action == 'release'
+        env:
+          # Always use github.token so tag creation never double-triggers release.yml via push:tags.
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ steps.plan.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.plan.outputs.version }}
+          RELEASE_BRANCH: ${{ steps.plan.outputs.branch }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${GH_REPO}/git/ref/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "Tag ${RELEASE_TAG} already exists; skipping duplicate release."
+            echo "release_version=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          gh api "repos/${GH_REPO}/git/refs" \
+            -f "ref=refs/tags/${RELEASE_TAG}" \
+            -f "sha=${GITHUB_SHA}" >/dev/null
+          echo "Created tag ${RELEASE_TAG} at ${GITHUB_SHA}."
+          echo "release_version=${RELEASE_VERSION}" >> "$GITHUB_OUTPUT"
+
+          # Clean up the merged rolling release branch if no open PR uses it.
+          open_pr="$(gh pr list --head "${RELEASE_BRANCH}" --state open --json number --jq '.[0].number // empty')"
+          if [[ -z "$open_pr" ]]; then
+            gh api -X DELETE "repos/${GH_REPO}/git/refs/heads/${RELEASE_BRANCH}" >/dev/null 2>&1 || true
+          fi
+
+      - name: Sync rolling release PR
+        if: steps.plan.outputs.action == 'bump'
+        env:
+          # Requires either "Allow GitHub Actions to create and approve pull requests" in repo settings
+          # or an optional RELEASE_TOKEN secret (PAT/GitHub App token with contents+pull_requests write).
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_BRANCH: ${{ steps.plan.outputs.branch }}
+          NEXT_VERSION: ${{ steps.plan.outputs.version }}
+          PR_TITLE: ${{ steps.plan.outputs.pr_title }}
+        run: |
+          set -euo pipefail
+          remote_ref="refs/remotes/origin/${RELEASE_BRANCH}"
+          has_remote_branch=false
+          if git fetch --no-tags origin "refs/heads/${RELEASE_BRANCH}:${remote_ref}" 2>/dev/null; then
+            has_remote_branch=true
+          fi
+
+          should_push=true
+          if [[ "$has_remote_branch" == "true" ]]; then
+            should_push="$(node .github/scripts/version-bump.cjs needs-branch-update "${remote_ref}" "${NEXT_VERSION}")"
+          fi
+
+          if [[ "$should_push" == "true" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -B "${RELEASE_BRANCH}" HEAD
+            node .github/scripts/version-bump.cjs apply "${NEXT_VERSION}"
+            git add \
+              apps/server/package.json \
+              apps/desktop/package.json \
+              apps/web/package.json \
+              packages/contracts/package.json
+            git commit -m "${PR_TITLE}"
+            git push --force origin "HEAD:refs/heads/${RELEASE_BRANCH}"
+          else
+            echo "Branch ${RELEASE_BRANCH} already carries v${NEXT_VERSION} cleanly; skipping force-push."
+          fi
+
+          pr_json="$(gh pr list --base main --head "${RELEASE_BRANCH}" --state open --json number,title,body --jq '.[0] // empty')"
+          if [[ -n "$pr_json" ]]; then
+            pr_number="$(jq -r '.number' <<< "$pr_json")"
+            existing_title="$(jq -r '.title' <<< "$pr_json")"
+            existing_body="$(jq -r '.body' <<< "$pr_json" | tr -d '\r')"
+            desired_body="$(tr -d '\r' < "${RUNNER_TEMP}/release-pr-body.md")"
+            if [[ "$existing_title" != "$PR_TITLE" || "$existing_body" != "$desired_body" ]]; then
+              gh pr edit "$pr_number" --title "$PR_TITLE" --body-file "${RUNNER_TEMP}/release-pr-body.md"
+              echo "Updated rolling release PR #${pr_number} -> ${PR_TITLE}."
+            else
+              echo "Rolling release PR #${pr_number} is already up to date."
+            fi
+          else
+            gh pr create \
+              --base main \
+              --head "${RELEASE_BRANCH}" \
+              --title "${PR_TITLE}" \
+              --body-file "${RUNNER_TEMP}/release-pr-body.md"
+          fi
+
+  release:
+    name: Release (arm64)
+    needs: bump
+    if: needs.bump.outputs.release_version != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    with:
+      version: ${{ needs.bump.outputs.release_version }}
+      publish: true
