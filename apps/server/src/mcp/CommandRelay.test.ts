@@ -1,10 +1,10 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import type { McpProviderSessionConfig } from "@aide/provider-core/server/mcpSession";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
+import type { McpProviderSessionConfig } from "@platy/provider-core/server/mcpSession";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
@@ -36,7 +36,7 @@ it.live("starts a server on each client's first call, once a thread has saved it
     const cwd = yield* fs.makeTempDirectoryScoped();
     const log = path.join(cwd, "starts");
     const script = `
-      require("node:fs").appendFileSync("starts", process.env.AIDE_THREAD_ID + " ");
+      require("node:fs").appendFileSync("starts", process.env.PLATY_THREAD_ID + " ");
       let calls = 0;
       require("node:readline").createInterface({input:process.stdin}).on("line",line=>{
         const {method,id}=JSON.parse(line);
@@ -137,7 +137,7 @@ it.live("starts a server on each client's first call, once a thread has saved it
           ),
           Layer.provide(McpClientOAuth.layer),
           Layer.provide(ServerSecretStore.layer),
-          Layer.provide(ServerConfig.layerTest(cwd, { prefix: "aide-command-relay-test-" })),
+          Layer.provide(ServerConfig.layerTest(cwd, { prefix: "platy-command-relay-test-" })),
           Layer.provide(Layer.merge(FetchHttpClient.layer, NodeCrypto.layer)),
         ),
       ),

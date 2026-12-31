@@ -2,8 +2,8 @@
 /** Workflow members appear only in transcripts, not provider events. */
 import * as NodePath from "node:path";
 
-import { OrchestrationWorkflowFileError } from "@aide/contracts/orchestrationV2";
-import { routineSpan } from "@aide/shared/observability";
+import { OrchestrationWorkflowFileError } from "@platy/contracts/orchestrationV2";
+import { routineSpan } from "@platy/shared/observability";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -35,7 +35,7 @@ export const WorkflowAgentTranscriptReadObserver = Context.Reference<
     readonly endOffset: number;
     readonly lineCount: number;
   }) => Effect.Effect<void>
->("aide/orchestration/WorkflowAgentTranscriptReadObserver", {
+>("platy/orchestration/WorkflowAgentTranscriptReadObserver", {
   defaultValue: () => () => Effect.void,
 });
 

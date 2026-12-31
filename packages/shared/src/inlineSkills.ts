@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@aide/contracts/server";
+import type { ServerProviderSkill } from "@platy/contracts/server";
 import { SKILL_MENTION_PATTERN } from "./composerInlineTokens.ts";
 
 export type InlineSkill = Pick<ServerProviderSkill, "name" | "displayName">;

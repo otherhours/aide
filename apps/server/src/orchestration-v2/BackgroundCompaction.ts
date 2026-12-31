@@ -1,15 +1,15 @@
-import type { ProviderSessionId, ProviderThreadId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ProviderSessionId, ProviderThreadId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderTurnTokenUsage,
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { modelSelectionsEqual } from "@aide/shared/model";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { modelSelectionsEqual } from "@platy/shared/model";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 
 // Codex starts its own background compaction at 65% of its compaction point
 // (model_async_compact_threshold_percent), so other harnesses start there too.

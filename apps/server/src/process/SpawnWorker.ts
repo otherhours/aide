@@ -7,9 +7,9 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeChildProcessSpawner from "@effect/platform-node-shared/NodeChildProcessSpawner";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { supportsEnvChdir } from "@aide/shared/envTrampoline";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { windowsSystem32Path } from "@aide/shared/windowsSystem";
+import { supportsEnvChdir } from "@platy/shared/envTrampoline";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { windowsSystem32Path } from "@platy/shared/windowsSystem";
 import { rawAsset } from "../rawAsset.ts";
 
 // Windows runs CreateProcess synchronously on the calling thread, and antivirus or a busy disk can

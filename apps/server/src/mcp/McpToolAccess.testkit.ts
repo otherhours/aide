@@ -1,10 +1,10 @@
-import { ProjectId, RunId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { ProjectId, RunId, type ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@platy/contracts/providerPolicy";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

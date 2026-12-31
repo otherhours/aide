@@ -1,13 +1,13 @@
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderSetupError } from "@aide/contracts/providerSetup";
+import { TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
+import type { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { ProviderSetupError } from "@platy/contracts/providerSetup";
 import {
   ServerProviderCompatibilityStatus,
   type ServerProvider,
   type ServerProviderCompatibilityAdvisory,
-} from "@aide/contracts/server";
-import { brokenVersionDetail } from "@aide/provider-core/server/compatibility";
-import { satisfiesSemverRange } from "@aide/shared/semver";
+} from "@platy/contracts/server";
+import { brokenVersionDetail } from "@platy/provider-core/server/compatibility";
+import { satisfiesSemverRange } from "@platy/shared/semver";
 import * as Schema from "effect/Schema";
 import packageJson from "../../package.json" with { type: "json" };
 
@@ -33,7 +33,7 @@ const compilePattern = (pattern: string) => {
 };
 const Policy = Schema.Struct({
   driver: TrimmedNonEmptyString,
-  aideCodeRange: VersionRange,
+  platyCodeRange: VersionRange,
   /** Matches a reported version that is not plain `X.Y.Z`; its first group is the version to rate. */
   versionPattern: Schema.optionalKey(
     TrimmedNonEmptyString.pipe(
@@ -73,10 +73,11 @@ export function resolveProviderCompatibility(
   policies: ReadonlyArray<ProviderCompatibilityPolicy> | undefined,
   driver: ProviderDriverKind,
   version: string | null,
-  aideCodeVersion = packageJson.version,
+  platyCodeVersion = packageJson.version,
 ): ServerProviderCompatibilityAdvisory | undefined {
   const policy = policies?.find(
-    (entry) => entry.driver === driver && satisfiesSemverRange(aideCodeVersion, entry.aideCodeRange),
+    (entry) =>
+      entry.driver === driver && satisfiesSemverRange(platyCodeVersion, entry.platyCodeRange),
   );
   if (!policy) return undefined;
   const unprefixed = version?.replace(/^v/, "");
@@ -90,11 +91,11 @@ export function resolveProviderCompatibility(
       : "unknown";
   const message =
     status === "broken"
-      ? "This provider version is known to be incompatible with this aide release."
+      ? "This provider version is known to be incompatible with this platy release."
       : status === "unsupported"
-        ? "This provider version is outside the supported range for this aide release."
+        ? "This provider version is outside the supported range for this platy release."
         : status === "graceful"
-          ? "This provider version has limited compatibility with this aide release."
+          ? "This provider version has limited compatibility with this platy release."
           : null;
   const recommendedVersion = policy.recommendedVersion ?? null;
   const recommendedRange = policy.recommendedRange ?? null;

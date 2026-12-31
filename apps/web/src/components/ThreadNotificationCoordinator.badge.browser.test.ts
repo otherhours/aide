@@ -1,9 +1,9 @@
 import type { AnyRouter } from "@tanstack/react-router";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   DesktopThreadNotification,
   DesktopThreadNotificationEvent,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";

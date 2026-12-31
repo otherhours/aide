@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -196,22 +196,22 @@ describe("pullRequestReferenceHostTarget", () => {
   // regression: a Source PR in a GitHub checkout offered "Open on GitHub" at a GitHub URL
   it("opens a reference on its own host, not the project's", () => {
     const github = {
-      canonicalKey: "github.com/otherhours/aide",
+      canonicalKey: "github.com/otherhours/platy",
       locator: {
         source: "git-remote",
         remoteName: "origin",
-        remoteUrl: "https://github.com/otherhours/aide.git",
+        remoteUrl: "https://github.com/otherhours/platy.git",
       },
       provider: SourceControlProviderKind.make("github"),
     } as const;
-    const pr = { repository: "otherhours/aide", number: 49038 };
+    const pr = { repository: "otherhours/platy", number: 49038 };
     expect(pullRequestReferenceHostTarget({ ...pr, host: "source.tanstack.com" }, github)).toEqual({
       provider: "tanstack-source",
-      url: "https://source.tanstack.com/@otherhours/aide/pull/49038",
+      url: "https://source.tanstack.com/@otherhours/platy/pull/49038",
     });
     expect(pullRequestReferenceHostTarget(pr, github)).toEqual({
       provider: "github",
-      url: "https://github.com/otherhours/aide/pull/49038",
+      url: "https://github.com/otherhours/platy/pull/49038",
     });
     expect(pullRequestReferenceHostTarget({ ...pr, host: "github.com" }, github).provider).toBe(
       "github",

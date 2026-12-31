@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { AuthProvidersManageScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import type {
   ServerProviderUsageWindow,
   UsageLimitSourceSnapshots,
-} from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   type LimitPace,
   type LimitPoolMember,
@@ -15,8 +15,8 @@ import {
   paceRemainingPercent,
   remainingPercent,
   usageLimitDisplayPercent,
-} from "@aide/shared/usageLimits";
-import { formatDuration, limitsNotice } from "@aide/shared/usageLimitsCopy";
+} from "@platy/shared/usageLimits";
+import { formatDuration, limitsNotice } from "@platy/shared/usageLimitsCopy";
 import { Link } from "@tanstack/react-router";
 import * as Arr from "effect/Array";
 import * as Schema from "effect/Schema";
@@ -29,8 +29,8 @@ import { useClientSettings, usePrimarySettings } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
-import type { ContextWindowSnapshot } from "@aide/client-runtime/state/context-window";
-import { resolveProvidersForCwd } from "@aide/client-runtime/providerSkills";
+import type { ContextWindowSnapshot } from "@platy/client-runtime/state/context-window";
+import { resolveProvidersForCwd } from "@platy/client-runtime/providerSkills";
 import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { formatContextWindowTokens } from "../../lib/contextWindow";
 import { cn } from "../../lib/utils";
@@ -38,6 +38,7 @@ import { formatUpcomingTimestamp } from "../../timestampFormat";
 import { providerClients } from "../settings/providerDriverMeta";
 import { Button } from "../ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
+import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { UsageAccessDialog } from "../usage/UsageAccessDialog";
 import { AccountChip, accountInitials } from "../usage/UsageLimitsPooled";
@@ -142,7 +143,7 @@ export function ThreadDetailsUsage({
     return { key, group, limits, weeklyLimits };
   });
   const [saved, setCollapsed] = useLocalStorage(
-    `aide:thread-details:collapsed-limits:${JSON.stringify([environmentId, providerInstanceId])}`,
+    `platy:thread-details:collapsed-limits:${JSON.stringify([environmentId, providerInstanceId])}`,
     {},
     CollapsedLimitGroups,
   );
@@ -297,7 +298,7 @@ export function ThreadDetailsUsage({
   );
 }
 
-/** Limits that need aide to read the agent's sign-in, which the user has not allowed yet. */
+/** Limits that need platy to read the agent's sign-in, which the user has not allowed yet. */
 function UsageAccessRow({
   environmentId,
   instanceId,
@@ -346,7 +347,13 @@ function UsageAccessRow({
 }
 
 /** The thread's context window. The bar fills as context is used; the tick marks auto-compaction. */
-export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowSnapshot }) {
+export function ThreadDetailsContext({
+  usage,
+  onCompactContext,
+}: {
+  readonly usage: ContextWindowSnapshot;
+  readonly onCompactContext?: (() => void) | undefined;
+}) {
   const maxTokens = usage.maxTokens != null && usage.maxTokens > 0 ? usage.maxTokens : null;
   const used =
     maxTokens !== null && usage.usedPercentage !== null
@@ -405,6 +412,11 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
           }
           ariaValue={used !== null ? gt`${{ used }}% used` : gt`${{ usedTokens }} tokens used`}
           description={description}
+          menuItems={
+            <MenuItem disabled={!onCompactContext} onClick={onCompactContext}>
+              {m(msg("Context compaction"))}
+            </MenuItem>
+          }
           tooltip={
             <>
               <span className="text-foreground">
@@ -623,6 +635,7 @@ export function UsageRow({
   tooltip,
   muted = false,
   opensUsage = false,
+  menuItems,
 }: {
   readonly label: string;
   /** Bar fill from 0 to 100. Null hides the bar. */
@@ -637,6 +650,7 @@ export function UsageRow({
   readonly tooltip: ReactNode;
   readonly muted?: boolean;
   readonly opensUsage?: boolean;
+  readonly menuItems?: ReactNode;
 }) {
   const gt = useGT();
   // A description is only read on focus, so NVDA browse mode would skip these details.
@@ -644,17 +658,19 @@ export function UsageRow({
     "aria-label": [gt`${{ label }}: ${{ value: ariaValue }}`, ...description].join(". "),
     className: cn(
       "col-span-3 grid h-6 grid-cols-subgrid items-center rounded-lg px-2.5 outline-none hover:bg-black/[0.035] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-popup-open:bg-black/[0.035] dark:hover:bg-white/[0.08] dark:data-popup-open:bg-white/[0.08]",
-      opensUsage
+      opensUsage || menuItems
         ? "group cursor-pointer active:bg-black/[0.06] dark:active:bg-white/[0.12]"
         : "cursor-default",
     ),
   };
-  return (
+  const row = (
     <Tooltip>
       <TooltipTrigger
         render={
           opensUsage ? (
             <Link to="/usage" onClick={openUsageLimits} {...rowProps} />
+          ) : menuItems ? (
+            <MenuTrigger render={<button type="button" {...rowProps} />} />
           ) : (
             // Without a role, NVDA browse mode ignores the label and reads the visible text.
             <div role="img" tabIndex={0} {...rowProps} />
@@ -706,6 +722,9 @@ export function UsageRow({
           )}
         >
           {value}
+          {menuItems ? (
+            <ChevronDownIcon aria-hidden className="ms-1 inline size-3 text-muted-foreground" />
+          ) : null}
         </span>
       </TooltipTrigger>
       {/* Rows sit 8px inside the card; clear its edge instead of overlapping it. */}
@@ -716,5 +735,13 @@ export function UsageRow({
         </div>
       </TooltipPopup>
     </Tooltip>
+  );
+  return menuItems ? (
+    <Menu modal={false}>
+      {row}
+      <MenuPopup align="end">{menuItems}</MenuPopup>
+    </Menu>
+  ) : (
+    row
   );
 }

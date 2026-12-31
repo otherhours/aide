@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 interface ReopenGate {
   readonly closed: Promise<void>;
@@ -19,10 +19,10 @@ declare global {
 test(
   "A browser tab finishing its reopen leaves the newer conversation on screen",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const owner = await aide.thread({ project, title: "Browser owner", messages: ["first"] });
-    await aide.thread({
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const owner = await platy.thread({ project, title: "Browser owner", messages: ["first"] });
+    await platy.thread({
       project,
       title: "Newer conversation",
       messages: ["Stay in this conversation"],
@@ -38,7 +38,7 @@ test(
       const setItem = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {
         setItem.call(this, key, value);
-        if (key !== "aide:closed-views:v2") return;
+        if (key !== "platy:closed-views:v2") return;
         const hasBrowser = value.includes('"kind":"browser"');
         if (hasBrowser) closed.resolve();
         else if (hasClosedBrowser) restored.resolve();
@@ -73,7 +73,7 @@ test(
       };
     });
 
-    await aide.open(owner);
+    await platy.open(owner);
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByRole("button", "Browser B").tap();
     await screen.getByRole("button", "Close Browser", { exact: true }).tap();

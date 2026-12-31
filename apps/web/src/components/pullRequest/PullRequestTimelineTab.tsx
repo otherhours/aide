@@ -2,18 +2,18 @@ import {
   parsePullRequestAnchor,
   pullRequestAnchorMatchesUrl,
   resolvePullRequestReviewAnchor,
-} from "@aide/shared/pullRequestAnchor";
+} from "@platy/shared/pullRequestAnchor";
 import { holdLinkedNodeInView, holdScrollTop } from "./holdLinkedNodeInView";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { useAtomCommand } from "~/state/use-atom-command";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   PullRequestActor,
   PullRequestComment,
   PullRequestDetailView,
   PullRequestRef,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import {
   ChevronDownIcon,
   CircleCheckIcon,
@@ -58,7 +58,7 @@ import {
   type PullRequestTimelineEvent,
   type PullRequestTimelineThread,
 } from "./pullRequestDetail.logic";
-import { canEditPullRequestComment } from "@aide/client-runtime/pull-request-editing";
+import { canEditPullRequestComment } from "@platy/client-runtime/pull-request-editing";
 import { PullRequestMarkdown } from "./PullRequestMarkdown";
 import { PullRequestMoreReplies } from "./PullRequestMoreReplies";
 import { PullRequestMarkdownEditor } from "./PullRequestMarkdownEditor";
@@ -66,8 +66,8 @@ import { PullRequestReactionBar } from "./PullRequestReactions";
 import {
   newestPullRequestCommitTime,
   pullRequestReviewFreshness,
-} from "@aide/client-runtime/pull-request-reviewers";
-import { canReactPullRequestComment } from "@aide/client-runtime/pull-request-reactions";
+} from "@platy/client-runtime/pull-request-reviewers";
+import { canReactPullRequestComment } from "@platy/client-runtime/pull-request-reactions";
 import { PullRequestResolveThreadButton } from "./PullRequestResolveThreadButton";
 import {
   PullRequestActorAvatar,
@@ -279,7 +279,7 @@ function ConversationCard({
   const [saving, setSaving] = useState(false);
   const editorOpen = editing && editable !== null;
   const { setEditingIds } = reactions;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- tells the list which row to keep mounted, and lets go when the card unmounts by itself
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- tells the list which row to keep mounted, and lets go when the card unmounts by itself
   useEffect(() => {
     if (!editorOpen) return;
     setEditingIds((ids) => new Set(ids).add(event.id));
@@ -1018,13 +1018,13 @@ export function PullRequestTimelineTab({
       onRevealSettled?.(url);
     });
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- reveals a link destination after activity loading and virtual list mounting
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- reveals a link destination after activity loading and virtual list mounting
   useEffect(() => {
     reveal();
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- runs for each clicked link and again when activity resolves its row
   }, [revealUrl, targetIndex]);
   const restoringScroll = useRef(false);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- puts a remounted Timeline back at the scroll position it left, before paint
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- puts a remounted Timeline back at the scroll position it left, before paint
   useLayoutEffect(() => {
     const scroller = listRef.current?.getScrollableNode();
     const scrollTop = timelineScrollTopByScopeKey.get(viewKey) ?? 0;
@@ -1035,7 +1035,7 @@ export function PullRequestTimelineTab({
     });
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- restores once per mount
   }, []);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- the hold observes DOM outside React and must end with the tab
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- the hold observes DOM outside React and must end with the tab
   useEffect(() => () => stopHolding.current?.(), []);
   const openLink = useOpenLink(threadRef);
   const openOnHost: OpenOnHost = (url, event) => {

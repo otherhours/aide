@@ -1,16 +1,17 @@
-import { isLocalEditorFileUrl } from "@aide/contracts/editor";
-import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@aide/shared/path";
+import { isLocalEditorFileUrl } from "@platy/contracts/editor";
+import type { FileLinkOpenTarget } from "@platy/contracts/settings";
+import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@platy/shared/path";
 import {
   inlineCodeFilePathCandidate,
   isRelativeFilePath,
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   resolveMarkdownFileLink,
-} from "@aide/shared/markdownLinks";
-import { parseFileUrlHref, splitFilePathPosition } from "@aide/shared/fileLinks";
+} from "@platy/shared/markdownLinks";
+import { parseFileUrlHref, splitFilePathPosition } from "@platy/shared/fileLinks";
 
 import { formatWorkspaceRelativePath } from "./filePathDisplay";
-import { isTerminalLinkActivation } from "@aide/terminal-ghostty/links";
+import { isTerminalLinkActivation } from "@platy/terminal-ghostty/links";
 
 export interface MarkdownFileLinkMeta {
   filePath: string;
@@ -26,9 +27,14 @@ export interface MarkdownFileLinkMeta {
 
 export function shouldOpenMarkdownFileLinkInEditor(
   event: Pick<MouseEvent, "metaKey" | "ctrlKey">,
+  preference?: FileLinkOpenTarget,
   platform?: string,
 ): boolean {
-  return isTerminalLinkActivation(event, platform);
+  const isModified = isTerminalLinkActivation(event, platform);
+  if (preference === "editor") {
+    return !isModified;
+  }
+  return isModified;
 }
 
 export function rewriteMarkdownFileUriHref(href: string | undefined): string | null {

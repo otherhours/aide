@@ -1,6 +1,6 @@
-import { scriptNumber } from "@aide/shared/scriptNumber";
+import { scriptNumber } from "@platy/shared/scriptNumber";
 import * as Function from "effect/Function";
-import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@aide/shared/imageDimensions";
+import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@platy/shared/imageDimensions";
 import {
   RTF_CHARACTERS,
   RTF_LIST_BULLETS,
@@ -16,10 +16,10 @@ import {
   type RtfCharacterStyle,
   type RtfDecoder,
   type RtfParagraph,
-} from "@aide/shared/rtf";
-import { rtfFormFieldChoices } from "@aide/shared/rtfFormField";
-import { notebookOutputGroups } from "@aide/shared/notebookOutput";
-import { terminalOutputPlainText } from "@aide/shared/terminalOutput";
+} from "@platy/shared/rtf";
+import { rtfFormFieldChoices } from "@platy/shared/rtfFormField";
+import { notebookOutputGroups } from "@platy/shared/notebookOutput";
+import { terminalOutputPlainText } from "@platy/shared/terminalOutput";
 import { decodeHTMLAttribute } from "entities";
 import type JSZip from "jszip";
 
@@ -33,8 +33,8 @@ import {
   notebookImage,
   notebookJsonText,
   notebookRecord as record,
-} from "@aide/client-runtime/notebook-images";
-import { isSignedNumberDisplay } from "@aide/client-runtime/signed-number";
+} from "@platy/client-runtime/notebook-images";
+import { isSignedNumberDisplay } from "@platy/client-runtime/signed-number";
 import {
   archivePath,
   escape,

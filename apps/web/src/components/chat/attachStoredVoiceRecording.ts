@@ -1,5 +1,5 @@
-import type { AttachmentAddition } from "@aide/client-runtime/state/attachments";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
+import type { AttachmentAddition } from "@platy/client-runtime/state/attachments";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@platy/contracts/chatAttachment";
 import {
   composerTargetKey,
   resolveLiveComposerDraftTarget,

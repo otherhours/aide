@@ -1,6 +1,6 @@
-import { offersLinkedEnvironments } from "@aide/client-runtime/link-request";
-import { createThreadHandoffEnvironmentAtoms } from "@aide/client-runtime/state/peerLinks";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { offersLinkedEnvironments } from "@platy/client-runtime/link-request";
+import { createThreadHandoffEnvironmentAtoms } from "@platy/client-runtime/state/peerLinks";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { createThreadDialog } from "../components/chat/threadOverlayRetention";

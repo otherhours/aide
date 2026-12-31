@@ -1,10 +1,10 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import type {
   ServerProviderUsageLimits,
   UsageLimitSourceSnapshot,
-} from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@platy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@platy/contracts/server";
+import { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
 import { describe, expect, it } from "vite-plus/test";
 
 import { poolSources, resolveThreadDetailsLimits } from "./ThreadDetailsUsage.logic";

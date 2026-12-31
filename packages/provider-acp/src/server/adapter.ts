@@ -1,17 +1,17 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Pure synchronous hashing keeps delivery records small without a runtime dependency.
-import { LISTENER_OWNER_ENV, listenerOwner } from "@aide/provider-core/server/listenerOwner";
+import { LISTENER_OWNER_ENV, listenerOwner } from "@platy/provider-core/server/listenerOwner";
 import * as NodeCrypto from "node:crypto";
-import { makeVoiceDecoder, hasM4aHeader } from "@aide/shared/m4a";
-import { encodeSpeechWav } from "@aide/shared/speech";
-import { mcpServerVariableRecord, type ResolvedMcpServer } from "@aide/contracts/agentTools";
+import { makeVoiceDecoder, hasM4aHeader } from "@platy/shared/m4a";
+import { encodeSpeechWav } from "@platy/shared/speech";
+import { mcpServerVariableRecord, type ResolvedMcpServer } from "@platy/contracts/agentTools";
 import type {
   MessageId,
   ProviderThreadId,
   RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2ExecutionNode,
@@ -31,8 +31,8 @@ import {
   type OrchestrationV2UserInputQuestion,
   type OrchestrationV2WebSearchResult,
   parseGoalCommand,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId, ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderInstanceId, ProviderDriverKind } from "@platy/contracts/providerInstance";
 import {
   type ProviderApprovalDecision,
   type ProviderApprovalOption,
@@ -41,31 +41,27 @@ import {
   type ProviderUserInputAnswers,
   type RuntimeMode,
   isRuntimeModeAbove,
-} from "@aide/contracts/providerPolicy";
-import type { ThreadTokenUsageSnapshot, TurnTokenUsage } from "@aide/contracts/providerRuntime";
-import { imageMimeTypeFromBytes } from "@aide/shared/image";
-import { AgentScope, AgentScopeThreadId } from "@aide/shared/AgentScope";
-import { parseGrepOutput } from "@aide/shared/grepOutput";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { HTML_RENDER_TOOL_NAME } from "@aide/shared/htmlRender";
-import {
-  modelSelectionsEqual,
-  SLASH_COMMAND_PATTERN,
-  trimMessageText,
-} from "@aide/shared/model";
-import { looksLikeInterimNarration } from "@aide/shared/orchestrationV2Timeline";
-import { isSubstantiveReply } from "@aide/shared/turnFoldReplies";
-import { type SelfInvocation, selfInvocationArgs } from "@aide/shared/nodeRuntime";
-import { resolveAideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
+} from "@platy/contracts/providerPolicy";
+import type { ThreadTokenUsageSnapshot, TurnTokenUsage } from "@platy/contracts/providerRuntime";
+import { imageMimeTypeFromBytes } from "@platy/shared/image";
+import { AgentScope, AgentScopeThreadId } from "@platy/shared/AgentScope";
+import { parseGrepOutput } from "@platy/shared/grepOutput";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { HTML_RENDER_TOOL_NAME } from "@platy/shared/htmlRender";
+import { modelSelectionsEqual, SLASH_COMMAND_PATTERN, trimMessageText } from "@platy/shared/model";
+import { looksLikeInterimNarration } from "@platy/shared/orchestrationV2Timeline";
+import { isSubstantiveReply } from "@platy/shared/turnFoldReplies";
+import { type SelfInvocation, selfInvocationArgs } from "@platy/shared/nodeRuntime";
+import { resolvePlatyMcpToolId } from "@platy/shared/platyMcpToolPresentation";
 import {
   compactDynamicToolOutput,
-  compactAideMcpToolOutput,
+  compactPlatyMcpToolOutput,
   htmlRenderFromToolItem,
   mcpToolResultOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@aide/shared/toolOutput";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+} from "@platy/shared/toolOutput";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -97,17 +93,17 @@ import {
   formatReadToolLabel,
   formatSearchToolLabel,
   searchToolLabelParts,
-} from "@aide/shared/toolActivity";
-import { viewedImagePreviewPath } from "@aide/shared/mediaPreview";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+} from "@platy/shared/toolActivity";
+import { viewedImagePreviewPath } from "@platy/shared/mediaPreview";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
-} from "@aide/provider-core/server/promptSuggestion";
+} from "@platy/provider-core/server/promptSuggestion";
 import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcpOverAcpBridge.ts";
-import { mcpToolPresentation } from "@aide/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@aide/provider-core/server/mcpSession";
+import { mcpToolPresentation } from "@platy/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@platy/provider-core/server/mcpSession";
 import {
   applyAcpAgentTerminalUpdate,
   decodeAcpAgentTerminalChunk,
@@ -119,6 +115,7 @@ import {
   extractMcpToolCallIdentity,
   findModelConfigOption,
   makeAcpUnreadToolCalls,
+  makeToolCallState,
   mergeToolCallState,
   parsePermissionRequest,
   parseSessionUpdateEvent,
@@ -139,6 +136,7 @@ import {
   acpMcpToolApprovalElicitationDisposition,
   acpChangedPathsOfToolCall,
   acpPermissionDisposition,
+  isAcpMutationKind,
   mergeAcpChangedPaths,
   type AcpPermissionDisposition,
   makeAcpClientPolicyGrants,
@@ -163,36 +161,36 @@ import {
 } from "./sessionConfig.ts";
 import * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 import {
-  mayContainAidePromptInstructions,
-  stripAidePromptInstructions,
-  aideUserTextRange,
-  aideAcpInstructions,
-  aideAcpPromptWithInstructions,
-  type AideAcpInstructionState,
-} from "@aide/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+  mayContainPlatyPromptInstructions,
+  stripPlatyPromptInstructions,
+  platyUserTextRange,
+  platyAcpInstructions,
+  platyAcpPromptWithInstructions,
+  type PlatyAcpInstructionState,
+} from "@platy/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@platy/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import type * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@aide/provider-core/server/notification";
+} from "@platy/provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@aide/provider-core/server/failure";
-import { acpSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+} from "@platy/provider-core/server/failure";
+import { acpSelectionTransition } from "@platy/provider-core/server/selectionTransition";
 import {
   hasWavHeader,
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@aide/provider-core/server/attachmentPrompt";
+} from "@platy/provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@aide/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 
 export const ACP_PROTOCOL = "acp.ndjson-jsonrpc" as const;
 
@@ -543,7 +541,7 @@ export interface AcpAdapterFlavor {
   ) => Effect.Effect<boolean> | undefined;
   readonly requiresSignIn?: (cause: unknown) => boolean;
   /**
-   * Runs before attachment paths, aide instructions and native slash-command detection,
+   * Runs before attachment paths, platy instructions and native slash-command detection,
    * so a rewrite can turn the user's text into a native command.
    */
   readonly rewriteUserText?: (
@@ -558,7 +556,7 @@ export interface AcpAdapterFlavor {
   >["_meta"];
   readonly mcpOverHttp?: boolean;
   /**
-   * The agent has no tool search of its own, so aide lists optional tools on demand.
+   * The agent has no tool search of its own, so platy lists optional tools on demand.
    * `"proxy"` keeps a fixed core set plus `tool_search` and `tool_call` for agents that freeze tools per turn.
    */
   readonly deferMcpTools?: boolean | "proxy";
@@ -669,7 +667,7 @@ export interface AcpAdapterFlavor {
         ) => EffectAcpSchema.RequestPermissionResponse | undefined;
       }
     | undefined;
-  /** An agent's own Auto mode asks only about what it refused to run; aide policy must not auto-approve that. */
+  /** An agent's own Auto mode asks only about what it refused to run; platy policy must not auto-approve that. */
   readonly permissionDisposition?: (
     policy: ProviderAdapter.ProviderAdapterRuntimePolicy,
     request: EffectAcpSchema.RequestPermissionRequest,
@@ -683,10 +681,6 @@ export interface AcpAdapterFlavor {
     parsed: AcpPermissionRequest,
     tracked?: AcpToolCallState,
   ) => AcpApprovalPresentation | undefined;
-  /** Options aide may answer with; the rest (e.g. Devin's bypass-permissions plan exit) are never sent. */
-  readonly answerablePermissionOptions?: (
-    request: EffectAcpSchema.RequestPermissionRequest,
-  ) => ReadonlyArray<EffectAcpSchema.PermissionOption>;
   readonly onSessionEvent?: (
     event: AcpSessionRuntime.AcpSessionRuntimeEvent,
     cwd: string,
@@ -917,7 +911,7 @@ export interface AcpAdapterFlavor {
    */
   readonly supportsImagePrompts?: boolean;
   /**
-   * True when this session's native system prompt carries aide's PR-linking instructions, so
+   * True when this session's native system prompt carries platy's PR-linking instructions, so
    * turns omit them. Must use the same negotiated check that sent them on session setup.
    */
   readonly sessionCarriesPullRequestLinking?: (
@@ -1070,7 +1064,7 @@ export interface AcpAdapterOptions {
   readonly instanceId: ProviderInstanceId;
   readonly flavor: AcpAdapterFlavor;
   readonly selfInvocation: SelfInvocation;
-  /** What the agent process inherits, for command servers aide starts in its place. Default: this server's own. */
+  /** What the agent process inherits, for command servers platy starts in its place. Default: this server's own. */
   readonly environment?: NodeJS.ProcessEnv;
   readonly clientTerminals?: {
     readonly environment?: NodeJS.ProcessEnv;
@@ -1215,11 +1209,11 @@ const ACP_MCP_CALL_LAUNCHER = [
   "@echo off",
   "setlocal EnableExtensions DisableDelayedExpansion",
   'set "ELECTRON_RUN_AS_NODE=1"',
-  "if not defined AIDE_ACP_MCP_ENTRYPOINT goto packaged",
-  '"%AIDE_ACP_MCP_NODE%" "%AIDE_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
+  "if not defined PLATY_ACP_MCP_ENTRYPOINT goto packaged",
+  '"%PLATY_ACP_MCP_NODE%" "%PLATY_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
   "exit /b %errorlevel%",
   ":packaged",
-  '"%AIDE_ACP_MCP_NODE%" acp-mcp-call %*',
+  '"%PLATY_ACP_MCP_NODE%" acp-mcp-call %*',
   "",
 ].join("\r\n");
 
@@ -1252,7 +1246,7 @@ function acpUserMcpServers(
   return servers.map((server) =>
     server.transport.type === "stdio"
       ? {
-          // Untyped like aide's own entry: the shape every ACP version accepts.
+          // Untyped like platy's own entry: the shape every ACP version accepts.
           name: server.name,
           command: resolveCommand(server.name, server.transport.command),
           args: [...server.transport.args],
@@ -1282,15 +1276,15 @@ function acpMcpProcessEnvironment(
 ): NodeJS.ProcessEnv {
   return {
     // The thread id every process the agent starts inherits, so a tool run
-    // from its shell can find its aide thread. Claude and Codex sessions set
+    // from its shell can find its platy thread. Claude and Codex sessions set
     // the same variable (PortScanner.AGENT_THREAD_ENV; a string literal here
     // because this package cannot reach apps/server).
-    AIDE_THREAD_ID: session.threadId,
-    AIDE_ACP_MCP_ENDPOINT: session.endpoint,
-    AIDE_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
-    AIDE_ACP_MCP_NODE: self.command,
-    ...(self.entrypoint === undefined ? {} : { AIDE_ACP_MCP_ENTRYPOINT: self.entrypoint }),
-    ...(callLauncher === undefined ? {} : { AIDE_ACP_MCP_CALL: callLauncher }),
+    PLATY_THREAD_ID: session.threadId,
+    PLATY_ACP_MCP_ENDPOINT: session.endpoint,
+    PLATY_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
+    PLATY_ACP_MCP_NODE: self.command,
+    ...(self.entrypoint === undefined ? {} : { PLATY_ACP_MCP_ENTRYPOINT: self.entrypoint }),
+    ...(callLauncher === undefined ? {} : { PLATY_ACP_MCP_CALL: callLauncher }),
   };
 }
 
@@ -1307,10 +1301,10 @@ export function acpMcpContext(
   }
   const exposure = mcpToolExposureMode(deferMcpTools);
   const bridgeToolExposure = exposure === "deferred-proxy" ? exposure : undefined;
-  // Both lists carry them: an agent that takes aide's server over ACP or HTTP
+  // Both lists carry them: an agent that takes platy's server over ACP or HTTP
   // gets only that list, so the user's servers would otherwise be lost.
   const userServers = acpUserMcpServers(session.tools?.servers ?? [], resolveCommand);
-  // The MCP gateway serves servers aide signed in to at `<endpoint>/up/<name>`, with the session's
+  // The MCP gateway serves servers platy signed in to at `<endpoint>/up/<name>`, with the session's
   // own bearer. Agents without HTTP MCP drop those, so they reach them through the stdio bridge.
   const sourceServers = session.tools?.servers ?? [];
   const isRouted = (server: ResolvedMcpServer) =>
@@ -1327,10 +1321,10 @@ export function acpMcpContext(
       env: [
         { name: "ELECTRON_RUN_AS_NODE", value: "1" },
         {
-          name: "AIDE_ACP_MCP_ENDPOINT",
+          name: "PLATY_ACP_MCP_ENDPOINT",
           value: server.transport.type === "http" ? server.transport.url : "",
         },
-        { name: "AIDE_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
+        { name: "PLATY_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
       ],
     })),
   ];
@@ -1338,27 +1332,27 @@ export function acpMcpContext(
   return {
     servers: [
       {
-        name: "aide",
+        name: "platy",
         command: self.command,
         args: [...selfInvocationArgs(self, ["acp-mcp-bridge"])],
         env: [
           { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-          { name: "AIDE_ACP_MCP_ENDPOINT", value: session.endpoint },
-          { name: "AIDE_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
+          { name: "PLATY_ACP_MCP_ENDPOINT", value: session.endpoint },
+          { name: "PLATY_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
           ...(bridgeToolExposure === undefined
             ? []
-            : [{ name: "AIDE_ACP_MCP_TOOL_EXPOSURE", value: bridgeToolExposure }]),
+            : [{ name: "PLATY_ACP_MCP_TOOL_EXPOSURE", value: bridgeToolExposure }]),
         ],
       },
       ...bridgedUserServers,
     ],
-    acpServers: [{ type: "acp", name: "aide", serverId: "aide" }, ...bridgedUserServers],
+    acpServers: [{ type: "acp", name: "platy", serverId: "platy" }, ...bridgedUserServers],
     httpServers:
       mcpOverHttp === true
         ? [
             {
               type: "http",
-              name: "aide",
+              name: "platy",
               url: session.endpoint,
               headers: [
                 { name: "Authorization", value: session.authorizationHeader },
@@ -1401,11 +1395,11 @@ const instructionDigest = (text: string) =>
 
 // Few states exist, so each block is built and hashed once per process instead of on every send.
 const instructionStateDigests = new Map<string, string>();
-const instructionStateDigest = (state: AideAcpInstructionState) => {
+const instructionStateDigest = (state: PlatyAcpInstructionState) => {
   const key = JSON.stringify(state);
   let digest = instructionStateDigests.get(key);
   if (digest === undefined) {
-    digest = instructionDigest(aideAcpInstructions(state));
+    digest = instructionDigest(platyAcpInstructions(state));
     instructionStateDigests.set(key, digest);
   }
   return digest;
@@ -1960,28 +1954,110 @@ function isAcpPlanModeId(id: string): boolean {
   return name === "plan" || name === "architect";
 }
 
+const BYPASS_ID = /(?:^|[_-])bypass\b|bypass[\s_-]*(?:all[\s_-]*)?(?:permission|approval)/i;
+const RESTORE_MODE_ID = /restore[_-]?(?:previous|prior)/i;
+const ACCEPT_EDITS_ID = /accept[\s_-]*(?:all[\s_-]*)?edits/i;
+const AUTO_MODE_ID = /(?:\b|_)auto(?:\b|_)/i;
+// Labels need spaces between the words, so a file name such as `bypass_approval.ts` is not a mode.
+const BYPASS_LABEL = /\bbypass\s+(?:all\s+)?(?:permissions?|approvals?)\b/i;
+const RESTORE_MODE_LABEL = /\brestore\s+(?:the\s+)?(?:previous|prior)\s+mode\b/i;
+const ACCEPT_EDITS_LABEL = /\baccept\s+(?:all\s+)?edits\b|\ballow\s+all\s+edits\b/i;
+const AUTO_MODE_LABEL = /\bauto\s+mode\b/i;
+
+/**
+ * The thread mode that covers the later work an allow option also approves. ACP has no field for
+ * this: `kind` is `allow_once` for "manually approve edits", "bypass permissions" and Qwen's
+ * "restore previous mode" alike, and session modes carry no permission level. Only the wording says.
+ */
+function optionRuntimeMode(
+  option: EffectAcpSchema.PermissionOption,
+  limit: RuntimeMode,
+): RuntimeMode {
+  const id = option.optionId.trim();
+  if (BYPASS_ID.test(id) || BYPASS_LABEL.test(option.name)) return "full-access";
+  if (RESTORE_MODE_ID.test(id) || RESTORE_MODE_LABEL.test(option.name)) {
+    // The mode it returns to may be unrestricted. Full access covers any of them, so there the
+    // agent goes back to the mode it had.
+    return limit === "full-access" ? "approval-required" : "full-access";
+  }
+  if (ACCEPT_EDITS_ID.test(id) || ACCEPT_EDITS_LABEL.test(option.name)) return "auto-accept-edits";
+  if (AUTO_MODE_ID.test(id) || AUTO_MODE_LABEL.test(option.name)) return "auto";
+  return "approval-required";
+}
+
+/**
+ * The narrowest option of `kind`, never one that approves more than `limit` covers. On an ordinary
+ * tool call an `allow_once` approves that call alone, so only unrestricted wording rules it out: an
+ * id such as `auto` is opaque there, and "Accept edits" can mean the edits on screen.
+ */
+function allowOptionId(
+  request: EffectAcpSchema.RequestPermissionRequest,
+  kind: "allow_once" | "allow_always",
+  limit: RuntimeMode,
+): string | undefined {
+  const canChangeMode = kind === "allow_always" || request.toolCall.kind === "switch_mode";
+  let narrowest: { readonly mode: RuntimeMode; readonly optionId: string } | undefined;
+  for (const option of request.options) {
+    if (option.kind !== kind) continue;
+    const mode = optionRuntimeMode(option, limit);
+    if (isRuntimeModeAbove(mode, limit) && (canChangeMode || mode === "full-access")) continue;
+    if (narrowest !== undefined && !isRuntimeModeAbove(narrowest.mode, mode)) continue;
+    narrowest = { mode, optionId: option.optionId };
+  }
+  return narrowest?.optionId;
+}
+
+function withinManagedMaximum(
+  mode: RuntimeMode,
+  { maxRuntimeMode }: ProviderAdapter.ProviderAdapterRuntimePolicy,
+): RuntimeMode {
+  return maxRuntimeMode !== undefined && isRuntimeModeAbove(mode, maxRuntimeMode)
+    ? maxRuntimeMode
+    : mode;
+}
+
 function selectPermissionOptionId(
   request: EffectAcpSchema.RequestPermissionRequest,
   decision: Exclude<ProviderApprovalDecision, "cancel">,
+  policy: ProviderAdapter.ProviderAdapterRuntimePolicy,
 ): string | undefined {
-  const optionIdOfKind = (kind: EffectAcpSchema.PermissionOption["kind"]) =>
-    request.options.find((option) => option.kind === kind)?.optionId;
-  if (decision === "acceptForSession") {
-    // Agents may offer only allow_once, and answering "cancelled" would stop the turn the user approved.
-    return optionIdOfKind("allow_always") ?? optionIdOfKind("allow_once");
+  if (decision === "decline") {
+    return request.options.find((option) => option.kind === "reject_once")?.optionId;
   }
-  return optionIdOfKind(decision === "accept" ? "allow_once" : "reject_once");
+  if (decision === "acceptForSession") {
+    // The user asked for more than this one request, but not for the agent to stop checking.
+    const limit = withinManagedMaximum(
+      isRuntimeModeAbove("auto", policy.runtimeMode) ? "auto" : policy.runtimeMode,
+      policy,
+    );
+    // Agents may offer only allow_once, and answering "cancelled" would stop the turn the user approved.
+    return (
+      allowOptionId(request, "allow_always", limit) ?? allowOptionId(request, "allow_once", limit)
+    );
+  }
+  return allowOptionId(request, "allow_once", withinManagedMaximum(policy.runtimeMode, policy));
 }
 
 // Prefer allow-once; allow-always can persist beyond the session.
 function selectAutoApprovedPermissionOption(
   request: EffectAcpSchema.RequestPermissionRequest,
+  policy: ProviderAdapter.ProviderAdapterRuntimePolicy,
 ): string | undefined {
+  const limit = withinManagedMaximum(policy.runtimeMode, policy);
   return (
-    selectPermissionOptionId(request, "accept") ??
-    selectPermissionOptionId(request, "acceptForSession")
+    allowOptionId(request, "allow_once", limit) ?? allowOptionId(request, "allow_always", limit)
   );
 }
+
+const offersApproval = (request: EffectAcpSchema.RequestPermissionRequest) =>
+  request.options.some((option) => option.kind === "allow_once" || option.kind === "allow_always");
+
+const NO_PERMITTED_APPROVAL_NOTICE = {
+  severity: "warning",
+  title: "Approval not sent",
+  description:
+    "The agent offered no approval that stays within this thread's permission mode, so the request was cancelled. To continue, choose a broader permission mode for this thread and ask again.",
+};
 
 const permissionOutcome = (
   optionId: string | undefined,
@@ -2161,7 +2237,7 @@ interface ActiveAcpTurn {
   contextUsage: ThreadTokenUsageSnapshot | null;
   nativeMetadata: OrchestrationV2ProviderThreadNativeMetadata | null;
   readonly tools: Map<string, AcpToolCallState>;
-  /** Confirmed aide MCP tool outputs keyed by `${toolCallId}\0${tool}\0${inputHash}`. */
+  /** Confirmed platy MCP tool outputs keyed by `${toolCallId}\0${tool}\0${inputHash}`. */
   readonly claimedToolResults: Map<string, unknown>;
   /** Image characters recovered into `claimedToolResults` this turn. */
   recoveredImageChars: number;
@@ -2756,7 +2832,7 @@ const unwrapLoadedUserText = (
   atMessageEnd: boolean,
 ): string => {
   // The cut can clip a quoted block or split a real one, so only the uncut text can be judged.
-  const [start, end] = aideUserTextRange(uncut.text);
+  const [start, end] = platyUserTextRange(uncut.text);
   // No envelope: at most a runtime block follows the user's text.
   if (start === 0) return atMessageEnd ? text.slice(0, shownOffset(uncut.parts, end)) : text;
   const recovered = boundedContentText(uncut.text.slice(start, end));
@@ -2766,9 +2842,9 @@ const unwrapLoadedUserText = (
   return shown.length > recovered.length && uncut.text.startsWith(shown, start) ? shown : recovered;
 };
 
-/** Attachments split the user's text into runs; aide's envelope and runtime block each sit in one. */
+/** Attachments split the user's text into runs; platy's envelope and runtime block each sit in one. */
 const unwrapLoadedUserMessage = (text: string, uncut: UncutUserText | undefined): string => {
-  if (uncut === undefined) return stripAidePromptInstructions(text);
+  if (uncut === undefined) return stripPlatyPromptInstructions(text);
   const { parts } = uncut;
   let result = "";
   let shownStart = 0;
@@ -3410,7 +3486,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
         const compactionMarkers = yield* Ref.make(new Map<string, symbol>());
         // ACP may patch a completed compaction again; each compaction id marks its session once.
         const completedCompactionIds = yield* Ref.make(new Set<string>());
-        // The next prompt in a compacted session resends aide's instructions and runtime notes.
+        // The next prompt in a compacted session resends platy's instructions and runtime notes.
         // Only root sessions get prompts, so a marker on a child session is never read.
         const markSessionCompacted = Effect.fn("AcpAdapter.markSessionCompacted")(function* (
           sessionId: string,
@@ -4401,7 +4477,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               ...(advertisePromptSuggestions ? { session: { promptSuggestions: {} } } : {}),
               ...(flavor.clientCapabilitiesMeta ? { _meta: flavor.clientCapabilitiesMeta } : {}),
             },
-            clientInfo: { name: "aide", version: "0.0.0" },
+            clientInfo: { name: "platy", version: "0.0.0" },
             onTermination: (error) =>
               Effect.sync(() => agentRequests.clear()).pipe(Effect.andThen(onTermination(error))),
             ...(promptInactivityTimeoutMillis === undefined
@@ -5414,7 +5490,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 providerTurnId: null,
                 nativeItemRef: { driver, nativeId: nativeItemId, strength: "weak" },
                 role: "user",
-                text: stripAidePromptInstructions(entry.text),
+                text: stripPlatyPromptInstructions(entry.text),
                 ordinal,
                 now: entry.createdAt ?? now,
               });
@@ -7270,18 +7346,18 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             const input =
               mcpIdentity.input ?? unknownRecord(rawInputRecord?.arguments) ?? rawInputRecord ?? {};
             let output = rawOutput === undefined ? undefined : acpMcpToolCallOutput(rawOutput);
-            const resolvedAideTool = resolveAideMcpToolId(toolName);
-            const isHtmlRender = resolvedAideTool === HTML_RENDER_TOOL_NAME;
+            const resolvedPlatyTool = resolvePlatyMcpToolId(toolName);
+            const isHtmlRender = resolvedPlatyTool === HTML_RENDER_TOOL_NAME;
             const isError =
               compactDynamicToolOutput(output)?.isError === true ||
               compactDynamicToolOutput(rawOutputRecord?.result)?.isError === true;
             const callInputKey =
-              resolvedAideTool !== null && !isHtmlRender
-                ? `${toolCall.toolCallId}\0${resolvedAideTool}\0${McpProviderSessions.hashToolInput(input)}`
+              resolvedPlatyTool !== null && !isHtmlRender
+                ? `${toolCall.toolCallId}\0${resolvedPlatyTool}\0${McpProviderSessions.hashToolInput(input)}`
                 : undefined;
             if (
               status === "completed" &&
-              resolvedAideTool !== null &&
+              resolvedPlatyTool !== null &&
               callInputKey !== undefined &&
               isError
             ) {
@@ -7305,10 +7381,10 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               context.claimedToolResults.set(callInputKey, output);
             }
             if (
-              resolvedAideTool !== null &&
+              resolvedPlatyTool !== null &&
               (status === "failed" || (status === "completed" && isError))
             ) {
-              // A failed call may have completed on aide's MCP server before the provider lost its result.
+              // A failed call may have completed on platy's MCP server before the provider lost its result.
               if (isHtmlRender) {
                 if (previous?.status !== "failed" && previous?.status !== "completed") {
                   yield* mcpSessions.takeHtmlRender(
@@ -7318,7 +7394,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   );
                 }
               } else if (callInputKey !== undefined) {
-                const reportedError = compactAideMcpToolOutput(resolvedAideTool, output);
+                const reportedError = compactPlatyMcpToolOutput(resolvedPlatyTool, output);
                 context.closedInputRecoveryKeys.add(callInputKey);
                 // Only drain when the failed call reported an explicit output to match;
                 // a bare failure without output must not consume a sibling's cached record.
@@ -7328,7 +7404,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 ) {
                   const drained = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedAideTool,
+                    resolvedPlatyTool,
                     input,
                     reportedError,
                   );
@@ -7359,11 +7435,11 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             }
             if (
               status === "completed" &&
-              resolvedAideTool !== null &&
+              resolvedPlatyTool !== null &&
               callInputKey !== undefined &&
               !isError
             ) {
-              const reportedOutput = compactAideMcpToolOutput(resolvedAideTool, output);
+              const reportedOutput = compactPlatyMcpToolOutput(resolvedPlatyTool, output);
               // ACP runtimes may omit or summarize MCP results, including across repeated or
               // interleaved in_progress updates. Claims are keyed by (callId, tool, inputHash).
               const claimedOutput = context.claimedToolResults.get(callInputKey);
@@ -7372,7 +7448,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 if (!context.drainedToolResultKeys.has(callInputKey)) {
                   const drained = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedAideTool,
+                    resolvedPlatyTool,
                     input,
                     reportedOutput,
                   );
@@ -7390,7 +7466,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   context.closedInputRecoveryKeys.add(callInputKey);
                   recoveredOutput = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedAideTool,
+                    resolvedPlatyTool,
                     input,
                     undefined,
                   );
@@ -7580,7 +7656,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             // The row shows one truncated line, so the names come first.
             title: `MCP servers skipped: ${names.join(", ")}`,
             description:
-              "This agent does not accept MCP servers that connect over HTTP, so aide left them out of this session. Local command servers and signed-in servers routed through the MCP gateway still work.",
+              "This agent does not accept MCP servers that connect over HTTP, so platy left them out of this session. Local command servers and signed-in servers routed through the MCP gateway still work.",
           });
         });
 
@@ -7806,7 +7882,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   fullText !== undefined &&
                   (uncutBefore !== undefined ||
                     hasAttachment ||
-                    mayContainAidePromptInstructions(fullText))
+                    mayContainPlatyPromptInstructions(fullText))
                 ) {
                   const parts = blocks.flatMap((block, index): UncutUserText["parts"] => [
                     ...(index === 0
@@ -8747,8 +8823,8 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   // Unwrap before the display cut: the cut can drop the envelope's closing tag.
                   const shown =
                     content.type === "text"
-                      ? boundedContentText(stripAidePromptInstructions(content.text))
-                      : stripAidePromptInstructions(display);
+                      ? boundedContentText(stripPlatyPromptInstructions(content.text))
+                      : stripPlatyPromptInstructions(display);
                   return shown.length === 0 ? [] : [shown];
                 })
                 .join("\n");
@@ -8881,6 +8957,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
         const beginApprovalRequest = Effect.fnUntraced(function* (
           context: ActiveAcpTurn,
           params: EffectAcpSchema.RequestPermissionRequest,
+          requested: EffectAcpSchema.RequestPermissionRequest["toolCall"],
           generation: number,
           transportRequestId: string,
         ) {
@@ -8890,6 +8967,19 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             params.sessionId === (yield* Ref.get(activeSessionId))
               ? context.tools.get(params.toolCall.toolCallId)
               : undefined;
+          // A streamed edit can pause between stored snapshots until the user answers.
+          if (tracked?.kind !== undefined && isAcpMutationKind(tracked.kind)) {
+            const { toolCallId, content, locations, rawInput } = requested;
+            // Merging replaces the tracked content, so text that only describes the edit would drop its diff.
+            const revised =
+              acpToolCallDiffs(content).length === 0
+                ? undefined
+                : makeToolCallState({ toolCallId, content, locations, rawInput });
+            if (revised !== undefined || context.toolUpdatesSkipped.get(toolCallId)) {
+              context.toolUpdatesSkipped.set(toolCallId, TOOL_UPDATE_PERSIST_EVERY);
+              yield* emitTool(context, revised ?? tracked);
+            }
+          }
           const presentation = flavor.approvalPresentation?.(params, parsed, tracked);
           const approvalOptions = flavor.approvalOptions?.(params);
           const nativeRequestId = params.toolCall.toolCallId;
@@ -9191,7 +9281,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           const waiting = turnAttached;
           turnAttached = yield* Deferred.make<boolean>();
           yield* Deferred.succeed(waiting, false);
-          // session/cancel does not end the agent's MCP calls; aide runs them, so it stops them.
+          // session/cancel does not end the agent's MCP calls; platy runs them, so it stops them.
           if (options.stopMcpCalls && runtimeMcpBridge !== undefined) {
             yield* runtimeMcpBridge.stopCalls;
           }
@@ -9743,8 +9833,8 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               Effect.fail(
                 EffectAcpErrors.AcpRequestError.internalError(
                   disposition === "ask"
-                    ? `The active aide runtime policy requires approval for ${operation}. Request permission with session/request_permission before retrying.`
-                    : `The active aide runtime policy does not allow ${operation}.`,
+                    ? `The active platy runtime policy requires approval for ${operation}. Request permission with session/request_permission before retrying.`
+                    : `The active platy runtime policy does not allow ${operation}.`,
                 ),
               ),
             ),
@@ -9897,10 +9987,6 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 yield* userInput.acknowledgeNativeResponse;
                 return response ?? ({ outcome: { outcome: "cancelled" } } as const);
               }
-              const answerableParams =
-                flavor.answerablePermissionOptions === undefined
-                  ? params
-                  : { ...params, options: flavor.answerablePermissionOptions(params) };
               const dispositionFor = (
                 policy: ProviderAdapter.ProviderAdapterRuntimePolicy,
                 request: EffectAcpSchema.RequestPermissionRequest,
@@ -9938,8 +10024,9 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   const context = followsAgentWorkState
                     ? yield* Ref.get(activeTurn)
                     : yield* activeContext;
+                  const policy = context?.input.runtimePolicy ?? latestRuntimePolicy;
                   const disposition = dispositionFor(
-                    context?.input.runtimePolicy ?? latestRuntimePolicy,
+                    policy,
                     policyRequest(
                       params.sessionId === (yield* Ref.get(activeSessionId))
                         ? context?.tools.get(params.toolCall.toolCallId)
@@ -9949,8 +10036,17 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   if (disposition !== "ask") {
                     const optionId =
                       disposition === "allow"
-                        ? selectAutoApprovedPermissionOption(answerableParams)
-                        : selectPermissionOptionId(answerableParams, "decline");
+                        ? selectAutoApprovedPermissionOption(params, policy)
+                        : selectPermissionOptionId(params, "decline", policy);
+                    // With no turn to show the notice in, the agent still gets its answer now.
+                    if (
+                      disposition === "allow" &&
+                      optionId === undefined &&
+                      context !== null &&
+                      offersApproval(params)
+                    ) {
+                      yield* emitNotice(context, NO_PERMITTED_APPROVAL_NOTICE);
+                    }
                     return { _tag: "Immediate" as const, response: permissionOutcome(optionId) };
                   }
                   const approvalContext = yield* activeContext;
@@ -9960,6 +10056,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                     pending: yield* beginApprovalRequest(
                       approvalContext,
                       params,
+                      nativeParams.toolCall,
                       handlerGeneration,
                       transportRequestId,
                     ),
@@ -10012,22 +10109,26 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 !offeredOptions.some((option) => option.decision === "acceptForSession")
                   ? "accept"
                   : answered;
-              if (decision === "accept" || decision === "acceptForSession") {
+              const selectedOptionId =
+                decision === "cancel"
+                  ? undefined
+                  : selectPermissionOptionId(params, decision, context.input.runtimePolicy);
+              const approved = decision === "accept" || decision === "acceptForSession";
+              // An approval answered "cancelled" (only broader options offered) grants no terminals.
+              if (approved && selectedOptionId !== undefined) {
                 clientPolicyGrants.recordApproval({
                   toolKind: parsedPermission.kind,
                   scope: decision === "acceptForSession" ? "session" : "turn",
                   turnKey: String(context.providerTurnId),
                 });
               }
-              const response = permissionOutcome(
-                decision === "cancel"
-                  ? undefined
-                  : selectPermissionOptionId(answerableParams, decision),
-              );
+              const response = permissionOutcome(selectedOptionId);
               const checked = yield* runRuntimeCallbackAtGeneration(
                 handlerGeneration,
                 Effect.gen(function* () {
-                  if (
+                  if (approved && selectedOptionId === undefined && offersApproval(params)) {
+                    yield* emitNotice(context, NO_PERMITTED_APPROVAL_NOTICE);
+                  } else if (
                     (decision === "decline" || decision === "cancel") &&
                     params.sessionId === (yield* Ref.get(activeSessionId))
                   ) {
@@ -12152,7 +12253,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 failed?.failure ??
                   makeProviderFailure({
                     class: "provider_error",
-                    message: `${flavor.runtimeHarness ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so aide stopped the turn and restarted the agent. Send a message to continue.`,
+                    message: `${flavor.runtimeHarness ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so platy stopped the turn and restarted the agent. Send a message to continue.`,
                   }),
                 failed === undefined ? undefined : { threadDisposition: failed.threadDisposition },
               );
@@ -12327,11 +12428,11 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           const toolExposure = mcpToolExposureMode(flavor.deferMcpTools);
           const instructionState = {
             interactionMode: turnInput.runtimePolicy.interactionMode,
-            hasAideMcp: mcpSession !== undefined,
+            hasPlatyMcp: mcpSession !== undefined,
             hasDeviceTools: mcpSession?.capabilities?.has("device") === true,
             hasBrowserTools: mcpSession?.capabilities?.has("preview") === true,
             ...(toolExposure === undefined ? {} : { toolExposure }),
-          } satisfies AideAcpInstructionState;
+          } satisfies PlatyAcpInstructionState;
           const userText =
             flavor.rewriteUserText === undefined
               ? turnInput.message.text
@@ -12378,7 +12479,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           );
           const text = isNativeSlashCommand
             ? messageText
-            : aideAcpPromptWithInstructions({
+            : platyAcpPromptWithInstructions({
                 prompt: messageText,
                 state: instructionState,
                 ...(!hasInstructions || compactionMarker !== undefined
@@ -12391,7 +12492,9 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             (option) => option.type === "select" && option.category === "thought_level",
           );
           const runtimeInstructions = buildRuntimeInstructions({
-            agentFeedback: instructionState.hasAideMcp ? (turnInput.agentFeedback ?? "off") : "off",
+            agentFeedback: instructionState.hasPlatyMcp
+              ? (turnInput.agentFeedback ?? "off")
+              : "off",
             harness: flavor.runtimeHarness ?? driver,
             model: turnInput.modelSelection.model,
             reasoningEffort:
@@ -12464,7 +12567,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           yield* resetPublishedCatalogKey;
           yield* Ref.set(activeSelection, null);
           yield* Ref.set(activeInteractionMode, null);
-          // A failed prompt may have been dropped, so the fresh runtime sends aide's notes again.
+          // A failed prompt may have been dropped, so the fresh runtime sends platy's notes again.
           yield* Ref.set(deliveredInstructions, new Map());
           yield* Ref.set(deliveredAppContext, new Map());
           yield* Ref.set(compactionMarkers, new Map());
@@ -12514,8 +12617,8 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             lastTool?.status === "completed" ? extractMcpToolCallIdentity(lastTool) : undefined;
           if (
             acpIsAppOwnedWakeTurn(message) ||
-            // aide's own tools can give the answer or end the turn, such as a message or a watch.
-            (call !== undefined && resolveAideMcpToolId(`${call.server}.${call.tool}`) !== null) ||
+            // platy's own tools can give the answer or end the turn, such as a message or a watch.
+            (call !== undefined && resolvePlatyMcpToolId(`${call.server}.${call.tool}`) !== null) ||
             // A scheduled check still blank when asked again has nothing to report.
             (message.scheduledTaskId !== undefined && (context.outcomeResumed || !steersWithPrompt))
           ) {
@@ -13984,7 +14087,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           ...(flavor.backgroundTasksEndWithProcess === true
             ? { backgroundTasksEndWithProcess: true as const }
             : {}),
-          // Root-subscription probe: only aide's own trailing transcript reads. Replacement checks
+          // Root-subscription probe: only platy's own trailing transcript reads. Replacement checks
           // (includeSubagents) keep the session-wide answer they used before this probe existed.
           hasPendingBackgroundWorkForThread: (providerThread, options) =>
             options?.includeSubagents === true

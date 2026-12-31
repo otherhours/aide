@@ -1,14 +1,14 @@
 import { useMessages, msg } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
-import type { EnvironmentId, RunId } from "@aide/contracts/baseSchemas";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+import type { EnvironmentId, RunId } from "@platy/contracts/baseSchemas";
+import type { ProviderInteractionMode, RuntimeMode } from "@platy/contracts/providerPolicy";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { useState } from "react";
 import { newMessageId } from "~/lib/utils";
 import type { ComposerHandleRef } from "../../composerHandleContext";

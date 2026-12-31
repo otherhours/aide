@@ -2,7 +2,7 @@ import type {
   EnvironmentCloudLinkStateResult,
   EnvironmentCloudPreferencesRequest,
   EnvironmentCloudRelayConfigResult,
-} from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/environmentHttp";
 import {
   RelayCloudEnvironmentHealthProofPayload,
   type RelayCloudEnvironmentHealthRequest,
@@ -24,8 +24,8 @@ import {
   RelayManagedEndpointRecoveryResponse,
   type RelayManagedEndpointRuntimeConfig,
   RelayOkResponse,
-} from "@aide/contracts/relay";
-import { withRelayClientTracing } from "@aide/shared/relayTracing";
+} from "@platy/contracts/relay";
+import { withRelayClientTracing } from "@platy/shared/relayTracing";
 import {
   decodeRelayJwt,
   importRelayMintPublicKey,
@@ -36,8 +36,8 @@ import {
   RELAY_MANAGED_TUNNEL_RECOVERY_TYP,
   RELAY_MINT_REQUEST_TYP,
   RELAY_MINT_RESPONSE_TYP,
-} from "@aide/shared/relayJwt";
-import { isSecureRelayUrl, normalizeSecureRelayUrl } from "@aide/shared/relayUrl";
+} from "@platy/shared/relayJwt";
+import { isSecureRelayUrl, normalizeSecureRelayUrl } from "@platy/shared/relayUrl";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -192,7 +192,7 @@ export class CloudLinkAuthorizationMissingError extends Schema.TaggedError<Cloud
   {},
 ) {
   override get message(): string {
-    return "Run `aide connect link` to authorize this environment.";
+    return "Run `platy connect link` to authorize this environment.";
   }
 }
 
@@ -249,8 +249,7 @@ export class CloudLinkEndpointUnavailableError extends Schema.TaggedError<CloudL
 }
 
 const INTERNAL_OPERATION_MESSAGES = {
-  "relay-url-unconfigured":
-    "AIDE_RELAY_URL must be configured as a secure absolute HTTPS origin.",
+  "relay-url-unconfigured": "PLATY_RELAY_URL must be configured as a secure absolute HTTPS origin.",
   "generate-link-proof": "Could not generate environment link proof.",
   "persist-relay-config": "Could not persist environment relay configuration.",
   "register-endpoint-origin": "Could not register the managed endpoint origin.",
@@ -552,7 +551,7 @@ export class CloudLink extends Context.Service<
       | HttpClientError.HttpClientError
     >;
   }
->()("aide/cloud/CloudLink") {}
+>()("platy/cloud/CloudLink") {}
 
 const make = Effect.fn("CloudLink.make")(function* (options?: {
   readonly requestAwarenessCatchUp?: () => Effect.Effect<void>;
@@ -664,7 +663,7 @@ const make = Effect.fn("CloudLink.make")(function* (options?: {
     );
     const descriptor = yield* environment.getDescriptor;
     const payload = {
-      iss: `aide-env:${descriptor.environmentId}`,
+      iss: `platy-env:${descriptor.environmentId}`,
       aud: normalizeRelayIssuer(request.relayIssuer),
       sub: descriptor.environmentId,
       jti: yield* random.uuidV4(),
@@ -745,7 +744,7 @@ const make = Effect.fn("CloudLink.make")(function* (options?: {
     const activate = activateManagedTunnel(input);
     return retryRuntimeFailures
       ? activate.pipe(
-          // oxlint-disable-next-line aide/no-unbounded-retry -- startup recovery waits for a cloudflared that is missing or failed to spawn; the while predicate or interruption ends it
+          // oxlint-disable-next-line platy/no-unbounded-retry -- startup recovery waits for a cloudflared that is missing or failed to spawn; the while predicate or interruption ends it
           Effect.retry({
             while: (error) =>
               error._tag === "CloudLinkEndpointUnavailableError" &&
@@ -1102,7 +1101,7 @@ const make = Effect.fn("CloudLink.make")(function* (options?: {
     const now = yield* DateTime.now;
     const issuedAt = Math.floor(now.epochMilliseconds / 1_000);
     const claims = {
-      iss: `aide-env:${input.environmentId}`,
+      iss: `platy-env:${input.environmentId}`,
       aud: normalizeRelayIssuer(
         Option.isSome(configuredIssuer) ? bytesToString(configuredIssuer.value) : input.relayUrl,
       ),
@@ -1732,7 +1731,7 @@ const make = Effect.fn("CloudLink.make")(function* (options?: {
         token: request.proof,
         typ: RELAY_HEALTH_REQUEST_TYP,
         issuer: normalizeRelayIssuer(relayIssuer),
-        audience: `aide-env:${environmentId}`,
+        audience: `platy-env:${environmentId}`,
       });
       if (verified._tag === "Unavailable") {
         return yield* new CloudLinkProofUnavailableError({ request: "health" });
@@ -1763,7 +1762,7 @@ const make = Effect.fn("CloudLink.make")(function* (options?: {
       const descriptor = yield* environment.getDescriptor;
       const responseExpiresAt = DateTime.add(now, { minutes: 5 });
       const responsePayload = {
-        iss: `aide-env:${environmentId}`,
+        iss: `platy-env:${environmentId}`,
         aud: normalizeRelayIssuer(relayIssuer),
         sub: environmentId,
         jti: yield* random.uuidV4(),
@@ -1828,7 +1827,7 @@ const make = Effect.fn("CloudLink.make")(function* (options?: {
         token: request.proof,
         typ: RELAY_MINT_REQUEST_TYP,
         issuer: normalizeRelayIssuer(relayIssuer),
-        audience: `aide-env:${environmentId}`,
+        audience: `platy-env:${environmentId}`,
       });
       if (verified._tag === "Unavailable") {
         return yield* new CloudLinkProofUnavailableError({ request: "mint" });
@@ -1865,7 +1864,7 @@ const make = Effect.fn("CloudLink.make")(function* (options?: {
         requireApproval: settings.requireConnectDeviceApproval,
       });
       const responsePayload = {
-        iss: `aide-env:${environmentId}`,
+        iss: `platy-env:${environmentId}`,
         aud: normalizeRelayIssuer(relayIssuer),
         sub: environmentId,
         jti: yield* random.uuidV4(),

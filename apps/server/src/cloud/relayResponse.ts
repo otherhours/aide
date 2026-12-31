@@ -1,4 +1,4 @@
-import { RelayProtectedError } from "@aide/contracts/relay";
+import { RelayProtectedError } from "@platy/contracts/relay";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -76,19 +76,19 @@ export function relayRetryAfterMillis(error: unknown): number | undefined {
 function recoveryHint(error: RelayProtectedError): string {
   switch (error._tag) {
     case "RelayEnvironmentLinkLimitExceededError":
-      return "Unlink an unused environment in remote relay, then restart aide on this machine.";
+      return "Unlink an unused environment in remote relay, then restart platy on this machine.";
     case "RelayAuthInvalidError":
-      return "Run `aide connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `aide connect logout`, then run `aide connect` again. Restart aide after signing in.";
+      return "Run `platy connect login` to check this machine's authorization. If the stored credential was revoked, sign out with `platy connect logout`, then run `platy connect` again. Restart platy after signing in.";
     case "RelayEnvironmentLinkProofInvalidError":
       if (error.reason === "environment_key_mismatch") {
-        return "remote relay already has this environment linked with a different key. Unlink it in remote relay, run `aide connect link`, then restart aide on this machine.";
+        return "remote relay already has this environment linked with a different key. Unlink it in remote relay, run `platy connect link`, then restart platy on this machine.";
       }
       if (error.reason === "link_removed") {
-        return "This machine is no longer on the signed-in remote relay account. To add it back, run `aide connect link`, then restart aide.";
+        return "This machine is no longer on the signed-in remote relay account. To add it back, run `platy connect link`, then restart platy.";
       }
-      return "Check this machine's date and time, update aide, then restart it.";
+      return "Check this machine's date and time, update platy, then restart it.";
     case "RelayEnvironmentLinkProofExpiredError":
-      return "Check this machine's date and time, update aide, then restart it.";
+      return "Check this machine's date and time, update platy, then restart it.";
     default:
       return "Retry when the relay is available. If this continues, include the trace ID when reporting it.";
   }
@@ -105,7 +105,7 @@ export const filterRelayResponse = Effect.fn("cloud.filter_relay_response")(func
   const requestId = ray && /^[a-zA-Z0-9-]{1,128}$/.test(ray) ? ` Cloudflare Ray ID: ${ray}.` : "";
   const description = Option.isSome(decoded)
     ? `remote relay: ${decoded.value.message}. ${recoveryHint(decoded.value)} Trace ID: ${decoded.value.traceId}.`
-    : `remote relay relay returned HTTP ${response.status} without a recognized error response. Check relay access and any proxy or firewall restrictions, then restart aide.${requestId}`;
+    : `remote relay relay returned HTTP ${response.status} without a recognized error response. Check relay access and any proxy or firewall restrictions, then restart platy.${requestId}`;
 
   // Only a schema-decoded expired-proof 401 is retryable for clock skew; every other 401 is permanent.
   if (

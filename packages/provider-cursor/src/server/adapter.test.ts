@@ -13,22 +13,22 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2ProviderTurn,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import { spawnAndCollect } from "@aide/provider-core/server/snapshotProbe";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { symlinksSupported } from "@aide/shared/testing/symlinks";
-import { toolOutputImages } from "@aide/shared/toolOutput";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
+import type * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import { spawnAndCollect } from "@platy/provider-core/server/snapshotProbe";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { symlinksSupported } from "@platy/shared/testing/symlinks";
+import { toolOutputImages } from "@platy/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -616,7 +616,7 @@ describe("CursorAdapter", () => {
     }).pipe(Effect.scoped, Effect.provide(CURSOR_TEST_LAYER)),
   );
 
-  it.effect("sends aide instructions to each Cursor conversation that lacks them", () =>
+  it.effect("sends platy instructions to each Cursor conversation that lacks them", () =>
     Effect.gen(function* () {
       const threadId = ThreadId.make("cursor-device-thread");
       const sentMessages: Array<string> = [];
@@ -626,7 +626,7 @@ describe("CursorAdapter", () => {
       let nextRunStatus: "finished" | "error" = "finished";
       let nextSummaryCompleted: { readonly failed?: boolean } | undefined;
       let createdAgents = 0;
-      let teamBlocksAide = false;
+      let teamBlocksPlaty = false;
       let outage = false;
 
       const setDeviceAccess = (device: boolean) =>
@@ -657,14 +657,14 @@ describe("CursorAdapter", () => {
                 sentServers.push(input.options?.mcpServers);
                 // Team policy covers both the agent's and turn's servers and wraps in UnknownAgentError.
                 if (
-                  teamBlocksAide &&
+                  teamBlocksPlaty &&
                   [openInput.options.mcpServers, input.options?.mcpServers].some(
-                    (set) => set?.["aide"],
+                    (set) => set?.["platy"],
                   )
                 ) {
                   const blocked = Object.assign(new Error("Blocked by team policy"), {
                     name: "InlineMcpServersBlockedError",
-                    servers: [{ name: "aide", reason: "teamPolicy" }],
+                    servers: [{ name: "platy", reason: "teamPolicy" }],
                   });
                   return Effect.fail(
                     new CursorAgentSdk.CursorAgentSdkRunnerError({
@@ -744,9 +744,9 @@ describe("CursorAdapter", () => {
         notices = harness.turnItems(turn).filter((item) => item.type === "system_notice").length;
         const sent = sentMessages.at(-1)!;
         return [
-          sent.includes("## aide orchestration"),
-          sent.includes("## aide devices"),
-          sent.includes("## aide browser"),
+          sent.includes("## platy orchestration"),
+          sent.includes("## platy devices"),
+          sent.includes("## platy browser"),
           sent.includes("<runtime_info>"),
         ] as const;
       });
@@ -853,13 +853,13 @@ describe("CursorAdapter", () => {
         told(true, true, true),
       );
 
-      // A team MCP policy blocks aide's server; an outage retry leaves the block to be found next turn.
-      teamBlocksAide = true;
+      // A team MCP policy blocks platy's server; an outage retry leaves the block to be found next turn.
+      teamBlocksPlaty = true;
       outage = true;
       yield* Effect.flip(send(false, false));
       assert.deepEqual(yield* send(false, false), told(false, false, true));
       assert.isUndefined(sentServers.at(-1));
-      assert.property(sentServers.at(-2), "aide");
+      assert.property(sentServers.at(-2), "platy");
       assert.equal(notices, 1);
       assert.deepEqual(yield* send(), told(false, false, false));
       assert.isUndefined(sentServers.at(-1));
@@ -1972,7 +1972,7 @@ describe("CursorAdapter", () => {
       browserToolsAvailable: true,
     };
     assert.deepEqual(cursorMcpServers(mcpSession), {
-      "aide": {
+      platy: {
         type: "http",
         url: "http://127.0.0.1:43123/mcp",
         headers: { Authorization: "Bearer secret-cursor-mcp-token" },
@@ -2070,7 +2070,7 @@ describe("CursorAdapter", () => {
             "argument-only": { "command": "node", "args": ["server.mjs", "--workspace", "\${workspaceFolder}"] },
             "env-only": { "command": "node", "args": ["server.mjs"], "env": { "PROJECT_ROOT": "\${workspaceFolder}" } },
             "cwd-only": { "command": "node", "args": ["server.mjs"], "cwd": "\${workspaceFolder}" },
-            "unset-env": { "command": "node", "env": { "CONFIG": "\${env:AIDE_MCP_UNSET}" } },
+            "unset-env": { "command": "node", "env": { "CONFIG": "\${env:PLATY_MCP_UNSET}" } },
             "wrapped": { "command": "proto", "args": ["run", "node", "--", "\${workspaceFolder}/server.mjs"] },
             "label": { "command": "node", "args": ["server.mjs", "--label", "\${workspaceFolder}/client"] },
             "env-file": { "command": "node", "args": ["\${workspaceFolder}/server.mjs"], "envFile": ".env.mcp" },
@@ -2107,7 +2107,7 @@ describe("CursorAdapter", () => {
 
         const threadId = ThreadId.make("cursor-mcp-thread");
         const mcpSessions = yield* seedMcpSession(threadId, { browserToolsAvailable: false });
-        const aideServers = cursorMcpServers(yield* mcpSessions.read(threadId));
+        const platyServers = cursorMcpServers(yield* mcpSessions.read(threadId));
         let openedWith: CursorAgentSdk.CursorAgentSdkOpenInput["options"] | undefined;
         const sentWith: Array<Record<string, unknown> | undefined> = [];
         const withHomeEnv = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
@@ -2162,16 +2162,16 @@ describe("CursorAdapter", () => {
         // Cursor checks an agent's own servers against team policy, so every server goes with each turn.
         assert.isUndefined(openedWith?.mcpServers);
         yield* sendTurn();
-        assert.deepEqual(sentWith[0], { ...expectedServers, ...aideServers });
+        assert.deepEqual(sentWith[0], { ...expectedServers, ...platyServers });
 
         yield* fileSystem.writeFileString(disabledPath, JSON.stringify(["off", "repro"]));
         yield* sendTurn();
         const { repro: _disabled, ...stillEnabled } = expectedServers;
-        assert.deepEqual(sentWith[1], { ...stillEnabled, ...aideServers });
+        assert.deepEqual(sentWith[1], { ...stillEnabled, ...platyServers });
 
         yield* fileSystem.writeFileString(disabledPath, "[");
         yield* sendTurn();
-        assert.deepEqual(sentWith[2], aideServers);
+        assert.deepEqual(sentWith[2], platyServers);
 
         yield* fileSystem.writeFileString(disabledPath, "[]");
         for (const [index, runtimeMode] of (
@@ -2180,7 +2180,7 @@ describe("CursorAdapter", () => {
           yield* sendTurn(runtimeMode);
           assert.deepEqual(sentWith[3 + index], {
             repro: { command: "node", args: [`${home}/shadowed.mjs`], cwd: projectRoot },
-            ...aideServers,
+            ...platyServers,
           });
         }
 

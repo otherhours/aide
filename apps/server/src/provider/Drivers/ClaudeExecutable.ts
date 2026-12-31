@@ -2,8 +2,8 @@
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 

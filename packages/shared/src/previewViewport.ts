@@ -2,8 +2,8 @@ import {
   type PreviewViewportPresetId,
   type PreviewViewportSetting,
   PREVIEW_VIEWPORT_PRESET_IDS,
-} from "@aide/contracts/preview";
-import type { PreviewAutomationResizeInput } from "@aide/contracts/previewAutomation";
+} from "@platy/contracts/preview";
+import type { PreviewAutomationResizeInput } from "@platy/contracts/previewAutomation";
 
 export interface PreviewViewportPreset {
   readonly id: PreviewViewportPresetId;

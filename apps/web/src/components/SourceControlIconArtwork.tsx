@@ -1,4 +1,4 @@
-import type { SourceControlIcon } from "@aide/client-runtime/source-control-clients";
+import type { SourceControlIcon } from "@platy/client-runtime/source-control-clients";
 import { useId, type SVGProps } from "react";
 
 /** Draws a host's mark from its definition's artwork. */

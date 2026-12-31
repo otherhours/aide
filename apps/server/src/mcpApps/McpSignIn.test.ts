@@ -4,7 +4,7 @@ import {
   type McpServerConfig,
   type ResolvedMcpServer,
   McpServerName,
-} from "@aide/contracts/agentTools";
+} from "@platy/contracts/agentTools";
 import {
   EnvironmentId,
   EventId,
@@ -17,12 +17,12 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -222,11 +222,11 @@ const gatewayOffPolicy = {
 const withHarness = <A, E>(
   options: {
     readonly enabled: boolean;
-    /** aide's discovery finds no OAuth sign-in for the server. */
-    readonly aideCantSignIn?: boolean;
-    /** aide refused where the server sends its sign-in. */
+    /** platy's discovery finds no OAuth sign-in for the server. */
+    readonly platyCantSignIn?: boolean;
+    /** platy refused where the server sends its sign-in. */
     readonly untrusted?: boolean;
-    /** Fails the second aide start attempt as untrusted to exercise retry overlap. */
+    /** Fails the second platy start attempt as untrusted to exercise retry overlap. */
     readonly untrustedAfterFirst?: boolean;
     /** Settings no longer have the server the route was recorded for. */
     readonly removed?: boolean;
@@ -242,7 +242,7 @@ const withHarness = <A, E>(
   body: (input: {
     readonly service: McpSignIn.McpSignIn["Service"];
     readonly calls: {
-      readonly aideCompleted: Array<string>;
+      readonly platyCompleted: Array<string>;
       readonly native: Array<string>;
       readonly released: () => number;
       readonly reconnected: Array<string>;
@@ -253,7 +253,7 @@ const withHarness = <A, E>(
   let startCount = 0;
   let holdsToken = options.routed === true;
   const calls = {
-    aideCompleted: [] as Array<string>,
+    platyCompleted: [] as Array<string>,
     native: [] as Array<string>,
     released: () => releasedCount,
     reconnected: [] as Array<string>,
@@ -309,7 +309,7 @@ const withHarness = <A, E>(
       start: (server) => {
         startCount += 1;
         const untrusted = options.untrusted || (options.untrustedAfterFirst && startCount > 1);
-        return options.aideCantSignIn || untrusted
+        return options.platyCantSignIn || untrusted
           ? Effect.fail(
               new McpClientOAuth.McpClientOAuthError({
                 server: server.name,
@@ -324,7 +324,7 @@ const withHarness = <A, E>(
       complete: (_server, callbackUrl) =>
         Effect.sync(() => {
           holdsToken = true;
-          calls.aideCompleted.push(callbackUrl);
+          calls.platyCompleted.push(callbackUrl);
         }),
       status: () => Effect.succeed("signedOut"),
       accessToken: () => Effect.undefined,
@@ -409,7 +409,7 @@ const withHarness = <A, E>(
 
 const callbackUrl = "http://127.0.0.1:4000/callback?code=c";
 
-it.effect("signs a gateway server in through aide, then reopens the idle agent through it", () =>
+it.effect("signs a gateway server in through platy, then reopens the idle agent through it", () =>
   Effect.gen(function* () {
     // Routed when the session started, or added after it and so not routed yet.
     for (const unrouted of [false, true]) {
@@ -418,7 +418,7 @@ it.effect("signs a gateway server in through aide, then reopens the idle agent t
           const started = yield* service.start(input);
           assert.strictEqual(started.authorizationUrl, "https://logs.example/authorize");
           yield* service.complete({ ...input, callbackUrl });
-          assert.deepStrictEqual(calls.aideCompleted, [callbackUrl]);
+          assert.deepStrictEqual(calls.platyCompleted, [callbackUrl]);
           assert.deepStrictEqual(calls.native, []);
           assert.strictEqual(calls.released(), 1);
         }),
@@ -428,17 +428,17 @@ it.effect("signs a gateway server in through aide, then reopens the idle agent t
 );
 
 it.effect(
-  "keeps the agent's own sign-in when the gateway is off or aide can't sign the server in",
+  "keeps the agent's own sign-in when the gateway is off or platy can't sign the server in",
   () =>
     Effect.gen(function* () {
-      for (const options of [{ enabled: false }, { enabled: true, aideCantSignIn: true }]) {
+      for (const options of [{ enabled: false }, { enabled: true, platyCantSignIn: true }]) {
         yield* withHarness(options, ({ service, calls }) =>
           Effect.gen(function* () {
             const started = yield* service.start(input);
             assert.strictEqual(started.authorizationUrl, "https://agent.example/authorize");
             yield* service.complete({ ...input, callbackUrl });
             assert.deepStrictEqual(calls.native, ["start", "complete"]);
-            assert.deepStrictEqual(calls.aideCompleted, []);
+            assert.deepStrictEqual(calls.platyCompleted, []);
             assert.strictEqual(calls.released(), 0);
           }),
         );
@@ -447,31 +447,31 @@ it.effect(
 );
 
 it.effect("finishes a sign-in only with the owner that started it", () =>
-  // Without an active start, a pasted address goes to neither aide's OAuth nor the agent.
+  // Without an active start, a pasted address goes to neither platy's OAuth nor the agent.
   withHarness({ enabled: true }, ({ service, calls }) =>
     Effect.gen(function* () {
       const error = yield* Effect.flip(service.complete({ ...input, callbackUrl }));
       assert.strictEqual(error.detail, "Start the sign-in to logs again.");
-      assert.deepStrictEqual(calls.aideCompleted, []);
+      assert.deepStrictEqual(calls.platyCompleted, []);
       assert.deepStrictEqual(calls.native, []);
     }),
   ),
 );
 
-it.effect("keeps the active aide sign-in owner when a second start fails", () =>
+it.effect("keeps the active platy sign-in owner when a second start fails", () =>
   withHarness({ enabled: true, untrustedAfterFirst: true }, ({ service, calls }) =>
     Effect.gen(function* () {
       yield* service.start(input);
       const retryError = yield* Effect.flip(service.start(input));
       assert.include(retryError.detail, "doesn't trust");
       yield* service.complete({ ...input, callbackUrl });
-      assert.deepStrictEqual(calls.aideCompleted, [callbackUrl]);
+      assert.deepStrictEqual(calls.platyCompleted, [callbackUrl]);
       assert.deepStrictEqual(calls.native, []);
     }),
   ),
 );
 
-it.effect("never falls back to the agent when aide refused to trust the sign-in server", () =>
+it.effect("never falls back to the agent when platy refused to trust the sign-in server", () =>
   withHarness({ enabled: true, untrusted: true }, ({ service, calls }) =>
     Effect.gen(function* () {
       const error = yield* Effect.flip(service.start(input));
@@ -483,7 +483,7 @@ it.effect("never falls back to the agent when aide refused to trust the sign-in 
 
 it.effect("checks the server against current settings, and spares a session already routed", () =>
   Effect.gen(function* () {
-    // Removed since the route was recorded: aide no longer signs it in; the agent's own card does.
+    // Removed since the route was recorded: platy no longer signs it in; the agent's own card does.
     yield* withHarness({ enabled: true, removed: true }, ({ service }) =>
       Effect.gen(function* () {
         const started = yield* service.start(input);
@@ -496,7 +496,7 @@ it.effect("checks the server against current settings, and spares a session alre
       Effect.gen(function* () {
         yield* service.start(input);
         yield* service.complete({ ...input, callbackUrl });
-        assert.deepStrictEqual(calls.aideCompleted, [callbackUrl]);
+        assert.deepStrictEqual(calls.platyCompleted, [callbackUrl]);
         assert.deepStrictEqual(calls.reconnected, ["logs"]);
         assert.strictEqual(calls.released(), 0);
       }),
@@ -518,7 +518,7 @@ it.effect("keeps a provider session another thread still works on", () =>
     Effect.gen(function* () {
       yield* service.start(input);
       yield* service.complete({ ...input, callbackUrl });
-      assert.deepStrictEqual(calls.aideCompleted, [callbackUrl]);
+      assert.deepStrictEqual(calls.platyCompleted, [callbackUrl]);
       assert.strictEqual(calls.released(), 0);
     }),
   ),
@@ -544,7 +544,7 @@ const withToolsHarness = <A, E, R = never>(
     readonly readNotices: Effect.Effect<ReadonlyArray<string>>;
   }) => Effect.Effect<A, E, R>,
 ) => {
-  // `old` is switched off in settings but still holds aide's sign-in.
+  // `old` is switched off in settings but still holds platy's sign-in.
   // Grants by server name and configured client, as the real store matches them.
   const grantOf = (server: ResolvedMcpServer) =>
     `${server.name}\n${server.transport.type === "http" ? (server.transport.oauth?.clientId ?? "") : ""}`;
@@ -731,7 +731,7 @@ it.effect("lists the environment's servers for the gateway without a secret", ()
   ),
 );
 
-it.effect("signs a server in and out from Settings, and only while aide can serve it", () =>
+it.effect("signs a server in and out from Settings, and only while platy can serve it", () =>
   Effect.gen(function* () {
     const logs = { server: McpServerName.make("logs") };
     yield* withToolsHarness(true, {}, ({ service, calls }) =>
@@ -832,7 +832,7 @@ it.effect("lists a server's saved address, never one its variables expanded", ()
           enabled: true,
           transport: {
             type: "http",
-            url: "https://keyed.example/mcp?key=${AIDE_TEST_MCP_KEY}",
+            url: "https://keyed.example/mcp?key=${PLATY_TEST_MCP_KEY}",
             headers: [],
           },
         },
@@ -842,9 +842,11 @@ it.effect("lists a server's saved address, never one its variables expanded", ()
       Effect.gen(function* () {
         const listed = yield* service
           .gatewayServers({})
-          .pipe(Effect.provideService(HostProcess.Environment, { AIDE_TEST_MCP_KEY: "key-secret" }));
+          .pipe(
+            Effect.provideService(HostProcess.Environment, { PLATY_TEST_MCP_KEY: "key-secret" }),
+          );
         const keyed = listed.servers.find((server) => server.name === "keyed");
-        assert.strictEqual(keyed?.summary, "https://keyed.example/mcp?key=${AIDE_TEST_MCP_KEY}");
+        assert.strictEqual(keyed?.summary, "https://keyed.example/mcp?key=${PLATY_TEST_MCP_KEY}");
         assert.notInclude(JSON.stringify(listed), "key-secret");
       }),
   ),
@@ -969,7 +971,7 @@ it.effect(
             mcpServers: {
               shared: {
                 enabled: true,
-                transport: { type: "http", url: "${AIDE_TEST_SHARED_URL}", headers: [] },
+                transport: { type: "http", url: "${PLATY_TEST_SHARED_URL}", headers: [] },
               },
             },
           },
@@ -986,7 +988,7 @@ it.effect(
             (s) => s.name === "shared",
           );
           assert.strictEqual(listed?.signIn, "signed-in");
-        }).pipe(Effect.provideService(HostProcess.Environment, { AIDE_TEST_SHARED_URL: url })),
+        }).pipe(Effect.provideService(HostProcess.Environment, { PLATY_TEST_SHARED_URL: url })),
     );
   },
 );
@@ -1004,12 +1006,12 @@ it.effect("keeps the sign-in when a server's address is saved as the variable na
         name,
         config: {
           enabled: true,
-          transport: { type: "http", url: "${AIDE_TEST_NAMED_URL}", headers: [] },
+          transport: { type: "http", url: "${PLATY_TEST_NAMED_URL}", headers: [] },
         },
       });
       const listed = (yield* service.gatewayServers({})).servers.find((s) => s.name === "named");
       assert.strictEqual(listed?.signIn, "signed-in");
-    }).pipe(Effect.provideService(HostProcess.Environment, { AIDE_TEST_NAMED_URL: url })),
+    }).pipe(Effect.provideService(HostProcess.Environment, { PLATY_TEST_NAMED_URL: url })),
   );
 });
 

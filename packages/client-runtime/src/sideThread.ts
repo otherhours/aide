@@ -1,5 +1,5 @@
-import type { OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
-import type { SideThreadOpenTarget } from "@aide/contracts/settings";
+import type { OrchestrationV2AppThread } from "@platy/contracts/orchestrationV2";
+import type { SideThreadOpenTarget } from "@platy/contracts/settings";
 
 /**
  * A thread that opens beside the one you are in. `linked` lives on a linked environment this client
@@ -85,11 +85,4 @@ export function sideThreadOpenIntentOf(
 ): Extract<SideThreadOpenIntent, "primary" | "alternate"> {
   if (event.button === 1) return "alternate";
   return (mac ? event.metaKey : event.ctrlKey) ? "alternate" : "primary";
-}
-
-/** Where a side thread opens on mobile: the inspector pane where the layout has one. */
-export function resolveMobileSideThreadPresentation(input: {
-  readonly inspectorAvailable: boolean;
-}): "inspector" | "full-screen" {
-  return input.inspectorAvailable ? "inspector" : "full-screen";
 }

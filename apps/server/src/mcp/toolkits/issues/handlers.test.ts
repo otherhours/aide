@@ -6,22 +6,22 @@ import {
   ProjectId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   IssueTrackerKind,
   type IssueDetail,
   type IssueTrackerProjectBinding,
   type ThreadIssueLink,
-} from "@aide/contracts/issue";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import type { OrchestrationV2DomainEvent } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@platy/contracts/issue";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
+import type { OrchestrationV2DomainEvent } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import { describe, expect, it } from "@effect/vitest";
 import {
   IssueTrackerError,
   type StandaloneIssueTrackerApi,
-} from "@aide/source-control-core/server/IssueTracker";
+} from "@platy/source-control-core/server/IssueTracker";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -73,16 +73,16 @@ const project: OrchestrationProjectShell = {
   defaultModelSelection: null,
   scripts: [],
   repositoryIdentity: {
-    canonicalKey: "github.com/otherhours/aide",
+    canonicalKey: "github.com/otherhours/platy",
     locator: {
       source: "git-remote",
       remoteName: "origin",
-      remoteUrl: "git@github.com:otherhours/aide.git",
+      remoteUrl: "git@github.com:otherhours/platy.git",
     },
     provider: SourceControlProviderKind.make("github"),
-    displayName: "otherhours/aide",
-    owner: "AideTools",
-    name: "AideCode",
+    displayName: "otherhours/platy",
+    owner: "PlatyTools",
+    name: "PlatyCode",
   },
   createdAt: "2026-08-01T00:00:00.000Z",
   updatedAt: "2026-08-01T00:00:00.000Z",
@@ -91,11 +91,11 @@ const project: OrchestrationProjectShell = {
 const detail: IssueDetail = {
   tracker: GITHUB,
   host: "github.com",
-  scope: "otherhours/aide",
+  scope: "otherhours/platy",
   key: "7",
   displayKey: "#7",
   title: "Seven",
-  url: "https://github.com/otherhours/aide/issues/7",
+  url: "https://github.com/otherhours/platy/issues/7",
   author: null,
   state: { category: "open", name: "open" },
   createdAt: "2026-08-01T00:00:00.000Z",
@@ -137,14 +137,14 @@ const defaultIssueOverrides: Partial<IssueService.IssueService["Service"]> = {
       projectId,
       tracker: GITHUB,
       host: "github.com",
-      scope: "otherhours/aide",
+      scope: "otherhours/platy",
     }),
   resolveUrl: (url) =>
     Effect.succeed({
       projectId: PROJECT_ID,
       tracker: GITHUB,
       host: "github.com",
-      scope: "otherhours/aide",
+      scope: "otherhours/platy",
       key: url.split("/").at(-1)!,
       writable: true,
     }),
@@ -160,7 +160,7 @@ interface HarnessOptions {
 const makeHarness = Effect.fn("makeIssuesToolkitHarness")(function* (options: HarnessOptions = {}) {
   const links = yield* Ref.make<ReadonlyArray<ThreadIssueService.LinkThreadIssueInput>>([]);
   const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-    prefix: "aide-mcp-issues-",
+    prefix: "platy-mcp-issues-",
     name: "mcp-issues",
     environmentDescriptor: {
       environmentId: ENVIRONMENT_ID,
@@ -484,15 +484,15 @@ describe("issue toolkit handlers", () => {
       Effect.gen(function* () {
         const harness = yield* makeHarness();
         const result = yield* harness.call("link_issue", {
-          url: "https://github.com/otherhours/aide/issues/7",
+          url: "https://github.com/otherhours/platy/issues/7",
         });
         expect(result).toEqual({
           projectId: PROJECT_ID,
           tracker: "github",
           host: "github.com",
-          scope: "otherhours/aide",
+          scope: "otherhours/platy",
           key: "7",
-          url: "https://github.com/otherhours/aide/issues/7",
+          url: "https://github.com/otherhours/platy/issues/7",
           alreadyLinked: false,
         });
         expect(yield* Ref.get(harness.links)).toEqual([
@@ -502,10 +502,10 @@ describe("issue toolkit handlers", () => {
               projectId: PROJECT_ID,
               tracker: "github",
               host: "github.com",
-              scope: "otherhours/aide",
+              scope: "otherhours/platy",
               key: "7",
             },
-            url: "https://github.com/otherhours/aide/issues/7",
+            url: "https://github.com/otherhours/platy/issues/7",
             displayKey: detail.displayKey,
             title: detail.title,
             source: "agent",
@@ -555,7 +555,7 @@ describe("issue toolkit handlers", () => {
             {
               tracker: GITHUB,
               host: "github.com",
-              scope: "otherhours/aide",
+              scope: "otherhours/platy",
               key: "7",
               projectId: PROJECT_ID,
               url: detail.url,

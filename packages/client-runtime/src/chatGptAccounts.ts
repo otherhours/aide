@@ -1,4 +1,4 @@
-import type { ProviderAuthMethod, ProviderAuthState } from "@aide/contracts/providerSetup";
+import type { ProviderAuthMethod, ProviderAuthState } from "@platy/contracts/providerSetup";
 import { type Msg, msg } from "gt-i18n";
 
 export const CHATGPT_METHOD = "chatgpt";
@@ -44,9 +44,6 @@ export function chatGptSignInHint(
     ? msg`Continue as ${{ email }} on OpenAI.`
     : null;
 }
-
-/** The same, in one line. */
-export const CHATGPT_SIGN_OUT_HINT = msg("Disconnect aide in ChatGPT's settings too.");
 
 /** Said after a sign-out that OpenAI did not confirm. */
 export const chatGptSignOutWarning = (

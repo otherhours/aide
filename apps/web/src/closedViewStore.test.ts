@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { type EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { INCOGNITO_BROWSER_PROFILE_ID } from "@aide/contracts/browserProfile";
-import type { PreviewSessionSnapshot } from "@aide/contracts/preview";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { type EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@platy/contracts/browserProfile";
+import type { PreviewSessionSnapshot } from "@platy/contracts/preview";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { type ClosedViewEntry, useClosedViewStore } from "./closedViewStore";

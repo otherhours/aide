@@ -1,5 +1,5 @@
 {
-  "name": "@aide/evals",
+  "name": "@platy/evals",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,10 +16,10 @@
     "workflow-authoring": "node --env-file-if-exists=../.env workflow-authoring/run.ts"
   },
   "dependencies": {
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
     "@effect/platform-node": "catalog:",
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

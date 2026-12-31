@@ -2,7 +2,7 @@ import type {
   PullRequestCheck,
   PullRequestChecks,
   PullRequestDetail,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 
 export function resolvePullRequestDetailChecks(
   detail: PullRequestDetail | null,

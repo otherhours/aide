@@ -12,8 +12,8 @@ import * as Redacted from "effect/Redacted";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServer from "effect/http/HttpServer";
 import * as Socket from "effect/socket/Socket";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import { LOCAL_DEVICE_HOST_ID } from "@aide/contracts/device";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import { LOCAL_DEVICE_HOST_ID } from "@platy/contracts/device";
 
 import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
@@ -70,7 +70,7 @@ const layerAuth = EnvironmentAuth.layer.pipe(
   Layer.provide(SqlitePersistence.layerMemory),
   Layer.provide(ServerSecretStore.layer),
   Layer.provide(ServerEnvironment.layerIdentity),
-  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-device-hub-stream-" })),
+  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "platy-device-hub-stream-" })),
   Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );
 

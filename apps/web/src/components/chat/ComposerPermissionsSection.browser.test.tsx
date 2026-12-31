@@ -1,4 +1,4 @@
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { expect, it, vi } from "vite-plus/test";

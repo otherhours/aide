@@ -1,6 +1,6 @@
-import type { AcpRegistrySearchAgent } from "@aide/contracts/acpRegistry";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
+import type { AcpRegistrySearchAgent } from "@platy/contracts/acpRegistry";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@platy/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
@@ -8,11 +8,11 @@ import {
   type ProviderInstanceEnvironmentVariable,
   ProviderInstanceId,
   type ProviderInstanceMutation,
-} from "@aide/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { containsSecretReference } from "@aide/contracts/settingsSecretValue";
-import type { ProviderClientDefinition } from "@aide/provider-core/client";
+} from "@platy/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@platy/contracts/server";
+import type { ServerSettings } from "@platy/contracts/settings";
+import { containsSecretReference } from "@platy/contracts/settingsSecretValue";
+import type { ProviderClientDefinition } from "@platy/provider-core/client";
 import { type M, mSource, msg, type Msg } from "gt-i18n";
 
 import {
@@ -24,11 +24,9 @@ import {
   type EnvironmentFormChoice,
   environmentFormChoice,
   environmentFormTargets,
-  type FormEnvironment,
   toggleFormEnvironment,
 } from "./environmentForm.ts";
 import { type EnvironmentWriteOutcome, writeToEnvironments } from "./environmentMatrix.ts";
-import type { ArgumentRow } from "./argumentRows.ts";
 import { providerClients } from "./providerClients.ts";
 import {
   applyProviderDraft,
@@ -37,7 +35,6 @@ import {
   providerDraftProblems,
   type ProviderInstanceDraft,
   type ProviderTextId,
-  withProviderDraftArguments,
   withProviderDraftText,
 } from "./providerInstanceDraft.ts";
 import { deriveAvailableInstanceId, deriveInstanceId } from "./providerInstanceIds.ts";
@@ -90,7 +87,7 @@ export interface NewProviderOption extends Pick<
 
 const CHATGPT_KEY = "chatgpt";
 
-/** Codex on a ChatGPT account, with a runtime aide installs and signs in itself. */
+/** Codex on a ChatGPT account, with a runtime platy installs and signs in itself. */
 const CHATGPT_OPTION: NewProviderOption = {
   key: CHATGPT_KEY,
   driverKind: CODEX_DRIVER,
@@ -249,16 +246,6 @@ type ReadyEnvironment = ProvidersEnvironment & {
 
 const isReady = (environment: ProvidersEnvironment): environment is ReadyEnvironment =>
   environment.config !== null;
-
-/** The connected environments where this session can add a provider, whichever it is. */
-export const newProviderEnvironments = (
-  environments: ReadonlyArray<ProvidersEnvironment>,
-  projectSelected: boolean,
-): ReadonlyArray<ProvidersEnvironment> =>
-  // It is an environment setting, so never for a project.
-  projectSelected
-    ? []
-    : environments.filter((environment) => isReady(environment) && environment.canManage);
 
 /** The providers at least one of the environments allows, web's featured ones apart. */
 export function newProviderOptions(environments: ReadonlyArray<ProvidersEnvironment>) {
@@ -569,9 +556,7 @@ function missingProviderProgramsNote(
       ? msg`${{ provider }} isn't installed on ${{ environments: labels }}. You can install it there when you sign in.`
       : msg`${{ provider }} isn't installed on ${{ environments: labels }}. You can add it now, and it works there once it is.`;
   }
-  return unchecked
-    ? msg`aide checks whether ${{ provider }} is installed once you add it.`
-    : null;
+  return unchecked ? msg`platy checks whether ${{ provider }} is installed once you add it.` : null;
 }
 
 /**
@@ -614,7 +599,7 @@ function describeNewProvider(
 }
 
 export const MULTIPLE_ACCOUNTS_FAQ_URL =
-  "https://github.com/otherhours/aide/blob/main/docs/user/faq.md#can-i-add-a-bunch-of-accounts-for-one-provider";
+  "https://github.com/otherhours/platy/blob/main/docs/user/faq.md#can-i-add-a-bunch-of-accounts-for-one-provider";
 
 /** Whether an environment already has a signed-in account of a provider that discourages several. */
 export const hasSignedInAccount = (
@@ -780,20 +765,6 @@ export const updateNewProviderText = (
 ): NewProviderForm =>
   updateEntry(form, ({ texts }) => ({ texts: withProviderDraftText(texts, instance, id, text) }));
 
-/** Takes the settings of an instance edited by the forms of an instance's own page. */
-export const applyNewProviderInstance = (
-  form: NewProviderForm,
-  { config }: ProviderInstanceConfig,
-): NewProviderForm =>
-  updateNewProvider(form, { config: config as Record<string, unknown> | undefined });
-
-export const updateNewProviderArguments = (
-  form: NewProviderForm,
-  instance: ProviderInstanceConfig,
-  rows: ReadonlyArray<ArgumentRow>,
-): NewProviderForm =>
-  updateEntry(form, ({ texts }) => ({ texts: withProviderDraftArguments(texts, instance, rows) }));
-
 const ACP_AGENT_ID = /^[a-z0-9][a-z0-9._-]*$/;
 
 /** What an agent entered by hand still lacks: its registry ID, or the command it runs. */
@@ -861,46 +832,6 @@ export const hasNewProviderInput = (
       Object.values(secrets).some((secret) => !isBlankSecretDraft(secret)),
   );
 
-/** What to ask before the sheet closes, or null when closing it loses nothing. */
-export function newProviderCloseQuestion(
-  form: NewProviderForm,
-  view: NewProviderView | null,
-  environments: ReadonlyArray<ProvidersEnvironment>,
-) {
-  if (view?.targets.complete === true) return null;
-  if (form.choice.saving.size > 0) {
-    return {
-      title: msg("Close while it's being added?"),
-      message: msg("It's still added once that finishes."),
-      stay: msg("Keep open"),
-      leave: msg("Close"),
-    };
-  }
-  return hasNewProviderInput(form, environments)
-    ? {
-        title: msg("Discard changes?"),
-        message: msg("Your unsaved changes will be lost."),
-        stay: msg("Keep editing"),
-        leave: msg("Discard changes"),
-      }
-    : null;
-}
-
-/** What to say when a save fails after its sheet was closed, or null when all of it worked. */
-export const newProviderLateFailure = (
-  outcome: EnvironmentWriteOutcome<ProvidersEnvironment>,
-  title: string,
-  resolve: M,
-): { readonly title: string; readonly message: string } | null =>
-  outcome.failed.length === 0
-    ? null
-    : {
-        title: resolve(msg`Could not add ${{ provider: title }}`),
-        message: outcome.failed
-          .map(({ environment, reason }) => `${environment.label}: ${reason(resolve)}`)
-          .join("\n"),
-      };
-
 export type NewProviderProblem = "name" | "id" | "variables" | ProviderTextId;
 
 /**
@@ -920,7 +851,7 @@ export function newProviderNameProblem(
   return resolveProviderInstanceDisplayName({ instanceId, driver, displayName: name }) === name
     ? null
     : resolve(
-        msg`aide uses the name ${{ name }} for the provider itself. Choose another one for this account.`,
+        msg`platy uses the name ${{ name }} for the provider itself. Choose another one for this account.`,
       );
 }
 
@@ -980,22 +911,6 @@ const variableSources = (
   { sensitive }: ProviderVariableForm,
   resolve: M,
 ) => newProviderSources(picked, { acceptsReference: sensitive, saved: undefined }, resolve);
-
-/** One of the new command's variables, for its own page: as typed, and what is wrong with it. */
-export function newProviderVariablePage(
-  { variables, variableProblems, picked, targets }: NewProviderView,
-  id: number,
-  resolve: M = mSource,
-) {
-  const variable = variables.find((entry) => entry.id === id);
-  return variable === undefined || targets.fixed
-    ? null
-    : {
-        form: variable.form,
-        sources: variableSources(picked, variable.form, resolve),
-        problem: variableProblems.get(id),
-      };
-}
 
 /** One of the new provider's secrets, for its own page: as typed, and what is wrong with it. */
 export function newProviderSecret(
@@ -1137,21 +1052,9 @@ export const newProviderAwaitsSignIn = (
 
 export type NewProviderView = NonNullable<ReturnType<typeof newProviderView>>;
 
-/** An environment's row while choosing: why it can't be picked, or that the program is missing. */
-export function newProviderEnvironmentNote(
-  { provider, draft }: Pick<NewProviderView, "provider" | "draft">,
-  { environment, saved, blocked }: FormEnvironment<ProvidersEnvironment>,
-): string | Msg | null {
-  if (saved) return msg({ context: "an environment a form was saved on" })`Saved`;
-  if (blocked !== null) return blocked;
-  return missingProviderPrograms([environment], draft).missing.length > 0
-    ? msg`${{ provider }} isn't installed`
-    : null;
-}
-
 /**
  * What the sign-in step shows for an environment the provider was just added to: its account, if
- * aide can sign it in, and how it is doing, if it can't or an agent failed its checks.
+ * platy can sign it in, and how it is doing, if it can't or an agent failed its checks.
  */
 export function newProviderSignIn(
   { providers }: Pick<ProvidersEnvironment, "providers">,

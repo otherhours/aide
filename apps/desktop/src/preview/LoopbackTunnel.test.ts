@@ -2,9 +2,9 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeWS from "@effect/platform-node/NodeWS";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as NetService from "@platy/shared/Net";
 import { expect, it } from "@effect/vitest";
 import * as NodeNet from "node:net";
 import * as Context from "effect/Context";
@@ -594,7 +594,7 @@ it.effect.each([{ case: "the environment reports nothing on the probe port", ref
   ({ refused }) =>
     Effect.gen(function* () {
       const endpoint = yield* listenRefusingEndpoint(
-        refused ? { "x-aide-tunnel-port-refused": "1" } : {},
+        refused ? { "x-platy-tunnel-port-refused": "1" } : {},
       );
       const remotePort = yield* unusedPort;
       const tunnel = yield* makeTunnel(

@@ -1,12 +1,12 @@
-import { findProjectOnChangeRequestHost } from "@aide/client-runtime/change-request-links";
+import { findProjectOnChangeRequestHost } from "@platy/client-runtime/change-request-links";
 import {
   mergePullRequestLists,
   type MergedPullRequestList,
-} from "@aide/client-runtime/pull-request-list-merge";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+} from "@platy/client-runtime/pull-request-list-merge";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import {
   applyPullRequestSummaryEdits,
   acceptsObservedMergeability,
@@ -18,12 +18,12 @@ import {
   pullRequestPendingEditsFor,
   pullRequestHostAnswer,
   type PullRequestPendingEdit,
-} from "@aide/client-runtime/state/pull-requests";
-import { isAwaitingAnswer } from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/pull-requests";
+import { isAwaitingAnswer } from "@platy/client-runtime/state/runtime";
 
 export { newestPullRequestSummary };
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
 import {
   PullRequestListResult,
   PullRequestOperationError,
@@ -38,13 +38,13 @@ import {
   type PullRequestListEntry,
   type PullRequestRef,
   type PullRequestSummary,
-} from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import {
   resolveThreadPullRequestBadge,
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
-} from "@aide/client-runtime/thread-pull-requests";
+} from "@platy/client-runtime/thread-pull-requests";
 import { useMessages } from "gt-react";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -382,9 +382,9 @@ function snapshotStorage(): Storage | undefined {
 
 type ListAnswerStorage = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
 
-const LIST_SCOPE_INDEX_KEY = "aide.pullRequests.listScopes";
-const LIST_SCOPE_KEY_PREFIX = "aide.pullRequests.listScope:";
-const LEGACY_SNAPSHOT_KEY_PREFIX = "aide.pullRequests.list:";
+const LIST_SCOPE_INDEX_KEY = "platy.pullRequests.listScopes";
+const LIST_SCOPE_KEY_PREFIX = "platy.pullRequests.listScope:";
+const LEGACY_SNAPSHOT_KEY_PREFIX = "platy.pullRequests.list:";
 const LIST_ANSWER_MAX_ENTRIES = 99;
 /**
  * A scope holds a page of rows per environment, so only the scopes visited most recently are

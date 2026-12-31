@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@platy/contracts/orchestratorMcp";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
@@ -24,10 +24,10 @@ const shared = {
 };
 
 export const FeedbackToolkit = Toolkit.make(
-  Tool.make("aide_feedback", {
+  Tool.make("platy_feedback", {
     ...shared,
     description:
-      "Send feedback to the aide team: a aide tool or `aide` command that misbehaved, a confusing instruction, a missing capability, or anything about aide the user asks you to send. Not the user's own code. Use your own words; never quote the user's messages, code, files, or names. A report the user asks for opens a card where they approve it and choose whether to include the conversation of the `turns` you set, so call this when asked without asking first, and never paste the conversation into it.",
+      "Send feedback to the platy team: a platy tool or `platy` command that misbehaved, a confusing instruction, a missing capability, or anything about platy the user asks you to send. Not the user's own code. Use your own words; never quote the user's messages, code, files, or names. A report the user asks for opens a card where they approve it and choose whether to include the conversation of the `turns` you set, so call this when asked without asking first, and never paste the conversation into it.",
     parameters: FeedbackInput,
     success: Schema.Union([FeedbackSubmitResult, FeedbackAwaitingApproval]),
   })

@@ -2,7 +2,7 @@
 import * as NodeChildProcess from "node:child_process";
 
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 
 import * as WindowsProcessEnvironment from "./windowsProcessEnvironment.ts";
@@ -13,16 +13,16 @@ const nativeHost =
 
 it.live.skipIf(!nativeHost)("reads process environments through FFI without PowerShell", () =>
   Effect.gen(function* () {
-    const marker = "aide-peb-native-test-marker";
+    const marker = "platy-peb-native-test-marker";
     const child = yield* Effect.acquireRelease(
       Effect.sync(() =>
         NodeChildProcess.spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)", marker], {
           stdio: "ignore",
           env: {
             ...process.env,
-            AIDE_AGENT_THREAD_ID: "thread-native-ffi-1",
-            AIDE_EMPTY_TEST_VAR: "",
-            AIDE_SECOND_TEST_VAR: "second",
+            PLATY_AGENT_THREAD_ID: "thread-native-ffi-1",
+            PLATY_EMPTY_TEST_VAR: "",
+            PLATY_SECOND_TEST_VAR: "second",
           },
         }),
       ),
@@ -37,8 +37,8 @@ it.live.skipIf(!nativeHost)("reads process environments through FFI without Powe
       runner,
       process.env,
       [pid, process.pid, 999_999_999],
-      "aide_agent_thread_id",
-      "AIDE_SECOND_TEST_VAR",
+      "platy_agent_thread_id",
+      "PLATY_SECOND_TEST_VAR",
     );
     const childRow = found?.get(pid);
     assert.strictEqual(childRow?.parentPid, process.pid);
@@ -51,7 +51,7 @@ it.live.skipIf(!nativeHost)("reads process environments through FFI without Powe
       runner,
       process.env,
       [pid],
-      "AIDE_EMPTY_TEST_VAR",
+      "PLATY_EMPTY_TEST_VAR",
     );
     assert.strictEqual(empty?.get(pid)?.value, "");
   }).pipe(Effect.scoped),

@@ -6,16 +6,16 @@ import {
   connectionRouteLabelText,
   connectionRoutes,
   routeHttpBaseUrl,
-} from "@aide/client-runtime/connection";
+} from "@platy/client-runtime/connection";
 import {
   ANOTHER_ADDRESS,
   linkableMachines,
   offersLinkedEnvironments,
-} from "@aide/client-runtime/link-request";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { PeerLinkHealth } from "@aide/client-runtime/state/peerLinks";
-import { AuthAccessWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/link-request";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { PeerLinkHealth } from "@platy/client-runtime/state/peerLinks";
+import { AuthAccessWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { useGT, useMessages, plural, part, n } from "gt-react";
@@ -123,7 +123,7 @@ import {
   worseLinkHealth,
   zoomFleetView,
   nextFleetNode,
-} from "@aide/client-runtime/environments-map";
+} from "@platy/client-runtime/environments-map";
 import {
   AccessMeter,
   accessLevel,
@@ -252,7 +252,7 @@ function useConnectMachines() {
   const discoverIfUnasked = useEffectEvent(() => {
     if (hasCloudPublicConfig() && !discovery.listed && !discovery.refreshing) void refresh();
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- one remote relay listing when the map mounts, the request the list makes on mount
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- one remote relay listing when the map mounts, the request the list makes on mount
   useEffect(() => {
     discoverIfUnasked();
   }, []);
@@ -723,7 +723,7 @@ function FleetCanvas({
       false,
     );
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- measures the canvas with ResizeObserver, and React's wheel listener is passive so it cannot stop the page zooming
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- measures the canvas with ResizeObserver, and React's wheel listener is passive so it cannot stop the page zooming
   useEffect(() => {
     if (canvas === null) return;
     const stopObserving = observeResize(canvas, ([entry]) => {

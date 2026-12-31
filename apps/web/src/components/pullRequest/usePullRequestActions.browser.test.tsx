@@ -1,7 +1,7 @@
-import { scopedProjectKey } from "@aide/client-runtime/environment";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { scopedProjectKey } from "@platy/client-runtime/environment";
+import { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "@effect/vitest";
-import { AuthFilesystemReadScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { AuthFilesystemReadScope, EnvironmentAuthorizationError } from "@platy/contracts/auth";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   FilesystemEntryMetadata,
   FilesystemGetMetadataInput,
-} from "@aide/contracts/filesystem";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/filesystem";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

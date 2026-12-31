@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
-import type { ServerSettings } from "@aide/contracts/settings";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@platy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import type { ProjectScript } from "@platy/contracts/project";
+import type { ServerSettings } from "@platy/contracts/settings";
 import { readEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
-import { resolveProjectScripts } from "@aide/shared/projectScripts";
-import { clearProjectSettingsOverrides } from "@aide/shared/projectSettings";
+} from "@platy/client-runtime/state/runtime";
+import { resolveProjectScripts } from "@platy/shared/projectScripts";
+import { clearProjectSettingsOverrides } from "@platy/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type M, useMessages, msg } from "gt-react";

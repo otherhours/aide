@@ -1,7 +1,7 @@
 import {
   COMPOSER_CONTEXT_KINDS,
   type KnownComposerContextKind,
-} from "@aide/contracts/composerContext";
+} from "@platy/contracts/composerContext";
 
 export interface ContextPresentationCapability {
   details: "none" | "tooltip" | "popover";

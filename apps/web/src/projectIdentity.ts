@@ -1,6 +1,6 @@
 import { PROJECT_ICON_COLORS } from "./projectIconColors";
-import type { ProjectIconColor } from "@aide/contracts/project";
-import { projectMonogram } from "@aide/shared/projectMonogram";
+import type { ProjectIconColor } from "@platy/contracts/project";
+import { projectMonogram } from "@platy/shared/projectMonogram";
 
 export interface ProjectIdentity {
   readonly monogram: string;

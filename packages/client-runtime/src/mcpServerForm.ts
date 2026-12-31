@@ -4,11 +4,11 @@ import {
   type McpServerConfig,
   type McpServerTransport,
   type McpServerVariable,
-} from "@aide/contracts/agentTools";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { mcpServerStartsEagerly } from "@aide/shared/agentTools";
-import { isWebUrl } from "@aide/shared/url";
+} from "@platy/contracts/agentTools";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ServerSettings } from "@platy/contracts/settings";
+import { mcpServerStartsEagerly } from "@platy/shared/agentTools";
+import { isWebUrl } from "@platy/shared/url";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-i18n";
 
@@ -62,7 +62,7 @@ export interface McpServerDraft {
 }
 
 export interface McpOAuthDraft {
-  /** Manual registration: the user's own client. Off, aide registers one itself. */
+  /** Manual registration: the user's own client. Off, platy registers one itself. */
   readonly manual: boolean;
   readonly clientId: string;
   /** Typed here; empty keeps a saved one. */
@@ -178,10 +178,6 @@ function oauthDraftOf(
 export const keepsSavedValue = (variable: McpVariableDraft) =>
   variable.savedAs !== undefined && variable.value.length === 0;
 
-/** A variable added and left without entering anything, which mobile's editor drops. */
-export const isBlankVariable = (variable: McpVariableDraft) =>
-  variable.savedAs === undefined && variable.name.trim() === "" && variable.value === "";
-
 export type McpServerDraftProblem =
   | { readonly field: "name"; readonly reason: "invalid" | "taken" }
   | { readonly field: "command" | "url"; readonly reason: "missing" | "invalid" }
@@ -199,7 +195,7 @@ export function draftProblemCopy(problem: McpServerDraftProblem): string {
   switch (problem.field) {
     case "name":
       return problem.reason === "taken"
-        ? msg("aide already has a server with this name.")
+        ? msg("platy already has a server with this name.")
         : msg("Use lowercase letters, digits, - and _, starting with a letter.");
     case "command":
       return msg("Enter the command that starts the server.");
@@ -220,28 +216,6 @@ export function draftProblemCopy(problem: McpServerDraftProblem): string {
         : problem.reason === "duplicate"
           ? msg("This name is already used above.")
           : msg("Enter a value, or remove it.");
-  }
-}
-
-/** Mobile's note under the variables; web sets the reference in code type. */
-export const VARIABLE_REFERENCE_HINT = msg`Write ${{ reference: "${NAME}" }} to read a value from the environment's variables instead of saving it here.`;
-
-/** The form's section that holds the field with the problem. */
-export function draftProblemSection(
-  problem: McpServerDraftProblem,
-): "server" | "variables" | "client" {
-  switch (problem.field) {
-    case "name":
-    case "command":
-    case "url":
-      return "server";
-    case "variable":
-      return "variables";
-    case "clientId":
-    case "clientSecret":
-    case "issuer":
-    case "tokenEndpoint":
-      return "client";
   }
 }
 
@@ -320,7 +294,7 @@ function variableOf(serverName: string, variable: McpVariableDraft): McpServerVa
   };
 }
 
-/** The registered client, or none: aide then registers one itself when the server allows it. */
+/** The registered client, or none: platy then registers one itself when the server allows it. */
 function oauthOf(oauth: McpOAuthDraft): Extract<McpServerTransport, { type: "http" }>["oauth"] {
   const clientId = oauth.clientId.trim();
   if (!oauth.manual || clientId.length === 0) return undefined;
@@ -376,7 +350,7 @@ export function draftConfig(
 }
 
 /**
- * Saves a draft that `draftProblem` accepts. aide's sign-in belongs to the server's address: a new one
+ * Saves a draft that `draftProblem` accepts. platy's sign-in belongs to the server's address: a new one
  * would strand the old grant, out of reach of Sign out and Remove, and moving back would revive it.
  * So it goes first. The result is null, with nothing saved, when the server is removed meanwhile:
  * saving would add it back.

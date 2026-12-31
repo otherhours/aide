@@ -2,10 +2,10 @@ import {
   CHATGPT_ACCOUNT_HINT,
   OTHER_CHATGPT_ACCOUNT_METHOD,
   savedChatGptAccounts,
-} from "@aide/client-runtime/chatgpt-accounts";
+} from "@platy/client-runtime/chatgpt-accounts";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
-import type { ProviderAuthMethod } from "@aide/contracts/providerSetup";
+import type { ProviderAuthMethod } from "@platy/contracts/providerSetup";
 import { RadioGroup, Radio } from "../ui/radio-group";
 import {
   Dialog,

@@ -3,10 +3,10 @@ import {
   type RunId,
   type ThreadId,
   type EnvironmentId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2ShellSnapshot } from "@aide/contracts/orchestrationV2";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationV2ShellSnapshot } from "@platy/contracts/orchestrationV2";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import {
   EventId,
   MessageId,
@@ -15,15 +15,15 @@ import {
   SecretRef,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ServerCommand } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import { SecretProviderKind } from "@aide/contracts/settings";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import { defineSecretProviderDriver } from "@aide/secret-provider-core/server/driver";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
-import { defineSecretProvider } from "@aide/secret-provider-core/shared/definition";
+} from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ServerCommand } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { SecretProviderId } from "@platy/contracts/secretReference";
+import { SecretProviderKind } from "@platy/contracts/settings";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import { defineSecretProviderDriver } from "@platy/secret-provider-core/server/driver";
+import * as SecretResolver from "@platy/secret-provider-core/server/SecretResolver";
+import { defineSecretProvider } from "@platy/secret-provider-core/shared/definition";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -573,7 +573,7 @@ it.effect("traces and counts a saved answer without ever recording the value", (
       Effect.map((snapshots) => {
         const found = snapshots.find(
           (snapshot) =>
-            snapshot.id === "aide_secret_refs_consumed_total" &&
+            snapshot.id === "platy_secret_refs_consumed_total" &&
             snapshot.attributes?.result === "used",
         );
         return found?.type === "Counter" ? Number(found.state.count) : 0;

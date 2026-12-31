@@ -1,17 +1,7 @@
-import type { ServerConfig } from "@aide/contracts/server";
-import { shortReleaseVersion } from "@aide/shared/cliRelease";
-import { mSource, msg, type M, type Msg } from "gt-i18n";
+import type { ServerConfig } from "@platy/contracts/server";
+import { shortReleaseVersion } from "@platy/shared/cliRelease";
+import { mSource, msg, type M } from "gt-i18n";
 
-import type { ConnectionCatalogEntry, ConnectionRoute } from "./connection/catalog.ts";
-import type { ConnectionTarget, SupervisorConnectionState } from "./connection/model.ts";
-import { connectionListStatus, type EnvironmentPresentation } from "./connection/presentation.ts";
-import {
-  connectionRouteId,
-  connectionRouteKind,
-  type ConnectionRouteKind,
-  connectionRouteLabelText,
-  connectionRoutes,
-} from "./connection/routes.ts";
 import { managedUpdatesDenial } from "./contractLabels.ts";
 import {
   refusedUpdateReason,
@@ -27,131 +17,6 @@ export interface EnvironmentStatusLine {
   readonly tone: EnvironmentTone;
 }
 
-export const CONNECTION_ROUTE_ICONS = {
-  relay: "cloud",
-  loopback: "desktopcomputer",
-  lan: "wifi",
-  tailnet: "point.3.connected.trianglepath.dotted",
-  vpn: "lock",
-  public: "globe",
-  ssh: "terminal",
-} as const satisfies Record<ConnectionRouteKind, string>;
-
-/** The route the live connection runs over, or null while there is none. */
-export function activeConnectionRoute(
-  entry: ConnectionCatalogEntry,
-  connected: boolean,
-  target: ConnectionTarget | null,
-): ConnectionRoute | null {
-  if (!connected || target === null) return null;
-  const id = connectionRouteId(target);
-  return connectionRoutes(entry).find((route) => connectionRouteId(route.target) === id) ?? null;
-}
-
-interface EnvironmentStatusInput {
-  readonly entry: Pick<ConnectionCatalogEntry, "enabled">;
-  readonly connection: Pick<EnvironmentPresentation["connection"], "phase" | "error"> & {
-    readonly awaitingApproval?: boolean | undefined;
-  };
-}
-
-const isThisDevice = (route: ConnectionRoute) => connectionRouteKind(route) === "loopback";
-
-/** An environment's one line in the list: how it is reached, or what is wrong. */
-export function environmentListLine(
-  { entry, connection }: EnvironmentStatusInput,
-  route: ConnectionRoute | null,
-  resolve: M = mSource,
-): EnvironmentStatusLine {
-  if (entry.enabled && connection.phase === "connected" && route !== null) {
-    return {
-      text: isThisDevice(route)
-        ? resolve(msg("Connected on this device"))
-        : connectionRouteLabelText(route, resolve),
-      tone: "muted",
-    };
-  }
-  const failed = entry.enabled && connection.error !== null && connection.awaitingApproval !== true;
-  return {
-    text: connectionListStatus(connection, entry.enabled, resolve),
-    tone: failed || connection.phase === "unsupported" ? "danger" : "muted",
-  };
-}
-
-/** The line under an environment's name on its page. */
-export function environmentPageLine(
-  presentation: EnvironmentStatusInput,
-  route: ConnectionRoute | null,
-  /** Seconds until the next try, while it waits for one. */
-  retryInSeconds: number | null,
-  resolve: M = mSource,
-): EnvironmentStatusLine {
-  const { entry, connection } = presentation;
-  if (entry.enabled && connection.phase === "connected") {
-    return {
-      text:
-        route === null
-          ? connectionListStatus(connection, entry.enabled, resolve)
-          : isThisDevice(route)
-            ? resolve(msg("Connected on this device"))
-            : resolve(
-                msg`Connected through ${{ route: connectionRouteLabelText(route, resolve) }}`,
-              ),
-      tone: "good",
-    };
-  }
-  const line = environmentListLine(presentation, null, resolve);
-  return retryInSeconds === null || retryInSeconds <= 0 || line.tone !== "danger"
-    ? line
-    : {
-        ...line,
-        text: resolve(msg`Can't connect · trying again in ${{ seconds: retryInSeconds }} s`),
-      };
-}
-
-/** A route's state in one or two words. Null where this device knows nothing about it. */
-export function connectionRouteStatus(
-  route: ConnectionRoute,
-  input: {
-    readonly enabled: boolean;
-    readonly connected: boolean;
-    readonly active: ConnectionRoute | null;
-    readonly refusedRouteIds: ReadonlyArray<string>;
-    readonly failure: SupervisorConnectionState["lastFailure"];
-    /** remote relay's own word on the machine's tunnel. */
-    readonly relayOffline: boolean;
-  },
-  resolve: M = mSource,
-): EnvironmentStatusLine | null {
-  const id = connectionRouteId(route.target);
-  if (!input.enabled) return { text: resolve(msg("Not used")), tone: "muted" };
-  if (input.active !== null && connectionRouteId(input.active.target) === id) {
-    return { text: resolve(msg("In use")), tone: "good" };
-  }
-  if (input.refusedRouteIds.includes(id)) {
-    return { text: resolve(msg("Sign-in refused")), tone: "danger" };
-  }
-  const relay = route.target._tag === "RelayConnectionTarget";
-  if (relay && input.relayOffline) {
-    return { text: resolve(msg({ context: "connection status" })`Offline`), tone: "danger" };
-  }
-  if (input.connected) {
-    return { text: resolve(msg({ context: "a route that can be used" })`Ready`), tone: "muted" };
-  }
-  // A failed try went over every route, but the failure only speaks for the kind it names.
-  const { failure } = input;
-  const unanswered =
-    failure !== null &&
-    (failure.reason === "network" ||
-      failure.reason === "timeout" ||
-      failure.reason === "transport" ||
-      failure.reason === "remote-unavailable" ||
-      failure.reason === "endpoint-unavailable");
-  return unanswered && (failure.via === undefined || (failure.via === "relay") === relay)
-    ? { text: resolve(msg("No answer")), tone: "danger" }
-    : null;
-}
-
 export type EnvironmentAction =
   | "pin"
   | "unpin"
@@ -162,61 +27,6 @@ export type EnvironmentAction =
   | "copy-mcp-url"
   | "copy-diagnostics"
   | "remove";
-
-export const ENVIRONMENT_ACTIONS = {
-  pin: { title: msg({ context: "verb, keep the environment at the top" })`Pin`, icon: "pin" },
-  unpin: { title: msg({ context: "verb, stop keeping at the top" })`Unpin`, icon: "pin.slash" },
-  rename: { title: msg("Rename"), icon: "pencil" },
-  reconnect: { title: msg("Reconnect"), icon: "arrow.clockwise" },
-  "turn-off": { title: msg("Turn off"), icon: "power" },
-  "turn-on": { title: msg("Turn on"), icon: "power" },
-  "copy-mcp-url": { title: msg("Copy MCP URL"), icon: "doc.on.doc" },
-  "copy-diagnostics": { title: msg("Copy diagnostics"), icon: "stethoscope" },
-  remove: { title: msg("Remove from this device"), icon: "trash" },
-} as const satisfies Record<
-  EnvironmentAction,
-  { readonly title: string | Msg; readonly icon: string }
->;
-
-interface EnvironmentActionState {
-  readonly enabled: boolean;
-  readonly pinned: boolean;
-  /** False for a server this app can't talk to, whose switch would do nothing. */
-  readonly canSwitch: boolean;
-}
-
-const switchActions = ({ enabled, canSwitch }: EnvironmentActionState): EnvironmentAction[] =>
-  canSwitch ? [enabled ? "turn-off" : "turn-on"] : [];
-const pinAction = ({ pinned }: EnvironmentActionState): EnvironmentAction =>
-  pinned ? "unpin" : "pin";
-
-/** The swipe actions of a row, the full swipe's first. */
-export const environmentSwipeActions = (
-  state: EnvironmentActionState,
-): ReadonlyArray<EnvironmentAction> => [...switchActions(state), pinAction(state), "remove"];
-
-/** What holding a row offers. */
-export const environmentRowActions = (
-  state: EnvironmentActionState & { readonly canRename: boolean },
-): ReadonlyArray<EnvironmentAction> => [
-  pinAction(state),
-  ...(state.canRename ? (["rename"] as const) : []),
-  ...(state.enabled ? (["reconnect"] as const) : []),
-  ...switchActions(state),
-  "remove",
-];
-
-/** What the environment page's menu offers. */
-export const environmentPageActions = (state: {
-  readonly enabled: boolean;
-  readonly hasMcpUrl: boolean;
-  readonly hasDiagnostics: boolean;
-}): ReadonlyArray<EnvironmentAction> => [
-  ...(state.enabled ? (["reconnect"] as const) : []),
-  ...(state.hasMcpUrl ? (["copy-mcp-url"] as const) : []),
-  ...(state.hasDiagnostics ? (["copy-diagnostics"] as const) : []),
-  "remove",
-];
 
 export interface EnvironmentUpdateCheck {
   readonly fromVersion: string;
@@ -231,7 +41,7 @@ export interface EnvironmentNote {
 }
 
 export interface EnvironmentUpdateView {
-  /** The aide row's value, or null before the server said its version. */
+  /** The platy row's value, or null before the server said its version. */
   readonly version: string | null;
   readonly note: EnvironmentNote | null;
   /** The update section, only when there is something to do or to know about one. */
@@ -246,7 +56,7 @@ export interface EnvironmentUpdateView {
   } | null;
 }
 
-/** What an environment's page says and offers about its aide version. */
+/** What an environment's page says and offers about its platy version. */
 export function environmentUpdateView(
   input: {
     readonly config: Pick<ServerConfig, "environment" | "managedPolicy" | "refusedUpdates"> | null;
@@ -296,7 +106,7 @@ export function environmentUpdateView(
       ? problemNote
       : {
           ...problemNote,
-          title: problemNote?.title ?? "aide",
+          title: problemNote?.title ?? "platy",
           text: [version, problemNote?.text].filter(Boolean).join("\n\n"),
         };
 
@@ -333,7 +143,7 @@ export function environmentUpdateView(
           ? resolve(msg("Checking for updates…"))
           : upToDate
             ? resolve(msg("No newer version is available yet."))
-            : resolve(msg("This app needs a newer aide there.")),
+            : resolve(msg("This app needs a newer platy there.")),
         problem: input.checkError,
       };
     }
@@ -359,7 +169,7 @@ export function environmentUpdateView(
         ? null
         : capabilities?.serverSelfUpdate === "desktop-managed"
           ? resolve(msg("Update the desktop app on this machine."))
-          : resolve(msg`Update and restart ${{ product: "aide" }} on this machine.`));
+          : resolve(msg`Update and restart ${{ product: "platy" }} on this machine.`));
     if (blocked !== null) {
       return {
         ...base,
@@ -378,7 +188,7 @@ export function environmentUpdateView(
       footer:
         capabilities?.serverSelfUpdate === "desktop-managed" && !outdated
           ? resolve(msg("The desktop app on this machine closes and relaunches to update."))
-          : resolve(msg("Restarts aide. Running threads may be interrupted.")),
+          : resolve(msg("Restarts platy. Running threads may be interrupted.")),
       problem: failure,
     };
   })();
@@ -389,15 +199,4 @@ export function environmentUpdateView(
     note,
     offer,
   };
-}
-
-/** Pinned environments first, then the others, each in the saved order. */
-export function groupEnvironments<Item>(
-  items: Iterable<Item>,
-  isPinned: (item: Item) => boolean,
-): { readonly pinned: ReadonlyArray<Item>; readonly others: ReadonlyArray<Item> } {
-  const pinned: Item[] = [];
-  const others: Item[] = [];
-  for (const item of items) (isPinned(item) ? pinned : others).push(item);
-  return { pinned, others };
 }

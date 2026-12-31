@@ -4,11 +4,11 @@ import * as Fiber from "effect/Fiber";
 import * as TestClock from "effect/testing/TestClock";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import * as GitHubPullRequestApi from "./GitHubPullRequestApi.ts";
 import type {
   GitHubPullRequestCore,

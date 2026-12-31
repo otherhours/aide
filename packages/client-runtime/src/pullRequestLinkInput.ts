@@ -1,5 +1,5 @@
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import { canonicalizeGitCafePullRequestUrl } from "@aide/source-control-definitions/registry";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import { canonicalizeGitCafePullRequestUrl } from "@platy/source-control-definitions/registry";
 
 import { sourceControlClients, type ChangeRequestTerminology } from "./sourceControlClients.ts";
 import { mSource, msg } from "gt-i18n";

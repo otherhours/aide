@@ -1,11 +1,11 @@
 import { assert, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
-import { fakeSourceControlDriverInstance } from "@aide/source-control-testing/fakeSourceControlDriver";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
+import * as TestSourceControlHost from "@platy/source-control-testing/TestSourceControlHost";
+import { fakeSourceControlDriverInstance } from "@platy/source-control-testing/fakeSourceControlDriver";
+import * as FeatureFlags from "@platy/shared/FeatureFlags";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";

@@ -1,9 +1,9 @@
 import { useAtomMount } from "@effect/atom-react";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import { parseThreadKey, threadKey } from "@aide/client-runtime/state/entities";
-import { threadWokeAt } from "@aide/client-runtime/state/thread-settled";
-import { createThreadVisitTracker } from "@aide/client-runtime/state/thread-visits";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import { parseThreadKey, threadKey } from "@platy/client-runtime/state/entities";
+import { threadWokeAt } from "@platy/client-runtime/state/thread-settled";
+import { createThreadVisitTracker } from "@platy/client-runtime/state/thread-visits";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../../connection/catalog";

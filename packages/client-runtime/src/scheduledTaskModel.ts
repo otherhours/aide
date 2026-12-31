@@ -1,17 +1,17 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   findProviderModel,
   firstListedModel,
   isModelHidden,
   isProviderRunnable,
   type ModelListSource,
-} from "@aide/shared/listedModels";
-import { normalizeSelectionOptions } from "@aide/shared/model";
+} from "@platy/shared/listedModels";
+import { normalizeSelectionOptions } from "@platy/shared/model";
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@aide/shared/projectSettings";
+} from "@platy/shared/projectSettings";
 
 export type ScheduledTaskModelSource = ModelListSource;
 

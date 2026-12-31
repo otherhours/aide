@@ -9,10 +9,10 @@ import {
   isPrivateNetworkHost,
   isSharedAddressSpaceHost,
   isWildcardHost,
-} from "@aide/shared/hostClassification";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { QrCode } from "@aide/shared/qrCode";
-import { buildPairingAppLink } from "@aide/shared/remote";
+} from "@platy/shared/hostClassification";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { QrCode } from "@platy/shared/qrCode";
+import { buildPairingAppLink } from "@platy/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -267,7 +267,7 @@ export const renderTerminalQrCode = (value: string, margin = 2): string => {
 
 const formatHeadlessServeOutput = (accessInfo: HeadlessServeAccessInfo): string =>
   [
-    "aide server is ready.",
+    "platy server is ready.",
     `Connection string: ${accessInfo.connectionString}`,
     `Token: ${accessInfo.token}`,
     `Pairing URL: ${accessInfo.pairingUrl}`,
@@ -343,7 +343,7 @@ const issueHeadlessServeAccessInfo = Effect.fn("issueHeadlessServeAccessInfo")(f
 });
 
 /**
- * What `aide serve` prints once it is ready. A terminal gets pairing details. The background
+ * What `platy serve` prints once it is ready. A terminal gets pairing details. The background
  * service's output is its log file, so it gets the address and the command that pairs a device.
  */
 export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (options: {
@@ -361,10 +361,10 @@ export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (o
   const { baseDir } = yield* ServerConfig.ServerConfig;
   const pairCommand =
     baseDir === (yield* resolveBaseDir(undefined))
-      ? "aide pair"
-      : `aide pair --base-dir ${hostShellWord(yield* HostProcess.Platform, baseDir)}`;
+      ? "platy pair"
+      : `platy pair --base-dir ${hostShellWord(yield* HostProcess.Platform, baseDir)}`;
   return [
-    "aide server is ready.",
+    "platy server is ready.",
     `Connection string: ${yield* resolveServeConnectionString}`,
     `Run \`${pairCommand}\` on this machine to connect a device.`,
     "",

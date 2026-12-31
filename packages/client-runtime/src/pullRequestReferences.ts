@@ -1,4 +1,4 @@
-import { parseUrl } from "@aide/shared/url";
+import { parseUrl } from "@platy/shared/url";
 
 import { sourceControlClients, type ReferenceAutolink } from "./sourceControlClients.ts";
 
@@ -71,9 +71,4 @@ export function resolveRelativeArtifactLink(href: string, artifactUrl: string | 
   } catch {
     return null;
   }
-}
-
-/** Native image loaders have no document scheme to inherit, so `//host/path` needs one spelled out. */
-export function withHttpsScheme(url: string): string {
-  return /^\/\/(?![/\\])/u.test(url) ? `https:${url}` : url;
 }

@@ -2,7 +2,7 @@ import type {
   GitRunStackedActionInput,
   GitStackedAction,
   VcsStatusResult,
-} from "@aide/contracts/git";
+} from "@platy/contracts/git";
 import { type ChangeRequestTerminology, sourceControlClients } from "../sourceControlClients.ts";
 import { mSource, msg, select, part } from "gt-i18n";
 import type { M } from "gt-i18n";
@@ -446,69 +446,4 @@ export function requiresDefaultBranchConfirmation(
     action === "commit_push" ||
     action === "commit_push_pr"
   );
-}
-
-export function resolveDefaultBranchActionDialogCopy(
-  input: {
-    action: DefaultBranchConfirmableAction;
-    branchName: string;
-    includesCommit: boolean;
-    terminology: ChangeRequestTerminology;
-  },
-  resolve: M = mSource,
-): DefaultBranchActionDialogCopy {
-  const branchLabel = input.branchName;
-  const { shortLabel, shortLabelWithArticle } = input.terminology;
-
-  if (input.action === "push" || input.action === "commit_push") {
-    if (input.includesCommit) {
-      return {
-        title: resolve(msg("Commit & push to default branch?")),
-        description: resolve(
-          msg`This action will commit and push changes on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-        ),
-        continueLabel: resolve(msg`Commit & push to ${{ branch: branchLabel }}`),
-      };
-    }
-    return {
-      title: resolve(msg("Push to default branch?")),
-      description: resolve(
-        msg`This action will push local commits on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-      ),
-      continueLabel: resolve(msg`Push to ${{ branch: branchLabel }}`),
-    };
-  }
-
-  if (input.includesCommit) {
-    return {
-      title: resolve(msg`Commit, push & create ${{ shortLabel }} from default branch?`),
-      description: resolve(
-        msg`${select(
-          { kind: changeRequestKind(input.terminology) },
-          {
-            pr: part`This action will commit, push, and create a PR on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-            mr: part`This action will commit, push, and create an MR on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-            generic: part`This action will commit, push, and create a change request on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-            other: part`This action will commit, push, and create ${{ changeRequest: shortLabelWithArticle }} on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-          },
-        )}`,
-      ),
-      continueLabel: resolve(msg`Commit, push & create ${{ shortLabel }}`),
-    };
-  }
-  return {
-    title: resolve(msg`Push & create ${{ shortLabel }} from default branch?`),
-    description: resolve(
-      msg`${select(
-        { kind: changeRequestKind(input.terminology) },
-        {
-          pr: part`This action will push local commits and create a PR on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-          mr: part`This action will push local commits and create an MR on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-          generic: part`This action will push local commits and create a change request on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-          other: part`This action will push local commits and create ${{ changeRequest: shortLabelWithArticle }} on "${{ branch: branchLabel }}". You can continue on this branch or create a feature branch and run the same action there.`,
-        },
-      )}`,
-    ),
-    continueLabel: resolve(msg`Push & create ${{ shortLabel }}`),
-  };
 }

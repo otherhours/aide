@@ -1,4 +1,4 @@
-import type { HostResourcesSnapshot } from "@aide/contracts/resourceTelemetry";
+import type { HostResourcesSnapshot } from "@platy/contracts/resourceTelemetry";
 
 /** Callers supply only connected machines hosting the project and selected provider. */
 export function chooseLoadBalancedEnvironment(

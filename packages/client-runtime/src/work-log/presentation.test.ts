@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 
-import { ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
-import { compactDynamicToolOutput } from "@aide/shared/toolOutput";
+import { ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
+import { compactDynamicToolOutput } from "@platy/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { mSource, type M } from "gt-i18n";
 
@@ -198,7 +198,7 @@ describe("resolveWorkEntryToolPresentation", () => {
       id: "clone",
       createdAt: "2026-09-19T00:00:00.000Z",
       tone: "tool",
-      label: "aide-code.aide_project_clone",
+      label: "platy-code.platy_project_clone",
       toolLifecycleStatus: "inProgress",
       itemType: "dynamic_tool",
       toolData: { output: { isError: true } },
@@ -209,18 +209,18 @@ describe("resolveWorkEntryToolPresentation", () => {
     expect(workEntryDisplayIndicatesToolFailure(entry)).toBe(true);
     const childFailure = {
       ...entry,
-      label: "aide-code.task_status",
+      label: "platy-code.task_status",
       toolLifecycleStatus: "completed" as const,
       toolData: { output: { taskId: "child", status: "failed", summary: "command not found" } },
     };
     expect(workEntryDisplayIndicatesToolFailure(childFailure)).toBe(false);
   });
   it.each(["merged", "closed"])("does not claim a watch on a pull request already %s", (state) => {
-    const input = { url: "https://github.com/otherhours/aide/pull/12" };
+    const input = { url: "https://github.com/otherhours/platy/pull/12" };
     // Clients only receive the compact form of a tool's output.
     const watchCall = (output: Record<string, unknown>) =>
       resolveWorkEntryToolPresentation({
-        label: "mcp__aide__watch_pull_request",
+        label: "mcp__platy__watch_pull_request",
         toolLifecycleStatus: "completed",
         toolData: { input, output: compactDynamicToolOutput(output) },
       })?.displayName;
@@ -230,7 +230,7 @@ describe("resolveWorkEntryToolPresentation", () => {
       {
         id: "watch",
         createdAt: "2026-01-01T00:00:00.000Z",
-        label: "mcp__aide__watch_pull_request",
+        label: "mcp__platy__watch_pull_request",
         tone: "tool",
         toolLifecycleStatus: "completed",
         toolData: { input, output: compactDynamicToolOutput({ watching: false, state }) },
@@ -238,7 +238,7 @@ describe("resolveWorkEntryToolPresentation", () => {
     ]);
     expect(group.summary).toBe("Did not watch 1 pull request");
   });
-  it.each(["mcp__aide__preview_click", "aide-code.preview_click"])(
+  it.each(["mcp__platy__preview_click", "platy-code.preview_click"])(
     "recognizes browser tool names across providers: %s",
     (label) => {
       expect(resolveWorkEntryToolPresentation({ label })).toEqual({
@@ -341,16 +341,34 @@ describe("summarizeToolGroup steps that did not happen", () => {
     ...(toolLifecycleStatus && { toolLifecycleStatus }),
     ...extra,
   });
-  const edit = (file: string, status?: Status) =>
-    step("file_change", status, { changedFiles: [file] });
+  const edit = (
+    file: string,
+    status?: Status,
+    fields?: { readonly toolNonExecutionKind?: string },
+  ) =>
+    step("file_change", status, {
+      changedFiles: [file],
+      ...(fields?.toolNonExecutionKind === undefined
+        ? {}
+        : {
+            structuredPayload: {
+              ...commandItem(),
+              type: "file_change",
+              fileName: file,
+              toolNonExecutionKind: fields.toolNonExecutionKind,
+            },
+          }),
+    });
   const command = (status: Status, fields: Parameters<typeof commandItem>[0] = {}) =>
     step("command_execution", status, { structuredPayload: commandItem(fields) });
 
   it.each<[string, ReadonlyArray<WorkLogPresentationEntry>]>([
     ["Tried to change 2 files", [edit("a", "failed"), edit("b", "declined"), edit("a", "failed")]],
+    ["Tried to change 1 file", [edit("a", "stopped", { toolNonExecutionKind: "interrupted" })]],
     ["Changed 1 file", [edit("a", "failed"), edit("b", "failed"), edit("a", "completed")]],
     ["Changed 3 files", [edit("a", "inProgress"), edit("b", "stopped"), edit("c")]],
     ["Tried to run 1 command", [command("failed", { toolNonExecutionKind: "user-rejected" })]],
+    ["Tried to run 1 command", [command("stopped", { toolNonExecutionKind: "interrupted" })]],
     ["Ran 1 command", [command("failed", { exitCode: 1 }), command("declined")]],
   ])("says %s", (summary, entries) => {
     expect(summarizeToolGroup(entries).summary).toBe(summary);

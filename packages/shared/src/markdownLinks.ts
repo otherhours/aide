@@ -233,14 +233,6 @@ const inlineCodeFileLinkRegex = (drives: string) =>
 export const INLINE_CODE_FILE_LINK_REGEX = inlineCodeFileLinkRegex(String.raw`|[A-Za-z]:[\\/]`);
 const INLINE_CODE_FILE_LINK_WITHOUT_DRIVES_REGEX = inlineCodeFileLinkRegex("");
 
-/** The inline code file pattern for a host. Only a host that says it cannot open drive paths
- * (`windowsDrivePaths: false`) drops `C:\x`, which there names a file on another machine. */
-export function inlineCodeFileLinkRegexFor(windowsDrivePaths: boolean | undefined): RegExp {
-  return windowsDrivePaths === false
-    ? INLINE_CODE_FILE_LINK_WITHOUT_DRIVES_REGEX
-    : INLINE_CODE_FILE_LINK_REGEX;
-}
-
 /** Whether inline code renders as a file link under `fileLink`. That pattern stops at whitespace,
  * so the shared classifier decides paths with spaces. */
 export function isInlineCodeFileLink(code: string, fileLink: RegExp): boolean {
@@ -852,10 +844,12 @@ export function visitMarkdownLines(
     line: string,
     start: number,
     code: boolean,
-    boundary?: "start" | "around",
+    boundary?: "start" | "around" | "fence",
     containerLine?: number,
+    containerColumns?: number,
   ) => void,
   blankHtmlComments = false,
+  onTableRow?: (start: number, end: number) => void,
 ) {
   // Open containers, outermost first: blockquotes, indented content, and recovered list code.
   const containers: number[] = [];
@@ -950,7 +944,7 @@ export function visitMarkdownLines(
           (!PARAGRAPH_INTERRUPTION_PATTERN.test(content) &&
             !FOOTNOTE_DEFINITION_PATTERN.test(content)))
       ) {
-        visit(line, start, false, undefined, index);
+        visit(line, start, false, undefined, index, position);
         continue;
       }
       containers.length = matched;
@@ -976,14 +970,14 @@ export function visitMarkdownLines(
           fence = { marker: opener, indented: true };
           visit(line, start, true);
         } else {
-          visit(line, start, !paragraph);
+          visit(line, start, !paragraph, undefined, undefined, position);
         }
         break;
       }
       indentedCode = false;
       if (opener) {
         fence = { marker: opener, indented: false };
-        visit(line, start, true);
+        visit(line, start, true, "fence");
         break;
       }
       if (blankHtmlComments && content.startsWith("<!--")) {
@@ -1057,6 +1051,7 @@ export function visitMarkdownLines(
         false,
         heading ? "around" : paragraph ? undefined : "start",
         containers.length > 0 ? index : undefined,
+        position,
       );
       if (heading) {
         paragraph = false;
@@ -1065,6 +1060,12 @@ export function visitMarkdownLines(
         !closedContainer &&
         (previousTable.header === undefined || isTableDelimiter(previousTable.header, content))
       ) {
+        if (onTableRow) {
+          // The delimiter confirms the preceding header. Later rows are table cells too.
+          if (previousTable.header !== undefined)
+            onTableRow(start - lines[index - 1]!.length - 1, start - 1);
+          else onTableRow(start, start + line.length);
+        }
         table = { depth: containers.length };
         paragraph = false;
       } else {
@@ -1194,6 +1195,7 @@ function visitLinkTails(
   visit?: (href: string, from: number, to: number, start: number, image: boolean) => void,
   visitCode?: (start: number, end: number) => void,
   { markdown, boundaries, skipComments } = linkScanSource(text),
+  visitComment?: (start: number, end: number) => void,
 ) {
   const scanDestination = markdownLinkDestinationScanner(markdown);
   const paragraphEnd = markdownRunEndFinder(markdown, /\n[ \t\r]*\n/g);
@@ -1222,7 +1224,10 @@ function visitLinkTails(
     if (match[0] === "<!--") {
       // `<!-->` closes itself, so the closer is searched from just after `<!`.
       const end = commentEnd(match.index + 2);
-      if (end < nextBoundary && markdown.startsWith("-->", end)) bracket.lastIndex = end + 3;
+      if (end < nextBoundary && markdown.startsWith("-->", end)) {
+        bracket.lastIndex = end + 3;
+        visitComment?.(match.index, bracket.lastIndex);
+      }
     } else if (match[0].startsWith("`")) {
       const length = match[0].length;
       const closers = closersByLength.get(length) ?? { ends: [], next: 0 };
@@ -1255,26 +1260,16 @@ function visitLinkTails(
   }
 }
 
-/** Preserve offsets, quote markers and list indentation for line-based Markdown scans. */
-export function maskMultilineCodeSpans(text: string): string {
-  if (!text.includes("`") || !text.includes("\n")) return text;
-  let masked = "";
-  let cursor = 0;
-  visitLinkTails(text, undefined, (start, end) => {
-    const span = text.slice(start, end);
-    if (!span.includes("\n")) return;
-    masked += text.slice(cursor, start) + span.replace(/[^> \t\r\n]/g, "x");
-    cursor = end;
-  });
-  return cursor === 0 ? text : masked + text.slice(cursor);
-}
-
 /** Where each inline code span starts and ends, including spans that run over line breaks. */
-export function inlineCodeRanges(text: string): ReadonlyMap<number, number> {
+export function inlineCodeRanges(
+  text: string,
+  onLinkTail?: (href: string, from: number, to: number, start: number, image: boolean) => void,
+  onInlineComment?: (start: number, end: number) => void,
+): ReadonlyMap<number, number> {
   const markdown = normalizeLoneCarriageReturns(text);
   const ranges = new Map<number, number>();
   const visitCode = (start: number, end: number) => ranges.set(start, end);
-  visitLinkTails(markdown, undefined, visitCode, linkScanSource(markdown, true));
+  visitLinkTails(markdown, onLinkTail, visitCode, linkScanSource(markdown, true), onInlineComment);
   return ranges;
 }
 
@@ -1583,19 +1578,6 @@ export function absoluteFilePathMatches(
     });
   }
   return paths;
-}
-
-// Skips padded cells and delimiter rows (`|---|:-:|`), so only a compact table is read twice.
-const PIPE_TOUCHING_TEXT = /\|[^\s|:-]|[^\s|:-][:-]*\|/;
-
-/** Whether a document's Markdown source may hold a path to link. A path in a compact table cell
- * touches its pipes, which the parsed cell text no longer holds. */
-export function mayHaveProseFilePath(markdown: string, windowsDrivePaths?: boolean): boolean {
-  return (
-    absoluteFilePathMatches(markdown, windowsDrivePaths, true).length > 0 ||
-    (PIPE_TOUCHING_TEXT.test(markdown) &&
-      absoluteFilePathMatches(markdown.replaceAll("|", " "), windowsDrivePaths, true).length > 0)
-  );
 }
 
 // A drive path that has not reached whitespace yet: `C:`, `C:\Users\me`, `C:/work`.

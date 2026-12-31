@@ -1,5 +1,5 @@
-import type { SnoozePresetSetting } from "@aide/contracts/settings";
-import { resolveSnoozePreset } from "@aide/client-runtime/state/thread-settled";
+import type { SnoozePresetSetting } from "@platy/contracts/settings";
+import { resolveSnoozePreset } from "@platy/client-runtime/state/thread-settled";
 import * as Equal from "effect/Equal";
 
 /**

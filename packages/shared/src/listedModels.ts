@@ -1,12 +1,9 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import {
-  isManagedDriverAllowed,
-  type ManagedPolicySummary,
-} from "@aide/contracts/managedPolicy";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { isProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { resolveReportedProviderEnabled, type ServerSettings } from "@aide/contracts/settings";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import { isManagedDriverAllowed, type ManagedPolicySummary } from "@platy/contracts/managedPolicy";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { isProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import { resolveReportedProviderEnabled, type ServerSettings } from "@platy/contracts/settings";
 import { readCustomModelEntries } from "./model.ts";
 
 export type ModelListSource = {

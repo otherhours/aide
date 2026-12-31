@@ -1,12 +1,9 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type {
-  ProviderInstanceConfig,
-  ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { usesChatGptSharing } from "@aide/shared/usageLimits";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@platy/contracts/managedPolicy";
+import type { ProviderInstanceConfig, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@platy/contracts/server";
+import type { ServerSettings } from "@platy/contracts/settings";
+import { usesChatGptSharing } from "@platy/shared/usageLimits";
 import * as Schema from "effect/Schema";
 
 import {
@@ -16,7 +13,7 @@ import {
 } from "./providerInstanceSettings.ts";
 
 /**
- * Moving a Codex instance from its ChatGPT connection, where aide runs its own Codex, to the
+ * Moving a Codex instance from its ChatGPT connection, where platy runs its own Codex, to the
  * Codex CLI and that CLI's sign-in, and back.
  */
 

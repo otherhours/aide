@@ -1,4 +1,4 @@
-/** Worktrees use isolated .aide state; ambient AIDE_HOME could otherwise select the live userdata database. */
+/** Worktrees use isolated .platy state; ambient PLATY_HOME could otherwise select the live userdata database. */
 
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -54,7 +54,7 @@ export const resolveGitWorktreePath = Effect.fn("devHome.resolveGitWorktreePath"
  * Deliberately does not require the directory to exist yet: falling back
  * because it is missing would send callers at the shared home.
  */
-export const resolveWorktreeAideHome = Effect.fn("devHome.resolveWorktreeAideHome")(function* (
+export const resolveWorktreePlatyHome = Effect.fn("devHome.resolveWorktreePlatyHome")(function* (
   cwd: string,
 ): Effect.fn.Return<string | undefined, never, FileSystem.FileSystem | Path.Path> {
   const worktreePath = yield* resolveGitWorktreePath(cwd);
@@ -62,5 +62,5 @@ export const resolveWorktreeAideHome = Effect.fn("devHome.resolveWorktreeAideHom
     return undefined;
   }
   const path = yield* Path.Path;
-  return path.join(worktreePath, ".aide");
+  return path.join(worktreePath, ".platy");
 });

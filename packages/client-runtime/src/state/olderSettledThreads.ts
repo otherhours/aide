@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   isListedThreadLineage,
   isOlderSettledThreadShell,
@@ -8,7 +8,7 @@ import {
   type OrchestrationV2SearchThreadsInput,
   type OrchestrationV2ThreadFamily,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -519,28 +519,4 @@ export function createOlderSettledThreadAtoms<R, ER, E>(
     searchAtom: (environmentId: EnvironmentId, search: OrchestrationV2SearchThreadsInput) =>
       searchAtom(JSON.stringify([environmentId, search])),
   };
-}
-
-/**
- * Whether a project has any thread, loaded or only counted as older settled.
- * A per-project boolean, so readers update when it flips, not on every
- * thread-shell change (which is frequent while agents work).
- */
-export function createProjectHasThreadsAtom(sources: {
-  readonly threadRefsByProject: (
-    environmentId: EnvironmentId,
-  ) => Atom.Atom<ReadonlyMap<ProjectId, ReadonlyArray<unknown>>>;
-  readonly olderSettled: (
-    environmentId: EnvironmentId,
-  ) => Atom.Atom<{ readonly counts: ReadonlyMap<ProjectId, number> } | null>;
-}) {
-  return Atom.family((environmentId: EnvironmentId) =>
-    Atom.family((projectId: ProjectId) =>
-      Atom.make(
-        (get) =>
-          (get(sources.olderSettled(environmentId))?.counts.get(projectId) ?? 0) > 0 ||
-          (get(sources.threadRefsByProject(environmentId)).get(projectId)?.length ?? 0) > 0,
-      ).pipe(Atom.withLabel(`project-has-threads:${environmentId}:${projectId}`)),
-    ),
-  );
 }

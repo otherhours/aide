@@ -1,6 +1,6 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestDiffResult } from "@aide/contracts/pullRequest";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { PullRequestDiffResult } from "@platy/contracts/pullRequest";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

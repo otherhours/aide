@@ -2,9 +2,9 @@ import {
   detectComposerTrigger,
   isLineReferenceQuery,
   type ComposerTrigger,
-} from "@aide/shared/composerTrigger";
-import { foldSearchText } from "@aide/shared/path";
-import { PATH_QUERY_PREFIX_PATTERN } from "@aide/shared/searchRanking";
+} from "@platy/shared/composerTrigger";
+import { foldSearchText } from "@platy/shared/path";
+import { PATH_QUERY_PREFIX_PATTERN } from "@platy/shared/searchRanking";
 import { composerModelMentionMatcher } from "../composerModelMentions.ts";
 
 export interface ComposerTriggerSnapshot {
@@ -21,22 +21,6 @@ const PATH_CONTINUATION_BOUNDARY = /^\s|[\n\r\t\uFFFC@]/u;
 function clampCursor(text: string, cursor: number): number {
   if (!Number.isFinite(cursor)) return text.length;
   return Math.max(0, Math.min(text.length, Math.floor(cursor)));
-}
-
-export function sameComposerTrigger(
-  left: ComposerTrigger | null,
-  right: ComposerTrigger | null,
-): boolean {
-  return (
-    left === right ||
-    (left !== null &&
-      right !== null &&
-      left.kind === right.kind &&
-      left.query === right.query &&
-      left.searchQuery === right.searchQuery &&
-      left.rangeStart === right.rangeStart &&
-      left.rangeEnd === right.rangeEnd)
-  );
 }
 
 /** The open trigger when it still sits at `cursor` in `text`, including a continued `@` search. */

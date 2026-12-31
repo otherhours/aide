@@ -1,5 +1,5 @@
-import type { ChildThreadApproval } from "@aide/client-runtime/state/thread-requests";
-import { EnvironmentId, RuntimeRequestId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { ChildThreadApproval } from "@platy/client-runtime/state/thread-requests";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@platy/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

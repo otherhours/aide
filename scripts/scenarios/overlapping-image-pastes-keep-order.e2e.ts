@@ -6,7 +6,7 @@ import {
   finishNextImageCompression,
   holdImageCompression,
 } from "./image-compression-hold.ts";
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 /** Copies a PNG over the 2000 px limit, so pasting it compresses; noise keeps it large. */
 const copyWidePng = (browser: Browser, noise: boolean) =>
@@ -30,11 +30,11 @@ const copyWidePng = (browser: Browser, noise: boolean) =>
 test(
   "An image pasted while an earlier pasted image prepares lands after it before a space in the prompt",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     await holdImageCompression(browser);
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Screenshots", messages: ["first"] });
-    await aide.open(thread);
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Screenshots", messages: ["first"] });
+    await platy.open(thread);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();
 
     const composer = screen.getByRole("textbox");

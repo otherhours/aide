@@ -1,6 +1,6 @@
-import { MessageId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { MessageId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import { modelSwitchSince } from "./modelSwitch.ts";

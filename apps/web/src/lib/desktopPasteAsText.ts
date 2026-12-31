@@ -1,8 +1,8 @@
-import type { DesktopBridge } from "@aide/contracts/ipc";
+import type { DesktopBridge } from "@platy/contracts/ipc";
 
 import { focusedThreadPopout } from "../threadPopoutStore";
 
-export const DESKTOP_PASTE_AS_TEXT_EVENT = "aide:paste-as-text";
+export const DESKTOP_PASTE_AS_TEXT_EVENT = "platy:paste-as-text";
 
 /**
  * Arm composer paste handling before Electron delivers the native clipboard event. The event

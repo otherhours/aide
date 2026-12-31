@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
-import type { GitResolvePullRequestResult } from "@aide/contracts/git";
+import type { GitResolvePullRequestResult } from "@platy/contracts/git";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A failed local checkout does not show its error on another pull request",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
+  async ({ platy, app, browser, screen }) => {
+    await platy.project("demo");
     await browser.setViewport({ width: 1280, height: 800 });
     await browser.addInitScript(() => {
       const send = WebSocket.prototype.send;
@@ -65,7 +65,7 @@ test(
       };
     });
 
-    await aide.open("/");
+    await platy.open("/");
     await browser
       .locator('[data-slot="combobox-trigger"][aria-label^="Branch:"]:visible')
       .first()

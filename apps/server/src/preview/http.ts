@@ -1,5 +1,5 @@
-import { AuthPreviewOperateScope } from "@aide/contracts/auth";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
+import { AuthPreviewOperateScope } from "@platy/contracts/auth";
+import { EnvironmentHttpApi } from "@platy/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 

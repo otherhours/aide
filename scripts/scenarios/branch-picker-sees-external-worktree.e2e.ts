@@ -3,13 +3,13 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 test(
-  "Reopening the branch picker shows a worktree created outside aide",
+  "Reopening the branch picker shows a worktree created outside platy",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
     await git("branch", "feature");
     await browser.setViewport({ width: 1280, height: 800 });
@@ -46,7 +46,7 @@ test(
       };
     });
 
-    await aide.open("/");
+    await platy.open("/");
     const branchPicker = browser
       .locator('[data-slot="combobox-trigger"][aria-label^="Branch:"]:visible')
       .first();

@@ -5,17 +5,17 @@ import * as NodeFSP from "node:fs/promises";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import { it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { PreviewTabId } from "@aide/contracts/preview";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { PreviewTabId } from "@platy/contracts/preview";
 import type {
   PreviewAutomationResizeResult,
   PreviewAutomationSnapshot,
   PreviewAutomationSnapshotMetadata,
   PreviewAutomationStatus,
-} from "@aide/contracts/previewAutomation";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/previewAutomation";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -129,9 +129,9 @@ function makeSession(viewport: { width: number; height: number }) {
       if (method === "Page.getFrameTree") return { frameTree: { frame: { id: "main" } } };
       if (method === "Page.createIsolatedWorld") {
         const worldContexts: Record<string, number> = {
-          "aide-preview-viewport": 9,
-          "aide-preview-title": 11,
-          "aide-preview": 1,
+          "platy-preview-viewport": 9,
+          "platy-preview-title": 11,
+          "platy-preview": 1,
         };
         return {
           executionContextId: worldContexts[(input as { worldName: string }).worldName] ?? 7,
@@ -496,7 +496,7 @@ const dependencies = Layer.mergeAll(
   PreviewAgentActivity.layer,
   fakeContextsLayer,
 ).pipe(
-  Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "aide-server-browser-" })),
+  Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "platy-server-browser-" })),
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );
 const layer = ServerBrowser.layer.pipe(Layer.provideMerge(dependencies));
@@ -923,7 +923,7 @@ it.effect(
           input: {},
         });
 
-        expect(headlessTab.profileWarning).toContain("no aide window");
+        expect(headlessTab.profileWarning).toContain("no platy window");
         expect(desktopTab.profileWarning).toBeUndefined();
 
         const events = yield* (yield* Manager.PreviewManager).subscribeEvents;
@@ -936,7 +936,7 @@ it.effect(
           operation: "status",
           input: {},
         });
-        expect(popup.profileWarning).toContain("no aide window");
+        expect(popup.profileWarning).toContain("no platy window");
       }),
     ).pipe(Effect.provide(layer)),
 );
@@ -1097,7 +1097,7 @@ it.effect("saves a large recording as a binary download and removes its staged f
       let stagedPath: string | undefined;
       const download = Promise.withResolvers<{ saveAs: (path: string) => Promise<void> }>();
       const sandbox = NodeVM.createContext({
-        __aideRecorder: {
+        __platyRecorder: {
           frame: async () => true,
           stop: async () => ({ mimeType: "video/webm", count: 1, bytes }),
           chunk: async () => {

@@ -1,17 +1,11 @@
-import {
-  EnvironmentId,
-  EventId,
-  MessageId,
-  RunId,
-  TurnItemId,
-} from "@aide/contracts/baseSchemas";
+import { EnvironmentId, EventId, MessageId, RunId, TurnItemId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ConversationMessage,
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadStreamItem,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import type { PeerLinkClientPairingResult } from "@aide/contracts/peerLink";
+} from "@platy/contracts/orchestrationV2";
+import type { PeerLinkClientPairingResult } from "@platy/contracts/peerLink";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

@@ -1,23 +1,23 @@
 /// <reference lib="dom" />
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, ThreadId } from "@platy/contracts/baseSchemas";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Undo returns an older pin to its place in the sidebar",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
     const startThread = (title: string) => {
       const input = { project, title, messages: ["Start"] };
-      return aide.thread({ ...input, model: "default" }).catch((error: unknown) => {
+      return platy.thread({ ...input, model: "default" }).catch((error: unknown) => {
         if (!String(error).includes("Model default is not advertised by provider devReplay.")) {
           throw error;
         }
-        return aide.thread(input);
+        return platy.thread(input);
       });
     };
     const older = await startThread("Older pin");
@@ -25,7 +25,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl ?? "");
         // Older versions saved pins without a manual order key.
         yield* client["orchestration.dispatchCommand"]({
           type: "thread.pin",
@@ -41,7 +41,7 @@ test(
       }).pipe(Effect.scoped),
     );
 
-    await aide.open(arranged);
+    await platy.open(arranged);
     const olderRow = browser.locator(`li[data-thread-item$=":${older.threadId}"]`);
     const unpin = olderRow.getByRole("button", "Unpin thread", { exact: true });
     await unpin.tap();
@@ -49,7 +49,7 @@ test(
     await screen.getByRole("button", /undo/i).tap();
     await unpin.waitFor();
     // Reload so the order comes from the server, not the optimistic restore.
-    await aide.open(arranged);
+    await platy.open(arranged);
     await unpin.waitFor();
 
     await app.screenshot("pinned-order-after-undo");

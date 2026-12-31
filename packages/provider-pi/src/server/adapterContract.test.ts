@@ -1,5 +1,5 @@
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as AdapterContract from "@aide/provider-testing/adapterContract";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as AdapterContract from "@platy/provider-testing/adapterContract";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 

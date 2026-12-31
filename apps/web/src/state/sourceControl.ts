@@ -1,4 +1,4 @@
-import { createSourceControlEnvironmentAtoms } from "@aide/client-runtime/state/source-control";
+import { createSourceControlEnvironmentAtoms } from "@platy/client-runtime/state/source-control";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

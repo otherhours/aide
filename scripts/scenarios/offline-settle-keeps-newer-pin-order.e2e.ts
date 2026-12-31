@@ -1,22 +1,27 @@
 /// <reference lib="dom" />
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, ThreadId } from "@platy/contracts/baseSchemas";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "An offline settle leaves a newer pin reorder in place",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const moved = await aide.thread({ project, title: "First pinned thread", messages: ["Start"] });
-    const other = await aide.thread({ project, title: "Second pinned thread", messages: ["Start"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const moved = await platy.thread({ project, title: "First pinned thread", messages: ["Start"] });
+    const other = await platy.thread({
+      project,
+      title: "Second pinned thread",
+      messages: ["Start"],
+    });
 
     const withClient = <A, E>(
       use: (client: Effect.Success<ReturnType<typeof rpcClient>>) => Effect.Effect<A, E>,
-    ) => runPromise(rpcClient(AIDE_HOME, app.baseUrl ?? "").pipe(Effect.flatMap(use), Effect.scoped));
+    ) =>
+      runPromise(rpcClient(PLATY_HOME, app.baseUrl ?? "").pipe(Effect.flatMap(use), Effect.scoped));
 
     await withClient((client) =>
       Effect.gen(function* () {
@@ -35,7 +40,7 @@ test(
     );
 
     await browser.addInitScript(() => {
-      localStorage.setItem("aide:sidebar:settled-expanded", "true");
+      localStorage.setItem("platy:sidebar:settled-expanded", "true");
       const sockets = new Set<WebSocket>();
       let offline = false;
       Object.defineProperty(navigator, "onLine", { get: () => !offline });
@@ -60,7 +65,7 @@ test(
       });
     });
 
-    await aide.open(other);
+    await platy.open(other);
     const row = browser.locator(`li[data-thread-item$=":${moved.threadId}"]`);
     await row.getByRole("button", "Unpin thread", { exact: true }).waitFor();
     await browser.evaluate(() => {

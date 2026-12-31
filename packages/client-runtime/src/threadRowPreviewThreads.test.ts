@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { expect, it } from "vite-plus/test";
 
 import { previewThreads, seededPreviewRandom } from "./threadRowPreviewThreads.ts";

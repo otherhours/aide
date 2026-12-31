@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { managedCapabilityDenial } from "@platy/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import {
   ChevronRightIcon,
@@ -12,13 +12,13 @@ import {
 } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { useEffect, useEffectEvent, useState } from "react";
-import { AuthRelayWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthRelayWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   connectReachabilityHelpUrl,
   formatConnectReachable,
-} from "@aide/contracts/environmentHttp";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+} from "@platy/contracts/environmentHttp";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
 import {
   connectionRoutes,
   hasSavedBearerRoute,
@@ -27,7 +27,7 @@ import {
   environmentMcpUrl,
   localEnvironmentMcpUrl,
   type ConnectionCatalogEntry,
-} from "@aide/client-runtime/connection";
+} from "@platy/client-runtime/connection";
 import * as Option from "effect/Option";
 import { mSource, msg, T, useGT, useMessages, plural, part } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
@@ -60,12 +60,12 @@ import {
 } from "~/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { useRemoteRelayTurnOn } from "~/cloud/useRemoteRelayTurnOn";
-import { accessSettingTarget, tunnelOffQuestion } from "@aide/client-runtime/access-settings";
+import { accessSettingTarget, tunnelOffQuestion } from "@platy/client-runtime/access-settings";
 import { requestConfirmDialog } from "~/confirmDialog";
 import { useAccessSettingsEnvironment } from "./AccessSettingsSection";
 import { useCloudLinkController } from "~/cloud/useCloudLinkController";
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
-import { remoteRelayMcpUrl } from "@aide/client-runtime/remote-relay-state";
+import { remoteRelayMcpUrl } from "@platy/client-runtime/remote-relay-state";
 import { useManagedTunnelUsage } from "~/cloud/managedRelayState";
 import { useRemoteRelayAccountPage } from "../clerk/RemoteRelayAccountPages";
 import { TunnelLimitAlert, TunnelUsageMeter, TunnelUsageMeterSkeleton } from "../cloud/TunnelUsage";
@@ -150,7 +150,7 @@ function useCopyMcpUrl() {
       toastManager.add({
         type: "success",
         title: gt`MCP URL copied`,
-        description: gt`Add it to an agent, e.g. claude mcp add --transport http aide ${{ url }}`,
+        description: gt`Add it to an agent, e.g. claude mcp add --transport http platy ${{ url }}`,
       });
     },
     onError: (error) => {
@@ -415,7 +415,7 @@ export function SavedBackendListRow({
         <OutdatedServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a aide server inside sentences such as {serverLabel} updated",
+            context: "names a platy server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           fromVersion={lastDescriptor?.serverVersion}
           targetVersion={APP_VERSION}
@@ -427,7 +427,7 @@ export function SavedBackendListRow({
         <ServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a aide server inside sentences such as {serverLabel} updated",
+            context: "names a platy server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           selfUpdate={resolveServerSelfUpdateCapability(environment.serverConfig)}
           installation={environment.serverConfig?.environment.capabilities.serverInstallation}
@@ -754,7 +754,7 @@ function ConfiguredCloudLinkRow({
   });
   // The server rechecks reachability when the tunnel's 30 s readiness poll changes.
   // Poll while mounted, so a failed read does not stop later ones.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- refreshes the cloud link state on open and every 30 s while mounted
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- refreshes the cloud link state on open and every 30 s while mounted
   useEffect(() => {
     refreshOnOpen();
     const interval = window.setInterval(() => refreshLinkState(), 30_000);
@@ -905,12 +905,12 @@ function ConfiguredCloudLinkRow({
       ) : linkRevoked ? (
         <SettingsRow
           title={setting("remote-relay").title}
-          description={gt`This environment was removed from remote relay. Run \`aide connect link\` on the host to link it again.`}
+          description={gt`This environment was removed from remote relay. Run \`platy connect link\` on the host to link it again.`}
         />
       ) : (
         <SettingsRow
           title={setting("remote-relay").title}
-          description={gt`Run \`aide connect link\` on the host, then restart aide there.`}
+          description={gt`Run \`platy connect link\` on the host, then restart platy there.`}
         />
       )}
       {signedOut && showSwitch ? null : isPublishActivityRowVisible() ? (

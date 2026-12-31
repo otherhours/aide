@@ -1,5 +1,5 @@
 import * as Context from "effect/Context";
-import { resolveEntryType } from "@aide/shared/directoryEntries";
+import { resolveEntryType } from "@platy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -15,7 +15,7 @@ export type WslServerTreeResult =
   | { readonly ok: true; readonly root: string }
   | { readonly ok: false; readonly reason: string; readonly fatal: boolean };
 
-const MARKER_FILE_NAME = "aide-wsl-server-tree.json";
+const MARKER_FILE_NAME = "platy-wsl-server-tree.json";
 const COPY_CONCURRENCY = 8;
 
 const Marker = Schema.Struct({ version: Schema.String });
@@ -40,7 +40,7 @@ export class DesktopWslServerTree extends Context.Service<
     readonly ensure: Effect.Effect<WslServerTreeResult>;
     readonly cleanupLegacy: Effect.Effect<void>;
   }
->()("@aide/desktop/wsl/DesktopWslServerTree") {}
+>()("@platy/desktop/wsl/DesktopWslServerTree") {}
 
 const forEachBoundedTree = Effect.fn("DesktopWslServerTree.forEachBoundedTree")(function* <
   Node,

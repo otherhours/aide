@@ -1,7 +1,7 @@
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { Spinner } from "~/components/ui/spinner";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { projectEntryPath, projectPanelPath } from "@aide/client-runtime/project-entry-path";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { projectEntryPath, projectPanelPath } from "@platy/client-runtime/project-entry-path";
 import { ArrowLeftIcon, ChevronRightIcon } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
@@ -19,7 +19,7 @@ import {
 } from "~/components/ui/menu";
 import { useTheme } from "~/hooks/useTheme";
 import { cn } from "~/lib/utils";
-import { isHostPath } from "@aide/shared/path";
+import { isHostPath } from "@platy/shared/path";
 
 import {
   breadcrumbPathOf,
@@ -136,7 +136,9 @@ function BreadcrumbMenuContent(props: {
       <MenuGroup key={props.directoryPath}>
         {entriesQuery.isPending && entriesQuery.data === null ? (
           <MenuItem disabled>
-            <Spinner />
+            <span className="-mx-0.5 shrink-0 opacity-80 max-sm:[&_svg]:size-4.5">
+              <Spinner size="md" tone="muted" />
+            </span>
             <T>Loading folder…</T>
           </MenuItem>
         ) : entriesQuery.error && entriesQuery.data === null ? (

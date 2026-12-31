@@ -1,6 +1,6 @@
 import {
-  AIDE_CODE_DARK_THEME_COLORS,
-  AIDE_CODE_LIGHT_THEME_COLORS,
+  PLATY_CODE_DARK_THEME_COLORS,
+  PLATY_CODE_LIGHT_THEME_COLORS,
   type ThemeAppearance,
   type ThemeColors,
 } from "./themePalettes.ts";
@@ -24,7 +24,6 @@ import {
   base as baseCss,
   bootstrap,
   escape,
-  nativeOpenImage,
   selection,
   filePreviewScroll,
 } from "./htmlRender/assets.generated.ts";
@@ -298,12 +297,12 @@ export const HTML_RENDER_THEME_GUIDE = [
 export const HTML_RENDER_LAYOUT_GUIDE = [
   `Frame width is reply width (${HTML_RENDER_COLUMN_WIDTH}px desktop, ~360px phones), on the thread background.`,
   "Leave html, body, and the outer element with no background color, no outer card, border, banner title, or side padding. This wins over any rule that sets a page background.",
-  "aide adds an overridable 8px html gutter for selection rings and shadows. Use fluid widths; wrap wide tables in overflow-x:auto divs.",
+  "platy adds an overridable 8px html gutter for selection rings and shadows. Use fluid widths; wrap wide tables in overflow-x:auto divs.",
   "A box that needs its own background gets 16px padding and var(--radius) corners. Give charts fixed pixel heights.",
   "Let content set height; vh or height:100% on html/body is rejected or loops.",
 ].join(" ");
 
-export const HTML_RENDER_FULLSCREEN_PARAM = "aide-fullscreen";
+export const HTML_RENDER_FULLSCREEN_PARAM = "platy-fullscreen";
 
 // Served with the fullscreen document so previously published pages get the bridge too.
 export const HTML_RENDER_ESCAPE_SCRIPT = `<script>${escape}</script>`;
@@ -549,12 +548,6 @@ function rootRule(theme: HtmlRenderTheme): string {
   return `:root{color-scheme:${theme.appearance};${declarations}}`;
 }
 
-/**
- * A native WebView loads the render as its top page, where the bootstrap's frame bridge stays off.
- * Inject this there and read its messages with `readHtmlRenderImageRequest`.
- */
-export const HTML_RENDER_NATIVE_OPEN_IMAGE_SCRIPT = `${nativeOpenImage}true;`;
-
 // The tag patterns below stop at the next `<` outside a quoted value, so matching stays linear in
 // the length of the document.
 function hasViewportMeta(markup: string): boolean {
@@ -573,15 +566,15 @@ function hasViewportMeta(markup: string): boolean {
 }
 
 function bootstrapMarkup(markup: string): string {
-  const dark = htmlRenderTheme(AIDE_CODE_DARK_THEME_COLORS, "dark");
-  const light = htmlRenderTheme(AIDE_CODE_LIGHT_THEME_COLORS, "light");
+  const dark = htmlRenderTheme(PLATY_CODE_DARK_THEME_COLORS, "dark");
+  const light = htmlRenderTheme(PLATY_CODE_LIGHT_THEME_COLORS, "light");
   const defaultCss = `${rootRule(dark)}@media (prefers-color-scheme: light){${rootRule(light)}}`;
   return [
     /<meta\s[^<>]*charset/i.test(markup.slice(0, 4096)) ? "" : '<meta charset="utf-8">',
     hasViewportMeta(markup)
       ? ""
       : '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    `<style id="aide-theme">${defaultCss}</style>`,
+    `<style id="platy-theme">${defaultCss}</style>`,
     `<style>${baseCss}</style>`,
     `<script>${bootstrap}</script>`,
   ].join("");
@@ -675,9 +668,8 @@ export function filePreviewRestoreScrollMessage(scroll: FilePreviewScroll) {
   } as const;
 }
 
-export const HTML_RENDER_SELECTION_PARAM = "aide-selection";
+export const HTML_RENDER_SELECTION_PARAM = "platy-selection";
 export const HTML_RENDER_SELECTION_SCRIPT = `<script>${selection}</script>`;
-export const HTML_RENDER_NATIVE_SELECTION_SCRIPT = `${selection}true;`;
 
 export function readHtmlRenderSelection(data: unknown) {
   if (typeof data !== "object" || data === null) return undefined;

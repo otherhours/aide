@@ -7,7 +7,7 @@ import {
   SNAP_SHOT_ACCESSIBILITY_MAX_NODES,
   SNAP_SHOT_ACCESSIBILITY_MAX_SERIALIZED_CHARS,
   type SnapShotAccessibilityNode,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import {
   isModifierPairShortcut,
   snapShotModifierPairLabel,
@@ -15,7 +15,7 @@ import {
   type SnapShotKeyChord,
   type SnapShotModifier,
   type SnapShotShortcut,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 
 interface AccessibilityTreeNode {
   readonly name?: string;

@@ -9,11 +9,11 @@ import {
   issueTrackerKey,
   createIssuePageRereader,
   type HeldIssuePage,
-} from "@aide/client-runtime/issue-list";
-import { issueTrackerDetailText } from "@aide/client-runtime/state/issue-trackers";
-import { issueEntryKey } from "@aide/client-runtime/state/issues";
-import { leftOutEnvironmentIds } from "@aide/client-runtime/state/workspace";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/issue-list";
+import { issueTrackerDetailText } from "@platy/client-runtime/state/issue-trackers";
+import { issueEntryKey } from "@platy/client-runtime/state/issues";
+import { leftOutEnvironmentIds } from "@platy/client-runtime/state/workspace";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import type {
   IssueInvolvement,
   IssueListCursors,
@@ -22,7 +22,7 @@ import type {
   IssueListState,
   IssueTrackerKind,
   IssueTrackerSummary,
-} from "@aide/contracts/issue";
+} from "@platy/contracts/issue";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import {
   ArrowDownUpIcon,
@@ -116,7 +116,7 @@ import {
   type RightPanelSurface,
 } from "~/rightPanelStore";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
 import { useProjects } from "~/state/entities";
 import { useEnvironments, useIssuesSupported } from "~/state/environments";
 import { issueEnvironment, useIssueList } from "~/state/issues";
@@ -301,7 +301,7 @@ export function IssuesPage() {
   const activeList = useRef<{ keys: typeof keys; readAnswers: typeof list.readAnswers } | null>(
     null,
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Read the mounted targets and their latest answers when a continuation settles.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Read the mounted targets and their latest answers when a continuation settles.
   useLayoutEffect(() => {
     activeList.current = { keys, readAnswers: list.readAnswers };
     return () => {
@@ -320,7 +320,7 @@ export function IssuesPage() {
     };
   };
   const [rereadPages] = useState(createIssuePageRereader);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- A refreshed first page reads the pages "Load more" had reached again from the server, so they show what changed.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- A refreshed first page reads the pages "Load more" had reached again from the server, so they show what changed.
   useEffect(() => {
     rereadPages(held, readPage, (environmentId, next) =>
       setPages((current) => new Map(current).set(environmentId, next)),
@@ -519,7 +519,7 @@ export function IssuesPage() {
 
   // A link into the page names an issue before any row was pressed.
   const urlNamedIssueRef = useRef(false);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- mirrors the URL-linked issue into the right panel store, hiding it when history clears the selection
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- mirrors the URL-linked issue into the right panel store, hiding it when history clears the selection
   useEffect(() => {
     const wasNamed = urlNamedIssueRef.current;
     urlNamedIssueRef.current = false;
@@ -607,7 +607,7 @@ export function IssuesPage() {
     } else toggleRightPanel();
   });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to the document right panel shortcut
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- subscribes to the document right panel shortcut
   useEffect(() => {
     document.addEventListener("keydown", onRightPanelKeyDown);
     return () => document.removeEventListener("keydown", onRightPanelKeyDown);
@@ -622,7 +622,7 @@ export function IssuesPage() {
     <PullRequestsUnavailableState
       icon={<IssueGlyph.issue />}
       title={gt`Issues unavailable`}
-      error={gt`Update this environment's aide server to browse issues.`}
+      error={gt`Update this environment's platy server to browse issues.`}
     />
   ) : noneAnswered && list.awaitingFirstAnswer ? (
     <PullRequestListGhost ariaLabel={gt`Loading issues`} />
@@ -911,7 +911,7 @@ export function IssuesPage() {
             open={rightPanelState.isOpen}
             keybindings={keybindings}
             getShortcutContext={getShortcutContext}
-            widthStorageKey="aide:issue-panel-width"
+            widthStorageKey="platy:issue-panel-width"
             defaultWidth={typeof window === "undefined" ? 640 : Math.floor(window.innerWidth / 2)}
             surfaces={presence.value?.surfaces ?? []}
             environmentId={panelEnvironmentId}

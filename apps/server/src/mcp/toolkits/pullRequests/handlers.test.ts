@@ -1,15 +1,9 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import {
-  EnvironmentId,
-  GitRefName,
-  ProjectId,
-  RunId,
-  ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import type { OrchestrationV2ServerCommand as OrchestrationCommand } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
+import { EnvironmentId, GitRefName, ProjectId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
+import type { OrchestrationV2ServerCommand as OrchestrationCommand } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
 import {
   PullRequestOperationError,
   type PullRequestActionInput,
@@ -21,12 +15,12 @@ import {
   type PullRequestSubmitReviewInput,
   type PullRequestSummary,
   type PullRequestThreadComment,
-} from "@aide/contracts/pullRequest";
-import type { PullRequestReviewGuideResult } from "@aide/contracts/pullRequestReviewGuide";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/pullRequest";
+import type { PullRequestReviewGuideResult } from "@platy/contracts/pullRequestReviewGuide";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import { describe, expect, it } from "@effect/vitest";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
 import * as Effect from "effect/Effect";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as FileSystem from "effect/FileSystem";
@@ -84,16 +78,16 @@ const invocation = (
 
 function makeProject(
   repositoryIdentity: OrchestrationProjectShell["repositoryIdentity"] = {
-    canonicalKey: "github.com/otherhours/aide",
+    canonicalKey: "github.com/otherhours/platy",
     locator: {
       source: "git-remote",
       remoteName: "origin",
-      remoteUrl: "git@github.com:otherhours/aide.git",
+      remoteUrl: "git@github.com:otherhours/platy.git",
     },
     provider: SourceControlProviderKind.make("github"),
-    displayName: "otherhours/aide",
-    owner: "AideTools",
-    name: "AideCode",
+    displayName: "otherhours/platy",
+    owner: "PlatyTools",
+    name: "PlatyCode",
   },
 ): OrchestrationProjectShell {
   return {
@@ -138,9 +132,9 @@ function makeLink(
   const { headBranch, baseBranch, ...rest } = overrides;
   return {
     host: "github.com",
-    repository: "otherhours/aide",
+    repository: "otherhours/platy",
     number,
-    url: `https://github.com/otherhours/aide/pull/${number}`,
+    url: `https://github.com/otherhours/platy/pull/${number}`,
     source: "manual",
     linkedAt: "2026-08-10T00:00:00.000Z",
     snapshot:
@@ -175,7 +169,7 @@ const NO_GUIDE: PullRequestReviewGuideResult = { guide: null, run: null, current
 const layerBaseSupport = WorkspaceFolders.layer.pipe(
   Layer.provideMerge(
     McpToolkitSupport.makeMcpTestBaseLayer({
-      prefix: "aide-mcp-prs-",
+      prefix: "platy-mcp-prs-",
       name: "mcp-pull-requests",
       environmentDescriptor: {
         environmentId: EnvironmentId.make("environment-1"),
@@ -383,13 +377,13 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
           .call("pull_request_read", {}, ["pull-requests"], false)
           .pipe(Effect.flip);
         expect(direct.message).toBe(
-          "This tool requires a aide thread: this MCP client is not running inside one.",
+          "This tool requires a platy thread: this MCP client is not running inside one.",
         );
         const threaded = yield* harness
           .call("list_thread_pull_requests", {}, ["pull-requests"], false)
           .pipe(Effect.flip);
         expect(threaded.message).toBe(
-          "Pass threadId: this MCP client is not running inside a aide thread.",
+          "Pass threadId: this MCP client is not running inside a platy thread.",
         );
       }),
     );
@@ -398,13 +392,13 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
       Effect.gen(function* () {
         const harness = yield* makeHarness();
         const result = yield* harness.call("link_pull_request", {
-          url: "https://github.com/otherhours/aide/pull/123/files",
+          url: "https://github.com/otherhours/platy/pull/123/files",
         });
         expect(result).toEqual({
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 123,
-          url: "https://github.com/otherhours/aide/pull/123/files",
+          url: "https://github.com/otherhours/platy/pull/123/files",
           alreadyLinked: false,
         });
         expect(yield* Ref.get(harness.commands)).toMatchObject([
@@ -412,7 +406,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
             type: "thread.pull-request.link",
             threadId: THREAD_ID,
             host: "github.com",
-            repository: "otherhours/aide",
+            repository: "otherhours/platy",
             number: 123,
             source: "agent",
           },
@@ -454,14 +448,14 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
       Effect.gen(function* () {
         const harness = yield* makeHarness();
         const result = yield* harness.call("link_pull_request", {
-          url: "https://github.com/otherhours/aide/pull/123",
+          url: "https://github.com/otherhours/platy/pull/123",
           host: "vcs.example.com",
           repository: "team/project",
           number: 456,
         });
         expect(result).toMatchObject({
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 123,
         });
       }),
@@ -576,7 +570,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
             command.type === "thread.pull-request.link" ? "already linked" : null,
         });
         const result = yield* harness.call("link_pull_request", {
-          url: "https://github.com/otherhours/aide/pull/123",
+          url: "https://github.com/otherhours/platy/pull/123",
         });
         expect(result.alreadyLinked).toBe(true);
         // regression: #58810 a settled thread's link kept the state it had at settle time
@@ -594,18 +588,18 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
               : null,
         });
         const linked = yield* harness.call("unlink_pull_request", {
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 5,
         });
         expect(linked).toEqual({
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 5,
           wasLinked: true,
           next: expect.stringContaining("settleThread:false"),
         });
         const missing = yield* harness.call("unlink_pull_request", {
-          url: "https://github.com/otherhours/aide/pull/9",
+          url: "https://github.com/otherhours/platy/pull/9",
         });
         expect(missing.wasLinked).toBe(false);
         expect(yield* Ref.get(harness.commands)).toMatchObject([
@@ -619,7 +613,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         const harness = yield* makeHarness({ thread: makeThread([makeLink(5)]) });
         expect(yield* harness.call("unlink_pull_request", { number: 5 })).toEqual({
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 5,
           wasLinked: true,
           next: expect.stringContaining("settleThread:false"),
@@ -666,13 +660,13 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         const harness = yield* makeHarness({
           thread: makeThread([makeLink(1), { ...makeLink(2), source: "stack-dismissed" }]),
         });
-        const url = (number: number) => `https://github.com/otherhours/aide/pull/${number}`;
+        const url = (number: number) => `https://github.com/otherhours/platy/pull/${number}`;
         const result = yield* harness.call("link_pull_requests", {
           urls: [url(1), url(2), url(3), url(3), "https://example.com/not-a-pr"],
         });
         expect(result).toEqual({
-          linked: [{ host: "github.com", repository: "otherhours/aide", numbers: [2, 3] }],
-          alreadyLinked: [{ host: "github.com", repository: "otherhours/aide", numbers: [1] }],
+          linked: [{ host: "github.com", repository: "otherhours/platy", numbers: [2, 3] }],
+          alreadyLinked: [{ host: "github.com", repository: "otherhours/platy", numbers: [1] }],
           linkedCount: 3,
           invalidUrls: ["https://example.com/not-a-pr"],
         });
@@ -704,8 +698,8 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         });
         expect(result).toEqual({
           unlinked: [
-            { host: "github.com", repository: "otherhours/aide", state: "merged", numbers: [1] },
-            { host: "github.com", repository: "otherhours/aide", state: "closed", numbers: [3] },
+            { host: "github.com", repository: "otherhours/platy", state: "merged", numbers: [1] },
+            { host: "github.com", repository: "otherhours/platy", state: "closed", numbers: [3] },
           ],
           unlinkedCount: 2,
           remaining: 2,
@@ -732,9 +726,9 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         expect(result.pullRequests.map((entry) => entry.number)).toEqual([1, 2, 3, 10]);
         expect(result.pullRequests[2]).toEqual({
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 3,
-          url: "https://github.com/otherhours/aide/pull/3",
+          url: "https://github.com/otherhours/platy/pull/3",
           source: "agent",
           watching: false,
           state: "open",
@@ -803,7 +797,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
           const result = yield* harness.call("write_pull_request_guides", {
             pullRequests: [
               { url: "https://github.com/acme/web/pull/7" },
-              { repository: "otherhours/aide", number: 12 },
+              { repository: "otherhours/platy", number: 12 },
               { url: "https://github.com/someone/else/pull/1" },
               { url: "https://github.com/someone/web/pull/3" },
             ],
@@ -812,7 +806,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
             result.guides.map((guide) => [guide.repository, guide.number, guide.outcome]),
           ).toEqual([
             ["acme/web", 7, "started"],
-            ["otherhours/aide", 12, "started"],
+            ["otherhours/platy", 12, "started"],
             ["someone/else", 1, "failed"],
             ["someone/web", 3, "started"],
           ]);
@@ -834,9 +828,9 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
       worktreePath: "/workspace/worktree",
       branchPullRequest: {
         projectId: PROJECT_ID,
-        repository: "otherhours/aide",
+        repository: "otherhours/platy",
         number: 42,
-        url: "https://github.com/otherhours/aide/pull/42",
+        url: "https://github.com/otherhours/platy/pull/42",
       },
     };
     const makeSummary = (
@@ -844,10 +838,10 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
     ): PullRequestSummary => ({
       provider: SourceControlProviderKind.make("github"),
       projectId: PROJECT_ID,
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number: 42,
       title: "Add tools",
-      url: "https://github.com/otherhours/aide/pull/42",
+      url: "https://github.com/otherhours/platy/pull/42",
       headBranch: GitRefName.make("tools"),
       baseBranch: GitRefName.make("main"),
       updatedAt: "2026-08-02T00:00:00.000Z",
@@ -881,11 +875,11 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
       projectId: PROJECT_ID,
       projectTitle: "Project",
       workspaceRoot: "/workspace/project",
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number: 42,
       title: "Add tools",
       body: "Adds tools.",
-      url: "https://github.com/otherhours/aide/pull/42",
+      url: "https://github.com/otherhours/platy/pull/42",
       state: "open",
       isDraft: false,
       visibility: "private",
@@ -1026,7 +1020,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         expect(asked[1]).toEqual({
           projectId: PROJECT_ID,
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 42,
           allowStale: false,
         });
@@ -1165,9 +1159,9 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         const asked: Array<PullRequestRef> = [];
         const linked = {
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 55282,
-          url: "https://github.com/otherhours/aide/pull/55282",
+          url: "https://github.com/otherhours/platy/pull/55282",
           source: "agent" as const,
           linkedAt: "2026-12-13T00:00:00Z",
           snapshot: null,
@@ -1192,24 +1186,24 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
           },
         });
         const byRepoAndNumber = yield* harness.call("pull_request_read", {
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 55282,
         });
         expect(byRepoAndNumber).toMatchObject({
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 55282,
           url: linked.url,
         });
         const byNumberOnly = yield* harness.call("pull_request_read", { number: 55282 });
         expect(byNumberOnly).toMatchObject({
           host: "github.com",
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 55282,
         });
         expect(asked).toMatchObject([
-          { host: "github.com", repository: "otherhours/aide", number: 55282 },
-          { host: "github.com", repository: "otherhours/aide", number: 55282 },
+          { host: "github.com", repository: "otherhours/platy", number: 55282 },
+          { host: "github.com", repository: "otherhours/platy", number: 55282 },
         ]);
 
         // A recognised project host wins over a link to the same repository and number elsewhere.
@@ -1219,8 +1213,8 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
             {
               ...linked,
               host: "gitlab.com",
-              repository: "otherhours/aide",
-              url: "https://gitlab.com/otherhours/aide/-/merge_requests/55282",
+              repository: "otherhours/platy",
+              url: "https://gitlab.com/otherhours/platy/-/merge_requests/55282",
             },
           ]),
           pullRequests: {
@@ -1230,7 +1224,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         });
         yield* onGitHub.call("pull_request_read", { number: 55282 });
         expect(projectAsked).toMatchObject([
-          { host: "github.com", repository: "otherhours/aide", number: 55282 },
+          { host: "github.com", repository: "otherhours/platy", number: 55282 },
         ]);
       }),
     );
@@ -1281,7 +1275,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
                   entries: [],
                   errors: [],
                   truncated: input.cursors === undefined,
-                  nextCursors: input.cursors === undefined ? { "otherhours/aide": "page-2" } : {},
+                  nextCursors: input.cursors === undefined ? { "otherhours/platy": "page-2" } : {},
                 }),
               ),
           },
@@ -1309,7 +1303,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         yield* harness.call("pull_request_list", { cursor: page.nextCursor! });
         expect(listed.map((input) => input.cursors)).toEqual([
           undefined,
-          { "otherhours/aide": "page-2" },
+          { "otherhours/platy": "page-2" },
         ]);
         const invalid = yield* harness
           .call("pull_request_read", { cursor: "not-a-cursor" })
@@ -1379,7 +1373,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
       Effect.gen(function* () {
         const harness = yield* makeHarness({ thread: branchThread });
         expect(yield* harness.call("read_pull_request_guide", {})).toMatchObject({
-          repository: "otherhours/aide",
+          repository: "otherhours/platy",
           number: 42,
         });
 
@@ -1642,7 +1636,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
               ).pipe(
                 Effect.as({
                   status: "created" as const,
-                  url: "https://github.com/otherhours/aide/pull/43",
+                  url: "https://github.com/otherhours/platy/pull/43",
                   number: 43,
                   baseBranch: "main",
                   headBranch: "tools",
@@ -1682,7 +1676,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
               Effect.sync(() => opened.push(input.cwd)).pipe(
                 Effect.as({
                   status: "created" as const,
-                  url: "https://github.com/otherhours/aide/pull/43",
+                  url: "https://github.com/otherhours/platy/pull/43",
                   number: 43,
                   baseBranch: "main",
                   headBranch: "tools",
@@ -1699,7 +1693,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
     it.effect("opens a PR from a project folder that is a repository without a remote", () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-pr-root-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-pr-root-" });
         yield* fs.makeDirectory(`${root}/.git`);
         const opened: Array<string> = [];
         const harness = yield* makeHarness({
@@ -1713,7 +1707,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
               Effect.sync(() => opened.push(input.cwd)).pipe(
                 Effect.as({
                   status: "created" as const,
-                  url: "https://github.com/otherhours/aide/pull/43",
+                  url: "https://github.com/otherhours/platy/pull/43",
                   number: 43,
                   baseBranch: "main",
                   headBranch: "tools",
@@ -1749,7 +1743,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
     describe("pull_request_create and the repository's push hooks", () => {
       const opened = (title: string) => ({
         status: "created" as const,
-        url: "https://github.com/otherhours/aide/pull/43",
+        url: "https://github.com/otherhours/platy/pull/43",
         number: 43,
         baseBranch: "main",
         headBranch: "tools",
@@ -1990,7 +1984,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
 
       describe("in a thread whose adapter shows the request to the person", () => {
         const UNCONFIRMED =
-          "aide has no approval from the person for this repository's push hooks. Nothing was pushed and no PR was opened. Call again to ask.";
+          "platy has no approval from the person for this repository's push hooks. Nothing was pushed and no PR was opened. Call again to ask.";
         const QUESTION =
           "Push tools and run this repository's hook file .husky/pre-push (contents digest-1)?";
         /** The thread's requests, kept for an adapter that passes on what the person answered. */
@@ -2214,18 +2208,18 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
             "0\t0\trun (mode 100644 => 100755)",
             "0\t0\told => new",
             "-\t-\tlogo (binary)",
-            "12\aide\told.csv => new.csv (not in the patch)",
+            "12\t3\told.csv => new.csv (not in the patch)",
             "7\t5\thuge.json (not in the patch)",
           ].join("\n"),
           truncated: true,
         });
         expect(first.patch).toBeUndefined();
-        expect(first.patchFile).toMatch(/otherhours-aide-42-abc123\.patch$/);
+        expect(first.patchFile).toMatch(/otherhours-platy-42-abc123\.patch$/);
         expect(yield* fs.readFileString(first.patchFile!)).toBe(firstPatch);
         expect((yield* fs.stat(first.patchFile!)).mode & 0o777).toBe(0o600);
         const second = (yield* harness.call("pull_request_read", { cursor: first.nextCursor! }))
           .diff!;
-        expect(second.patchFile).toMatch(/otherhours-aide-42-abc123-from-2\.patch$/);
+        expect(second.patchFile).toMatch(/otherhours-platy-42-abc123-from-2\.patch$/);
         const third = (yield* harness.call("pull_request_read", { cursor: second.nextCursor! }))
           .diff!;
         expect(third.files).toBe("?\t?\tunknown (not in the patch)");

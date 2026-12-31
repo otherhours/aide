@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import type * as Schema from "effect/Schema";
 
 export type ProviderSettingsSchema = {

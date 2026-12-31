@@ -1,5 +1,5 @@
-import { DesktopThemeSchema, type DesktopTheme } from "@aide/contracts/ipc";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { DesktopThemeSchema, type DesktopTheme } from "@platy/contracts/ipc";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -29,7 +29,7 @@ export class ElectronTheme extends Context.Service<
     readonly setSource: (theme: DesktopTheme) => Effect.Effect<void, ElectronThemeSetSourceError>;
     readonly onUpdated: (listener: () => void) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@aide/desktop/electron/ElectronTheme") {}
+>()("@platy/desktop/electron/ElectronTheme") {}
 
 type WatchSystemColorScheme = (onChange: (scheme: LinuxColorScheme) => void) => {
   readonly stop: () => void;

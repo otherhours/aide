@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolvePullRequestDetailChecks } from "@aide/client-runtime/pull-request-checks";
-import { pullRequestPendingEditsFor } from "@aide/client-runtime/state/pull-requests";
-import { AuthSourceControlWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { resolvePullRequestDetailChecks } from "@platy/client-runtime/pull-request-checks";
+import { pullRequestPendingEditsFor } from "@platy/client-runtime/state/pull-requests";
+import { AuthSourceControlWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import type {
   PullRequestActivity,
   PullRequestListEntry,
   PullRequestRef,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import { useState } from "react";
 
 import { usePullRequestChecksRefresh } from "~/hooks/usePullRequestChecksRefresh";

@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { DesktopUpdateState } from "@aide/contracts/ipc";
+import type { DesktopUpdateState } from "@platy/contracts/ipc";
 
 import {
   MAX_REMOTE_UPDATE_DOWNLOADS,

@@ -1,12 +1,12 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's symlink has no type argument, and Windows needs a junction to link without elevation.
 import * as NodeFSP from "node:fs/promises";
 
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { AntigravityAuthMethod } from "@aide/contracts/settings";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@aide/shared/nodeRuntime";
-import { fromJsonStringPretty, fromLenientJson } from "@aide/shared/schemaJson";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { AntigravityAuthMethod } from "@platy/contracts/settings";
+import { writeFileStringAtomically } from "@platy/shared/atomicWrite";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@platy/shared/nodeRuntime";
+import { fromJsonStringPretty, fromLenientJson } from "@platy/shared/schemaJson";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
@@ -20,8 +20,8 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as AcpErrors from "effect-acp/errors";
 
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
+import { collectUint8StreamText } from "@platy/provider-core/server/collectStreamText";
+import type * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
 import {
   antigravityUserSkillDirectories,
   resolveAntigravityUserHome,
@@ -29,7 +29,7 @@ import {
 
 export const ANTIGRAVITY_AUTH_STDOUT_PREFIX =
   "Open the following link to authenticate the ACP server: ";
-export const ANTIGRAVITY_AUTH_BROWSER_MARKER = "__AIDE_ANTIGRAVITY_AUTH_URL__";
+export const ANTIGRAVITY_AUTH_BROWSER_MARKER = "__PLATY_ANTIGRAVITY_AUTH_URL__";
 export const ANTIGRAVITY_SIGN_IN_REQUIRED_MESSAGE =
   "Sign in to Antigravity in Settings before you continue.";
 
@@ -53,7 +53,7 @@ const browserHelperSource =
   `process.stderr.on("error",()=>process.exit(0)).write(` +
   `"${ANTIGRAVITY_AUTH_BROWSER_MARKER}"+JSON.stringify(process.argv[1])+"\\n",` +
   `()=>process.exit(0))`;
-const browserPreflightUrl = "https://example.invalid/aide-antigravity-browser-preflight";
+const browserPreflightUrl = "https://example.invalid/platy-antigravity-browser-preflight";
 
 const removedEnvironmentKeys = new Set([
   "GEMINI_API_KEY",
@@ -137,7 +137,7 @@ export function antigravityAuthConfigIssue(auth: AntigravityAuthConfig): string 
 
 /**
  * `auth.type` names the selected method so a native logout clears only that method's credentials
- * instead of every stored token. Never holds a credential. aide owns `auth` and `gcp`; every other
+ * instead of every stored token. Never holds a credential. platy owns `auth` and `gcp`; every other
  * key belongs to the user.
  */
 function antigravityProfileSettings(
@@ -310,7 +310,7 @@ function antigravityEnvironment(
 
 /**
  * Separates what belongs to one thread, which a process that serves several must not carry. That is
- * every aide variable the thread adds: one left in would also keep each thread from sharing.
+ * every platy variable the thread adds: one left in would also keep each thread from sharing.
  */
 export const splitSessionEnvironment = (
   environment: NodeJS.ProcessEnv,
@@ -319,7 +319,7 @@ export const splitSessionEnvironment = (
   const session: Record<string, string> = {};
   const process: NodeJS.ProcessEnv = {};
   for (const [name, value] of Object.entries(environment)) {
-    if (/^aide(?:CODE)?_/.test(name) && value !== instanceEnvironment[name]) {
+    if (/^PLATY(?:CODE)?_/.test(name) && value !== instanceEnvironment[name]) {
       if (value !== undefined) session[name] = value;
     } else process[name] = value;
   }
@@ -495,7 +495,7 @@ const syncAntigravityUserSkillsConfig = Effect.fn("syncAntigravityUserSkillsConf
           );
       if (current !== undefined && current !== "" && current !== desired) {
         const legacyCopy = yield* fs
-          .readFileString(path.join(input.profileDirectory, ".aide-rule-copies.json"))
+          .readFileString(path.join(input.profileDirectory, ".platy-rule-copies.json"))
           .pipe(
             Effect.map(
               (text) => Option.getOrUndefined(decodeRuleCopies(text))?.["config/skills.json"],
@@ -536,7 +536,7 @@ const syncAntigravityUserSkillsConfig = Effect.fn("syncAntigravityUserSkillsConf
           Effect.gen(function* () {
             const tempPath = yield* fs.makeTempFileScoped({
               directory: path.dirname(profileSkillsJson),
-              prefix: "aide-skills-",
+              prefix: "platy-skills-",
             });
             yield* fs.writeFileString(tempPath, desired);
             yield* fs.rename(tempPath, profileSkillsJson);
@@ -646,7 +646,7 @@ const copyAntigravityUserConfigFiles = Effect.fn("copyAntigravityUserConfigFiles
   }): Effect.fn.Return<void, never, FileSystem.FileSystem | Path.Path> {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const manifestPath = path.join(input.profileDirectory, ".aide-rule-copies.json");
+    const manifestPath = path.join(input.profileDirectory, ".platy-rule-copies.json");
     const readOptional = (file: string) =>
       fs.readFileString(file).pipe(Effect.orElseSucceed((): string | undefined => undefined));
     const manifestText = yield* readOptional(manifestPath);
@@ -744,7 +744,7 @@ export const prepareAntigravityProfile = Effect.fn("prepareAntigravityProfile")(
     helperExecutable.includes("%s")
   ) {
     return yield* authSupportError(
-      "The aide runtime path cannot be used to suppress Antigravity browser launches.",
+      "The platy runtime path cannot be used to suppress Antigravity browser launches.",
     );
   }
 

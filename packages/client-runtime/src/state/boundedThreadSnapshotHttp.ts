@@ -1,5 +1,5 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import { boundedSnapshotProjection } from "@aide/shared/orchestrationV2BoundedSnapshot";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import { boundedSnapshotProjection } from "@platy/shared/orchestrationV2BoundedSnapshot";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

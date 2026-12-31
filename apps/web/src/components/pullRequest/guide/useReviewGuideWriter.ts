@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages, msg } from "gt-react";
 import { useState } from "react";

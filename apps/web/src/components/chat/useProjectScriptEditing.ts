@@ -1,19 +1,19 @@
 import { useMessages, msg } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
-import type { ProjectId, EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { KeybindingCommand } from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
-import type { ServerSettings, UnifiedSettings } from "@aide/contracts/settings";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@platy/contracts/auth";
+import type { ProjectId, EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { KeybindingCommand } from "@platy/contracts/keybindings";
+import type { ProjectScript } from "@platy/contracts/project";
+import type { ServerSettings, UnifiedSettings } from "@platy/contracts/settings";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { resolveProjectScripts } from "@aide/shared/projectScripts";
+} from "@platy/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import { resolveProjectScripts } from "@platy/shared/projectScripts";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useRef } from "react";

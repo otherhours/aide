@@ -5,14 +5,14 @@ import * as Option from "effect/Option";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import { hashTelemetryId } from "@aide/shared/telemetryId";
+import { writeFileStringAtomically } from "@platy/shared/atomicWrite";
+import { hashTelemetryId } from "@platy/shared/telemetryId";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import { CLOUD_LINKED_USER_ID } from "../cloud/config.ts";
 import * as ServerConfig from "../config.ts";
 
 /**
- * Who an install belongs to, from strongest to weakest. `connect` is the aide
+ * Who an install belongs to, from strongest to weakest. `connect` is the platy
  * Connect account. `device` is a client device that connected.
  */
 export const TelemetryOwnerSource = Schema.Literals(["connect", "device"]);

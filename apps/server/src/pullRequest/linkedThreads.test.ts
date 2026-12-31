@@ -1,9 +1,9 @@
-import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
-} from "@aide/contracts/orchestrationV2";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/orchestrationV2";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import { assert, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

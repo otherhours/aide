@@ -1,5 +1,5 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2ProviderCapabilities } from "@aide/contracts/orchestrationV2";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationV2ProviderCapabilities } from "@platy/contracts/orchestrationV2";
 
 export interface ProviderSelectionTransitionInput {
   readonly current: ModelSelection;

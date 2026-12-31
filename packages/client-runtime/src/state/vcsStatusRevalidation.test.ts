@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

@@ -1,8 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import {
-  RelayEnvironmentConnectScope,
-  RelayEnvironmentStatusScope,
-} from "@aide/contracts/relay";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { RelayEnvironmentConnectScope, RelayEnvironmentStatusScope } from "@platy/contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -26,7 +23,7 @@ function layerManagedRelayTest(
   );
   return ManagedRelay.layer({
     relayUrl,
-    clientId: "aide-mobile",
+    clientId: "platy-mobile",
     ...(accessTokenStore ? { accessTokenStore } : {}),
   }).pipe(Layer.provide(layerSigner), Layer.provide(layerHttpClient));
 }
@@ -68,7 +65,7 @@ describe("ManagedRelayClient", () => {
     let persistedTokens: ReadonlyArray<ManagedRelay.ManagedRelayAccessTokenCacheEntry> = [
       {
         accountId: "user-1",
-        clientId: "aide-mobile",
+        clientId: "platy-mobile",
         relayUrl: "https://relay.example.test",
         thumbprint: "client-thumbprint",
         scopes: [RelayEnvironmentStatusScope],
@@ -234,7 +231,7 @@ describe("ManagedRelayClient", () => {
     let persistedTokens: ReadonlyArray<ManagedRelay.ManagedRelayAccessTokenCacheEntry> = [
       {
         accountId: "user-1",
-        clientId: "aide-mobile",
+        clientId: "platy-mobile",
         relayUrl: "https://relay.example.test",
         thumbprint: "client-thumbprint",
         scopes: [RelayEnvironmentStatusScope],

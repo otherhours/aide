@@ -1,9 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SecretReference } from "@aide/contracts/secretReference";
-import {
-  isSecretReference,
-  type SettingsSecretValue,
-} from "@aide/contracts/settingsSecretValue";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SecretReference } from "@platy/contracts/secretReference";
+import { isSecretReference, type SettingsSecretValue } from "@platy/contracts/settingsSecretValue";
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 import { useState } from "react";
@@ -13,7 +10,7 @@ import {
   readHostCredentialSettings,
   type SourceControlDefinition,
   type SourceControlHostCredentials,
-} from "@aide/client-runtime/source-control-clients";
+} from "@platy/client-runtime/source-control-clients";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { Button, InlineButton } from "../ui/button";

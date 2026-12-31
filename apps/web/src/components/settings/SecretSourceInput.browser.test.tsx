@@ -1,5 +1,5 @@
-import { SecretProviderId } from "@aide/contracts/secretReference";
-import { SecretProviderKind } from "@aide/contracts/settings";
+import { SecretProviderId } from "@platy/contracts/secretReference";
+import { SecretProviderKind } from "@platy/contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

@@ -1,13 +1,13 @@
-import type { McpServerProjectOverride } from "@aide/contracts/agentTools";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ManagedPolicySetting } from "@aide/contracts/managedPolicy";
-import { isRuntimeModeAbove, type RuntimeMode } from "@aide/contracts/providerPolicy";
+import type { McpServerProjectOverride } from "@platy/contracts/agentTools";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ManagedPolicySetting } from "@platy/contracts/managedPolicy";
+import { isRuntimeModeAbove, type RuntimeMode } from "@platy/contracts/providerPolicy";
 import {
   DEFAULT_SERVER_SETTINGS,
   ProjectSettingsOverrides,
   ServerSettings,
   withIdleCompaction,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 import * as SchemaAST from "effect/SchemaAST";

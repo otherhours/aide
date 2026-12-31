@@ -1,6 +1,6 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderSetupError, type ProviderAuthMethod } from "@aide/contracts/providerSetup";
+import { graphemePrefix } from "@platy/shared/graphemes";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthMethod } from "@platy/contracts/providerSetup";
 import type { AcpRegistrySettings } from "../settings.ts";
 import * as NodeUtil from "node:util";
 import * as Cause from "effect/Cause";
@@ -17,11 +17,11 @@ import * as Schema from "effect/Schema";
 import type * as AcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as PtyAdapter from "@aide/shared/PtyAdapter";
-import * as ProviderAuthFlow from "@aide/provider-core/server/providerAuthFlow";
+import * as PtyAdapter from "@platy/shared/PtyAdapter";
+import * as ProviderAuthFlow from "@platy/provider-core/server/providerAuthFlow";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
 
 const isAcpRequestError = Schema.is(EffectAcpErrors.AcpRequestError);
 
@@ -131,7 +131,7 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
       Effect.gen(function* () {
         const AcpRuntime = yield* load(
           "start",
-          () => import("@aide/provider-acp/server/AcpSessionRuntime"),
+          () => import("@platy/provider-acp/server/AcpSessionRuntime"),
         );
         const context = yield* Layer.build(
           AcpRuntime.layer({
@@ -144,7 +144,7 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
               fs: { readTextFile: false, writeTextFile: false },
               terminal: false,
             },
-            clientInfo: { name: "aide-code-provider-auth", version: "0.0.0" },
+            clientInfo: { name: "platy-code-provider-auth", version: "0.0.0" },
           }).pipe(Layer.provide(Layer.succeed(ChildProcessSpawner.ChildProcessSpawner, spawner))),
         );
         return yield* Effect.service(AcpRuntime.AcpSessionRuntime).pipe(Effect.provide(context));

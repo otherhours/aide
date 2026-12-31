@@ -83,9 +83,9 @@ const fitsPayloadBudget = (message: unknown) => {
   return visit(message);
 };
 
-const BROWSER_CONTEXT_ID = "aide-preview";
+const BROWSER_CONTEXT_ID = "platy-preview";
 const ANNOUNCE = Symbol("announce");
-const PAGE_SESSION_ID = "aide-preview-page";
+const PAGE_SESSION_ID = "platy-preview-page";
 
 const ACKNOWLEDGED = new Set([
   "Target.setDiscoverTargets",
@@ -182,7 +182,7 @@ export function createCdpRelayConnection(
   };
   let sessionSequence = 0;
   const newSession = (kind: "browser" | "page") => {
-    const sessionId = `aide-preview-${kind}-${++sessionSequence}`;
+    const sessionId = `platy-preview-${kind}-${++sessionSequence}`;
     sessions.set(sessionId, kind);
     return sessionId;
   };

@@ -80,6 +80,7 @@ export function sanitizeDocumentHtml(source: string): string {
       "data-rtf-small-caps",
     ],
   });
+  if (!fragment) return "";
   for (const image of fragment.querySelectorAll("img")) {
     if (
       !/^data:image\/(png|jpe?g|gif|webp);base64,[a-z\d+/\t\n\f\r ]*(?:=[\t\n\f\r ]*){0,2}$/i.test(
@@ -118,7 +119,7 @@ export default function DocumentPages(props: {
   const gt = useGT();
   const { theme, resolvedTheme, themeHalves } = useTheme();
   const [colors, setColors] = useState(documentColors);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Read the host DOM's applied theme tokens so the sandboxed document receives the current palette.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Read the host DOM's applied theme tokens so the sandboxed document receives the current palette.
   useEffect(() => {
     // The iframe cannot inherit the host palette across its sandbox boundary.
     // oxlint-disable-next-line react/set-state-in-effect -- Read tokens after useTheme applies the selected palette.
@@ -128,7 +129,7 @@ export default function DocumentPages(props: {
   const [zoom, setZoom] = useState(1);
   const [outputHeight, setOutputHeight] = useState<number>();
   const stopObserving = useRef<(() => void) | null>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Disconnect the iframe body's resize observer when the document unmounts.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Disconnect the iframe body's resize observer when the document unmounts.
   useEffect(() => () => stopObserving.current?.(), []);
   const srcDoc = previewHtml(template, {
     css,

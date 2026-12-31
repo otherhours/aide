@@ -16,15 +16,16 @@ describe("hasCloudPublicConfig", () => {
     };
     vi.stubEnv("VITE_CLERK_PUBLISHABLE_KEY", "");
     vi.stubEnv("VITE_CLERK_JWT_TEMPLATE", "");
-    vi.stubEnv("VITE_AIDE_RELAY_URL", "");
+    vi.stubEnv("VITE_PLATY_RELAY_URL", "");
     vi.stubGlobal("window", { desktopBridge: {} });
     expect(hasCloudPublicConfig()).toBe(false);
 
     vi.stubGlobal("window", { desktopBridge: { connectConfig } });
     expect(resolveCloudPublicConfig()).toMatchObject(connectConfig);
-    expect(hasCloudPublicConfig()).toBe(true);
+    // Hard-disabled in this personal fork regardless of bundled desktop config.
+    expect(hasCloudPublicConfig()).toBe(false);
 
-    vi.stubEnv("VITE_AIDE_RELAY_URL", "https://self-hosted.example.test");
+    vi.stubEnv("VITE_PLATY_RELAY_URL", "https://self-hosted.example.test");
     expect(hasCloudPublicConfig()).toBe(false);
     expect(resolveCloudPublicConfig().clerkPublishableKey).toBeNull();
 
@@ -39,8 +40,8 @@ describe("hasCloudPublicConfig", () => {
 
   it("rejects an insecure relay URL", () => {
     vi.stubEnv("VITE_CLERK_PUBLISHABLE_KEY", "pk_test_example");
-    vi.stubEnv("VITE_CLERK_JWT_TEMPLATE", "aide-relay");
-    vi.stubEnv("VITE_AIDE_RELAY_URL", "http://relay.example.test");
+    vi.stubEnv("VITE_CLERK_JWT_TEMPLATE", "platy-relay");
+    vi.stubEnv("VITE_PLATY_RELAY_URL", "http://relay.example.test");
 
     expect(hasCloudPublicConfig()).toBe(false);
   });
@@ -48,16 +49,16 @@ describe("hasCloudPublicConfig", () => {
   describe("browser origins", () => {
     beforeEach(() => {
       vi.stubEnv("VITE_CLERK_PUBLISHABLE_KEY", `pk_live_${btoa("clerk.example.com$")}`);
-      vi.stubEnv("VITE_CLERK_JWT_TEMPLATE", "aide-relay");
-      vi.stubEnv("VITE_AIDE_RELAY_URL", "https://relay.example.test");
+      vi.stubEnv("VITE_CLERK_JWT_TEMPLATE", "platy-relay");
+      vi.stubEnv("VITE_PLATY_RELAY_URL", "https://relay.example.test");
     });
 
     it.each(["https://example.com", "https://nightly.app.example.com:443"])(
-      "enables production auth on the configured root and subdomains: %s",
+      "keeps production auth disabled in this fork on %s",
       (origin) => {
         vi.stubGlobal("window", { location: new URL(origin) });
 
-        expect(hasCloudPublicConfig()).toBe(true);
+        expect(hasCloudPublicConfig()).toBe(false);
       },
     );
 
@@ -70,10 +71,10 @@ describe("hasCloudPublicConfig", () => {
       },
     );
 
-    it("keeps production keys available in the Electron auth shell", () => {
+    it("keeps production keys disabled in this fork in the Electron auth shell", () => {
       vi.stubGlobal("window", { location: new URL("file:///app/index.html"), desktopBridge: {} });
 
-      expect(hasCloudPublicConfig()).toBe(true);
+      expect(hasCloudPublicConfig()).toBe(false);
     });
   });
 });

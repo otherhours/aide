@@ -1,11 +1,11 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   type TerminalAttachStreamEvent,
   type TerminalMetadataStreamEvent,
   type TerminalSessionSnapshot,
   type TerminalSummary,
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
-} from "@aide/contracts/terminal";
+} from "@platy/contracts/terminal";
 import {
   appendOutput,
   clearOutput,
@@ -17,13 +17,12 @@ import {
 export {
   INITIAL_TERMINAL_OUTPUT_CURSOR,
   readTerminalOutputUpdate,
-  terminalOutputReplay,
   terminalOutputText,
   type TerminalOutputCursor,
   type TerminalOutputState,
   type TerminalOutputUpdate,
 } from "./terminalOutput.ts";
-export { DEFAULT_MAX_TERMINAL_BUFFER_BYTES } from "@aide/contracts/terminal";
+export { DEFAULT_MAX_TERMINAL_BUFFER_BYTES } from "@platy/contracts/terminal";
 
 /** The PTY grid every renderer of a shared terminal draws. */
 export interface TerminalGrid {

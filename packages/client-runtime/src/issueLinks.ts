@@ -1,15 +1,15 @@
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
 import {
   IssueTrackerKind,
   issueTrackerBindingScopes,
   type IssueRef,
   type IssueTrackerConnectionList,
-} from "@aide/contracts/issue";
+} from "@platy/contracts/issue";
 import {
   LINEAR_HOST,
   LINEAR_KIND,
   parseLinearIssueUrl,
-} from "@aide/issue-tracker-linear/shared/issueUrl";
+} from "@platy/issue-tracker-linear/shared/issueUrl";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 import type { EnvironmentProject } from "./state/shell.ts";
@@ -68,11 +68,6 @@ function parseStandaloneIssueLink(url: string) {
   } catch {
     return null;
   }
-}
-
-/** Whether `url` is a standalone tracker's issue link, which only bindings can resolve. */
-export function isStandaloneIssueLink(url: string): boolean {
-  return parseStandaloneIssueLink(url) !== null;
 }
 
 const LINEAR_LINK_HINT_PATTERN = new RegExp(

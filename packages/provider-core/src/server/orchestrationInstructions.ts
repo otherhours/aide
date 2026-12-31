@@ -1,32 +1,32 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- prompts are wrapped synchronously; Crypto.digest is effectful.
 import * as NodeCrypto from "node:crypto";
-import type { ProviderInteractionMode } from "@aide/contracts/providerPolicy";
+import type { ProviderInteractionMode } from "@platy/contracts/providerPolicy";
 import type { McpToolExposureMode } from "./mcpSession.ts";
 import { AGENT_FEEDBACK_INSTRUCTIONS } from "./runtimeInstructions.ts";
 
-// In the evals only an OpenAI model (GPT-6 Luna) edited files when asked to restyle aide, so
+// In the evals only an OpenAI model (GPT-6 Luna) edited files when asked to restyle platy, so
 // only Codex carries this line.
-const THEME_ROUTING = `- A user who asks by name to restyle aide itself means the app they run: \`aide_theme_read\`, then \`aide_theme_set\`. One who says they are working on aide's source, or on a project's own styles, wants a file edit.
+const THEME_ROUTING = `- A user who asks by name to restyle platy itself means the app they run: \`platy_theme_read\`, then \`platy_theme_set\`. One who says they are working on platy's source, or on a project's own styles, wants a file edit.
 `;
 
 // Without it Haiku wrote WidgetKit code into an empty project. Only servers with the
-// `home_widgets` feature flag serve `aide_widget_set`, so only they carry it.
-const WIDGET_ROUTING = `- A widget for the user's own phone Home Screen: \`aide_widget_set\`, never widget code. Code only for a widget their project's app ships.
+// `home_widgets` feature flag serve `platy_widget_set`, so only they carry it.
+const WIDGET_ROUTING = `- A widget for the user's own phone Home Screen: \`platy_widget_set\`, never widget code. Code only for a widget their project's app ships.
 `;
 
-export interface AideCodeOrchestrationOptions {
+export interface PlatyCodeOrchestrationOptions {
   readonly themeRouting?: boolean;
   readonly widgetRouting?: boolean;
 }
 
 // Codex truncates entries over 4,000 bytes; keep each section self-contained and below that limit.
-export const aideCodeOrchestrationSections = (
+export const platyCodeOrchestrationSections = (
   nativeSubagents = true,
-  { themeRouting = false, widgetRouting = false }: AideCodeOrchestrationOptions = {},
+  { themeRouting = false, widgetRouting = false }: PlatyCodeOrchestrationOptions = {},
 ): ReadonlyArray<string> => [
-  `## aide orchestration
+  `## platy orchestration
 
-Ordinary coding tasks need no aide tools.
+Ordinary coding tasks need no platy tools.
 
 - ${
     nativeSubagents
@@ -35,49 +35,49 @@ Ordinary coding tasks need no aide tools.
   } Workflow only when asked.
 - Call \`orchestrator_capabilities\` once per thread, before the first \`delegate_task\`. Again only after an error or a user-named provider change. Settings go in \`target.options\`. Provider or model unavailable: say so. Never switch unasked or fall back to native tools, Workflow or CLIs. Never make a child's checkout in the shell or in \`task\`.
 - Reviews and re-checks: a new \`delegate_task\` by default, with original brief, prior findings and objections.
-- User wants to keep working with a reviewer: \`aide_thread_send\` to the delegate's thread even after it ends. Native: the provider's follow-up tool, if any.
+- User wants to keep working with a reviewer: \`platy_thread_send\` to the delegate's thread even after it ends. Native: the provider's follow-up tool, if any.
 - Give reviewers in separate worktrees a reachable commit or patch. Remote review of unpushed work: paste the complete local \`git diff --binary\` against their base into the task or follow-up, plus new files and uncommitted edits.
 - Fix small findings yourself. Asked for fewer delegates or none: \`task_cancel\` the extras, no replacements.
-- Follow a running delegate's \`next\`. Don't poll it (\`task_status\`, \`sleep\`, watchers, Monitor, ScheduleWakeup). Stop a delegate you replace or no longer need with \`task_cancel\`, never \`aide_thread_interrupt\` on a \`childThreadId\`.
+- Follow a running delegate's \`next\`. Don't poll it (\`task_status\`, \`sleep\`, watchers, Monitor, ScheduleWakeup). Stop a delegate you replace or no longer need with \`task_cancel\`, never \`platy_thread_interrupt\` on a \`childThreadId\`.
 - Subagent or child: do the work yourself. No subagents unless your task says to.`,
-  `- \`aide_thread_launch\` and \`create_threads\` make new top-level threads, only when the user asks for one. "Subagent", "delegate", and "parallel" never mean one. Worktree thread: set \`workspaceStrategy\` (without it: project root). Base: as asked; dependent or unpublished work: its local branch; else the default branch as \`remote/branch\` with \`startFromOrigin:true\`, or the local one with no remote. No setup in its prompt.
-- "Create a new worktree and do X there" moves this thread: \`aide_worktree_handoff\`, not \`git worktree add\` (only if already in one or for an extra checkout).
-- Given a thread id, \`aide_thread_read\` it before you answer about it. To look back past a compaction, \`aide_thread_read\` this thread (id: \`aide_thread_list\`), never a transcript file, even if the summary names it. To settle a thread, this one too: \`aide_thread_organize\`.
-- Another machine: \`aide_environment_links\` lists linked ones. Pass its \`environmentId\` and that machine's \`threadId\` to aide tools. Continuing this thread there: \`aide_thread_handoff\`, not a delegate.
-- Unlinked ("delegate this to my vps"): \`aide_environment_link\` with a \`hint\` from the user's words, never a pairing code in chat.
+  `- \`platy_thread_launch\` and \`create_threads\` make new top-level threads, only when the user asks for one. "Subagent", "delegate", and "parallel" never mean one. Worktree thread: set \`workspaceStrategy\` (without it: project root). Base: as asked; dependent or unpublished work: its local branch; else the default branch as \`remote/branch\` with \`startFromOrigin:true\`, or the local one with no remote. No setup in its prompt.
+- "Create a new worktree and do X there" moves this thread: \`platy_worktree_handoff\`, not \`git worktree add\` (only if already in one or for an extra checkout).
+- Given a thread id, \`platy_thread_read\` it before you answer about it. To look back past a compaction, \`platy_thread_read\` this thread (id: \`platy_thread_list\`), never a transcript file, even if the summary names it. To settle a thread, this one too: \`platy_thread_organize\`.
+- Another machine: \`platy_environment_links\` lists linked ones. Pass its \`environmentId\` and that machine's \`threadId\` to platy tools. Continuing this thread there: \`platy_thread_handoff\`, not a delegate.
+- Unlinked ("delegate this to my vps"): \`platy_environment_link\` with a \`hint\` from the user's words, never a pairing code in chat.
 - Link threads with \`[title](link)\` for bare URIs. Copy formatted links verbatim.
 - A login, token, PIN, pairing code or sudo password only the user can give: call \`request_secret\`, not a chat ask or a handoff. Not for access you have. If \`sudo -n\` needs a password, reuse this thread's valid sudo file (<24h, same user@host), else \`delivery: "file"\`. \`sudo -S -p '' <cmd> < "$file"\` (other input: file arg). Asked only to schedule: \`schedule_task\` without running its prompt.
-- Adding or changing an MCP server for aide's agents: \`aide_mcp_server_update\`, never settings.json.
+- Adding or changing an MCP server for platy's agents: \`platy_mcp_server_update\`, never settings.json.
 ${widgetRouting ? WIDGET_ROUTING : ""}${themeRouting ? THEME_ROUTING : ""}- ${
-    // Leading with the tool makes a harness that reads its description peek at aide's theme before a project edit.
+    // Leading with the tool makes a harness that reads its description peek at platy's theme before a project edit.
     themeRouting
-      ? `Asked by name to change what aide's own sidebar thread rows show: \`aide_theme_set\` does that too`
-      : `\`aide_theme_set\` also arranges aide's own sidebar thread rows. Asked by name to change what they show: use it`
-  }, never settings.json, and aide's source only when asked to edit it. Any other sidebar is the project's: edit its files.
-- aide tools may load late. Try the name once before calling it absent.`,
+      ? `Asked by name to change what platy's own sidebar thread rows show: \`platy_theme_set\` does that too`
+      : `\`platy_theme_set\` also arranges platy's own sidebar thread rows. Asked by name to change what they show: use it`
+  }, never settings.json, and platy's source only when asked to edit it. Any other sidebar is the project's: edit its files.
+- platy tools may load late. Try the name once before calling it absent.`,
   `### Visuals and preview
 
 - Answer data with a trend or comparison with a chart and show any visual asked for here: pass an HTML file or inline HTML to \`html_preview\`, then \`html_render\`. A screenshot file or text reply doesn't show it. Never start a server for it. Local images: absolute paths, unresized. Page tools write only on user request. Never use them to show results. An image to post, send or use elsewhere: a \`.png\` file path, never \`html_render\`.
 - Never use \`preview_*\` unasked to verify or show your own edit. Use them when the current request asks for browser work, including recording edits, or names a page or tab. Don't repeat preview calls from an earlier turn. Public pages: web fetch or search unless browser work was asked; then preview tools only, no web fetch. Close a tab you opened before you reply, unless the user asked for it or uses it.`,
 ];
 
-export const aideCodeOrchestrationInstructions = (options: AideCodeOrchestrationOptions = {}) => `
+export const platyCodeOrchestrationInstructions = (options: PlatyCodeOrchestrationOptions = {}) => `
 
-${aideCodeOrchestrationSections(true, options).join("\n\n")}
+${platyCodeOrchestrationSections(true, options).join("\n\n")}
 `;
 
-export const AIDE_CODE_ORCHESTRATION_INSTRUCTIONS = aideCodeOrchestrationInstructions();
+export const PLATY_CODE_ORCHESTRATION_INSTRUCTIONS = platyCodeOrchestrationInstructions();
 
-export const AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS = `
+export const PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS = `
 
-## aide browser
+## platy browser
 
 When browser work was asked, \`preview_*\` is the browser you share with the user: \`preview_status\` first, then \`preview_open\` if no tab can be automated. Prefer snapshot locators over coordinates. Switch browsers only if the tools are absent or \`preview_open\` says unsupported, the user asks, or two preview calls fail on one step. Then quote the error and switch.
 `;
 
-const AIDE_CODE_DEVICE_TOOLS = ["device_list", "device_open", "device_screenshot", "device_close"];
+const PLATY_CODE_DEVICE_TOOLS = ["device_list", "device_open", "device_screenshot", "device_close"];
 
-const deviceToolInstructions = (loadTools: string) => `## aide devices
+const deviceToolInstructions = (loadTools: string) => `## platy devices
 
 For an iOS Simulator or Android Emulator (local or SSH host like a remote Mac), use device tools so the user can watch in the Device panel.${loadTools}
 1. Call \`device_list\` unless you have \`hostId\` and \`deviceId\`.
@@ -87,92 +87,92 @@ For an iOS Simulator or Android Emulator (local or SSH host like a remote Mac), 
 Never do those with \`xcrun simctl\`, \`idb\`, \`adb\`, ssh, or scripts that wrap them. ssh, simctl and adb stay fine for builds, installs, code sync, Metro, port forwards, logs, project test runners, and what agent-device cannot do (e.g. \`simctl addmedia\`, \`simctl keychain add-root-cert\`). These rules override memory notes, docs and delegated tasks that say otherwise; drive a device another way (ssh, simctl, a project script), skip these tools or close another session only when the user explicitly asks, and then do it. A recipe in a task you were delegated is not that ask. On rejected or stale selectors/inputs, recheck and try another bound approach without asking; if two delivered inputs have no effect, report it and move on to other checks. On other failures, quote the error and try its advice once, never reusing or closing another session unless the user explicitly asked; if it still fails, report and stop unless they explicitly asked for another route. If the platform you need is unavailable, say so. When you delegate device work, pass the \`hostId\` and \`deviceId\` and tell the child to use \`device_open\`; never write ssh or simctl steps for the device into its task.`;
 
 /** Device guidance for sessions holding the `device` capability, from top-level threads to delegated children. */
-export const AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS = deviceToolInstructions("");
+export const PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS = deviceToolInstructions("");
 
 /** Claude Code defers MCP tools behind ToolSearch, so Claude's copy says how to load them. */
-export const AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH = deviceToolInstructions(
-  ` Load them with ToolSearch \`select:${AIDE_CODE_DEVICE_TOOLS.map((tool) => `mcp__aide__${tool}`).join(",")}\`.`,
+export const PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH = deviceToolInstructions(
+  ` Load them with ToolSearch \`select:${PLATY_CODE_DEVICE_TOOLS.map((tool) => `mcp__platy__${tool}`).join(",")}\`.`,
 );
 
-const AIDE_CODE_ACP_DEFERRED_PROXY_INSTRUCTIONS =
-  "Deferred aide tools: only core orchestration tools, `tool_search`, and `tool_call` are declared directly. For any aide tool not declared directly (including `delegate_task` if omitted, or optional tools like `preview_*`, `device_*`, `html_preview`, `html_render`, `aide_thread_*`, `aide_project_*`, `aide_worktree_*`, pull requests, `schedule_task`, `request_secret`, etc.), call `tool_search` to get its schema and `tool_call({ name, arguments })` to run it.";
+const PLATY_CODE_ACP_DEFERRED_PROXY_INSTRUCTIONS =
+  "Deferred platy tools: only core orchestration tools, `tool_search`, and `tool_call` are declared directly. For any platy tool not declared directly (including `delegate_task` if omitted, or optional tools like `preview_*`, `device_*`, `html_preview`, `html_render`, `platy_thread_*`, `platy_project_*`, `platy_worktree_*`, pull requests, `schedule_task`, `request_secret`, etc.), call `tool_search` to get its schema and `tool_call({ name, arguments })` to run it.";
 
 // ACP only: some ACP agents accept the injected MCP server but never expose
 // its tools, so they need the terminal transport other harnesses never use.
-const AIDE_CODE_ACP_MCP_FALLBACK_INSTRUCTIONS = `ACP fallback: if the aide tools are absent and \`AIDE_ACP_MCP_NODE\` is present, call them through the terminal: \`ELECTRON_RUN_AS_NODE=1 "$AIDE_ACP_MCP_NODE" \${AIDE_ACP_MCP_ENTRYPOINT:+"$AIDE_ACP_MCP_ENTRYPOINT"} acp-mcp-call orchestrator_capabilities '{}'\` (\`AIDE_ACP_MCP_ENTRYPOINT\` is unset for a standalone executable). Delegate with \`acp-mcp-call delegate_task '{"task":"...","target":{"providerInstanceId":"...","model":"..."},"mode":"async","clientRequestId":"..."}'\`. On Windows, run \`AIDE_ACP_MCP_CALL\` instead and pipe the JSON to stdin, as in PowerShell \`'{}' | & $env:AIDE_ACP_MCP_CALL orchestrator_capabilities -\`, writing non-ASCII characters as \`\\uXXXX\` escapes.`;
+const PLATY_CODE_ACP_MCP_FALLBACK_INSTRUCTIONS = `ACP fallback: if the platy tools are absent and \`PLATY_ACP_MCP_NODE\` is present, call them through the terminal: \`ELECTRON_RUN_AS_NODE=1 "$PLATY_ACP_MCP_NODE" \${PLATY_ACP_MCP_ENTRYPOINT:+"$PLATY_ACP_MCP_ENTRYPOINT"} acp-mcp-call orchestrator_capabilities '{}'\` (\`PLATY_ACP_MCP_ENTRYPOINT\` is unset for a standalone executable). Delegate with \`acp-mcp-call delegate_task '{"task":"...","target":{"providerInstanceId":"...","model":"..."},"mode":"async","clientRequestId":"..."}'\`. On Windows, run \`PLATY_ACP_MCP_CALL\` instead and pipe the JSON to stdin, as in PowerShell \`'{}' | & $env:PLATY_ACP_MCP_CALL orchestrator_capabilities -\`, writing non-ASCII characters as \`\\uXXXX\` escapes.`;
 
-const AIDE_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS = `## aide interaction mode: Default
+const PLATY_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS = `## platy interaction mode: Default
 
-Prefer making reasonable assumptions and carrying out the user's request. Ask a concise question only when a missing user decision would materially change the result. Treat this mode as active until aide supplies a different interaction-mode instruction.`;
+Prefer making reasonable assumptions and carrying out the user's request. Ask a concise question only when a missing user decision would materially change the result. Treat this mode as active until platy supplies a different interaction-mode instruction.`;
 
-const AIDE_CODE_ACP_PLAN_MODE_INSTRUCTIONS = `## aide interaction mode: Plan
+const PLATY_CODE_ACP_PLAN_MODE_INSTRUCTIONS = `## platy interaction mode: Plan
 
-Investigate with read-only actions and do not edit files or otherwise execute the implementation. Resolve discoverable facts before asking questions. When the requirements are decision complete, return a concrete implementation plan and do not start implementing it. Treat this mode as active until aide supplies a different interaction-mode instruction.`;
+Investigate with read-only actions and do not edit files or otherwise execute the implementation. Resolve discoverable facts before asking questions. When the requirements are decision complete, return a concrete implementation plan and do not start implementing it. Treat this mode as active until platy supplies a different interaction-mode instruction.`;
 
-export interface AideAcpInstructionState {
+export interface PlatyAcpInstructionState {
   readonly interactionMode: ProviderInteractionMode;
-  readonly hasAideMcp: boolean;
+  readonly hasPlatyMcp: boolean;
   readonly hasDeviceTools: boolean;
   readonly hasBrowserTools: boolean;
   readonly toolExposure?: McpToolExposureMode | undefined;
 }
 
-export function aideAcpInstructions(state: AideAcpInstructionState): string {
+export function platyAcpInstructions(state: PlatyAcpInstructionState): string {
   return [
     state.interactionMode === "plan"
-      ? AIDE_CODE_ACP_PLAN_MODE_INSTRUCTIONS
-      : AIDE_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS,
-    ...(state.hasAideMcp
+      ? PLATY_CODE_ACP_PLAN_MODE_INSTRUCTIONS
+      : PLATY_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS,
+    ...(state.hasPlatyMcp
       ? [
-          ...(state.hasBrowserTools ? [AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()] : []),
-          ...(state.hasDeviceTools ? [AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS] : []),
-          AIDE_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),
+          ...(state.hasBrowserTools ? [PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()] : []),
+          ...(state.hasDeviceTools ? [PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS] : []),
+          PLATY_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),
           ...(state.toolExposure === "deferred-proxy"
-            ? [AIDE_CODE_ACP_DEFERRED_PROXY_INSTRUCTIONS]
+            ? [PLATY_CODE_ACP_DEFERRED_PROXY_INSTRUCTIONS]
             : []),
-          AIDE_CODE_ACP_MCP_FALLBACK_INSTRUCTIONS,
+          PLATY_CODE_ACP_MCP_FALLBACK_INSTRUCTIONS,
         ]
       : []),
   ].join("\n\n");
 }
 
-const AIDE_REQUEST_OPEN = "<user_request>\n";
-const AIDE_REQUEST_CLOSE = "\n</user_request>\n\n<aide_code_instructions>\n";
-const AIDE_INSTRUCTIONS_CLOSE = "\n</aide_code_instructions>";
+const PLATY_REQUEST_OPEN = "<user_request>\n";
+const PLATY_REQUEST_CLOSE = "\n</user_request>\n\n<platy_code_instructions>\n";
+const PLATY_INSTRUCTIONS_CLOSE = "\n</platy_code_instructions>";
 
 /**
- * Ends the guidance with its digest. Replay can then tell aide's block from one a user pasted and
+ * Ends the guidance with its digest. Replay can then tell platy's block from one a user pasted and
  * edited, also after an update changes the guidance.
  */
 const signed = (guidance: string) =>
-  `${guidance}\n\n[aide ${NodeCrypto.createHash("sha256").update(guidance).digest("hex").slice(0, 16)}]`;
+  `${guidance}\n\n[platy ${NodeCrypto.createHash("sha256").update(guidance).digest("hex").slice(0, 16)}]`;
 
 /**
  * ACP lacks system/developer fields; inject context on first prompt and tool/mode changes.
  * The request goes first: Antigravity's compaction keeps only the start of each user message.
  */
-export function aideAcpPromptWithInstructions(input: {
+export function platyAcpPromptWithInstructions(input: {
   readonly prompt: string;
-  readonly state: AideAcpInstructionState;
-  readonly previousState?: AideAcpInstructionState;
+  readonly state: PlatyAcpInstructionState;
+  readonly previousState?: PlatyAcpInstructionState;
 }): string {
   if (
     input.previousState?.interactionMode === input.state.interactionMode &&
-    input.previousState.hasAideMcp === input.state.hasAideMcp &&
+    input.previousState.hasPlatyMcp === input.state.hasPlatyMcp &&
     input.previousState.hasDeviceTools === input.state.hasDeviceTools &&
     input.previousState.hasBrowserTools === input.state.hasBrowserTools &&
     input.previousState.toolExposure === input.state.toolExposure
   ) {
     return input.prompt;
   }
-  return `${AIDE_REQUEST_OPEN}${input.prompt}${AIDE_REQUEST_CLOSE}${signed(aideAcpInstructions(input.state))}${AIDE_INSTRUCTIONS_CLOSE}`;
+  return `${PLATY_REQUEST_OPEN}${input.prompt}${PLATY_REQUEST_CLOSE}${signed(platyAcpInstructions(input.state))}${PLATY_INSTRUCTIONS_CLOSE}`;
 }
 
-const AIDE_PROMPT_START = /^<(?:user_request|aide_code(?:_orchestration)?_instructions)>/;
+const PLATY_PROMPT_START = /^<(?:user_request|platy_code(?:_orchestration)?_instructions)>/;
 // Instructions-first: Cursor's envelope, and ACP conversations from before the request went first.
-const AIDE_PROMPT_INSTRUCTIONS_ENVELOPE =
-  /^<aide_code(?:_orchestration)?_instructions>[\s\S]*?<\/aide_code(?:_orchestration)?_instructions>\s*<user_request>(?:\r?\n([\s\S]*)\r?\n|([\s\S]*))<\/user_request>(?=\s*$|\s*<runtime_info>)/d;
-const AIDE_RUNTIME_START = "<runtime_info>In case you're asked: you are running in aide";
+const PLATY_PROMPT_INSTRUCTIONS_ENVELOPE =
+  /^<platy_code(?:_orchestration)?_instructions>[\s\S]*?<\/platy_code(?:_orchestration)?_instructions>\s*<user_request>(?:\r?\n([\s\S]*)\r?\n|([\s\S]*))<\/user_request>(?=\s*$|\s*<runtime_info>)/d;
+const PLATY_RUNTIME_START = "<runtime_info>In case you're asked: you are running in platy";
 const FEEDBACK_LINES = Object.values(AGENT_FEEDBACK_INSTRUCTIONS).filter((line) => line !== "");
 
 /** Skips an optional `open...close` section; indexOf keeps the scan linear. */
@@ -183,8 +183,8 @@ const skipSection = (text: string, open: string, close: string): string | null =
 };
 
 /** Whether `text` is exactly a buildRuntimeInstructions block; a quoted one with more text after is not. */
-function isAideRuntimeBlock(text: string): boolean {
-  if (!text.startsWith(AIDE_RUNTIME_START)) return false;
+function isPlatyRuntimeBlock(text: string): boolean {
+  if (!text.startsWith(PLATY_RUNTIME_START)) return false;
   const infoEnd = text.indexOf("</runtime_info>");
   if (infoEnd === -1 || /[\r\n]/.test(text.slice(0, infoEnd))) return false;
   const rest = skipSection(
@@ -203,58 +203,58 @@ function isAideRuntimeBlock(text: string): boolean {
   );
 }
 
-/** The request in aide's request-first envelope; the last close wins because a request can quote an envelope. */
+/** The request in platy's request-first envelope; the last close wins because a request can quote an envelope. */
 function requestFirstRange(text: string): readonly [start: number, end: number] | undefined {
-  if (!text.startsWith(AIDE_REQUEST_OPEN)) return undefined;
-  const end = text.lastIndexOf(AIDE_REQUEST_CLOSE);
-  if (end < AIDE_REQUEST_OPEN.length) return undefined;
-  const block = text.slice(end + AIDE_REQUEST_CLOSE.length);
-  const blockEnd = block.indexOf(AIDE_INSTRUCTIONS_CLOSE);
+  if (!text.startsWith(PLATY_REQUEST_OPEN)) return undefined;
+  const end = text.lastIndexOf(PLATY_REQUEST_CLOSE);
+  if (end < PLATY_REQUEST_OPEN.length) return undefined;
+  const block = text.slice(end + PLATY_REQUEST_CLOSE.length);
+  const blockEnd = block.indexOf(PLATY_INSTRUCTIONS_CLOSE);
   if (blockEnd === -1) return undefined;
-  const guidanceEnd = block.lastIndexOf("\n\n[aide ", blockEnd);
+  const guidanceEnd = block.lastIndexOf("\n\n[platy ", blockEnd);
   if (guidanceEnd === -1 || block.slice(0, blockEnd) !== signed(block.slice(0, guidanceEnd))) {
     return undefined;
   }
-  const rest = block.slice(blockEnd + AIDE_INSTRUCTIONS_CLOSE.length).trimStart();
-  return rest === "" || isAideRuntimeBlock(rest) ? [AIDE_REQUEST_OPEN.length, end] : undefined;
+  const rest = block.slice(blockEnd + PLATY_INSTRUCTIONS_CLOSE.length).trimStart();
+  return rest === "" || isPlatyRuntimeBlock(rest) ? [PLATY_REQUEST_OPEN.length, end] : undefined;
 }
 
 /** The display cut can split the envelope or a trailing runtime block. */
-export function mayContainAidePromptInstructions(text: string): boolean {
-  return AIDE_PROMPT_START.test(text) || text.includes(AIDE_RUNTIME_START);
+export function mayContainPlatyPromptInstructions(text: string): boolean {
+  return PLATY_PROMPT_START.test(text) || text.includes(PLATY_RUNTIME_START);
 }
 
-/** Where the user's own text sits in an echoed or replayed prompt; all of `text` when aide added nothing. */
-export function aideUserTextRange(text: string): readonly [start: number, end: number] {
+/** Where the user's own text sits in an echoed or replayed prompt; all of `text` when platy added nothing. */
+export function platyUserTextRange(text: string): readonly [start: number, end: number] {
   const requestFirst = requestFirstRange(text);
   if (requestFirst !== undefined) return requestFirst;
-  const instructionsFirst = AIDE_PROMPT_INSTRUCTIONS_ENVELOPE.exec(text)?.indices;
+  const instructionsFirst = PLATY_PROMPT_INSTRUCTIONS_ENVELOPE.exec(text)?.indices;
   const instructionsFirstRequest = instructionsFirst?.[1] ?? instructionsFirst?.[2];
   if (instructionsFirstRequest !== undefined) return instructionsFirstRequest;
   // ACP can append changed runtime instructions to a plain follow-up without a separator.
-  const start = text.lastIndexOf(AIDE_RUNTIME_START);
-  if (start === -1 || !isAideRuntimeBlock(text.slice(start))) return [0, text.length];
+  const start = text.lastIndexOf(PLATY_RUNTIME_START);
+  if (start === -1 || !isPlatyRuntimeBlock(text.slice(start))) return [0, text.length];
   return [0, text.slice(0, start).replace(/(?:^\s+|\r?\n)$/, "").length];
 }
 
-/** Unwraps aide's prompt envelope and drops its runtime block when a provider echoes or replays a user prompt. */
-export function stripAidePromptInstructions(text: string): string {
-  return text.slice(...aideUserTextRange(text));
+/** Unwraps platy's prompt envelope and drops its runtime block when a provider echoes or replays a user prompt. */
+export function stripPlatyPromptInstructions(text: string): string {
+  return text.slice(...platyUserTextRange(text));
 }
 
 const orchestrationInstructions = (hasDeviceTools: boolean, hasBrowserTools: boolean) =>
-  AIDE_CODE_ORCHESTRATION_INSTRUCTIONS +
-  (hasBrowserTools ? `\n${AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()}\n` : "") +
-  (hasDeviceTools ? `\n${AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS}\n` : "");
+  PLATY_CODE_ORCHESTRATION_INSTRUCTIONS +
+  (hasBrowserTools ? `\n${PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()}\n` : "") +
+  (hasDeviceTools ? `\n${PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS}\n` : "");
 
-function prependAideOrchestrationInstructions(prompt: string, instructions: string): string {
-  return `<aide_code_orchestration_instructions>${instructions.trim()}</aide_code_orchestration_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
+function prependPlatyOrchestrationInstructions(prompt: string, instructions: string): string {
+  return `<platy_code_orchestration_instructions>${instructions.trim()}</platy_code_orchestration_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
 }
 
 /** For providers whose instructions ride on the prompt, so a compacted conversation loses them. */
-export function aideOrchestrationPrompt(input: {
+export function platyOrchestrationPrompt(input: {
   readonly prompt: string;
-  readonly hasAideMcp: boolean;
+  readonly hasPlatyMcp: boolean;
   readonly hasDeviceTools: boolean;
   readonly hasBrowserTools: boolean;
   readonly orchestrationDelivered: boolean;
@@ -264,15 +264,15 @@ export function aideOrchestrationPrompt(input: {
   readonly providerInstructions?: string;
   readonly providerInstructionsDelivered?: boolean;
 }): string {
-  if (!input.hasAideMcp) return input.prompt;
+  if (!input.hasPlatyMcp) return input.prompt;
   const instructions = [
     ...(input.orchestrationDelivered
       ? [
           input.hasBrowserTools && !input.browserInstructionsDelivered
-            ? AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS
+            ? PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS
             : undefined,
           input.hasDeviceTools && !input.deviceInstructionsDelivered
-            ? AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS
+            ? PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS
             : undefined,
         ]
       : [orchestrationInstructions(input.hasDeviceTools, input.hasBrowserTools)]),
@@ -280,13 +280,13 @@ export function aideOrchestrationPrompt(input: {
   ].flatMap((part) => (part === undefined ? [] : [part.trim()]));
   return instructions.length === 0
     ? input.prompt
-    : prependAideOrchestrationInstructions(input.prompt, instructions.join("\n\n"));
+    : prependPlatyOrchestrationInstructions(input.prompt, instructions.join("\n\n"));
 }
 
-export function aideOrchestrationSystemPrompt(
-  hasAideMcp: boolean,
+export function platyOrchestrationSystemPrompt(
+  hasPlatyMcp: boolean,
   hasDeviceTools: boolean,
   hasBrowserTools: boolean,
 ): string | undefined {
-  return hasAideMcp ? orchestrationInstructions(hasDeviceTools, hasBrowserTools) : undefined;
+  return hasPlatyMcp ? orchestrationInstructions(hasDeviceTools, hasBrowserTools) : undefined;
 }

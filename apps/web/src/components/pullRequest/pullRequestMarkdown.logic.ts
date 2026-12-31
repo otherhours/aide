@@ -1,11 +1,11 @@
-import { changeRequestReferenceAutolinker } from "@aide/client-runtime/pull-request-references";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { changeRequestReferenceAutolinker } from "@platy/client-runtime/pull-request-references";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import type { Nodes } from "hast";
 
 import {
   splitPullRequestBody as splitBody,
   type PullRequestBodySegment as BodySegment,
-} from "@aide/client-runtime/pull-request-markdown";
+} from "@platy/client-runtime/pull-request-markdown";
 import {
   markdownFootnoteCitations,
   markdownFootnoteLabels,
@@ -13,7 +13,7 @@ import {
   wordsHast,
   type MarkdownExtensions,
 } from "~/markdown/wordsHast";
-import { scriptNumber } from "@aide/shared/scriptNumber";
+import { scriptNumber } from "@platy/shared/scriptNumber";
 
 type FootnoteMode = NonNullable<MarkdownExtensions["footnotes"]>;
 

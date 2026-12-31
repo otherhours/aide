@@ -31,46 +31,46 @@ describe("mergeLegacyLocalStorage", () => {
   it("copies V1 keys into an empty profile, except the per-install client id", () => {
     const storage = memoryStorage();
     mergeLegacyLocalStorage(storage, {
-      "aide:theme": "dark",
-      "aide:prompt-stash:v2": stash("a"),
-      "aide.backgroundActivity.clientId": "v1-client",
+      "platy:theme": "dark",
+      "platy:prompt-stash:v2": stash("a"),
+      "platy.backgroundActivity.clientId": "v1-client",
     });
-    assert.equal(storage.getItem("aide:theme"), "dark");
-    assert.equal(storage.getItem("aide:prompt-stash:v2"), stash("a"));
-    assert.equal(storage.getItem("aide.backgroundActivity.clientId"), null);
+    assert.equal(storage.getItem("platy:theme"), "dark");
+    assert.equal(storage.getItem("platy:prompt-stash:v2"), stash("a"));
+    assert.equal(storage.getItem("platy.backgroundActivity.clientId"), null);
   });
 
   it("keeps V2 values for plain keys", () => {
-    const storage = memoryStorage({ "aide:theme": "light" });
-    mergeLegacyLocalStorage(storage, { "aide:theme": "dark" });
-    assert.equal(storage.getItem("aide:theme"), "light");
+    const storage = memoryStorage({ "platy:theme": "light" });
+    mergeLegacyLocalStorage(storage, { "platy:theme": "dark" });
+    assert.equal(storage.getItem("platy:theme"), "light");
   });
 
   it("adds V1 drafts for other threads and keeps V2's draft for the same thread", () => {
     const storage = memoryStorage({
-      "aide:composer-drafts:v1": drafts(9, "env:shared", "v2 text"),
+      "platy:composer-drafts:v1": drafts(9, "env:shared", "v2 text"),
     });
     const legacy = JSON.parse(drafts(9, "env:shared", "v1 text"));
     legacy.state.draftsByThreadKey["env:old"] = { prompt: "v1 only" };
-    mergeLegacyLocalStorage(storage, { "aide:composer-drafts:v1": JSON.stringify(legacy) });
-    const merged = JSON.parse(storage.getItem("aide:composer-drafts:v1")!);
+    mergeLegacyLocalStorage(storage, { "platy:composer-drafts:v1": JSON.stringify(legacy) });
+    const merged = JSON.parse(storage.getItem("platy:composer-drafts:v1")!);
     assert.equal(merged.state.draftsByThreadKey["env:shared"].prompt, "v2 text");
     assert.equal(merged.state.draftsByThreadKey["env:old"].prompt, "v1 only");
   });
 
   it("leaves V2 drafts alone when the stored shapes differ in version", () => {
     const current = drafts(10, "env:a", "v2");
-    const storage = memoryStorage({ "aide:composer-drafts:v1": current });
-    mergeLegacyLocalStorage(storage, { "aide:composer-drafts:v1": drafts(9, "env:b", "v1") });
-    assert.equal(storage.getItem("aide:composer-drafts:v1"), current);
+    const storage = memoryStorage({ "platy:composer-drafts:v1": current });
+    mergeLegacyLocalStorage(storage, { "platy:composer-drafts:v1": drafts(9, "env:b", "v1") });
+    assert.equal(storage.getItem("platy:composer-drafts:v1"), current);
   });
 
   it("keeps up to 100 stashed prompts", () => {
     const v2Ids = Array.from({ length: 60 }, (_, index) => `v2-${index}`);
     const v1Ids = Array.from({ length: 45 }, (_, index) => `v1-${index}`);
-    const storage = memoryStorage({ "aide:prompt-stash:v2": stash(...v2Ids) });
-    mergeLegacyLocalStorage(storage, { "aide:prompt-stash:v2": stash(...v1Ids) });
-    const merged = JSON.parse(storage.getItem("aide:prompt-stash:v2")!);
+    const storage = memoryStorage({ "platy:prompt-stash:v2": stash(...v2Ids) });
+    mergeLegacyLocalStorage(storage, { "platy:prompt-stash:v2": stash(...v1Ids) });
+    const merged = JSON.parse(storage.getItem("platy:prompt-stash:v2")!);
     assert.deepEqual(
       merged.state.entries.map((entry: { id: string }) => entry.id),
       [...v2Ids, ...v1Ids.slice(0, 40)],

@@ -1,15 +1,15 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Edit from here puts a sent message back with its thread mention",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
-    await aide.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
-    const thread = await aide.thread({ project, title: "Review work", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("demo");
+    await platy.thread({ project, title: "Release notes", messages: ["Draft the notes"] });
+    const thread = await platy.thread({ project, title: "Review work", messages: ["Start"] });
+    await platy.open(thread);
 
     const composer = screen.getByRole("textbox");
     await composer.pressSequentially("Review @Release");

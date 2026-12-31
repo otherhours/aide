@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
-import type { ProviderInstanceId, ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@platy/contracts/model";
+import type { ProviderInstanceId, ProviderDriverKind } from "@platy/contracts/providerInstance";
 import { RegistryContext } from "@effect/atom-react";
 import { T, useGT, plural, part } from "gt-react";
 import {
@@ -159,7 +159,7 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
     if (config?.environment.capabilities.modelCatalogRefresh !== true) return;
     void refreshProviders({ environmentId, input: { modelCatalogOnly: true } });
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- asks the server for newly released models on every open; a parent, a keybinding or the palette can open the picker, so no one handler sees them all
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- asks the server for newly released models on every open; a parent, a keybinding or the palette can open the picker, so no one handler sees them all
   useEffect(() => {
     if (isMenuOpen) refreshModelCatalog();
   }, [isMenuOpen]);
@@ -216,7 +216,7 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
   const prepareWhileIdle = useEffectEvent(() => {
     if (canPrepare && preparation === "idle") preparePicker();
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- spend idle time once on the first visible composer, then only on mouse approach
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- spend idle time once on the first visible composer, then only on mouse approach
   useEffect(() => {
     const trigger = triggerRef.current;
     const form = trigger?.form;

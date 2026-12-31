@@ -2,15 +2,15 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Editing one inherited shortcut keeps the other shortcut for the same command",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("inherited-shortcuts");
-    const keybindingsPath = `${AIDE_HOME}/userdata/keybindings.json`;
+  async ({ platy, app, screen }) => {
+    await platy.project("inherited-shortcuts");
+    const keybindingsPath = `${PLATY_HOME}/userdata/keybindings.json`;
     const original = await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) => fs.readFileString(keybindingsPath)),
     );
@@ -24,7 +24,7 @@ test(
           ),
         ),
       );
-      await aide.open("/settings/keybindings");
+      await platy.open("/settings/keybindings");
       const search = screen.getByLabel("Search keybindings");
       await search.fill("Command Palette");
       await screen

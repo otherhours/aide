@@ -1,9 +1,9 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-fetch -- Tests exercise the real native loopback listener without an OpenAI account.
 import * as NodeHttp from "node:http";
 import { describe, expect, it } from "vite-plus/test";
-import { codexAuthDeliveryUrl, readCodexAuthDelivery } from "@aide/shared/codexAuthHandoff";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { codexAuthDeliveryUrl, readCodexAuthDelivery } from "@platy/shared/codexAuthHandoff";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { receiveCodexAuthCallback, cancelCodexAuthCallback } from "./CodexAuthCallback.ts";
 
 // Holds every probe socket until all ports are read, so one call never returns the same port twice.
@@ -78,7 +78,7 @@ describe("desktop Codex callback helper", () => {
     const expected = callback(authorizationUrl);
     const input = {
       authorizationUrl,
-      returnUrl: "https://aide.invalid/settings/providers?environmentId=remote-one&instanceId=work",
+      returnUrl: "https://platy.invalid/settings/providers?environmentId=remote-one&instanceId=work",
       environmentId: EnvironmentId.make("remote-one"),
       instanceId: ProviderInstanceId.make("work"),
       flowId: "flow-one",

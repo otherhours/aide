@@ -1,7 +1,7 @@
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewRecordingInput,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 
 import {
   DEFAULT_RECORDING_INPUT_OPTIONS,
@@ -26,10 +26,10 @@ export function installRecordingCursor(
 ) {
   const style = document.createElement("style");
   style.textContent =
-    "html, html * { cursor: none !important; } [data-aide-recording-cursor]::backdrop, [data-aide-recording-agent-cursor]::backdrop { display: none !important; } @media (prefers-reduced-motion: reduce) { [data-aide-recording-agent-cursor] { transition: none !important; } }";
+    "html, html * { cursor: none !important; } [data-platy-recording-cursor]::backdrop, [data-platy-recording-agent-cursor]::backdrop { display: none !important; } @media (prefers-reduced-motion: reduce) { [data-platy-recording-agent-cursor] { transition: none !important; } }";
   const cursor = document.createElement("div");
   cursor.setAttribute("aria-hidden", "true");
-  cursor.setAttribute("data-aide-recording-cursor", "");
+  cursor.setAttribute("data-platy-recording-cursor", "");
   cursor.popover = "manual";
   cursor.style.cssText =
     POPOVER_RESET +
@@ -54,7 +54,7 @@ export function installRecordingCursor(
   );
   const agentCursor = document.createElement("div");
   agentCursor.setAttribute("aria-hidden", "true");
-  agentCursor.setAttribute("data-aide-recording-agent-cursor", "");
+  agentCursor.setAttribute("data-platy-recording-agent-cursor", "");
   agentCursor.popover = "manual";
   agentCursor.style.cssText =
     POPOVER_RESET +

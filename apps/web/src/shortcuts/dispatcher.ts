@@ -1,4 +1,4 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
 
 import { resolveShortcutCommand, type ShortcutMatchContext } from "../keybindings";
 import { isEditableFocused } from "../lib/editableFocus";

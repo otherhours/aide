@@ -10,14 +10,14 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2Run,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import { makeTurnUsageCheckpoints } from "./turnUsageCheckpoints.ts";
 import * as DateTime from "effect/DateTime";
 

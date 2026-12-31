@@ -1,10 +1,10 @@
-import { foldLatinLowercase } from "@aide/shared/path";
+import { foldLatinLowercase } from "@platy/shared/path";
 import {
   displayedPlanMarkdown,
   planCodeFenceOpenAfterLine,
   proposedPlanTitle,
   proposedPlanTitleMarkdown,
-} from "@aide/shared/proposedPlanText";
+} from "@platy/shared/proposedPlanText";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "./i18n/messages";

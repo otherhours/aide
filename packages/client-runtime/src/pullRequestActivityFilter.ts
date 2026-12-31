@@ -4,8 +4,8 @@ import {
   type PullRequestActor,
   type PullRequestComment,
   type PullRequestConversationThread,
-} from "@aide/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@platy/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 
 export interface ActivityFilter {
   readonly kind: "all" | "comments" | "commits";

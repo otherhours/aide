@@ -27,11 +27,11 @@ export default defineConfig({
     ...testWorkerLimit(),
     environment: "node",
     // Fixture subprocesses must not inherit the outer task runner’s cache policy.
-    env: { VP_REMOTE_CACHE: "off", VP_REMOTE_CACHE_URL: "", AIDE_CACHED_TEST_INCLUDE: "" },
+    env: { VP_REMOTE_CACHE: "off", VP_REMOTE_CACHE_URL: "", PLATY_CACHED_TEST_INCLUDE: "" },
     include: (await cachedTestInclude()) ?? ["**/*.{test,spec,story}.?(c|m)[jt]s?(x)"],
     exclude: [
       "**/.repos/**",
-      "**/.aide/**",
+      "**/.platy/**",
       "**/node_modules/**",
       "**/dist/**",
       "**/dist-electron/**",

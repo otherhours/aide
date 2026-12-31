@@ -55,29 +55,29 @@ html[data-mobile-composer-route-transition="true"]::view-transition-new(root) {
   animation: none;
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-group(aide-mobile-composer) {
+html[data-mobile-composer-route-transition="true"]::view-transition-group(platy-mobile-composer) {
   animation-duration: var(--mobile-composer-transition-duration);
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-image-pair(aide-mobile-composer) {
+html[data-mobile-composer-route-transition="true"]::view-transition-image-pair(platy-mobile-composer) {
   isolation: isolate;
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-old(aide-mobile-composer) {
-  animation: aide-mobile-composer-old var(--mobile-composer-transition-duration) linear both;
+html[data-mobile-composer-route-transition="true"]::view-transition-old(platy-mobile-composer) {
+  animation: platy-mobile-composer-old var(--mobile-composer-transition-duration) linear both;
   mix-blend-mode: normal;
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-new(aide-mobile-composer) {
-  animation: aide-mobile-composer-new var(--mobile-composer-transition-duration) linear both;
+html[data-mobile-composer-route-transition="true"]::view-transition-new(platy-mobile-composer) {
+  animation: platy-mobile-composer-new var(--mobile-composer-transition-duration) linear both;
   mix-blend-mode: normal;
 }
 
 /* The expanded and compact composers have different internal layouts. Use a
    brief crossfade while their shared wrapper moves so the layout change does
    not read as a single-frame cut. */
-@keyframes aide-mobile-composer-old {
+@keyframes platy-mobile-composer-old {
   0%,
   35% {
     opacity: 1;
@@ -88,7 +88,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-new(aide-mob
   }
 }
 
-@keyframes aide-mobile-composer-new {
+@keyframes platy-mobile-composer-new {
   0%,
   35% {
     opacity: 0;
@@ -99,17 +99,17 @@ html[data-mobile-composer-route-transition="true"]::view-transition-new(aide-mob
   }
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-group(aide-mobile-draft-headline) {
+html[data-mobile-composer-route-transition="true"]::view-transition-group(platy-mobile-draft-headline) {
   animation-duration: var(--mobile-composer-transition-duration);
 }
 
-html[data-mobile-composer-route-transition="true"]::view-transition-old(aide-mobile-draft-headline) {
-  animation: aide-mobile-draft-headline-exit var(--mobile-composer-transition-duration)
+html[data-mobile-composer-route-transition="true"]::view-transition-old(platy-mobile-draft-headline) {
+  animation: platy-mobile-draft-headline-exit var(--mobile-composer-transition-duration)
     cubic-bezier(0.4, 0, 1, 1) both;
   mix-blend-mode: normal;
 }
 
-@keyframes aide-mobile-draft-headline-exit {
+@keyframes platy-mobile-draft-headline-exit {
   from {
     opacity: 1;
     transform: translateY(0);
@@ -528,10 +528,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(aide-mob
 
 /* Paint find results without changing rendered markdown or copied text. File find has its own
    names and marker, so it and thread find can be open at the same time. */
-[data-thread-find-highlights]::highlight(aide-thread-find),
-[data-thread-find-highlights] ::highlight(aide-thread-find),
-[data-file-find-highlights]::highlight(aide-file-find),
-[data-file-find-highlights] ::highlight(aide-file-find) {
+[data-thread-find-highlights]::highlight(platy-thread-find),
+[data-thread-find-highlights] ::highlight(platy-thread-find),
+[data-file-find-highlights]::highlight(platy-file-find),
+[data-file-find-highlights] ::highlight(platy-file-find) {
   color: var(--app-theme-search-match-foreground, oklch(0.216164 0.028283 77.423));
   background-color: var(--app-theme-search-match-background, oklch(0.915 0.11 85));
 
@@ -541,10 +541,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(aide-mob
   }
 }
 
-[data-thread-find-highlights]::highlight(aide-thread-find-active),
-[data-thread-find-highlights] ::highlight(aide-thread-find-active),
-[data-file-find-highlights]::highlight(aide-file-find-active),
-[data-file-find-highlights] ::highlight(aide-file-find-active) {
+[data-thread-find-highlights]::highlight(platy-thread-find-active),
+[data-thread-find-highlights] ::highlight(platy-thread-find-active),
+[data-file-find-highlights]::highlight(platy-file-find-active),
+[data-file-find-highlights] ::highlight(platy-file-find-active) {
   color: var(--app-theme-search-match-active-foreground, oklch(0.216164 0.028283 77.423));
   background-color: var(
     --app-theme-search-match-active-background,
@@ -575,11 +575,11 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(aide-mob
 
 /* Read aloud keeps the text's own colour, so it stays legible under find matches on either theme.
    The tokens carry the theme because a highlight selector cannot take the dark variant. */
-:root[data-read-aloud-highlights] ::highlight(aide-read-aloud-block) {
+:root[data-read-aloud-highlights] ::highlight(platy-read-aloud-block) {
   background-color: var(--read-aloud-block);
 }
 
-:root[data-read-aloud-highlights] ::highlight(aide-read-aloud-word) {
+:root[data-read-aloud-highlights] ::highlight(platy-read-aloud-word) {
   background-color: var(--read-aloud-word);
 }
 
@@ -592,7 +592,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(aide-mob
 }
 
 /* The word a click reads from while a reply is read aloud. */
-:root[data-read-aloud-highlights] ::highlight(aide-read-aloud-hover) {
+:root[data-read-aloud-highlights] ::highlight(platy-read-aloud-hover) {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
   text-decoration-color: var(--read-aloud-word);
@@ -854,8 +854,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(aide-mob
 
 @layer base {
   /* The cited reply carries the marker and the animated opacity. */
-  [data-citation-highlighted]::highlight(aide-assistant-citation),
-  [data-citation-highlighted] ::highlight(aide-assistant-citation) {
+  [data-citation-highlighted]::highlight(platy-assistant-citation),
+  [data-citation-highlighted] ::highlight(platy-assistant-citation) {
     background-color: color-mix(
       in oklab,
       var(--assistant-citation-highlight-color)
@@ -863,7 +863,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(aide-mob
       transparent
     );
   }
-  body[data-citation-comment-highlights] ::highlight(aide-assistant-citation-comment) {
+  body[data-citation-comment-highlights] ::highlight(platy-assistant-citation-comment) {
     background-color: color-mix(
       in oklab,
       var(--assistant-citation-highlight-color) var(--assistant-citation-highlight-peak),
@@ -871,7 +871,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(aide-mob
     );
   }
   :root {
-    /* Keep the original aide artwork palettes as the defaults. Built-in
+    /* Keep the original platy artwork palettes as the defaults. Built-in
        themes override them with their own pigments in the components layer. */
     --stage-art-top: oklch(0.782169 0.123386 240.226);
     --stage-art-mid: oklch(0.616111 0.195824 259.735);
@@ -2570,7 +2570,8 @@ code {
 }
 
 /* Paragraphs and code blocks arrive in chunks while a response streams. Fade
-   each new block in so the chunk does not pop. @starting-style only applies
+   each new block in so the chunk does not pop. Step the fade so a high-refresh
+   display does not repaint for the whole 600 ms. @starting-style only applies
    when an element is first inserted, and ChatMarkdown leaves data-streaming off
    a reply it already showed until new text arrives, so remounting it (thread
    switch, virtualized scroll) never replays the fade. Opacity only, one shot,
@@ -2579,7 +2580,7 @@ code {
   .chat-markdown[data-streaming] > *,
   .chat-markdown[data-streaming] .chat-markdown-shiki,
   .chat-markdown[data-streaming] .chat-markdown-mermaid {
-    transition: opacity 600ms ease-out;
+    transition: opacity 600ms steps(6);
 
     @starting-style {
       opacity: 0;

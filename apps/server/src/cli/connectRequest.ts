@@ -1,5 +1,5 @@
-import { hostRequestCode, maskHostRequestAddress } from "@aide/shared/hostRequest";
-import * as RelayClient from "@aide/shared/relayClient";
+import { hostRequestCode, maskHostRequestAddress } from "@platy/shared/hostRequest";
+import * as RelayClient from "@platy/shared/relayClient";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -33,7 +33,7 @@ const jsonFlag = Flag.Boolean("json").pipe(
 export const hostRequestFlags = {
   for: Flag.String("for").pipe(
     Flag.withDescription(
-      "Ask to add this machine to the aide account with this verified email. Someone signed in to that account approves it from another device. This machine never receives the account's sign-in.",
+      "Ask to add this machine to the platy account with this verified email. Someone signed in to that account approves it from another device. This machine never receives the account's sign-in.",
     ),
     Flag.optional,
   ),
@@ -83,11 +83,11 @@ const ensureBackgroundServer = Effect.fn("cli.connect.request_service")(function
           ),
     ),
     Effect.catch((error) =>
-      // `aide doctor` holds the ownership lock too, but only a server publishes a runtime record.
+      // `platy doctor` holds the ownership lock too, but only a server publishes a runtime record.
       readPersistedServerRuntimeState(serverRuntimeStatePath).pipe(
         Effect.map((record) =>
           Option.isSome(record) && isServerOwnershipHeld(serverRuntimeStatePath)
-            ? "aide is running here. Keep it running so it can link after approval."
+            ? "platy is running here. Keep it running so it can link after approval."
             : `Start \`${serveCommand}\` to finish linking.`,
         ),
         Effect.map((nextStep) => `Background service not ready: ${error.message} ${nextStep}`),
@@ -97,7 +97,7 @@ const ensureBackgroundServer = Effect.fn("cli.connect.request_service")(function
 });
 
 /**
- * `aide connect --for <email>`: files a request, makes sure the background server runs, and exits.
+ * `platy connect --for <email>`: files a request, makes sure the background server runs, and exits.
  * The server links after approval, even across restarts.
  */
 export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(function* (flags: {
@@ -123,7 +123,7 @@ export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(funct
     () => Effect.succeed(true),
     () => Effect.void,
   );
-  if (Option.isNone(installed)) return yield* fail("Could not install the aide relay client.");
+  if (Option.isNone(installed)) return yield* fail("Could not install the platy relay client.");
 
   const record = yield* HostEnrollment.createHostRequest({
     relayUrl: yield* relayUrlConfig,
@@ -142,7 +142,7 @@ export const requestHostEnrollment = Effect.fn("cli.connect.request_host")(funct
     flags.json
       ? toJson(record, { service })
       : [
-          `Asked to add this machine to the aide account for ${record.maskedAddress}.`,
+          `Asked to add this machine to the platy account for ${record.maskedAddress}.`,
           "",
           `  Verification code  ${codeOf(record)}`,
           `  Expires            ${record.expiresAt}`,
@@ -180,7 +180,7 @@ const describeStatus = (record: HostEnrollment.LocalHostRequest) => {
     case "expired":
     case "failed":
       return `${record.status[0]!.toUpperCase()}${record.status.slice(1)}. ${
-        record.lastError ?? "Run `aide connect --for <email>` to ask again."
+        record.lastError ?? "Run `platy connect --for <email>` to ask again."
       }`;
   }
 };
@@ -264,6 +264,6 @@ const requestCancelCommand = Command.make("cancel", {
 );
 
 export const connectRequestCommand = Command.make("request").pipe(
-  Command.withDescription("Check or cancel a request made with `aide connect --for`."),
+  Command.withDescription("Check or cancel a request made with `platy connect --for`."),
   Command.withSubcommands([requestStatusCommand, requestCancelCommand]),
 );

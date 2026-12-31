@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { TERMINAL_WRITE_MAX_LENGTH, type TerminalWriteInput } from "@aide/contracts/terminal";
+import { TERMINAL_WRITE_MAX_LENGTH, type TerminalWriteInput } from "@platy/contracts/terminal";
 import {
   createTerminalPasteSession,
   encodeTerminalPaste,

@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerConfig } from "@aide/contracts/server";
-import type { SnoozePresetSetting } from "@aide/contracts/settings";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerConfig } from "@platy/contracts/server";
+import type { SnoozePresetSetting } from "@platy/contracts/settings";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it } from "vite-plus/test";

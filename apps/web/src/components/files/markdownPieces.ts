@@ -1,5 +1,5 @@
-import { maskMarkdownFrontmatter } from "@aide/shared/markdownFrontmatter";
-import { THREAD_FIND_BLOCK_TAGS } from "@aide/shared/threadFindBlockTags";
+import { maskMarkdownFrontmatter } from "@platy/shared/markdownFrontmatter";
+import { THREAD_FIND_BLOCK_TAGS } from "@platy/shared/threadFindBlockTags";
 import type { ElementContent, Nodes, Root, RootContent } from "hast";
 
 import {

@@ -1,8 +1,5 @@
-import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@aide/contracts/device";
-import type {
-  ProviderInstanceConfig,
-  ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@platy/contracts/device";
+import type { ProviderInstanceConfig, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   AntigravitySettings,
   ClaudeSettings,
@@ -12,19 +9,16 @@ import {
   UsageLimitSourceConfig,
   secretSettingsFields,
   type ServerSettings,
-} from "@aide/contracts/settings";
-import {
-  type SettingsSecretValue,
-  isSecretReference,
-} from "@aide/contracts/settingsSecretValue";
-import type { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@platy/contracts/settings";
+import { type SettingsSecretValue, isSecretReference } from "@platy/contracts/settingsSecretValue";
+import type { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
 import * as Predicate from "effect/Predicate";
-import { acpRegistryClient } from "@aide/provider-acp-registry/client";
-import { cursorClient } from "@aide/provider-cursor/client";
-import { kiroClient } from "@aide/provider-kiro/client";
-import { museClient } from "@aide/provider-muse/client";
-import { openCodeClient } from "@aide/provider-opencode/client";
-import { piClient } from "@aide/provider-pi/client";
+import { acpRegistryClient } from "@platy/provider-acp-registry/client";
+import { cursorClient } from "@platy/provider-cursor/client";
+import { kiroClient } from "@platy/provider-kiro/client";
+import { museClient } from "@platy/provider-muse/client";
+import { openCodeClient } from "@platy/provider-opencode/client";
+import { piClient } from "@platy/provider-pi/client";
 import {
   readSecretFieldValues,
   SOURCE_CONTROL_HOST_SECRET_FIELDS,

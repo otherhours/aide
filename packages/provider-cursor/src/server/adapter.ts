@@ -8,14 +8,14 @@ import type {
   SettingSource,
   ToolCall,
 } from "@cursor/sdk";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import { imageMimeTypeFromBytes } from "@aide/shared/image";
-import { formatReadToolLabel, formatSearchToolLabel } from "@aide/shared/toolActivity";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { mcpServerVariableRecord } from "@aide/contracts/agentTools";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { splitsSurrogatePair } from "@platy/shared/assistantCitations";
+import { imageMimeTypeFromBytes } from "@platy/shared/image";
+import { formatReadToolLabel, formatSearchToolLabel } from "@platy/shared/toolActivity";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { mcpServerVariableRecord } from "@platy/contracts/agentTools";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2ConversationMessage,
@@ -28,12 +28,12 @@ import {
   type OrchestrationV2ProviderTurn,
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   defaultInstanceIdForDriver,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+} from "@platy/contracts/providerInstance";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import * as Cache from "effect/Cache";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -49,12 +49,12 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { backgroundWorkNotification } from "@aide/provider-core/server/notification";
-import { mcpToolPresentation } from "@aide/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@aide/provider-core/server/mcpSession";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import { backgroundWorkNotification } from "@platy/provider-core/server/notification";
+import { mcpToolPresentation } from "@platy/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@platy/provider-core/server/mcpSession";
 import type { CursorEnabledPlugin } from "./enabledPlugins.ts";
 import { CursorTransportFailure } from "./transportFailure.ts";
 import {
@@ -70,21 +70,21 @@ import {
   rewriteCursorSkillMentions,
 } from "./skills.ts";
 import { cursorWorkspaceMcpServers } from "./workspaceMcpServers.ts";
-import { aideOrchestrationPrompt } from "@aide/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+import { platyOrchestrationPrompt } from "@platy/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@platy/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@platy/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@aide/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@aide/provider-core/server/subagentProjection";
+} from "@platy/provider-core/server/subagentProjection";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import { isCursorSdkError } from "./sdk.ts";
 export { cursorSdkModelSelection } from "./sdkModel.ts";
@@ -126,7 +126,7 @@ export function cursorRuntimeAgentPolicy(
   };
 }
 
-const AIDE_MCP_SERVER = "aide";
+const PLATY_MCP_SERVER = "platy";
 
 export function cursorMcpServers(
   session: McpProviderSession.McpProviderSessionConfig | undefined,
@@ -153,7 +153,7 @@ export function cursorMcpServers(
             },
       ]),
     ),
-    [AIDE_MCP_SERVER]: {
+    [PLATY_MCP_SERVER]: {
       type: "http",
       url: session.endpoint,
       headers: {
@@ -265,7 +265,7 @@ export function makeCursorAgentOptions(input: {
   const policy = cursorRuntimeAgentPolicy(input.runtimePolicy, input.platform);
   return {
     model: cursorSdkModelSelection(input.modelSelection, input.models, input.sdkModels),
-    name: `aide ${input.threadId}`,
+    name: `platy ${input.threadId}`,
     mode: input.runtimePolicy.interactionMode === "plan" ? "plan" : "agent",
     ...(input.apiKey === undefined ? {} : { apiKey: input.apiKey }),
     local: {
@@ -298,11 +298,11 @@ class CursorModelUnavailableError extends Schema.TaggedError<CursorModelUnavaila
 }
 
 function cursorBlockedMcpServersNotice(servers: ReadonlyArray<string>): string {
-  const others = servers.filter((server) => server !== AIDE_MCP_SERVER);
+  const others = servers.filter((server) => server !== PLATY_MCP_SERVER);
   return [
-    ...(servers.includes(AIDE_MCP_SERVER)
+    ...(servers.includes(PLATY_MCP_SERVER)
       ? [
-          "Your Grok Build team's MCP policy blocks aide's MCP server, so Grok Build runs in this thread without aide tools such as delegation, thread tools, and device control. A Grok Build team admin can allow the aide-code server.",
+          "Your Grok Build team's MCP policy blocks platy's MCP server, so Grok Build runs in this thread without platy tools such as delegation, thread tools, and device control. A Grok Build team admin can allow the platy-code server.",
         ]
       : []),
     ...(others.length === 0
@@ -323,7 +323,7 @@ class CursorSandboxUnavailableError extends Schema.TaggedError<CursorSandboxUnav
   override get message(): string {
     return this.platform === "win32"
       ? "Grok Build has no command sandbox on Windows, and this thread's access mode needs one. Switch the thread to Supervised, Auto, or Full access."
-      : 'Grok Build could not start its command sandbox on this host. On Ubuntu 23.10 and later, AppArmor blocks it until you add a profile: follow "Sandbox blocked on Ubuntu" in https://github.com/otherhours/aide/blob/main/docs/user/providers-grok.md, then restart aide. Full access runs without the sandbox.';
+      : 'Grok Build could not start its command sandbox on this host. On Ubuntu 23.10 and later, AppArmor blocks it until you add a profile: follow "Sandbox blocked on Ubuntu" in https://github.com/otherhours/platy/blob/main/docs/user/providers-grok.md, then restart platy. Full access runs without the sandbox.';
   }
 }
 
@@ -1007,7 +1007,7 @@ interface ActiveCursorTurn {
   stepAnswered: boolean;
   /** Steps completed since the agent finished its answer, that answer included. */
   answerPasses: number;
-  /** aide is cancelling the run because it kept repeating a finished answer. */
+  /** platy is cancelling the run because it kept repeating a finished answer. */
   repeatStopped: boolean;
   readonly session: CursorAgentSdk.CursorAgentSdkSession;
   /** What Cursor billed for this run, summed over its turn-ended updates. */
@@ -1058,7 +1058,7 @@ function startsRepeatedCursorAnswer(context: ActiveCursorTurn, update: Interacti
 type CursorTurnUsage = NonNullable<Extract<InteractionUpdate, { type: "turn-ended" }>["usage"]>;
 
 const CURSOR_BACKGROUND_WAIT_INSTRUCTIONS =
-  'To wait for a background shell you started (tests, a build), call `aide_background_wait` with `taskIds: ["<shellId or pid>"]` (as strings) before you end your turn. It returns at once, and aide wakes you when the shell exits. If it ends only after the user acts, such as approving a sign-in link you sent, also pass `needsUserAction: true`. Do not mark work you leave running, or PRs.';
+  'To wait for a background shell you started (tests, a build), call `platy_background_wait` with `taskIds: ["<shellId or pid>"]` (as strings) before you end your turn. It returns at once, and platy wakes you when the shell exits. If it ends only after the user acts, such as approving a sign-in link you sent, also pass `needsUserAction: true`. Do not mark work you leave running, or PRs.';
 
 const BACKGROUND_SHELL_DETAIL_COMMAND_MAX_LENGTH = 200;
 
@@ -3115,7 +3115,7 @@ export const makeCursorAdapter = Effect.fn("makeCursorAdapter")(function* (
           if (rawText.trim() === "/compress" && turnInput.message.attachments.length === 0) {
             return { message: "/compress", prompt: undefined, runtimeInstructions: undefined };
           }
-          const newText = aideOrchestrationPrompt({
+          const newText = platyOrchestrationPrompt({
             prompt: yield* providerMessageTextWithAttachmentPaths({
               text: yield* resolveCursorSkillText(
                 rawText,
@@ -3126,7 +3126,7 @@ export const makeCursorAdapter = Effect.fn("makeCursorAdapter")(function* (
               resolveAttachmentPath: host.resolveAttachmentPath,
               resolveExtractedTextPath: host.resolveExtractedTextPath,
             }),
-            hasAideMcp: mcpServers !== undefined,
+            hasPlatyMcp: mcpServers !== undefined,
             hasDeviceTools,
             hasBrowserTools,
             orchestrationDelivered: delivered.orchestration,
@@ -3270,14 +3270,14 @@ export const makeCursorAdapter = Effect.fn("makeCursorAdapter")(function* (
             let starting = true;
             // The message depends on which servers run, so a retry without blocked servers rebuilds it.
             const sendWithout = Effect.fnUntraced(function* (blocked: ReadonlySet<string>) {
-              const mcpServers = blocked.has(AIDE_MCP_SERVER)
+              const mcpServers = blocked.has(PLATY_MCP_SERVER)
                 ? undefined
                 : cursorMcpServers(mcpSession);
               const hasDeviceTools =
                 mcpServers !== undefined && mcpSession?.capabilities?.has("device") === true;
               const hasBrowserTools =
                 mcpServers !== undefined && mcpSession?.capabilities?.has("preview") === true;
-              // A replay resends the stopped request as written, aide instructions included.
+              // A replay resends the stopped request as written, platy instructions included.
               const { message, prompt, runtimeInstructions } =
                 resume === "native"
                   ? {

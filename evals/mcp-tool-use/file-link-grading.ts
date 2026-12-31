@@ -1,9 +1,6 @@
 import * as Schema from "effect/Schema";
-import { splitFilePathPosition } from "@aide/shared/fileLinks";
-import {
-  audioMimeTypeFromExtension,
-  mediaMimeTypeFromExtension,
-} from "@aide/shared/mediaPreview";
+import { splitFilePathPosition } from "@platy/shared/fileLinks";
+import { audioMimeTypeFromExtension, mediaMimeTypeFromExtension } from "@platy/shared/mediaPreview";
 import {
   extractInlineCodeSpans,
   extractMarkdownLinkHrefs,
@@ -12,7 +9,7 @@ import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   resolveMarkdownFileLinkTarget,
-} from "@aide/shared/markdownLinks";
+} from "@platy/shared/markdownLinks";
 import {
   needsWorkspaceBasenameLookup,
   pickWorkspaceLinkMatch,

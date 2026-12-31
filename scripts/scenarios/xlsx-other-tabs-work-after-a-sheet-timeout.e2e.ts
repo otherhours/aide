@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 async function workbook() {
   const zip = new JSZip();
@@ -28,9 +28,9 @@ async function workbook() {
 test(
   "Another sheet opens after a sheet switch times out",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo", { "budget.xlsx": await workbook() });
-    await aide.open();
+  async ({ platy, app, browser, screen }) => {
+    await platy.project("demo", { "budget.xlsx": await workbook() });
+    await platy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("budget.xlsx");

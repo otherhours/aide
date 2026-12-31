@@ -1,6 +1,6 @@
-import { TrimmedString } from "@aide/contracts/baseSchemas";
-import { CustomModelSetting } from "@aide/contracts/model";
-import { makeProviderSettingsSchema } from "@aide/contracts/settings";
+import { TrimmedString } from "@platy/contracts/baseSchemas";
+import { CustomModelSetting } from "@platy/contracts/model";
+import { makeProviderSettingsSchema } from "@platy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

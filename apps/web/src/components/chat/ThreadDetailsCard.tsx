@@ -7,7 +7,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { ScrollArea } from "../ui/scroll-area";
 import { cn } from "../../lib/utils";
 import { Popover, PopoverPopup, PopoverCreateHandle } from "../ui/popover";
@@ -74,10 +74,20 @@ export function ThreadDetailsCard({
   const mode = placement ? "inline" : "popover";
   const topInset = canvas?.detailsCardTopInset ?? 0;
   const inlineOpen = useRightPanelStore((state) =>
-    selectThreadPanelOpen(state.threadPanelVisibilityByThreadKey, threadRef, "inline"),
+    selectThreadPanelOpen(
+      state.threadPanelVisibilityByThreadKey,
+      threadRef,
+      "inline",
+      state.threadPanelInlineOpenByDefault,
+    ),
   );
   const popoverOpen = useRightPanelStore((state) =>
-    selectThreadPanelOpen(state.threadPanelVisibilityByThreadKey, threadRef, "popover"),
+    selectThreadPanelOpen(
+      state.threadPanelVisibilityByThreadKey,
+      threadRef,
+      "popover",
+      state.threadPanelInlineOpenByDefault,
+    ),
   );
   const measurementKey = `${threadRef.environmentId}:${threadRef.threadId}:${preferredPlacement?.width ?? "popup"}:${contentKey}`;
   const [measurements, setMeasurements] = useState({
@@ -95,18 +105,28 @@ export function ThreadDetailsCard({
   // card leave popover mode. A flag left set would reopen the popover unasked
   // when the card returns to popover mode, so an open popover moves to inline; a card
   // opened as a popover before it measured can turn out to fit beside a preview.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- moves the open flag in the right panel store from popover to inline when the derived mode turns inline
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- moves the open flag in the right panel store from popover to inline when the derived mode turns inline
   useLayoutEffect(() => {
     if (mode !== "inline" || !popoverOpen) return;
     const panels = useRightPanelStore.getState();
     panels.setThreadPanelOpen(threadRef, "popover", false);
-    panels.setThreadPanelOpen(threadRef, "inline", true);
+    // A card the default already shows inline keeps following the default.
+    if (
+      !selectThreadPanelOpen(
+        panels.threadPanelVisibilityByThreadKey,
+        threadRef,
+        "inline",
+        panels.threadPanelInlineOpenByDefault,
+      )
+    ) {
+      panels.setThreadPanelOpen(threadRef, "inline", true);
+    }
   }, [mode, popoverOpen, threadRef]);
   const [contentElement, setContentElement] = useState<HTMLDivElement | null>(null);
   const { environmentId, threadId } = threadRef;
   // Re-measures when the density or measurement key changes, so each density's
   // height is measured once it renders.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- measures the card's DOM height via ResizeObserver and reports it to the canvas
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- measures the card's DOM height via ResizeObserver and reports it to the canvas
   useLayoutEffect(() => {
     const element = contentElement;
     if (!element || density === "essential") return;

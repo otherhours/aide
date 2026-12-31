@@ -12,8 +12,8 @@ import type {
   PullRequestMergeability,
   PullRequestReviewThread,
   PullRequestViewerPermissions,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,
@@ -21,7 +21,7 @@ import {
   type ProviderChangeRequestDetail,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@platy/source-control-core/server/PullRequestProvider";
 
 import * as OriginCli from "./OriginCli.ts";
 import {

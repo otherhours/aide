@@ -4,8 +4,8 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, type aide } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { makeState, rpcClient, runPromise, type platy } from "./platy.ts";
 
 const SettingsJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 const decodeSettings = Schema.decodeEffect(SettingsJson);
@@ -37,17 +37,17 @@ for await (const line of createInterface({ input: process.stdin })) {
 `;
 
 export async function withProposedPlan(
-  aide: aide,
+  platy: platy,
   origin: string,
   markdown: string,
   verify: () => Promise<void>,
 ) {
-  const project = await aide.project("demo", { "plan-agent.mjs": planAgent(markdown) });
+  const project = await platy.project("demo", { "plan-agent.mjs": planAgent(markdown) });
   const restoreSettings = await runPromise(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const settingsPath = path.join(AIDE_HOME, "userdata/settings.json");
+      const settingsPath = path.join(PLATY_HOME, "userdata/settings.json");
       const original = yield* fs.readFileString(settingsPath);
       const settings = yield* decodeSettings(original);
       const provider = {
@@ -75,7 +75,7 @@ export async function withProposedPlan(
   try {
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, origin);
+        const client = yield* rpcClient(PLATY_HOME, origin);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) =>
             (event.type === "snapshot"
@@ -89,7 +89,7 @@ export async function withProposedPlan(
         );
       }).pipe(Effect.scoped),
     );
-    const { cli } = makeState(AIDE_HOME);
+    const { cli } = makeState(PLATY_HOME);
     const started = await runPromise(
       cli([
         "thread",
@@ -107,7 +107,7 @@ export async function withProposedPlan(
       ]),
     );
     const { threadId } = JSON.parse(started.stdout) as { threadId: string };
-    await aide.open({ threadId });
+    await platy.open({ threadId });
     await verify();
   } finally {
     await runPromise(restoreSettings);

@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { resolveProviderInstanceDisplayName } from "@aide/client-runtime/state/provider-instance-display";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { resolveProviderInstanceDisplayName } from "@platy/client-runtime/state/provider-instance-display";
 import * as Atom from "effect/reactivity/Atom";
 import { CircleAlertIcon, GitBranchIcon } from "lucide-react";
 import { useGT } from "gt-react";

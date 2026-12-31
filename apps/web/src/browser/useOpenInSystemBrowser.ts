@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthTerminalOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isWildcardHost } from "@aide/shared/hostClassification";
-import { isLoopbackHost } from "@aide/shared/preview";
+import { AuthTerminalOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { isWildcardHost } from "@platy/shared/hostClassification";
+import { isLoopbackHost } from "@platy/shared/preview";
 import { msg, useMessages } from "gt-react";
 
 import { isElectron } from "~/env";

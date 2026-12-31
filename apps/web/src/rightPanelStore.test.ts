@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { EnvironmentId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { useClosedViewStore } from "./closedViewStore";
@@ -29,6 +29,7 @@ beforeEach(() => {
   useRightPanelStore.setState({
     byThreadKey: {},
     threadPanelVisibilityByThreadKey: {},
+    threadPanelInlineOpenByDefault: true,
     terminalObservationsByThreadKey: {},
     userActionRevisionByThreadKey: {},
     closeRevisionByThreadKey: {},
@@ -46,6 +47,39 @@ async function reloadRightPanelStore() {
 }
 
 describe("rightPanelStore", () => {
+  it("keeps each thread's own details card choice while the default changes", async () => {
+    const refC = scopeThreadRef("env-1" as EnvironmentId, ThreadId.make("thread-C"));
+    const setDefault = (open: boolean) =>
+      useRightPanelStore.getState().setThreadPanelInlineOpenByDefault(open);
+    const inlineOpen = (ref: typeof refA) => {
+      const state = useRightPanelStore.getState();
+      return selectThreadPanelOpen(
+        state.threadPanelVisibilityByThreadKey,
+        ref,
+        "inline",
+        state.threadPanelInlineOpenByDefault,
+      );
+    };
+    useRightPanelStore.getState().toggleThreadPanel(refB, "inline");
+    setDefault(false);
+    expect(inlineOpen(refA)).toBe(false);
+
+    useRightPanelStore.getState().toggleThreadPanel(refA, "inline");
+    useRightPanelStore.getState().openFile(refA, "src/app.ts");
+    useRightPanelStore.getState().openFile(refB, "src/app.ts");
+    useRightPanelStore.getState().setThreadPanelOpen(refC, "popover", true);
+    expect(inlineOpen(refA)).toBe(true);
+
+    await reloadRightPanelStore();
+    setDefault(false);
+    expect(inlineOpen(refA)).toBe(true);
+    expect(inlineOpen(refC)).toBe(false);
+
+    setDefault(true);
+    expect(inlineOpen(refB)).toBe(false);
+    expect(inlineOpen(refC)).toBe(true);
+  });
+
   it("opens a hosted side chat's panel actions in its parent's panel until unhosted", () => {
     const store = useRightPanelStore.getState();
     const unhost = hostRightPanel(refB, refA);
@@ -149,7 +183,7 @@ describe("rightPanelStore", () => {
     const store = useRightPanelStore.getState();
     const pr = pullRequestSurface({
       projectId: "project-a",
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number: 42,
     });
     store.openFile(refA, "src/app.ts");
@@ -256,7 +290,7 @@ describe("rightPanelStore", () => {
   const completedDiff = { kind: "diff", turnId: RunId.make("turn-1") } as const;
   const linkedPullRequest = pullRequestSurface({
     projectId: "project-a",
-    repository: "otherhours/aide",
+    repository: "otherhours/platy",
     number: 42,
   });
 
@@ -458,6 +492,7 @@ describe("rightPanelStore", () => {
         useRightPanelStore.getState().threadPanelVisibilityByThreadKey,
         refA,
         "popover",
+        true,
       );
     store.open(refA, "subagents");
     store.setThreadPanelOpen(refA, "popover", true);
@@ -559,9 +594,9 @@ describe("rightPanelStore", () => {
   it("takes a host-less pull request's host from its URL", () => {
     const sourcePullRequest = {
       projectId: "project-a",
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number: 49038,
-      url: "https://source.tanstack.com/@otherhours/aide/pull/49038",
+      url: "https://source.tanstack.com/@otherhours/platy/pull/49038",
     };
     const hosted = pullRequestSurface({ ...sourcePullRequest, host: "source.tanstack.com" });
     expect(withPullRequestUrlHost(sourcePullRequest)).toEqual({
@@ -916,11 +951,11 @@ describe("rightPanelStore", () => {
   });
 
   it("tracks one surface per pull request", () => {
-    const first = { projectId: "project-a", repository: "otherhours/aide", number: 4909 };
-    const second = { projectId: "project-a", repository: "otherhours/aide", number: 4910 };
+    const first = { projectId: "project-a", repository: "otherhours/platy", number: 4909 };
+    const second = { projectId: "project-a", repository: "otherhours/platy", number: 4910 };
     useRightPanelStore.getState().openPullRequest(refA, first);
     useRightPanelStore.getState().openPullRequest(refA, second);
-    const url = "https://gitlab.example.com/otherhours/aide/-/merge_requests/4909";
+    const url = "https://gitlab.example.com/otherhours/platy/-/merge_requests/4909";
     useRightPanelStore.getState().openPullRequest(refA, { ...first, url });
     useRightPanelStore.getState().openPullRequest(refA, first);
 

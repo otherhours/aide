@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { IssueTrackerAccountId, IssueTrackerKind } from "@aide/contracts/issue";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { IssueTrackerAccountId, IssueTrackerKind } from "@platy/contracts/issue";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mayContainStandaloneIssueLink, resolveIssueLinkTarget } from "./issueLinks.ts";

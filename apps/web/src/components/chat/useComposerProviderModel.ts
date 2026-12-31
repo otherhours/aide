@@ -4,17 +4,17 @@ import {
   useComposerDraftModelState,
 } from "../../composerDraftStore";
 import { draftModelSelectionApplies } from "../../lib/chatThreadActions";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   NO_PROVIDER_MODEL_SELECTION,
   providerInstanceEntriesFor,
   type ProviderInstanceEntry,
 } from "../../providerInstances";
-import { type UnifiedSettings } from "@aide/contracts/settings";
+import { type UnifiedSettings } from "@platy/contracts/settings";
 import { getComposerPromptInjectionState, getComposerProviderState } from "./composerProviderState";
 import { resolveComposerProviderSelection } from "../ChatView.logic";
 

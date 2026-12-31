@@ -7,16 +7,16 @@ import {
   otherClientsRevocationFailure,
   revokeDevice,
   revokeOnEnvironments,
-} from "@aide/client-runtime/access-matrix";
-import { revokedOtherClientsMessage } from "@aide/client-runtime/environment-access";
+} from "@platy/client-runtime/access-matrix";
+import { revokedOtherClientsMessage } from "@platy/client-runtime/environment-access";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthAccessWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/state/runtime";
+import { AuthAccessWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { type M, msg, T, useGT } from "gt-react";
 import { useState } from "react";
 

@@ -1,10 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  hasSignedInAccount,
-  MULTIPLE_ACCOUNTS_FAQ_URL,
-} from "@aide/client-runtime/new-provider";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { hasSignedInAccount, MULTIPLE_ACCOUNTS_FAQ_URL } from "@platy/client-runtime/new-provider";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import { T, Var } from "gt-react";
 import { ExternalLinkIcon, InfoIcon } from "lucide-react";
 
@@ -32,7 +29,7 @@ export function MultipleAccountsNote({
         <p>
           <T>
             We do not recommend managing multiple{" "}
-            <Var>{providerClients.get(driver)?.label ?? driver}</Var> accounts in aide.{" "}
+            <Var>{providerClients.get(driver)?.label ?? driver}</Var> accounts in platy.{" "}
             <InlineButton
               render={<a href={MULTIPLE_ACCOUNTS_FAQ_URL} target="_blank" rel="noreferrer" />}
             >

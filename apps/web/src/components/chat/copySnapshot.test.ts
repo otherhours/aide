@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ComposerContextId } from "@aide/contracts/composerContext";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ComposerContextId } from "@platy/contracts/composerContext";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@aide/shared/composerContextClipboard";
+} from "@platy/shared/composerContextClipboard";
 import { expect, it } from "vite-plus/test";
 
 import { copySnapshot } from "./copySnapshot";

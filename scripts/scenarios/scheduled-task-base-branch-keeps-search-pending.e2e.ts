@@ -2,13 +2,13 @@
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 test(
   "The scheduled-task base picker waits for search results before reporting no refs",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
     const names = Array.from(
       { length: 110 },
       (_, index) => `feature-${String(index).padStart(3, "0")}`,
@@ -44,7 +44,7 @@ test(
       };
     });
 
-    await aide.open("/settings/scheduled-tasks");
+    await platy.open("/settings/scheduled-tasks");
     const newTask = screen.getByRole("button", "New task");
     await newTask.waitFor({ timeout: 60_000 });
     await newTask.click();

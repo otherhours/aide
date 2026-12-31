@@ -1,5 +1,5 @@
-import type { ScheduledTaskWebhookEndpoint } from "@aide/contracts/scheduledTask";
-import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
+import type { ScheduledTaskWebhookEndpoint } from "@platy/contracts/scheduledTask";
+import { isLocalLoopbackHost } from "@platy/shared/hostClassification";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -29,7 +29,9 @@ export function webhookAddress(
     address: url.href,
     copyable: true,
     note: isLocalLoopbackHost(url.hostname)
-      ? resolve(msg("Only this computer can call this address. Link remote relay for a public URL."))
+      ? resolve(
+          msg("Only this computer can call this address. Link remote relay for a public URL."),
+        )
       : resolve(
           msg(
             "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy. Link remote relay for a public URL.",

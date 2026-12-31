@@ -1,7 +1,7 @@
 import * as NodeUtil from "node:util";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import { PosixProbeTimeoutStart } from "@aide/shared/shell";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { PosixProbeTimeoutStart } from "@platy/shared/shell";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -19,7 +19,7 @@ import * as ServerOwnership from "./serverOwnership.ts";
 const layerServer = Layer.unwrap(
   Effect.gen(function* () {
     const config = yield* ServerConfig.ServerConfig;
-    // Before anything opens the database: one server per aide home.
+    // Before anything opens the database: one server per platy home.
     const ownership = yield* ServerOwnership.acquireServerOwnership(config.serverRuntimeStatePath);
     yield* ServerOwnership.claimServerOwnerMachine(config.serverRuntimeStatePath);
 

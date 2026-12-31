@@ -1,12 +1,12 @@
 // oxlint-disable effecttsgo/node-builtin-import -- The scenario stages a local ACP executable.
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 const ACP = `
 import { createInterface } from "node:readline";
@@ -45,12 +45,12 @@ for await (const line of createInterface({ input: process.stdin })) {
 test(
   "Native ACP conversations remain available when an agent returns a large page",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo", { "session-agent.mjs": ACP });
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("demo", { "session-agent.mjs": ACP });
     const instanceId = ProviderInstanceId.make("scenario-large-session-page");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {},
           providerInstanceMutation: {
@@ -71,7 +71,7 @@ test(
       }).pipe(Effect.scoped),
     );
 
-    await aide.open(`/settings/providers?instanceId=${instanceId}`);
+    await platy.open(`/settings/providers?instanceId=${instanceId}`);
     await screen.getByRole("button", "List sessions", { exact: true }).tap({ timeout: 60_000 });
     const more = screen.getByRole("button", "Load more", { exact: true });
     const loading = screen.getByRole("button", "Loading", { exact: true });

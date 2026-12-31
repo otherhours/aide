@@ -1,11 +1,11 @@
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AuthMcpClientAccess } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   type PeerLinkCreateInput,
   type PeerLinkFailureKind,
   type PeerLinkSummary,
   peerLinkFailureKind,
-} from "@aide/contracts/peerLink";
+} from "@platy/contracts/peerLink";
 import * as Result from "effect/Result";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
@@ -194,7 +194,7 @@ export const linkBatchFailureLabel = (failure: LinkBatchFailure, resolve: M = mS
  * Only the linking environment's own error passes its message through:
  * anything else may carry the request, and with it the pairing code.
  */
-export const linkFailure = (failure: unknown): LinkAttemptOutcome & { readonly kind: "failed" } => {
+const linkFailure = (failure: unknown): LinkAttemptOutcome & { readonly kind: "failed" } => {
   if (
     typeof failure === "object" &&
     failure !== null &&

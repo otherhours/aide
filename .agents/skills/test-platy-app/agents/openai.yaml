@@ -1,0 +1,4 @@
+interface:
+  display_name: "platy App Testing"
+  short_description: "Test web and desktop in platy's Browser panel"
+  default_prompt: "Use $test-platy-app to verify the affected web or desktop flow through platy's Browser panel."

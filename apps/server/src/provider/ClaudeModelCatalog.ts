@@ -1,10 +1,10 @@
-import type { CustomModelSetting, ModelCapabilities } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { CustomModelSetting, ModelCapabilities } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import type {
   ServerProviderModel,
   ServerProviderUpdateRequiredModel,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import type { ModelInfo as ClaudeModelInfo } from "@anthropic-ai/claude-agent-sdk";
 import * as Option from "effect/Option";
 import {
@@ -12,8 +12,8 @@ import {
   getProviderOptionCurrentValue,
   getProviderOptionDescriptors,
   readCustomModelEntries,
-} from "@aide/shared/model";
-import { compareSemverVersions } from "@aide/shared/semver";
+} from "@platy/shared/model";
+import { compareSemverVersions } from "@platy/shared/semver";
 
 import {
   type ClaudeCodeCompatibility,
@@ -21,7 +21,7 @@ import {
   decodeClaudeModelAdapter,
   decodeClaudeProfileAdapter,
 } from "./ClaudeModelManifest.ts";
-import * as ModelCatalog from "@aide/provider-core/server/ModelCatalog";
+import * as ModelCatalog from "@platy/provider-core/server/ModelCatalog";
 import { BUNDLED_MODEL_MANIFEST, resolveProviderCatalog } from "./ModelManifest.ts";
 
 const CLAUDE = ProviderDriverKind.make("claudeAgent");
@@ -481,6 +481,40 @@ function resolveClaudeModelSettingsKey(
       match = model.slug;
   }
   return match;
+}
+
+// What Claude Code's `auto` picks for every model with a native 1M window (2.1.334 and later).
+const CLAUDE_AUTO_COMPACT_WINDOW = 400_000;
+
+/**
+ * Launch `modelSettings` that give 1M models Claude Code's own `auto` window, which it can leave at
+ * 1M under platy's entrypoint. Launch settings outrank settings files, so a model with a window in any
+ * of `sources` is left out.
+ */
+export function claudeAutoCompactModelSettings(
+  catalog: ClaudeModelCatalog,
+  sources: ReadonlyArray<{
+    readonly autoCompactWindow?: unknown;
+    readonly modelSettings?: unknown;
+  }>,
+): Readonly<Record<string, { readonly autoCompactWindow: number }>> {
+  if (sources.some((source) => typeof source.autoCompactWindow === "number")) return {};
+  const configured = new Set<string | undefined>();
+  for (const { modelSettings } of sources) {
+    if (typeof modelSettings !== "object" || modelSettings === null) continue;
+    for (const [key, settings] of Object.entries(modelSettings)) {
+      if (typeof settings?.autoCompactWindow !== "number") continue;
+      // For the window, unlike the effort cap, Claude Code also reads `claude-opus-5.6`.
+      configured.add(resolveClaudeModelSettingsKey(catalog, key.replaceAll(".", "-")));
+    }
+  }
+  return Object.fromEntries(
+    catalog.models.flatMap(({ model, runtime }) =>
+      runtime.fixedContextWindowTokens === 1_000_000 && !configured.has(model.slug)
+        ? [[model.slug, { autoCompactWindow: CLAUDE_AUTO_COMPACT_WINDOW }]]
+        : [],
+    ),
+  );
 }
 
 /** Keys `modelSettings` caps by canonical slug, keeping the lowest cap when several keys name one model. */

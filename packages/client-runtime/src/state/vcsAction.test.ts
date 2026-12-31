@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type {
   GitActionProgressEvent,
   GitRunStackedActionResult,
   VcsListRefsInput,
   VcsStatusResult,
-} from "@aide/contracts/git";
+} from "@platy/contracts/git";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

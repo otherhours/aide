@@ -1,13 +1,13 @@
-import { errorDisplayMessage, thrownErrorMessage } from "@aide/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@platy/client-runtime/errors";
 import { useRef, useSyncExternalStore, use } from "react";
 import { useSyncExternalStoreWithSelector } from "use-sync-external-store/with-selector";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthSettingsWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type {
   ProviderInstanceMutation,
   ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
+} from "@platy/contracts/providerInstance";
 import {
   DEFAULT_SERVER_SETTINGS,
   requiredScopesForServerSettingsPatch,
@@ -18,13 +18,13 @@ import {
   type ClientSettings,
   type EnvironmentIdentificationMode,
   type UnifiedSettings,
-} from "@aide/contracts/settings";
-import { safeErrorLogAttributes } from "@aide/client-runtime/errors";
+} from "@platy/contracts/settings";
+import { safeErrorLogAttributes } from "@platy/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { ensureLocalApi } from "~/localApi";
 import { subscribeBrowserClientSettingsWrites } from "~/clientPersistenceStorage";
 import {
@@ -37,7 +37,7 @@ import {
 import {
   modelPreferencesMigrationPatch,
   resolveModelPreferences,
-} from "@aide/shared/serverSettings";
+} from "@platy/shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Struct from "effect/Struct";
 import * as Option from "effect/Option";

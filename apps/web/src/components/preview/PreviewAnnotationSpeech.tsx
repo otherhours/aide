@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   DesktopPreviewAnnotationVoiceConfig,
   DesktopPreviewAnnotationVoiceEvent,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
 import { useEffect, useRef } from "react";
@@ -49,7 +49,7 @@ export function PreviewAnnotationSpeech({
   const draft = useRef({ text: "", cursor: 0, selectionEnd: 0 });
   const keys = useRef<DictationKeyHandlers | null>(null);
   const guestFocused = useRef(false);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- notices focus returning from the preview guest to this window
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- notices focus returning from the preview guest to this window
   useEffect(() => {
     const onFocus = () => {
       guestFocused.current = false;
@@ -107,7 +107,7 @@ export function PreviewAnnotationSpeech({
     blocksSubmission,
   };
   const current = useRef({ speech, voiceState });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- publishes committed speech actions and state to the desktop IPC listener
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- publishes committed speech actions and state to the desktop IPC listener
   useEffect(() => {
     current.current = { speech, voiceState };
   });
@@ -125,11 +125,11 @@ export function PreviewAnnotationSpeech({
       }
     },
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- mirrors every committed voice state change into the preview guest
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- mirrors every committed voice state change into the preview guest
   useEffect(() => {
     void publish(voiceState, null);
   }, [publish, voiceState]);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to gestures the preview guest relays for this session
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- subscribes to gestures the preview guest relays for this session
   useEffect(
     () =>
       previewBridge?.annotationVoice.onEvent(

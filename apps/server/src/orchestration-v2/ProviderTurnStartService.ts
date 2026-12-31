@@ -7,8 +7,8 @@ import {
   type CheckpointId,
   type MessageId,
   type ProviderTurnId,
-} from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@platy/contracts/chatAttachment";
 import {
   WORKSPACE_MISSING_ERROR_CODE,
   missingWorkspaceMessage,
@@ -27,16 +27,16 @@ import {
   type OrchestrationV2RunAttempt,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   classifyCodexManagedError,
   isCodexRejectedAudioInput,
 } from "../provider/CodexManagedErrors.ts";
-import { runRanAfter } from "@aide/shared/orchestrationV2ThreadError";
-import { modelSelectionsEqual } from "@aide/shared/model";
-import { resolveAideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
-import { projectComposerContextForProvider } from "@aide/shared/composerContextReferences";
-import { expandAssistantCitationsForProvider } from "@aide/shared/assistantCitations";
+import { runRanAfter } from "@platy/shared/orchestrationV2ThreadError";
+import { modelSelectionsEqual } from "@platy/shared/model";
+import { resolvePlatyMcpToolId } from "@platy/shared/platyMcpToolPresentation";
+import { projectComposerContextForProvider } from "@platy/shared/composerContextReferences";
+import { expandAssistantCitationsForProvider } from "@platy/shared/assistantCitations";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -98,7 +98,7 @@ import {
   contextUsageForHandoff,
   historicalMessage,
   latestNativeContextUsage,
-} from "@aide/provider-core/server/handoffBudget";
+} from "@platy/provider-core/server/handoffBudget";
 import {
   deliverContextHandoffs,
   groupedCommandName,
@@ -107,19 +107,19 @@ import {
   withInlineContext,
 } from "./ContextHandoffDelivery.ts";
 import { isProviderCommand, outputInstructions } from "./runOutput.ts";
-import { canSuggestPrompt } from "@aide/provider-core/server/promptSuggestion";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import { canSuggestPrompt } from "@platy/provider-core/server/promptSuggestion";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import { joinWaitingSteers, restartSteerPrompt } from "./restartSteerPrompt.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import { unsentManualContinuationSource } from "@aide/shared/orchestrationV2ManualContinuation";
+import { unsentManualContinuationSource } from "@platy/shared/orchestrationV2ManualContinuation";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import {
   ContextHandoffBackgroundWorkError,
   knownProviderFailureMessage,
   makeProviderFailure,
-} from "@aide/provider-core/server/failure";
+} from "@platy/provider-core/server/failure";
 import * as RunExecutionService from "./RunExecutionService.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
 import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
@@ -487,7 +487,7 @@ export const isProviderTurnStartRunStateMissingError = Schema.is(
 const RESUME_PROMPT = "Continue where you left off.";
 
 const START_GAVE_UP_MESSAGE =
-  "aide could not start this turn. Send the message again; if it keeps failing, check the server logs.";
+  "platy could not start this turn. Send the message again; if it keeps failing, check the server logs.";
 
 const startFailureMessage = (error: Error): string => {
   const nestedCause = "cause" in error ? error.cause : undefined;
@@ -522,7 +522,7 @@ export interface ProviderTurnStartServiceV2Shape {
 export class ProviderTurnStartServiceV2 extends Context.Service<
   ProviderTurnStartServiceV2,
   ProviderTurnStartServiceV2Shape
->()("aide/orchestration-v2/ProviderTurnStartService/ProviderTurnStartServiceV2") {}
+>()("platy/orchestration-v2/ProviderTurnStartService/ProviderTurnStartServiceV2") {}
 
 export const layer: Layer.Layer<
   ProviderTurnStartServiceV2,
@@ -688,7 +688,7 @@ export const layer: Layer.Layer<
                 (candidate.providerTurnId === null ||
                   candidate.providerTurnId === providerTurnId) &&
                 candidate.toolNonExecutionKind !== "declined" &&
-                resolveAideMcpToolId(candidate.toolName) === "aide_worktree_handoff" &&
+                resolvePlatyMcpToolId(candidate.toolName) === "platy_worktree_handoff" &&
                 (!Predicate.hasProperty(candidate.input, "branch") ||
                   candidate.input.branch === thread.branch),
             );
@@ -1894,7 +1894,7 @@ export const layer: Layer.Layer<
               providerInstanceId: providerThread.providerInstanceId,
               nativeThreadId: initialNativeThreadId,
             });
-      // An imported session whose history was never copied and that ran no turn here: aide holds
+      // An imported session whose history was never copied and that ran no turn here: platy holds
       // nothing to carry into a fresh session, so a reply there would start an unrelated conversation.
       const requireExistingSession =
         importedProviderThreadId !== undefined &&

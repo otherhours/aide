@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
-import { htmlRenderFromToolItem, sentMessageFromToolItem } from "@aide/shared/toolOutput";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
+import { htmlRenderFromToolItem, sentMessageFromToolItem } from "@platy/shared/toolOutput";
 import type * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

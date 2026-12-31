@@ -1,12 +1,12 @@
-import { EnvironmentRegistry } from "@aide/client-runtime/connection";
+import { EnvironmentRegistry } from "@platy/client-runtime/connection";
 import {
   EnvironmentRpcSubscriptionObserver,
   request,
   type EnvironmentRpcSubscriptionObservation,
-} from "@aide/client-runtime/rpc";
-import type { BackgroundScope, ClientActivityReportInput } from "@aide/contracts/background";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/client-runtime/rpc";
+import type { BackgroundScope, ClientActivityReportInput } from "@platy/contracts/background";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -21,7 +21,7 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import { isPageInView, subscribePageInView } from "./documentActivity";
 import { randomUUID } from "./utils";
 
-const CLIENT_ID_STORAGE_KEY = "aide.backgroundActivity.clientId";
+const CLIENT_ID_STORAGE_KEY = "platy.backgroundActivity.clientId";
 const REPORT_INTERVAL_MS = 75_000;
 // Capped tightly so a stalled lookup cannot push renewals past the 120s lease.
 const STATE_LOOKUP_TIMEOUT_MS = 2_000;

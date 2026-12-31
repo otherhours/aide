@@ -3,6 +3,10 @@ import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import * as EffectVitest from "@effect/vitest";
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
 import { describe, expect, it } from "vite-plus/test";
 
 import { extractedTextPath } from "./attachmentPaths.ts";
@@ -10,6 +14,8 @@ import {
   chatAttachmentStableKey,
   createAttachmentId,
   createDeterministicAttachmentId,
+  linkThreadAttachmentView,
+  removeAttachmentFiles,
   planAttachmentClaim,
   parseThreadSegmentFromAttachmentId,
   sweepStalePendingAttachments,
@@ -49,7 +55,7 @@ describe("attachmentStore", () => {
 
   it("rejects thread-owned attachments even when thread segments collide", () => {
     const attachmentsDir = NodeFS.mkdtempSync(
-      NodePath.join(NodeOS.tmpdir(), "aide-attachment-ownership-"),
+      NodePath.join(NodeOS.tmpdir(), "platy-attachment-ownership-"),
     );
     try {
       const attachmentId = "a-b-00000000-0000-4000-8000-000000000003";
@@ -66,7 +72,7 @@ describe("attachmentStore", () => {
 
   it("removes expired pending and partial files without touching thread attachments", () => {
     const attachmentsDir = NodeFS.mkdtempSync(
-      NodePath.join(NodeOS.tmpdir(), "aide-attachment-sweep-"),
+      NodePath.join(NodeOS.tmpdir(), "platy-attachment-sweep-"),
     );
     try {
       const now = 1_800_000_000_000;
@@ -103,12 +109,46 @@ describe("attachmentStore", () => {
   });
 });
 
+describe("linkThreadAttachmentView", () => {
+  EffectVitest.it.effect(
+    "gives a thread a folder holding only its own attachments, removed with them",
+    () =>
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "platy-attachment-view-",
+        });
+        const store = (threadId: string, extension: string) => {
+          const path = NodePath.join(attachmentsDir, `${createAttachmentId(threadId)}${extension}`);
+          NodeFS.writeFileSync(path, threadId);
+          return path;
+        };
+        const imageA = store("thread-a", ".png");
+        const documentA = store("thread-a", ".docx");
+        NodeFS.writeFileSync(extractedTextPath(documentA), "text");
+        const imageB = store("thread-b", ".png");
+
+        const [viewA, viewDocumentA, viewB] = yield* Effect.forEach(
+          [imageA, documentA, imageB],
+          (path) => linkThreadAttachmentView(fileSystem, path),
+        );
+        yield* removeAttachmentFiles(fileSystem, documentA);
+
+        const folderA = NodePath.dirname(viewA!);
+        expect(NodePath.dirname(viewDocumentA!)).toBe(folderA);
+        expect(NodePath.dirname(viewB!)).not.toBe(folderA);
+        expect(NodeFS.readdirSync(folderA)).toEqual([NodePath.basename(imageA)]);
+        expect(NodeFS.readFileSync(viewA!, "utf8")).toBe("thread-a");
+      }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+  );
+});
+
 describe("threadHtmlRenderAttachmentIds", () => {
   it("returns pages this thread published and skips other threads' and failed calls", () => {
     const own = createAttachmentId("thread-a", "html")!;
     const other = createAttachmentId("thread-b", "html")!;
     const render = (attachmentId: string, extra = {}) => ({
-      toolName: "mcp__aide__html_render",
+      toolName: "mcp__platy__html_render",
       output: [
         {
           type: "text",
@@ -121,7 +161,7 @@ describe("threadHtmlRenderAttachmentIds", () => {
         render(own),
         render(other),
         render(createAttachmentId("thread-a", "html")!, { isError: true }),
-        { toolName: "mcp__aide__html_preview", output: render(own).output },
+        { toolName: "mcp__platy__html_preview", output: render(own).output },
       ]),
     ).toEqual([own]);
   });

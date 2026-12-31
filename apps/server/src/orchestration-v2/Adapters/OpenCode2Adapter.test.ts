@@ -11,44 +11,44 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   ChatAttachmentId,
   ChatFileAttachment,
   ChatImageAttachment,
-} from "@aide/contracts/chatAttachment";
-import { ComposerContextId } from "@aide/contracts/composerContext";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/chatAttachment";
+import { ComposerContextId } from "@platy/contracts/composerContext";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2ProviderFailure,
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderTurn,
   ProviderReplayEntry,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { PROVIDER_RETRY_BUDGET_MS } from "@aide/provider-core/server/failure";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import { PROVIDER_RETRY_BUDGET_MS } from "@platy/provider-core/server/failure";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import { buildRuntimeInstructions } from "@platy/provider-core/server/runtimeInstructions";
 import {
   OPENCODE_2_STILL_STOPPING,
   OPENCODE_PROVIDER,
-  aideMcpServerName,
-} from "@aide/provider-opencode/testing";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { makeProviderReplayGate } from "@aide/provider-testing/replayGate";
+  platyMcpServerName,
+} from "@platy/provider-opencode/testing";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { makeProviderReplayGate } from "@platy/provider-testing/replayGate";
 import {
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@aide/shared/assistantCitations";
-import { projectComposerContextForProvider } from "@aide/shared/composerContextReferences";
-import { AIDE_MCP_TOOL_NAMES } from "@aide/shared/aideMcpToolPresentation";
+} from "@platy/shared/assistantCitations";
+import { projectComposerContextForProvider } from "@platy/shared/composerContextReferences";
+import { PLATY_MCP_TOOL_NAMES } from "@platy/shared/platyMcpToolPresentation";
 import {
   htmlRenderFromToolItem,
   sentMessageFromToolItem,
   toolOutputImages,
-} from "@aide/shared/toolOutput";
+} from "@platy/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -60,6 +60,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Latch from "effect/Latch";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
+import * as Scope from "effect/Scope";
+import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { resolveAttachmentPath } from "../../attachmentStore.ts";
@@ -78,9 +80,9 @@ const instanceId = ProviderInstanceId.make("opencode");
 const threadId = ThreadId.make("thread:opencode2-adapter");
 const providerSessionId = ProviderSessionId.make("provider-session:opencode2-adapter");
 const STEER_MSG_ID = MessageId.make(`message:${threadId}:steer:1`);
-const STEER_ID = `msg_aide_steer_${SESSION}:${STEER_MSG_ID}`;
+const STEER_ID = `msg_platy_steer_${SESSION}:${STEER_MSG_ID}`;
 const turnNativeId = (n: number, sentAt: DateTime.Utc) =>
-  `msg_aide_turn_${SESSION}:attempt:${threadId}:${n}:${DateTime.toEpochMillis(sentAt)}`;
+  `msg_platy_turn_${SESSION}:attempt:${threadId}:${n}:${DateTime.toEpochMillis(sentAt)}`;
 const bigPickle: ModelSelection = { instanceId, model: "opencode/big-pickle" };
 const defaultModel = { id: "big-pickle", providerID: "opencode", variant: "default" };
 const testLayer = AdapterHarness.testLayer();
@@ -136,8 +138,8 @@ const ev = (
 });
 
 const externalMcpRules = [
-  rule("aide-code-*", "*", "deny"),
-  rule("aide-code-c26f2f1fb6fbbcc2_*", "*", "allow"),
+  rule("platy-code-*", "*", "deny"),
+  rule("platy-code-c26f2f1fb6fbbcc2_*", "*", "allow"),
   rule("t3u-*", "*", "deny"),
 ];
 const automationRules = [
@@ -147,11 +149,11 @@ const automationRules = [
   rule("automation_resume", "*", "deny"),
   rule("automation_delete", "*", "deny"),
 ];
-// Only a server aide started lacks the desktop window OpenCode's browser tools need.
+// Only a server platy started lacks the desktop window OpenCode's browser tools need.
 const browserRule = rule("browser", "*", "deny");
 const mcpRules = [...externalMcpRules, browserRule, ...automationRules];
-const externalAideRules = [rule("*", "*", "allow"), ...externalMcpRules];
-const aideRules = [rule("*", "*", "allow"), ...mcpRules];
+const externalPlatyRules = [rule("*", "*", "allow"), ...externalMcpRules];
+const platyRules = [rule("*", "*", "allow"), ...mcpRules];
 const buildPaths = [
   rule("external_directory", "/home/.local/share/opencode/tool-output/*", "allow"),
 ];
@@ -165,7 +167,7 @@ const supervisedRules = [
 const sessionInfo = (ov: Record<string, unknown> = {}) => ({
   id: SESSION,
   title: TITLE,
-  permissions: aideRules,
+  permissions: platyRules,
   projectID: "global",
   model: defaultModel,
   cost: 0,
@@ -392,7 +394,7 @@ const dirModels = (dir: string) =>
     { ...modelCatalog, location: { directory: dir } },
   );
 const instructionsPut = (sessionID: string, value = "<any>") =>
-  req("session.instructions.entry.put", { sessionID, key: "aide", value });
+  req("session.instructions.entry.put", { sessionID, key: "platy", value });
 const withInstructions = (
   entries: ReadonlyArray<ProviderReplayEntry>,
 ): ReadonlyArray<ProviderReplayEntry> => {
@@ -540,7 +542,7 @@ const openResumed = Effect.fn("openResumed")(function* (
       ...reqData(
         "session.get",
         { sessionID: SESSION },
-        sessionInfo({ permissions: opts?.external ? externalAideRules : aideRules }),
+        sessionInfo({ permissions: opts?.external ? externalPlatyRules : platyRules }),
       ),
       ...openRequests(),
       ...(opts?.external ? [] : activeSeq()),
@@ -557,7 +559,7 @@ const openResumed = Effect.fn("openResumed")(function* (
         ...(opts?.supervised
           ? [
               ...req("agent.list", "<any>", agentList),
-              // aide's MCP rule holds a hash of the thread id.
+              // platy's MCP rule holds a hash of the thread id.
               ...req(
                 "session.update",
                 opts.appThreadId === undefined
@@ -887,7 +889,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             { sessionID: SESSION },
             sessionInfo({ permissions: planRules }),
           ),
-          ...req("session.update", { sessionID: SESSION, permissions: aideRules }),
+          ...req("session.update", { sessionID: SESSION, permissions: platyRules }),
           ...req("session.switchAgent", { sessionID: SESSION, agent: "build" }),
           ...promptSeq(),
           execOk(),
@@ -1970,7 +1972,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       }),
   );
 
-  it.effect("gives native subagents aide's instructions without the thread's model", () =>
+  it.effect("gives native subagents platy's instructions without the thread's model", () =>
     Effect.gen(function* () {
       const forSubagents = buildRuntimeInstructions({ harness: "OpenCode" });
       const { thread } = yield* openResumed([
@@ -1980,7 +1982,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         returnedRunning("call-middle", MIDDLE),
         execStart(MIDDLE),
         ...subagentStart(MIDDLE, "call-deep", DEEP, "Deep", true, forSubagents),
-        // A child of a session aide does not own gets nothing.
+        // A child of a session platy does not own gets nothing.
         ev("session.created", childCreated(CHILD, { parentID: "ses_unowned" })),
         execOk(),
       ]);
@@ -2280,7 +2282,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     }),
   );
 
-  it.effect("moves session on worktree change and forgets thread when deleted outside aide", () =>
+  it.effect("moves session on worktree change and forgets thread when deleted outside platy", () =>
     Effect.gen(function* () {
       const target = "/work/opencode2-feature";
       const h = yield* openHarness(
@@ -2367,7 +2369,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       assert.equal(ended.status, "failed");
       assert.equal(
         ended.failure?.message,
-        "OpenCode is waiting on a request aide couldn't answer.",
+        "OpenCode is waiting on a request platy couldn't answer.",
       );
       assert.equal(response._tag, s.outcome);
     }),
@@ -2436,7 +2438,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
   it.effect("reads own attachments without asking and keeps asking for another thread's", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-oc2-own-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-oc2-own-" });
       const attachmentsDir = `${root}/attachments`;
       yield* fs.makeDirectory(attachmentsDir);
       yield* fs.symlink(attachmentsDir, `${root}/link`);
@@ -2936,7 +2938,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     (delivery) =>
       Effect.gen(function* () {
         const nextId = MessageId.make(`message:${threadId}:steer:2`);
-        const nextInbox = `msg_aide_steer_${SESSION}:${nextId}`;
+        const nextInbox = `msg_platy_steer_${SESSION}:${nextId}`;
         const reconnect = reconnected(
           {},
           "succeeded",
@@ -3263,10 +3265,10 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         [
           ...promptSeq("<any>", PROMPT_ID),
           execStart(),
-          ...steerSeq(`msg_aide_steer_${SESSION}:${firstMessage}`, "steered"),
+          ...steerSeq(`msg_platy_steer_${SESSION}:${firstMessage}`, "steered"),
           execOk(),
           ...inbox,
-          ...steerSeq(`msg_aide_steer_${SESSION}:${secondMessage}`, "steered"),
+          ...steerSeq(`msg_platy_steer_${SESSION}:${secondMessage}`, "steered"),
           ...history,
           ...inbox,
           ...history,
@@ -3722,7 +3724,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         { onPrompt: (input) => prompts.push(input) },
       );
       const text = projectComposerContextForProvider({
-        text: "[run.sh L3](aide-context://v1/review-comment/ctx_c)",
+        text: "[run.sh L3](platy-context://v1/review-comment/ctx_c)",
         records: [
           {
             version: 1,
@@ -4159,7 +4161,13 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             harness
               .eventsOf("turn_item.updated")
               .flatMap((e) => (e.turnItem.type === "assistant_message" ? [e.turnItem.text] : [])),
-            ["Before", "Before", "Before and after.", "Before and after."],
+            ["Before", "Before", "Before and after."],
+          );
+          assert.deepEqual(
+            harness
+              .eventsOf("node.updated")
+              .flatMap((e) => (e.node.kind === "assistant_message" ? [e.node.status] : [])),
+            ["running", "completed"],
           );
         }
       }),
@@ -4195,17 +4203,42 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     }),
   );
 
-  it.effect("publishes one running node per reasoning block and every text update", () =>
+  it.effect("publishes one running node per reasoning block and its latest text", () =>
     Effect.gen(function* () {
-      const { harness, thread } = yield* openResumed([
-        ...promptSeq(),
-        ...["Is ", "391 ", "prime?"].map((delta) => reasoningEv("delta", 0, { delta })),
-        reasoningEv("ended", 0, { text: "Is 391 prime?" }),
-        ...["No: ", "17 × 23."].map((delta) => reasoningEv("delta", 1, { delta })),
-        reasoningEv("ended", 1, { text: "No: 17 × 23." }),
-        execOk(),
-      ]);
-      yield* thread.turn("hi");
+      const gate = makeProviderReplayGate(["block-end"]);
+      const { harness, thread } = yield* openResumed(
+        [
+          ...promptSeq(),
+          ...["Is ", "391 ", "prime?"].map((delta) => reasoningEv("delta", 0, { delta })),
+          ev(
+            "session.reasoning.ended",
+            {
+              sessionID: SESSION,
+              assistantMessageID: "msg_assistant_gap",
+              ordinal: 0,
+              text: "Is 391 prime?",
+            },
+            "block-end",
+          ),
+          ...["No: ", "17 × 23."].map((delta) => reasoningEv("delta", 1, { delta })),
+          reasoningEv("ended", 1, { text: "No: 17 × 23." }),
+          execOk(),
+        ],
+        { replayGate: gate },
+      );
+      const turn = yield* thread.startTurn("hi");
+      yield* Effect.promise(() => gate.waitForReached("block-end"));
+      yield* TestClock.adjust("50 millis");
+      // The timer sends the latest text while the block is still open.
+      yield* harness.awaitEventOf(
+        "turn_item.updated",
+        (e) =>
+          e.turnItem.type === "reasoning" &&
+          e.turnItem.streaming &&
+          e.turnItem.text === "Is 391 prime?",
+      );
+      gate.release("block-end");
+      yield* turn.awaitTerminal();
       assert.deepEqual(
         harness
           .eventsOf("node.updated")
@@ -4216,17 +4249,65 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         harness
           .eventsOf("turn_item.updated")
           .flatMap((e) => (e.turnItem.type === "reasoning" ? [e.turnItem.text] : [])),
-        [
-          "Is ",
-          "Is 391 ",
-          "Is 391 prime?",
-          "Is 391 prime?",
-          "No: ",
-          "No: 17 × 23.",
-          "No: 17 × 23.",
-        ],
+        ["Is ", "Is 391 prime?", "Is 391 prime?", "No: ", "No: 17 × 23."],
       );
     }),
+  );
+
+  it.effect.each(["timer", "close"] as const)(
+    "sends waiting text while a finished shell's output is read (%s)",
+    (trigger) =>
+      Effect.gen(function* () {
+        const shellID = "sh_background";
+        const textDelta = (delta: string) =>
+          ev("session.text.delta", {
+            sessionID: SESSION,
+            assistantMessageID: "msg_assistant_after",
+            ordinal: 0,
+            delta,
+          });
+        const reading = yield* Deferred.make<void>();
+        let reads = 0;
+        const scope = yield* Scope.make();
+        const { harness, thread, session } = yield* openResumed(
+          [
+            ...promptSeq(),
+            execStart(),
+            ...toolOk(
+              "call-shell",
+              "shell",
+              { command: "echo retained", background: true },
+              [{ type: "text", text: "Launched" }],
+              { shellID },
+            ),
+            ...shellOut("retained\n", 9),
+            textDelta("One"),
+            textDelta(" two"),
+            ev("shell.exited", { id: shellID, exit: 0, status: "exited" }),
+            ...shellOut("", 9),
+          ],
+          {
+            beforeResponse: (p) =>
+              p.endsWith("/output") && ++reads === 2
+                ? Deferred.succeed(reading, undefined).pipe(Effect.andThen(Effect.never))
+                : Effect.void,
+          },
+        ).pipe(Scope.provide(scope));
+        yield* thread.startTurn("hi");
+        yield* Deferred.await(reading);
+        if (trigger === "timer") {
+          yield* TestClock.adjust("50 millis");
+          yield* harness.awaitEventOf("message.updated", (e) => e.message.text === "One two");
+        }
+        yield* Scope.close(scope, Exit.void);
+        if (trigger === "close") {
+          const sent = yield* session.events.pipe(Stream.take(2), Stream.runCollect);
+          assert.deepEqual(
+            sent.flatMap((e) => (e.type === "message.updated" ? [e.message.text] : [])),
+            ["One two"],
+          );
+        }
+      }),
   );
 
   it.effect("reports the child's model on a call that resumes it without naming one", () =>
@@ -4310,7 +4391,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     "keeps MCP %s as a dynamic tool through its lifecycle",
     (toolName) =>
       Effect.gen(function* () {
-        const name = toolName === "html_preview" ? `aide-code-web_${toolName}` : toolName;
+        const name = toolName === "html_preview" ? `platy-code-web_${toolName}` : toolName;
         const input = { html: "<p>Preview</p>" };
         const { harness, thread } = yield* openResumed([
           ...promptSeq(),
@@ -4446,7 +4527,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       Effect.gen(function* () {
         const mcp = yield* McpProviderSessions.McpProviderSessions;
         yield* Effect.addFinalizer(() => mcp.clear(threadId));
-        const server = "aide-code-c26f2f1fb6fbbcc2";
+        const server = "platy-code-c26f2f1fb6fbbcc2";
         const pages = [
           { html: "<p>orbits</p>", title: "Orbits", height: 480 },
           { html: "<p>scale</p>", title: "Scale", height: 1490 },
@@ -4523,7 +4604,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
                 tc("search", { query: "html" }),
                 tc(`${server}.html_preview`, { html: pages[0]!.html, width: 728 }),
                 tc(`${server}.html_render`, pages[0]!),
-                tc("aide-code-thread_other.html_render", pages[1]!),
+                tc("platy-code-thread_other.html_render", pages[1]!),
                 tc(`${server}.html_render`, pages[1]!),
               ],
               truncated: false,
@@ -4552,6 +4633,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             },
             true,
           ),
+          ...toolOk("call-edit", "edit", { filePath: "README" }, []),
           ...toolOk(
             "call-exit",
             "shell",
@@ -4602,6 +4684,13 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           ["active", "completed", "completed", "completed", "active"],
         );
         const all = harness.eventsOf("turn_item.updated").map((e) => e.turnItem);
+        const edit = all.filter((i) => i.nativeItemRef?.nativeId?.endsWith(":call-edit"));
+        assert.deepEqual(
+          edit.map((i) => i.type),
+          ["dynamic_tool", "file_change", "file_change"],
+        );
+        assert.equal(new Set(edit.map((i) => i.id)).size, 1);
+        assert.equal(new Set(edit.map((i) => i.ordinal)).size, 1);
         const lists = all.filter((i) => i.type === "todo_list");
         assert.equal(new Set(lists.map((i) => i.id)).size, 1);
         assert.deepEqual(
@@ -4657,14 +4746,14 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
   );
 
   it.effect(
-    "re-registers aide MCP each turn, drops instructions on failure, and names servers within limits",
+    "re-registers platy MCP each turn, drops instructions on failure, and names servers within limits",
     () =>
       Effect.gen(function* () {
         const mcp = yield* McpProviderSessions.McpProviderSessions;
         yield* Effect.addFinalizer(() => mcp.clear(threadId));
         yield* setMcpSession(mcp);
-        const server = "aide-code-c26f2f1fb6fbbcc2";
-        const addAide = out("mcp.add", {
+        const server = "platy-code-c26f2f1fb6fbbcc2";
+        const addPlaty = out("mcp.add", {
           server,
           "location[directory]": WORK,
           config: {
@@ -4677,16 +4766,16 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         const prompts: Array<unknown> = [];
         const { thread } = yield* openResumed(
           [
-            addAide,
+            addPlaty,
             reply("mcp.add", null),
             ...listMcp(server, "connected"),
             ...promptSeq(),
             execOk(),
-            addAide,
+            addPlaty,
             reply("mcp.add", { status: 500, body: { message: "MCP unavailable" } }),
             ...req("session.instructions.entry.put", {
               sessionID: SESSION,
-              key: "aide",
+              key: "platy",
               value: buildRuntimeInstructions({ harness: "OpenCode", model: bigPickle.model }),
             }),
             ...promptSeq(),
@@ -4709,23 +4798,23 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           "thread:project:ce04e4e2-6c29-4ff0-a1d7-b089dd63e258:d3b2d715-c4a1-4b63-bb65-1634c3a3a8c5",
           "d4ecfe87-382d-47a5-80cc-e86859fc985e",
         ];
-        const names = yield* Effect.forEach(ids, aideMcpServerName);
+        const names = yield* Effect.forEach(ids, platyMcpServerName);
         for (const name of names) {
-          assert.match(name, /^aide-code-[0-9a-f]{16}$/);
-          for (const tool of AIDE_MCP_TOOL_NAMES) assert.isAtMost(`${name}_${tool}`.length, 64);
+          assert.match(name, /^platy-code-[0-9a-f]{16}$/);
+          for (const tool of PLATY_MCP_TOOL_NAMES) assert.isAtMost(`${name}_${tool}`.length, 64);
         }
         assert.equal(new Set(names).size, ids.length);
-        assert.equal(names[0], "aide-code-63abb5df2b188bdd");
-        assert.equal(yield* aideMcpServerName(threadId), server);
+        assert.equal(names[0], "platy-code-63abb5df2b188bdd");
+        assert.equal(yield* platyMcpServerName(threadId), server);
       }),
   );
 
-  it.effect("reconnects aide MCP that OpenCode left failed before prompting", () =>
+  it.effect("reconnects platy MCP that OpenCode left failed before prompting", () =>
     Effect.gen(function* () {
       const mcp = yield* McpProviderSessions.McpProviderSessions;
       yield* Effect.addFinalizer(() => mcp.clear(threadId));
       yield* setMcpSession(mcp);
-      const target = { server: "aide-code-c26f2f1fb6fbbcc2", "location[directory]": WORK };
+      const target = { server: "platy-code-c26f2f1fb6fbbcc2", "location[directory]": WORK };
       const { thread } = yield* openResumed(
         [
           // OpenCode ignores an unchanged config, so the add succeeds and the server stays failed.
@@ -4743,7 +4832,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           ...listMcp(target.server, "failed"),
           ...req("session.instructions.entry.put", {
             sessionID: SESSION,
-            key: "aide",
+            key: "platy",
             value: buildRuntimeInstructions({ harness: "OpenCode", model: bigPickle.model }),
           }),
           ...promptSeq(),
@@ -4757,20 +4846,20 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     }),
   );
 
-  it.effect("registers aide MCP where the agent moved its session", () =>
+  it.effect("registers platy MCP where the agent moved its session", () =>
     Effect.gen(function* () {
       const mcp = yield* McpProviderSessions.McpProviderSessions;
       yield* Effect.addFinalizer(() => mcp.clear(threadId));
       yield* setMcpSession(mcp);
-      const server = "aide-code-c26f2f1fb6fbbcc2";
+      const server = "platy-code-c26f2f1fb6fbbcc2";
       const moved = "/work/opencode2-moved";
-      const addAide = (directory: string) => [
+      const addPlaty = (directory: string) => [
         ...req("mcp.add", { server, "location[directory]": directory, config: "<any>" }),
         ...listMcp(server, "connected", directory),
       ];
       const { thread } = yield* openResumed(
         [
-          ...addAide(WORK),
+          ...addPlaty(WORK),
           ...promptSeq(),
           ev("session.moved", {
             sessionID: SESSION,
@@ -4779,7 +4868,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           }),
           execOk(),
           ...req("mcp.remove", { server, "location[directory]": WORK }),
-          ...addAide(moved),
+          ...addPlaty(moved),
           ...promptSeq(),
           execOk(),
           ...req("mcp.remove", { server, "location[directory]": moved }),
@@ -4791,14 +4880,14 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     }),
   );
 
-  it.effect("registers aide MCP where the session moved while the event stream was down", () =>
+  it.effect("registers platy MCP where the session moved while the event stream was down", () =>
     Effect.gen(function* () {
       const mcp = yield* McpProviderSessions.McpProviderSessions;
       yield* Effect.addFinalizer(() => mcp.clear(threadId));
       yield* setMcpSession(mcp);
-      const server = "aide-code-c26f2f1fb6fbbcc2";
+      const server = "platy-code-c26f2f1fb6fbbcc2";
       const moved = "/work/opencode2-moved";
-      const addAide = (directory: string) => [
+      const addPlaty = (directory: string) => [
         ...req("mcp.add", { server, "location[directory]": directory, config: "<any>" }),
         ...listMcp(server, "connected", directory),
       ];
@@ -4810,7 +4899,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       let refreshing = false;
       const { thread } = yield* openResumed(
         [
-          ...addAide(WORK),
+          ...addPlaty(WORK),
           ...promptSeq("<any>", PROMPT_ID),
           ...reconnected({}, "succeeded", {}, [], inventory),
           // A second gap hides the move while the first directory read is in flight.
@@ -4823,7 +4912,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             { sessionID: SESSION },
             sessionInfo({ location: { directory: moved } }),
           ),
-          ...addAide(moved),
+          ...addPlaty(moved),
           ...promptSeq(),
           execOk(),
           ...req("mcp.remove", { server, "location[directory]": moved }),
@@ -4867,7 +4956,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         req("session.update", {
           sessionID: SESSION,
           permissions: [
-            ...externalAideRules,
+            ...externalPlatyRules,
             ...[
               ...servers.map((s) => rule(`${uMcp(s)}_*`, "*", "allow")),
               ...stale.map((s) => rule(`${uMcp(s)}_*`, "*", "deny")),
@@ -4894,19 +4983,19 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           ...reqData(
             "session.get",
             { sessionID: SESSION },
-            sessionInfo({ permissions: externalAideRules }),
+            sessionInfo({ permissions: externalPlatyRules }),
           ),
           ...openRequests(),
           ...rulesOut(["docs", "docs_wiki"], ["grill-me"]),
           ...addMcp("docs"),
           ...addMcp("docs_wiki"),
           ...listMcp(uMcp("docs"), "disabled"),
-          // Still up from before aide restarted. Connecting it would restart it.
+          // Still up from before platy restarted. Connecting it would restart it.
           ...listMcp(uMcp("docs_wiki"), "connected"),
           ...req("mcp.connect", { server: uMcp("docs"), "location[directory]": WORK }),
           ...req("session.instructions.entry.put", {
             sessionID: SESSION,
-            key: "aide",
+            key: "platy",
             value: "<any>",
           }),
           ...promptSeq(),
@@ -4978,13 +5067,13 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             ...reqData(
               "session.get",
               { sessionID: SESSION },
-              sessionInfo({ permissions: externalAideRules }),
+              sessionInfo({ permissions: externalPlatyRules }),
             ),
             ...openRequests(),
             ...req("session.update", {
               sessionID: SESSION,
               permissions: [
-                ...externalAideRules,
+                ...externalPlatyRules,
                 ...servers
                   .map((s) => rule(`${uMcp(s)}_*`, "*", "allow"))
                   .toSorted((x, y) => x.action.length - y.action.length),
@@ -4998,7 +5087,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             ...req("mcp.connect", target("gamma")),
             ...req("session.instructions.entry.put", {
               sessionID: SESSION,
-              key: "aide",
+              key: "platy",
               value: "<any>",
             }),
             ...promptSeq(),
@@ -5045,7 +5134,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     (external) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide oc2 #images-" });
+        const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy oc2 #images-" });
         const [screenshot, chart, missing, unsupported] = [
           imgAttach("12345678", "screen shot.png"),
           imgAttach("abcdefab", "chart.webp", "image/webp"),
@@ -5120,7 +5209,9 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
   it.effect("runs a turn without an attached image OpenCode cannot decode", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-oc2-damaged-image-" });
+      const attachmentsDir = yield* fs.makeTempDirectoryScoped({
+        prefix: "platy-oc2-damaged-image-",
+      });
       const good = imgAttach("12345678", "good.png");
       const damaged = imgAttach("abcdefab", "damaged.png");
       const paste = imgAttach("23456789", "image.png");
@@ -5184,7 +5275,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const attachmentsDir = yield* fs.makeTempDirectoryScoped({
-          prefix: "aide-oc2-refused-stop-",
+          prefix: "platy-oc2-refused-stop-",
         });
         const damaged = imgAttach("abcdefab", "damaged.png");
         yield* fs.writeFileString(
@@ -5242,7 +5333,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const attachmentsDir = yield* fs.makeTempDirectoryScoped({
-          prefix: "aide-oc2-stopped-image-",
+          prefix: "platy-oc2-stopped-image-",
         });
         const image = imgAttach("12345678", "screen.png");
         const path = resolveAttachmentPath({ attachmentsDir, attachment: image })!;
@@ -5348,7 +5439,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
   it.effect("does not prompt after Stop when a steer waits on the adapter lock", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-oc2-stop-lock-" });
+      const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-oc2-stop-lock-" });
       const image = imgAttach("12345678", "screen.png");
       const path = resolveAttachmentPath({ attachmentsDir, attachment: image })!;
       yield* fs.writeFileString(path, "data");
@@ -5910,7 +6001,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     () =>
       Effect.gen(function* () {
         const now = yield* DateTime.now;
-        const dropped = "msg_aide_turn_run-attempt:dropped:1";
+        const dropped = "msg_platy_turn_run-attempt:dropped:1";
         const rollbackHeld = yield* Deferred.make<void>();
         const releaseRollback = yield* Deferred.make<void>();
         let listCount = 0;
@@ -6017,8 +6108,8 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     Effect.gen(function* () {
       const now = yield* DateTime.now;
       const [tFirst, tSecond] = [
-        `msg_aide_turn_${SESSION}:attempt:first`,
-        `msg_aide_turn_${SESSION}:attempt:second`,
+        `msg_platy_turn_${SESSION}:attempt:first`,
+        `msg_platy_turn_${SESSION}:attempt:second`,
       ];
       const harness = yield* openHarness([
         ...opening,
@@ -6185,7 +6276,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         ...promptSeq("<any>", "msg_recorded_turn_a", SESSION),
         ...req("session.instructions.entry.put", {
           sessionID: OTHER,
-          key: "aide",
+          key: "platy",
           value: "<any>",
         }),
         ...promptSeq("<any>", "msg_recorded_turn_b", OTHER),
@@ -6226,8 +6317,8 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             sessionID: FORK,
             permissions: [
               rule("*", "*", "allow"),
-              rule("aide-code-*", "*", "deny"),
-              rule("aide-code-7c81f4ba96860743_*", "*", "allow"),
+              rule("platy-code-*", "*", "deny"),
+              rule("platy-code-7c81f4ba96860743_*", "*", "allow"),
               rule("t3u-*", "*", "deny"),
               browserRule,
               ...automationRules,
@@ -6300,7 +6391,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
           sessionID: SESSION,
           item: { type: "user", payload: { text, files: [] }, delivery: "steer" },
         });
-      const late = `msg_aide_turn_${SESSION}:attempt:late`;
+      const late = `msg_platy_turn_${SESSION}:attempt:late`;
       const { harness, thread } = yield* openResumed([
         inboxPrompt(late, "mine"),
         inboxPrompt("msg_external_a", "first?"),
@@ -6728,6 +6819,81 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
             "Final goal output",
           );
         }
+      }),
+  );
+
+  it.effect(
+    "marks an edit stopped before approval as not executed, but not one approved first",
+    () =>
+      Effect.gen(function* () {
+        const editTool = (id: string) => [
+          ev("session.tool.input.started", {
+            sessionID: SESSION,
+            assistantMessageID: ASSISTANT,
+            id,
+            name: "edit",
+          }),
+          ev("session.tool.called", {
+            sessionID: SESSION,
+            assistantMessageID: ASSISTANT,
+            id,
+            name: "edit",
+            input: { filePath: `${WORK}/a.ts`, oldString: "a", newString: "b" },
+            executed: false,
+          }),
+        ];
+        const editAsk = (id: string, toolId: string) => ({
+          id,
+          sessionID: SESSION,
+          action: "edit",
+          resources: [`${WORK}/a.ts`],
+          save: [] as Array<string>,
+          source: { type: "tool", messageID: ASSISTANT, id: toolId },
+        });
+        const { harness, thread } = yield* openResumed(
+          [
+            ...promptSeq(),
+            execStart(),
+            ...editTool("call_unapproved"),
+            ev("permission.asked", editAsk("per_unapproved", "call_unapproved")),
+            ...interruptSeq(),
+            execInt(),
+            ...promptSeq(),
+            execStart(),
+            ...editTool("call_approved"),
+            ev("permission.asked", editAsk("per_approved", "call_approved")),
+            ...permReply("per_approved", SESSION, "once"),
+            ...interruptSeq(),
+            execInt(),
+          ],
+          { supervised: true },
+        );
+
+        const first = yield* thread.startTurn("hi", { runtimePolicy: policy("approval-required") });
+        yield* first.awaitRequest();
+        yield* first.interrupt();
+        assert.equal((yield* first.awaitTerminal()).status, "interrupted");
+
+        const second = yield* thread.startTurn("hi", {
+          runtimePolicy: policy("approval-required"),
+        });
+        const approvedReq = yield* second.awaitRequest();
+        yield* second.respond({ requestId: approvedReq.id, decision: "accept" });
+        yield* second.interrupt();
+        assert.equal((yield* second.awaitTerminal()).status, "interrupted");
+
+        const edits = harness
+          .events()
+          .flatMap((e) =>
+            e.type === "turn_item.updated" &&
+            e.turnItem.type === "file_change" &&
+            e.turnItem.status === "interrupted"
+              ? [e.turnItem]
+              : [],
+          );
+        assert.equal(edits.length, 2);
+        assert.equal(edits[0]?.toolNonExecutionKind, "interrupted");
+        assert.isUndefined(edits[1]?.toolNonExecutionKind);
       }),
   );
 });

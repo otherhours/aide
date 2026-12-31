@@ -1,7 +1,7 @@
-import type { AtomCommandResult } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewCloseInput, PreviewSessionSnapshot } from "@aide/contracts/preview";
+import type { AtomCommandResult } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PreviewCloseInput, PreviewSessionSnapshot } from "@platy/contracts/preview";
 
 import { rendersServerTabNatively } from "~/browser/previewRuntime";
 import { useClosedViewStore } from "~/closedViewStore";

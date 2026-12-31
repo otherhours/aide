@@ -1,15 +1,15 @@
-# aide docs
+# platy docs
 
-## Using aide
+## Using platy
 
-New to aide? Start with the **[User Guide & Index](./user/README.md)** for how aide works, prerequisites, expectations, and the complete directory of feature guides.
+New to platy? Start with the **[User Guide & Index](./user/README.md)** for how platy works, prerequisites, expectations, and the complete directory of feature guides.
 
 ### Essentials
 
-- [Install aide](./user/install.md) · [Welcome page](./user/welcome-page.md) · [FAQ](./user/faq.md)
+- [Install platy](./user/install.md) · [Welcome page](./user/welcome-page.md) · [FAQ](./user/faq.md)
 - [Working with threads](./user/thread-sidebar.md) · [Messages and context](./user/composer.md) · [Permission modes](./user/permission-modes.md)
 - [Diffs and workspace files](./user/diffs.md) · [Source control](./user/source-control.md) · [Subagents and delegation](./user/subagents.md)
-- [Settings and project overrides](./user/project-settings.md) · [Project config (`aide.json`)](./user/aide-json.md) · [Multi-repo projects](./user/multi-repo-projects.md)
+- [Settings and project overrides](./user/project-settings.md) · [Project config (`platy.json`)](./user/platy-json.md) · [Multi-repo projects](./user/multi-repo-projects.md)
 
 ### Workspace tools & automation
 
@@ -22,8 +22,8 @@ New to aide? Start with the **[User Guide & Index](./user/README.md)** for how a
 
 - [Remote access](./user/remote-access.md) · [remote relay troubleshooting](./user/remote-relay-troubleshooting.md) · [Mobile notifications](./user/mobile-notifications.md) · [Guest links](./user/guest-links.md)
 - [Outside agents (MCP)](./user/outside-agents.md) · [Secrets](./user/secrets.md) ([1Password service account](./user/secrets-1password-service-account.md) · [1Password Connect](./user/secrets-1password-connect.md))
-- [Background service](./user/background-service.md) · [Updating aide](./user/updating.md) · [Usage and limits](./user/usage.md) · [Maintenance & diagnostics](./user/diagnostics.md)
-- [CLI reference (`aide`)](./user/cli.md) · [Product usage data](./user/telemetry.md) · [Managed policy](./user/managed-policy.md) · [Triage an issue](./user/triage.md) · [V1 migration](./user/thread-migration.md) · [Portable handoffs](./user/portable-handoffs.md) · [Question attachments](./user/question-attachments.md) · [Open source licenses](./user/open-source-licenses.md)
+- [Background service](./user/background-service.md) · [Updating platy](./user/updating.md) · [Usage and limits](./user/usage.md) · [Maintenance & diagnostics](./user/diagnostics.md)
+- [CLI reference (`platy`)](./user/cli.md) · [Product usage data](./user/telemetry.md) · [Managed policy](./user/managed-policy.md) · [Triage an issue](./user/triage.md) · [V1 migration](./user/thread-migration.md) · [Portable handoffs](./user/portable-handoffs.md) · [Question attachments](./user/question-attachments.md) · [Open source licenses](./user/open-source-licenses.md)
 
 ### Providers
 
@@ -31,7 +31,7 @@ New to aide? Start with the **[User Guide & Index](./user/README.md)** for how a
 
 ---
 
-## Working on aide
+## Working on platy
 
 Start with the [development runbook](./operations/00_development.md),
 [contribution policy](../CONTRIBUTING.md), and [trademark policy](../TRADEMARK.md).
@@ -54,9 +54,6 @@ anything.
 - [08 · Product analytics](./internals/08_product-analytics.md)
 - [09 · Connection runtime](./internals/09_connection-runtime.md)
 - [10 · Web UI](./internals/10_web-ui.md)
-- [11 · Mobile layout](./internals/11_mobile-layout.md)
-- [12 · Mobile navigation](./internals/12_mobile-navigation.md)
-- [13 · Mobile development lifecycle](./internals/13_mobile-development.md)
 - [14 · Translating the UI (i18n)](./internals/14_i18n.md)
 - [15 · Testing](./internals/15_testing.md)
 - [16 · Performance regression checks](./internals/16_performance-regressions.md)

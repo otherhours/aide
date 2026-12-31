@@ -1,8 +1,8 @@
 import "~/index.css";
-import { EnvironmentId, NodeId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { CommandOutputView } from "@aide/client-runtime/state/command-output";
-import { EMPTY_TERMINAL_OUTPUT } from "@aide/shared/terminalOutput";
+import { EnvironmentId, NodeId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { CommandOutputView } from "@platy/client-runtime/state/command-output";
+import { EMPTY_TERMINAL_OUTPUT } from "@platy/shared/terminalOutput";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

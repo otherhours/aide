@@ -1,6 +1,6 @@
-import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, RunId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {

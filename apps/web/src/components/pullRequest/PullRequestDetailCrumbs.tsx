@@ -1,6 +1,6 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { type M, useMessages, T, useGT, select } from "gt-react";
 import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
 import type { MouseEvent as ReactMouseEvent } from "react";

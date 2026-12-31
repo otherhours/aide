@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { useEffect, useEffectEvent } from "react";
@@ -76,16 +76,15 @@ function ConnectedWorkflowThreadPane({ threadRef }: { readonly threadRef: Scoped
   );
   const poppedOut = useThreadPopout(threadRef) !== undefined;
   const openFull = () => openThreadPage(threadRef);
-  // The diff panel and the terminal drawer belong to the full thread view, so both lead there.
+  // The diff panel belongs to the full thread view.
   const panel: SideChatParentPanel = {
     hostRef: threadRef,
     openToolDiff: openFull,
-    runShellCommand: openFull,
   };
   // So does the side panel: a subagent or folder opened in it would stay out of sight here.
   const showPanel = useEffectEvent(openFull);
   const { environmentId, threadId } = threadRef;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- registers this thread's page with the panel store while the run shows the thread
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- registers this thread's page with the panel store while the run shows the thread
   useEffect(() => {
     // A popped-out thread shows its own panel.
     if (poppedOut) return;

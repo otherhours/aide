@@ -6,8 +6,8 @@ import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { isOrchestrationV2TurnItemVisible } from "@aide/shared/orchestrationV2Timeline";
+} from "@platy/contracts/orchestrationV2";
+import { isOrchestrationV2TurnItemVisible } from "@platy/shared/orchestrationV2Timeline";
 import * as DateTime from "effect/DateTime";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Result from "effect/Result";
@@ -50,22 +50,6 @@ export function oldestHistorySeam(
 }
 
 export type CutOffRun = Pick<OrchestrationV2Run, "id" | "startedAt">;
-
-/** The finished run the loaded history starts inside. Its loaded rows cannot tell when it began. */
-export function cutOffRun(
-  first: OrchestrationV2TurnItem | undefined,
-  runs: ReadonlyArray<OrchestrationV2Run>,
-): CutOffRun | undefined {
-  // A prompt, a wake's notification and a folded run's anchor are the start of their run.
-  return first === undefined || first.type === "notification" || first.deferredWork !== undefined
-    ? undefined
-    : runs.find(
-        (run) =>
-          run.id === first.runId &&
-          run.completedAt !== null &&
-          (first.type !== "user_message" || first.messageId !== run.userMessageId),
-      );
-}
 
 /** Whether `cursor` still loads rows the timeline lacks: its top, or one of its gaps. */
 export function holdsHistoryCursor(history: ThreadHistoryMeta, cursor: string): boolean {

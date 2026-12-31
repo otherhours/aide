@@ -1,5 +1,5 @@
-import type { ProviderInstallState } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ProviderInstallState } from "@platy/contracts/providerSetup";
+import type { ServerProvider } from "@platy/contracts/server";
 import { expect, it } from "vite-plus/test";
 
 import { providerInstallStep, providerProgram } from "./providerInstall.ts";
@@ -28,7 +28,7 @@ it("follows an install by what the environment reports, until it reports the pro
     kind: "offer",
     note: "Runs OpenAI's installer, which may also change your shell profile.",
   });
-  // aide downloads this one into its own folder.
+  // platy downloads this one into its own folder.
   const chatGpt = { ...codex, runtimePaths: { homePath: "/home/.codex", shadowHomePath: null } };
   expect(step(idle, chatGpt)).toMatchObject({
     note: "Downloads 97 MB to Mac mini.",

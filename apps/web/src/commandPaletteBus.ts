@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestLinkedThreadsResult } from "@aide/contracts/pullRequest";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestLinkedThreadsResult } from "@platy/contracts/pullRequest";
 
 import type { DraftId } from "./composerDraftStore";
 import {

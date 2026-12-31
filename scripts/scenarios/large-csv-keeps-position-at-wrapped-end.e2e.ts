@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 const csv = [
   "Event,Details",
@@ -16,10 +16,10 @@ const lastRow = '[data-preview-row="6500"]';
 test(
   "A large CSV preview stays at the end of its wrapped rows when switching file tabs",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { "events.csv": csv, "notes.txt": "Review notes" });
-    const thread = await aide.thread({ project, title: "Review events", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo", { "events.csv": csv, "notes.txt": "Review notes" });
+    const thread = await platy.thread({ project, title: "Review events", messages: ["Start"] });
+    await platy.open(thread);
     await screen.getByRole("textbox", "Message Review events").waitFor();
 
     const openFile = async (name: string) => {

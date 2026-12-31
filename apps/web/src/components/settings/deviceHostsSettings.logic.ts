@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SshDeviceHostConfig } from "@aide/contracts/device";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SshDeviceHostConfig } from "@platy/contracts/device";
 import { msg } from "gt-react";
 
-import { translatableError } from "@aide/client-runtime/errors";
+import { translatableError } from "@platy/client-runtime/errors";
 
 export interface DeviceHostEnvironment {
   readonly environmentId: EnvironmentId;

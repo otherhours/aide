@@ -9,16 +9,16 @@ import {
   EnvironmentThemeId,
   environmentThemeFileHasColors,
   THEME_CSS_MAX_LENGTH,
-} from "@aide/contracts/server";
-import type { DefaultAppearancePreference, ServerSettingsError } from "@aide/contracts/settings";
-import { fromJsonStringPretty } from "@aide/shared/schemaJson";
-import type { StoredSidebarRowLayout } from "@aide/shared/sidebarRowLayout";
-import { themeCssLoadsRemoteFiles } from "@aide/shared/themeCss";
+} from "@platy/contracts/server";
+import type { DefaultAppearancePreference, ServerSettingsError } from "@platy/contracts/settings";
+import { fromJsonStringPretty } from "@platy/shared/schemaJson";
+import type { StoredSidebarRowLayout } from "@platy/shared/sidebarRowLayout";
+import { themeCssLoadsRemoteFiles } from "@platy/shared/themeCss";
 import {
   MOBILE_DEFAULT_THEME_ID,
   MOBILE_THEME_IDS,
   UNPUBLISHABLE_THEME_IDS,
-} from "@aide/shared/themePalettes";
+} from "@platy/shared/themePalettes";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -113,7 +113,7 @@ export const acquireThemePublishLock = Effect.fn("EnvironmentTheme.acquirePublis
     Effect.tryPromise({
       try: () =>
         lock(themesDir, {
-          lockfilePath: NodePath.join(themesDir, ".aide-theme-publish.lock"),
+          lockfilePath: NodePath.join(themesDir, ".platy-theme-publish.lock"),
           stale: 60_000,
           onCompromised: () => {
             compromised = true;
@@ -189,7 +189,7 @@ export class EnvironmentThemeService extends Context.Service<
     /** Subscribes before reading to retain changes during connection. */
     readonly streamChanges: Stream.Stream<ReadonlyArray<EnvironmentTheme>>;
   }
->()("aide/environmentTheme/EnvironmentThemeService") {}
+>()("platy/environmentTheme/EnvironmentThemeService") {}
 
 /** True when anything, a dangling symlink included, is at the path. */
 const pathIsTaken = (filePath: string): boolean => {

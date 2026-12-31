@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "@effect/vitest";
-import { withRelayClientTracing } from "@aide/shared/relayTracing";
+import { withRelayClientTracing } from "@platy/shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Tracer from "effect/Tracer";
 // Load the runtime's module graph once at collection, outside the per-test timeout;
@@ -11,7 +11,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const answers = (...values: Array<boolean | null>) => {
+const answers = (...values: Array<boolean | null>): (() => boolean | null) => {
   let call = 0;
   return () => values[Math.min(call++, values.length - 1)] ?? null;
 };
@@ -24,9 +24,10 @@ describe("web runtime relay telemetry policy", () => {
       exports: false,
     },
     {
+      // Personal fork hard-disables relay tracing regardless of desktop bridge opt-in.
       surface: "desktop enabled",
       desktopBridge: { getRelayTelemetryEnabled: () => true },
-      exports: true,
+      exports: false,
     },
     {
       surface: "desktop enabled while this device's level is still loading",
@@ -36,7 +37,7 @@ describe("web runtime relay telemetry policy", () => {
     },
     {
       surface: "desktop enabled with this device at Off",
-      desktopBridge: { getRelayTelemetryEnabled: () => true },
+      desktopBridge: { getRelayTelemetryEnabled: (): boolean => true },
       tier: "off" as const,
       exports: false,
     },
@@ -59,8 +60,8 @@ describe("web runtime relay telemetry policy", () => {
   ])("applies $surface before the first relay span", async (surface) => {
     const { desktopBridge, exports } = surface;
     vi.resetModules();
-    vi.stubEnv("AIDE_TELEMETRY_ENABLED", "false");
-    vi.stubEnv("AIDE_OTEL_SDK_DISABLED", "true");
+    vi.stubEnv("PLATY_TELEMETRY_ENABLED", "false");
+    vi.stubEnv("PLATY_OTEL_SDK_DISABLED", "true");
     vi.stubEnv("OTEL_SDK_DISABLED", "true");
     vi.stubEnv("VITE_RELAY_OTLP_TRACES_URL", "https://telemetry.example.test/v1/traces");
     vi.stubEnv("VITE_RELAY_OTLP_TRACES_DATASET", "relay-test");

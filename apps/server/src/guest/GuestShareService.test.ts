@@ -7,20 +7,21 @@ import {
   MessageId,
   ProjectId,
   RunId,
+  RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
-import { GUEST_SHARE_TTL_MS } from "@aide/contracts/guestShare";
-import type { GuestStreamEvent } from "@aide/contracts/guestStream";
+} from "@platy/contracts/baseSchemas";
+import { ChatAttachmentId } from "@platy/contracts/chatAttachment";
+import { GUEST_SHARE_TTL_MS } from "@platy/contracts/guestShare";
+import type { GuestStreamEvent } from "@platy/contracts/guestStream";
 import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
@@ -102,7 +103,7 @@ const layerConnect = (getHostname: Effect.Effect<string | null>) =>
     }),
   );
 const layerProviders = ProviderRegistry.layerEmpty;
-const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "aide-guest-share-" });
+const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "platy-guest-share-" });
 // The real cleanup also closes terminals, previews and devices; these tests only need the files gone.
 const layerCleanup = Layer.effect(
   ResourceCleanupService.ResourceCleanupService,
@@ -133,7 +134,9 @@ const layerAnalytics = Layer.succeed(
   AnalyticsService.AnalyticsService,
   makeTestAnalytics(() => Effect.succeed(true)),
 );
-const makeLayerTest = (getHostname: Effect.Effect<string | null> = Effect.succeed("env.aide.test")) =>
+const makeLayerTest = (
+  getHostname: Effect.Effect<string | null> = Effect.succeed("env.platy.test"),
+) =>
   GuestShareService.layer.pipe(
     Layer.provideMerge(
       CommandOutputHub.layer.pipe(
@@ -171,7 +174,7 @@ const shareThreadFor = Effect.fn(function* (threadId: ThreadId) {
   });
   const guestShares = yield* GuestShareService.GuestShareService;
   const { url } = yield* guestShares.create({ threadId });
-  assert.isTrue(url.startsWith("https://env.aide.test/guest#"));
+  assert.isTrue(url.startsWith("https://env.platy.test/guest#"));
   const credential = url.slice(url.indexOf("#") + 1);
   return { orchestrator, guestShares, credential };
 });
@@ -292,7 +295,7 @@ it.effect("redeems only a short invite whose signature and share id are both cur
 
 it.effect("closes an open guest stream when remote relay stops serving the link's host", () =>
   Effect.gen(function* () {
-    const hostname = yield* Ref.make<string | null>("env.aide.test");
+    const hostname = yield* Ref.make<string | null>("env.platy.test");
     yield* Effect.gen(function* () {
       const { guestShares, credential } = yield* shareThread;
       const { token: session } = yield* guestShares.redeem({ credential, name: "Sam" });
@@ -308,7 +311,7 @@ it.effect("closes an open guest stream when remote relay stops serving the link'
         ["view", "snapshot"],
       );
       assert.isTrue(Exit.isFailure(yield* Effect.exit(guestShares.stream(session))));
-      yield* Ref.set(hostname, "env.aide.test");
+      yield* Ref.set(hostname, "env.platy.test");
       assert.isTrue(Exit.isSuccess(yield* Effect.exit(guestShares.stream(session))));
     }).pipe(Effect.provide(makeLayerTest(Ref.get(hostname))));
   }),
@@ -321,7 +324,7 @@ it.effect("coalesces concurrent connector checks and keeps retried waiters inter
     const probe = Effect.gen(function* () {
       yield* Ref.update(calls, (n) => n + 1);
       const currentGate = yield* Ref.get(gate);
-      return currentGate === null ? "env.aide.test" : yield* Deferred.await(currentGate);
+      return currentGate === null ? "env.platy.test" : yield* Deferred.await(currentGate);
     });
     yield* Effect.gen(function* () {
       const { guestShares, credential } = yield* shareThread;
@@ -339,7 +342,7 @@ it.effect("coalesces concurrent connector checks and keeps retried waiters inter
       );
       yield* Effect.yieldNow;
       assert.equal(yield* Ref.get(calls), 1);
-      yield* Deferred.succeed(firstGate, "env.aide.test");
+      yield* Deferred.succeed(firstGate, "env.platy.test");
       yield* Fiber.join(batch);
       assert.equal(yield* Ref.get(calls), 1);
 
@@ -534,6 +537,10 @@ const writeItem = (
     | Pick<
         Extract<OrchestrationV2TurnItem, { type: "dynamic_tool" }>,
         "type" | "status" | "toolName" | "input" | "output"
+      >
+    | Pick<
+        Extract<OrchestrationV2TurnItem, { type: "approval_request" }>,
+        "type" | "status" | "requestId" | "requestKind" | "prompt"
       >,
 ) =>
   Effect.gen(function* () {
@@ -610,6 +617,16 @@ it.effect("gives the guest a command's detail and output, but no file diffs", ()
       assert.deepInclude(change, { type: "file_change", fileName });
       assert.doesNotHaveAnyKeys(change, ["diffStr", "oldStr", "newStr"]);
     }
+    const approval = yield* writeItem("item:edit-approval", {
+      type: "approval_request",
+      status: "waiting",
+      requestId: RuntimeRequestId.make("request:edit"),
+      requestKind: "file-change",
+      prompt: "-const token = 1;\n+const token = 2;\n",
+    });
+    const card = (yield* guestShares.item(session, approval)).item;
+    assert.deepInclude(card, { type: "approval_request", requestKind: "file-change" });
+    assert.notProperty(card, "prompt");
     const frames = Array.from(
       yield* Stream.runCollect(yield* guestShares.commandOutput(session, command)),
     );

@@ -42,8 +42,8 @@ describe("AcpMcpStdioBridge", () => {
     };
     process.env = {
       ...originalEnvironment,
-      AIDE_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
-      AIDE_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
+      PLATY_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
+      PLATY_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
     };
     const structuredContent = { taskId: "task-1", status: "failed" };
     const explanation = { type: "text", text: "The command failed." };
@@ -90,8 +90,8 @@ describe("AcpMcpStdioBridge", () => {
     };
     process.env = {
       ...originalEnvironment,
-      AIDE_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
-      AIDE_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
+      PLATY_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
+      PLATY_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
     };
     const calls: Array<unknown> = [];
     using _fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) => {
@@ -137,8 +137,8 @@ describe("AcpMcpStdioBridge", () => {
     };
     process.env = {
       ...originalEnvironment,
-      AIDE_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
-      AIDE_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
+      PLATY_ACP_MCP_ENDPOINT: "http://127.0.0.1:1/mcp",
+      PLATY_ACP_MCP_AUTHORIZATION: "Bearer bridge-test",
     };
     using _fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) => {
       if (init?.method === "DELETE") return new Response(null, { status: 204 });
@@ -501,7 +501,7 @@ describe("AcpMcpStdioBridge", () => {
       const result = yield* mcpToolSession({
         endpoint: "http://127.0.0.1:1/mcp",
         authorization: "Bearer bridge-test",
-        clientName: "aide-code-acp-cli",
+        clientName: "platy-code-acp-cli",
         fetchImplementation: async (_url, init) => {
           if (init?.method === "DELETE") return new Response(null, { status: 204 });
           const message = JSON.parse(String(init?.body)) as (typeof sent)[number];
@@ -532,11 +532,11 @@ describe("AcpMcpStdioBridge", () => {
 
   it.effect("keeps the server's JSON-RPC error on a failed tool call", () =>
     Effect.gen(function* () {
-      const rpcError = { code: -32602, message: "Tool 'aide_feedback' not found" };
+      const rpcError = { code: -32602, message: "Tool 'platy_feedback' not found" };
       const error = yield* mcpToolSession({
         endpoint: "http://127.0.0.1:1/mcp",
         authorization: "Bearer bridge-test",
-        clientName: "aide-thread-cli",
+        clientName: "platy-thread-cli",
         fetchImplementation: async (_url, init) => {
           if (init?.method === "DELETE") return new Response(null, { status: 204 });
           const message = JSON.parse(String(init?.body)) as { id?: unknown; method?: string };
@@ -547,7 +547,7 @@ describe("AcpMcpStdioBridge", () => {
           return Response.json({ jsonrpc: "2.0", id: message.id, error: rpcError });
         },
       }).pipe(
-        Effect.flatMap((session) => session.call("aide_feedback", {})),
+        Effect.flatMap((session) => session.call("platy_feedback", {})),
         Effect.scoped,
         Effect.asVoid,
         Effect.flip,

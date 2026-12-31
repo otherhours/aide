@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PullRequestListEntry, PullRequestSummary } from "@aide/contracts/pullRequest";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PullRequestListEntry, PullRequestSummary } from "@platy/contracts/pullRequest";
 import { textDirection } from "~/textDirection";
 import {
   ArrowLeftIcon,
@@ -16,7 +16,7 @@ import type { ReactNode } from "react";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@aide/client-runtime/source-control-clients";
+} from "@platy/client-runtime/source-control-clients";
 
 import { useOpenLink } from "~/browser/useOpenLink";
 import { useFormattingLocale } from "~/i18n/I18nProvider";

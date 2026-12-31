@@ -50,7 +50,7 @@ export class CursorSdkCatalog extends Context.Service<
       apiKey: string,
     ) => Effect.Effect<CursorSdkCatalogSnapshot, CursorSdkCatalogError>;
   }
->()("@aide/provider-cursor/server/CursorSdkCatalog") {}
+>()("@platy/provider-cursor/server/CursorSdkCatalog") {}
 
 export interface CursorSdkCatalogProbes {
   /** See `CursorSdkCatalogSnapshot.endpoint`. */

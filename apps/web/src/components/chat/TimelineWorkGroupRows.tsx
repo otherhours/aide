@@ -3,16 +3,16 @@ import {
   type WorkEntryIconName,
   toolGroupSummaryIconName,
   workEntryIconName,
-} from "@aide/client-runtime/work-log/entry-icon";
+} from "@platy/client-runtime/work-log/entry-icon";
 import { WorkLogButton, WorkLogList, WorkLogRow } from "./WorkLog";
-import type { ToolActivityIcon } from "@aide/contracts/providerRuntime";
-import type { WorktreeSetupSnapshot } from "@aide/contracts/worktreeSetup";
+import type { ToolActivityIcon } from "@platy/contracts/providerRuntime";
+import type { WorktreeSetupSnapshot } from "@platy/contracts/worktreeSetup";
 import {
   liveThoughtLine,
   resolveViewedImageAsset,
   workEntriesViewedImagePaths,
-} from "@aide/client-runtime/work-log/presentation";
-import { resolveWorkGroupScrollAnchor } from "@aide/client-runtime/work-log/scroll-anchor";
+} from "@platy/client-runtime/work-log/presentation";
+import { resolveWorkGroupScrollAnchor } from "@platy/client-runtime/work-log/scroll-anchor";
 import { useAssetUrls } from "~/assets/assetUrls";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { observeResize } from "~/lib/observeResize";
@@ -40,7 +40,7 @@ import { Spinner } from "../ui/spinner";
 import { WorktreeSetupCard } from "./WorktreeSetupCard";
 import { cn } from "~/lib/utils";
 import { textDirection, type TextDirection } from "~/textDirection";
-import { type TimestampFormat } from "@aide/contracts/settings";
+import { type TimestampFormat } from "@platy/contracts/settings";
 import {
   TimelineRowCtx,
   TimelineRowActivityCtx,
@@ -265,7 +265,7 @@ function ExpandedWorkGroupEntries({
     setRestoringPosition(false);
   };
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- measures the list and its content to set the height limit and scroll fades
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- measures the list and its content to set the height limit and scroll fades
   useLayoutEffect(() => {
     const element = listRef.current?.getScrollableNode();
     if (!element) return;
@@ -310,7 +310,7 @@ function ExpandedWorkGroupEntries({
     setExpandedContentHeight(height);
   };
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- reads expanded row sizes from LegendList's measured state after layout
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- reads expanded row sizes from LegendList's measured state after layout
   useLayoutEffect(updateExpandedContentHeight, [entries, updateExpandedContentHeight]);
 
   return (
@@ -469,7 +469,7 @@ function BackgroundWorktreeSetupChip({ snapshot }: { snapshot: WorktreeSetupSnap
           />
         }
       >
-        <Spinner className="size-3 shrink-0" />
+        <Spinner size="xs" />
         <span className="truncate">
           <T>Background setup</T>
         </span>

@@ -1,5 +1,4 @@
 import {
-  AuthAccessReadScope,
   AuthAccessWriteScope,
   type AuthAccessSnapshot,
   type AuthClientMetadata,
@@ -18,16 +17,14 @@ import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
   type ServerAuthSessionMethod,
-  sessionGrantsScope,
-} from "@aide/contracts/auth";
-import type { AuthSessionId, EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
-import type { ServerDirectEndpoint } from "@aide/contracts/server";
-import { createAdvertisedEndpoint } from "@aide/shared/advertisedEndpoint";
-import { isLocalLoopbackHost, isWildcardHost } from "@aide/shared/hostClassification";
-import { setPairingTokenOnUrl } from "@aide/shared/remote";
-import { parseUrl } from "@aide/shared/url";
-import { sessionPermissionsUnavailableMessage } from "@aide/shared/authScopeOptions";
+} from "@platy/contracts/auth";
+import type { AuthSessionId, EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { AdvertisedEndpoint } from "@platy/contracts/remoteAccess";
+import type { ServerDirectEndpoint } from "@platy/contracts/server";
+import { createAdvertisedEndpoint } from "@platy/shared/advertisedEndpoint";
+import { isLocalLoopbackHost, isWildcardHost } from "@platy/shared/hostClassification";
+import { setPairingTokenOnUrl } from "@platy/shared/remote";
+import { parseUrl } from "@platy/shared/url";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, part as gtPart, plural, type M } from "gt-i18n";
 
@@ -245,53 +242,6 @@ export function revokeClientConsequence(
   return [...scope, resolve(returns)].join(" ");
 }
 
-/** Why an environment's access cannot be shown or changed from here, or null when it can. */
-export function accessUnavailableMessage(
-  input: {
-    readonly connected: boolean;
-    readonly session: AuthSessionState | null;
-    readonly sessionFailed: boolean;
-  },
-  resolve: M = mSource,
-): string | null {
-  const { connected, session, sessionFailed } = input;
-  if (!connected) return resolve(msg("Connect this environment to manage who can access it."));
-  if (sessionFailed || session === null || !session.authenticated) {
-    return sessionPermissionsUnavailableMessage(
-      {
-        connected,
-        failed: sessionFailed,
-        rejected: !sessionFailed && session?.authenticated === false,
-      },
-      resolve,
-    );
-  }
-  return sessionGrantsScope(session, AuthAccessReadScope) ||
-    sessionGrantsScope(session, AuthAccessWriteScope)
-    ? null
-    : resolve(msg("This connection does not have permission to manage access."));
-}
-
-/** Why a pairing link cannot be created from here, or null when it can. */
-export function pairingLinkUnavailableMessage(
-  access: {
-    /** From `accessUnavailableMessage`. */
-    readonly unavailable: string | null;
-    /** Why the organization's policy turns pairing off. */
-    readonly pairingDenial: string | undefined;
-    readonly canWrite: boolean;
-  },
-  resolve: M = mSource,
-): string | null {
-  return (
-    access.unavailable ??
-    access.pairingDenial ??
-    (access.canWrite
-      ? null
-      : resolve(msg("This connection does not have permission to manage access.")))
-  );
-}
-
 export function revokedOtherClientsMessage(count: number, resolve: M = mSource): string {
   // Only sessions are counted, and an approved device can be revoked without having one.
   if (count === 0) return resolve(msg("Revoked access for all other devices"));
@@ -370,20 +320,6 @@ export function togglePairingScopeSelection(
   return scope === AuthTerminalOperateScope && !next.includes(AuthTerminalReadScope)
     ? [...next, AuthTerminalReadScope]
     : next;
-}
-
-/** What handing out `scope` means beyond its description, for the scopes where that matters. */
-/** `pairingScopeWarning` in one line, for a row on a phone. */
-export function pairingScopeHint(scope: AuthGrantScope, resolve: M = mSource): string | undefined {
-  switch (scope) {
-    case AuthTerminalOperateScope:
-      return resolve(msg("Can read and change files"));
-    case AuthRelayConfigureScope:
-    case AuthAccessWriteScope:
-      return resolve(msg("Can let other devices in"));
-    default:
-      return undefined;
-  }
 }
 
 export function pairingScopeWarning(scope: AuthGrantScope, resolve: M = mSource): string | null {
@@ -492,7 +428,7 @@ export function resolveAdvertisedEndpointPairingUrl(
 
 /** Whether `url` names the same machine on another device, rather than that device itself. */
 function namesThisMachineElsewhere(url: URL): boolean {
-  // The packaged desktop window loads from aide://app, which no other device can open.
+  // The packaged desktop window loads from platy://app, which no other device can open.
   if (
     (url.protocol !== "http:" && url.protocol !== "https:") ||
     isLocalLoopbackHost(url.hostname) ||

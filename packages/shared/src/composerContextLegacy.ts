@@ -5,7 +5,7 @@ import {
   type TerminalContextRecord,
   ComposerContextRecord,
   ReviewCommentContextRecord,
-} from "@aide/contracts/composerContext";
+} from "@platy/contracts/composerContext";
 import * as Schema from "effect/Schema";
 
 import {
@@ -229,7 +229,7 @@ function unescapeAttribute(value: string): string {
 }
 
 /** The note and fenced excerpt of a legacy `<review_comment>` body. */
-export function parseLegacyReviewCommentBody(rawBody: string): {
+function parseLegacyReviewCommentBody(rawBody: string): {
   text: string;
   diff: string;
   fenceLanguage: string;

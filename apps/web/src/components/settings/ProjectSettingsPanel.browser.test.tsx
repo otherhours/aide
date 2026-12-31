@@ -1,18 +1,15 @@
 import { RegistryContext } from "@effect/atom-react";
-import type {
-  DeleteProjectInput,
-  UpdateProjectInput,
-} from "@aide/client-runtime/state/projects";
+import type { DeleteProjectInput, UpdateProjectInput } from "@platy/client-runtime/state/projects";
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
   type AuthEnvironmentScope,
   type AuthSessionState,
-} from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS, DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
+} from "@platy/contracts/auth";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, DEFAULT_CLIENT_SETTINGS } from "@platy/contracts/settings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@platy/shared/keybindings";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -55,7 +52,7 @@ const state = vi.hoisted(() => ({
 }));
 
 // Session grants come from the server; each test drives them through these atoms.
-vi.mock(import("@aide/client-runtime/state/session"), async (original) => {
+vi.mock(import("@platy/client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -145,7 +142,7 @@ vi.mock(import("../files/projectFilesQueryState"), async (original) => ({
   getProjectFileQueryAtom: () => missingProjectFile,
 }));
 
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
 import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { buildSidebarProjectSnapshots } from "../../sidebarProjectGrouping";
@@ -175,7 +172,7 @@ const session = (scopes: ReadonlyArray<AuthEnvironmentScope>): AuthSessionState 
     policy: "remote-reachable",
     bootstrapMethods: ["one-time-token"],
     sessionMethods: ["bearer-access-token"],
-    sessionCookieName: "aide_session",
+    sessionCookieName: "platy_session",
   },
 });
 const writable = () => AsyncResult.success(session([AuthOrchestrationOperateScope]));

@@ -3,14 +3,14 @@ import {
   type AcpRegistryDisableProviderInput,
   type AcpRegistryListProvidersInput,
   type AcpRegistrySetProviderInput,
-} from "@aide/contracts/acpRegistry";
-import { AgentToolsListError } from "@aide/contracts/agentTools";
-import type { ApplicationStoredEvent } from "@aide/contracts/applicationEvent";
+} from "@platy/contracts/acpRegistry";
+import { AgentToolsListError } from "@platy/contracts/agentTools";
+import type { ApplicationStoredEvent } from "@platy/contracts/applicationEvent";
 import {
   AssetWorkspaceContextNotFoundError,
   AssetWorkspaceContextResolutionError,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@aide/contracts/assets";
+} from "@platy/contracts/assets";
 import {
   authScopeResponse,
   AuthAccessStreamError,
@@ -21,7 +21,7 @@ import {
   EnvironmentAuthorizationError,
   type AuthAccessStreamEvent,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
+} from "@platy/contracts/auth";
 import {
   CommandId,
   AuthSessionId,
@@ -33,17 +33,17 @@ import {
   RpcClientId,
   ThreadId,
   type MessageId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_DIRECT_FILE_BYTES,
   ChatAttachmentId,
   PersistChatAttachmentsError,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import {
   OrchestrationGetFullThreadDiffError,
   OrchestrationGetTurnDiffError,
-} from "@aide/contracts/checkpointDiff";
-import type { EditorId, FileManagerRevealKind } from "@aide/contracts/editor";
+} from "@platy/contracts/checkpointDiff";
+import type { EditorId, FileManagerRevealKind } from "@platy/contracts/editor";
 import {
   type ExecutionEnvironmentCapabilities,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
@@ -51,18 +51,18 @@ import {
   HTTP_USAGE_LIMIT_SOURCES_CAPABILITY,
   SETTINGS_SECRET_REFERENCES_CAPABILITY,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@aide/contracts/environment";
-import { type FilesystemBrowseFailure, FilesystemBrowseError } from "@aide/contracts/filesystem";
+} from "@platy/contracts/environment";
+import { type FilesystemBrowseFailure, FilesystemBrowseError } from "@platy/contracts/filesystem";
 import {
   GitCommandError,
   type GitActionProgressEvent,
   type GitManagerServiceError,
   type GitRunStackedActionInput,
   type GitRunStackedActionResult,
-} from "@aide/contracts/git";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import { OrchestrationDispatchCommandError } from "@aide/contracts/orchestrationDispatch";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+} from "@platy/contracts/git";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import { OrchestrationDispatchCommandError } from "@platy/contracts/orchestrationDispatch";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
 import {
   type OrchestrationV2Command,
   type OrchestrationV2SearchThreadInput,
@@ -77,8 +77,8 @@ import {
   OrchestrationV2GetShellSnapshotError,
   OrchestrationV2GetThreadProjectionError,
   OrchestrationV2ThreadLaunchError,
-} from "@aide/contracts/orchestrationV2";
-import type { DiscoveredLocalServerList } from "@aide/contracts/preview";
+} from "@platy/contracts/orchestrationV2";
+import type { DiscoveredLocalServerList } from "@platy/contracts/preview";
 import {
   type ProjectEntriesFailure,
   type ProjectFileFailure,
@@ -90,18 +90,18 @@ import {
   ProjectSearchEntriesError,
   ProjectWriteFileError,
   ProjectMutationError,
-} from "@aide/contracts/project";
-import { ProviderUploadFeedbackError } from "@aide/contracts/provider";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { UsageLimitSourceSnapshot } from "@aide/contracts/providerUsageLimits";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
+} from "@platy/contracts/project";
+import { ProviderUploadFeedbackError } from "@platy/contracts/provider";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import { ProviderSetupError } from "@platy/contracts/providerSetup";
+import type { UsageLimitSourceSnapshot } from "@platy/contracts/providerUsageLimits";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
 import {
   RelayClientInstallFailedError,
   type RelayClientInstallProgressEvent,
-} from "@aide/contracts/relayClient";
-import { type RpcScopeAuthorization, WS_METHODS, WsRpcGroup } from "@aide/contracts/rpc";
-import type { ScheduledTaskListResult } from "@aide/contracts/scheduledTask";
+} from "@platy/contracts/relayClient";
+import { type RpcScopeAuthorization, WS_METHODS, WsRpcGroup } from "@platy/contracts/rpc";
+import type { ScheduledTaskListResult } from "@platy/contracts/scheduledTask";
 import {
   type CompactServerConfig,
   type ServerConfig as ClientServerConfig,
@@ -117,26 +117,26 @@ import {
   serverProviderCheckStamps,
   serverProviderDeltas,
   usageLimitSourceCheckStamps,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import {
   CLIENT_LABS_SETTING_KEYS,
   SERVER_SETTINGS_DEFAULTS_DIGEST,
   diffServerSettingsWire,
   encodeSparseServerSettings,
   type ServerSettings as ContractServerSettings,
-} from "@aide/contracts/settings";
-import type { TerminalMetadataStreamEvent } from "@aide/contracts/terminal";
-import { OrchestrationSearchThreadsError } from "@aide/contracts/threadSearch";
-import { WorkflowRequestError } from "@aide/contracts/workflow";
+} from "@platy/contracts/settings";
+import {
+  type TerminalMetadataStreamEvent,
+  TerminalWorktreeMissingError,
+} from "@platy/contracts/terminal";
+import { OrchestrationSearchThreadsError } from "@platy/contracts/threadSearch";
+import { WorkflowRequestError } from "@platy/contracts/workflow";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside the pure provider mapping.
 import * as NodeCrypto from "node:crypto";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as HttpObservability from "@aide/shared/httpObservability";
-import {
-  KEYBINDINGS_DEFAULTS_DIGEST,
-  extractKeybindingOverrides,
-} from "@aide/shared/keybindings";
+import * as FeatureFlags from "@platy/shared/FeatureFlags";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as HttpObservability from "@platy/shared/httpObservability";
+import { KEYBINDINGS_DEFAULTS_DIGEST, extractKeybindingOverrides } from "@platy/shared/keybindings";
 import * as Context from "effect/Context";
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -251,7 +251,7 @@ import {
   projectThreadProjectionForWire,
   threadStreamEventItem,
 } from "./orchestration-v2/WireProjection.ts";
-import { dedupeSnapshotBodies } from "@aide/shared/orchestrationV2DedupedBodies";
+import { dedupeSnapshotBodies } from "@platy/shared/orchestrationV2DedupedBodies";
 import * as ProjectStore from "./orchestration-v2/ProjectStore.ts";
 import * as ThreadSearch from "./orchestration-v2/ThreadSearch.ts";
 import * as OrchestrationEventStore from "./persistence/OrchestrationEventStore.ts";
@@ -264,8 +264,8 @@ import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
 import * as SecretCheck from "./secrets/SecretCheck.ts";
 import * as AcpRegistrySessions from "./provider/AcpRegistrySessions.ts";
 import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
-import * as AcpRegistrySupport from "@aide/provider-acp-registry/server/AcpRegistrySupport";
-import * as AcpRegistryRuntimeCoordinator from "@aide/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistrySupport from "@platy/provider-acp-registry/server/AcpRegistrySupport";
+import * as AcpRegistryRuntimeCoordinator from "@platy/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
 import * as ProviderMaintenanceRunner from "./provider/providerMaintenanceRunner.ts";
 import * as ProviderAuthService from "./provider/ProviderAuthService.ts";
 import * as ProviderInstallation from "./provider/providerInstallation.ts";
@@ -274,8 +274,8 @@ import * as NpmRelease from "./cloud/npmRelease.ts";
 import * as RelayTracing from "./cloud/relayTracing.ts";
 import * as ServerLifecycleEvents from "./serverLifecycleEvents.ts";
 import * as ServerRuntimeStartup from "./serverRuntimeStartup.ts";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as SecretResolver from "@platy/secret-provider-core/server/SecretResolver";
 import * as ManagedProviders from "./policy/managedProviders.ts";
 import * as ServerSettings from "./serverSettings.ts";
 import { invalidateSettingsSecrets } from "./sourceControl/sourceControlHostSecrets.ts";
@@ -315,7 +315,7 @@ import { linkCreatedPullRequest } from "./git/linkCreatedPullRequest.ts";
 import * as ReviewService from "./review/ReviewService.ts";
 import * as ProjectEnrichmentService from "./project/ProjectEnrichmentService.ts";
 import * as ProjectService from "./project/ProjectService.ts";
-import { threadWorkspaceRoot } from "./project/threadWorkspaceRoot.ts";
+import { readyThreadWorkspaceRoot, threadWorkspaceRoot } from "./project/threadWorkspaceRoot.ts";
 import * as ManagedProjectFolders from "./project/ManagedProjectFolders.ts";
 import * as ThreadWorkspaceService from "./project/ThreadWorkspaceService.ts";
 import { mutateProjectWithClone } from "./project/ProjectMutation.ts";
@@ -365,20 +365,17 @@ import * as PairingGrantStore from "./auth/PairingGrantStore.ts";
 import * as SessionStore from "./auth/SessionStore.ts";
 import { failEnvironmentAuthInvalid, failEnvironmentInternal } from "./auth/http.ts";
 import { isDirectRouteRequest, isTailscalePeerRequest } from "./auth/utils.ts";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
-import { isNetworkPath } from "@aide/shared/path";
-import * as RelayClient from "@aide/shared/relayClient";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
+import { isNetworkPath } from "@platy/shared/path";
+import * as RelayClient from "@platy/shared/relayClient";
 import {
   parseSocketAckWindow,
   SOCKET_ACK_WINDOW_QUERY_PARAM,
   SOCKET_FRAME_PARTS_QUERY_PARAM,
   splitLargeSocketFrames,
-} from "@aide/shared/socketFrameParts";
-import { isTelemetryIdHash } from "@aide/shared/telemetryId";
-import {
-  sameUsageLimitCommandCoverage,
-  withUsageLimitsCommands,
-} from "@aide/shared/usageLimits";
+} from "@platy/shared/socketFrameParts";
+import { isTelemetryIdHash } from "@platy/shared/telemetryId";
+import { sameUsageLimitCommandCoverage, withUsageLimitsCommands } from "@platy/shared/usageLimits";
 import * as AgentSessionScanner from "./project/AgentSessionScanner.ts";
 import * as AgentSessionImporter from "./project/AgentSessionImporter.ts";
 import * as UsageLimitSources from "./usage/UsageLimitSources.ts";
@@ -1341,6 +1338,7 @@ export const VcsStatusAndWorkspaceWsRpcGroup = pickServerWsRpcGroup(
 const TERMINAL_WS_RPC_TAGS = [
   WS_METHODS.terminalOpen,
   WS_METHODS.terminalAttach,
+  WS_METHODS.terminalRun,
   WS_METHODS.terminalWrite,
   WS_METHODS.terminalResize,
   WS_METHODS.terminalClear,
@@ -3400,6 +3398,14 @@ export const layerTerminalWsRpc = TerminalWsRpcGroup.toLayer(
               .pipe(Effect.provideService(TerminalManager.TerminalCwdRecovery, launch.recover)),
           ),
         ),
+      [WS_METHODS.terminalRun]: Effect.fnUntraced(function* ({ threadId, command }) {
+        const cwd = yield* readyThreadWorkspaceRoot(ThreadId.make(threadId));
+        if (cwd === undefined) return yield* new TerminalWorktreeMissingError({ threadId });
+        const launch = yield* prepareTerminalLaunch({ threadId, cwd, command });
+        return yield* terminalManager
+          .run(launch.input)
+          .pipe(Effect.provideService(TerminalManager.TerminalCwdRecovery, launch.recover));
+      }),
       [WS_METHODS.terminalAttach]: (input, metadata) =>
         Stream.unwrap(
           prepareTerminalLaunch(input).pipe(

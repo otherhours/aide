@@ -1,8 +1,8 @@
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
 
 const SESSION_ADDRESS_PREFIX = "DBUS_SESSION_BUS_ADDRESS=";
 

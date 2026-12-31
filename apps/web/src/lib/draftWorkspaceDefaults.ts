@@ -1,4 +1,4 @@
-import type { ScopedProjectRef } from "@aide/contracts/environment";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
 import { flushSync } from "react-dom";
 
 import { type DraftId, type DraftSessionState, useComposerDraftStore } from "../composerDraftStore";

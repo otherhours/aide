@@ -1,5 +1,5 @@
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+import type { ScopedProjectRef, ScopedThreadRef } from "@platy/contracts/environment";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { releaseDraftAttachments } from "./attachmentUploadQueue";

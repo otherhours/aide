@@ -5,8 +5,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
 import { discoverAntigravitySkills } from "./AntigravitySkills.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { symlinksSupported } from "@aide/shared/testing/symlinks";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { symlinksSupported } from "@platy/shared/testing/symlinks";
 
 const writeSkill = Effect.fn("writeSkill")(function* (directory: string, contents: string) {
   const fileSystem = yield* FileSystem.FileSystem;
@@ -21,7 +21,7 @@ const makeWorkspace = Effect.fn("makeWorkspace")(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const temporaryDirectory = yield* fileSystem.makeTempDirectoryScoped({
-    prefix: "aide-antigravity-skills-",
+    prefix: "platy-antigravity-skills-",
   });
   return {
     cwd: path.join(temporaryDirectory, "workspace"),
@@ -65,7 +65,13 @@ it.layer(NodeServices.layer)("discoverAntigravitySkills", (it) => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const workspace = yield* makeWorkspace();
-      const profileDirectory = path.join(workspace.userHome, "aide", "providers", "antigravity", "p");
+      const profileDirectory = path.join(
+        workspace.userHome,
+        "platy",
+        "providers",
+        "antigravity",
+        "p",
+      );
       const plugins = path.join(profileDirectory, "config", "plugins");
       const skill = (name: string) => `---\nname: ${name}\ndescription: From ${name}.\n---\n`;
       for (const plugin of ["demo", "off", "solo"]) {
@@ -130,7 +136,13 @@ it.layer(NodeServices.layer)("discoverAntigravitySkills", (it) => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const workspace = yield* makeWorkspace();
-      const profileDirectory = path.join(workspace.userHome, "aide", "providers", "antigravity", "p");
+      const profileDirectory = path.join(
+        workspace.userHome,
+        "platy",
+        "providers",
+        "antigravity",
+        "p",
+      );
       const plugins = path.join(profileDirectory, "config", "plugins");
       for (const [plugin, manifest] of [
         ["ok", { name: "ok" }],

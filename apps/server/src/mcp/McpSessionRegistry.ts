@@ -1,5 +1,5 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -12,8 +12,8 @@ import * as NetAddress from "effect/net/NetAddress";
 
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as McpInvocationContext from "./McpInvocationContext.ts";
-import * as McpProviderSession from "@aide/provider-core/server/mcpSession";
-import { routineSpan } from "@aide/shared/observability";
+import * as McpProviderSession from "@platy/provider-core/server/mcpSession";
+import { routineSpan } from "@platy/shared/observability";
 
 export interface McpCredentialRequest {
   readonly threadId: ThreadId;
@@ -42,7 +42,7 @@ export interface McpSessionRegistryShape {
 export class McpSessionRegistry extends Context.Service<
   McpSessionRegistry,
   McpSessionRegistryShape
->()("aide/mcp/McpSessionRegistry") {}
+>()("platy/mcp/McpSessionRegistry") {}
 
 interface AliveMark {
   readonly wallMs: number;

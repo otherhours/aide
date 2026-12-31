@@ -1,10 +1,10 @@
-import type { ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import type { ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { makeAsyncRotatingFileSink } from "@aide/shared/logging";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+} from "@platy/contracts/orchestrationV2";
+import { makeAsyncRotatingFileSink } from "@platy/shared/logging";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -50,9 +50,12 @@ type Observe = (
       ]
 ) => void;
 
-export class HistoryReads extends Context.Reference<Observe | null>("aide/diagnostics/HistoryReads", {
-  defaultValue: () => null,
-}) {}
+export class HistoryReads extends Context.Reference<Observe | null>(
+  "platy/diagnostics/HistoryReads",
+  {
+    defaultValue: () => null,
+  },
+) {}
 
 const age = (ms: number) => {
   const days = ms / 86_400_000;
@@ -97,7 +100,7 @@ const batch = () => ({
 });
 
 const encode = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
-const flag = Config.String("AIDE_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
+const flag = Config.String("PLATY_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
 
 const make = Effect.gen(function* () {
   if ((yield* flag.parse(ConfigProvider.fromEnv())) !== "1") return null;

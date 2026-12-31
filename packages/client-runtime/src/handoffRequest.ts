@@ -1,8 +1,8 @@
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { AuthMcpClientAccess } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
 
 import type { LinkableMachine } from "./linkRequest.ts";
 

@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProjectReadFileResult } from "@aide/contracts/project";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProjectReadFileResult } from "@platy/contracts/project";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   isProviderWorkspaceSnapshotCurrent,
   isProviderWorkspaceSnapshotPending,
@@ -8,11 +8,11 @@ import {
   type ServerProvider,
   type ServerProviderSkill,
   type ServerProviderSlashCommand,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 
 import { deadlineStore } from "./clock.ts";
-import { maskMarkdownFrontmatter } from "@aide/shared/markdownFrontmatter";
+import { maskMarkdownFrontmatter } from "@platy/shared/markdownFrontmatter";
 import { getProviderClient } from "./providerClients.ts";
 import type { RetainedSkillMentions } from "./state/environmentServers.ts";
 import { type AtomCommand, runAtomCommand } from "./state/runtime.ts";

@@ -2,7 +2,7 @@ import type {
   PullRequestComment,
   PullRequestDetail,
   PullRequestReviewThread,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 
 type EditingSubject = Pick<
   PullRequestDetail,
@@ -110,13 +110,6 @@ export function canEditPullRequestComment(
   if (comment.kind !== "issue-comment" && comment.kind !== "review-comment") return false;
   if (comment.canEdit !== undefined) return comment.canEdit;
   return sameLogin(detail.viewer, comment.author?.login);
-}
-
-export function isPullRequestEditValueValid(
-  field: "title" | "body" | "comment",
-  value: string,
-): boolean {
-  return field === "body" || value.trim().length > 0;
 }
 
 export function canResolvePullRequestThread(

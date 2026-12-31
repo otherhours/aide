@@ -4,9 +4,9 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeChildProcess from "node:child_process";
 
 import { withTerminalLease } from "../workspace/workspaceLease.ts";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ResourceMonitorProcessTableEntry } from "@aide/contracts/resourceTelemetry";
-import { ClaudeSettings, CodexSettings } from "@aide/contracts/settings";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ResourceMonitorProcessTableEntry } from "@platy/contracts/resourceTelemetry";
+import { ClaudeSettings, CodexSettings } from "@platy/contracts/settings";
 import {
   DEFAULT_TERMINAL_ID,
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
@@ -42,16 +42,18 @@ import {
   type TerminalSessionStatus,
   type TerminalSummary,
   type TerminalWriteInput,
-} from "@aide/contracts/terminal";
-import { makeKeyedCoalescingWorker } from "@aide/shared/KeyedCoalescingWorker";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { AgentScope } from "@aide/shared/AgentScope";
-import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution, mergePathEntries } from "@aide/shared/shell";
+} from "@platy/contracts/terminal";
+import { makeKeyedCoalescingWorker } from "@platy/shared/KeyedCoalescingWorker";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { AgentScope } from "@platy/shared/AgentScope";
+import { stripAppImageRuntimeEnv } from "@platy/shared/appImageRuntimeEnv";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { serializeCodeBlockToMarkdown } from "@platy/shared/markdownClipboard";
+import { SpawnExecutableResolution, mergePathEntries } from "@platy/shared/shell";
+import { terminalOutputPlainText } from "@platy/shared/terminalOutput";
 
-import { acpRegistryManagedBinaryDirectories } from "@aide/provider-acp-registry/server/AcpRegistrySupport";
-import { getTerminalLabel } from "@aide/shared/terminalLabels";
+import { acpRegistryManagedBinaryDirectories } from "@platy/provider-acp-registry/server/AcpRegistrySupport";
+import { getTerminalLabel } from "@platy/shared/terminalLabels";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -82,7 +84,7 @@ import { writeTerminalBrowserCommand } from "./browserCommand.ts";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@aide/provider-core/server/instanceEnvironment";
+} from "@platy/provider-core/server/instanceEnvironment";
 import {
   resolveCodexHomeLayout,
   withCodexSqliteHome,
@@ -91,13 +93,13 @@ import { makeClaudeEnvironment } from "../provider/Drivers/ClaudeHome.ts";
 import type { deriveProviderInstanceConfigMap } from "../provider/ProviderInstanceRegistryHydration.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { increment, terminalSessionsTotal } from "../observability/Metrics.ts";
-import { expandHomeVariable } from "@aide/provider-core/server/pathExpansion";
+import { expandHomeVariable } from "@platy/provider-core/server/pathExpansion";
 import * as ProcessRunner from "../processRunner.ts";
 import * as WindowsProcessTable from "../process/windowsProcessTable.ts";
 import * as PortScanner from "../preview/PortScanner.ts";
 import * as NativeTelemetryClient from "../resourceTelemetry/NativeTelemetryClient.ts";
 import { terminalOutputStream } from "./OutputProtocol.ts";
-import * as PtyAdapter from "@aide/shared/PtyAdapter";
+import * as PtyAdapter from "@platy/shared/PtyAdapter";
 
 export {
   TerminalCwdError,
@@ -121,6 +123,10 @@ const MAX_HISTORY_FILENAME_BYTES = 143;
 const MAX_HISTORY_CHUNK_LENGTH = 16 * 1024;
 const MAX_OUTPUT_DELTA_ENTRIES = 4_096;
 const DEFAULT_PERSIST_DEBOUNCE_MS = 250;
+const COMMAND_TERMINAL_PREFIX = "command-";
+const COMMAND_WAIT = "10 seconds";
+const COMMAND_OUTPUT_MAX_BYTES = 32 * 1024;
+const isCommandTerminal = (terminalId: string) => terminalId.startsWith(COMMAND_TERMINAL_PREFIX);
 const DEFAULT_SUBPROCESS_POLL_INTERVAL_MS = 1_000;
 const MAX_SUBPROCESS_POLL_INTERVAL_MS = 60_000;
 const SHELL_PREPARATION_TIMEOUT = "15 seconds";
@@ -197,7 +203,7 @@ class TerminalProcessSignalError extends Schema.TaggedError<TerminalProcessSigna
 
 export class TerminalCwdRecovery extends Context.Reference<
   (error: TerminalCwdNotFoundError) => Effect.Effect<void, TerminalCwdNotFoundError>
->("aide/terminal/TerminalCwdRecovery", { defaultValue: () => (error) => Effect.fail(error) }) {}
+>("platy/terminal/TerminalCwdRecovery", { defaultValue: () => (error) => Effect.fail(error) }) {}
 
 export class TerminalManager extends Context.Service<
   TerminalManager,
@@ -265,6 +271,13 @@ export class TerminalManager extends Context.Service<
 
     readonly clear: (input: TerminalClearInput) => Effect.Effect<void, TerminalError>;
 
+    /** Runs `command` as a terminal of its own. Returns a message for the agent, not raw output. */
+    readonly run: (
+      input: Pick<TerminalOpenInput, "threadId" | "cwd" | "worktreePath"> & {
+        readonly command: string;
+      },
+    ) => Effect.Effect<string, TerminalError>;
+
     /** Omit terminalId to close all sessions for the thread. */
     readonly close: (
       input: TerminalCloseInput & { readonly expectedPid?: number },
@@ -291,7 +304,7 @@ export class TerminalManager extends Context.Service<
       listener: (event: TerminalMetadataStreamEvent) => Effect.Effect<void>,
     ) => Effect.Effect<() => void>;
   }
->()("aide/terminal/Manager/TerminalManager") {}
+>()("platy/terminal/Manager/TerminalManager") {}
 
 interface TerminalSubprocessInspectResult {
   readonly hasRunningSubprocess: boolean;
@@ -331,6 +344,8 @@ export interface ShellCandidate {
 }
 
 interface TerminalStartInput {
+  /** Runs instead of an interactive shell. Sessions do not keep it, so reopening cannot rerun it. */
+  readonly command?: string | undefined;
   readonly cwd: string;
   readonly worktreePath?: string | null;
   readonly cols: number;
@@ -820,6 +835,20 @@ function shellCandidateFromCommand(
   return { shell: command };
 }
 
+function commandCandidate(
+  { shell, args = [] }: ShellCandidate,
+  command: string,
+  platform: NodeJS.Platform,
+): ShellCandidate | null {
+  const name = basenameForPlatform(shell, platform).toLowerCase();
+  // node-pty escapes quotes in a way cmd does not read. PowerShell is always another candidate.
+  if (name === "cmd.exe") return null;
+  if (/^(?:pwsh|powershell)(?:\.exe)?$/.test(name)) {
+    return { shell, args: ["-NoLogo", "-Command", `${POWERSHELL_UTF8_SETUP}; ${command}`] };
+  }
+  return { shell, args: [...args, "-c", command] };
+}
+
 function windowsSystemRoot(env: NodeJS.ProcessEnv): string {
   return env.SystemRoot?.trim() || env.windir?.trim() || "C:\\Windows";
 }
@@ -1234,7 +1263,7 @@ export class BoundedTerminalHistory {
   private sequenceState = TERMINAL_SEQUENCE_GROUND;
   private cachedValue: string | null = "";
   private generation = 0;
-  private appendedLength = 0;
+  appendedLength = 0;
 
   constructor(maxLines: number, initial: string, maxBytes = DEFAULT_HISTORY_BYTE_LIMIT) {
     this.maxLines = maxLines;
@@ -2104,7 +2133,7 @@ function toSessionKey(threadId: string, terminalId: string): string {
 
 function shouldExcludeTerminalEnvKey(key: string): boolean {
   const normalizedKey = key.toUpperCase();
-  if (normalizedKey.startsWith("AIDE_")) {
+  if (normalizedKey.startsWith("PLATY_")) {
     return true;
   }
   if (normalizedKey.startsWith("VITE_")) {
@@ -2113,7 +2142,7 @@ function shouldExcludeTerminalEnvKey(key: string): boolean {
   return TERMINAL_ENV_BLOCKLIST.has(normalizedKey);
 }
 
-// `npx aide` exports the launching Node's own prefix as npm_config_prefix. In a terminal it makes nvm
+// `npx platy` exports the launching Node's own prefix as npm_config_prefix. In a terminal it makes nvm
 // refuse to switch, or sends global installs to that Node. Any other prefix is the user's choice.
 function launcherNpmPrefix(
   baseEnv: NodeJS.ProcessEnv,
@@ -2162,8 +2191,8 @@ function createTerminalSpawnEnv(
     spawnEnv[key] = value;
   }
   // The server inherits its launcher's identity (e.g. Apple_Terminal); shells
-  // and tools inside the integrated terminal should see aide instead.
-  spawnEnv.TERM_PROGRAM = "aide";
+  // and tools inside the integrated terminal should see platy instead.
+  spawnEnv.TERM_PROGRAM = "platy";
   spawnEnv.TERM_PROGRAM_VERSION = packageJson.version;
   if (runtimeEnv) {
     for (const [key, value] of Object.entries(runtimeEnv)) {
@@ -2179,7 +2208,7 @@ function createTerminalSpawnEnv(
     }
   }
   spawnEnv[PortScanner.AGENT_THREAD_ENV] = threadId;
-  // A BROWSER the user or provider set, even an empty one, wins over aide's browser,
+  // A BROWSER the user or provider set, even an empty one, wins over platy's browser,
   // and so does a provider instance that removes BROWSER.
   if (
     browserCommand !== undefined &&
@@ -3494,7 +3523,6 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
         cleanupProcessHandles(session);
         session.process = null;
         releasePaste(process);
-        finishOutput(session.history);
         session.pid = null;
         session.hasRunningSubprocess = false;
         session.childCommandLabel = null;
@@ -3510,6 +3538,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
         session.exitSignal = Number.isInteger(nextEvent.event.signal)
           ? nextEvent.event.signal
           : null;
+        finishOutput(session.history);
         const eventStamp = advanceEventSequence(session);
 
         return {
@@ -3569,7 +3598,6 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
       cleanupProcessHandles(session);
       session.process = null;
       releasePaste(process);
-      finishOutput(session.history);
       session.pid = null;
       session.hasRunningSubprocess = false;
       session.childCommandLabel = null;
@@ -3580,6 +3608,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
       session.pendingProcessEventIndex = 0;
       session.processEventDrainRunning = false;
       session.updatedAt = updatedAt;
+      finishOutput(session.history);
       return [undefined, state] as const;
     });
 
@@ -3599,7 +3628,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
     index = 0,
     lastError: PtyAdapter.PtySpawnError | Cause.TimeoutError | null = null,
   ): Effect.fn.Return<
-    { process: PtyAdapter.PtyProcess; shell: string; shellLabel: string },
+    { process: PtyAdapter.PtyProcess; shell: string },
     PtyAdapter.PtySpawnError | Cause.TimeoutError
   > {
     const candidate = shellCandidates[index];
@@ -3607,7 +3636,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
       if (Cause.isTimeoutError(lastError)) return yield* lastError;
       return yield* new PtyAdapter.PtySpawnError({
         adapter: "terminal-manager",
-        attemptedShells: shellCandidates.map((candidate) => formatShellCandidate(candidate)),
+        attemptedShells: shellCandidates.map(({ shell }) => shell),
         ...(lastError ? { cause: lastError } : {}),
       });
     }
@@ -3684,7 +3713,6 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
       return {
         process: attempt.success,
         shell: candidate.shell,
-        shellLabel: formatShellCandidate(candidate),
       };
     }
 
@@ -3748,7 +3776,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
               shellResolver,
               platform,
               baseEnv,
-              session.runtimeEnv?.AIDE_TERMINAL_SHELL ?? baseEnv.AIDE_TERMINAL_SHELL,
+              session.runtimeEnv?.PLATY_TERMINAL_SHELL ?? baseEnv.PLATY_TERMINAL_SHELL,
             ).pipe(
               Effect.provideService(FileSystem.FileSystem, fileSystem),
               withShellPreparationTimeout,
@@ -3811,9 +3839,18 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
                 }
               }
             }
-            const spawnResult = yield* trySpawn(shellCandidates, terminalEnv, session);
+            const { command } = input;
+            const spawnResult = yield* trySpawn(
+              command === undefined
+                ? shellCandidates
+                : uniqueShellCandidates(
+                    shellCandidates.map((entry) => commandCandidate(entry, command, platform)),
+                  ),
+              terminalEnv,
+              session,
+            );
             ptyProcess = spawnResult.process;
-            startedShell = spawnResult.shellLabel;
+            startedShell = spawnResult.shell;
             if (options.managedBinaryToolsDir !== undefined) {
               ptyProcess.onExit(() => {
                 runFork(Scope.close(managedInstallScope, Exit.void));
@@ -4188,7 +4225,9 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
   );
 
   const openWithWorkspaceLease = Effect.fn("terminal.openLocked")(function* (
-    requestedInput: TerminalOpenInput & LaunchEnvironmentUnset,
+    requestedInput: TerminalOpenInput &
+      LaunchEnvironmentUnset &
+      Pick<TerminalStartInput, "command">,
   ) {
     const terminalId = requestedInput.terminalId;
     yield* assertValidCwd(requestedInput.cwd);
@@ -4279,6 +4318,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
               ...(input.worktreePath !== undefined ? { worktreePath: input.worktreePath } : {}),
               cols,
               rows,
+              command: input.command,
             },
             "started",
           ),
@@ -4353,7 +4393,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
   });
 
   const openLocked = (
-    input: TerminalOpenInput & LaunchEnvironmentUnset,
+    input: TerminalOpenInput & LaunchEnvironmentUnset & Pick<TerminalStartInput, "command">,
     supportsSnapshotSequenceState?: boolean,
     maxHistoryBytes?: number,
   ) =>
@@ -5198,7 +5238,12 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
               return;
             }
           }
-          yield* closeSession(input.threadId, input.terminalId, input.deleteHistory === true);
+          yield* closeSession(
+            input.threadId,
+            input.terminalId,
+            // The agent can still read a command's log after a drawer drops its tab.
+            input.deleteHistory === true && !isCommandTerminal(input.terminalId),
+          );
           return;
         }
 
@@ -5236,6 +5281,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
           (session): session is TerminalSessionState & { pid: number } =>
             session.status === "running" &&
             Number.isInteger(session.pid) &&
+            !isCommandTerminal(session.terminalId) &&
             (input.terminalId === undefined || session.terminalId === input.terminalId) &&
             (input.expectedPid === undefined || session.pid === input.expectedPid),
         );
@@ -5271,6 +5317,68 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
       ),
     );
 
+  const run = Effect.fn("terminal.run")(
+    function* (
+      input: Parameters<TerminalManager["Service"]["run"]>[0],
+    ): Effect.fn.Return<string, TerminalError> {
+      const { threadId, command } = input;
+      const terminalId = `${COMMAND_TERMINAL_PREFIX}${NodeCrypto.randomUUID()}`;
+      // Looked up under the lock: a close in between would report a running command as never started.
+      const session = yield* withThreadLock(
+        threadId,
+        openLocked({
+          ...input,
+          terminalId,
+          // `git log` in a pager would never exit.
+          env: { PAGER: "cat", GIT_PAGER: "cat" },
+        }).pipe(Effect.andThen(requireSession(threadId, terminalId))),
+      );
+      const live = liveHistories.get(session.history);
+      const ended = live ? Deferred.await(live) : Effect.void;
+      const exitStatus = () => {
+        if (session.startupError !== null) return session.startupError;
+        if (session.exitSignal) return `[signal ${session.exitSignal}]`;
+        return session.exitCode === null ? "[stopped]" : `[exit ${session.exitCode}]`;
+      };
+      const finishInBackground = ended.pipe(
+        Effect.andThen(() => {
+          session.history.append(`\n${exitStatus()}\n`);
+          return close({ threadId, terminalId });
+        }),
+        Effect.ignore,
+        Effect.forkIn(workerScope),
+      );
+      yield* ended.pipe(
+        Effect.timeoutOption(COMMAND_WAIT),
+        Effect.interruptible,
+        Effect.onInterrupt(() => finishInBackground),
+      );
+      const { pid } = session;
+      const { history } = snapshotHistory(session, false, COMMAND_OUTPUT_MAX_BYTES);
+      const omitted = session.history.appendedLength > history.length;
+      const log = `\`${historyPath(threadId, terminalId)}\``;
+      const transcript = [
+        `$ ${command}`,
+        omitted && "[earlier output omitted]",
+        terminalOutputPlainText(history).trimEnd(),
+        pid === null && (session.exitSignal || session.exitCode !== 0) && exitStatus(),
+      ];
+      const block = serializeCodeBlockToMarkdown(
+        transcript.filter(Boolean).join("\n"),
+        "console",
+      ).trimEnd();
+      if (pid === null) {
+        yield* withThreadLock(threadId, closeSession(threadId, terminalId, !omitted));
+        return omitted ? `${block}\n\nMore of its output is in ${log}.` : block;
+      }
+      yield* persistHistory(threadId, terminalId, session.history);
+      yield* finishInBackground;
+      return `${block}\n\nStill running as process ${pid}, outside any sandbox of yours. Its output continues in ${log}, ending with a line such as \`[exit 0]\`. Nothing else will tell you when it ends. Stop it if it should not continue.`;
+    },
+    // The command outlives a dropped request, so its terminal still needs closing.
+    Effect.uninterruptible,
+  );
+
   const closeOnSettle = Effect.fn("terminal.closeOnSettle")(function* (input: {
     readonly threadId: string;
   }) {
@@ -5297,6 +5405,8 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
         session.status === "running" && Number.isInteger(session.pid) && !session.stopOnSettle,
     );
     if (running.length === 0) return false;
+    // A shell builtin such as `read` runs without a child process.
+    if (running.some((session) => isCommandTerminal(session.terminalId))) return true;
     const { inspector } = yield* acquireSubprocessInspector(
       platform === "win32" ? CLOSE_IDLE_QUERY_TIMEOUT.win32 : CLOSE_IDLE_QUERY_TIMEOUT.posix,
     );
@@ -5313,6 +5423,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
 
   return TerminalManager.of({
     open,
+    run,
     getShell,
     attachStream,
     attachOutputStream,

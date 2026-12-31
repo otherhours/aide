@@ -20,8 +20,8 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 
 import * as ProcessLauncher from "./process/ProcessLauncher.ts";
 import * as ProcessRunner from "./processRunner.ts";
@@ -415,7 +415,7 @@ describe("ProcessRunner.layer", () => {
       Effect.gen(function* () {
         const runner = yield* ProcessRunner.ProcessRunner;
         const error = yield* runner
-          .run({ command: "aide-missing-command", args: [] })
+          .run({ command: "platy-missing-command", args: [] })
           .pipe(Effect.flip);
 
         expect(error._tag).toBe("ProcessSpawnError");
@@ -504,7 +504,7 @@ describe("ProcessRunner.layer", () => {
       }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );
 
-  // An editor opened from aide is unreferenced, and may hold unsaved work.
+  // An editor opened from platy is unreferenced, and may hold unsaved work.
   it.live.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
     "leaves an unreferenced command running when the server's whole process group is killed",
     () =>

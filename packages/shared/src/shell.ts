@@ -14,7 +14,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import type { ShellEnvironmentPatch } from "@aide/contracts/resourceTelemetry";
+import type { ShellEnvironmentPatch } from "@platy/contracts/resourceTelemetry";
 import * as HostProcess from "./HostProcess.ts";
 import * as Context from "effect/Context";
 import { routineSpan } from "./observability.ts";
@@ -62,7 +62,7 @@ export type PosixProbe = (
  * would otherwise use up the timeout of a command that has already finished.
  */
 export const PosixProbeTimeoutStart = Context.Reference<Effect.Effect<void>>(
-  "@aide/shared/shell/PosixProbeTimeoutStart",
+  "@platy/shared/shell/PosixProbeTimeoutStart",
   { defaultValue: () => Effect.void },
 );
 
@@ -263,7 +263,7 @@ async function resolveSpawnExecutableWithNode(
 }
 
 export const SpawnExecutableResolution = Context.Reference<SpawnExecutableResolver>(
-  "@aide/shared/shell/SpawnExecutableResolution",
+  "@platy/shared/shell/SpawnExecutableResolution",
   {
     defaultValue: () => resolveSpawnExecutableWithNode,
   },
@@ -362,16 +362,16 @@ export function listExistingPosixCliDirs(
 }
 
 function envCaptureStart(name: string): string {
-  return `__AIDE_ENV_${name}_START__`;
+  return `__PLATY_ENV_${name}_START__`;
 }
 
 function envCaptureEnd(name: string): string {
-  return `__AIDE_ENV_${name}_END__`;
+  return `__PLATY_ENV_${name}_END__`;
 }
 
 const DEBUG_TRAP_SHELLS = new Set(["bash", "zsh", "sh", "ksh", "ksh93"]);
 const POSIX_CAPTURE_SYNTAX = {
-  assignment: "__AIDE_PRINTENV=$(",
+  assignment: "__PLATY_PRINTENV=$(",
   orElse: " || ",
   // Bash can export a nameref even when its target is unset. Other shells may
   // reject -R. Escape test so a login profile's alias cannot skip set names.
@@ -380,12 +380,12 @@ const POSIX_CAPTURE_SYNTAX = {
 const PRINTENV_CAPTURE_SYNTAX = new Map(
   [...DEBUG_TRAP_SHELLS, "dash", "ash"].map((shell) => [shell, POSIX_CAPTURE_SYNTAX] as const),
 ).set("fish", {
-  assignment: "set -l __AIDE_PRINTENV (",
+  assignment: "set -l __PLATY_PRINTENV (",
   orElse: "; or ",
   unlessUnset: (name: string) => `not set -q ${name}; or `,
 });
 // Network PATH entries must be probed inside the shell's deadline, away from the desktop thread.
-const PRINTENV_LOOKUP_COMMAND = `/bin/sh -c 'command -v printenv || { [ -n "$1" ] && PATH="$1" command -v printenv; } || printf %s /usr/bin/printenv' aide`;
+const PRINTENV_LOOKUP_COMMAND = `/bin/sh -c 'command -v printenv || { [ -n "$1" ] && PATH="$1" command -v printenv; } || printf %s /usr/bin/printenv' platy`;
 
 export function buildEnvironmentCaptureCommand(
   shell: string,
@@ -440,7 +440,7 @@ export function buildEnvironmentCaptureCommand(
       return [
         `printf '%s\\n' '${envCaptureStart(name)}'`,
         supportsFallback
-          ? `${guard}printenv ${name}${orElse}"$__AIDE_PRINTENV" ${name}${orElse}true`
+          ? `${guard}printenv ${name}${orElse}"$__PLATY_PRINTENV" ${name}${orElse}true`
           : `printenv ${name} || true`,
         `printf '%s\\n' '${envCaptureEnd(name)}'`,
       ].join("; ");
@@ -551,14 +551,14 @@ export type WindowsShellEnvironmentReader = (
 ) => Effect.Effect<Partial<Record<string, string>>>;
 
 export const WindowsShellEnvironment = Context.Reference<WindowsShellEnvironmentReader>(
-  "@aide/shared/shell/WindowsShellEnvironment",
+  "@platy/shared/shell/WindowsShellEnvironment",
   {
     defaultValue: () => readEnvironmentFromWindowsShell,
   },
 );
 
 export const CommandAvailability = Context.Reference<CommandAvailabilityChecker>(
-  "@aide/shared/shell/CommandAvailability",
+  "@platy/shared/shell/CommandAvailability",
   {
     defaultValue: () => isCommandAvailable,
   },
@@ -605,7 +605,7 @@ const RRF_RT_PATH_STRING = 0x6; // REG_SZ | REG_EXPAND_SZ
 type RegistryPathValue = { readonly value: string; readonly expand: boolean };
 export type WindowsPathReader = () => Promise<ReadonlyArray<RegistryPathValue>>;
 export const WindowsPathRegistry = Context.Reference<WindowsPathReader | undefined>(
-  "@aide/shared/shell/WindowsPathRegistry",
+  "@platy/shared/shell/WindowsPathRegistry",
   { defaultValue: () => undefined },
 );
 
@@ -854,7 +854,7 @@ interface CommandResolutionCacheEntry {
 }
 
 export const CommandResolutionCache = Context.Reference<Map<string, CommandResolutionCacheEntry>>(
-  "@aide/shared/shell/CommandResolutionCache",
+  "@platy/shared/shell/CommandResolutionCache",
   {
     defaultValue: () => new Map(),
   },
@@ -1054,10 +1054,9 @@ export const makePathDirectoryListings = Cache.makeWith(listPathDirectory, {
 });
 
 /** Windows PATH directory listings for the process; each use rechecks the directory's mtime. */
-export const PathDirectoryListings = Context.Reference(
-  "@aide/shared/shell/PathDirectoryListings",
-  { defaultValue: () => Effect.runSync(makePathDirectoryListings) },
-);
+export const PathDirectoryListings = Context.Reference("@platy/shared/shell/PathDirectoryListings", {
+  defaultValue: () => Effect.runSync(makePathDirectoryListings),
+});
 
 interface ResolverPathDirectoryListing {
   readonly names: ReadonlySet<string>;
@@ -1473,7 +1472,7 @@ function locateXcodeGitWithXcodeSelect(env: NodeJS.ProcessEnv): string | undefin
 }
 
 export const XcodeGitLocation = Context.Reference<XcodeGitLocator>(
-  "@aide/shared/shell/XcodeGitLocation",
+  "@platy/shared/shell/XcodeGitLocation",
   { defaultValue: () => locateXcodeGitWithXcodeSelect },
 );
 
@@ -1798,7 +1797,7 @@ interface PathSetupInput {
 
 /**
  * The startup file (`~/...`, or absolute under `configHome`) and line that put `directory` last on
- * PATH for new zsh, bash, or fish terminals, so it never shadows another `aide`. Undefined on Windows (writing PATH there would flatten the registry's
+ * PATH for new zsh, bash, or fish terminals, so it never shadows another `platy`. Undefined on Windows (writing PATH there would flatten the registry's
  * `%VAR%` entries), for other shells, macOS bash, or unsafe paths.
  */
 export function pathSetup(

@@ -1,11 +1,11 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import {
   UsageLimitSourceError,
   type ProviderConsumeResetCreditResult,
   type ServerProviderUsageWindow,
   type UsageLimitSourceAccount,
-} from "@aide/contracts/providerUsageLimits";
-import type { UsageLimitSourceConfig } from "@aide/contracts/settings";
+} from "@platy/contracts/providerUsageLimits";
+import type { UsageLimitSourceConfig } from "@platy/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
@@ -28,7 +28,7 @@ import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@aide/provider-core/server/usageLimits";
+} from "@platy/provider-core/server/usageLimits";
 
 /** A hub with its management key already read from wherever the setting keeps it. */
 export interface CliproxyHub {
@@ -224,7 +224,7 @@ const CREDIT_REDEEM_NAMESPACE = new Uint8Array([
   0x6f, 0x1c, 0x2a, 0x9e, 0x2d, 0x4b, 0x4c, 0x1e, 0x9a, 0x7f, 0x3b, 0x8d, 0x5e, 0x0c, 0x1a, 0x42,
 ]);
 
-// UUIDv5 per account and credit also deduplicates retries across aide environments.
+// UUIDv5 per account and credit also deduplicates retries across platy environments.
 const creditRedeemRequestId = Effect.fn("CliproxyApi.creditRedeemRequestId")(function* (
   accountId: string,
   creditId: string,
@@ -514,7 +514,7 @@ export const makeCliproxyApi = Effect.gen(function* () {
         account,
         provider.header(account),
         url,
-        "The provider is rate-limiting usage checks for this account. aide retries on the next refresh.",
+        "The provider is rate-limiting usage checks for this account. platy retries on the next refresh.",
         data,
       );
     const reading = yield* provider.read({ account, call, checkedAt }).pipe(

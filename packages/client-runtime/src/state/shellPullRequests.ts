@@ -1,15 +1,13 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
 import {
   OrchestrationV2ShellHttpSnapshot,
   type OrchestrationV2ShellSnapshot,
-} from "@aide/contracts/orchestrationV2";
-import { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/orchestrationV2";
+import { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
-
-import { decodeStoredShellRows } from "../platform/shellCacheDecoding.ts";
 
 export interface DeferredShellSnapshot extends OrchestrationV2ShellSnapshot {
   readonly loadPullRequests?: Effect.Effect<
@@ -91,14 +89,4 @@ export const decodeShellSnapshotDeferringPullRequests = Effect.fnUntraced(functi
   return rawLinks.some((links) => links !== undefined)
     ? deferPullRequests(snapshot, rawLinks)
     : snapshot;
-});
-
-const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
-
-export const decodeStoredShellSnapshot = Effect.fnUntraced(function* (raw: string) {
-  const parsed = yield* decodeJson(raw);
-  const rawLinks = Predicate.isObject(parsed) ? detachPullRequests(parsed.snapshot) : [];
-  const stored = yield* decodeStoredShellRows(parsed);
-  if (!rawLinks.some((links) => links !== undefined)) return stored;
-  return { ...stored, snapshot: deferPullRequests(stored.snapshot, rawLinks) };
 });

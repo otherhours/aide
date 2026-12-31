@@ -1,8 +1,7 @@
 import {
   type EnvironmentMachineKind,
   type ExecutionEnvironmentDescriptor,
-  ENVIRONMENT_NAME_MAX_LENGTH,
-} from "@aide/contracts/environment";
+} from "@platy/contracts/environment";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 export const ENVIRONMENT_MACHINE_KIND_LABELS: Record<EnvironmentMachineKind, string | Msg> = {
@@ -30,7 +29,7 @@ export function environmentRenameLock(
 ): string | null {
   if (environment === null) return resolve(msg("Connect to this environment to rename it."));
   if (environment.capabilities.environmentName !== true)
-    return resolve(msg("Update aide on this environment to rename it."));
+    return resolve(msg("Update platy on this environment to rename it."));
   return canWriteSettings ? null : resolve(NO_PERMISSION);
 }
 
@@ -41,13 +40,4 @@ export function environmentIconLock(
 ): string | null {
   if (environment === null) return resolve(msg("Connect to this environment to change its icon."));
   return canWriteSettings ? null : resolve(NO_PERMISSION);
-}
-
-/**
- * The name to save for what was typed, or null when it changes nothing. An empty name is valid: it
- * gives the environment its machine's name.
- */
-export function environmentNameToSave(typed: string, currentLabel: string): string | null {
-  const name = typed.trim().slice(0, ENVIRONMENT_NAME_MAX_LENGTH).trim();
-  return name === currentLabel ? null : name;
 }

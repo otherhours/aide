@@ -5,17 +5,17 @@ A remote relay connection passes through four stages:
 1. **This device** reaches remote relay over the internet.
 2. **remote relay** verifies your sign-in and host link.
 3. **The host's tunnel** (`cloudflared`) forwards the request to the host.
-4. **aide on the host** answers.
+4. **platy on the host** answers.
 
-When a connection fails, open **Settings → Environments**, select the environment, and choose **Details** (**What went wrong** on mobile)—the first failed stage identifies the cause below. On the host itself, run `aide connect status` or check **Settings → Sharing & access**.
+When a connection fails, open **Settings → Environments**, select the environment, and choose **Details** (**What went wrong** on mobile)—the first failed stage identifies the cause below. On the host itself, run `platy connect status` or check **Settings → Sharing & access**.
 
 ## The host's tunnel is offline
 
-remote relay could not reach the host's tunnel (host is asleep/offline, aide isn't running, or outbound port 7844 is blocked).
+remote relay could not reach the host's tunnel (host is asleep/offline, platy isn't running, or outbound port 7844 is blocked).
 
-1. Confirm the host is awake and running aide.
-2. Run `aide connect status` on the host.
-3. If the host was offline for 7+ days on an older version, start and update aide on the host to recreate its tunnel.
+1. Confirm the host is awake and running platy.
+2. Run `platy connect status` on the host.
+3. If the host was offline for 7+ days on an older version, start and update platy on the host to recreate its tunnel.
 
 ## Port 7844 is blocked on the host
 
@@ -24,32 +24,32 @@ remote relay could not reach the host's tunnel (host is asleep/offline, aide isn
 - **Tailscale exit node**: Run `tailscale set --exit-node=` on the host or allow outbound 7844 on the exit node.
 - **Work VPN / firewall**: Allow outbound TCP/UDP 7844, or bypass remote relay by adding a direct Tailscale route ([Reach one machine several ways](./remote-access.md#reach-one-machine-several-ways)).
 
-## The tunnel works, but aide does not answer
+## The tunnel works, but platy does not answer
 
-The tunnel is up, but aide didn't respond on `127.0.0.1` (crashed, starting up, port changed, or `AIDE_HOST` bound only a non-loopback IP).
+The tunnel is up, but platy didn't respond on `127.0.0.1` (crashed, starting up, port changed, or `PLATY_HOST` bound only a non-loopback IP).
 
-Restart aide on the host (`aide service restart` for a background service) and run `aide connect status`.
+Restart platy on the host (`platy service restart` for a background service) and run `platy connect status`.
 
-## aide on the host returned an error
+## platy on the host returned an error
 
 The host answered but couldn't complete the request. A full disk on the host is one cause.
 
 1. Check that the host has free disk space.
-2. Restart aide on the host (`aide service restart` for a background service).
-3. If it keeps failing, copy the diagnostics from **Details** and look for the trace ID in aide's log on the host.
+2. Restart platy on the host (`platy service restart` for a background service).
+3. If it keeps failing, copy the diagnostics from **Details** and look for the trace ID in platy's log on the host.
 
 ## The remote relay address does not resolve or answer
 
 The host's remote relay address failed DNS, TLS, connection, or timed out.
 
-1. Confirm the host is online and run `aide connect status`.
+1. Confirm the host is online and run `platy connect status`.
 2. If only the host fails, check DNS/VPN/proxy (stale DNS caches clear in ~30 minutes).
 3. If the address is missing from public DNS, wait: the host asks remote relay to publish it again after 5 minutes, and it can take 30 more to appear everywhere.
-4. If the address no longer points to this host, re-link it: toggle **remote relay** off and on in **Settings → Sharing & access**, or run `aide connect link` and restart the server.
+4. If the address no longer points to this host, re-link it: toggle **remote relay** off and on in **Settings → Sharing & access**, or run `platy connect link` and restart the server.
 
 ## This device can't reach remote relay
 
-If the app says **remote relay did not answer in time**, remote relay itself may be slow. Wait a few minutes while aide retries.
+If the app says **remote relay did not answer in time**, remote relay itself may be slow. Wait a few minutes while platy retries.
 
 If it keeps failing, or the app says **This device can't reach remote relay**, check the client device's network:
 
@@ -59,38 +59,38 @@ If it keeps failing, or the app says **This device can't reach remote relay**, c
 
 ## Sign-in, account, or link problems
 
-- **Different account**: Sign in to the same remote relay account on both sides (on host: `aide connect logout && aide connect`).
-- **remote relay disabled on host**: Turn on **Settings → Sharing & access → remote relay** or run `aide connect`.
-- **Link not yet applied**: Restart aide on the host (`aide service restart` or restart desktop app).
+- **Different account**: Sign in to the same remote relay account on both sides (on host: `platy connect logout && platy connect`).
+- **remote relay disabled on host**: Turn on **Settings → Sharing & access → remote relay** or run `platy connect`.
+- **Link not yet applied**: Restart platy on the host (`platy service restart` or restart desktop app).
 - **Expired session**: Sign out of remote relay and sign back in.
-- **Waiting for device approval**: Approve the displayed code from an existing device or run `aide auth connect-device approve <code>` on the host ([Approve new devices](./remote-access.md#approve-new-devices)).
+- **Waiting for device approval**: Approve the displayed code from an existing device or run `platy auth connect-device approve <code>` on the host ([Approve new devices](./remote-access.md#approve-new-devices)).
 - **Machine limit reached**: Deregister an unused host, then restart the host.
 
 ## The clock is off
 
 remote relay uses short-lived signed proofs. Enable automatic date and time on both the host and client device, then retry.
 
-## The host runs an older aide
+## The host runs an older platy
 
-Update aide on the host machine ([Updating aide](./updating.md)).
+Update platy on the host machine ([Updating platy](./updating.md)).
 
 ## remote relay returned an error
 
 | Error                                            | Fix                                                                                                                           |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
 | `environment_link_limit_exceeded` / tunnel limit | Deregister an unused host, then restart the host.                                                                             |
-| `auth_invalid` / `invalid_bearer`                | Run `aide connect login` (or `aide connect logout && aide connect`), then restart the server.                                       |
-| Expired or invalid link proof                    | Sync system clock, update aide, and restart.                                                                               |
+| `auth_invalid` / `invalid_bearer`                | Run `platy connect login` (or `platy connect logout && platy connect`), then restart the server.                                 |
+| Expired or invalid link proof                    | Sync system clock, update platy, and restart.                                                                                  |
 | HTTP 403 (unrecognized)                          | If device approval is on, update the client and approve it; otherwise check proxies/firewalls and save any Cloudflare Ray ID. |
 | HTTP 408, 429, or 5xx                            | Temporary—wait a few minutes for automatic retry.                                                                             |
 
-After fixing a permanent error, restart the host (`aide service restart` or restart `aide serve`). If aide stops when SSH disconnects, see [background-service troubleshooting](./background-service.md#troubleshooting).
+After fixing a permanent error, restart the host (`platy service restart` or restart `platy serve`). If platy stops when SSH disconnects, see [background-service troubleshooting](./background-service.md#troubleshooting).
 
 ## Report a problem
 
-Open an issue on [GitHub](https://github.com/otherhours/aide/issues) with:
+Open an issue on [GitHub](https://github.com/otherhours/platy/issues) with:
 
 - **Copy diagnostics** from the environment's **Details**
-- Output of `aide connect status` on the host
+- Output of `platy connect status` on the host
 - Trace ID (if shown)
-- `~/.aide/userdata/logs/relay-client.ndjson` (tunnel tokens are already stripped)
+- `~/.platy/userdata/logs/relay-client.ndjson` (tunnel tokens are already stripped)

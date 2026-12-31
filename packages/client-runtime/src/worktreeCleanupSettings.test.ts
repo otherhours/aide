@@ -1,7 +1,7 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
-import { resolveWorktreeCleanup } from "@aide/shared/projectSettings";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@platy/contracts/settings";
+import { applyServerSettingsPatch } from "@platy/shared/serverSettings";
+import { resolveWorktreeCleanup } from "@platy/shared/projectSettings";
 import { expect, it } from "vite-plus/test";
 
 import {

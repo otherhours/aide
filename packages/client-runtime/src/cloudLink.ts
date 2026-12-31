@@ -1,21 +1,20 @@
-import { AuthRelayReadScope, AuthRelayWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthRelayReadScope, AuthRelayWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   EnvironmentHttpBadRequestError,
   EnvironmentHttpConflictError,
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@aide/contracts/environmentConnectHttp";
+} from "@platy/contracts/environmentConnectHttp";
 import {
   EnvironmentCloudEndpointUnavailableError,
   type EnvironmentCloudLinkStateResult,
-} from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/environmentHttp";
 import type {
   RelayEnvironmentLinkResponse,
   RelayManagedEndpointProviderKind,
-} from "@aide/contracts/relay";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/relay";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -28,7 +27,6 @@ import * as EnvironmentRegistry from "./connection/registry.ts";
 import * as EnvironmentSupervisor from "./connection/supervisor.ts";
 import { MarkedText, thrownErrorMessage, translatableMessage } from "./errors/index.ts";
 import { ManagedRelay, relayFailureReason, relayRequestFailureDetail } from "./relay/index.ts";
-import { request } from "./rpc/index.ts";
 import { executeConnectedEnvironmentHttpRequest } from "./state/environmentHttpAuth.ts";
 import {
   type AtomCommandResult,
@@ -340,7 +338,7 @@ const linkEnvironmentToCloud = Effect.fn("linkEnvironment.linkEnvironmentToCloud
   const { relayUrl, m } = host;
   if (!relayUrl) {
     return yield* new CloudEnvironmentLinkError({
-      message: m(msg`${{ name: "AIDE_RELAY_URL" }} is not configured.`),
+      message: m(msg`${{ name: "PLATY_RELAY_URL" }} is not configured.`),
     });
   }
   const managedTunnelsEnabled = (input.mode ?? "managed") === "managed";
@@ -630,7 +628,9 @@ export async function reconcileCloudLink(
     if (cloudChangeReplacesLink(state, relayProviderKind, desired)) {
       if (!client.canConfigureRelay()) {
         return refused(
-          msg("This connection needs the relay configuration permission to configure remote relay."),
+          msg(
+            "This connection needs the relay configuration permission to configure remote relay.",
+          ),
         );
       }
       const linked = await client.link({
@@ -690,30 +690,3 @@ export function cloudLinkChangeFailure(change: CloudLinkChange, resolve: M): str
       );
   }
 }
-
-/** Lets a client turn a tunnel on only where the environment is ready to run one. */
-export const requireRelayClient =
-  (m: M): CloudLinkHost["prepareTunnel"] =>
-  (environmentId) =>
-    Effect.flatMap(EnvironmentRegistry.EnvironmentRegistry, (registry) =>
-      registry.run(environmentId, request(WS_METHODS.cloudGetRelayClientStatus, {})),
-    ).pipe(
-      Effect.mapError(
-        (cause) =>
-          new CloudEnvironmentLinkError({
-            message: m(msg("Could not check relay client availability.")),
-            cause,
-          }),
-      ),
-      Effect.flatMap(({ status }) =>
-        status === "available"
-          ? Effect.void
-          : Effect.fail(
-              new CloudEnvironmentLinkError({
-                message: m(
-                  msg("Turn the tunnel on once on that computer, so it can install what it needs."),
-                ),
-              }),
-            ),
-      ),
-    );

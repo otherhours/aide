@@ -1,14 +1,14 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadStreamItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   PeerLinkThreadReadError,
   type PeerLinkSubscribeThreadInput,
   type PeerLinkSummary,
-} from "@aide/contracts/peerLink";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/peerLink";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

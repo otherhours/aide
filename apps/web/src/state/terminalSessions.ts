@@ -6,10 +6,10 @@ import {
   selectRunningSubprocessTerminalIds,
   type KnownTerminalSession,
   type TerminalSessionState,
-} from "@aide/client-runtime/state/terminal";
-import { AuthTerminalReadScope, AuthTerminalOperateScope } from "@aide/contracts/auth";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { TerminalAttachInput, type TerminalSummary } from "@aide/contracts/terminal";
+} from "@platy/client-runtime/state/terminal";
+import { AuthTerminalReadScope, AuthTerminalOperateScope } from "@platy/contracts/auth";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { TerminalAttachInput, type TerminalSummary } from "@platy/contracts/terminal";
 
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

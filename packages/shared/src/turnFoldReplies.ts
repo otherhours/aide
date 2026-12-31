@@ -1,4 +1,4 @@
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
 import { looksLikeInterimNarration } from "./orchestrationV2Timeline.ts";
 
 type AssistantMessagePhase = Extract<
@@ -56,7 +56,7 @@ const INTERACTIVE_PAUSE_TOOL_RE =
   /(?:^|[\s._:/-])(?:askuserquestion|ask_question|request_secret)$/i;
 // Tools an agent calls to wait or tidy up after it has already answered.
 const HOUSEKEEPING_TOOL_RE =
-  /(?:^|[._:/-])(?:watch_pull_request|unwatch_pull_request|link_pull_requests?|link_issue|aide_background_wait|taskstop|manage_task|aide_preview_close|preview_close|device_close|aide_thread_organize)$/i;
+  /(?:^|[._:/-])(?:watch_pull_request|unwatch_pull_request|link_pull_requests?|link_issue|platy_background_wait|taskstop|manage_task|platy_preview_close|preview_close|device_close|platy_thread_organize)$/i;
 const MAX_HOUSEKEEPING_TOOLS = 4;
 // A long answer stays visible across one real tool call before the sign-off, e.g. a notes edit.
 const MAX_WORK_AFTER_LONG_ANSWER = 1;

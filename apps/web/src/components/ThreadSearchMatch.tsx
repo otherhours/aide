@@ -1,11 +1,11 @@
 import { T, useGT, useMessages } from "gt-react";
-import { searchMatchHintLabel } from "@aide/shared/paletteSearchCopy";
+import { searchMatchHintLabel } from "@platy/shared/paletteSearchCopy";
 import {
   findSearchTokenRanges,
   splitSearchText,
   type SearchMatchHint,
   type SearchRange,
-} from "@aide/shared/paletteSearch";
+} from "@platy/shared/paletteSearch";
 import { cn } from "~/lib/utils";
 import { markdownProseDirection, textDirection } from "~/textDirection";
 

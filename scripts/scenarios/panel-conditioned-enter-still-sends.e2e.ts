@@ -3,13 +3,13 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 // A saved rule that binds Enter to the command palette only while the right panel is closed.
 const panelConditionedEnter = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const keybindingsPath = (yield* Path.Path).join(AIDE_HOME, "userdata/keybindings.json");
+  const keybindingsPath = (yield* Path.Path).join(PLATY_HOME, "userdata/keybindings.json");
   const original = (yield* fs.exists(keybindingsPath))
     ? yield* fs.readFileString(keybindingsPath)
     : null;
@@ -28,20 +28,20 @@ const panelConditionedEnter = Effect.gen(function* () {
 test(
   "Enter sends from the composer while the right panel is open and a rule binds it when closed",
   WEB,
-  async ({ aide, app, screen }) => {
+  async ({ platy, app, screen }) => {
     const keybindings = await runPromise(panelConditionedEnter);
     try {
       await runPromise(keybindings.save);
-      const project = await aide.project("demo");
-      const thread = await aide.thread({ project, title: "Panel work", messages: ["Start"] });
+      const project = await platy.project("demo");
+      const thread = await platy.thread({ project, title: "Panel work", messages: ["Start"] });
 
       // The settings list shows the rule once the server has loaded the saved file.
-      await aide.open("/settings/keybindings");
+      await platy.open("/settings/keybindings");
       await screen
         .getByRole("button", "Edit shortcut for Command Palette: Toggle: Enter")
         .waitFor();
 
-      await aide.open(thread);
+      await platy.open(thread);
       await screen.getByRole("button", "Toggle right panel").tap();
       await screen.getByRole("button", { name: "Toggle right panel", pressed: true }).waitFor();
 

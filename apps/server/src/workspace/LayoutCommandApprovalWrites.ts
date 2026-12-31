@@ -1,8 +1,5 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type {
-  TaskFolderError,
-  WorktreeLayoutCommandKind,
-} from "@aide/contracts/workspaceFolders";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { TaskFolderError, WorktreeLayoutCommandKind } from "@platy/contracts/workspaceFolders";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -26,7 +23,7 @@ export class LayoutCommandApprovalWrites extends Context.Service<
       readonly command: string | null;
     }) => Effect.Effect<void, TaskFolderError>;
   }
->()("aide/workspace/LayoutCommandApprovalWrites") {}
+>()("platy/workspace/LayoutCommandApprovalWrites") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentCapabilities } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@platy/contracts/environment";
 import {
   ISSUE_SUMMARY_BATCH_LIMIT,
   IssueListResult,
@@ -17,8 +17,8 @@ import {
   type IssueSummary,
   type IssueCandidatesInput,
   type ThreadIssueLink,
-} from "@aide/contracts/issue";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/issue";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Arr from "effect/Array";
 import type * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

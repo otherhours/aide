@@ -1,6 +1,6 @@
-import { updatingTroubleshootingUrl } from "@aide/contracts/server";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { windowsPowerShellPath } from "@aide/shared/windowsSystem";
+import { updatingTroubleshootingUrl } from "@platy/contracts/server";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { windowsPowerShellPath } from "@platy/shared/windowsSystem";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -70,16 +70,16 @@ export type ServicePreflightResult =
     };
 
 /** What a trial risks under a launcher that may have a fixed deadline. Absent for a local
-    `aide update` and under a launcher that says it waits for migrations. */
+    `platy update` and under a launcher that says it waits for migrations. */
 export interface ServicePreflightTrial {
-  /** Updates the same aide home from a shell on the host. */
+  /** Updates the same platy home from a shell on the host. */
   readonly updateCommand: string;
-  /** Restarts the service of that aide home. */
+  /** Restarts the service of that platy home. */
   readonly restartCommand?: string | undefined;
   /** The launcher process that would run the trial: null when it cannot be identified, undefined
       when no server asked, as for a local update from a shell with a server's context. */
   readonly runningLauncherVersion?: string | null | undefined;
-  /** The launcher a service restart would start, when the service runs this aide home. */
+  /** The launcher a service restart would start, when the service runs this platy home. */
   readonly nextLauncherVersion?: string | undefined;
   /** The runtime a protocol-3 launcher was installed from. */
   readonly launcherVersion?: string | undefined;
@@ -109,13 +109,13 @@ export function runServicePreflight(input: {
     return {
       status: "blocked",
       version,
-      // A stale `aide` earlier on PATH (an old npm/nvm global) makes `aide service install`
+      // A stale `platy` earlier on PATH (an old npm/nvm global) makes `platy service install`
       // reinstall itself and report success, so name the exact install and the path check.
       reason: [
-        `The installed service launcher speaks protocol ${launcherProtocol}, but aide@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
-        `On the server machine, install this exact CLI: \`curl -fsSL https://github.com/otherhours/aide | AIDE_VERSION=${version} sh\`.`,
-        `Check that \`aide --version\` prints ${version} and that \`which -a aide\` lists no older aide (such as an npm or nvm install) first, then run \`~/.local/bin/aide service install\` (the installer's default path).`,
-        "Updating the desktop app does not update this CLI, and `aide service update` only repairs the service with whichever CLI runs it.",
+        `The installed service launcher speaks protocol ${launcherProtocol}, but platy@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
+        `On the server machine, install this exact CLI: \`curl -fsSL https://github.com/otherhours/platy | PLATY_VERSION=${version} sh\`.`,
+        `Check that \`platy --version\` prints ${version} and that \`which -a platy\` lists no older platy (such as an npm or nvm install) first, then run \`~/.local/bin/platy service install\` (the installer's default path).`,
+        "Updating the desktop app does not update this CLI, and `platy service update` only repairs the service with whichever CLI runs it.",
       ].join(" "),
       untilRestart: true,
     };
@@ -147,7 +147,7 @@ export function runServicePreflight(input: {
       reason: [
         running === null
           ? "Could not verify that the running service launcher can update safely."
-          : `The running aide@${running} service launcher cannot update safely.`,
+          : `The running platy@${running} service launcher cannot update safely.`,
         "Update manually on the server; nothing was changed.",
         moreInfo,
       ].join(" "),
@@ -160,7 +160,7 @@ export function runServicePreflight(input: {
     return {
       status: "blocked",
       version,
-      reason: `Could not read this database to confirm aide@${version} supports it.`,
+      reason: `Could not read this database to confirm platy@${version} supports it.`,
       untilRestart: false,
     };
   }
@@ -176,7 +176,7 @@ export function runServicePreflight(input: {
   const { launcherVersion, lastUpdate, liveBytes } = trial;
   const runLocally = [
     "Nothing was stopped or changed.",
-    `On the server machine, in a terminal outside aide, stop the service, copy ${input.databasePath} and any -wal and -shm files beside it (this way makes no backup), then run \`${trial.updateCommand}\`.`,
+    `On the server machine, in a terminal outside platy, stop the service, copy ${input.databasePath} and any -wal and -shm files beside it (this way makes no backup), then run \`${trial.updateCommand}\`.`,
     "It has no time limit, and the server is down until the upgrade ends.",
     "It also starts a current launcher, which waits while the database upgrades, so later updates can run from the app.",
   ];
@@ -190,8 +190,8 @@ export function runServicePreflight(input: {
       status: "blocked",
       version,
       reason: [
-        `The background service still runs the service launcher from aide@${launcherVersion}, which rolls an update back if it is not ready within 2 minutes.`,
-        `aide@${version} has database migrations to run, and they can take longer than that.`,
+        `The background service still runs the service launcher from platy@${launcherVersion}, which rolls an update back if it is not ready within 2 minutes.`,
+        `platy@${version} has database migrations to run, and they can take longer than that.`,
         ...runLocally,
       ].join(" "),
       untilRestart: true,
@@ -203,7 +203,7 @@ export function runServicePreflight(input: {
       version,
       reason: [
         "The last update from the app was rolled back because the server was not ready in time.",
-        `The background service's launcher does not confirm that it waits for a long database upgrade, so aide@${version} could be rolled back the same way.`,
+        `The background service's launcher does not confirm that it waits for a long database upgrade, so platy@${version} could be rolled back the same way.`,
         ...runLocally,
       ].join(" "),
       untilRestart: true,
@@ -219,7 +219,7 @@ export function runServicePreflight(input: {
       status: "blocked",
       version,
       reason: [
-        `Upgrading this ${Math.round(liveBytes / 1024 ** 3)} GiB database to aide@${version} is likely to take more than 30 minutes.`,
+        `Upgrading this ${Math.round(liveBytes / 1024 ** 3)} GiB database to platy@${version} is likely to take more than 30 minutes.`,
         "The background service's launcher does not confirm that it waits that long, so the update could be rolled back.",
         ...runLocally,
       ].join(" "),
@@ -231,14 +231,15 @@ export function runServicePreflight(input: {
 }
 
 /** The version of the launcher process whose server runs this command: undefined when the caller is
-    not a server, as for a local `aide update`, and null when it is one whose launcher cannot be told.
+    not a server, as for a local `platy update`, and null when it is one whose launcher cannot be told.
     A committed update repoints the unit while the old launcher keeps running. */
 export const runningLauncherVersion = Effect.gen(function* () {
   const env = yield* HostProcess.Environment;
   const platform = yield* HostProcess.Platform;
   const fs = yield* FileSystem.FileSystem;
   const versionOf = (program: string | undefined) =>
-    program?.match(/[\\/]versions[\\/]([^\\/]+)[\\/]aide(?:\.exe)?(?: \(deleted\))?$/i)?.[1] ?? null;
+    program?.match(/[\\/]versions[\\/]([^\\/]+)[\\/]platy(?:\.exe)?(?: \(deleted\))?$/i)?.[1] ??
+    null;
   const parentPid = process.ppid;
   if (platform === "linux") {
     // Linux servers can spawn preflight through their long-lived process launcher.
@@ -295,9 +296,9 @@ export const runningLauncherVersion = Effect.gen(function* () {
   const image = images.stdout
     .split(/^f/m)
     .map((file) => ({ ino: /^i(\d+)$/m.exec(file)?.[1], name: /^n(.*)$/m.exec(file)?.[1] }))
-    .find(({ name }) => name && /\/runtime\/(?:versions\/[^/]+|launcher)\/aide$/.test(name));
+    .find(({ name }) => name && /\/runtime\/(?:versions\/[^/]+|launcher)\/platy$/.test(name));
   const program = image?.name ?? launchedAs;
-  if (!program.endsWith("/runtime/launcher/aide")) return versionOf(program);
+  if (!program.endsWith("/runtime/launcher/platy")) return versionOf(program);
 
   const probe = yield* runner.run({
     command: program,
@@ -307,7 +308,7 @@ export const runningLauncherVersion = Effect.gen(function* () {
   });
   const { ino } = yield* fs.stat(program);
   if (probe.code === 0 && Option.isSome(ino) && image?.ino === String(ino.value)) {
-    return probe.stdout.trim().replace(/^aide v/, "");
+    return probe.stdout.trim().replace(/^platy v/, "");
   }
   // An update replaced the file under the running launcher, as every remote update does. Its own
   // PATH normally names the runtime it was installed from, and remote updates only move forward.
@@ -315,7 +316,7 @@ export const runningLauncherVersion = Effect.gen(function* () {
   // but refusing here would also refuse the next remote update of a normal service.
   const launched = yield* ps("-E", "-ww", "-o", "command=", "-p", pid);
   const path = / PATH=(.*?)(?= [A-Za-z_][A-Za-z0-9_]*=|$)/.exec(launched)?.[1]?.split(":") ?? [];
-  const versions = yield* fs.realPath(program.replace(/launcher\/aide$/, "versions"));
+  const versions = yield* fs.realPath(program.replace(/launcher\/platy$/, "versions"));
   const installed = new Set<string>();
   for (const directory of path) {
     const [, parent, version] = /^(.*\/versions)\/([^/]+)\/?$/.exec(directory) ?? [];
@@ -335,7 +336,7 @@ export const runningLauncherVersion = Effect.gen(function* () {
 );
 
 /** The version of the launcher the installed service definition starts next, which can be newer than
-    the running one. With `baseDir`, only when the service runs that aide home. */
+    the running one. With `baseDir`, only when the service runs that platy home. */
 export const installedLauncherVersion = Effect.fn(
   "cloud.service_preflight.installed_launcher_version",
 )(function* (baseDir?: string) {

@@ -2,20 +2,20 @@ import {
   AuthRelayConfigureScope,
   AuthRelayReadScope,
   AuthRelayWriteScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   connectReachabilityHelpUrl,
   type EnvironmentCloudLinkStateResult,
-} from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/environmentHttp";
 import {
   allowsPreviewTunnel,
   isManagedSettingPath,
   managedCapabilityDenial,
   type ManagedPolicySummary,
-} from "@aide/contracts/managedPolicy";
-import type { RelayManagedEndpointProviderKind } from "@aide/contracts/relay";
-import type { ServerSettingsPatch } from "@aide/contracts/settings";
+} from "@platy/contracts/managedPolicy";
+import type { RelayManagedEndpointProviderKind } from "@platy/contracts/relay";
+import type { ServerSettingsPatch } from "@platy/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

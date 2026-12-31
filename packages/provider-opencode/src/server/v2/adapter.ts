@@ -17,19 +17,19 @@ import {
 } from "@opencode/client/effect";
 import * as Shell from "@opencode/schema/shell";
 import { Mcp } from "@opencode/schema/mcp";
-import { mcpServerVariableRecord } from "@aide/contracts/agentTools";
+import { mcpServerVariableRecord } from "@platy/contracts/agentTools";
 import {
   type MessageId,
   type PlanId,
   type RunId,
   type RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   type ChatAttachment,
-} from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   isOrchestrationV2WorkActive,
   parseGoalCommand,
@@ -47,9 +47,9 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
   type OrchestrationV2UserInputQuestion,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderApprovalDecision } from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderApprovalDecision } from "@platy/contracts/providerPolicy";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -69,57 +69,54 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
 import * as OpenCode2Client from "./OpenCode2Client.ts";
 import * as OpenCode2Server from "./OpenCode2Server.ts";
 import * as PromptImages from "./promptImages.ts";
 import * as OpenCodeRuntime from "../OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "../providerErrorMessage.ts";
 import { isServerFault } from "../requestFailure.ts";
-import * as McpProviderSession from "@aide/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
-import { aideOrchestrationSystemPrompt } from "@aide/provider-core/server/orchestrationInstructions";
-import {
-  splitsSurrogatePair,
-  userTextOfExpandedCitations,
-} from "@aide/shared/assistantCitations";
-import { SKILL_MENTION_PATTERN } from "@aide/shared/composerInlineTokens";
-import { HTML_RENDER_TOOL_NAME } from "@aide/shared/htmlRender";
+import * as McpProviderSession from "@platy/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import { buildRuntimeInstructions } from "@platy/provider-core/server/runtimeInstructions";
+import { platyOrchestrationSystemPrompt } from "@platy/provider-core/server/orchestrationInstructions";
+import { splitsSurrogatePair, userTextOfExpandedCitations } from "@platy/shared/assistantCitations";
+import { SKILL_MENTION_PATTERN } from "@platy/shared/composerInlineTokens";
+import { HTML_RENDER_TOOL_NAME } from "@platy/shared/htmlRender";
 import {
   htmlRenderFromToolItem,
   SEND_TO_USER_TOOL_NAME,
   sentMessageFromToolItem,
-} from "@aide/shared/toolOutput";
-import { compareSemverVersions } from "@aide/shared/semver";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { modelSelectionsEqual, trimMessageText } from "@aide/shared/model";
-import { causeErrorTag } from "@aide/shared/observability";
+} from "@platy/shared/toolOutput";
+import { compareSemverVersions } from "@platy/shared/semver";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { modelSelectionsEqual, trimMessageText } from "@platy/shared/model";
+import { causeErrorTag } from "@platy/shared/observability";
 
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@aide/provider-core/server/attachmentPrompt";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@platy/provider-core/server/attachmentPrompt";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
-} from "@aide/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+} from "@platy/provider-core/server/notification";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
 import {
   makeProviderFailure,
   makeProviderFailureTurnItem,
   makeProviderRetryTurnItem,
   PROVIDER_RETRY_BUDGET_MS,
-} from "@aide/provider-core/server/failure";
+} from "@platy/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@aide/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+} from "@platy/provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import { turnScopedSelectionTransition } from "@platy/provider-core/server/selectionTransition";
 import { OPENCODE_PROVIDER, openCodePermissionRequestKind } from "../adapter.ts";
 import {
   appNotesText,
@@ -185,10 +182,11 @@ interface ActiveTurn {
       readonly name: string;
       input: Record<string, unknown>;
       canBackground?: boolean;
-      /** aide asked OpenCode to move this call for a steer; the agent was waiting on it. */
+      /** platy asked OpenCode to move this call for a steer; the agent was waiting on it. */
       movedForSteer?: boolean;
     }
   >;
+  readonly unapprovedTools: Set<string>;
   readonly startedAt: Map<string, DateTime.Utc>;
   readonly ordinals: Map<string, number>;
   nextOrdinal: number;
@@ -227,7 +225,7 @@ interface ActiveTurn {
   /** Set while a user's Stop ends this turn: the shells and scripts it already tried to stop. */
   stoppedJobs: Set<string> | undefined;
   unsent: boolean;
-  /** aide's own prompt. Messages delivered before it make the turn start earlier in history. */
+  /** platy's own prompt. Messages delivered before it make the turn start earlier in history. */
   promptId: string | undefined;
   /** Neither the prompt nor an earlier message of this turn is known to be in history yet. */
   awaitingFirstMessage: boolean;
@@ -298,6 +296,7 @@ interface OpenBlock {
   readonly kind: "text" | "reasoning";
   readonly startedAt: DateTime.Utc;
   text: string;
+  published: boolean;
   /** Who the block's node was last published for. A new call to a running child can move it. */
   publishedFor?: ThreadState["subagent"];
 }
@@ -345,7 +344,7 @@ interface ThreadState {
   policy: RulesPolicy;
   readonly grants: Array<Rule>;
   readonly calls: Map<string, SubagentCall>;
-  /** When a stored thread was loaded; aide does not track children created before it. */
+  /** When a stored thread was loaded; platy does not track children created before it. */
   loadedAt?: DateTime.Utc;
   /** Those children's rows whose end is already being asked for. */
   readonly leftovers: Set<string>;
@@ -370,7 +369,7 @@ interface ThreadState {
   >;
   readonly stoppedChildren: Set<string>;
   readonly strandedSteers: Set<string>;
-  /** Prompts other clients queued while no aide turn ran, shown once delivered; `leads` the next wake if no report preceded it. */
+  /** Prompts other clients queued while no platy turn ran, shown once delivered; `leads` the next wake if no report preceded it. */
   readonly externalPrompts: Map<string, { readonly text: string; leads: boolean }>;
   mcp:
     | {
@@ -442,6 +441,8 @@ interface PendingRequest {
         readonly action: string;
         readonly resources: ReadonlyArray<string>;
         readonly save: ReadonlyArray<string>;
+        readonly toolId?: string | undefined;
+        readonly toolTurn?: ActiveTurn | undefined;
       }
     | { readonly type: "form"; readonly id: string; readonly form: NativeForm };
 }
@@ -449,17 +450,17 @@ interface PendingRequest {
 const rule = (action: string, effect: Rule["effect"]): Rule => ({ action, resource: "*", effect });
 
 /** OpenCode names tools `<server>_<tool>` and models reject names over 64 chars; a short hashed
- * server name leaves room for the longest aide tool name. */
-export const aideMcpServerName = Effect.fn("aideMcpServerName")(function* (threadId: string) {
+ * server name leaves room for the longest platy tool name. */
+export const platyMcpServerName = Effect.fn("platyMcpServerName")(function* (threadId: string) {
   const crypto = yield* Digest.Digest;
   const digest = yield* crypto
     .digest(Digest.sha256, new TextEncoder().encode(threadId))
     .pipe(Effect.orDie);
-  return `aide-code-${Hex.encode(digest).slice(0, 16)}`;
+  return `platy-code-${Hex.encode(digest).slice(0, 16)}`;
 });
 
 /**
- * The user's servers are registered per directory like aide's own, so each
+ * The user's servers are registered per directory like platy's own, so each
  * thread registers its own copies under `t3u-<thread digest>-<name>` (at most
  * 61 characters, under OpenCode's 64) and its rules allow only those.
  */
@@ -472,8 +473,8 @@ const userMcpServerPrefix = Effect.fn("userMcpServerPrefix")(function* (threadId
 });
 
 /**
- * The rules that keep aide's MCP servers to their own thread, after the mode's:
- * the last matching rule wins, so every thread's aide server is denied and then
+ * The rules that keep platy's MCP servers to their own thread, after the mode's:
+ * the last matching rule wins, so every thread's platy server is denied and then
  * this thread's own is allowed again, in every mode. A subagent's session
  * inherits the thread's.
  */
@@ -485,7 +486,7 @@ const mcpRules = (
   ...(mcpServerName === null
     ? []
     : [
-        { action: "aide-code-*", resource: "*", effect: "deny" as const },
+        { action: "platy-code-*", resource: "*", effect: "deny" as const },
         { action: `${mcpServerName}_*`, resource: "*", effect: "allow" as const },
       ]),
   // Registrations are shared per directory, so another thread's user servers
@@ -493,7 +494,7 @@ const mcpRules = (
   ...(mcpServerName === null && userMcpServers.length === 0 && staleUserMcpServers.length === 0
     ? []
     : [rule("t3u-*", "deny")]),
-  // Only the servers settings give the thread, so one aide failed to remove stays denied. Names may
+  // Only the servers settings give the thread, so one platy failed to remove stays denied. Names may
   // hold "_", so `docs_*` also matches `docs_wiki`'s tools: the longer pattern goes last and wins.
   ...[
     ...userMcpServers.map((name) => rule(`${name}_*`, "allow")),
@@ -507,7 +508,7 @@ const nativeSchedulerDenials = ["create", "update", "pause", "resume", "delete"]
 );
 
 interface UserToolRules {
-  /** OpenCode's `browser` tools need its desktop app, which a server aide started never has. */
+  /** OpenCode's `browser` tools need its desktop app, which a server platy started never has. */
   readonly denyNativeBrowser: boolean;
   readonly denyNativeScheduler: boolean;
   /** Registered names of the thread's MCP servers. */
@@ -739,7 +740,8 @@ const usageLimitResetAt = (body: string | undefined) =>
   );
 
 const INTERRUPT_TIMEOUT = 10_000;
-const INSTRUCTIONS_KEY = "aide";
+const TEXT_COALESCE_WINDOW = "50 millis";
+const INSTRUCTIONS_KEY = "platy";
 const RECONNECT_ATTEMPTS = 5;
 const RECONNECT_DELAY = "2 seconds";
 const RECONCILE_TIMEOUT = "15 seconds";
@@ -786,7 +788,7 @@ const whileAlive = <A, E, R>(
   processExit === undefined
     ? effect
     : effect.pipe(
-        // oxlint-disable-next-line aide/no-unbounded-retry -- the race with processExit below ends it
+        // oxlint-disable-next-line platy/no-unbounded-retry -- the race with processExit below ends it
         Effect.retry(OWNED_RECOVERY_RETRY),
         Effect.raceFirst(
           processExit.pipe(Effect.andThen(Effect.fail(new OpenCode2ServerExitedError()))),
@@ -797,7 +799,7 @@ class OpenCode2ServerExitedError extends Schema.TaggedError<OpenCode2ServerExite
   {},
 ) {}
 const LOST_BACKGROUND =
-  "aide lost its connection to OpenCode while this subagent ran, so its result is not shown.";
+  "platy lost its connection to OpenCode while this subagent ran, so its result is not shown.";
 const INVENTORY_TIMEOUT = "5 seconds";
 const MCP_TOOL_RELOAD_SETTLE = "250 millis";
 const ACTIVE_CHECK_TIMEOUT = "5 seconds";
@@ -826,15 +828,17 @@ const deliver = <E>(answer: Effect.Effect<void, E>) =>
 
 type ModelRef = ReturnType<typeof Model.Ref.make>;
 
-// msg_ IDs cannot cross sessions; include session identity because aide IDs repeat across environments.
+// msg_ IDs cannot cross sessions; include session identity because platy IDs repeat across environments.
 // Pre-acknowledgement IDs also establish fork/rollback boundaries.
-// A restored aide database repeats attempt IDs, and OpenCode runs nothing for an ID it already holds,
+// A restored platy database repeats attempt IDs, and OpenCode runs nothing for an ID it already holds,
 // so the ID also carries the time the turn was sent.
 const turnPromptId = (sessionId: string, attemptId: string, sentAt: DateTime.Utc) =>
-  SessionMessage.ID.make(`msg_aide_turn_${sessionId}:${attemptId}:${DateTime.toEpochMillis(sentAt)}`);
+  SessionMessage.ID.make(
+    `msg_platy_turn_${sessionId}:${attemptId}:${DateTime.toEpochMillis(sentAt)}`,
+  );
 const steerPromptId = (sessionId: string, messageId: string) =>
-  SessionMessage.ID.make(`msg_aide_steer_${sessionId}:${messageId}`);
-const isOwnPrompt = (inboxId: string) => inboxId.startsWith("msg_aide_");
+  SessionMessage.ID.make(`msg_platy_steer_${sessionId}:${messageId}`);
+const isOwnPrompt = (inboxId: string) => inboxId.startsWith("msg_platy_");
 
 const promptOf = (turn: OrchestrationV2ProviderTurn) => {
   const nativeId = turn.nativeTurnRef?.nativeId;
@@ -843,7 +847,7 @@ const promptOf = (turn: OrchestrationV2ProviderTurn) => {
 
 // A dropped prompt left nothing in history, but its turn may have joined a wake or a steer.
 const isAbsentFromHistory = (turn: OrchestrationV2ProviderTurn) =>
-  turn.promptDropped === true && promptOf(turn)?.startsWith("msg_aide_turn_") !== false;
+  turn.promptDropped === true && promptOf(turn)?.startsWith("msg_platy_turn_") !== false;
 
 const COMMAND_CURSOR = "command-cursor:";
 
@@ -950,7 +954,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
   /** Approvals of left-behind children that have had their decline note, so a repeat sends none. */
   const declineNotes = new Set<string>();
   const mcpServerNameFor = (threadId: string) =>
-    aideMcpServerName(threadId).pipe(Effect.provideService(Digest.Digest, crypto));
+    platyMcpServerName(threadId).pipe(Effect.provideService(Digest.Digest, crypto));
   const userMcpPrefixFor = (threadId: string) =>
     userMcpServerPrefix(threadId).pipe(Effect.provideService(Digest.Digest, crypto));
 
@@ -1114,8 +1118,48 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         if (sessionId == null) return effect;
         return sessionGates.withLock(sessionId, effect);
       };
-    const emit = (event: ProviderAdapter.ProviderAdapterEvent) =>
-      Queue.offer(events, event).pipe(Effect.asVoid);
+    // Later running snapshots of a published block wait here, and go out before any other event.
+    const pendingText = new Map<
+      OpenBlock,
+      { readonly state: ThreadState; readonly turn: ActiveTurn }
+    >();
+    let textFlushScheduled = false;
+    const drainPendingText = (now: DateTime.Utc) => {
+      const out: Array<ProviderAdapter.ProviderAdapterEvent> = [];
+      for (const [open, { state, turn }] of pendingText) {
+        if (state.active === turn) out.push(...textEvents(state, turn, open, false, now));
+      }
+      pendingText.clear();
+      return out;
+    };
+    // Runs in one step, so the timer needs no lock and slow work under it cannot hold text back.
+    const flushPendingText = () =>
+      Effect.map(DateTime.now, (now) => {
+        const out = drainPendingText(now);
+        if (out.length > 0) Queue.offerAllUnsafe(events, out);
+      });
+    const takePendingText = Effect.map(DateTime.now, drainPendingText);
+    const emit = (event: ProviderAdapter.ProviderAdapterEvent): Effect.Effect<void> =>
+      Effect.suspend(() => (pendingText.size > 0 ? flushPendingText() : Effect.void)).pipe(
+        Effect.andThen(Queue.offer(events, event)),
+        Effect.asVoid,
+      );
+    const scheduleTextFlush = Effect.suspend(() => {
+      if (textFlushScheduled) return Effect.void;
+      textFlushScheduled = true;
+      return Effect.sleep(TEXT_COALESCE_WINDOW).pipe(
+        Effect.andThen(
+          Effect.suspend(() => {
+            textFlushScheduled = false;
+            return flushPendingText();
+          }),
+        ),
+        Effect.forkIn(sessionScope),
+        Effect.asVoid,
+      );
+    });
+    // Closing stops the timer, and events sent while closing are still saved.
+    yield* Effect.addFinalizer(flushPendingText);
     // Only an accepted steer can be read by the step that backgrounding releases.
     const backgroundForSteers = Effect.fnUntraced(function* (state: ThreadState, turn: ActiveTurn) {
       const movable = [...turn.tools.values()].filter((tool) => tool.canBackground);
@@ -1261,7 +1305,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }
     >();
 
-    // A held wake routes its shell launches only when aide starts its run, so marks wait on the wake.
+    // A held wake routes its shell launches only when platy starts its run, so marks wait on the wake.
     const heldLaunch = (state: ThreadState, taskId: string) =>
       sessionsOf(state)
         .flatMap((session) => session.wakes)
@@ -1415,7 +1459,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       updatedAt,
     });
 
-    const emitNode = (
+    const nodeEvent = (
       state: ThreadState,
       turn: ActiveTurn,
       nativeId: string,
@@ -1423,28 +1467,29 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       status: OrchestrationV2ExecutionNode["status"],
       startedAt: DateTime.Utc,
       completedAt: DateTime.Utc | null,
-    ) =>
-      emit({
-        type: "node.updated",
-        driver,
-        node: {
-          id: idAllocator.derive.nodeFromProviderItem({ driver, nativeItemId: nativeId }),
-          threadId: turn.input.threadId,
-          runId: turn.input.runId,
-          parentNodeId: turn.input.rootNodeId,
-          rootNodeId: turn.input.rootNodeId,
-          kind,
-          status,
-          countsForRun: false,
-          providerThreadId: state.providerThread.id,
-          providerTurnId: turn.providerTurn.id,
-          nativeItemRef: ref(nativeId),
-          runtimeRequestId: null,
-          checkpointScopeId: null,
-          startedAt,
-          completedAt,
-        },
-      });
+    ): ProviderAdapter.ProviderAdapterEvent => ({
+      type: "node.updated",
+      driver,
+      node: {
+        id: idAllocator.derive.nodeFromProviderItem({ driver, nativeItemId: nativeId }),
+        threadId: turn.input.threadId,
+        runId: turn.input.runId,
+        parentNodeId: turn.input.rootNodeId,
+        rootNodeId: turn.input.rootNodeId,
+        kind,
+        status,
+        countsForRun: false,
+        providerThreadId: state.providerThread.id,
+        providerTurnId: turn.providerTurn.id,
+        nativeItemRef: ref(nativeId),
+        runtimeRequestId: null,
+        checkpointScopeId: null,
+        startedAt,
+        completedAt,
+      },
+    });
+
+    const emitNode = (...args: Parameters<typeof nodeEvent>) => emit(nodeEvent(...args));
 
     const emitText = Effect.fnUntraced(function* (
       state: ThreadState,
@@ -1466,13 +1511,8 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         kind,
         startedAt: updatedAt,
         text: "",
+        published: false,
       };
-      // A reasoning node carries no text, so later deltas of an open block leave it unchanged.
-      const nodeUnchanged =
-        kind === "reasoning" &&
-        !completed &&
-        entry.text.length > 0 &&
-        entry.publishedFor === state.subagent;
       entry.text = update(entry.text);
       if (completed) turn.texts.delete(nativeId);
       else turn.texts.set(nativeId, entry);
@@ -1482,54 +1522,93 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       // Some models send a "\n\n" text block before tool calls; publishing it leaves an empty message.
       if (kind === "text" && !turn.ordinals.has(nativeId) && entry.text.trim().length === 0) return;
       if (completed && kind === "text") turn.closingText = entry;
+      if (!completed && entry.published && entry.publishedFor === state.subagent) {
+        pendingText.set(entry, { state, turn });
+        return yield* scheduleTextFlush;
+      }
+      pendingText.delete(entry);
+      yield* flushPendingText();
+      publishText(state, turn, entry, completed, updatedAt, phase);
+    });
+
+    const textEvents = (
+      state: ThreadState,
+      turn: ActiveTurn,
+      entry: OpenBlock,
+      completed: boolean,
+      updatedAt: DateTime.Utc,
+      phase?: "final_answer",
+    ) => {
+      const { block, kind } = entry;
+      const nativeId = `${block.assistantMessageID}:${kind}:${block.ordinal}`;
+      // A running snapshot must never land after the block's completion.
+      if (!completed && turn.texts.get(nativeId) !== entry) return [];
       const status = completed ? "completed" : "running";
       const completedAt = completed ? updatedAt : null;
-      if (!nodeUnchanged) {
-        entry.publishedFor = state.subagent;
-        const nodeKind = kind === "text" ? "assistant_message" : "reasoning";
-        yield* emitNode(state, turn, nativeId, nodeKind, status, entry.startedAt, completedAt);
-      }
+      const nodeKind = kind === "text" ? "assistant_message" : "reasoning";
       const base = itemBase(state, turn, nativeId, status, entry.startedAt, completedAt, updatedAt);
+      const out: Array<ProviderAdapter.ProviderAdapterEvent> = [];
+      const publishedFor = state.subagent;
+      // The node carries no text, so later snapshots of an open block leave it unchanged.
+      if (completed || !entry.published || entry.publishedFor !== publishedFor)
+        out.push(nodeEvent(state, turn, nativeId, nodeKind, status, entry.startedAt, completedAt));
       if (kind === "reasoning") {
-        yield* emit({
+        out.push({
           type: "turn_item.updated",
           driver,
           turnItem: { ...base, type: "reasoning", text: entry.text, streaming: !completed },
         });
-        return;
-      }
-      const messageId = idAllocator.derive.messageFromProviderItem({
-        driver,
-        nativeItemId: nativeId,
-      });
-      const message: OrchestrationV2ConversationMessage = {
-        createdBy: "agent",
-        creationSource: "provider",
-        id: messageId,
-        threadId: turn.input.threadId,
-        runId: turn.input.runId,
-        nodeId: base.nodeId,
-        role: "assistant",
-        text: entry.text,
-        attachments: [],
-        streaming: !completed,
-        createdAt: entry.startedAt,
-        updatedAt,
-      };
-      yield* emit({ type: "message.updated", driver, message });
-      yield* emit({
-        type: "turn_item.updated",
-        driver,
-        turnItem: {
-          ...base,
-          type: "assistant_message",
-          messageId,
+      } else {
+        const messageId = idAllocator.derive.messageFromProviderItem({
+          driver,
+          nativeItemId: nativeId,
+        });
+        const message: OrchestrationV2ConversationMessage = {
+          createdBy: "agent",
+          creationSource: "provider",
+          id: messageId,
+          threadId: turn.input.threadId,
+          runId: turn.input.runId,
+          nodeId: base.nodeId,
+          role: "assistant",
           text: entry.text,
+          attachments: [],
           streaming: !completed,
-          ...(phase === undefined ? {} : { phase }),
-        },
-      });
-    });
+          createdAt: entry.startedAt,
+          updatedAt,
+        };
+        out.push(
+          { type: "message.updated", driver, message },
+          {
+            type: "turn_item.updated",
+            driver,
+            turnItem: {
+              ...base,
+              type: "assistant_message",
+              messageId,
+              text: entry.text,
+              streaming: !completed,
+              ...(phase === undefined ? {} : { phase }),
+            },
+          },
+        );
+      }
+      entry.published = true;
+      entry.publishedFor = publishedFor;
+      return out;
+    };
+
+    const publishText = (
+      state: ThreadState,
+      turn: ActiveTurn,
+      entry: OpenBlock,
+      completed: boolean,
+      updatedAt: DateTime.Utc,
+      phase?: "final_answer",
+    ) => {
+      const out = textEvents(state, turn, entry, completed, updatedAt, phase);
+      if (out.length > 0) Queue.offerAllUnsafe(events, out);
+    };
 
     // Background reports delivered into a running turn never reach a wake, so show them here.
     const emitDeliveredReport = Effect.fnUntraced(function* (
@@ -1559,7 +1638,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       });
     });
 
-    // aide's own prompts are sent while their turn is active, so only other clients reach here.
+    // platy's own prompts are sent while their turn is active, so only other clients reach here.
     const emitExternalPrompt = Effect.fnUntraced(function* (
       state: ThreadState,
       turn: ActiveTurn,
@@ -1784,9 +1863,17 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }
       // Strip only a duplicate returned sentMessage so images and other fields stay on the wrapper
       // while nested send_to_user calls emit in their original call order.
+      if (settled === "completed") turn.unapprovedTools.delete(id);
+      const nonExecutionKind =
+        (settled === "interrupted" || settled === "failed") && turn.unapprovedTools.has(id)
+          ? settled === "interrupted"
+            ? "interrupted"
+            : "declined"
+          : undefined;
       const turnItem = openCodeToolTurnItem(
         {
           ...itemBase(state, turn, nativeId, settled, startedAt, completedAt, updatedAt),
+          ...(nonExecutionKind === undefined ? {} : { toolNonExecutionKind: nonExecutionKind }),
           ...(result?.nativeTaskId === undefined
             ? {}
             : { nativeItemRef: ref(result.nativeTaskId) }),
@@ -1817,7 +1904,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }> = nestedSentMessages.map(({ index, messageId, sentMessage }) => ({
         index,
         id: messageId,
-        toolName: `aide-code.${SEND_TO_USER_TOOL_NAME}`,
+        toolName: `platy-code.${SEND_TO_USER_TOOL_NAME}`,
         input: { message: sentMessage },
         output: { sentMessage },
       }));
@@ -1830,7 +1917,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         recoveredItems.push({
           index,
           id: pageId,
-          toolName: `aide-code.${HTML_RENDER_TOOL_NAME}`,
+          toolName: `platy-code.${HTML_RENDER_TOOL_NAME}`,
           input: { title: page.title, height: page.height },
           output: { htmlRender: page },
         });
@@ -2063,6 +2150,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       answer: undefined,
       closingText: undefined,
       tools: new Map(),
+      unapprovedTools: new Set(),
       startedAt: new Map(),
       ordinals: new Map(),
       nextOrdinal: providerTurn.ordinal * 100 + 1,
@@ -2189,7 +2277,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
     const backgroundTasks = (state: ThreadState) => {
       const sessions = sessionsOf(state);
       const roster: Array<
-        import("@aide/contracts/orchestrationV2").OrchestrationV2PendingBackgroundTask
+        import("@platy/contracts/orchestrationV2").OrchestrationV2PendingBackgroundTask
       > = runningCalls(state)
         .filter((call) => call.background)
         .map((call) => ({
@@ -2686,7 +2774,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
           Effect.catch((cause) => {
             instructions.sessions.delete(sessionId);
             return Effect.logWarning(
-              "Could not give an OpenCode subagent aide's instructions.",
+              "Could not give an OpenCode subagent platy's instructions.",
               cause,
             );
           }),
@@ -3238,7 +3326,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       yield* finishTurn(state, {
         status: "failed",
         failure: makeProviderFailure({
-          message: "OpenCode is waiting on a request aide couldn't answer.",
+          message: "OpenCode is waiting on a request platy couldn't answer.",
           class: "provider_error",
         }),
       });
@@ -3255,7 +3343,21 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       return true;
     });
 
-    // The orchestrator already recorded aide-owned answers; only forget them here.
+    const clearApprovedTool = (entry: PendingRequest) => {
+      if (entry.native.type !== "permission" || entry.native.toolId === undefined) return;
+      const { toolId } = entry.native;
+      const ownerTurn = entry.native.toolTurn ?? entry.turn;
+      const stillWaiting = [...pending.values()].some(
+        (other) =>
+          other !== entry &&
+          other.native.type === "permission" &&
+          (other.native.toolTurn ?? other.turn) === ownerTurn &&
+          other.native.toolId === toolId,
+      );
+      if (!stillWaiting) ownerTurn.unapprovedTools.delete(toolId);
+    };
+
+    // The orchestrator already recorded platy-owned answers; only forget them here.
     const settleRequest = Effect.fnUntraced(function* (
       entry: PendingRequest,
       status: "resolved" | "cancelled",
@@ -3325,7 +3427,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
               Effect.ignore({ log: true }),
             );
 
-    // aide expired pre-load requests and no longer shows them; stop them so OpenCode cannot wait forever.
+    // platy expired pre-load requests and no longer shows them; stop them so OpenCode cannot wait forever.
     const stopLeftoverRequests = Effect.fnUntraced(function* (state: ThreadState) {
       const sessionID = Session.ID.make(state.sessionId);
       const listed = yield* Effect.all([
@@ -3460,6 +3562,9 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       if (target === undefined) return;
       const { state, turn } = target;
       if ([...pending.values()].some((entry) => entry.native.id === native.id)) return;
+      if (native.type === "permission" && native.toolId !== undefined) {
+        (native.toolTurn ?? turn).unapprovedTools.add(native.toolId);
+      }
       const now = yield* DateTime.now;
       const requestId = yield* idAllocator.allocate.runtimeRequest({
         driver,
@@ -3583,7 +3688,14 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       const save = asksForAttachments ? [] : (data.save ?? []);
       yield* showRequest(
         data.sessionID,
-        { type: "permission", id: data.id, action: data.action, resources: data.resources, save },
+        {
+          type: "permission",
+          id: data.id,
+          action: data.action,
+          resources: data.resources,
+          save,
+          ...(data.source === undefined ? {} : { toolId: data.source.id, toolTurn: asker?.active }),
+        },
         {
           type: "approval_request",
           requestKind: openCodePermissionRequestKind(data.action, toolName),
@@ -3618,7 +3730,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         );
       }
       // Cancel reports user Stop; record failure here and skip that execution end.
-      yield* Effect.logWarning("Declined an OpenCode form aide cannot show.", {
+      yield* Effect.logWarning("Declined an OpenCode form platy cannot show.", {
         reason: mapped.unsupported,
       });
       const cancelled = yield* deliver(
@@ -3631,7 +3743,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       yield* finishTurn(asker, {
         status: "failed",
         failure: makeProviderFailure({
-          message: `OpenCode asked for ${mapped.unsupported}, which aide can't show. The question was declined.`,
+          message: `OpenCode asked for ${mapped.unsupported}, which platy can't show. The question was declined.`,
           class: "provider_error",
         }),
       });
@@ -4353,7 +4465,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
             Effect.annotateLogs({ errorTag: error._tag }),
           );
         }),
-        // oxlint-disable-next-line aide/no-unbounded-retry -- a new execution, Stop, or the turn's end interrupts this fiber
+        // oxlint-disable-next-line platy/no-unbounded-retry -- a new execution, Stop, or the turn's end interrupts this fiber
         Effect.retry({
           schedule: RECOVERY_BACKOFF,
           while: (error) =>
@@ -4648,6 +4760,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         const answered =
           event.type === "form.replied" ||
           (event.type === "permission.replied" && event.data.reply !== "reject");
+        if (answered) clearApprovedTool(entry);
         return yield* settleRequest(entry, answered ? "resolved" : "cancelled");
       }
       if (sessionId === undefined) return;
@@ -4739,7 +4852,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         }
         return;
       }
-      // No aide turn existed while a wake held these, so its user items came from another client.
+      // No platy turn existed while a wake held these, so its user items came from another client.
       if (
         event.type === "session.inbox.enqueued" &&
         event.data.item.type === "user" &&
@@ -4747,7 +4860,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       ) {
         const text = event.data.item.payload.text;
         if (state.subagent !== undefined) state.subagent.prompt ??= text;
-        // aide's own prompts can be admitted after a failed submit ended their turn.
+        // platy's own prompts can be admitted after a failed submit ended their turn.
         else if (!isOwnPrompt(event.data.inboxID)) {
           state.externalPrompts.set(event.data.inboxID, {
             text,
@@ -5124,7 +5237,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
                       status: "failed",
                       failure: makeProviderFailure({
                         message:
-                          "OpenCode ended the turn with an error while aide was reconnecting.",
+                          "OpenCode ended the turn with an error while platy was reconnecting.",
                         class: "provider_error",
                       }),
                     }
@@ -5219,7 +5332,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       };
       currentScope = scope;
       yield* Scope.close(previous, Exit.void);
-      // A restarted server forgot aide's MCP servers; the next turn adds them again.
+      // A restarted server forgot platy's MCP servers; the next turn adds them again.
       // The user's stay tracked for removal: a server that only dropped its stream still holds them.
       // The gap may have started a pending prompt unseen, so none may set a later wake's boundary.
       for (const state of threads.values()) {
@@ -5377,7 +5490,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       );
     }).pipe(Effect.repeat(Schedule.spaced("2 seconds")), Effect.forkScoped);
 
-    // External servers outlive aide; stop their turns before losing observation.
+    // External servers outlive platy; stop their turns before losing observation.
     if (connection.external) {
       yield* Effect.addFinalizer(() =>
         Effect.forEach(
@@ -5460,7 +5573,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         {
           // An external server may be that desktop app, so its browser stays.
           denyNativeBrowser: !connection.external,
-          // External servers never receive aide's scheduler. A temporary MCP failure on a managed
+          // External servers never receive platy's scheduler. A temporary MCP failure on a managed
           // server must not silently send a follow-up outside the thread.
           denyNativeScheduler: appThreadId !== null && !connection.external,
           mcpServers,
@@ -5591,7 +5704,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }
     });
 
-    // OpenCode 2.0.18 executes even unstaged revert clears; wait so that end cannot settle a aide turn.
+    // OpenCode 2.0.18 executes even unstaged revert clears; wait so that end cannot settle a platy turn.
     const clearRevert = Effect.fnUntraced(function* (sessionId: string) {
       const settled = yield* Deferred.make<void>();
       clearing.set(sessionId, settled);
@@ -5606,7 +5719,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
     });
 
     // Failed/interrupted rollbacks must clear staged reverts before the next prompt commits them.
-    // Leave files to aide checkpoints; history-only rewinds must preserve them.
+    // Leave files to platy checkpoints; history-only rewinds must preserve them.
     const rollBackTo = Effect.fnUntraced(function* (
       sessionId: string,
       boundary: SessionMessage.ID,
@@ -5678,8 +5791,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         if (operation === "fork" || prompt === undefined) {
           return yield* new ProviderAdapter.ProviderAdapterProtocolError({
             driver: OPENCODE_PROVIDER,
-            detail:
-              "aide could not locate the exact turn boundary in this OpenCode conversation.",
+            detail: "platy could not locate the exact turn boundary in this OpenCode conversation.",
           });
         }
       }
@@ -5802,7 +5914,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
 
     const promptImages = Effect.fnUntraced(function* (attachments: ReadonlyArray<ChatAttachment>) {
       const images: Array<PromptImages.PromptImage> = [];
-      // An external server may not share aide's attachment directory.
+      // An external server may not share platy's attachment directory.
       if (connection.external) return images;
       for (const attachment of attachments) {
         if (!isProviderNativeImageAttachment(attachment)) continue;
@@ -5922,8 +6034,8 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       directory: string,
       mcpSession: McpProviderSession.McpProviderSessionConfig | undefined,
     ) {
-      // Unlike aide's own endpoint, the user's servers do not depend on reaching
-      // aide, so an external OpenCode server gets them too.
+      // Unlike platy's own endpoint, the user's servers do not depend on reaching
+      // platy, so an external OpenCode server gets them too.
       const servers = mcpSession?.tools?.servers ?? [];
       if (servers.length === 0 && state.userMcp.length === 0) return;
       const prefix = yield* userMcpPrefixFor(threadId);
@@ -5955,7 +6067,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         toAdd,
         Effect.fnUntraced(function* ({ server, mcp }) {
           // One start at a time: a second one beside it could connect the server twice.
-          // Its settings stay the same meanwhile: aide reads them only when it attaches the thread.
+          // Its settings stay the same meanwhile: platy reads them only when it attaches the thread.
           if (mcp.start === undefined || mcp.start.fiber.pollUnsafe() !== undefined) {
             // OpenCode adds one server of a directory at a time and connects it before the next, so
             // one that hangs would hold up all others. Added disabled, each connects on its own.
@@ -6020,14 +6132,14 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         }),
         { concurrency: "unbounded", discard: true },
       );
-      // As for aide's server: before 2.2.6 a new server's tools load 100 ms after it connects.
+      // As for platy's server: before 2.2.6 a new server's tools load 100 ms after it connects.
       if (fresh && compareSemverVersions(connection.version, "2.2.6") < 0) {
         yield* Effect.sleep(MCP_TOOL_RELOAD_SETTLE);
       }
     });
 
-    /** Adds aide's own server and reconnects it if OpenCode left it failed. True once connected. */
-    const startAideMcp = Effect.fnUntraced(function* (
+    /** Adds platy's own server and reconnects it if OpenCode left it failed. True once connected. */
+    const startPlatyMcp = Effect.fnUntraced(function* (
       mcp: NonNullable<ThreadState["mcp"]>,
       endpoint: string,
     ) {
@@ -6045,7 +6157,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         }
       });
       let settle = mcp.connected === undefined;
-      // Idle Location eviction drops runtime MCP servers without clearing aide's cache.
+      // Idle Location eviction drops runtime MCP servers without clearing platy's cache.
       // Re-adding an unchanged config keeps its existing connection, or its failure.
       yield* addMcp(
         mcp,
@@ -6087,7 +6199,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       // OpenCode offers a session only the MCP servers of the directory it is in.
       const directory = state.directory;
       const name = yield* mcpServerNameFor(turnInput.threadId);
-      // An external server may not reach aide's MCP endpoint, as with 1.x.
+      // An external server may not reach platy's MCP endpoint, as with 1.x.
       const wanted =
         mcpSession === undefined || connection.external
           ? undefined
@@ -6106,11 +6218,11 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         const mcp: NonNullable<ThreadState["mcp"]> = (state.mcp ??= wanted);
         if (mcp.start === undefined || mcp.start.fiber.pollUnsafe() !== undefined) {
           mcp.start = {
-            fiber: yield* startAideMcp(mcp, mcpSession!.endpoint).pipe(
+            fiber: yield* startPlatyMcp(mcp, mcpSession!.endpoint).pipe(
               // Longer than OpenCode tries, so that it is not cut short.
               Effect.timeout("1 minute"),
               Effect.catchCause((cause) =>
-                Effect.logWarning("Could not add aide's MCP server to OpenCode.", cause).pipe(
+                Effect.logWarning("Could not add platy's MCP server to OpenCode.", cause).pipe(
                   Effect.as(false),
                 ),
               ),
@@ -6123,7 +6235,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
           Effect.timeoutOrElse({
             duration: INVENTORY_TIMEOUT,
             orElse: () =>
-              Effect.logWarning("aide's MCP server in OpenCode is still starting.").pipe(
+              Effect.logWarning("platy's MCP server in OpenCode is still starting.").pipe(
                 Effect.as(false),
               ),
           }),
@@ -6147,13 +6259,13 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         runtimePolicy: turnInput.runtimePolicy,
       };
       const guidance = [
-        aideOrchestrationSystemPrompt(
+        platyOrchestrationSystemPrompt(
           mcpAvailable,
           mcpSession?.capabilities?.has("device") === true,
           mcpSession?.capabilities?.has("preview") === true,
         ),
         mcpAvailable
-          ? 'To wait for a background shell you started (tests, a build), call `aide_background_wait` with `taskIds: ["<shellId>"]` before you end your turn. If it ends only after the user acts, such as approving a sign-in link you sent, also pass `needsUserAction: true`. Do not mark work you leave running, or PRs.'
+          ? 'To wait for a background shell you started (tests, a build), call `platy_background_wait` with `taskIds: ["<shellId>"]` before you end your turn. If it ends only after the user acts, such as approving a sign-in link you sent, also pass `needsUserAction: true`. Do not mark work you leave running, or PRs.'
           : undefined,
       ];
       const withGuidance = (runtimeInstructions: string) =>
@@ -6530,7 +6642,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
                         : {
                             status: "failed",
                             failure: makeProviderFailure({
-                              message: "aide couldn't confirm how the OpenCode command ended.",
+                              message: "platy couldn't confirm how the OpenCode command ended.",
                               class: "provider_error",
                             }),
                           },
@@ -6620,6 +6732,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         return session;
       },
       events: Stream.fromQueue(events),
+      flushPendingEvents: takePendingText,
       // Idle release must wait for background children and held wakes after parent settlement.
       hasPendingBackgroundWork: Effect.sync(() =>
         [...threads.values()].some(
@@ -7465,6 +7578,9 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
                     })
                 ).pipe(Effect.catchTags(formGone)),
               );
+          if (delivered && decision !== undefined && approves(decision)) {
+            clearApprovedTool(entry);
+          }
           yield* forgetRequest(entry);
           if (!delivered) {
             yield* abandonRequest(asker, "answer not delivered");

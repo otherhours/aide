@@ -1,8 +1,8 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationGetFullThreadDiffResult,
   OrchestrationGetTurnDiffResult,
-} from "@aide/contracts/checkpointDiff";
+} from "@platy/contracts/checkpointDiff";
 
 export type CheckpointDiffResult =
   | OrchestrationGetTurnDiffResult
@@ -21,43 +21,4 @@ export interface CheckpointDiffTarget {
   readonly toTurnCount: number | null;
   readonly ignoreWhitespace: boolean;
   readonly cacheScope?: string | null;
-}
-
-/** A from-zero range reads the whole thread's diff; any other range reads one span of turns. */
-export function buildCheckpointDiffTargets(target: CheckpointDiffTarget) {
-  if (
-    target.environmentId === null ||
-    target.threadId === null ||
-    target.fromTurnCount === null ||
-    target.toTurnCount === null
-  ) {
-    return { fullThread: null, turn: null } as const;
-  }
-
-  if (target.fromTurnCount === 0) {
-    return {
-      fullThread: {
-        environmentId: target.environmentId,
-        input: {
-          threadId: target.threadId,
-          toTurnCount: target.toTurnCount,
-          ignoreWhitespace: target.ignoreWhitespace,
-        },
-      },
-      turn: null,
-    } as const;
-  }
-
-  return {
-    fullThread: null,
-    turn: {
-      environmentId: target.environmentId,
-      input: {
-        threadId: target.threadId,
-        fromTurnCount: target.fromTurnCount,
-        toTurnCount: target.toTurnCount,
-        ignoreWhitespace: target.ignoreWhitespace,
-      },
-    },
-  } as const;
 }

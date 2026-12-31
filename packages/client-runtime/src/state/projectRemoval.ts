@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isListedThreadLineage } from "@aide/contracts/orchestrationV2";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { isListedThreadLineage } from "@platy/contracts/orchestrationV2";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
 import { mSource, msg, plural, part } from "gt-i18n";
@@ -76,15 +76,11 @@ export function planProjectRemoval<
       ? [
           resolve(
             msg(
-              "Those threads and any archived threads are deleted from aide. Provider sessions are kept.",
+              "Those threads and any archived threads are deleted from platy. Provider sessions are kept.",
             ),
           ),
         ]
-      : [
-          resolve(
-            msg("Any archived threads are deleted from aide. Provider sessions are kept."),
-          ),
-        ]),
+      : [resolve(msg("Any archived threads are deleted from platy. Provider sessions are kept."))]),
     isWholeGroup && !hasOtherMembers
       ? resolve(msg("This removes only the project entries, not the files on disk."))
       : resolve(msg("Other entries in this grouped project are unaffected.")),

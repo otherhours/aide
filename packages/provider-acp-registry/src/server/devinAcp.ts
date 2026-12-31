@@ -1,7 +1,7 @@
 import type * as AcpSchema from "effect-acp/compat";
-import type { AcpToolCallState } from "@aide/provider-acp/server/runtimeModel";
-import type { AcpAdapterSubagentUpdate } from "@aide/provider-acp/server/adapter";
-import { SKILL_MENTION_PATTERN } from "@aide/shared/composerInlineTokens";
+import type { AcpToolCallState } from "@platy/provider-acp/server/runtimeModel";
+import type { AcpAdapterSubagentUpdate } from "@platy/provider-acp/server/adapter";
+import { SKILL_MENTION_PATTERN } from "@platy/shared/composerInlineTokens";
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -56,16 +56,9 @@ export function extractDevinSubagentUpdate(
   };
 }
 
-// Devin invokes skills as `/name`; aide composers insert `$name`.
+// Devin invokes skills as `/name`; platy composers insert `$name`.
 export function rewriteDevinSkillMentions(text: string, skillNames: ReadonlySet<string>): string {
   return text.replace(SKILL_MENTION_PATTERN, (match, prefix: string, name: string) =>
     skillNames.has(name) ? `${prefix}/${name}` : match,
   );
-}
-
-// Devin's plan exit offers several allow_once options in no promised order; aide never answers with bypass.
-export function devinAnswerablePermissionOptions(
-  request: AcpSchema.RequestPermissionRequest,
-): ReadonlyArray<AcpSchema.PermissionOption> {
-  return request.options.filter((option) => option.optionId.trim() !== "plan_bypass");
 }

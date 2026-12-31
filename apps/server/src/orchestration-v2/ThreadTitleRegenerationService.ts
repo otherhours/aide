@@ -1,14 +1,14 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { isAttachmentOnlyBootstrapPrompt } from "@aide/shared/composerContextReferences";
-import { CommandId, type MessageId, type RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import { TextGenerationError } from "@aide/contracts/git";
+import { graphemePrefix } from "@platy/shared/graphemes";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
+import { isAttachmentOnlyBootstrapPrompt } from "@platy/shared/composerContextReferences";
+import { CommandId, type MessageId, type RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import { TextGenerationError } from "@platy/contracts/git";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2ConversationMessage,
-} from "@aide/contracts/orchestrationV2";
-import type { ServerSettingsError } from "@aide/contracts/settings";
+} from "@platy/contracts/orchestrationV2";
+import type { ServerSettingsError } from "@platy/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -26,8 +26,8 @@ import * as ProjectStore from "./ProjectStore.ts";
 import { forkInheritedRunOrdinals, ProjectionStoreThreadNotFoundError } from "./ProjectionStore.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";
 
-import { formatThreadTitleContext } from "@aide/provider-core/server/threadTitleContext";
-import { timeoutResponse } from "@aide/provider-core/server/textGenerationOperations";
+import { formatThreadTitleContext } from "@platy/provider-core/server/threadTitleContext";
+import { timeoutResponse } from "@platy/provider-core/server/textGenerationOperations";
 
 export class ThreadTitleRegenerationService extends Context.Service<
   ThreadTitleRegenerationService,
@@ -46,7 +46,7 @@ export class ThreadTitleRegenerationService extends Context.Service<
       | ThreadManagementService.ThreadManagementProviderInstanceDisabledError
     >;
   }
->()("aide/orchestration-v2/ThreadTitleRegenerationService") {}
+>()("platy/orchestration-v2/ThreadTitleRegenerationService") {}
 
 type Outcome =
   | { readonly status: "renamed"; readonly title: string }

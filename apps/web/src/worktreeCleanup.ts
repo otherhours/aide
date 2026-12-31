@@ -1,4 +1,4 @@
-import { isSameOrInsideProjectPath } from "@aide/shared/path";
+import { isSameOrInsideProjectPath } from "@platy/shared/path";
 
 import type { Project, ThreadShell } from "./types";
 

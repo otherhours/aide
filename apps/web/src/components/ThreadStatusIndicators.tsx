@@ -1,33 +1,29 @@
 import { changeRequestTermKind, type ChangeRequestTermKind } from "./pullRequest/changeRequestTerm";
-import {
-  scopeProjectRef,
-  scopedThreadKey,
-  scopeThreadRef,
-} from "@aide/client-runtime/environment";
+import { scopeProjectRef, scopedThreadKey, scopeThreadRef } from "@platy/client-runtime/environment";
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { readRightPanelSheetLayout } from "~/hooks/useRightPanelSheetLayout";
 
-import { pullRequestDetailToVcsStatus } from "@aide/client-runtime/state/pull-requests";
+import { pullRequestDetailToVcsStatus } from "@platy/client-runtime/state/pull-requests";
 import {
   findNamedThreadPullRequest,
   foldSearchQuery,
   referencesNameLink,
-} from "@aide/shared/paletteSearch";
+} from "@platy/shared/paletteSearch";
 import {
   threadSearchPullRequests,
   visibleThreadPullRequests,
-} from "@aide/shared/threadPullRequests";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { VcsStatusResult } from "@aide/contracts/git";
-import type { ThreadIssueLink } from "@aide/contracts/issue";
-import type { PullRequestSummary } from "@aide/contracts/pullRequest";
+} from "@platy/shared/threadPullRequests";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { VcsStatusResult } from "@platy/contracts/git";
+import type { ThreadIssueLink } from "@platy/contracts/issue";
+import type { PullRequestSummary } from "@platy/contracts/pullRequest";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/threadPullRequest";
 import { mSource, msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
 import { FolderGit2Icon, TerminalIcon } from "lucide-react";
 import type { MessageResolver } from "../i18n/messages";
@@ -44,7 +40,7 @@ import {
   type PullRequestListLine,
   resolveThreadCurrentPullRequestLink,
   type ThreadPullRequestBadge,
-} from "@aide/client-runtime/thread-pull-requests";
+} from "@platy/client-runtime/thread-pull-requests";
 import { useRender } from "@base-ui/react/use-render";
 import {
   type ComponentType,
@@ -75,7 +71,7 @@ import { useThreadRunningTerminalIds } from "../state/terminalSessions";
 import { useBranchPullRequestLinkedElsewhere } from "../state/threads";
 import { vcsEnvironment } from "../state/vcs";
 import { useUiStateStore } from "../uiStateStore";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import {
   pullRequestMatchesSearchQuery,
   resolveThreadLastVisitedAt,

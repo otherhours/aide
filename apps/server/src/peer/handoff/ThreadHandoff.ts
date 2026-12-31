@@ -5,8 +5,8 @@ import {
   type EnvironmentId,
   type ProjectId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { repositoryGroupingKeyOf } from "@aide/contracts/environment";
+} from "@platy/contracts/baseSchemas";
+import { repositoryGroupingKeyOf } from "@platy/contracts/environment";
 import {
   isCompactionCommandMessage,
   isMovedThreadId,
@@ -15,16 +15,16 @@ import {
   type OrchestrationV2AppThread,
   type OrchestrationV2ThreadHandoff,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   OrchestratorMcpFailure,
   type OrchestratorMcpImportedMessage,
   type OrchestratorMcpImportedSender,
   type OrchestratorMcpThreadImportInput,
-} from "@aide/contracts/orchestratorMcp";
-import { ThreadHandoffError } from "@aide/contracts/peerLink";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ThreadHandoffOption, ThreadHandoffProjectChoice } from "@aide/contracts/rpc";
+} from "@platy/contracts/orchestratorMcp";
+import { ThreadHandoffError } from "@platy/contracts/peerLink";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import type { ThreadHandoffOption, ThreadHandoffProjectChoice } from "@platy/contracts/rpc";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -40,7 +40,7 @@ import * as Stream from "effect/Stream";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import { projectsWithRepository } from "@aide/shared/repositoryProjects";
+import { projectsWithRepository } from "@platy/shared/repositoryProjects";
 
 import { runtimeModeRank } from "../../mcp/delegatedTaskModes.ts";
 import type * as McpInvocationContext from "../../mcp/McpInvocationContext.ts";
@@ -136,7 +136,7 @@ export class ThreadHandoff extends Context.Service<
     /** Settles one thread's move now: what the follower does when its turn ends. */
     readonly settle: (threadId: ThreadId) => Effect.Effect<void>;
   }
->()("aide/peer/handoff/ThreadHandoff") {}
+>()("platy/peer/handoff/ThreadHandoff") {}
 
 const stillFenced = (threadId: ThreadId) =>
   isMovedThreadId(threadId)
@@ -152,7 +152,7 @@ const MAX_SUBAGENT_REPORTS_CHARS = 150_000;
 const MAX_SUBAGENT_LISTING_CHARS = 190_000;
 
 const CONTEXT_LEFT_NOTICE =
-  " Context attached to earlier messages, such as review comments and terminal excerpts, did not arrive because aide on this machine is older. Ask the user for it if you need it.";
+  " Context attached to earlier messages, such as review comments and terminal excerpts, did not arrive because platy on this machine is older. Ask the user for it if you need it.";
 
 /** A branch name there for a subagent's work, distinct per move and per subagent checkout. */
 const movedBranch = (handoffId: string, index: number, from: string | null) => {
@@ -166,14 +166,14 @@ const movedBranch = (handoffId: string, index: number, from: string | null) => {
 // An older peer can omit the group, pin or message context, but must not silently lose the branches.
 const refusesArgument = (failure: OrchestratorMcpFailure, name: string) =>
   failure.code === "invalid_request" &&
-  /^Invalid parameters for tool 'aide_thread_import': Unknown arguments? (.+?)\. Accepted arguments: /
+  /^Invalid parameters for tool 'platy_thread_import': Unknown arguments? (.+?)\. Accepted arguments: /
     .exec(failure.message)?.[1]
     ?.split(", ")
     .includes(`"${name}"`) === true;
 
 // Older peers returned invalid_request for conflicts that prove the thread already landed.
 const ALREADY_IMPORTED_REFUSAL = /^This handoff was already imported /;
-const NOT_PENDING = "The file must be a pending upload from aide_attachment_prepare_upload.";
+const NOT_PENDING = "The file must be a pending upload from platy_attachment_prepare_upload.";
 
 const isLegacyWorkspaceRefusal = (message: string) =>
   message === "Only the caller that prepared a pending upload can import it." ||
@@ -195,9 +195,9 @@ const fromRemote = (cause: OrchestratorMcpFailure) =>
   new ThreadHandoffError({
     reason: "failed",
     message: refusesArgument(cause, "scratch")
-      ? "Update aide on the other machine before moving a No project thread."
+      ? "Update platy on the other machine before moving a No project thread."
       : refusesArgument(cause, "subagentBranches")
-        ? "Update aide on the other machine before moving a thread with subagent branches."
+        ? "Update platy on the other machine before moving a thread with subagent branches."
         : // A lost transport's message ends in retry advice for an agent; a user reads this one.
           isPeerTransportFailure(cause)
           ? cause.diagnosis
@@ -400,7 +400,7 @@ const make = Effect.gen(function* () {
         readonly projects: ReadonlyArray<ProjectListRow>;
         readonly nextCursor: number | null;
       } = yield* forwarding
-        .call(scope, ProjectToolkit.tools.aide_project_list, environmentId, { limit: 100, cursor })
+        .call(scope, ProjectToolkit.tools.platy_project_list, environmentId, { limit: 100, cursor })
         .pipe(Effect.mapError(fromRemote));
       for (const row of page.projects) rowsById.set(row.id, row);
       cursor = page.nextCursor;
@@ -527,7 +527,7 @@ const make = Effect.gen(function* () {
         ? [
             names.length <= 4_000
               ? `Branches carried by this move: ${names}.`
-              : `This move carried ${branches.length} branches. List them with git branch --list 'aide/moved/*'.`,
+              : `This move carried ${branches.length} branches. List them with git branch --list 'platy/moved/*'.`,
           ]
         : []),
       ...(missing.length
@@ -695,7 +695,7 @@ const make = Effect.gen(function* () {
     const mimeType =
       packed.snapshot === undefined ? "application/x-tar" : "application/x-git-bundle";
     const prepared = yield* forwarding
-      .call(scope, AttachmentToolkit.tools.aide_attachment_prepare_upload, environmentId, {
+      .call(scope, AttachmentToolkit.tools.platy_attachment_prepare_upload, environmentId, {
         upload: {
           type: "file",
           name:
@@ -734,7 +734,7 @@ const make = Effect.gen(function* () {
       .pipe(
         Effect.mapError(
           () =>
-            // oxlint-disable-next-line aide/require-error-cause -- the request error names the signed upload URL
+            // oxlint-disable-next-line platy/require-error-cause -- the request error names the signed upload URL
             new ThreadHandoffError({
               reason: "failed",
               message: "The linked environment stopped answering mid-upload.",
@@ -824,7 +824,7 @@ const make = Effect.gen(function* () {
                   Effect.provideService(Path.Path, path),
                 )
               : [];
-      const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-handoff-" }).pipe(
+      const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-handoff-" }).pipe(
         Effect.mapError(
           (cause) =>
             new ThreadHandoffError({
@@ -987,7 +987,7 @@ const make = Effect.gen(function* () {
         Effect.suspend(() =>
           forwarding.call(
             scope,
-            ProjectToolkit.tools.aide_thread_import,
+            ProjectToolkit.tools.platy_thread_import,
             handoff.environmentId,
             scratch === undefined ? args : { ...args, scratch },
           ),
@@ -1130,7 +1130,7 @@ const make = Effect.gen(function* () {
         (reply.failure.code === "thread_not_found" || reply.failure.code === "invalid_request") &&
         (confirmOnly
           ? reply.failure.message ===
-            "The file must be a pending upload from aide_attachment_prepare_upload."
+            "The file must be a pending upload from platy_attachment_prepare_upload."
           : reply.failure.message === UPLOAD_OWNER_REFUSAL ||
             reply.failure.message === "The upload was not found. Upload it again.")
       ) {
@@ -1185,7 +1185,7 @@ const make = Effect.gen(function* () {
     if (original && rebuilt && original !== rebuilt) {
       for (const attachmentId of result.success.created ? [original] : [original, rebuilt]) {
         yield* forwarding
-          .call(scope, AttachmentToolkit.tools.aide_attachment_discard, handoff.environmentId, {
+          .call(scope, AttachmentToolkit.tools.platy_attachment_discard, handoff.environmentId, {
             attachmentId,
           })
           .pipe(Effect.ignore, Effect.forkIn(handoffs));
@@ -1369,7 +1369,7 @@ const make = Effect.gen(function* () {
       if (scope.thread === undefined) {
         return yield* new ThreadHandoffError({
           reason: "refused",
-          message: "Only an agent running in a aide thread can ask to move it.",
+          message: "Only an agent running in a platy thread can ask to move it.",
         });
       }
       const threadId = scope.thread.threadId;

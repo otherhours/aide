@@ -1,4 +1,4 @@
-import { LISTENER_OWNER_ENV, listenerOwner } from "@aide/provider-core/server/listenerOwner";
+import { LISTENER_OWNER_ENV, listenerOwner } from "@platy/provider-core/server/listenerOwner";
 import * as Layer from "effect/Layer";
 import * as DocumentText from "../../provider/DocumentText.ts";
 import {
@@ -7,19 +7,19 @@ import {
   readToolOutputImage,
   toolOutputImages,
   SEND_TO_USER_TOOL_NAME,
-} from "@aide/shared/toolOutput";
+} from "@platy/shared/toolOutput";
 import { makeProviderTextDeltaCoalescer } from "./ProviderTextDeltaCoalescer.ts";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
-} from "@aide/provider-core/server/promptSuggestion";
+} from "@platy/provider-core/server/promptSuggestion";
 import { claudeTaskOutputRoot, tailClaudeTaskOutput } from "./ClaudeTaskOutputTail.ts";
 import {
   commandDescription,
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@aide/shared/toolActivity";
+} from "@platy/shared/toolActivity";
 import { field, text } from "../unknownField.ts";
 import { shouldPrepareBackgroundCompaction } from "../BackgroundCompaction.ts";
 import { mergeWorkflowAgentMetadata, type WorkflowAgentMetadata } from "../workflowAgentAnswers.ts";
@@ -54,9 +54,9 @@ import {
   isUnusedClaudeCompaction,
 } from "./claudePreparedCompaction.ts";
 
-import { imageMimeTypeFromBytes } from "@aide/shared/image";
-import { viewedImagePreviewPath } from "@aide/shared/mediaPreview";
-import { pastedUrl } from "@aide/shared/oauthCallback";
+import { imageMimeTypeFromBytes } from "@platy/shared/image";
+import { viewedImagePreviewPath } from "@platy/shared/mediaPreview";
+import { pastedUrl } from "@platy/shared/oauthCallback";
 import {
   addClaudeLedgerUsage,
   claudeLedgerDelta,
@@ -107,30 +107,30 @@ import type {
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- the SDK takes a Node ChildProcess for the CLI.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeUtil from "node:util";
-import { parseCliArgs } from "@aide/shared/cliArgs";
-import { fromLenientJson } from "@aide/shared/schemaJson";
+import { parseCliArgs } from "@platy/shared/cliArgs";
+import { fromLenientJson } from "@platy/shared/schemaJson";
 import {
   claudeMcpToolName,
   claudeMcpToolNamePart,
   claudeMcpToolPrefix,
   MCP_APP_OUTPUT_KEY,
   mcpAppToolResourceUri,
-} from "@aide/shared/mcpApp";
-import { AgentScope, createScopeStopper } from "@aide/shared/AgentScope";
+} from "@platy/shared/mcpApp";
+import { AgentScope, createScopeStopper } from "@platy/shared/AgentScope";
 import * as LaunchedChild from "../../process/launchedChild.ts";
 import * as ProviderProcesses from "../../process/providerProcesses.ts";
 import * as SpawnWorker from "../../process/SpawnWorker.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { routineSpan } from "@aide/shared/observability";
-import { applyClaudePromptEffortPrefix, SLASH_COMMAND_PATTERN } from "@aide/shared/model";
-import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
-import { compareSemverVersions, parseSemver } from "@aide/shared/semver";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { routineSpan } from "@platy/shared/observability";
+import { applyClaudePromptEffortPrefix, SLASH_COMMAND_PATTERN } from "@platy/shared/model";
+import { quoteGitPatchPath } from "@platy/shared/gitPatchPath";
+import { compareSemverVersions, parseSemver } from "@platy/shared/semver";
 import {
   CLAUDE_RESUME_COMPACTION_COMPACT_ANSWER,
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
   formatClaudeResumeCompactionQuestion,
-} from "@aide/shared/claudeCompaction";
-import { mcpServerVariableRecord, type ResolvedMcpServer } from "@aide/contracts/agentTools";
+} from "@platy/shared/claudeCompaction";
+import { mcpServerVariableRecord, type ResolvedMcpServer } from "@platy/contracts/agentTools";
 import {
   TrimmedNonEmptyString,
   type MessageId,
@@ -138,12 +138,12 @@ import {
   type ProviderTurnId,
   type RunId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   isCompactionCommandMessage,
   parseGoalCommand,
@@ -167,9 +167,9 @@ import {
   type OrchestrationV2WorkflowRunHandles,
   type OrchestrationV2TurnItem,
   type OrchestrationV2WebSearchResult,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderMcpSignInError } from "@aide/contracts/provider";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderMcpSignInError } from "@platy/contracts/provider";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import type {
   ProviderApprovalDecision,
   ProviderApprovalFullAccessOverride,
@@ -177,13 +177,13 @@ import type {
   ProviderApprovalPushHooks,
   ProviderRequestKind,
   ProviderUserInputAnswers,
-} from "@aide/contracts/providerPolicy";
-import type { ProviderRuntimeModeLimitReason } from "@aide/contracts/server";
+} from "@platy/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimitReason } from "@platy/contracts/server";
 import {
   type AgentFeedbackMode,
   ClaudeSettings,
   resolveIdleCompaction,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside the pure note filter.
@@ -195,7 +195,7 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+import { directoryCandidateNames } from "@platy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as Exit from "effect/Exit";
@@ -205,7 +205,7 @@ import * as Scope from "effect/Scope";
 import * as Schedule from "effect/Schedule";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
+import * as FeatureFlags from "@platy/shared/FeatureFlags";
 import * as Path from "effect/Path";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
@@ -216,7 +216,11 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { resolveAttachmentPath } from "../../attachmentStore.ts";
+import {
+  isThreadAttachmentPath,
+  linkThreadAttachmentView,
+  resolveAttachmentPath,
+} from "../../attachmentStore.ts";
 import * as McpGateway from "../../mcp/McpGateway.ts";
 import { prepareClaudeStdio } from "./ClaudeStdio.ts";
 import { snapshotMcpApp } from "../../mcpApps/McpAppSnapshot.ts";
@@ -255,9 +259,9 @@ import { NativeTelemetryClient } from "../../resourceTelemetry/NativeTelemetryCl
 import * as PortScanner from "../../preview/PortScanner.ts";
 import * as ProcessRunner from "../../processRunner.ts";
 import * as ServerSettings from "../../serverSettings.ts";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { spawnAndCollect } from "@aide/provider-core/server/snapshotProbe";
-import { signalProcessGroup } from "@aide/provider-core/server/processGroup";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import { spawnAndCollect } from "@platy/provider-core/server/snapshotProbe";
+import { signalProcessGroup } from "@platy/provider-core/server/processGroup";
 import {
   claudeLocalSettingsDirectory,
   claudeSignedOutMessage,
@@ -267,6 +271,7 @@ import {
 } from "../../provider/Drivers/ClaudeHome.ts";
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,
+  claudeAutoCompactModelSettings,
   resolveClaudeCatalogContextWindowTokens,
   type ClaudeModelCatalog,
   getClaudeCatalogModelCapabilities,
@@ -278,50 +283,50 @@ import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
 } from "../../provider/EventNdjsonLogger.ts";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
 import {
   claudeRateLimitEventToUpdate,
   type ClaudeScopedLimitNames,
 } from "../../provider/claudeUsageLimits.ts";
-import type { ManagedServerProvider } from "@aide/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@platy/provider-core/server/snapshot";
 import {
-  AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS,
-  AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
-  aideCodeOrchestrationInstructions,
-} from "@aide/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
+  PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS,
+  PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
+  platyCodeOrchestrationInstructions,
+} from "@platy/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@platy/provider-core/server/runtimeInstructions";
 import {
   extractStreamedToolField,
   mcpToolPresentation,
   normalizeMcpText,
   STREAMED_TOOL_JSON_SCAN_LIMIT,
-} from "@aide/provider-core/server/mcpToolPresentation";
-import * as McpProviderSession from "@aide/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@platy/provider-core/server/mcpToolPresentation";
+import * as McpProviderSession from "@platy/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
   PROVIDER_RETRY_BUDGET_MS,
   providerProcessExitGuidance,
-} from "@aide/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@aide/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@platy/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@platy/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@aide/provider-core/server/adapterDriver";
+} from "@platy/provider-core/server/adapterDriver";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@aide/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+} from "@platy/provider-core/server/notification";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@aide/provider-core/server/subagentProjection";
+} from "@platy/provider-core/server/subagentProjection";
 
 import {
   CLAUDE_DEFAULT_INSTANCE_ID,
@@ -529,7 +534,7 @@ const CLAUDE_STDERR_DRAIN_TIMEOUT = Duration.seconds(1);
 // How often a working CLI's process tree is recorded when no agent scope will stop what it leaves.
 const CLAUDE_DESCENDANT_POLL = "1 second";
 // Names one CLI in the environment of every process it starts, so a detached job is found by it.
-const CLAUDE_CLI_MARKER_ENV = "AIDE_CLAUDE_CLI";
+const CLAUDE_CLI_MARKER_ENV = "PLATY_CLAUDE_CLI";
 const CLAUDE_FORKED_SKILL_TRANSCRIPT_POLL = "1 second";
 // Claude Code's refusal of bypassPermissions as root, which it explains only on stderr.
 const CLAUDE_ROOT_REFUSAL =
@@ -589,7 +594,7 @@ export function spawnClaudeProcessGroup(
     [
       "-c",
       CLAUDE_GROUP_WATCH_SCRIPT,
-      "aide-claude",
+      "platy-claude",
       cwd.startsWith("/") ? cwd : `./${cwd}`,
       options.command,
       ...options.args,
@@ -1265,7 +1270,7 @@ function claudeRuleToolPatterns(
 
 /**
  * Whether the rules may cover a tool of this server. Claude matches a tool's full name, then again under
- * server aliases aide can't list. An alias has no `__` and keeps the tool part, so a rule is ruled out only
+ * server aliases platy can't list. An alias has no `__` and keeps the tool part, so a rule is ruled out only
  * by its tool part or by naming another listed server. A false match only refuses a card's call, or asks first.
  */
 function claudeRulesMayCoverMcpTool(input: {
@@ -1305,7 +1310,7 @@ function claudeRulesMayCoverMcpTool(input: {
 
 /**
  * Claude reports `annotations` as `readOnly`/`destructive`/`openWorld`; apps expect MCP's `*Hint` names.
- * Card calls skip Claude's permission check, so `readOnlyHint`, which skips aide's prompt, needs readable
+ * Card calls skip Claude's permission check, so `readOnlyHint`, which skips platy's prompt, needs readable
  * rules with no ask or deny rule that may cover the tool.
  */
 function claudeMcpToolForApps(
@@ -1802,7 +1807,7 @@ const forkClaudeSessionInWorker = Effect.fn("forkClaudeSessionInWorker")(functio
 
 const CLAUDE_CAN_USE_TOOL_SHADOWED_WARNING = "CLAUDE_SDK_CAN_USE_TOOL_SHADOWED";
 
-// query() warns when canUseTool meets bypassPermissions or bare allowedTools. aide installs
+// query() warns when canUseTool meets bypassPermissions or bare allowedTools. platy installs
 // canUseTool in every mode on purpose (AskUserQuestion, ask rules), so it is per-session noise.
 function withoutClaudeCanUseToolShadowedWarning<A>(run: () => A): A {
   const emitWarning = process.emitWarning;
@@ -2237,7 +2242,7 @@ export const makeClaudeQueryRunner = (
         !Object.hasOwn(options.extraArgs ?? {}, "sdk-url") &&
         !options.executableArgs?.some((arg) => arg.startsWith("--sdk-url"))
           ? Object.entries(mcpServers ?? {}).filter(
-              ([name]) => name !== CLAUDE_AIDE_MCP_SERVER && input.retryMcpInBackground?.(name),
+              ([name]) => name !== CLAUDE_PLATY_MCP_SERVER && input.retryMcpInBackground?.(name),
             )
           : [];
       const closeStdio = Effect.sync(() => stdio?.close());
@@ -2683,7 +2688,7 @@ export const makeClaudeQueryRunner = (
             catch: (cause) => queryRunnerError(cause, "callMcpTool"),
           }),
         // getSettings exists at runtime but is missing from the SDK's Query type. Only let
-        // aide prepare a paid summary after disabling Claude's own precompute for this query.
+        // platy prepare a paid summary after disabling Claude's own precompute for this query.
         claimBackgroundCompaction: yield* Effect.cached(
           Effect.tryPromise({
             try: async () => {
@@ -2813,16 +2818,16 @@ export const makeClaudeQueryRunner = (
           return yield* openQuery({ ...retry, options: { ...options, sessionId } });
         });
         const servers = input.options.mcpServers ?? {};
-        const userServers = Object.keys(servers).filter((name) => name !== CLAUDE_AIDE_MCP_SERVER);
+        const userServers = Object.keys(servers).filter((name) => name !== CLAUDE_PLATY_MCP_SERVER);
         // Claude answers no request while it retries one server's connect, so which server
-        // held registration twice is unknown; the last reopen keeps only aide's own server.
+        // held registration twice is unknown; the last reopen keeps only platy's own server.
         const withoutUserServers = reopen({
           ...input,
           mcpSession: undefined,
           options: {
             ...input.options,
             mcpServers: Object.fromEntries(
-              Object.entries(servers).filter(([name]) => name === CLAUDE_AIDE_MCP_SERVER),
+              Object.entries(servers).filter(([name]) => name === CLAUDE_PLATY_MCP_SERVER),
             ),
           },
         }).pipe(
@@ -2988,7 +2993,7 @@ export function claudeQueryEnvironment(
 }
 
 // Claude Code's auto tool search sends every MCP schema in full while they fit under a share of the
-// context window, which aide's tools do on 1M models. auto:0 already means on and auto:100 off.
+// context window, which platy's tools do on 1M models. auto:0 already means on and auto:100 off.
 function claudeToolSearchOverride(value: string | undefined): "true" | undefined {
   if (value === undefined) return undefined;
   if (value === "auto") return "true";
@@ -3083,17 +3088,17 @@ function splitClaudeSleepTimerSteps(tail: string): string[] | undefined {
 const LISTED_BACKGROUND_TASK_IDS_MAX = 256;
 
 // Claude Code defers most MCP tools behind ToolSearch, and the system prompt tells it when
-// to reach for aide_background_wait.
+// to reach for platy_background_wait.
 const CLAUDE_BACKGROUND_WAIT_INSTRUCTIONS = `
 ### Waiting
 
-To wait for background work (not dev servers), call \`aide_background_wait\` before your turn ends. If only the user can end it (sign-in), add \`needsUserAction: true\`.
+To wait for background work (not dev servers), call \`platy_background_wait\` before your turn ends. If only the user can end it (sign-in), add \`needsUserAction: true\`.
 `;
 
-// Claude Code words every `Query.backgroundTasks` move as the user's, and only aide calls it.
+// Claude Code words every `Query.backgroundTasks` move as the user's, and only platy calls it.
 const CLAUDE_BACKGROUND_MOVE_INSTRUCTIONS = `
 
-"Manually backgrounded by user" means aide moved it to deliver a message, not the user.`;
+"Manually backgrounded by user" means platy moved it to deliver a message, not the user.`;
 
 // Claude 5.1+ returns text written before a tool call as a progress update, which the API
 // returns only as a summary.
@@ -3104,7 +3109,7 @@ Text you write before a tool call may reach the user only as a one-line summary.
 `;
 
 // Claude reads a CLAUDE.md that names a missing browser CLI as the user asking for it, and installs it.
-const CLAUDE_BROWSER_INSTRUCTIONS = `${AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()} A browser tool that project docs name but that is not installed is no reason to switch: use preview, and do not install it.`;
+const CLAUDE_BROWSER_INSTRUCTIONS = `${PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()} A browser tool that project docs name but that is not installed is no reason to switch: use preview, and do not install it.`;
 
 // Native subagents start from their task, not this session's system prompt.
 const subagentInstructions =
@@ -3134,9 +3139,9 @@ export function makeClaudeQueryOptions(input: {
   readonly environment?: NodeJS.ProcessEnv;
   readonly mcpServers?: ClaudeQueryOptions["mcpServers"];
   readonly agentFeedback?: AgentFeedbackMode;
-  /** The thread's aide MCP session holds the `preview` capability. */
+  /** The thread's platy MCP session holds the `preview` capability. */
   readonly browserToolsAvailable?: boolean;
-  /** The thread's aide MCP session holds the `device` capability. */
+  /** The thread's platy MCP session holds the `device` capability. */
   readonly deviceToolsAvailable?: boolean;
   readonly homeWidgetsAvailable?: boolean;
   readonly tools?: ClaudeAgentSdkQueryTools;
@@ -3256,7 +3261,7 @@ export function makeClaudeQueryOptions(input: {
   const agentFeedback = input.mcpServers === undefined ? "off" : (input.agentFeedback ?? "off");
   const options: ClaudeAgentSdkQueryOptions = {
     model: compiledSelection.apiModelId,
-    // aide names threads; a supplied title skips Claude's redundant naming request.
+    // platy names threads; a supplied title skips Claude's redundant naming request.
     ...(input.title === undefined ? {} : { title: input.title }),
     tools: claudeAgentSdkQueryToolsForSdk(selectedTools),
     permissionMode:
@@ -3313,16 +3318,16 @@ export function makeClaudeQueryOptions(input: {
           runtimePolicy: { cwd: input.cwd, workspace: input.workspace },
         }) +
           CLAUDE_BACKGROUND_MOVE_INSTRUCTIONS +
-          (input.mcpServers?.[CLAUDE_AIDE_MCP_SERVER] === undefined
+          (input.mcpServers?.[CLAUDE_PLATY_MCP_SERVER] === undefined
             ? ""
-            : aideCodeOrchestrationInstructions({
+            : platyCodeOrchestrationInstructions({
                 widgetRouting: input.homeWidgetsAvailable === true,
               }) +
               CLAUDE_BACKGROUND_WAIT_INSTRUCTIONS +
               CLAUDE_SEND_TO_USER_INSTRUCTIONS +
               (browserInstructions ? `\n${CLAUDE_BROWSER_INSTRUCTIONS}\n` : "") +
               (deviceInstructions
-                ? `\n${AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH}\n`
+                ? `\n${PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH}\n`
                 : "")),
         ...launchAppendSystemPrompt,
       ].join("\n\n"),
@@ -3339,7 +3344,7 @@ export function makeClaudeQueryOptions(input: {
                           [
                             ...(browserInstructions ? [CLAUDE_BROWSER_INSTRUCTIONS] : []),
                             ...(deviceInstructions
-                              ? [AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH]
+                              ? [PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH]
                               : []),
                           ].join("\n\n"),
                         ),
@@ -3360,7 +3365,6 @@ export function makeClaudeQueryOptions(input: {
   const additionalDirectories = [
     ...(input.cwd === null ? [] : [input.cwd]),
     ...(input.workspace?.extraRoots ?? []),
-    ...(input.attachmentsDir === undefined ? [] : [input.attachmentsDir]),
     ...claudeLaunchArgDirectories(input.settings?.launchArgs),
   ];
   const withDirectories =
@@ -3408,9 +3412,9 @@ const readClaudeAppendSystemPromptFile = Effect.fnUntraced(function* (input: {
     );
 });
 
-export const CLAUDE_AIDE_MCP_TOOL_WILDCARD = "mcp__aide__*";
+export const CLAUDE_PLATY_MCP_TOOL_WILDCARD = "mcp__platy__*";
 
-const CLAUDE_BACKGROUND_WAIT_TOOL = "mcp__aide__aide_background_wait";
+const CLAUDE_BACKGROUND_WAIT_TOOL = "mcp__platy__platy_background_wait";
 const decodeBackgroundWait = Schema.decodeUnknownOption(
   Schema.Struct({ taskIds: Schema.Array(Schema.String), waiting: Schema.optional(Schema.Boolean) }),
 );
@@ -3421,36 +3425,37 @@ function backgroundWaitKey(taskIds: ReadonlyArray<string>) {
 }
 
 // Keep in sync with OrchestratorToolkit Tool.Readonly annotations; ClaudeAdapter.test.ts checks this.
-export const CLAUDE_READ_ONLY_AIDE_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
-  "mcp__aide__orchestrator_capabilities",
-  "mcp__aide__list_scheduled_tasks",
+export const CLAUDE_READ_ONLY_PLATY_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
+  "mcp__platy__orchestrator_capabilities",
+  "mcp__platy__list_scheduled_tasks",
   CLAUDE_BACKGROUND_WAIT_TOOL,
-  "mcp__aide__aide_thread_list",
-  "mcp__aide__aide_thread_wait",
-  "mcp__aide__aide_worktree_status",
-  "mcp__aide__aide_worktree_list",
-  "mcp__aide__aide_project_list",
-  "mcp__aide__aide_project_read",
-  "mcp__aide__aide_thread_search",
-  "mcp__aide__aide_preview_list",
-  "mcp__aide__aide_environment_read",
-  "mcp__aide__aide_environment_links",
-  "mcp__aide__aide_mcp_servers_read",
-  "mcp__aide__aide_theme_read",
-  "mcp__aide__aide_widget_list",
-  "mcp__aide__html_preview",
-  "mcp__aide__html_render",
-  "mcp__aide__send_to_user",
-  "mcp__aide__aide_submit_output",
+  "mcp__platy__platy_thread_list",
+  "mcp__platy__platy_thread_read",
+  "mcp__platy__platy_thread_wait",
+  "mcp__platy__platy_worktree_status",
+  "mcp__platy__platy_worktree_list",
+  "mcp__platy__platy_project_list",
+  "mcp__platy__platy_project_read",
+  "mcp__platy__platy_thread_search",
+  "mcp__platy__platy_preview_list",
+  "mcp__platy__platy_environment_read",
+  "mcp__platy__platy_environment_links",
+  "mcp__platy__platy_mcp_servers_read",
+  "mcp__platy__platy_theme_read",
+  "mcp__platy__platy_widget_list",
+  "mcp__platy__html_preview",
+  "mcp__platy__html_render",
+  "mcp__platy__send_to_user",
+  "mcp__platy__platy_submit_output",
 ];
 
-// The name this adapter registers aide's MCP server under, and so the one Claude gives for it.
-const CLAUDE_AIDE_MCP_SERVER = "aide";
+// The name this adapter registers platy's MCP server under, and so the one Claude gives for it.
+const CLAUDE_PLATY_MCP_SERVER = "platy";
 
 // request_secret can wait an hour; exceed Claude's default 60 s timeout.
-export const CLAUDE_AIDE_MCP_TOOL_TIMEOUT_MS = 65 * 60 * 1_000;
+export const CLAUDE_PLATY_MCP_TOOL_TIMEOUT_MS = 65 * 60 * 1_000;
 
-// allowedTools pre-approves calls; tools controls availability. Pre-approve aide tools for headless modes,
+// allowedTools pre-approves calls; tools controls availability. Pre-approve platy tools for headless modes,
 // limited to annotated read-only tools in read-only sandboxes.
 
 export function claudeMcpQueryOverrides(input: {
@@ -3468,21 +3473,21 @@ export function claudeMcpQueryOverrides(input: {
   }
   const tools = session.tools ?? McpProviderSession.EMPTY_MCP_PROVIDER_SESSION_TOOLS;
   const mcpAllowedTools = input.readOnlySandbox
-    ? CLAUDE_READ_ONLY_AIDE_MCP_ALLOWED_TOOLS
-    : [CLAUDE_AIDE_MCP_TOOL_WILDCARD];
+    ? CLAUDE_READ_ONLY_PLATY_MCP_ALLOWED_TOOLS
+    : [CLAUDE_PLATY_MCP_TOOL_WILDCARD];
   // The user's servers are not pre-approved: full access already skips the
   // prompt, so an allow rule would only bypass the modes that ask to approve.
   return {
     allowedTools: Array.from(new Set([...(input.allowedTools ?? []), ...mcpAllowedTools])),
     mcpServers: {
       ...claudeUserMcpServers(tools.servers),
-      [CLAUDE_AIDE_MCP_SERVER]: {
+      [CLAUDE_PLATY_MCP_SERVER]: {
         type: "http",
         url: session.endpoint,
         headers: {
           Authorization: session.authorizationHeader,
         },
-        timeout: CLAUDE_AIDE_MCP_TOOL_TIMEOUT_MS,
+        timeout: CLAUDE_PLATY_MCP_TOOL_TIMEOUT_MS,
       },
     },
     ...claudeToolSwitchSettings(tools),
@@ -4283,6 +4288,20 @@ const makeClaudeUserMessageWithAttachments = Effect.fnUntraced(function* (input:
     return message;
   }
 
+  // Claude is handed paths in its thread's own folder, never the folder every thread shares.
+  const viewPaths = new Map<string, string | null>();
+  for (const attachment of input.attachments) {
+    const storedPath = resolveAttachmentPath({ attachmentsDir: input.attachmentsDir, attachment });
+    const viewPath =
+      storedPath === null
+        ? null
+        : yield* linkThreadAttachmentView(input.fileSystem, storedPath).pipe(
+            Effect.catch((cause) =>
+              Effect.logWarning("Could not link a Claude attachment", cause).pipe(Effect.as(null)),
+            ),
+          );
+    viewPaths.set(attachment.id, viewPath);
+  }
   const textWithAttachmentPaths = yield* providerMessageTextWithAttachmentPaths({
     text: input.text,
     attachments: input.attachments,
@@ -4290,8 +4309,7 @@ const makeClaudeUserMessageWithAttachments = Effect.fnUntraced(function* (input:
       DocumentText.resolveExtractedTextPath(path).pipe(
         Effect.provideService(FileSystem.FileSystem, input.fileSystem),
       ),
-    resolveAttachmentPath: (attachment) =>
-      resolveAttachmentPath({ attachmentsDir: input.attachmentsDir, attachment }),
+    resolveAttachmentPath: (attachment) => viewPaths.get(attachment.id) ?? null,
   });
 
   const dispatch =
@@ -4675,6 +4693,23 @@ function withThreadSkillSettings(
             ...(thread.deniedMcpServers ?? []),
           ],
         }),
+  };
+}
+
+function withModelSettings(
+  settings: ClaudeSdkSettings | undefined,
+  additions: NonNullable<ClaudeSdkSettings["modelSettings"]>,
+): ClaudeSdkSettings | undefined {
+  const entries = Object.entries(additions);
+  if (entries.length === 0) return settings;
+  return {
+    ...settings,
+    modelSettings: {
+      ...settings?.modelSettings,
+      ...Object.fromEntries(
+        entries.map(([model, added]) => [model, { ...settings?.modelSettings?.[model], ...added }]),
+      ),
+    },
   };
 }
 
@@ -5278,6 +5313,124 @@ function claudeFileChangeText(output: ClaudeNativeToolOutput): string {
         );
 }
 
+// The prompt is persisted and sent on every snapshot while the card waits.
+const MAX_PROPOSED_FILE_CHANGE_LENGTH = 32_768;
+// The diff runs synchronously, so bound it instead of blocking the server.
+const MAX_PROPOSED_DIFF_EDIT_LENGTH = 2_000;
+const MAX_PROPOSED_DIFF_TIME_MS = 100;
+
+const decodeClaudeEditInput = Schema.decodeUnknownOption(
+  Schema.Struct({
+    file_path: Schema.String,
+    old_string: Schema.String,
+    new_string: Schema.String,
+    replace_all: Schema.optional(Schema.Boolean),
+  }),
+);
+const decodeClaudeWriteInput = Schema.decodeUnknownOption(
+  Schema.Struct({ file_path: Schema.String, content: Schema.String }),
+);
+
+const countOf = (count: number, unit: string) =>
+  `${count.toLocaleString("en-US")} ${unit}${count === 1 ? "" : "s"}`;
+
+// A preview over the cap keeps its start and end, so lines added after a long deletion stay
+// visible. Both cuts move to line breaks when each has one within half / 2 characters. `summary` is
+// passed only for an Edit, whose text is a diff with + and - prefixes; a Write's is file content.
+function boundProposedFileChange(text: string, summary = ""): string {
+  if (text.length <= MAX_PROPOSED_FILE_CHANGE_LENGTH) return text;
+  const notice = `Preview shortened.${summary}\n`;
+  const frame = (hidden: string) => `####\n${hidden} not shown\n####\n`;
+  // Room for the frame at the largest count it can show, a line break and a sign.
+  const half = Math.floor(
+    (MAX_PROPOSED_FILE_CHANGE_LENGTH -
+      notice.length -
+      frame(`${countOf(text.length, "character")} are`).length -
+      2) /
+      2,
+  );
+  const headBreak = text.lastIndexOf("\n", half - 1);
+  const tailBreak = text.indexOf("\n", text.length - half);
+  const onLines = headBreak > half / 2 && tailBreak >= 0 && tailBreak < text.length - half / 2;
+  const head = withoutTrailingHighSurrogate(text.slice(0, onLines ? headBreak + 1 : half));
+  const tailStart = onLines ? tailBreak + 1 : text.length - half;
+  // A cut inside a diff line drops its + or -, so the rest of the line repeats it.
+  const lineStart = text.lastIndexOf("\n", tailStart - 1) + 1;
+  const sign = summary !== "" && lineStart < tailStart ? text.charAt(lineStart) : "";
+  let tail = text.slice(tailStart);
+  // A code-unit slice can split a surrogate pair; drop the lone low half it leaves.
+  if (/^[\uDC00-\uDFFF]/.test(tail)) tail = tail.slice(1);
+  const hidden = text.slice(head.length, text.length - tail.length);
+  const n = onLines ? hidden.split("\n").length - 1 : hidden.length;
+  const count = `${countOf(n, onLines ? "line" : "character")} ${n === 1 ? "is" : "are"}`;
+  return `${notice}${head}${onLines ? "" : "\n"}${frame(count)}${sign}${tail}`;
+}
+
+// Every line of a Write's body is added, so the patch needs no diff. Storage cuts an oversized
+// patch with a marker, for which the Diff panel shows its size-limit banner.
+function claudeWritePatch(filePath: string, content: string): string | undefined {
+  if (content.length === 0) return undefined;
+  const lines = content.split("\n");
+  const endsWithNewline = lines.at(-1) === "";
+  if (endsWithNewline) lines.pop();
+  const body = lines.map((line) => `+${line}\n`).join("");
+  return `--- ${filePath}\n+++ ${filePath}\n@@ -0,0 +1,${lines.length} @@\n${body}${
+    endsWithNewline ? "" : "\\ No newline at end of file\n"
+  }`;
+}
+
+/** The change an Edit or Write asks to make, for the approval card (`prompt`) and the Diff panel. */
+function claudeProposedFileChange(
+  toolName: string,
+  input: ClaudeNativeToolInput,
+): { readonly prompt: string; readonly diffStr: string | undefined } | undefined {
+  if (input.type !== "record") return undefined;
+  const { normalizedName } = classifyClaudeNativeTool(toolName);
+  if (normalizedName === "write") {
+    const write = Option.getOrUndefined(decodeClaudeWriteInput(input.value));
+    if (write === undefined) return undefined;
+    // Write can replace an existing file, which is not read here, so the card shows the new body.
+    return {
+      prompt: boundProposedFileChange(
+        `Write replaces ${write.file_path} with:\n${write.content || "(empty file)"}`,
+      ),
+      diffStr: claudeWritePatch(write.file_path, write.content),
+    };
+  }
+  if (normalizedName !== "edit") return undefined;
+  const edit = Option.getOrUndefined(decodeClaudeEditInput(input.value));
+  if (edit === undefined) return undefined;
+  // old_string and new_string are fragments, not whole files. Diff them as if a line break
+  // followed each, as it usually does in the file: an unchanged last line stays context, and a
+  // line break the edit adds or removes still shows.
+  const eol = `${edit.old_string}${edit.new_string}`.includes("\r\n") ? "\r\n" : "\n";
+  const lines = (text: string) => (text.length === 0 ? text : `${text}${eol}`);
+  const patch = structuredPatch(
+    edit.file_path,
+    edit.file_path,
+    lines(edit.old_string),
+    lines(edit.new_string),
+    undefined,
+    undefined,
+    { maxEditLength: MAX_PROPOSED_DIFF_EDIT_LENGTH, timeout: MAX_PROPOSED_DIFF_TIME_MS },
+  );
+  const scope =
+    edit.replace_all === true ? "Every occurrence of the removed text is replaced.\n" : "";
+  if (patch === undefined) {
+    return {
+      prompt: `${scope}Edit changes ${edit.file_path}:\n… preview unavailable because the change is too large to show`,
+      diffStr: undefined,
+    };
+  }
+  if (patch.hunks.length === 0) return undefined;
+  const diffStr = formatPatch(patch, FILE_HEADERS_ONLY);
+  const changed = (sign: string) =>
+    patch.hunks.reduce((sum, hunk) => sum + hunk.lines.filter((l) => l.startsWith(sign)).length, 0);
+  const summary = ` Whole change: ${countOf(changed("-"), "line")} removed, ${changed("+").toLocaleString("en-US")} added.`;
+  // Storage cuts an oversized diff for the Diff panel, with its size-limit banner.
+  return { prompt: boundProposedFileChange(`${scope}${diffStr}`, summary), diffStr };
+}
+
 const isClaudeCommandResult = Schema.is(
   Schema.Struct({
     stdout: Schema.String,
@@ -5775,7 +5928,7 @@ export function permissionResultFromDecision(input: {
   readonly toolUseID: string;
   readonly suggestions?: Parameters<CanUseTool>[2]["suggestions"];
   readonly feedback?: string;
-  /** Under an administrator's ceiling, aide's mode is the only one; Claude cannot switch it. */
+  /** Under an administrator's ceiling, platy's mode is the only one; Claude cannot switch it. */
   readonly managedCeiling?: boolean;
 }): PermissionResult {
   if (input.decision === "accept" || input.decision === "acceptForSession") {
@@ -6104,7 +6257,7 @@ function isClaudeConversationNotFoundResult(message: SDKMessage): boolean {
   );
 }
 
-/** What Claude is doing by its own frames, before aide holds any back or replays them. */
+/** What Claude is doing by its own frames, before platy holds any back or replays them. */
 interface ClaudeReplyProgress {
   inTurn: boolean;
   /** A task's notice that no request has carried yet, or that the open turn started with. */
@@ -6245,7 +6398,7 @@ function claudeRewrittenVersion(
     : undefined;
 }
 
-/** aide's own wording names Claude already, and so does some of Claude Code's. */
+/** platy's own wording names Claude already, and so does some of Claude Code's. */
 const claudeQuoteSource = (text: string) => (/^\s*Claude\b/.test(text) ? undefined : "Claude Code");
 
 function providerFailureFromResult(
@@ -6658,7 +6811,7 @@ interface ActiveClaudeTurnContext {
   // Claude may settle a turn with a result that echoes only a steer's uuid.
   readonly steerUuids: Set<string>;
   readonly steerBackgroundMoves: Map<string, Latch.Latch>;
-  /** Calls aide asked Claude to move for a steer; the agent was waiting on their results. */
+  /** Calls platy asked Claude to move for a steer; the agent was waiting on their results. */
   readonly movedForSteer: Set<string>;
   // Top-level tool uses without a result yet, in arrival order, keyed to their assistant message id.
   readonly unresolvedToolUseBatches: Map<string, string>;
@@ -6787,7 +6940,7 @@ function claudeCommandName(message: SDKUserMessage): string | undefined {
   return /^\/(\S+)/u.exec(text)?.[1];
 }
 
-// Once aide stops the process or its output ends, it takes no further input.
+// Once platy stops the process or its output ends, it takes no further input.
 const hasClaudeQueryEnded = (query: ClaudeLiveQueryContext): boolean =>
   query.stopping || query.streamEnded;
 
@@ -7051,7 +7204,7 @@ function claudeTaskString(value: unknown, key: string): string | undefined {
 }
 
 // A Claude Code mod can hold a tool call until the user acts in its terminal
-// pane. aide cannot provide the requested pane interaction.
+// pane. platy cannot provide the requested pane interaction.
 // Passive panes never request focus and keep working.
 function claudeFocusRequestedPanePlugin(message: SDKMessage): string | null {
   if (message.type !== "system" || claudeTaskField(message, "subtype") !== "ui_panes") return null;
@@ -7148,7 +7301,7 @@ const CLAUDE_BOOKKEEPING_TOOL_NAMES = new Set([
   "TodoWrite",
   "ToolSearch",
   "SendUserMessage",
-  `mcp__aide__${SEND_TO_USER_TOOL_NAME}`,
+  `mcp__platy__${SEND_TO_USER_TOOL_NAME}`,
 ]);
 // A forked skill's or stopped agent's notification summary only repeats its title.
 function claudeNotificationResult(
@@ -7195,7 +7348,7 @@ const claudeTaskListDirectory = Effect.fnUntraced(function* (
   return path.join(configDir, "tasks", listId.replace(/[^a-zA-Z0-9_-]/g, "-"));
 });
 
-// Sessions started before aide set CLAUDE_CODE_TASK_LIST_ID keep their tasks under the session id.
+// Sessions started before platy set CLAUDE_CODE_TASK_LIST_ID keep their tasks under the session id.
 const adoptClaudeSessionTaskList = Effect.fnUntraced(
   function* (input: {
     readonly environment: NodeJS.ProcessEnv;
@@ -7329,7 +7482,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
   const currentSettings = Option.isSome(serverSettings)
     ? serverSettings.value.getSettings.pipe(Effect.orElseSucceed(() => undefined))
     : Effect.undefined;
-  // `onElicitation` shows aide's own requests and passes on the person's answer to each.
+  // `onElicitation` shows platy's own requests and passes on the person's answer to each.
   yield* mcpSessions.showsApprovalRequests(adapterOptions.instanceId);
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const { attachmentsDir, fileSystem, path, random, idAllocator, queryRunner } = adapterOptions;
@@ -7479,8 +7632,18 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
     cwd: string | null,
     launchArgSettings: ClaudeSdkSettings | undefined,
   ) {
-    const { readEnv, envSources } = yield* readSettingsSnapshot(cwd, launchArgSettings);
+    const { contents, readEnv, envSources } = yield* readSettingsSnapshot(cwd, launchArgSettings);
     return {
+      // With this override Claude Code compacts at a share of the full window, not of `auto`.
+      autoCompactModelSettings:
+        readEnv("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE") === undefined
+          ? claudeAutoCompactModelSettings(modelCatalog, [
+              launchArgSettings ?? {},
+              ...contents.map((raw) =>
+                Option.getOrElse(decodeClaudeCompactSettings(raw), () => ({})),
+              ),
+            ])
+          : {},
       toolSearchOverride: claudeToolSearchOverride(readEnv("ENABLE_TOOL_SEARCH")),
       allowMcpRetry: !envSources.some(hasMcpWait),
     };
@@ -8073,8 +8236,8 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           new Map<string, OrchestrationV2ProviderThread>(),
         );
         const goalsByNativeThread = new Map<string, OrchestrationV2ProviderGoal | null>();
-        // The title aide last applied to each native session, so a turn renames it only when the
-        // thread title changed. A native `/rename` aide never applied survives later turns.
+        // The title platy last applied to each native session, so a turn renames it only when the
+        // thread title changed. A native `/rename` platy never applied survives later turns.
         const appliedSessionTitles = new Map<string, string>();
         // Claude's compaction point for sessions with no window configured, read from the live
         // session once per turn. Only background compaction uses it: token usage leaves it out.
@@ -8091,7 +8254,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
         const subagentAutoCompactWindows = new Map<ThreadId, string>();
         const pendingSubagentLaunchesByToolUseId = new Map<string, PendingClaudeSubagentLaunch>();
         const settledTurnByNativeThread = new Map<string, ActiveClaudeTurnContext>();
-        // Runs aide stopped reading at their turn's end, though Claude can keep working on their agents.
+        // Runs platy stopped reading at their turn's end, though Claude can keep working on their agents.
         const runsClosedToAgents = new Set<RunId>();
         const subagentStopOutcomes = new Map<
           string,
@@ -8450,7 +8613,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             }
           >(),
         );
-        // The last turn whose first event is out. aide drops a request that comes before that event.
+        // The last turn whose first event is out. platy drops a request that comes before that event.
         let announcedTurn: ActiveClaudeTurnContext | null = null;
         // Completes when a turn is announced or a wake is retired; replaced each time.
         let turnChange = Deferred.makeUnsafe<void>();
@@ -9638,6 +9801,9 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             : { model: input.context.executedModel }),
         });
 
+        // Set only while an approval card waits, so an edit that never asks costs no diff.
+        const proposedDiffsByToolUseId = new Map<string, string>();
+
         const buildToolCallArtifacts = (input: {
           readonly context: ActiveClaudeTurnContext | null;
           readonly nativeItemId: string;
@@ -9772,6 +9938,12 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             itemType === "command_execution" && input.status === "failed"
               ? claudeCommandExitCode(outputText)
               : undefined;
+          const fileChangeDiff =
+            outputText.length > 0
+              ? outputText
+              : input.status === "running"
+                ? proposedDiffsByToolUseId.get(input.nativeItemId)
+                : undefined;
           const turnItem: OrchestrationV2TurnItem =
             itemType === "command_execution"
               ? {
@@ -9792,7 +9964,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                       input.classification.normalizedName,
                       input.output,
                     ),
-                    ...(outputText.length === 0 ? {} : { diffStr: outputText }),
+                    ...(fileChangeDiff === undefined ? {} : { diffStr: fileChangeDiff }),
                   }
                 : itemType === "web_search"
                   ? {
@@ -11365,6 +11537,36 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           toolCalls: subagentToolCalls,
         });
 
+        /** Gives a running file change row the proposed patch; a row not there yet starts with it. */
+        const showProposedDiff = Effect.fnUntraced(function* (
+          context: ActiveClaudeTurnContext,
+          nativeItemId: string,
+          diffStr: string,
+        ) {
+          proposedDiffsByToolUseId.set(nativeItemId, diffStr);
+          const toolCall = findToolCall(context, nativeItemId);
+          if (toolCall === undefined) return;
+          yield* emitToolCallArtifacts(
+            buildToolCallArtifacts({
+              context,
+              nativeItemId,
+              toolName: toolCall.toolName,
+              classification: toolCall.classification,
+              toolInput: toolCall.input,
+              threadId: toolCall.threadId,
+              runId: toolCall.runId,
+              rootNodeId: toolCall.rootNodeId,
+              parentNodeId: toolCall.parentNodeId,
+              ordinal: toolCall.ordinal,
+              output: NO_CLAUDE_NATIVE_TOOL_OUTPUT,
+              status: "running",
+              startedAt: toolCall.startedAt,
+              updatedAt: yield* DateTime.now,
+              presentation: toolCall.presentation,
+            }),
+          );
+        });
+
         const startSubagentToolCall = (
           target: ClaudeSubagentProjectionTarget,
           call: {
@@ -11421,7 +11623,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             );
             liveQuery.checkMcpStartup = statuses.some((status) => status.status === "pending");
             for (const status of statuses) {
-              if (status.scope === "claudeai" || status.name === CLAUDE_AIDE_MCP_SERVER) continue;
+              if (status.scope === "claudeai" || status.name === CLAUDE_PLATY_MCP_SERVER) continue;
               if (liveQuery.options.mcpServers?.[status.name]) {
                 const key = startupKey(liveQuery.options, liveQuery.program, status.name);
                 const version = liveQuery.claudeCodeVersion;
@@ -11519,7 +11721,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             const { liveQuery, toolCall } = input;
             if (
               !toolCall.toolName.startsWith("mcp__") ||
-              toolCall.toolName.startsWith("mcp__aide__") ||
+              toolCall.toolName.startsWith("mcp__platy__") ||
               !claudeSupportsMcpApps(liveQuery.capabilities)
             ) {
               return undefined;
@@ -12605,7 +12807,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             liveQuery !== null &&
             !liveQuery.stopping &&
             liveQuery.lastTurn === input.context;
-          // Agents do not outlive a stalled turn, whose process aide is closing, or a replayed failure
+          // Agents do not outlive a stalled turn, whose process platy is closing, or a replayed failure
           // from a process that has since exited.
           const resultSource = input.result && bufferedWakeSources.get(input.result);
           const agentsContinue =
@@ -14411,7 +14613,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               failure: makeProviderFailure({
                 class: "provider_error",
                 code: "claude_mod_ui_unsupported",
-                message: `The Claude Code mod "${focusedPlugin}" is waiting for input in its terminal pane, which aide cannot show. Disable the mod for sessions run from aide, or run the task in the Claude Code terminal.`,
+                message: `The Claude Code mod "${focusedPlugin}" is waiting for input in its terminal pane, which platy cannot show. Disable the mod for sessions run from platy, or run the task in the Claude Code terminal.`,
               }),
             });
             // Closing ends the CLI process and abandons the held tool call
@@ -15632,7 +15834,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             const toolName = findToolCall(context, toolResult.tool_use_id)?.toolName ?? "";
             if (
               batch !== undefined &&
-              // aide declines a plan it captured to end the turn, but the plan is what the turn was for.
+              // platy declines a plan it captured to end the turn, but the plan is what the turn was for.
               (capturedPlanToolUseIds.delete(toolResult.tool_use_id) ||
                 !isClaudeToolResultError(toolResult)) &&
               !CLAUDE_BOOKKEEPING_TOOL_NAMES.has(toolName)
@@ -16442,7 +16644,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           return undefined;
         });
 
-        // Claude can start a turn on its own and ask before aide opens the run that shows it. Asking in
+        // Claude can start a turn on its own and ask before platy opens the run that shows it. Asking in
         // that run keeps its card, answer, plan and stop where every other turn has them.
         const askerOf = Effect.fnUntraced(
           function* (agentId: string | undefined, holder: "agent" | "turn", _signal: AbortSignal) {
@@ -16471,7 +16673,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                   }
                 }
                 const wake = (yield* Ref.get(requestedContinuations)).get(live.nativeThreadId);
-                // Claude's own request proves a wake, but aide may not have read that wake's start.
+                // Claude's own request proves a wake, but platy may not have read that wake's start.
                 // A cancelled wake never gets a run.
                 if (
                   wake === undefined ? agentId !== undefined || unoffered : wake.retired !== null
@@ -16649,6 +16851,25 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             } satisfies PermissionResult;
           }
 
+          const readPath =
+            toolName === "Read" && callbackOptions.matchedAskRule === undefined
+              ? inputRecordValue(nativeToolInput, "file_path")
+              : undefined;
+          if (
+            typeof readPath === "string" &&
+            isThreadAttachmentPath({
+              attachmentsDir,
+              threadId: context.input.appThread.id,
+              path: readPath,
+            })
+          ) {
+            return {
+              behavior: "allow",
+              updatedInput: toolInput,
+              toolUseID: callbackOptions.toolUseID,
+            } satisfies PermissionResult;
+          }
+
           if (
             context.input.runtimePolicy.interactionMode === "plan" &&
             context.input.runtimePolicy.approvalPolicy === "never"
@@ -16713,14 +16934,18 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           }
 
           const requestKind = providerRequestKindFromClaudeTool(toolName);
-          // The user approves the command itself; Claude's title and description only summarize it.
+          const proposedChange = claudeProposedFileChange(toolName, nativeToolInput);
+          // The user approves the change itself; Claude's title and description only summarize it.
           const command = inputRecordValue(nativeToolInput, "command");
-          const prompt =
-            (typeof command === "string" && command.trim() !== "" ? command : undefined) ??
+          const summaryPrompt =
             callbackOptions.title ??
             callbackOptions.description ??
             callbackOptions.decisionReason ??
             summarizeClaudeToolRequest(toolName, nativeToolInput);
+          const prompt =
+            (typeof command === "string" && command.trim() !== "" ? command : undefined) ??
+            proposedChange?.prompt ??
+            summaryPrompt;
           const artifacts = yield* buildApprovalRequestArtifacts({
             context,
             subagent: background,
@@ -16745,6 +16970,9 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             });
             return updated;
           });
+          if (proposedChange?.diffStr !== undefined) {
+            yield* showProposedDiff(context, nativeRequestId, proposedChange.diffStr);
+          }
           yield* Effect.all(
             [
               emitProviderEvent({
@@ -16773,8 +17001,34 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                 return updated;
               }),
             ),
+            Effect.ensuring(Effect.sync(() => proposedDiffsByToolUseId.delete(nativeRequestId))),
           );
-          if (!(yield* Deferred.isDone(decision))) yield* cancelWithdrawnRequest(artifacts);
+          // An answered card keeps only the summary: the change itself stays on the file change row.
+          // Cards the server closes without the adapter (restart recovery, session release, turn
+          // end, archive) keep the full preview until it moves out of `prompt` into its own field.
+          const answered =
+            proposedChange !== undefined && artifacts.turnItem.type === "approval_request"
+              ? { ...artifacts, turnItem: { ...artifacts.turnItem, prompt: summaryPrompt } }
+              : undefined;
+          if (!(yield* Deferred.isDone(decision))) {
+            yield* cancelWithdrawnRequest(answered ?? artifacts);
+          } else if (answered !== undefined) {
+            const now = yield* DateTime.now;
+            // Arrives after the orchestrator stored the answered card, so this version is kept.
+            yield* emitProviderEvent({
+              type: "turn_item.updated",
+              driver: CLAUDE_PROVIDER,
+              turnItem: {
+                ...answered.turnItem,
+                status:
+                  resolvedDecision.decision === "decline" || resolvedDecision.decision === "cancel"
+                    ? "cancelled"
+                    : "completed",
+                completedAt: now,
+                updatedAt: now,
+              },
+            });
+          }
 
           return permissionResultFromDecision({
             toolName,
@@ -16830,10 +17084,10 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             return { action: "cancel" } satisfies ElicitationResult;
           }
           const { context } = asker;
-          // aide's own tools leave what they ask with the thread's MCP session while they wait.
-          // A request is aide's when it is one of those, whatever a server calls itself.
+          // platy's own tools leave what they ask with the thread's MCP session while they wait.
+          // A request is platy's when it is one of those, whatever a server calls itself.
           const ownRequest =
-            request.serverName === CLAUDE_AIDE_MCP_SERVER
+            request.serverName === CLAUDE_PLATY_MCP_SERVER
               ? yield* mcpSessions.findApprovalRequest(context.input.threadId, request.message)
               : undefined;
           const grantKey = `${request.serverName}\u0000${request.message}`;
@@ -16844,7 +17098,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               requestedSchema: request.requestedSchema,
             });
           // Only forms that advertise a session choice can reuse or store a session grant;
-          // aide's own requests never do either.
+          // platy's own requests never do either.
           if (sessionGrantOffered && (yield* Ref.get(mcpElicitationSessionGrants)).has(grantKey)) {
             return acceptance;
           }
@@ -16854,7 +17108,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             yield* releaseHeldRootFrames(context);
           }
 
-          // The SDK's requestId names this control request; aide allocates its own
+          // The SDK's requestId names this control request; platy allocates its own
           // runtime request id from it.
           const nativeRequestId = `mcp-elicitation:${callbackOptions.requestId}`;
           const artifacts = yield* buildApprovalRequestArtifacts({
@@ -16864,7 +17118,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             nativeRequestId,
             requestKind: "mcp-elicitation",
             prompt: request.message,
-            // aide asking is the app itself, so there is no other app to name.
+            // platy asking is the app itself, so there is no other app to name.
             ...(ownRequest === undefined
               ? { appName: request.displayName ?? request.title ?? request.serverName }
               : { pushHooks: ownRequest.pushHooks }),
@@ -16918,7 +17172,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           if (resolved === "cancel" && callbackOptions.signal.aborted) {
             yield* cancelWithdrawnRequest(artifacts);
           }
-          // The person's answer in the app is what aide's own request goes by, so it is
+          // The person's answer in the app is what platy's own request goes by, so it is
           // left with the request before the CLI carries a reply back.
           if (ownRequest !== undefined) {
             yield* mcpSessions.answerApprovalRequests(
@@ -17256,7 +17510,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             mcpSession = yield* mcpSession.refreshGatewayTools(turnInput.appThread);
           }
           // Claude Code defers its goal Stop hook only for its own background tasks, so a goal
-          // re-prompts in a loop while aide work that will wake this thread is still running.
+          // re-prompts in a loop while platy work that will wake this thread is still running.
           const onStop: HookCallback = (hookInput) =>
             runPromise(
               Effect.gen(function* () {
@@ -17515,7 +17769,8 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               ],
               { concurrency: "unbounded" },
             );
-          const { toolSearchOverride, allowMcpRetry } = startupEnvSettings;
+          const { autoCompactModelSettings, toolSearchOverride, allowMcpRetry } =
+            startupEnvSettings;
           const closingExisting =
             existing !== null && (yield* Ref.get(queryContext)) === existing ? existing : null;
           const closedExistingNativeThreadId =
@@ -17559,11 +17814,14 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             turnInput.nativeThreadHasTurns ?? turnInput.providerTurnOrdinal > 1;
           const shouldResume =
             resumeSessionAt !== undefined || openedWithResume || hasPersistedProviderTurn;
-          const sdkSettings = withThreadSkillSettings(
-            launchArgSettings === undefined
-              ? undefined
-              : claudeSdkLaunchArgSettings(launchArgSettings),
-            mcpOverrides.sdkSettings,
+          const sdkSettings = withModelSettings(
+            withThreadSkillSettings(
+              launchArgSettings === undefined
+                ? undefined
+                : claudeSdkLaunchArgSettings(launchArgSettings),
+              mcpOverrides.sdkSettings,
+            ),
+            autoCompactModelSettings,
           );
           const queryOptions = makeClaudeQueryOptions({
             agentFeedback: turnInput.agentFeedback ?? "off",
@@ -17852,7 +18110,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                       (server) =>
                         (server.status === "pending" ||
                           server.status === "needs-auth" ||
-                          // A server aide relays fails when aide must sign it in again.
+                          // A server platy relays fails when platy must sign it in again.
                           server.status === "failed") &&
                         // claude.ai connectors the user never connected need a sign-in too.
                         !server.name.startsWith("claude.ai "),
@@ -17900,7 +18158,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                       }
                     }
                   }
-                  // A new process reports subagents lost in a crash as stopped, as if aide had asked.
+                  // A new process reports subagents lost in a crash as stopped, as if platy had asked.
                   if (
                     message.type === "system" &&
                     (message.subtype === "task_started" ||
@@ -18328,7 +18586,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                 }
                 const nativeItemId = `bypass-policy-downgrade:${context.providerTurnId}`;
                 const notice =
-                  "aide could not confirm Claude bypass permissions here, so Full access is running with approval checks.";
+                  "platy could not confirm Claude bypass permissions here, so Full access is running with approval checks.";
                 yield* emitProviderEvent({
                   type: "turn_item.updated",
                   driver: CLAUDE_PROVIDER,
@@ -19191,7 +19449,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
         ) {
           const projectDir = path.dirname(sourcePath);
           // Windows refuses makeTempDirectory in a long project folder.
-          const home = path.join(projectDir, `aide-copy-${yield* random.uuidV4()}`);
+          const home = path.join(projectDir, `platy-copy-${yield* random.uuidV4()}`);
           yield* Effect.acquireRelease(fileSystem.makeDirectory(home, { mode: 0o700 }), () =>
             fileSystem.remove(home, { recursive: true, force: true }).pipe(
               // Windows refuses while another program holds a file.
@@ -19768,7 +20026,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                     detail: `Claude session ${nativeThreadId} has no conversation to resume.`,
                   });
                 }
-                // A session imported from the terminal has history but no aide
+                // A session imported from the terminal has history but no platy
                 // provider turns; opening it with sessionId fails "already in use".
                 if (transcript === "conversation") {
                   yield* Ref.update(openedNativeThreads, (current) =>
@@ -19985,7 +20243,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               const authorizationUrl = yield* liveQuery.query.mcpAuthenticate(server).pipe(
                 Effect.mapError(
                   () =>
-                    // oxlint-disable-next-line aide/require-error-cause -- RPC wire error with no cause field; clients show only this detail
+                    // oxlint-disable-next-line platy/require-error-cause -- RPC wire error with no cause field; clients show only this detail
                     new ProviderMcpSignInError({
                       server,
                       detail: `Claude couldn't start the sign-in to ${server}.`,
@@ -20002,7 +20260,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               yield* liveQuery.query.reconnectMcpServer(server).pipe(
                 Effect.mapError(
                   () =>
-                    // oxlint-disable-next-line aide/require-error-cause -- RPC wire error with no cause field; clients show only this detail
+                    // oxlint-disable-next-line platy/require-error-cause -- RPC wire error with no cause field; clients show only this detail
                     new ProviderMcpSignInError({
                       server,
                       detail: `Signed in, but ${server} didn't reconnect. Restart the agent session to use it.`,

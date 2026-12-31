@@ -1,5 +1,5 @@
-import { isLinkedThreadWorking, linkedThreadFailure } from "@aide/client-runtime/linked-thread";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { isLinkedThreadWorking, linkedThreadFailure } from "@platy/client-runtime/linked-thread";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { EyeIcon, PlugIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
@@ -107,7 +107,7 @@ export function LinkedThread(props: {
     autoConnectTried.add(surface.environmentId);
     void connection.connect({ unasked: true });
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- pairing starts a network exchange with another machine, once when a moved thread opens
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- pairing starts a network exchange with another machine, once when a moved thread opens
   useEffect(() => autoConnect(), []);
   const connect = async () => {
     const outcome = await connection.connect();
@@ -124,7 +124,7 @@ export function LinkedThread(props: {
       ? {
           id: "connecting",
           variant: "info",
-          icon: <Spinner size="sm" />,
+          icon: <Spinner size="xs" />,
           title: gt`Connecting to ${{ label }}…`,
         }
       : connectState.phase === "unreachable"

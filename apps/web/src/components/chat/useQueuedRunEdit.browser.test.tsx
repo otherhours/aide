@@ -1,28 +1,22 @@
-import type { ThreadStructure } from "@aide/client-runtime/state/shell";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import {
-  EnvironmentId,
-  MessageId,
-  RunId,
-  ThreadId,
-  TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { ChatAttachmentId } from "@aide/contracts/chatAttachment";
+import type { ThreadStructure } from "@platy/client-runtime/state/shell";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import { EnvironmentId, MessageId, RunId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import { ChatAttachmentId } from "@platy/contracts/chatAttachment";
 import {
   ComposerContextId,
   type ElementContextRecord,
   type PreviewAnnotationContextRecord,
   type ReviewCommentContextRecord,
   type TerminalContextRecord,
-} from "@aide/contracts/composerContext";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/composerContext";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { useImperativeHandle, useLayoutEffect, useRef, type RefObject } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   threadContextRecord,
-} from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextReferences";
 import { toastManager } from "../ui/toast";
 
 import { act, render } from "../../../test/render";
@@ -32,7 +26,7 @@ import {
   useComposerThreadDraft,
   type ComposerThreadTarget,
 } from "../../composerDraftStore";
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@platy/client-runtime/composer-editor/inline-context-references";
 import {
   previewAnnotationContextId,
   responseContextRecord,

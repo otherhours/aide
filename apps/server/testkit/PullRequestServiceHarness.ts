@@ -1,18 +1,18 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { CommandId, EventId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import type { PullRequestProviderApi } from "@aide/source-control-core/server/PullRequestProvider";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import { CommandId, EventId } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
+import type { ServerSettings } from "@platy/contracts/settings";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import type { PullRequestProviderApi } from "@platy/source-control-core/server/PullRequestProvider";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import {
   fakeDiscovery,
   fakeSourceControlProvider,
-} from "@aide/source-control-testing/fakeSourceControlDriver";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+} from "@platy/source-control-testing/fakeSourceControlDriver";
+import * as TestSourceControlHost from "@platy/source-control-testing/TestSourceControlHost";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as KeyValueStore from "effect/persistence/KeyValueStore";
@@ -35,7 +35,7 @@ import * as ProjectEnrichmentService from "../src/project/ProjectEnrichmentServi
 import * as ProjectFaviconResolver from "../src/project/ProjectFaviconResolver.ts";
 import * as ProjectService from "../src/project/ProjectService.ts";
 import * as RepositoryIdentityResolver from "../src/project/RepositoryIdentityResolver.ts";
-import * as AideProjectFileLoader from "../src/project/AideProjectFileLoader.ts";
+import * as PlatyProjectFileLoader from "../src/project/PlatyProjectFileLoader.ts";
 import * as PullRequestProviderRegistry from "../src/pullRequest/PullRequestProviderRegistry.ts";
 import * as PullRequestReadCache from "../src/pullRequest/PullRequestReadCache.ts";
 import * as PullRequestService from "../src/pullRequest/PullRequestService.ts";
@@ -134,7 +134,7 @@ export function makePullRequestServiceHarness(
             Layer.provide(
               Layer.mergeAll(
                 layerWorkspacePaths,
-                AideProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
+                PlatyProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
                 NodeServices.layer,
               ),
             ),

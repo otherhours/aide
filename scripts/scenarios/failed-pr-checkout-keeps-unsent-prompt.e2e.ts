@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 declare global {
   interface Window {
@@ -16,9 +16,9 @@ declare global {
 test(
   "A prompt submitted during a failed pull request checkout stays in the composer",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", {
-      "aide.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo", {
+      "platy.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     await runPromise(
       run("git", ["remote", "add", "origin", "https://github.com/example/demo.git"], {
@@ -71,7 +71,7 @@ test(
       };
     });
 
-    await aide.open("/new?pr=example/demo/42");
+    await platy.open("/new?pr=example/demo/42");
     await screen.getByRole("button", "Check out", { exact: true }).tap();
     const composer = screen.getByRole("textbox");
     const prompt = "Explain the pull request changes";

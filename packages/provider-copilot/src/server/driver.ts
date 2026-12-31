@@ -1,31 +1,31 @@
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
+} from "@platy/provider-core/server/driver";
+import { ProviderDriverError } from "@platy/provider-core/server/errors";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@aide/provider-core/server/lazyAdapter";
+} from "@platy/provider-core/server/lazyAdapter";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@aide/provider-core/server/maintenanceResolver";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
-import type { ServerProviderDraft } from "@aide/provider-core/server/snapshotProbe";
+} from "@platy/provider-core/server/maintenanceResolver";
+import { makeManagedServerProvider } from "@platy/provider-core/server/managedProvider";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@platy/provider-core/server/ProviderLatestVersions";
+import { turnScopedSelectionTransition } from "@platy/provider-core/server/selectionTransition";
+import type { ServerProviderDraft } from "@platy/provider-core/server/snapshotProbe";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
-import { AgentScope } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/provider-core/server/snapshotSettings";
+import { AgentScope } from "@platy/shared/AgentScope";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Equal from "effect/Equal";

@@ -1,18 +1,18 @@
 import { assert, describe, it } from "@effect/vitest";
-import { EnvironmentId, ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderUserInputAnswers, RuntimeMode } from "@aide/contracts/providerPolicy";
-import * as AcpRegistryRuntimeCoordinator from "@aide/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as AcpRegistrySupport from "@aide/provider-acp-registry/server/AcpRegistrySupport";
-import { AcpRegistryAdapterDriver } from "@aide/provider-acp-registry/server";
-import { AcpRegistryDriver } from "@aide/provider-acp-registry/server/driver";
+import { EnvironmentId, ProviderSessionId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderUserInputAnswers, RuntimeMode } from "@platy/contracts/providerPolicy";
+import * as AcpRegistryRuntimeCoordinator from "@platy/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistrySupport from "@platy/provider-acp-registry/server/AcpRegistrySupport";
+import { AcpRegistryAdapterDriver } from "@platy/provider-acp-registry/server";
+import { AcpRegistryDriver } from "@platy/provider-acp-registry/server/driver";
 import {
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapter,
   type AcpRegistryLiveConfiguration,
-} from "@aide/provider-acp-registry/testing";
-import { ACP_SESSION_MODE_OPTION_ID } from "@aide/provider-acp/server/sessionConfig";
+} from "@platy/provider-acp-registry/testing";
+import { ACP_SESSION_MODE_OPTION_ID } from "@platy/provider-acp/server/sessionConfig";
 import {
   acpRequestError,
   acpTransportError,
@@ -21,17 +21,17 @@ import {
   type FakeAcpRuntimeAttachment,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@aide/provider-acp/testing";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import { aideAcpPromptWithInstructions } from "@aide/provider-core/server/orchestrationInstructions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type { ProviderContinuationRequest } from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { resolveSelfInvocation, selfInvocationArgs } from "@aide/shared/nodeRuntime";
-import { pendingBackgroundTurnItems } from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@platy/provider-acp/testing";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import { platyAcpPromptWithInstructions } from "@platy/provider-core/server/orchestrationInstructions";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import type { ProviderContinuationRequest } from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import { buildRuntimeInstructions } from "@platy/provider-core/server/runtimeInstructions";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { resolveSelfInvocation, selfInvocationArgs } from "@platy/shared/nodeRuntime";
+import { pendingBackgroundTurnItems } from "@platy/shared/orchestrationV2PendingBackgroundWork";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -95,7 +95,7 @@ const selectOpt = (
 
 const toSessionUpdate = (update: Record<string, unknown>): EffectAcpSchema.SessionUpdate =>
   (update.sessionUpdate === "subagent_update" || update.sessionUpdate === "session_message"
-    ? { sessionUpdate: "_aide_unknown", originalSessionUpdate: update.sessionUpdate, raw: update }
+    ? { sessionUpdate: "_platy_unknown", originalSessionUpdate: update.sessionUpdate, raw: update }
     : update) as unknown as EffectAcpSchema.SessionUpdate;
 
 const u = {
@@ -289,7 +289,8 @@ const openRegistryHarness = Effect.fn("openRegistryHarness")(function* (
   options: OpenRegistryHarnessOptions = {},
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
-  const cwd = options.cwd ?? (yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-acp-reg-" }));
+  const cwd =
+    options.cwd ?? (yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-acp-reg-" }));
   const instanceId = options.instanceId ?? ProviderInstanceId.make("acp-registry-test");
   const threadId = options.threadId ?? ThreadId.make("thread-acp-registry-test");
   const settings = yield* decodeRegistrySettings(
@@ -1121,24 +1122,24 @@ describe("AcpRegistryAdapter", () => {
       const http = (authorization: string, exposure: string) => [
         {
           type: "http",
-          name: "aide",
+          name: "platy",
           url: endpoint,
           headers: [
             { name: "Authorization", value: authorization },
-            { name: "aide-tool-exposure", value: exposure },
+            { name: "platy-tool-exposure", value: exposure },
           ],
         },
       ];
       const stdio = (authorization: string, proxy: boolean) => [
         {
-          name: "aide",
+          name: "platy",
           command: selfInvocation.command,
           args: [...selfInvocationArgs(selfInvocation, ["acp-mcp-bridge"])],
           env: [
             { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-            { name: "AIDE_ACP_MCP_ENDPOINT", value: endpoint },
-            { name: "AIDE_ACP_MCP_AUTHORIZATION", value: authorization },
-            ...(proxy ? [{ name: "AIDE_ACP_MCP_TOOL_EXPOSURE", value: "deferred-proxy" }] : []),
+            { name: "PLATY_ACP_MCP_ENDPOINT", value: endpoint },
+            { name: "PLATY_ACP_MCP_AUTHORIZATION", value: authorization },
+            ...(proxy ? [{ name: "PLATY_ACP_MCP_TOOL_EXPOSURE", value: "deferred-proxy" }] : []),
           ],
         },
       ];
@@ -1146,7 +1147,7 @@ describe("AcpRegistryAdapter", () => {
       const copilot = yield* inspectTransport({ agentId: "github-copilot-cli" });
       assert.deepEqual(copilot.initial.httpMcpServers, http("Bearer opened-token", "deferred"));
       assert.deepEqual(copilot.initial.acpMcpServers, [
-        { type: "acp", name: "aide", serverId: "aide" },
+        { type: "acp", name: "platy", serverId: "platy" },
       ]);
       assert.deepEqual(copilot.initial.mcpServers, stdio("Bearer opened-token", false));
       assert.deepEqual(
@@ -1155,12 +1156,12 @@ describe("AcpRegistryAdapter", () => {
       );
       assert.deepEqual(copilot.loadActivation?.mcpServers, stdio("Bearer rotated-token", false));
       assert.equal(
-        copilot.initial.processEnvironment?.AIDE_THREAD_ID,
+        copilot.initial.processEnvironment?.PLATY_THREAD_ID,
         "thread-acp-registry-mcp-transport",
       );
-      assert.equal(copilot.initial.processEnvironment?.AIDE_ACP_MCP_ENDPOINT, endpoint);
+      assert.equal(copilot.initial.processEnvironment?.PLATY_ACP_MCP_ENDPOINT, endpoint);
       assert.equal(
-        copilot.initial.processEnvironment?.AIDE_ACP_MCP_AUTHORIZATION,
+        copilot.initial.processEnvironment?.PLATY_ACP_MCP_AUTHORIZATION,
         "Bearer opened-token",
       );
 
@@ -1198,11 +1199,11 @@ describe("AcpRegistryAdapter", () => {
             type: "text",
             text:
               n === 1
-                ? aideAcpPromptWithInstructions({
+                ? platyAcpPromptWithInstructions({
                     prompt: "test prompt",
                     state: {
                       interactionMode: "default",
-                      hasAideMcp: false,
+                      hasPlatyMcp: false,
                       hasDeviceTools: false,
                       hasBrowserTools: false,
                     },
@@ -1477,8 +1478,8 @@ describe("AcpRegistryAdapter", () => {
           }),
         },
       });
-      const planMode = "aide interaction mode: Plan";
-      const defaultMode = "aide interaction mode: Default";
+      const planMode = "platy interaction mode: Plan";
+      const defaultMode = "platy interaction mode: Default";
       yield* reg.thread.turn("one");
       yield* reg.thread.turn("two", { runtimePolicy: { interactionMode: "plan" } });
       assert.include(prompts[0], defaultMode);
@@ -2059,18 +2060,48 @@ describe("AcpRegistryAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("approves Devin's plan without choosing a bypass option it lists first", () =>
+  const planBypass = {
+    optionId: "plan_bypass",
+    name: "Yes, implement plan and bypass permissions",
+    kind: "allow_once" as const,
+  };
+  const planAcceptEdits = {
+    optionId: "plan_accept_edits",
+    name: "Yes, implement plan and accept edits",
+    kind: "allow_once" as const,
+  };
+  it.effect.each([
+    {
+      label: "without choosing a bypass option it lists first",
+      runtimeMode: "auto-accept-edits" as const,
+      options: [planBypass, planAcceptEdits],
+      outcome: { outcome: "selected", optionId: "plan_accept_edits" },
+    },
+    {
+      label: "only when an option stays within Supervised",
+      runtimeMode: "approval-required" as const,
+      options: [planBypass, planAcceptEdits],
+      outcome: { outcome: "cancelled" },
+    },
+    {
+      label: "with a bypass option in Full access when it offers nothing else",
+      runtimeMode: "full-access" as const,
+      options: [planBypass],
+      outcome: { outcome: "selected", optionId: "plan_bypass" },
+    },
+  ])("approves an agent's plan $label", ({ runtimeMode, options, outcome }) =>
     Effect.gen(function* () {
       let recordedOutcome: unknown;
       const reg = yield* openRegistryHarness({
-        settings: "devin",
+        settings: { source: "local", commandPath: "/opt/agent/bin/agent" },
         continuationEnabled: false,
+        runtimeMode,
         runtime: {
           initializeResult: defaultAcpInitializeResult({
             protocolVersion: 1,
             agentCapabilities: {},
           }),
-          onPrompt: Effect.fn("devinPlan.onPrompt")(function* (_p, _o, ctrl) {
+          onPrompt: Effect.fn("planExit.onPrompt")(function* (_p, _o, ctrl) {
             yield* emit(
               ctrl,
               u.toolCall("exit-plan", {
@@ -2083,16 +2114,7 @@ describe("AcpRegistryAdapter", () => {
               sessionId: ROOT,
               toolCall: { toolCallId: "exit-plan" },
               options: [
-                {
-                  optionId: "plan_bypass",
-                  name: "Yes, implement plan and bypass permissions",
-                  kind: "allow_once",
-                },
-                {
-                  optionId: "plan_accept_edits",
-                  name: "Yes, implement plan and accept edits",
-                  kind: "allow_once",
-                },
+                ...options,
                 { optionId: "reject_once", name: "No, plan needs changes", kind: "reject_once" },
               ],
             });
@@ -2102,11 +2124,162 @@ describe("AcpRegistryAdapter", () => {
         },
       });
       const turn = yield* reg.thread.startTurn("test prompt");
-      const req = yield* turn.awaitRequest();
-      yield* turn.respond({ requestId: req.id, decision: "accept" });
+      if (runtimeMode !== "full-access") {
+        const req = yield* turn.awaitRequest();
+        yield* turn.respond({ requestId: req.id, decision: "accept" });
+      }
       assert.equal((yield* turn.awaitTerminal()).status, "completed");
-      assert.deepEqual(recordedOutcome, { outcome: "selected", optionId: "plan_accept_edits" });
+      assert.deepEqual(recordedOutcome, outcome);
+      assert.deepEqual(
+        reg.harness
+          .turnItems(turn)
+          .flatMap((item) => (item.type === "system_notice" ? [item.title] : [])),
+        outcome.outcome === "cancelled" ? ["Approval not sent"] : [],
+      );
     }).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect(
+    "answers a background request that offers only broader access without waiting for a turn",
+    () =>
+      Effect.gen(function* () {
+        const reg = yield* openRegistryHarness({
+          runtimeMode: "auto",
+          runtime: { onPrompt: emitPrompt(...claudeAccept(1), ...claudeChild(), u.idle()) },
+        });
+        yield* reg.thread.turn("test prompt");
+        const reply = yield* reg
+          .controller()
+          .requestPermission({
+            sessionId: "child-1",
+            toolCall: { toolCallId: "exit-plan", title: "Exit plan mode", kind: "switch_mode" },
+            options: [
+              {
+                optionId: "restore_previous",
+                name: "Yes, restore previous mode",
+                kind: "allow_once",
+              },
+              { optionId: "reject", name: "No", kind: "reject_once" },
+            ],
+          })
+          .pipe(Effect.forkScoped);
+        const first = yield* Effect.raceFirst(
+          Queue.take(reg.offered).pipe(Effect.as("waited for a turn")),
+          Fiber.join(reply),
+        );
+        assert.deepEqual(first, { outcome: { outcome: "cancelled" } });
+        assert.lengthOf(reg.offers, 0);
+      }).pipe(Effect.provide(layerTest)),
+  );
+
+  // Options, order and resulting modes are Qwen Code 0.34.0's: `toPermissionOptions` in
+  // packages/cli/src/acp-integration/session/permissionUtils.ts and `onConfirm` in
+  // packages/core/src/tools/exitPlanMode.ts, for a session that was in `yolo` before planning.
+  it.effect.each([
+    {
+      runtimeMode: "approval-required" as const,
+      decision: "accept" as const,
+      optionId: "proceed_once",
+      mode: "default",
+    },
+    {
+      runtimeMode: "auto-accept-edits" as const,
+      decision: "accept" as const,
+      optionId: "proceed_once",
+      mode: "default",
+    },
+    {
+      runtimeMode: "approval-required" as const,
+      decision: "acceptForSession" as const,
+      optionId: "proceed_always",
+      mode: "auto-edit",
+    },
+    {
+      runtimeMode: "approval-required" as const,
+      maxRuntimeMode: "approval-required" as const,
+      decision: "acceptForSession" as const,
+      optionId: "proceed_once",
+      mode: "default",
+    },
+    {
+      runtimeMode: "full-access" as const,
+      decision: "auto-approved" as const,
+      optionId: "restore_previous",
+      mode: "yolo",
+    },
+  ])(
+    "answers Qwen's plan exit with $optionId ($decision, $runtimeMode, maximum $maxRuntimeMode)",
+    ({ runtimeMode, maxRuntimeMode, decision, optionId, mode }) =>
+      Effect.gen(function* () {
+        let recordedOutcome: unknown;
+        let agentMode = "yolo";
+        const modeAfterPlan = new Map<unknown, string>([
+          ["restore_previous", "yolo"],
+          ["proceed_always", "auto-edit"],
+          ["proceed_once", "default"],
+        ]);
+        const reg = yield* openRegistryHarness({
+          settings: { source: "local", commandPath: "/opt/qwen/bin/qwen" },
+          continuationEnabled: false,
+          runtimeMode,
+          runtime: {
+            initializeResult: defaultAcpInitializeResult({
+              protocolVersion: 1,
+              agentCapabilities: {},
+            }),
+            onPrompt: Effect.fn("qwenPlanExit.onPrompt")(function* (_p, _o, ctrl) {
+              yield* emit(
+                ctrl,
+                { sessionUpdate: "current_mode_update", currentModeId: "plan" },
+                u.toolCall("exit-plan", {
+                  title: "Plan:",
+                  kind: "switch_mode",
+                  status: "pending",
+                }),
+              );
+              const reply = yield* ctrl.requestPermission({
+                sessionId: ROOT,
+                toolCall: { toolCallId: "exit-plan", kind: "switch_mode", status: "pending" },
+                options: [
+                  {
+                    optionId: "restore_previous",
+                    name: "Yes, restore previous mode (yolo)",
+                    kind: "allow_once",
+                  },
+                  {
+                    optionId: "proceed_always",
+                    name: "Yes, and auto-accept edits",
+                    kind: "allow_always",
+                  },
+                  {
+                    optionId: "proceed_once",
+                    name: "Yes, and manually approve edits",
+                    kind: "allow_once",
+                  },
+                  { optionId: "cancel", name: "No, keep planning (esc)", kind: "reject_once" },
+                ],
+              });
+              recordedOutcome = reply.outcome;
+              agentMode =
+                reply.outcome.outcome === "selected"
+                  ? (modeAfterPlan.get(reply.outcome.optionId) ?? "plan")
+                  : "plan";
+              yield* emit(ctrl, { sessionUpdate: "current_mode_update", currentModeId: agentMode });
+              return END_TURN;
+            }),
+          },
+        });
+        const turn = yield* reg.thread.startTurn("test prompt", {
+          runtimePolicy: { maxRuntimeMode },
+        });
+        if (decision !== "auto-approved") {
+          const req = yield* turn.awaitRequest();
+          yield* turn.respond({ requestId: req.id, decision });
+        }
+        assert.equal((yield* turn.awaitTerminal()).status, "completed");
+        assert.deepEqual(recordedOutcome, { outcome: "selected", optionId });
+        assert.equal(agentMode, mode);
+      }).pipe(Effect.provide(layerTest)),
   );
 
   it.effect.each(["error", "end_turn"] as const)(
@@ -2208,7 +2381,7 @@ describe("AcpRegistryAdapter", () => {
           [
             "grandchild",
             u.term("nested-terminal", {
-              command: "/usr/bin/node /srv/aide/bin.ts acp-mcp-call orchestrator_capabilities {}",
+              command: "/usr/bin/node /srv/platy/bin.ts acp-mcp-call orchestrator_capabilities {}",
             }),
           ],
           ["grandchild", u.termChunk("nested-terminal", "{}\n")],
@@ -2271,7 +2444,7 @@ describe("AcpRegistryAdapter", () => {
                 i.type === "dynamic_tool" &&
                 i.nativeItemRef?.nativeId === "agent-1:session:grandchild:tool:terminal-tool" &&
                 i.threadId === resumedRow?.childThreadId &&
-                i.toolName === "aide-code.orchestrator_capabilities",
+                i.toolName === "platy.orchestrator_capabilities",
             ),
         );
         assert.isTrue(yield* reg.harness.session.hasPendingBackgroundWork!);
@@ -2754,7 +2927,7 @@ describe("AcpRegistryAdapter", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-reg-elicit-" });
+        const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-reg-elicit-" });
         const expectedResult =
           typeof fixture.expected === "function" ? fixture.expected(dir, path) : fixture.expected;
         let preparedAnswers = fixture.answers;

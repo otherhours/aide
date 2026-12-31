@@ -1,9 +1,9 @@
-import { graphemePrefixByCodePoints } from "@aide/shared/graphemes";
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { ScreenReaderAnnouncements } from "@aide/contracts/settings";
+import { graphemePrefixByCodePoints } from "@platy/shared/graphemes";
+import type { RunId } from "@platy/contracts/baseSchemas";
+import type { ScreenReaderAnnouncements } from "@platy/contracts/settings";
 import * as DateTime from "effect/DateTime";
-import { workEntryFileAction } from "@aide/client-runtime/work-log/presentation";
-import { searchToolLabelParts } from "@aide/shared/toolActivity";
+import { workEntryFileAction } from "@platy/client-runtime/work-log/presentation";
+import { searchToolLabelParts } from "@platy/shared/toolActivity";
 import { type M, mSource, msg } from "gt-react";
 
 import type { TimelineEntry, WorkLogEntry } from "../../session-logic";
@@ -197,7 +197,7 @@ export interface TurnDetailMemory {
 }
 
 /** The heading every agent message has in the timeline. */
-const MESSAGE_AUTHOR = "aide";
+const MESSAGE_AUTHOR = "platy";
 
 /**
  * Decides which of the turn's messages and steps a screen reader hears next.

@@ -3,14 +3,14 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 import * as NodeProcess from "node:process";
 
-const RECOVERY_DIRECTORY_NAME = "aide-backend-recovery";
+const RECOVERY_DIRECTORY_NAME = "platy-backend-recovery";
 
 export function ownsPrivateFile(info: { readonly uid: number; readonly mode: number }): boolean {
   return info.uid === NodeProcess.getuid?.() && (info.mode & 0o077) === 0;
 }
 
 export function recoveryDirectory(appDataDirectory: string) {
-  // Keep records on the system volume even if the aide home or app lives on removable storage.
+  // Keep records on the system volume even if the platy home or app lives on removable storage.
   const directoryPath = NodePath.join(appDataDirectory, RECOVERY_DIRECTORY_NAME);
 
   const verify = async () => {

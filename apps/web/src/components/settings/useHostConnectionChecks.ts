@@ -1,8 +1,8 @@
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { SshDeviceHostConfig } from "@aide/contracts/device";
+import { AuthSettingsWriteScope } from "@platy/contracts/auth";
+import type { SshDeviceHostConfig } from "@platy/contracts/device";
 import { readEnvironmentScope } from "../../state/session";
 import { useRef, useState } from "react";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
 import { deviceEnvironment } from "../../state/device";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {

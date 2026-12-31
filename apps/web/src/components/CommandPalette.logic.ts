@@ -1,5 +1,5 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
-import { resolveThreadActivityTimestamp } from "@aide/client-runtime/state/thread-sort";
+import { errorDisplayMessage } from "@platy/client-runtime/errors";
+import { resolveThreadActivityTimestamp } from "@platy/client-runtime/state/thread-sort";
 import {
   foldSearchQuery,
   isMessagePhraseMatch,
@@ -13,12 +13,12 @@ import {
   type SearchMatchHint,
   type SearchRange,
   type ThreadSearchSubject,
-} from "@aide/shared/paletteSearch";
+} from "@platy/shared/paletteSearch";
 import {
   filterSearchableThreads,
   insertLead,
   threadSearchSubject,
-} from "@aide/client-runtime/state/thread-search";
+} from "@platy/client-runtime/state/thread-search";
 import type { CommandPaletteLinkedThreads } from "../commandPaletteBus";
 import type { DraftId } from "../composerDraftStore";
 import type { ShortcutMatchContext } from "../keybindings";
@@ -28,23 +28,23 @@ import {
   buildAddProjectRemoteSourceReadiness,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@aide/client-runtime/operations/projects";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef, EnvironmentMachineKind } from "@aide/contracts/environment";
-import type { FilesystemBrowseEntry } from "@aide/contracts/filesystem";
+} from "@platy/client-runtime/operations/projects";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef, EnvironmentMachineKind } from "@platy/contracts/environment";
+import type { FilesystemBrowseEntry } from "@platy/contracts/filesystem";
 import {
   type KeybindingCommand,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@aide/contracts/keybindings";
+} from "@platy/contracts/keybindings";
 import type {
   SourceControlDiscoveryResult,
   SourceControlRepositoryInfo,
-} from "@aide/contracts/sourceControl";
-import { filterFilesystemBrowseEntries } from "@aide/client-runtime/state/filesystem";
+} from "@platy/contracts/sourceControl";
+import { filterFilesystemBrowseEntries } from "@platy/client-runtime/state/filesystem";
 import { type ReactNode } from "react";
 import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
-import { formatRelativeTimeLabel } from "@aide/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@platy/client-runtime/relative-time";
 import type { Project, SidebarThreadSummary, Thread } from "../types";
 
 export const RECENT_THREAD_LIMIT = 12;
@@ -784,7 +784,7 @@ export function filterCommandPaletteGroups(
   ];
 }
 
-/** Every option inside a submenu as one row, e.g. "New thread in aide" or "Change theme: Dracula". */
+/** Every option inside a submenu as one row, e.g. "New thread in platy" or "Change theme: Dracula". */
 export function buildNestedSearchItems(
   items: ReadonlyArray<CommandPaletteActionItem | CommandPaletteSubmenuItem>,
   query: string,

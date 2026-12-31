@@ -14,7 +14,7 @@ import {
   MIN_APPEARANCE_CONTRAST,
   MIN_GLASS_OPACITY,
   MIN_PANEL_ANIMATION_DURATION_MS,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import {
   resolveSidebarStageBackdropVariant,
   type SidebarStageBackdropVariant,
@@ -366,6 +366,32 @@ export function AppearanceSettingsPanel() {
           }
         />
         <ThreadDetailsItemsRow />
+        <SettingsRow
+          {...searchableSetting("thread-details-open-by-default")}
+          description={gt`Show the thread details card in threads where you haven't toggled it. The header button still toggles it in any thread.`}
+          resetAction={
+            settings.threadDetailsOpenByDefault !==
+            DEFAULT_UNIFIED_SETTINGS.threadDetailsOpenByDefault ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset show thread details to default`}
+                onClick={() =>
+                  updateSettings({
+                    threadDetailsOpenByDefault: DEFAULT_UNIFIED_SETTINGS.threadDetailsOpenByDefault,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.threadDetailsOpenByDefault}
+              onCheckedChange={(checked) =>
+                updateSettings({ threadDetailsOpenByDefault: Boolean(checked) })
+              }
+              aria-label={gt`Show thread details by default`}
+            />
+          }
+        />
         <SidebarRowLayoutRow />
         <SettingsRow
           {...searchableSetting("effort-display")}
@@ -422,6 +448,31 @@ export function AppearanceSettingsPanel() {
                 updateSettings({ mathRenderingEnabled: Boolean(checked) })
               }
               aria-label={gt`Render math`}
+            />
+          }
+        />
+        <SettingsRow
+          {...searchableSetting("selection-actions")}
+          description={gt`Show Cite, Ask in side chat, and Read from here when you select text in an agent's reply. When off, they stay hidden: the Cite shortcut still works, and Tab shows them for a selection in a reply.`}
+          resetAction={
+            settings.citeSelectionEnabled !== DEFAULT_UNIFIED_SETTINGS.citeSelectionEnabled ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset selection actions to default`}
+                onClick={() =>
+                  updateSettings({
+                    citeSelectionEnabled: DEFAULT_UNIFIED_SETTINGS.citeSelectionEnabled,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.citeSelectionEnabled}
+              onCheckedChange={(checked) =>
+                updateSettings({ citeSelectionEnabled: Boolean(checked) })
+              }
+              aria-label={gt`Selection actions`}
             />
           }
         />

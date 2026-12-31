@@ -3,15 +3,15 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 test(
   "A review comment preserves line numbers across diff hunks",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     const contents = Array.from({ length: 28 }, (_, index) => `Line ${index + 1}\n`).join("");
-    const project = await aide.project("demo", { "notes.txt": contents });
-    const thread = await aide.thread({ project, title: "Review notes", messages: ["Start"] });
+    const project = await platy.project("demo", { "notes.txt": contents });
+    const thread = await platy.thread({ project, title: "Review notes", messages: ["Start"] });
     await runPromise(
       Effect.flatMap(FileSystem.FileSystem, (fs) =>
         fs.writeFileString(
@@ -21,7 +21,7 @@ test(
       ),
     );
 
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", "Toggle right panel").tap();
     await screen.getByText("Diff", { exact: true }).tap();
     await screen.getByRole("button", "Expand notes.txt").tap();

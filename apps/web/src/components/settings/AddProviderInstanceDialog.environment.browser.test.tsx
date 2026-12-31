@@ -1,6 +1,6 @@
-import type { AcpRegistrySearchAgent } from "@aide/contracts/acpRegistry";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { AcpRegistrySearchAgent } from "@platy/contracts/acpRegistry";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import { userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -10,6 +10,7 @@ const actions = vi.hoisted(() => ({
   toast: vi.fn(),
   onOpenChange: vi.fn(),
   canManageProviders: true,
+  allowAcp: false,
 }));
 const settingsHooks = vi.hoisted(() => ({
   read: vi.fn(() => ({ providerInstances: {} })),
@@ -30,7 +31,7 @@ const preparedAgent = vi.hoisted((): AcpRegistrySearchAgent => ({
   integrity: "sha256",
 }));
 
-vi.mock(import("@aide/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@platy/client-runtime/state/runtime"), async (original) => ({
   ...(await original()),
   squashAtomCommandFailure: () => new Error("The settings update failed."),
 }));
@@ -46,6 +47,14 @@ vi.mock(import("../../state/session"), async (original) => {
     ...(await original()),
     useEnvironmentScope: hasScope as never,
     readEnvironmentScope: hasScope as never,
+  };
+});
+vi.mock(import("../../lib/personalAllowlist"), async (original) => {
+  const actual = await original();
+  return {
+    ...actual,
+    isPersonalDriverAllowed: (driver: string) =>
+      (driver === "acpRegistry" && actions.allowAcp) || actual.isPersonalDriverAllowed(driver),
   };
 });
 vi.mock(import("../ui/toast"), async (original) => {
@@ -135,6 +144,7 @@ const signInStep = () => document.querySelector('[aria-label="Sign-in step"]');
 
 function setup() {
   actions.canManageProviders = true;
+  actions.allowAcp = false;
   actions.toast.mockReset();
   actions.onOpenChange.mockReset();
   settingsHooks.read.mockReset().mockReturnValue({ providerInstances: {} });
@@ -205,6 +215,7 @@ describe("AddProviderInstanceDialog environment routing", () => {
 
   it("awaits an atomic create before closing and retains prepared ACP metadata", async () => {
     setup();
+    actions.allowAcp = true;
     const mutation = deferred<{ readonly _tag: "Success"; readonly value: unknown }>();
     settingsHooks.mutate.mockReturnValueOnce(mutation.promise);
     await using _screen = await render(dialog());
@@ -238,6 +249,7 @@ describe("AddProviderInstanceDialog environment routing", () => {
 
   it("creates a local command in the selected environment without a sign-in step", async () => {
     setup();
+    actions.allowAcp = true;
     await using _screen = await render(dialog());
     await click("Use local command");
     await type("#add-provider-label", "Deepseek Harness");

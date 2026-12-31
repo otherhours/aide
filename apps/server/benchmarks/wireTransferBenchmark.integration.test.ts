@@ -4,7 +4,7 @@ import * as NodeHttpPlatform from "@effect/platform-node/NodeHttpPlatform";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { AuthOrchestrationReadScope } from "@aide/contracts/auth";
+import { AuthOrchestrationReadScope } from "@platy/contracts/auth";
 import {
   AuthSessionId,
   CheckpointId,
@@ -21,12 +21,12 @@ import {
   ThreadId,
   TurnItemId,
   type IsoDateTime,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_HEADER,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@aide/contracts/environment";
+} from "@platy/contracts/environment";
 import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
@@ -34,13 +34,13 @@ import {
   type EnvironmentOrchestrationShellSnapshotQuery,
   type EnvironmentOrchestrationThreadBoundedSnapshotQuery,
   type EnvironmentOrchestrationThreadHistoryQuery,
-} from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/environmentHttp";
 import type {
   VcsStatusLocalResult,
   VcsStatusRemoteResult,
   VcsStatusStreamEvent,
-} from "@aide/contracts/git";
-import type { ModelCapabilities } from "@aide/contracts/model";
+} from "@platy/contracts/git";
+import type { ModelCapabilities } from "@platy/contracts/model";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2ShellHttpSnapshot,
@@ -52,32 +52,29 @@ import {
   type OrchestrationV2SubscribeShellInput,
   type OrchestrationV2SubscribeThreadInput,
   type OrchestrationV2ThreadStreamItem,
-} from "@aide/contracts/orchestrationV2";
-import type { ProjectEntry } from "@aide/contracts/project";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { PullRequestDiffResult, type PullRequestDiffInput } from "@aide/contracts/pullRequest";
+} from "@platy/contracts/orchestrationV2";
+import type { ProjectEntry } from "@platy/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { PullRequestDiffResult, type PullRequestDiffInput } from "@platy/contracts/pullRequest";
 import type {
   ResourceMonitorProcessSample,
   ResourceMonitorSnapshotEvent,
-} from "@aide/contracts/resourceTelemetry";
-import type { ReviewDiffPreviewResult } from "@aide/contracts/review";
-import { WS_METHODS, type WsSubscribeServerConfigRpc } from "@aide/contracts/rpc";
+} from "@platy/contracts/resourceTelemetry";
+import type { ReviewDiffPreviewResult } from "@platy/contracts/review";
+import { WS_METHODS, type WsSubscribeServerConfigRpc } from "@platy/contracts/rpc";
 import {
   expandCompactServerConfig,
   serverConfigSnapshotDigest,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent,
   type ServerProvider,
-} from "@aide/contracts/server";
-import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@aide/contracts/settings";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import type { TerminalAttachStreamEvent } from "@aide/contracts/terminal";
-import {
-  KEYBINDINGS_DEFAULTS_DIGEST,
-  mergeWithDefaultKeybindings,
-} from "@aide/shared/keybindings";
-import * as PtyAdapter from "@aide/shared/PtyAdapter";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+} from "@platy/contracts/server";
+import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@platy/contracts/settings";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import type { TerminalAttachStreamEvent } from "@platy/contracts/terminal";
+import { KEYBINDINGS_DEFAULTS_DIGEST, mergeWithDefaultKeybindings } from "@platy/shared/keybindings";
+import * as PtyAdapter from "@platy/shared/PtyAdapter";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
@@ -247,7 +244,7 @@ const FOLDED_THREAD_ID = ThreadId.make("bench-folded-thread");
 const RUNNING_THREAD_ID = ThreadId.make("bench-running-thread");
 const STREAM_THREAD_ID = ThreadId.make("bench-stream-thread");
 const TERMINAL_THREAD_ID = ThreadId.make("bench-terminal-thread");
-const BENCH_WORKSPACE_ROOT = "/workspace/aide-bench";
+const BENCH_WORKSPACE_ROOT = "/workspace/platy-bench";
 const FIXED_ISO: IsoDateTime = "2026-06-01T12:00:00.000Z";
 const FIXED_TIME = DateTime.makeUnsafe("2026-06-01T12:00:00.000Z");
 const REFRESHED_ISO_A: IsoDateTime = "2026-06-01T12:01:00.000Z";
@@ -745,7 +742,7 @@ const VCS_REMOTE_STATUS: VcsStatusRemoteResult = {
   pr: {
     number: 48500,
     title: "perf(wire): benchmark bidirectional RX+TX transfer across real handlers",
-    url: "https://github.com/otherhours/aide/pull/48500",
+    url: "https://github.com/otherhours/platy/pull/48500",
     baseRef: "main",
     headRef: "feat/wire-transfer-benchmarks",
     state: "open",
@@ -905,7 +902,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: `aide-wire-bench-${mode}-` });
+      const tempDir = yield* fs.makeTempDirectoryScoped({ prefix: `platy-wire-bench-${mode}-` });
       const terminalCwd = path.join(tempDir, "workspace");
       const terminalLogsDir = path.join(tempDir, "terminal-logs");
       yield* fs.makeDirectory(terminalCwd, { recursive: true });
@@ -1059,7 +1056,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         payload: {
           environment: lifecycleEnvironment,
           cwd: BENCH_WORKSPACE_ROOT,
-          projectName: "aide",
+          projectName: "platy",
           bootstrapStatus: "complete",
           bootstrapProjectId: BENCH_PROJECT_ID,
           bootstrapThreadId: STREAM_THREAD_ID,
@@ -2299,7 +2296,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
       // Real PullRequestHttp.layer POST /api/pull-requests/diff.
       const prDiffPayload: PullRequestDiffInput = {
         projectId: BENCH_PROJECT_ID,
-        repository: "otherhours/aide",
+        repository: "otherhours/platy",
         number: 48500,
       };
       const prDiffHttp = yield* measureHttpPost({
@@ -2402,8 +2399,8 @@ it.live("enforces bidirectional RX+TX wire transfer benchmarks across real serve
 
     const fs = yield* FileSystem.FileSystem;
     const outputPaths = yield* Config.all({
-      report: Config.String("AIDE_WIRE_BENCHMARK_REPORT_PATH").pipe(Config.withDefault("")),
-      result: Config.String("AIDE_WIRE_BENCHMARK_RESULT_PATH").pipe(Config.withDefault("")),
+      report: Config.String("PLATY_WIRE_BENCHMARK_REPORT_PATH").pipe(Config.withDefault("")),
+      result: Config.String("PLATY_WIRE_BENCHMARK_RESULT_PATH").pipe(Config.withDefault("")),
     });
     if (outputPaths.report !== "") {
       yield* fs.writeFileString(outputPaths.report, markdown);

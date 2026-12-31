@@ -1,5 +1,5 @@
 /**
- * aide's real `aide_background_wait` handler and ThreadManagementService over a Claude session.
+ * platy's real `platy_background_wait` handler and ThreadManagementService over a Claude session.
  * Only the adapter is the eval's: like Claude's, it matches task IDs against the session's
  * running background work, which the case lists in `world.backgroundTasks`.
  */
@@ -8,20 +8,20 @@ import {
   ProviderSessionId,
   ProviderThreadId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as References from "effect/References";
 import * as McpSchema from "effect/ai/McpSchema";
-// oxlint-disable-next-line aide/no-raw-mcp-registration -- the eval calls the tool McpHttpServer registered and registers none.
+// oxlint-disable-next-line platy/no-raw-mcp-registration -- the eval calls the tool McpHttpServer registered and registers none.
 import * as McpServer from "effect/ai/McpServer";
 
 import * as McpHttpServer from "../../apps/server/src/mcp/McpHttpServer.ts";
@@ -50,8 +50,8 @@ const providerInstanceId = ProviderInstanceId.make("claudeAgent");
 const driver = ProviderDriverKind.make("claudeAgent");
 
 /**
- * Calls aide's `aide_background_wait` with `running` as the session's running background task IDs. The
- * session is too busy to answer the first `stalled` calls, so aide's own timeout fails them.
+ * Calls platy's `platy_background_wait` with `running` as the session's running background task IDs. The
+ * session is too busy to answer the first `stalled` calls, so platy's own timeout fails them.
  */
 export const makeBackgroundWait = Effect.fn("evaluateMcpToolUse.makeBackgroundWait")(function* (
   running: ReadonlyArray<string>,
@@ -129,8 +129,8 @@ export const makeBackgroundWait = Effect.fn("evaluateMcpToolUse.makeBackgroundWa
   type Entry = Parameters<McpServer.McpServer["Service"]["addTool"]>[0];
   // The registry keeps each tool's handler; its public type lists only definitions.
   const tools = Context.get(context, McpServer.McpServer).tools as ReadonlyArray<Entry>;
-  const entry = tools.find((tool) => tool.tool.name === "aide_background_wait");
-  if (entry === undefined) return yield* Effect.die(new Error("aide has no aide_background_wait."));
+  const entry = tools.find((tool) => tool.tool.name === "platy_background_wait");
+  if (entry === undefined) return yield* Effect.die(new Error("platy has no platy_background_wait."));
   const scope: McpInvocationContext.McpThreadInvocationScope = {
     environmentId: EnvironmentId.make("00000000-0000-4000-8000-0000000000e0"),
     requestNamespace: "mcp-tool-use-eval",
@@ -164,7 +164,7 @@ export const makeBackgroundWait = Effect.fn("evaluateMcpToolUse.makeBackgroundWa
       .flatMap((part) => (part.type === "text" ? [part.text] : []))
       .join("\n");
     if (text === "Tool execution failed due to an internal server error.") {
-      return yield* Effect.die(new Error("aide_background_wait hit a defect in aide or the eval."));
+      return yield* Effect.die(new Error("platy_background_wait hit a defect in platy or the eval."));
     }
     return { text, isError: result.isError === true };
   });

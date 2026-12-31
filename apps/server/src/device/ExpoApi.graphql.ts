@@ -64,8 +64,8 @@ export const ActorOther = Schema.Struct({
 })
 export interface ActorOther extends Schema.Struct.Type<typeof ActorOther.fields> {}
 
-/** `query AideExpoViewer` */
-export const AideExpoViewer = GraphQL.query("AideExpoViewer", {
+/** `query PlatyExpoViewer` */
+export const PlatyExpoViewer = GraphQL.query("PlatyExpoViewer", {
   document: {
     variables: [],
     selections: [
@@ -86,9 +86,9 @@ export const AideExpoViewer = GraphQL.query("AideExpoViewer", {
     ]))
   })
 })
-export declare namespace AideExpoViewer {
-  export type Variables = typeof AideExpoViewer.variables.Type
-  export type Result = typeof AideExpoViewer.result.Type
+export declare namespace PlatyExpoViewer {
+  export type Variables = typeof PlatyExpoViewer.variables.Type
+  export type Result = typeof PlatyExpoViewer.result.Type
 }
 
 export const CreateDeviceRunSessionDeviceRunSession = Schema.Struct({
@@ -96,14 +96,14 @@ export const CreateDeviceRunSessionDeviceRunSession = Schema.Struct({
 })
 export interface CreateDeviceRunSessionDeviceRunSession extends Schema.Struct.Type<typeof CreateDeviceRunSessionDeviceRunSession.fields> {}
 
-export const AideCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
+export const PlatyCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
   /** Create a device run session */
   createDeviceRunSession: CreateDeviceRunSessionDeviceRunSession
 })
-export interface AideCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof AideCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
+export interface PlatyCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof PlatyCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
 
-/** `mutation AideCreateEasSimulatorSession` */
-export const AideCreateEasSimulatorSession = GraphQL.mutation("AideCreateEasSimulatorSession", {
+/** `mutation PlatyCreateEasSimulatorSession` */
+export const PlatyCreateEasSimulatorSession = GraphQL.mutation("PlatyCreateEasSimulatorSession", {
   document: {
     variables: [
       { name: "input", body: "CreateDeviceRunSessionInput!" }
@@ -118,12 +118,12 @@ export const AideCreateEasSimulatorSession = GraphQL.mutation("AideCreateEasSimu
   },
   result: Schema.Struct({
     /** Mutations that create, stop, update, and delete device run sessions */
-    deviceRunSession: AideCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
+    deviceRunSession: PlatyCreateEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
   })
 })
-export declare namespace AideCreateEasSimulatorSession {
-  export type Variables = typeof AideCreateEasSimulatorSession.variables.Type
-  export type Result = typeof AideCreateEasSimulatorSession.result.Type
+export declare namespace PlatyCreateEasSimulatorSession {
+  export type Variables = typeof PlatyCreateEasSimulatorSession.variables.Type
+  export type Result = typeof PlatyCreateEasSimulatorSession.result.Type
 }
 
 export const AgentDeviceRunSessionRemoteConfig = Schema.Struct({
@@ -157,8 +157,8 @@ export const DeviceRunSessionQuery = Schema.Struct({
 })
 export interface DeviceRunSessionQuery extends Schema.Struct.Type<typeof DeviceRunSessionQuery.fields> {}
 
-/** `query AideEasSimulatorSession` */
-export const AideEasSimulatorSession = GraphQL.query("AideEasSimulatorSession", {
+/** `query PlatyEasSimulatorSession` */
+export const PlatyEasSimulatorSession = GraphQL.query("PlatyEasSimulatorSession", {
   document: {
     variables: [
       { name: "id", body: "ID!" }
@@ -175,9 +175,9 @@ export const AideEasSimulatorSession = GraphQL.query("AideEasSimulatorSession", 
     deviceRunSessions: DeviceRunSessionQuery
   })
 })
-export declare namespace AideEasSimulatorSession {
-  export type Variables = typeof AideEasSimulatorSession.variables.Type
-  export type Result = typeof AideEasSimulatorSession.result.Type
+export declare namespace PlatyEasSimulatorSession {
+  export type Variables = typeof PlatyEasSimulatorSession.variables.Type
+  export type Result = typeof PlatyEasSimulatorSession.result.Type
 }
 
 export const NodeDeviceRunSession = Schema.Struct({
@@ -213,8 +213,8 @@ export const AppQuery = Schema.Struct({
 })
 export interface AppQuery extends Schema.Struct.Type<typeof AppQuery.fields> {}
 
-/** `query AideActiveEasSimulatorSessions` */
-export const AideActiveEasSimulatorSessions = GraphQL.query("AideActiveEasSimulatorSessions", {
+/** `query PlatyActiveEasSimulatorSessions` */
+export const PlatyActiveEasSimulatorSessions = GraphQL.query("PlatyActiveEasSimulatorSessions", {
   document: {
     variables: [
       { name: "appId", body: "String!" },
@@ -233,9 +233,9 @@ export const AideActiveEasSimulatorSessions = GraphQL.query("AideActiveEasSimula
     app: AppQuery
   })
 })
-export declare namespace AideActiveEasSimulatorSessions {
-  export type Variables = typeof AideActiveEasSimulatorSessions.variables.Type
-  export type Result = typeof AideActiveEasSimulatorSessions.result.Type
+export declare namespace PlatyActiveEasSimulatorSessions {
+  export type Variables = typeof PlatyActiveEasSimulatorSessions.variables.Type
+  export type Result = typeof PlatyActiveEasSimulatorSessions.result.Type
 }
 
 export const EnsureDeviceRunSessionStoppedDeviceRunSession = Schema.Struct({
@@ -244,7 +244,7 @@ export const EnsureDeviceRunSessionStoppedDeviceRunSession = Schema.Struct({
 })
 export interface EnsureDeviceRunSessionStoppedDeviceRunSession extends Schema.Struct.Type<typeof EnsureDeviceRunSessionStoppedDeviceRunSession.fields> {}
 
-export const AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
+export const PlatyStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation = Schema.Struct({
   /**
    * Ensure a device run session is stopped. Idempotent: if the session has already
    * finished, the existing session is returned unchanged (an ERRORED session stays
@@ -252,10 +252,10 @@ export const AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
    */
   ensureDeviceRunSessionStopped: EnsureDeviceRunSessionStoppedDeviceRunSession
 })
-export interface AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
+export interface PlatyStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation extends Schema.Struct.Type<typeof PlatyStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation.fields> {}
 
-/** `mutation AideStopEasSimulatorSession` */
-export const AideStopEasSimulatorSession = GraphQL.mutation("AideStopEasSimulatorSession", {
+/** `mutation PlatyStopEasSimulatorSession` */
+export const PlatyStopEasSimulatorSession = GraphQL.mutation("PlatyStopEasSimulatorSession", {
   document: {
     variables: [
       { name: "id", body: "ID!" }
@@ -270,13 +270,13 @@ export const AideStopEasSimulatorSession = GraphQL.mutation("AideStopEasSimulato
   },
   result: Schema.Struct({
     /** Mutations that create, stop, update, and delete device run sessions */
-    deviceRunSession: AideStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
+    deviceRunSession: PlatyStopEasSimulatorSessionDeviceRunSessionDeviceRunSessionMutation
   })
 })
-export declare namespace AideStopEasSimulatorSession {
-  export type Variables = typeof AideStopEasSimulatorSession.variables.Type
-  export type Result = typeof AideStopEasSimulatorSession.result.Type
+export declare namespace PlatyStopEasSimulatorSession {
+  export type Variables = typeof PlatyStopEasSimulatorSession.variables.Type
+  export type Result = typeof PlatyStopEasSimulatorSession.result.Type
 }
 
 /** Every operation in ExpoApi.graphql. */
-export const ExpoApiGraphQLGroup = GraphQLGroup.make(AideExpoViewer, AideCreateEasSimulatorSession, AideEasSimulatorSession, AideActiveEasSimulatorSessions, AideStopEasSimulatorSession)
+export const ExpoApiGraphQLGroup = GraphQLGroup.make(PlatyExpoViewer, PlatyCreateEasSimulatorSession, PlatyEasSimulatorSession, PlatyActiveEasSimulatorSessions, PlatyStopEasSimulatorSession)

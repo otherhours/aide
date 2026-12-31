@@ -1,4 +1,4 @@
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -13,9 +13,9 @@ import * as Semaphore from "effect/Semaphore";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
 
-import type { DesktopSnapShotEvent } from "@aide/contracts/ipc";
-import type { DatabaseMigrationProgress } from "@aide/contracts/server";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+import type { DesktopSnapShotEvent } from "@platy/contracts/ipc";
+import type { DatabaseMigrationProgress } from "@platy/contracts/server";
+import { DEFAULT_CLIENT_SETTINGS } from "@platy/contracts/settings";
 
 import * as DesktopAssets from "../app/DesktopAssets.ts";
 import * as DesktopClerk from "../app/DesktopClerk.ts";
@@ -173,7 +173,7 @@ export class DesktopWindow extends Context.Service<
     readonly runMainContentsCommand: (command: MainWindowContentsCommand) => Effect.Effect<void>;
     readonly syncAppearance: Effect.Effect<void>;
   }
->()("@aide/desktop/window/DesktopWindow") {}
+>()("@platy/desktop/window/DesktopWindow") {}
 
 const { logInfo: logWindowInfo, logWarning: logWindowWarning } =
   makeComponentLogger("desktop-window");

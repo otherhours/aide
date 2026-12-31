@@ -1,12 +1,12 @@
-import type { ServerSettings } from "@aide/contracts/settings";
+import type { ServerSettings } from "@platy/contracts/settings";
 import {
   requireSettingsSecretLiteral,
   type SettingsSecretUnresolvedError,
-} from "@aide/contracts/settingsSecretValue";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { normalizeHost } from "@aide/source-control-core/server/pullRequestUtils";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@aide/source-control-core/shared/definition";
+} from "@platy/contracts/settingsSecretValue";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { normalizeHost } from "@platy/source-control-core/server/pullRequestUtils";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@platy/source-control-core/shared/definition";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -98,9 +98,9 @@ export class TanStackSourceCredentials extends Context.Service<
     ) => Effect.Effect<TanStackSourceCredential, TanStackSourceCredentialUnavailableError>;
     readonly invalidate: (credential: TanStackSourceCredential) => Effect.Effect<void>;
   }
->()("@aide/source-control-tanstack-source/server/TanStackSourceCredentials") {}
+>()("@platy/source-control-tanstack-source/server/TanStackSourceCredentials") {}
 
-/** `src` sends SRC_TOKEN only to SRC_HOST (default source.tanstack.com); so does aide. */
+/** `src` sends SRC_TOKEN only to SRC_HOST (default source.tanstack.com); so does platy. */
 export function environmentToken(
   host: string,
   env: Readonly<Record<string, string | undefined>>,

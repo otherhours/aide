@@ -1,14 +1,14 @@
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2Command,
-} from "@aide/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
+} from "@platy/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@platy/contracts/orchestratorMcp";
 import type {
   ThreadMetadataMcpAction,
   ThreadMetadataMcpUpdateInput,
   ThreadMetadataMcpUpdateResult,
-} from "@aide/contracts/threadMetadataMcp";
+} from "@platy/contracts/threadMetadataMcp";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -28,7 +28,7 @@ export class ThreadMetadataMcpService extends Context.Service<
       input: ThreadMetadataMcpUpdateInput,
     ) => Effect.Effect<ThreadMetadataMcpUpdateResult, OrchestratorMcpFailure>;
   }
->()("aide/mcp/ThreadMetadataMcpService") {}
+>()("platy/mcp/ThreadMetadataMcpService") {}
 
 function failure(code: OrchestratorMcpFailure["code"], message: string): OrchestratorMcpFailure {
   return new OrchestratorMcpFailure({ code, message });

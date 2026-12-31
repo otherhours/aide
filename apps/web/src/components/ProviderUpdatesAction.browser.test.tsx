@@ -1,8 +1,8 @@
 import { RegistryContext } from "@effect/atom-react";
-import { AuthProvidersManageScope, type AuthSessionState } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { AuthProvidersManageScope, type AuthSessionState } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -40,7 +40,7 @@ vi.mock(import("~/state/environments"), async () => {
       ),
   };
 });
-vi.mock(import("@aide/client-runtime/state/session"), async (original) => {
+vi.mock(import("@platy/client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -105,7 +105,7 @@ function session(
       policy: "remote-reachable",
       bootstrapMethods: ["one-time-token"],
       sessionMethods: ["bearer-access-token"],
-      sessionCookieName: "aide_session",
+      sessionCookieName: "platy_session",
     },
   });
 }

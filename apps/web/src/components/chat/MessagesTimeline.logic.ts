@@ -6,33 +6,30 @@ import {
   turnItemFoldReplyEntry,
   wakeFoldTargets,
   type TurnFoldReplyEntry,
-} from "@aide/client-runtime/turn-fold-replies";
+} from "@platy/client-runtime/turn-fold-replies";
 import {
   worktreeSetupAgentStarted,
   worktreeSetupSettledTurn,
-} from "@aide/client-runtime/worktree-setup";
-import { resolveUserMessagePresentation } from "@aide/client-runtime/user-message";
+} from "@platy/client-runtime/worktree-setup";
+import { resolveUserMessagePresentation } from "@platy/client-runtime/user-message";
 import {
   isLiveSubagentTurnItem,
   countLiveSubagentTurnItems,
   createSubagentWakeMatcher,
   isMonitorWake,
   waitingOnSubagentsLabel,
-} from "@aide/client-runtime/state/subagentRuntime";
+} from "@platy/client-runtime/state/subagentRuntime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
-import { claudeResumeCompactionAge } from "@aide/shared/claudeCompaction";
-import {
-  IDLE_COMPACTING_LABELS,
-  IDLE_COMPACTION_TITLES,
-} from "@aide/client-runtime/user-message";
-import type { CutOffRun } from "@aide/client-runtime/state/thread-history-merge";
-import type { HandoffTimelineRun } from "@aide/client-runtime/handoff";
+import { claudeResumeCompactionAge } from "@platy/shared/claudeCompaction";
+import { IDLE_COMPACTING_LABELS, IDLE_COMPACTION_TITLES } from "@platy/client-runtime/user-message";
+import type { CutOffRun } from "@platy/client-runtime/state/thread-history-merge";
+import type { HandoffTimelineRun } from "@platy/client-runtime/handoff";
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@aide/client-runtime/work-log/command-label";
+} from "@platy/client-runtime/work-log/command-label";
 import {
   commandlessCommandLabel,
   workEntryCommandDescription,
@@ -55,7 +52,7 @@ import {
   collapseWorkEntryWhitespace,
   workEntryHiddenByToolCallVisibility,
   workEntryIsFoldableTrailingActivity,
-} from "@aide/client-runtime/work-log/presentation";
+} from "@platy/client-runtime/work-log/presentation";
 import {
   deriveRevertTurnCountByUserMessageId,
   isStreamingMessageTextUpdate,
@@ -76,7 +73,7 @@ import {
   type ThreadId,
   type TurnItemId,
   RunId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   idleCompactionOf,
   isCompactionCommandMessage,
@@ -84,25 +81,25 @@ import {
   type OrchestrationV2IdleCompaction,
   type OrchestrationV2ThreadReference,
   type OrchestrationV2ProjectedTurnItem,
-} from "@aide/contracts/orchestrationV2";
-import type { WorktreeSetupSnapshot } from "@aide/contracts/worktreeSetup";
-import type { ThreadRunSummary } from "@aide/client-runtime/state/shell";
-import type { ThreadHistoryGapSeam } from "@aide/client-runtime/state/threads";
-import type { ToolCallVisibility } from "@aide/contracts/settings";
-import { resolveAideMcpToolDefinition } from "@aide/shared/aideMcpToolPresentation";
-import { compactDynamicToolOutput } from "@aide/shared/toolOutput";
-import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@aide/shared/htmlRender";
-import { mcpAppReferencesEqual, type McpAppReference } from "@aide/shared/mcpApp";
-import { formatWholeSecondsDuration } from "@aide/shared/orchestrationTimingCopy";
+} from "@platy/contracts/orchestrationV2";
+import type { WorktreeSetupSnapshot } from "@platy/contracts/worktreeSetup";
+import type { ThreadRunSummary } from "@platy/client-runtime/state/shell";
+import type { ThreadHistoryGapSeam } from "@platy/client-runtime/state/threads";
+import type { ToolCallVisibility } from "@platy/contracts/settings";
+import { resolvePlatyMcpToolDefinition } from "@platy/shared/platyMcpToolPresentation";
+import { compactDynamicToolOutput } from "@platy/shared/toolOutput";
+import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@platy/shared/htmlRender";
+import { mcpAppReferencesEqual, type McpAppReference } from "@platy/shared/mcpApp";
+import { formatWholeSecondsDuration } from "@platy/shared/orchestrationTimingCopy";
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 import type { MessageResolver } from "../../i18n/messages";
-import { collectToolFilePaths } from "@aide/shared/toolActivity";
+import { collectToolFilePaths } from "@platy/shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@aide/shared/toolActivityCopy";
-import { isHostPath } from "@aide/shared/path";
+} from "@platy/shared/toolActivityCopy";
+import { isHostPath } from "@platy/shared/path";
 
 export function timelineEntryRunId(entry: TimelineEntry): RunId | null {
   if (entry.kind === "message") {
@@ -700,7 +697,7 @@ type MessagesTimelineRowContent =
       label: string;
       tokenCounts: ReturnType<typeof contextCompactionTokenCounts>;
       active: boolean;
-      /** Replaces "Context compacted" when aide compacted without being asked. */
+      /** Replaces "Context compacted" when platy compacted without being asked. */
       title?: string;
       /** The compaction finished, so `title` names it. */
       compacted?: true;
@@ -1810,7 +1807,7 @@ function withoutSubagentDelegationRows(entries: ReadonlyArray<TimelineEntry>) {
       item?.type !== "dynamic_tool" ||
       item.runId === null ||
       (item.status !== "running" && item.status !== "completed") ||
-      resolveAideMcpToolDefinition(item.toolName)?.summaryAction !== "delegate"
+      resolvePlatyMcpToolDefinition(item.toolName)?.summaryAction !== "delegate"
     )
       return true;
     const output = compactDynamicToolOutput(item.output);

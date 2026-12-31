@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { normalizeSearchText } from "@aide/shared/searchRanking";
-import { normalizeThreadSearchQuery } from "@aide/shared/String";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { normalizeSearchText } from "@platy/shared/searchRanking";
+import { normalizeThreadSearchQuery } from "@platy/shared/String";
 
 import { threadTitleMatchesQuery } from "./state/threadSearch.ts";
 

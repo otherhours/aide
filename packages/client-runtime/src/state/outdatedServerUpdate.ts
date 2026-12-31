@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSelfUpdateInput } from "@aide/contracts/server";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerSelfUpdateInput } from "@platy/contracts/server";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -7,7 +7,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import type * as Atom from "effect/reactivity/Atom";
 import type * as Socket from "effect/socket/Socket";
 
-import { describeOutdatedHost, updateOutdatedHost } from "../connection/outdatedHostUpdate.ts";
+import { updateOutdatedHost } from "../connection/outdatedHostUpdate.ts";
 import type * as ConnectionResolver from "../connection/resolver.ts";
 import type * as EnvironmentRegistry from "../connection/registry.ts";
 import type * as RelayEnvironmentDiscovery from "../relay/discovery.ts";
@@ -19,19 +19,6 @@ export interface OutdatedServerUpdateTarget {
   readonly input: ServerSelfUpdateInput;
   /** From the host descriptor when known; an outdated host never delivers a server config. */
   readonly fromVersion?: string;
-}
-
-export function createOutdatedServerDescriptionCommand<E>(
-  runtime: Atom.AtomRuntime<
-    EnvironmentRegistry.EnvironmentRegistry | ConnectionResolver.ConnectionResolver,
-    E
-  >,
-) {
-  return createRuntimeCommand(runtime, {
-    label: "environment-data:server:describe-outdated-server",
-    execute: (environmentId: EnvironmentId) =>
-      describeOutdatedHost(environmentId).pipe(Effect.timeout("20 seconds")),
-  });
 }
 
 export function createOutdatedServerUpdateCommand<E>(

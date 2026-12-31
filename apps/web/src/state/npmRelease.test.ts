@@ -1,7 +1,7 @@
 import * as NodeAssert from "node:assert/strict";
 
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ServerConfig } from "@aide/contracts/server";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ServerConfig } from "@platy/contracts/server";
 import { expect, it } from "@effect/vitest";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

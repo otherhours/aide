@@ -3,19 +3,19 @@ import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import type { PreparedConnection } from "@aide/client-runtime/connection";
-import { EnvironmentId, type ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import type { PreparedConnection } from "@platy/client-runtime/connection";
+import { EnvironmentId, type ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import { composerTargetKey, useComposerDraftStore } from "../composerDraftStore";
-import { encodeSpeechWav } from "@aide/shared/speech";
+import { encodeSpeechWav } from "@platy/shared/speech";
 import { discardComposerDraft } from "../lib/discardComposerDraft";
-import { DEFAULT_CLIENT_SETTINGS, DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { DEFAULT_CLIENT_SETTINGS, DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
 import type {
   EnvironmentSpeechModel,
   SpeechCustomWords,
   SpeechPostProcessingOptions,
   SpeechTranscriptionOptions,
-} from "@aide/contracts/speech";
+} from "@platy/contracts/speech";
 
 import { act, render, stubGlobal } from "../../test/render";
 import { GlobalVoiceInputIndicator } from "../components/chat/GlobalVoiceInputIndicator";
@@ -147,8 +147,8 @@ vi.mock("./runEnvironmentSpeech", () => ({ runEnvironmentSpeech: Effect.runPromi
 vi.mock("../components/ui/toast", () => ({ toastManager: { add: vi.fn() } }));
 vi.mock("../hooks/showThreadUndoNotice", () => ({ showThreadUndoNotice: vi.fn() }));
 vi.mock("../lib/attachmentUploadQueue", () => ({ releaseDraftAttachments: vi.fn() }));
-vi.mock("@aide/client-runtime/voice-input", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@aide/client-runtime/voice-input")>()),
+vi.mock("@platy/client-runtime/voice-input", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@platy/client-runtime/voice-input")>()),
   getEnvironmentSpeechStatus: (prepared: PreparedConnection) =>
     Effect.sync(() => {
       mocks.statusRequests.push(prepared.environmentId);
@@ -256,7 +256,7 @@ const THREAD_ENV = "thread-env";
 function setup(options: { readonly destination?: string | null } = {}) {
   mocks.settings = {};
   setDestination(options.destination ?? null);
-  if (!options.destination) localStorage.removeItem("aide:voice-audio-grant:v1");
+  if (!options.destination) localStorage.removeItem("platy:voice-audio-grant:v1");
   chooseTranscriptCleanup(false);
   mocks.primaryEnvironmentId = "primary-env";
   mocks.connected = new Set(["primary-env", THREAD_ENV, "env-a", "env-b"]);
@@ -371,7 +371,7 @@ it.each([["nothing is configured", {}]])(
     expect(mocks.committed).not.toHaveBeenCalled();
     expect(mocks.voice.state.phase).toBe("idle");
     expect(mocks.voice.transcriptionEnvironmentId).toBeNull();
-    expect(localStorage.getItem("aide:voice-audio-grant:v1")).toBeNull();
+    expect(localStorage.getItem("platy:voice-audio-grant:v1")).toBeNull();
   },
 );
 
@@ -634,7 +634,7 @@ it("revokes across windows even before the storage event and survives stale pref
   document.body.append(other);
   try {
     const storage = other.contentWindow!.localStorage;
-    const key = "aide:voice-audio-grant:v1";
+    const key = "platy:voice-audio-grant:v1";
     const grant = JSON.parse(storage.getItem(key)!) as { id: string };
     const canSend = bindAudioGrant(grant.id);
     expect(canSend()).toBe(true);
@@ -663,7 +663,7 @@ it("revokes across windows even before the storage event and survives stale pref
 it("sends audio to OpenRouter only under a device grant naming the exact model", async () => {
   setup();
   mocks.cloudVoiceCapable.add("env-b");
-  const key = "aide:voice-audio-grant:v1";
+  const key = "platy:voice-audio-grant:v1";
   const destination = { kind: "cloud", environmentId: "env-b", provider: "openrouter" };
   window.localStorage.setItem(key, JSON.stringify({ id: "no-model", destination }));
   {
@@ -713,7 +713,7 @@ it("cleans text on a cloud-only draft environment only while cleanup is separate
 
 it("keeps a raw recording when the transcription connection changes", async () => {
   setup({ destination: "env-a" });
-  const key = "aide:voice-raw-audio:v1";
+  const key = "platy:voice-raw-audio:v1";
   localStorage.setItem(key, "true");
   try {
     await using screen = await render(<Probe acceptsAudio />);
@@ -759,7 +759,7 @@ it("does not re-render the recording editor for microphone levels", async () => 
 it("retries the saved dictation after switching to an audio model", async () => {
   setup({ destination: "env-a" });
   mocks.transcripts = [new Error("Offline"), "recovered"];
-  const key = "aide:voice-raw-audio:v1";
+  const key = "platy:voice-raw-audio:v1";
   localStorage.setItem(key, "true");
   try {
     await using screen = await render(<Probe />);
@@ -808,7 +808,7 @@ it.each(["off screen", "remounted during the read"])(
   "attaches a raw recording to its original draft (%s)",
   async (where) => {
     setup({ destination: "env-a" });
-    const key = "aide:voice-raw-audio:v1";
+    const key = "platy:voice-raw-audio:v1";
     localStorage.setItem(key, "true");
     try {
       const attachStored = vi.fn();
@@ -859,7 +859,7 @@ it.each(["off screen", "remounted during the read"])(
 
 it("does not restore a raw recording to a draft discarded during the read", async () => {
   setup({ destination: "env-a" });
-  const key = "aide:voice-raw-audio:v1";
+  const key = "platy:voice-raw-audio:v1";
   localStorage.setItem(key, "true");
   const store = useComposerDraftStore.getState();
   const thread = scopeThreadRef(EnvironmentId.make(THREAD_ENV), ThreadId.make("voice-discard"));
@@ -895,7 +895,7 @@ it("does not restore a raw recording to a draft discarded during the read", asyn
 
 it("keeps a raw recording in its thread draft while a question prompt takes the composer", async () => {
   setup({ destination: "env-a" });
-  const key = "aide:voice-raw-audio:v1";
+  const key = "platy:voice-raw-audio:v1";
   localStorage.setItem(key, "true");
   try {
     // ChatComposer switches the owner to the question and turns raw audio off while a prompt is open.

@@ -3,14 +3,14 @@ import { assert, it } from "@effect/vitest";
 import type {
   OrchestrationV2DomainEvent,
   ProviderReplayTranscript,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { checkpointWorkspace } from "@aide/provider-testing/replayWorkspace";
-import { readProviderReplayTranscript } from "@aide/provider-testing/replayTranscript";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import { checkpointWorkspace } from "@platy/provider-testing/replayWorkspace";
+import { readProviderReplayTranscript } from "@platy/provider-testing/replayTranscript";
 import type { ProviderInstanceRegistry } from "../src/provider/ProviderInstanceRegistry.ts";
 import { provideDeterministicTestRuntime } from "./DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "./fixtures/index.ts";

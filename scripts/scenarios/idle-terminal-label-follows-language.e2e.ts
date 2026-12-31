@@ -1,21 +1,21 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "An idle numbered terminal shows its name in the app's language after switching threads",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Terminal work", messages: ["Start"] });
-    await aide.thread({ project, title: "Other work", messages: ["Start"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Terminal work", messages: ["Start"] });
+    await platy.thread({ project, title: "Other work", messages: ["Start"] });
 
-    await aide.open("/settings/general");
+    await platy.open("/settings/general");
     await screen.getByLabel("Language", { exact: true }).tap();
     await screen.getByText("日本語", { exact: true }).tap();
     await screen.getByLabel("言語", { exact: true }).waitFor();
 
-    await aide.open(thread);
+    await platy.open(thread);
     const drawerToggle = screen.getByRole("button", "ターミナルドロワーの切り替え");
     await drawerToggle.tap();
     const input = browser.locator('[aria-label="ターミナルの入力"][data-workspace-focus-default]');

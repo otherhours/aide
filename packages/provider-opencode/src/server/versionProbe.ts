@@ -1,8 +1,8 @@
 import {
   parseCliVersionResult,
   resolveProviderProbeTimeoutMs,
-} from "@aide/provider-core/server/snapshotProbe";
-import { parseSemver } from "@aide/shared/semver";
+} from "@platy/provider-core/server/snapshotProbe";
+import { parseSemver } from "@platy/shared/semver";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -182,7 +182,7 @@ export const probeOpenCodeRuntime = (
     ? probeOpenCodeServer(settings.serverUrl, settings.serverPassword, environment)
     : probeOpenCodeBinary(settings.binaryPath, environment);
 
-// Only 2.x is kept: 1.x can be upgraded in place while aide runs, and 2.x converts the shared
+// Only 2.x is kept: 1.x can be upgraded in place while platy runs, and 2.x converts the shared
 // database, so going back is unsupported.
 export const makeOpenCodeRuntimeProbe = <E>(probe: Effect.Effect<ProbedOpenCode, E>) =>
   Effect.map(

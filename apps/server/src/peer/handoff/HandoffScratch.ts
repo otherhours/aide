@@ -1,5 +1,5 @@
-import { OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
-import { ThreadHandoffError } from "@aide/contracts/peerLink";
+import { OrchestratorMcpFailure } from "@platy/contracts/orchestratorMcp";
+import { ThreadHandoffError } from "@platy/contracts/peerLink";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as IgnoreFile from "effect/IgnoreFile";
@@ -143,36 +143,33 @@ export const unpack = Effect.fn("HandoffScratch.unpack")(function* (file: string
   if (archive.byteLength > MAX_HANDOFF_BUNDLE_BYTES || archive[0] !== 0x2e || archive[1] !== 0x2f) {
     return yield* invalid;
   }
-  yield* Effect.callback<void, OrchestratorMcpFailure>((resume) => {
-    const extractor = Tar.extract({
-      cwd,
-      strict: true,
-      preserveOwner: false,
-      keep: true,
-      zstd: false,
-      brotli: false,
-      filter: (name, entry) => {
-        const relative = name.replace(/^\.\//, "").replace(/\/$/, "");
-        if (name === "./" && "type" in entry && entry.type === "Directory") return false;
-        bytes += entry.size;
-        if (
-          !("type" in entry) ||
-          (entry.type !== "File" && entry.type !== "Directory") ||
-          ((entry.mode ?? 0) & 0o7000) !== 0 ||
-          relative.split("/").some(invalidName) ||
-          paths.has(relative) ||
-          paths.size >= MAX_ENTRIES ||
-          bytes > MAX_HANDOFF_BUNDLE_BYTES
-        ) {
-          refused = true;
-        }
-        if (!refused) paths.add(relative);
-        return !refused;
-      },
-    });
-    extractor.on("error", () => resume(Effect.fail(invalid)));
-    extractor.once("close", () => resume(Effect.void));
-    extractor.end(Buffer.from(archive.buffer, archive.byteOffset, archive.byteLength));
+  yield* Effect.tryPromise({
+    try: () =>
+      Tar.extract({
+        input: archive,
+        cwd,
+        strict: true,
+        preserveOwner: false,
+        keep: true,
+        filter: (name, entry) => {
+          const relative = name.replace(/^\.\//, "").replace(/\/$/, "");
+          if (name === "./" && entry.type === "Directory") return false;
+          bytes += entry.size;
+          if (
+            (entry.type !== "File" && entry.type !== "Directory") ||
+            ((entry.mode ?? 0) & 0o7000) !== 0 ||
+            relative.split("/").some(invalidName) ||
+            paths.has(relative) ||
+            paths.size >= MAX_ENTRIES ||
+            bytes > MAX_HANDOFF_BUNDLE_BYTES
+          ) {
+            refused = true;
+          }
+          if (!refused) paths.add(relative);
+          return !refused;
+        },
+      }),
+    catch: () => invalid,
   });
   if (refused) return yield* invalid;
   // The destination filesystem decides which names collide. Every archived entry must survive.

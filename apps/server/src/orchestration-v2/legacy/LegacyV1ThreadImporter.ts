@@ -2,31 +2,22 @@ import {
   threadPullRequestKeysEqual,
   threadPullRequestsOf,
 } from "../../sourceControl/threadPullRequests.ts";
-import {
-  EventId,
-  MessageId,
-  ProjectId,
-  ThreadId,
-  TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { ChatAttachment } from "@aide/contracts/chatAttachment";
-import { OrchestrationMessageContext } from "@aide/contracts/composerContext";
-import { DEFAULT_MODEL } from "@aide/contracts/model";
-import { ModelSelection } from "@aide/contracts/modelSelection";
+import { EventId, MessageId, ProjectId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import { ChatAttachment } from "@platy/contracts/chatAttachment";
+import { OrchestrationMessageContext } from "@platy/contracts/composerContext";
+import { DEFAULT_MODEL } from "@platy/contracts/model";
+import { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2TurnItem,
   OrchestrationV2AppThreadJson,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import {
-  ThreadLinkedPullRequest,
-  ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -37,7 +28,7 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import * as EventSink from "../EventSink.ts";
-import { randomUuidV4 } from "@aide/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@platy/provider-core/server/randomUuid";
 
 const IMPORT_EVENT_PREFIX = "migration:v1";
 const TRANSCRIPT_MESSAGE_BATCH_SIZE = 50;
@@ -129,7 +120,7 @@ export interface LegacyV1ThreadImporterShape {
 export class LegacyV1ThreadImporter extends Context.Service<
   LegacyV1ThreadImporter,
   LegacyV1ThreadImporterShape
->()("aide/orchestration-v2/legacy/LegacyV1ThreadImporter") {}
+>()("platy/orchestration-v2/legacy/LegacyV1ThreadImporter") {}
 
 const decodeModelSelection = Schema.decodeUnknownOption(ModelSelection);
 const decodeAttachments = Schema.decodeUnknownOption(Schema.Array(ChatAttachment));

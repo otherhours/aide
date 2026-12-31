@@ -1,15 +1,15 @@
 import { errorDisplayMessage } from "./errors/translatable.ts";
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { AuthMcpClientAccess } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@platy/contracts/environment";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
 import type {
   PeerLinkRequestAnswerInput,
   PeerLinkName,
   PeerLinkSummary,
-} from "@aide/contracts/peerLink";
-import { resolveEnvironmentMachineKind, type ServerConfig } from "@aide/contracts/server";
-import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
+} from "@platy/contracts/peerLink";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@platy/contracts/server";
+import { isLocalLoopbackHost } from "@platy/shared/hostClassification";
 import * as Option from "effect/Option";
 
 import {
@@ -30,27 +30,6 @@ export const offersLinkedEnvironments = (
 ): boolean =>
   config?.environment.capabilities.peerLinks === true &&
   config.managedPolicy?.limits?.linkedEnvironments !== false;
-
-/** Why an environment's links can't be shown, or null when they can. */
-export function linkedEnvironmentsUnavailable(
-  input: {
-    /** False once the environment was removed from this device. */
-    readonly saved: boolean;
-    readonly connected: boolean;
-    readonly canRead: boolean;
-    readonly config: Parameters<typeof offersLinkedEnvironments>[0];
-  },
-  resolve: M = mSource,
-): string | null {
-  if (!input.saved) return resolve(msg("This environment is no longer saved on this device."));
-  if (!input.connected) return resolve(msg("Connect this environment to manage it."));
-  if (!input.canRead) {
-    return resolve(msg("This connection does not have permission to manage the environment."));
-  }
-  return offersLinkedEnvironments(input.config)
-    ? null
-    : resolve(msg("Linked environments are not available on this environment."));
-}
 
 /**
  * The machines an environment's agents can work on, by name: its unexpired links (the server
@@ -145,7 +124,7 @@ const isLoopbackUrl = (url: string) => {
 };
 
 /**
- * The catalog's machines other than the thread's own, in catalog order, then those only aide
+ * The catalog's machines other than the thread's own, in catalog order, then those only platy
  * Connect knows. `links` are the thread environment's; an expired one no longer counts as
  * linked. `connect` is what relay discovery found, and a server reaches a machine there as a
  * browser does, so its Connect address is usable.
@@ -446,8 +425,8 @@ export function linkPairingNotice(
       };
     case "offline":
       return {
-        title: resolve(msg`${{ target }} is not online in aide.`),
-        detail: resolve(msg("Start aide there, then reconnect to link without a pairing code.")),
+        title: resolve(msg`${{ target }} is not online in platy.`),
+        detail: resolve(msg("Start platy there, then reconnect to link without a pairing code.")),
         reconnect: true,
       };
   }

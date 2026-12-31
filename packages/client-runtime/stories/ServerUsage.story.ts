@@ -1,5 +1,5 @@
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
-import { UsageDay, type UsagePricing, type UsageSummaryInput } from "@aide/contracts/usage";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
+import { UsageDay, type UsagePricing, type UsageSummaryInput } from "@platy/contracts/usage";
 import { describe, expect, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";

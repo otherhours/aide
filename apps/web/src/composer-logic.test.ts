@@ -1,11 +1,11 @@
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { serializeAssistantCitation } from "@aide/shared/assistantCitations";
+import type { AssistantCitation } from "@platy/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@platy/contracts/baseSchemas";
+import { serializeAssistantCitation } from "@platy/shared/assistantCitations";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,
   mergeWithDefaultKeybindings,
-} from "@aide/shared/keybindings";
+} from "@platy/shared/keybindings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

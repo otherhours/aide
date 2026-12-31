@@ -1,9 +1,6 @@
-import { createAdvertisedEndpoint } from "@aide/shared/advertisedEndpoint";
-import { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
-import type {
-  AdvertisedEndpoint,
-  AdvertisedEndpointProvider,
-} from "@aide/contracts/remoteAccess";
+import { createAdvertisedEndpoint } from "@platy/shared/advertisedEndpoint";
+import { ExecutionEnvironmentDescriptor } from "@platy/contracts/environment";
+import type { AdvertisedEndpoint, AdvertisedEndpointProvider } from "@platy/contracts/remoteAccess";
 import {
   DEFAULT_TAILSCALE_SERVE_PORT,
   buildTailscaleHttpsBaseUrl,
@@ -13,7 +10,7 @@ import {
   readTailscaleStatus,
   type TailscaleHttpsProbeResult,
   type TailscaleStatus,
-} from "@aide/tailscale";
+} from "@platy/tailscale";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as HttpClient from "effect/http/HttpClient";
@@ -118,7 +115,7 @@ function resolveTailscaleIpAdvertisedEndpoints(input: {
 
 // The backend may run elsewhere (WSL), so ask it for its id instead of reading the state dir.
 const probeServesThisBackend = (localHttpUrl: string) => (baseUrl: string) =>
-  HttpClient.get(new URL("/.well-known/aide/environment", localHttpUrl)).pipe(
+  HttpClient.get(new URL("/.well-known/platy/environment", localHttpUrl)).pipe(
     Effect.flatMap(HttpClientResponse.filterStatusOk),
     Effect.flatMap(HttpClientResponse.schemaBodyJson(ExecutionEnvironmentDescriptor)),
     Effect.flatMap(({ environmentId }) => probeTailscaleHttpsEndpoint({ baseUrl, environmentId })),

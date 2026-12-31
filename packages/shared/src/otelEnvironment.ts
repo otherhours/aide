@@ -6,12 +6,12 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";
 
-import type { OtlpEndpointSource, ServerTelemetryStatus } from "@aide/contracts/server";
+import type { OtlpEndpointSource, ServerTelemetryStatus } from "@platy/contracts/server";
 import {
   DEFAULT_TELEMETRY_TIER,
   isTelemetryTier,
   type TelemetryTier,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 
 import { OtlpHeadersFromString, OtlpProtocol, type SignalExport } from "./observability.ts";
 
@@ -82,8 +82,8 @@ const flag = (
   );
 
 // `Config.Boolean`'s literals, which effect does not export on their own.
-const AIDE_TRUE = ["true", "yes", "on", "1", "y"];
-const AIDE_FALSE = ["false", "no", "off", "0", "n"];
+const PLATY_TRUE = ["true", "yes", "on", "1", "y"];
+const PLATY_FALSE = ["false", "no", "off", "0", "n"];
 
 const RESOURCE_ATTRIBUTES = "OTEL_RESOURCE_ATTRIBUTES";
 
@@ -182,7 +182,7 @@ const exporter = (name: string): Config.Config<Setting<Exporter>> =>
         ? { value }
         : {
             value,
-            warning: `${name} names ${ignored.join(", ")}, which aide does not export to, so ${ignored.length === 1 ? "it was" : "they were"} ignored`,
+            warning: `${name} names ${ignored.join(", ")}, which platy does not export to, so ${ignored.length === 1 ? "it was" : "they were"} ignored`,
           };
     }),
   );
@@ -258,11 +258,11 @@ const endpointSignal = (name: OtlpSignalName, own: Settings, generic: Settings):
 };
 
 const sdkFlags = {
-  aide: flag(
-    "AIDE_OTEL_SDK_DISABLED",
-    AIDE_TRUE,
-    AIDE_FALSE,
-    (value) => `AIDE_OTEL_SDK_DISABLED=${value} is not a yes or a no and was ignored`,
+  platy: flag(
+    "PLATY_OTEL_SDK_DISABLED",
+    PLATY_TRUE,
+    PLATY_FALSE,
+    (value) => `PLATY_OTEL_SDK_DISABLED=${value} is not a yes or a no and was ignored`,
   ),
   // OTEL booleans are true only for case-insensitive true; warn on unrecognized values.
   spec: flag(
@@ -270,7 +270,7 @@ const sdkFlags = {
     ["true"],
     ["false"],
     (value) =>
-      `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or AIDE_OTEL_SDK_DISABLED to say it any other way`,
+      `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or PLATY_OTEL_SDK_DISABLED to say it any other way`,
   ),
 };
 
@@ -287,8 +287,8 @@ export const load: Effect.Effect<OtelEnvironment> = Config.all({
     logs: exporter("OTEL_LOGS_EXPORTER"),
   }),
 }).pipe(
-  Effect.map(({ aide, spec, resource, generic, exporters, ...own }) => {
-    const disabled = aide.value ?? spec.value ?? false;
+  Effect.map(({ platy, spec, resource, generic, exporters, ...own }) => {
+    const disabled = platy.value ?? spec.value ?? false;
     const signals = disabled
       ? undefined
       : {
@@ -300,16 +300,16 @@ export const load: Effect.Effect<OtelEnvironment> = Config.all({
       signals === undefined ? [] : Object.values(signals).flatMap((resolved) => resolved.used),
     );
     const warnings = [
-      aide.warning,
+      platy.warning,
       spec.warning,
       resource.warning,
       ...Array.from(used, (setting) => setting.warning),
     ].filter((warning) => warning !== undefined);
     if (disabled) {
       warnings.push(
-        aide.value
-          ? "AIDE_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it"
-          : "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set AIDE_OTEL_SDK_DISABLED=false to export anyway",
+        platy.value
+          ? "PLATY_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it"
+          : "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set PLATY_OTEL_SDK_DISABLED=false to export anyway",
       );
     }
     return {
@@ -341,7 +341,7 @@ const CI_VARIABLES = [
   "APPVEYOR",
 ] as const;
 
-/** CI runs are not installs, so telemetry is off there unless a aide variable says otherwise. */
+/** CI runs are not installs, so telemetry is off there unless a platy variable says otherwise. */
 const isCiEnvironment = (env: Readonly<Record<string, string | undefined>>) =>
   CI_VARIABLES.some((name) => {
     const value = env[name]?.trim().toLowerCase();
@@ -350,7 +350,7 @@ const isCiEnvironment = (env: Readonly<Record<string, string | undefined>>) =>
 
 /**
  * The tier a host runs at and what locks it. Precedence: managed policy, `DO_NOT_TRACK`,
- * `AIDE_TELEMETRY_ENABLED=false`, `AIDE_TELEMETRY_TIER`, `AIDE_TELEMETRY_ENABLED=true`,
+ * `PLATY_TELEMETRY_ENABLED=false`, `PLATY_TELEMETRY_TIER`, `PLATY_TELEMETRY_ENABLED=true`,
  * CI detection, then the saved choice. An opt-out always wins over an opt-in.
  */
 export function resolveTelemetryStatus(input: {
@@ -376,17 +376,14 @@ export function resolveTelemetryStatus(input: {
   if (input.deniedByPolicy !== undefined) {
     return locked("off", input.deniedByPolicy.trim(), "managed_policy");
   }
-  if (AIDE_TRUE.includes(read("DO_NOT_TRACK"))) return locked("off", "DO_NOT_TRACK");
-  const enabled = read("AIDE_TELEMETRY_ENABLED");
-  if (AIDE_FALSE.includes(enabled)) return locked("off", "AIDE_TELEMETRY_ENABLED");
-  const tier = read("AIDE_TELEMETRY_TIER");
+  if (PLATY_TRUE.includes(read("DO_NOT_TRACK"))) return locked("off", "DO_NOT_TRACK");
+  const enabled = read("PLATY_TELEMETRY_ENABLED");
+  if (PLATY_FALSE.includes(enabled)) return locked("off", "PLATY_TELEMETRY_ENABLED");
+  const tier = read("PLATY_TELEMETRY_TIER");
   // A value we cannot read may be an opt-out, so it never turns telemetry on.
-  if (tier !== "") return locked(isTelemetryTier(tier) ? tier : "off", "AIDE_TELEMETRY_TIER");
-  if (AIDE_TRUE.includes(enabled)) {
-    return locked(
-      configuredTier === "off" ? "minimal" : configuredTier,
-      "AIDE_TELEMETRY_ENABLED",
-    );
+  if (tier !== "") return locked(isTelemetryTier(tier) ? tier : "off", "PLATY_TELEMETRY_TIER");
+  if (PLATY_TRUE.includes(enabled)) {
+    return locked(configuredTier === "off" ? "minimal" : configuredTier, "PLATY_TELEMETRY_ENABLED");
   }
   if (isCiEnvironment(input.env)) return locked("off", "CI");
   return { effectiveTier: configuredTier, configuredTier };
@@ -399,9 +396,9 @@ export const isRelayTracingEnabled = (
 ) =>
   Config.all(sdkFlags).pipe(
     Effect.map(
-      ({ aide, spec }) =>
+      ({ platy, spec }) =>
         resolveTelemetryStatus({ env, ...telemetry }).effectiveTier !== "off" &&
-        !(aide.value ?? spec.value ?? false),
+        !(platy.value ?? spec.value ?? false),
     ),
     Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnvRecord(env))),
     Effect.orDie,
@@ -421,25 +418,25 @@ export interface SignalEndpoint {
 export const resolveSignalEndpoint = (
   otel: OtelEnvironment,
   signal: SignalName,
-  aide: { readonly url: string | undefined; readonly export: SignalExport },
+  platy: { readonly url: string | undefined; readonly export: SignalExport },
   fallback: { readonly bootstrapUrl: string | undefined; readonly settingsUrl: string | undefined },
 ): SignalEndpoint | undefined => {
   if (otel.disabled) {
     return undefined;
   }
-  const aideUrl = blankAsUnset(aide.url);
-  if (aideUrl !== undefined) {
+  const platyUrl = blankAsUnset(platy.url);
+  if (platyUrl !== undefined) {
     return {
-      url: aideUrl,
-      export: aide.export,
+      url: platyUrl,
+      export: platy.export,
       source: "environment",
-      variable: `AIDE_OTLP_${signal.toUpperCase()}_URL`,
+      variable: `PLATY_OTLP_${signal.toUpperCase()}_URL`,
     };
   }
   return OtelSignal.$match(otel[signal], {
     Export: ({ url, variable, protocol, headers }): SignalEndpoint => ({
       url,
-      export: { protocol, headers, exportIntervalMs: aide.export.exportIntervalMs },
+      export: { protocol, headers, exportIntervalMs: platy.export.exportIntervalMs },
       source: "environment",
       variable,
     }),
@@ -450,9 +447,9 @@ export const resolveSignalEndpoint = (
       // the desktop's own.
       const url = blankAsUnset(fallback.bootstrapUrl) ?? settingsUrl;
       if (url === undefined) return undefined;
-      if (url !== settingsUrl) return { url, export: aide.export, source: "bootstrap" };
-      // A saved endpoint is not the operator's, so it does not get their AIDE_OTLP_HEADERS.
-      return { url, export: { ...aide.export, headers: undefined }, source: "settings" };
+      if (url !== settingsUrl) return { url, export: platy.export, source: "bootstrap" };
+      // A saved endpoint is not the operator's, so it does not get their PLATY_OTLP_HEADERS.
+      return { url, export: { ...platy.export, headers: undefined }, source: "settings" };
     },
   });
 };

@@ -2,7 +2,7 @@ import {
   DESKTOP_UPDATE_RESTART_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@aide/contracts/desktopBootstrap";
+} from "@platy/contracts/desktopBootstrap";
 import {
   DesktopUpdateChannelSchema,
   type DesktopRuntimeInfo,
@@ -10,14 +10,14 @@ import {
   type DesktopUpdateChannel,
   type DesktopUpdateCheckResult,
   type DesktopUpdateState,
-} from "@aide/contracts/ipc";
-import { errorTag } from "@aide/shared/observability";
+} from "@platy/contracts/ipc";
+import { errorTag } from "@platy/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -54,8 +54,8 @@ import {
   normalizeDesktopUpdateReleaseNotes,
   releaseNotesOfOfferedVersion,
 } from "./releaseNotes.ts";
-import { desktopUpdateChannelOf } from "@aide/shared/cliRelease";
-import { compareSemverVersions } from "@aide/shared/semver";
+import { desktopUpdateChannelOf } from "@platy/shared/cliRelease";
+import { compareSemverVersions } from "@platy/shared/semver";
 import {
   createInitialDesktopUpdateState,
   reduceDesktopUpdateStateOnCheckFailure,
@@ -257,7 +257,7 @@ export class DesktopUpdates extends Context.Service<
       expectedVersion: string,
     ) => Effect.Effect<DesktopPreparedUpdateInstallResult>;
   }
->()("@aide/desktop/updates/DesktopUpdates") {}
+>()("@platy/desktop/updates/DesktopUpdates") {}
 
 const {
   logInfo: logUpdaterInfo,
@@ -392,7 +392,7 @@ const dpkgOwnsExecutable = Effect.fn("desktop.updates.dpkgOwnsExecutable")(
 
     // Startup waits for this, and --search scans the files of every installed package.
     const packageFiles = yield* fileSystem
-      .readFileString("/var/lib/dpkg/info/aide.list")
+      .readFileString("/var/lib/dpkg/info/platy.list")
       .pipe(Effect.orElseSucceed(() => ""));
     const executableName = executable.slice(executable.lastIndexOf("/"));
     for (const file of packageFiles.split("\n")) {
@@ -437,7 +437,7 @@ function getAutoUpdateDisabledReason(args: {
     return "Automatic updates are only available in packaged production builds.";
   }
   if (args.disabledByEnv) {
-    return "Automatic updates are disabled by the AIDE_DISABLE_AUTO_UPDATE setting.";
+    return "Automatic updates are disabled by the PLATY_DISABLE_AUTO_UPDATE setting.";
   }
   if (args.manualInstall) return null;
   if (args.platform === "linux" && !args.canInstallLinuxPackage) {
@@ -555,7 +555,7 @@ export const make = Effect.gen(function* () {
 
   const officialFeed = Option.exists(
     appUpdateYmlConfig,
-    (feed) => feed.provider === "github" && feed.owner === "otherhours" && feed.repo === "aide",
+    (feed) => feed.provider === "github" && feed.owner === "otherhours" && feed.repo === "platy",
   );
   // AUR also unpacks AppImages. Leave system-owned copies to their package manager.
   const userId = yield* HostProcess.UserId;
@@ -1004,7 +1004,7 @@ export const make = Effect.gen(function* () {
       `${environment.appUserModelId}.ShipIt`,
       "ShipItState.plist",
     );
-    const tempPath = `${statePath}.aide.tmp`;
+    const tempPath = `${statePath}.platy.tmp`;
     const state = yield* fileSystem
       .readFileString(statePath)
       .pipe(Effect.flatMap(decodeSquirrelInstallState));
@@ -1790,7 +1790,7 @@ export const make = Effect.gen(function* () {
       if (Option.isSome(channelBlockedReason(nextChannel))) {
         return yield* new DesktopUpdateChannelManagedError({
           channel: nextChannel,
-          policyMessage: policy.message ?? "Your administrator manages aide updates.",
+          policyMessage: policy.message ?? "Your administrator manages platy updates.",
         });
       }
       // A background check holds the updater only briefly, so wait it out instead of refusing.

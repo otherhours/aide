@@ -1,6 +1,6 @@
 import * as DateTime from "effect/DateTime";
-import { clampPercent } from "@aide/provider-core/server/usageLimits";
-import type { ProviderUsageLimitsReport } from "@aide/provider-core/server/snapshot";
+import { clampPercent } from "@platy/provider-core/server/usageLimits";
+import type { ProviderUsageLimitsReport } from "@platy/provider-core/server/snapshot";
 
 import { LATEST_DATE_MS, type MuseSubscriptionUsage } from "./protocol.ts";
 

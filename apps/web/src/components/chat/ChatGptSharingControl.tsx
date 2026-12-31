@@ -1,5 +1,5 @@
-import { usesChatGptSharing } from "@aide/shared/usageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
+import { usesChatGptSharing } from "@platy/shared/usageLimits";
+import type { ServerProvider } from "@platy/contracts/server";
 import { T, useGT } from "gt-react";
 import { useId } from "react";
 import { OpenAI } from "../Icons";

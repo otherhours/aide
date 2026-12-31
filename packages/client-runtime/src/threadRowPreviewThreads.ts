@@ -6,10 +6,10 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind } from "@aide/contracts/issue";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/baseSchemas";
+import { IssueTrackerKind } from "@platy/contracts/issue";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, type M } from "gt-i18n";
 
@@ -65,7 +65,7 @@ const TITLES = [
 ] as const;
 
 const BRANCHES = [
-  "aide/mobile-workflows",
+  "platy/mobile-workflows",
   "fix/deploy-check",
   "feature/settings-rename",
   "perf/build-cache",
@@ -244,7 +244,7 @@ function previewProjects(
       updatedAt: "2026-01-01T00:00:00.000Z",
     }) satisfies EnvironmentProject;
   return [
-    project("preview-project-app", "aide", "aide", "blue"),
+    project("preview-project-app", "platy", "platy", "blue"),
     project("preview-project-site", "website", "WS", "emerald"),
   ];
 }
@@ -325,9 +325,9 @@ function previewThread(
       ? [
           {
             host: "github.com",
-            repository: "otherhours/aide",
+            repository: "otherhours/platy",
             number: spec.pullRequest.number,
-            url: `https://github.com/otherhours/aide/pull/${spec.pullRequest.number}`,
+            url: `https://github.com/otherhours/platy/pull/${spec.pullRequest.number}`,
             source: "manual",
             linkedAt: iso(now, spec.minutesAgo),
             snapshot: {
@@ -346,10 +346,10 @@ function previewThread(
     issues: Array.from({ length: spec.issues }, (_, issue) => ({
       tracker: IssueTrackerKind.make("github"),
       host: "github.com",
-      scope: "otherhours/aide",
+      scope: "otherhours/platy",
       key: String(41 + issue),
       projectId: project.id,
-      url: `https://github.com/otherhours/aide/issues/${41 + issue}`,
+      url: `https://github.com/otherhours/platy/issues/${41 + issue}`,
       source: "manual" as const,
       linkedAt: iso(now, spec.minutesAgo),
       displayKey: `#${41 + issue}`,

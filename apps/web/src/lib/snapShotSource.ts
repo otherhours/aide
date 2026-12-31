@@ -1,4 +1,4 @@
-import type { SnapShotAccessibilityNode, SnapShotSource } from "@aide/contracts/chatAttachment";
+import type { SnapShotAccessibilityNode, SnapShotSource } from "@platy/contracts/chatAttachment";
 
 export function resizeSnapShotSource(
   source: SnapShotSource,

@@ -56,12 +56,12 @@ const quickExitWindowMs = 10_000;
 const maxQuickExits = 3;
 const quickExitBackoffMs = 1_000;
 // Tags our launches; the app's second-instance handler does not focus the running window for them.
-const devSupervisedLaunchFlag = "--aide-dev-supervised";
+const devSupervisedLaunchFlag = "--platy-dev-supervised";
 // DesktopLifecycle exits with this code in development to ask us for a relaunch.
 const devRelaunchExitCode = 75;
 const childTreeGracePeriodMs = 1_200;
-const remoteDebuggingPort = process.env.AIDE_DESKTOP_REMOTE_DEBUGGING_PORT?.trim();
-// oxlint-disable-next-line aide/no-global-process-runtime -- Standalone dev script has no Effect runtime.
+const remoteDebuggingPort = process.env.PLATY_DESKTOP_REMOTE_DEBUGGING_PORT?.trim();
+// oxlint-disable-next-line platy/no-global-process-runtime -- Standalone dev script has no Effect runtime.
 const hostPlatform = NodeOS.platform();
 const parentPid = process.ppid;
 const parentWatchIntervalMs = 1_000;
@@ -93,8 +93,8 @@ const childEnv = { ...process.env };
 delete childEnv.ELECTRON_RUN_AS_NODE;
 const devProtocolClient = resolveDevProtocolClient();
 if (devProtocolClient) {
-  childEnv.AIDE_DESKTOP_APP_USER_MODEL_ID = devProtocolClient.appBundleId;
-  childEnv.AIDE_DESKTOP_PROTOCOL_REGISTRATION_MANAGED = "1";
+  childEnv.PLATY_DESKTOP_APP_USER_MODEL_ID = devProtocolClient.appBundleId;
+  childEnv.PLATY_DESKTOP_PROTOCOL_REGISTRATION_MANAGED = "1";
 }
 
 let shuttingDown = false;
@@ -119,8 +119,8 @@ function log(message) {
   console.error(`[dev-electron] ${message}`);
 }
 
-// Side-by-side dev windows (each with its own AIDE_DESKTOP_USER_DATA_DIR) keep each other.
-const keepOtherDevApps = process.env.AIDE_DESKTOP_KEEP_OTHER_DEV_APPS === "1";
+// Side-by-side dev windows (each with its own PLATY_DESKTOP_USER_DATA_DIR) keep each other.
+const keepOtherDevApps = process.env.PLATY_DESKTOP_KEEP_OTHER_DEV_APPS === "1";
 
 // Checkout-scoped cleanup; Windows has no pgrep/pkill, as before.
 function findDevApps() {
@@ -144,11 +144,11 @@ function startApp() {
     devSupervisedLaunchFlag,
     ...(remoteDebuggingPort ? [`--remote-debugging-port=${remoteDebuggingPort}`] : []),
     // e.g. --use-mock-keychain, so a test instance never touches the login keychain.
-    ...(process.env.AIDE_DESKTOP_EXTRA_ELECTRON_ARGS?.trim().split(/\s+/).filter(Boolean) ?? []),
+    ...(process.env.PLATY_DESKTOP_EXTRA_ELECTRON_ARGS?.trim().split(/\s+/).filter(Boolean) ?? []),
   ];
   const launchArgs = devProtocolClient
     ? electronArgs
-    : [...electronArgs, `--aide-dev-root=${desktopDir}`, "dist-electron/main.cjs"];
+    : [...electronArgs, `--platy-dev-root=${desktopDir}`, "dist-electron/main.cjs"];
   const electronCommand = resolveElectronLaunchCommand(launchArgs);
   const app = NodeChildProcess.spawn(electronCommand.electronPath, electronCommand.args, {
     cwd: desktopDir,
@@ -207,17 +207,17 @@ async function restartAfterUnexpectedExit(reason) {
   }
   const holderNote =
     holders.length > 0
-      ? `; aide (Dev) pid ${holders.join(", ")} is still running and holds the single-instance lock`
+      ? `; platy (Dev) pid ${holders.join(", ")} is still running and holds the single-instance lock`
       : "";
   if (quickExits >= maxQuickExits) {
     log(
-      `aide (Dev) ${reason} ${quickExits} times within ${quickExitWindowMs / 1000}s of starting${holderNote}. ` +
+      `platy (Dev) ${reason} ${quickExits} times within ${quickExitWindowMs / 1000}s of starting${holderNote}. ` +
         "Not relaunching until the next rebuild.",
     );
     return;
   }
   const delay = quickExitBackoffMs * 2 ** (quickExits - 1);
-  log(`aide (Dev) ${reason}${holderNote}; relaunching in ${delay / 1000}s`);
+  log(`platy (Dev) ${reason}${holderNote}; relaunching in ${delay / 1000}s`);
   scheduleRestart(delay);
 }
 

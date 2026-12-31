@@ -1,9 +1,9 @@
-import { CommandId, EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   OrchestrationV2ThreadShellJson,
   type OrchestrationV2ShellSnapshot,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -190,7 +190,7 @@ describe("stored shell cache decoding", () => {
       parentThreadId: null,
       relationshipToParent: null,
     },
-    branch: "aide/feature",
+    branch: "platy/feature",
     titleRegeneration: null,
     providerInstanceHistory: [PROVIDER_INSTANCE_ID],
     pendingBackgroundTasks: [],

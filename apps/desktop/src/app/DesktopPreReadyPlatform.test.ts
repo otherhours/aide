@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { beforeEach, vi } from "vite-plus/test";
@@ -39,7 +39,7 @@ vi.mock("electron", () => ({
     setDesktopName: setDesktopNameMock,
     getVersion: () => "0.0.37",
     isPackaged: true,
-    getAppPath: () => "/tmp/.mount_Aide/resources/app.asar",
+    getAppPath: () => "/tmp/.mount_Platy/resources/app.asar",
     commandLine: {
       appendSwitch: appendSwitchMock,
       getSwitchValue: getSwitchValueMock,
@@ -90,12 +90,12 @@ describe("DesktopPreReadyPlatform", () => {
   ])("prepares a $label Linux desktop entry before startup yields", ({ previousEntry }) => {
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     getSwitchValueMock.mockReturnValue("");
-    let desktopName = "aide.desktop";
+    let desktopName = "platy.desktop";
     let desktopEntry = previousEntry;
     let iconInstalled = false;
     let handler: string | undefined;
-    const iconSource = "/tmp/.mount_Aide/resources/app.asar/apps/desktop/prod-resources/icon.png";
-    const iconPath = "/xdg/icons/io.github.otherhours.aide.desktop.png";
+    const iconSource = "/tmp/.mount_Platy/resources/app.asar/apps/desktop/prod-resources/icon.png";
+    const iconPath = "/xdg/icons/io.github.otherhours.platy.desktop.png";
     const iconBytes = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
     readFileSyncMock.mockImplementation((path: string) => {
       if (path === iconSource) return iconBytes;
@@ -105,8 +105,9 @@ describe("DesktopPreReadyPlatform", () => {
       desktopName = name;
     });
     writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
-      if (path === "/xdg/applications/io.github.otherhours.aide.desktop") desktopEntry = String(contents);
-      if (path === "/xdg/io.github.otherhours.aide/open-url") handler = String(contents);
+      if (path === "/xdg/applications/io.github.otherhours.platy.desktop")
+        desktopEntry = String(contents);
+      if (path === "/xdg/io.github.otherhours.platy/open-url") handler = String(contents);
       if (path === iconPath) iconInstalled = Buffer.compare(Buffer.from(contents), iconBytes) === 0;
     });
 
@@ -126,22 +127,25 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
-                AIDE_HOME: " ~/.aide-desktop ",
+                PLATY_HOME: " ~/.platy-desktop ",
               }),
             ),
           ),
         );
         const identity = yield* Effect.promise(() => portalIdentity);
-        assert.equal(identity.desktopName, "io.github.otherhours.aide.desktop");
-        assert.include(identity.desktopEntry ?? "", "Exec=/xdg/io.github.otherhours.aide/open-url %U");
-        assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
-        assert.include(identity.handler ?? "", "AIDE_HOME='/home/alice/.aide-desktop'");
-        assert.include(identity.desktopEntry ?? "", "Name=aide\n");
-        assert.include(identity.desktopEntry ?? "", "StartupNotify=true");
-        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/aide;");
+        assert.equal(identity.desktopName, "io.github.otherhours.platy.desktop");
         assert.include(
           identity.desktopEntry ?? "",
-          "Icon=/xdg/icons/io.github.otherhours.aide.desktop.png",
+          "Exec=/xdg/io.github.otherhours.platy/open-url %U",
+        );
+        assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
+        assert.include(identity.handler ?? "", "PLATY_HOME='/home/alice/.platy-desktop'");
+        assert.include(identity.desktopEntry ?? "", "Name=platy\n");
+        assert.include(identity.desktopEntry ?? "", "StartupNotify=true");
+        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/platy;");
+        assert.include(
+          identity.desktopEntry ?? "",
+          "Icon=/xdg/icons/io.github.otherhours.platy.desktop.png",
         );
         assert.equal(
           copyFileSyncMock.mock.calls.length,
@@ -158,8 +162,8 @@ describe("DesktopPreReadyPlatform", () => {
     ({ relaunchedByUpdater, restored }) => {
       vi.stubEnv("VITE_DEV_SERVER_URL", "");
       getSwitchValueMock.mockReturnValue("");
-      const entryPath = "/xdg/applications/io.github.otherhours.aide.desktop";
-      const files = new Map([[entryPath, "Exec=/Applications/aide-0.1.8-x86_64.AppImage %U\n"]]);
+      const entryPath = "/xdg/applications/io.github.otherhours.platy.desktop";
+      const files = new Map([[entryPath, "Exec=/Applications/platy-0.1.8-x86_64.AppImage %U\n"]]);
       readFileSyncMock.mockImplementation((path: string) => files.get(path) ?? "{}");
       writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
         files.set(path, String(contents));
@@ -173,7 +177,7 @@ describe("DesktopPreReadyPlatform", () => {
               Layer.provide(
                 DesktopConfig.layerTest({
                   XDG_DATA_HOME: "/xdg",
-                  APPIMAGE: "/Applications/aide-x86_64.AppImage",
+                  APPIMAGE: "/Applications/platy-x86_64.AppImage",
                   APPIMAGE_SILENT_INSTALL: relaunchedByUpdater,
                 }),
               ),
@@ -181,13 +185,11 @@ describe("DesktopPreReadyPlatform", () => {
           );
           assert.deepEqual(
             symlinkSyncMock.mock.calls,
-            restored
-              ? [["aide-x86_64.AppImage", "/Applications/aide-0.1.8-x86_64.AppImage"]]
-              : [],
+            restored ? [["platy-x86_64.AppImage", "/Applications/platy-0.1.8-x86_64.AppImage"]] : [],
           );
           assert.include(
-            files.get("/xdg/io.github.otherhours.aide/open-url"),
-            "app='/Applications/aide-x86_64.AppImage'",
+            files.get("/xdg/io.github.otherhours.platy/open-url"),
+            "app='/Applications/platy-x86_64.AppImage'",
           );
         }),
       ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
@@ -198,7 +200,7 @@ describe("DesktopPreReadyPlatform", () => {
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     getSwitchValueMock.mockReturnValue("");
     const execPath = process.execPath;
-    process.execPath = "/opt/aide (Nightly)/aide";
+    process.execPath = "/opt/platy (Nightly)/platy";
     readlinkSyncMock.mockReturnValue(process.execPath);
 
     return Effect.scoped(
@@ -210,7 +212,7 @@ describe("DesktopPreReadyPlatform", () => {
           ),
         );
         const entry = writeFileSyncMock.mock.calls.find(([path]) => path.endsWith(".desktop"))?.[1];
-        assert.include(String(entry), "Exec=/xdg/io.github.otherhours.aide/aide %U");
+        assert.include(String(entry), "Exec=/xdg/io.github.otherhours.platy/platy %U");
       }),
     ).pipe(
       Effect.ensuring(
@@ -238,7 +240,10 @@ describe("DesktopPreReadyPlatform", () => {
         const entryPath = writeFileSyncMock.mock.calls.find(([path]) =>
           path.endsWith(".desktop"),
         )?.[0];
-        assert.equal(entryPath, "/home/alice/.local/share/applications/io.github.otherhours.aide.desktop");
+        assert.equal(
+          entryPath,
+          "/home/alice/.local/share/applications/io.github.otherhours.platy.desktop",
+        );
       }),
     ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
   });

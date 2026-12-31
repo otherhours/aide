@@ -7,8 +7,8 @@ import * as NodeSqlite from "node:sqlite";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, expect, it } from "@effect/vitest";
-import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@aide/contracts/desktopBootstrap";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@platy/contracts/desktopBootstrap";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -59,10 +59,10 @@ it("orders exact semantic versions without treating build metadata as precedence
 });
 
 const unitPlan = (root: string, version: string) => ({
-  program: [`${root}/runtime/versions/${version}/aide`, "__service-launcher"],
+  program: [`${root}/runtime/versions/${version}/platy`, "__service-launcher"],
   baseDir: root,
   logPath: `${root}/logs/boot-service.log`,
-  unitPath: `${root}/unit/aide.service`,
+  unitPath: `${root}/unit/platy.service`,
 });
 
 const writeFakeRuntime = (
@@ -72,7 +72,7 @@ const writeFakeRuntime = (
   childSource: string,
 ) =>
   Effect.gen(function* () {
-    const entryPath = path.join(versionDir, "aide");
+    const entryPath = path.join(versionDir, "platy");
     yield* fs.makeDirectory(versionDir, { recursive: true });
     yield* fs.writeFileString(entryPath, `#!${process.execPath}\n${childSource}`);
     yield* fs.chmod(entryPath, 0o755);
@@ -84,7 +84,7 @@ const writeFakeRuntime = (
   });
 
 const runLauncher = async (root: string) => {
-  vi.stubEnv("AIDE_HOME", root);
+  vi.stubEnv("PLATY_HOME", root);
   try {
     await main();
   } finally {
@@ -133,7 +133,7 @@ it.layer(NodeServices.layer)("service state persistence", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-disk-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-disk-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "statev2.sqlite");
       let backupPath = path.join(root, "runtime", "db-backup", "disk-update");
@@ -148,7 +148,7 @@ it.layer(NodeServices.layer)("service state persistence", (it) => {
       yield* fs.writeFileString(databasePath, "before trial");
       const childSource = `
 const fs = require("node:fs");
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   if (context.childVersion !== context.update.targetVersion) throw new Error("wrong trial version");
   if (fs.readFileSync(${JSON.stringify(path.dirname(backupPath))} + "/" + context.update.id + "/database", "utf8") !== "before trial") {
@@ -333,13 +333,13 @@ setInterval(() => {}, 1_000);
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-env-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-env-" });
         const inherited = Object.freeze({
           PATH: "inherited-path",
-          AIDE_HOME: root,
-          AIDE_BOOT_SERVICE_UNIT: "managed-unit",
-          AIDE_SERVICE_LAUNCHER_CONTEXT: "managed-context",
-          AIDE_PORT: "ambient",
+          PLATY_HOME: root,
+          PLATY_BOOT_SERVICE_UNIT: "managed-unit",
+          PLATY_SERVICE_LAUNCHER_CONTEXT: "managed-context",
+          PLATY_PORT: "ambient",
         });
         assert.deepEqual(
           yield* Effect.promise(() => readServiceEnvironment(root, inherited)),
@@ -349,24 +349,24 @@ setInterval(() => {}, 1_000);
           path.join(root, SERVICE_ENV_FILE),
           [
             "# service configuration",
-            "export AIDE_PORT=1234 # inline comment",
-            'AIDE_TOKEN="literal $HOME ${USER} $(whoami) # token"',
+            "export PLATY_PORT=1234 # inline comment",
+            'PLATY_TOKEN="literal $HOME ${USER} $(whoami) # token"',
             'MULTILINE="first\nsecond"',
             "EMPTY=",
             "PATH=/bad",
             "Path=/bad",
-            "AIDE_HOME=/bad",
-            "aide_home=/bad",
-            "AIDE_BOOT_SERVICE_UNIT=bad",
-            "aide_boot_service_unit=bad",
-            "AIDE_SERVICE_LAUNCHER_CONTEXT=bad",
-            "aide_service_launcher_context=bad",
+            "PLATY_HOME=/bad",
+            "platy_home=/bad",
+            "PLATY_BOOT_SERVICE_UNIT=bad",
+            "platy_boot_service_unit=bad",
+            "PLATY_SERVICE_LAUNCHER_CONTEXT=bad",
+            "platy_service_launcher_context=bad",
           ].join("\n"),
         );
         assert.deepEqual(yield* Effect.promise(() => readServiceEnvironment(root, inherited)), {
           ...inherited,
-          AIDE_PORT: "1234",
-          AIDE_TOKEN: "literal $HOME ${USER} $(whoami) # token",
+          PLATY_PORT: "1234",
+          PLATY_TOKEN: "literal $HOME ${USER} $(whoami) # token",
           MULTILINE: "first\nsecond",
           EMPTY: "",
         });
@@ -377,27 +377,27 @@ setInterval(() => {}, 1_000);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-task-" });
-      const unitPath = path.join(root, "aide-task.xml");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-task-" });
+      const unitPath = path.join(root, "platy-task.xml");
       const unit = renderBootServiceTask(unitPlan(root, "1.1.0"), {
         userId: "PC\\theo",
         homeDir: "C:\\Users\\theo",
         conhostPath: "conhost.exe",
       });
       yield* fs.writeFileString(unitPath, unit);
-      // Task Scheduler's copy: `aide doctor` disabled it to keep the service stopped.
+      // Task Scheduler's copy: `platy doctor` disabled it to keep the service stopped.
       let task = disabledServiceTask(unit.replace("1.1.0", "1.0.0"));
       const schtasks = async (...args: ReadonlyArray<string>) => {
         if (args[0] === "/Create") task = decodeServiceUnit(await NodeFSP.readFile(args[2] ?? ""));
         return { stdout: task };
       };
 
-      yield* Effect.promise(() => registerServiceTask(unitPath, "aide-PC-theo", schtasks));
+      yield* Effect.promise(() => registerServiceTask(unitPath, "platy-PC-theo", schtasks));
       assert.equal(task, disabledServiceTask(unit));
-      assert.deepEqual(yield* fs.readDirectory(root), ["aide-task.xml"]);
+      assert.deepEqual(yield* fs.readDirectory(root), ["platy-task.xml"]);
 
       task = unit.replace("1.1.0", "1.0.0");
-      yield* Effect.promise(() => registerServiceTask(unitPath, "aide-PC-theo", schtasks));
+      yield* Effect.promise(() => registerServiceTask(unitPath, "platy-PC-theo", schtasks));
       assert.equal(task, unit);
     }),
   );
@@ -408,10 +408,10 @@ setInterval(() => {}, 1_000);
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-xdg-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-xdg-" });
         const home = path.join(root, "home");
         const managerUnitDir = path.join(home, ".config", "systemd", "user");
-        const unitPath = path.join(managerUnitDir, "aide.service");
+        const unitPath = path.join(managerUnitDir, "platy.service");
         const render = (version: string) =>
           renderBootServiceUnit({ ...unitPlan(root, version), unitPath });
         yield* fs.makeDirectory(managerUnitDir, { recursive: true });
@@ -455,7 +455,7 @@ setInterval(() => {}, 1_000);
         vi.stubEnv("HOME", home);
         // environment.d changes what services inherit, not where the manager reads units.
         vi.stubEnv("XDG_CONFIG_HOME", path.join(home, "service-config"));
-        vi.stubEnv("AIDE_BOOT_SERVICE_UNIT", "aide.service");
+        vi.stubEnv("PLATY_BOOT_SERVICE_UNIT", "platy.service");
 
         yield* Effect.promise(() =>
           expect(runLauncher(root)).rejects.toThrow("Active child exited unexpectedly (0)."),
@@ -470,7 +470,7 @@ setInterval(() => {}, 1_000);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-migrate-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-migrate-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const activeVersion = "0.0.43-nightly.20260919.1962+build.1";
       const versionDir = path.join(root, "runtime", "versions", activeVersion);
@@ -503,7 +503,7 @@ process.exit(0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-no-state-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-no-state-" });
       const versionDir = (version: string) => path.join(root, "runtime", "versions", version);
       for (const version of ["1.0.0", "1.1.0"]) {
         yield* writeFakeRuntime(
@@ -518,14 +518,14 @@ process.exit(0);
         );
       }
       // The launch agent runs the fixed launcher copy; 1.1.0 is only staged.
-      const plistPath = path.join(root, "Library", "LaunchAgents", "aide.plist");
+      const plistPath = path.join(root, "Library", "LaunchAgents", "platy.plist");
       yield* fs.makeDirectory(path.dirname(plistPath), { recursive: true });
       yield* fs.writeFileString(
         plistPath,
         renderBootServicePlist(
           {
             ...unitPlan(root, "1.0.0"),
-            program: [`${root}/runtime/launcher/aide`, "__service-launcher"],
+            program: [`${root}/runtime/launcher/platy`, "__service-launcher"],
           },
           { homeDir: root, environmentPath: "/usr/bin" },
         ),
@@ -536,7 +536,7 @@ process.exit(0);
         "1.0.0\n",
       );
       vi.stubEnv("HOME", root);
-      vi.stubEnv("AIDE_BOOT_SERVICE_UNIT", "aide.plist");
+      vi.stubEnv("PLATY_BOOT_SERVICE_UNIT", "platy.plist");
 
       yield* Effect.promise(() =>
         expect(runLauncher(root)).rejects.toThrow("Active child exited unexpectedly (0)."),
@@ -551,7 +551,7 @@ process.exit(0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-reject-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-reject-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const versionDir = path.join(root, "runtime", "versions", "1.0.0");
       yield* writeFakeRuntime(
@@ -599,7 +599,9 @@ process.exit(0);
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-repoint-" });
+        const root = yield* fs.makeTempDirectoryScoped({
+          prefix: "platy-service-launcher-repoint-",
+        });
         const statePath = path.join(root, "runtime", "service-state.json");
         yield* writeFakeRuntime(
           fs,
@@ -679,11 +681,11 @@ process.exit(0);
       }),
   );
 
-  it.effect("waits without exiting and restarts once the other owner releases the aide home", () =>
+  it.effect("waits without exiting and restarts once the other owner releases the platy home", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-reclaim-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-reclaim-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const ownerPath = path.join(root, "userdata", "server-owner.sqlite");
       yield* fs.makeDirectory(path.dirname(ownerPath), { recursive: true });
@@ -716,7 +718,7 @@ process.exit(0);
         {
           stateDirOwnerPollMs: 10,
           writeLog: (line) => {
-            if (line.includes("owns this aide home")) refused.resolve();
+            if (line.includes("owns this platy home")) refused.resolve();
           },
           onChildSpawn: (child) => {
             spawnCount += 1;
@@ -747,7 +749,7 @@ process.exit(0);
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-reclaim-update-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-reclaim-update-" });
         const statePath = path.join(root, "runtime", "service-state.json");
         const backupDir = path.join(root, "runtime", "db-backup", "update-1");
         const ownerPath = path.join(root, "userdata", "server-owner.sqlite");
@@ -765,7 +767,7 @@ process.exit(0);
               `const db = new (require("node:sqlite").DatabaseSync)(${JSON.stringify(ownerPath)});`,
               `try { db.exec("PRAGMA busy_timeout = 0; BEGIN EXCLUSIVE;"); }`,
               `catch { process.exit(${SERVER_EXIT_CODE_STATE_DIR_OWNED}); }`,
-              "const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);",
+              "const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);",
               `require("node:fs").appendFileSync(${JSON.stringify(startsPath)}, context.childVersion + "\\n");`,
               'if (context.update?.status === "pending") {',
               `  require("node:fs").writeFileSync(${JSON.stringify(databasePath)}, "migrated by failed trial");`,
@@ -800,7 +802,7 @@ process.exit(0);
           {
             stateDirOwnerPollMs: 10,
             writeLog: (line) => {
-              if (line.includes("owns this aide home")) refused.resolve();
+              if (line.includes("owns this platy home")) refused.resolve();
             },
             onChildSpawn: (child) => {
               child.on("message", (message) => {
@@ -855,7 +857,7 @@ process.exit(0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service 100% & <test>-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service 100% & <test>-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       const activatedPath = path.join(root, "activated");
@@ -866,7 +868,7 @@ process.exit(0);
       const childSource = `
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 assert.equal(context.protocol, ${SERVICE_LAUNCHER_PROTOCOL});
 assert.equal(context.waitsForMigrations, true);
 if (context.update?.status === "pending") {
@@ -984,12 +986,12 @@ if (context.update?.status === "pending") {
       const { fs, root, unit, recover } = yield* commitUpdate(render);
       const expected = render({
         ...unitPlan(root, "1.1.0"),
-        program: [`${root}/runtime/launcher/aide`, "__service-launcher"],
+        program: [`${root}/runtime/launcher/platy`, "__service-launcher"],
       });
       assert.equal(yield* fs.readFileString(unit.path), expected);
       assert.equal(
-        yield* fs.readFileString(`${root}/runtime/launcher/aide`),
-        yield* fs.readFileString(`${root}/runtime/versions/1.1.0/aide`),
+        yield* fs.readFileString(`${root}/runtime/launcher/platy`),
+        yield* fs.readFileString(`${root}/runtime/versions/1.1.0/platy`),
       );
       assert.equal(
         yield* fs.readFileString(`${root}/runtime/launcher/.install-complete`),
@@ -1005,14 +1007,14 @@ if (context.update?.status === "pending") {
     Effect.gen(function* () {
       const render = (plan: Parameters<typeof renderBootServicePlist>[0]) =>
         renderBootServicePlist(
-          { ...plan, program: [`${plan.baseDir}/runtime/launcher/aide`, "__service-launcher"] },
+          { ...plan, program: [`${plan.baseDir}/runtime/launcher/platy`, "__service-launcher"] },
           { homeDir: "/Users/test", environmentPath: "/usr/bin" },
         );
       const { fs, root, unit } = yield* commitUpdate(render);
       assert.equal(yield* fs.readFileString(unit.path), render(unitPlan(root, "1.0.0")));
       assert.equal(
-        yield* fs.readFileString(`${root}/runtime/launcher/aide`),
-        yield* fs.readFileString(`${root}/runtime/versions/1.1.0/aide`),
+        yield* fs.readFileString(`${root}/runtime/launcher/platy`),
+        yield* fs.readFileString(`${root}/runtime/versions/1.1.0/platy`),
       );
       assert.equal(
         yield* fs.readFileString(`${root}/runtime/launcher/.install-complete`),
@@ -1050,13 +1052,13 @@ if (context.update?.status === "pending") {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-migrating-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-migrating-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "statev2.sqlite");
       yield* fs.makeDirectory(path.dirname(databasePath), { recursive: true });
       yield* fs.writeFileString(databasePath, "before trial");
       const childSource = `
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 const updateId = context.update?.id;
 if (context.update?.status === "pending") {
   process.on("message", (message) => {
@@ -1145,29 +1147,29 @@ setInterval(() => {}, 1_000);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-rollback-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-rollback-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       const observationsPath = path.join(root, "environment-observations.jsonl");
       const envPath = path.join(root, SERVICE_ENV_FILE);
-      yield* fs.writeFileString(envPath, "AIDE_TEST_SERVICE_TOKEN=initial\n");
-      vi.stubEnv("AIDE_HOME", root);
-      vi.stubEnv("AIDE_TEST_SERVICE_TOKEN", "inherited");
+      yield* fs.writeFileString(envPath, "PLATY_TEST_SERVICE_TOKEN=initial\n");
+      vi.stubEnv("PLATY_HOME", root);
+      vi.stubEnv("PLATY_TEST_SERVICE_TOKEN", "inherited");
       yield* Effect.addFinalizer(() => Effect.sync(() => vi.unstubAllEnvs()));
       yield* fs.makeDirectory(path.dirname(databasePath), { recursive: true });
       yield* fs.writeFileString(databasePath, "before trial");
       const encodedDatabasePath = JSON.stringify(databasePath);
       const childSource = `
 import { appendFileSync, writeFileSync } from "node:fs";
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 appendFileSync(${JSON.stringify(observationsPath)}, JSON.stringify({
-  token: process.env.AIDE_TEST_SERVICE_TOKEN,
+  token: process.env.PLATY_TEST_SERVICE_TOKEN,
   update: context.update?.status ?? "active",
 }) + "\\n");
 if (context.update?.status === "pending") {
   process.send({ type: "prepared", updateId: "wrong-update" });
 } else if (context.update === undefined) {
-  writeFileSync(${JSON.stringify(envPath)}, "AIDE_TEST_SERVICE_TOKEN=changed\\n");
+  writeFileSync(${JSON.stringify(envPath)}, "PLATY_TEST_SERVICE_TOKEN=changed\\n");
   process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: ${encodedDatabasePath} });
   setInterval(() => {}, 1_000);
 } else {
@@ -1226,8 +1228,8 @@ if (context.update?.status === "pending") {
         { token: "initial", update: "pending" },
         { token: "initial", update: "rolled-back" },
       ]);
-      assert.equal((yield* HostProcess.Environment).AIDE_TEST_SERVICE_TOKEN, "inherited");
-      assert.equal(yield* fs.readFileString(envPath), "AIDE_TEST_SERVICE_TOKEN=changed\n");
+      assert.equal((yield* HostProcess.Environment).PLATY_TEST_SERVICE_TOKEN, "inherited");
+      assert.equal(yield* fs.readFileString(envPath), "PLATY_TEST_SERVICE_TOKEN=changed\n");
     }),
   );
 
@@ -1235,7 +1237,7 @@ if (context.update?.status === "pending") {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-incomplete-restore-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-incomplete-restore-" });
       const dbPath = path.join(root, "statev2.sqlite");
       const backup = path.join(root, "runtime", "db-backup", "update-1");
       const statePath = path.join(root, "runtime", "service-state.json");
@@ -1274,7 +1276,7 @@ if (context.update?.status === "pending") {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-db-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-db-" });
         const statePath = path.join(root, "runtime", "service-state.json");
         const databasePath = path.join(root, "userdata", "state.sqlite");
         const databaseFile =
@@ -1293,7 +1295,7 @@ if (context.update?.status === "pending") {
         const encodedDatabasePath = JSON.stringify(databasePath);
         const childSource = `
 import { realpathSync, unlinkSync, writeFileSync } from "node:fs";
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   writeFileSync(context.update.dbPath, "database after migration");
   writeFileSync(context.update.dbPath + "-wal", "trial wal");
@@ -1383,7 +1385,7 @@ if (context.update?.status === "pending") {
       const path = yield* Path.Path;
       const journalMode = scenario === "delete" ? "delete" : "wal";
       const crash = scenario === "wal-crash";
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-online-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-online-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       const observationsPath = path.join(root, "observations.json");
@@ -1422,7 +1424,7 @@ import { readdirSync, statSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 const paths = ${encoded};
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   writeFileSync(paths.observationsPath + ".trial", JSON.stringify(
     readdirSync(paths.root + "/runtime/db-backup/" + context.update.id).sort(),
@@ -1625,7 +1627,7 @@ require("node:fs").copyFileSync(source, destination);
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-space-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-space-" });
         const statePath = path.join(root, "runtime", "service-state.json");
         const databasePath = path.join(root, "userdata", "state.sqlite");
         const replyPath = path.join(root, "rejection.txt");
@@ -1639,7 +1641,7 @@ require("node:fs").copyFileSync(source, destination);
         const childSource = `
 import { writeFileSync } from "node:fs";
 const paths = ${encoded};
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   writeFileSync(paths.trialMarker, "started");
   process.exit(1);
@@ -1714,7 +1716,7 @@ if (context.update?.status === "pending") {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-deferred-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-deferred-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const restartPending = path.join(root, "runtime", ".restart-pending");
       const databasePath = path.join(root, "userdata", "state.sqlite");
@@ -1725,9 +1727,9 @@ if (context.update?.status === "pending") {
       const childSource = `
 import { writeFileSync } from "node:fs";
 const paths = ${encoded};
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 if (context.update === undefined) {
-  // What \`aide update\` writes when the restart is deferred.
+  // What \`platy update\` writes when the restart is deferred.
   writeFileSync(paths.statePath, JSON.stringify({ protocol: ${SERVICE_LAUNCHER_PROTOCOL}, activeVersion: "1.1.0" }));
   writeFileSync(paths.restartPending, "1.1.0\\n");
   process.on("message", (message) => {
@@ -1780,7 +1782,7 @@ setInterval(() => {}, 1_000);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-control-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-control-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       const reportPath = path.join(root, "stopped-with-marker");
@@ -1849,7 +1851,7 @@ process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: paths.dat
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-online-stop-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-online-stop-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       yield* fs.makeDirectory(path.dirname(databasePath), { recursive: true });
@@ -1932,7 +1934,7 @@ process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: databaseP
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-backup-stop-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-backup-stop-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const childSource = "setInterval(() => {}, 1000);\n";
       for (const version of ["1.0.0", "1.1.0"]) {
@@ -1985,7 +1987,9 @@ process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: databaseP
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-backup-bystander-" });
+        const root = yield* fs.makeTempDirectoryScoped({
+          prefix: "platy-service-backup-bystander-",
+        });
         const statePath = path.join(root, "runtime", "service-state.json");
         const dbPath = path.join(root, "userdata", "state.sqlite");
         yield* fs.makeDirectory(path.dirname(dbPath), { recursive: true });
@@ -2005,7 +2009,7 @@ process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: databaseP
           yield* fs.rename(`${dbPath}${suffix}.left`, `${dbPath}${suffix}`);
         }
 
-        // A CLI command such as `aide auth session issue` opens and closes the database mid-copy.
+        // A CLI command such as `platy auth session issue` opens and closes the database mid-copy.
         const bin = path.join(root, "bin");
         yield* fs.makeDirectory(bin, { recursive: true });
         yield* fs.writeFileString(
@@ -2030,7 +2034,7 @@ process.exit(rejected ? 1 : 0);
         yield* Effect.addFinalizer(() => Effect.sync(() => vi.unstubAllEnvs()));
 
         const childSource = `
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 process.exit(context.update?.status === "pending" ? 1 : 0);
 `;
         for (const version of ["1.0.0", "1.1.0"]) {
@@ -2084,7 +2088,7 @@ process.exit(context.update?.status === "pending" ? 1 : 0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-restore-full-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-restore-full-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const dbPath = path.join(root, "userdata", "statev2.sqlite");
       yield* fs.makeDirectory(path.dirname(dbPath), { recursive: true });
@@ -2130,7 +2134,7 @@ process.exit(context.update?.status === "pending" ? 1 : 0);
           path,
           path.join(root, "runtime", "versions", version),
           `
-const context = JSON.parse(process.env.AIDE_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.PLATY_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") process.exit(1);
 process.on("message", () => {});
 process.send("ready");
@@ -2198,7 +2202,7 @@ process.send("ready");
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-backup-failed-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-backup-failed-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const dbPath = path.join(root, "userdata", "missing.sqlite");
       for (const version of ["1.0.0", "1.1.0"]) {
@@ -2244,7 +2248,7 @@ process.send("ready");
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-blocker-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-blocker-" });
       const databasePath = path.join(root, "state.sqlite");
       yield* writeSparseFile(databasePath, 10 * 1024 ** 3);
       const check = (free: number, cloneable: boolean) =>
@@ -2269,7 +2273,7 @@ process.send("ready");
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-launcher-metadata-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-launcher-metadata-" });
       const databasePath = path.join(root, "state.sqlite");
       yield* writeSparseFile(databasePath, 8 * 1024 ** 3);
       const check = (

@@ -1,6 +1,6 @@
-import type { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import type { GitRunStackedActionResult } from "@aide/contracts/git";
+import type { CommandId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import type { GitRunStackedActionResult } from "@platy/contracts/git";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

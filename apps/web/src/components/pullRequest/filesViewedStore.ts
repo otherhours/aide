@@ -2,9 +2,9 @@ import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestFilesViewedResult, PullRequestRef } from "@aide/contracts/pullRequest";
+} from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestFilesViewedResult, PullRequestRef } from "@platy/contracts/pullRequest";
 
 import { getMessages, msg } from "gt-react";
 

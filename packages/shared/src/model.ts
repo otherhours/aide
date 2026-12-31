@@ -5,9 +5,9 @@ import {
   type ProviderOptionSelection,
   MODEL_SLUG_ALIASES_BY_PROVIDER,
   ModelCapabilities,
-} from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { copySorted } from "./Array.ts";
@@ -126,7 +126,7 @@ export function draftModelPickMatchesThread(pick: ModelSelection, thread: ModelS
   return modelSelectionsEqual(withoutFastModeOff(pick), withoutFastModeOff(thread));
 }
 
-/** Cursor ACP can default Fast to true; aide requires a user selection. */
+/** Cursor ACP can default Fast to true; platy requires a user selection. */
 export function withImplicitFastModeDefault(
   caps: ModelCapabilities,
   modelOptions: ReadonlyArray<ProviderOptionSelection> | null | undefined,
@@ -291,7 +291,7 @@ export function getProviderOptionStatedValue(
 }
 
 /** The variant choice that sends no variant; distinct from any variant name a provider defines. */
-export const DEFAULT_VARIANT_CHOICE_ID = "aide:default";
+export const DEFAULT_VARIANT_CHOICE_ID = "platy:default";
 
 export function getProviderOptionCurrentValue(
   descriptor: ProviderOptionDescriptor | null | undefined,
@@ -566,22 +566,6 @@ export function createModelSelection(
     model,
   };
   return selections.length > 0 ? { ...base, options: selections } : base;
-}
-
-// A queued turn keeps its other explicit choices even if the catalog changed while offline.
-export function normalizeQueuedCodexEffort(
-  selection: ModelSelection,
-  capabilities: ModelCapabilities | null | undefined,
-): ModelSelection {
-  const effort = getModelSelectionStringOptionValue(selection, "reasoningEffort");
-  if (!capabilities || !effort || !selection.options) return selection;
-  const descriptor = capabilities.optionDescriptors?.find(({ id }) => id === "reasoningEffort");
-  const value =
-    descriptor?.type === "select" ? resolveDescriptorChoiceValue(descriptor, effort) : undefined;
-  if (value === effort) return selection;
-  const options = selection.options.filter(({ id }) => id !== "reasoningEffort");
-  if (value) options.push({ id: "reasoningEffort", value });
-  return createModelSelection(selection.instanceId, selection.model, options);
 }
 
 export function normalizeSelectionOptions(

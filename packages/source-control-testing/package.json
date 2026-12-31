@@ -1,5 +1,5 @@
 {
-  "name": "@aide/source-control-testing",
+  "name": "@platy/source-control-testing",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,10 +7,10 @@
     "./TestSourceControlHost": "./src/TestSourceControlHost.ts"
   },
   "dependencies": {
+    "@platy/contracts": "workspace:*",
+    "@platy/shared": "workspace:*",
+    "@platy/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

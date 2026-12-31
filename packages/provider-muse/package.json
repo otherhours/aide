@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-muse",
+  "name": "@platy/provider-muse",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,16 +12,16 @@
     "./testing": "./src/testing.ts"
   },
   "dependencies": {
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
     "@muse-code/sdk": "1.4.6",
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
+    "@platy/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@aide/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

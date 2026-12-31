@@ -67,7 +67,7 @@ it.effect("takes only a live sign-in token of this account service, and never th
       Layer.provideMerge(
         ConfigProvider.layer(
           ConfigProvider.fromUnknown({
-            AIDE_CLERK_PUBLISHABLE_KEY: `pk_test_${btoa("clerk.example.test$")}`,
+            PLATY_CLERK_PUBLISHABLE_KEY: `pk_test_${btoa("clerk.example.test$")}`,
           }),
         ),
       ),

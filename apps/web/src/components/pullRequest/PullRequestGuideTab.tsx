@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import type { PullRequestReviewGuideStop } from "@aide/contracts/pullRequestReviewGuide";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
+import type { PullRequestReviewGuideStop } from "@platy/contracts/pullRequestReviewGuide";
 import { Link } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { ScrollTextIcon, TriangleAlertIcon } from "lucide-react";
@@ -89,7 +89,7 @@ export function PullRequestGuideTab({
   if (guide !== lastGuide) setLastGuide(guide);
   const tourShown = active && guide !== null;
   const reportTourShown = useEffectEvent(() => onTourShown?.());
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- tells the parent once the loaded guide tour is on screen, which data arrival can cause
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- tells the parent once the loaded guide tour is on screen, which data arrival can cause
   useEffect(() => {
     if (tourShown) reportTourShown();
   }, [tourShown]);
@@ -160,7 +160,7 @@ export function PullRequestGuideTab({
   const banner =
     stale || failure !== null || running ? (
       <Alert variant={running ? "info" : "warning"}>
-        {running ? <Spinner /> : <TriangleAlertIcon />}
+        {running ? <Spinner size="md" /> : <TriangleAlertIcon />}
         <AlertDescription>
           {running ? (
             gt`Rewriting this guide. You will be told when the new one is ready.`

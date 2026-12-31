@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 const CHAPTERS = String.raw`{\rtf1\ansi\pard\pagebb Chapter one\par
 Chapter two\par
@@ -10,10 +10,10 @@ Chapter three\par
 test(
   "An RTF page break before applies to following paragraphs until reset",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo", { "chapters.rtf": CHAPTERS });
-    const thread = await aide.thread({ project, title: "Review chapters", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("demo", { "chapters.rtf": CHAPTERS });
+    const thread = await platy.thread({ project, title: "Review chapters", messages: ["Start"] });
+    await platy.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 
     await browser.keyboard.press("Control+p");

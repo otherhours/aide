@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -43,7 +43,7 @@ const useWorktreeRepositoryChoiceStore = create<WorktreeRepositoryChoiceStore>()
       },
     }),
     {
-      name: "aide:worktree-repository-choices:v1",
+      name: "platy:worktree-repository-choices:v1",
       storage: choiceStorage,
       partialize: ({ chosenByProject, baseBranchByProject }) => ({
         chosenByProject,

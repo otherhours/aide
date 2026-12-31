@@ -1,5 +1,5 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import { restoreHistoryPageBodies } from "@aide/shared/orchestrationV2DedupedBodies";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import { restoreHistoryPageBodies } from "@platy/shared/orchestrationV2DedupedBodies";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

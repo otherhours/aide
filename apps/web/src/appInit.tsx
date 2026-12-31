@@ -1,13 +1,9 @@
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ClientSettings } from "@aide/contracts/settings";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@platy/client-runtime/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ClientSettings } from "@platy/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
-import { scratchProjectDefaultLabel } from "@aide/client-runtime/state/scratch-project-title";
+import { scratchProjectDefaultLabel } from "@platy/client-runtime/state/scratch-project-title";
 import { getMessages, msg, onLocaleChange } from "gt-react";
 
 import { applyAppearanceContrast } from "./appearanceContrast";
@@ -60,6 +56,7 @@ import {
   subscribeClientSettings,
 } from "./hooks/useSettings";
 import { syncBrowserChromeTheme } from "./hooks/useTheme";
+import { useRightPanelStore } from "./rightPanelStore";
 import { startThreadVisitedMigration } from "./hooks/useThreadVisitedMigration";
 import { installDesktopPasteAsText } from "./lib/desktopPasteAsText";
 import { syncDocumentPinchZoomAttribute } from "./lib/pinchZoom";
@@ -270,6 +267,15 @@ function startBrowserChromeThemeSync(router: AppRouter): void {
   router.subscribe("onResolved", resync);
 }
 
+function startThreadPanelDefaultSync(): void {
+  const sync = () =>
+    useRightPanelStore
+      .getState()
+      .setThreadPanelInlineOpenByDefault(getClientSettings().threadDetailsOpenByDefault);
+  sync();
+  subscribeClientSettings(sync);
+}
+
 /**
  * Chat overlays belong to the thread they were opened in, so they drop when its view goes: the
  * route leaves the thread, or its pop-out closes.
@@ -351,6 +357,7 @@ export function startAppServices(): AppRouter {
   startBrowserChromeThemeSync(router);
   startDefaultThemeAdoption();
   startModelPreferencesMigration();
+  startThreadPanelDefaultSync();
   startFollowingWorkspaceDefaults();
   startGitHubStarPromptSync();
   startAgentOpenedPreviews((host) => {

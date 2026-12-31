@@ -9,18 +9,18 @@ import type {
   Todo as OpenCodeTodo,
   ToolPart,
 } from "@opencode-ai/sdk/v2";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { getModelSelectionStringOptionValue, trimMessageText } from "@aide/shared/model";
-import { causeErrorTag } from "@aide/shared/observability";
-import { mcpServerVariableRecord } from "@aide/contracts/agentTools";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { getModelSelectionStringOptionValue, trimMessageText } from "@platy/shared/model";
+import { causeErrorTag } from "@platy/shared/observability";
+import { mcpServerVariableRecord } from "@platy/contracts/agentTools";
 import type {
   PlanId,
   ProviderSessionId,
   RuntimeRequestId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2ConversationMessage,
@@ -35,16 +35,16 @@ import type {
   OrchestrationV2RuntimeRequest,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { ProviderRequestKind } from "@aide/contracts/providerPolicy";
-import { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { AgentFeedbackMode } from "@aide/contracts/settings";
-import { settingsSecretLiteral } from "@aide/contracts/settingsSecretValue";
+} from "@platy/contracts/providerInstance";
+import type { ProviderRequestKind } from "@platy/contracts/providerPolicy";
+import { ProviderSetupError } from "@platy/contracts/providerSetup";
+import type { AgentFeedbackMode } from "@platy/contracts/settings";
+import { settingsSecretLiteral } from "@platy/contracts/settingsSecretValue";
 import type { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";
@@ -64,39 +64,36 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { brokenVersionDetail } from "@aide/provider-core/server/compatibility";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { mcpToolPresentation } from "@aide/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@aide/provider-core/server/mcpSession";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
+import { brokenVersionDetail } from "@platy/provider-core/server/compatibility";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import { mcpToolPresentation } from "@platy/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@platy/provider-core/server/mcpSession";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@aide/provider-core/server/nativeProtocolLogging";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { aideOrchestrationSystemPrompt } from "@aide/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
+} from "@platy/provider-core/server/nativeProtocolLogging";
+import { mergeProviderInstanceEnvironment } from "@platy/provider-core/server/instanceEnvironment";
+import { platyOrchestrationSystemPrompt } from "@platy/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@platy/provider-core/server/runtimeInstructions";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "./providerErrorMessage.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import {
-  makeProviderFailure,
-  makeProviderRetryTurnItem,
-} from "@aide/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@aide/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure, makeProviderRetryTurnItem } from "@platy/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@platy/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@platy/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@aide/provider-core/server/adapterDriver";
+} from "@platy/provider-core/server/adapterDriver";
 import {
   makeSubagentChildThread,
   subagentThreadTitle,
-} from "@aide/provider-core/server/subagentProjection";
+} from "@platy/provider-core/server/subagentProjection";
 import {
   appNotesText,
   recordAppNotes,
@@ -418,7 +415,7 @@ function renderOpenCodeCompactionTail(messages: ReadonlyArray<OpenCodeMessageWit
 
 // Metadata on the compacted copy's tail message naming the session it was copied from; earlier
 // turns' message ids live there, since a fork gives every message a new id.
-const OPENCODE_COMPACTED_FROM = "aideCompactedFrom";
+const OPENCODE_COMPACTED_FROM = "platyCompactedFrom";
 const isCompactionSource = Schema.is(
   Schema.Struct({
     id: Schema.String,
@@ -570,7 +567,7 @@ interface OpenCodeSubagentContext {
   launch: ToolPart | null;
 }
 
-/** Root work OpenCode began with no aide turn, such as a background task's result; held until a run admits it. */
+/** Root work OpenCode began with no platy turn, such as a background task's result; held until a run admits it. */
 interface OpenCodeWake {
   readonly events: Array<OpenCodeEvent>;
   // A user message alone can be a late update; only a busy root is work worth a run.
@@ -944,17 +941,17 @@ function permissionRuleEquals(
 }
 
 /**
- * Separates the parent rules aide writes into a child from the child's own rules, so a restarted
+ * Separates the parent rules platy writes into a child from the child's own rules, so a restarted
  * server can drop stale parent rules. OpenCode names tools with `[A-Za-z0-9_-]` only, so no tool
  * has this permission, and an `ask` is neither forwarded to grandchildren nor an allow config adds.
  */
 const OPENCODE_CHILD_RULES_MARKER = {
-  permission: "aide/child-rules",
+  permission: "platy/child-rules",
   pattern: "*",
   action: "ask",
 } as const;
 
-/** The denies aide writes for any policy below full access; in a child they came from its parent. */
+/** The denies platy writes for any policy below full access; in a child they came from its parent. */
 const OPENCODE_POLICY_DENIES: PermissionRuleset = [
   { permission: "*", pattern: "*", action: "deny" },
   ...OPENCODE_RESTRICTED_PERMISSIONS.map((permission) => ({
@@ -968,7 +965,7 @@ const OPENCODE_POLICY_DENIES: PermissionRuleset = [
 
 /**
  * Children inherit only deny/external-directory rules; restore parent policy while retaining agent restrictions.
- * `previousParentRules` are the parent rules already written into `childRules` by a aide that wrote no marker.
+ * `previousParentRules` are the parent rules already written into `childRules` by a platy that wrote no marker.
  * The last matching rule wins, so a child keeps only its own denies: anything else could widen the parent policy.
  */
 export function openCodeChildPermissionRules(
@@ -1344,16 +1341,16 @@ export const makeOpenCodeAdapter = Effect.fn("makeOpenCodeAdapter")(function* (
         });
 
         const mcpSession = yield* mcpSessions.read(input.threadId);
-        const hasAideMcp = mcpSession !== undefined && !connection.external;
-        const orchestrationSystemPrompt = aideOrchestrationSystemPrompt(
-          hasAideMcp,
+        const hasPlatyMcp = mcpSession !== undefined && !connection.external;
+        const orchestrationSystemPrompt = platyOrchestrationSystemPrompt(
+          hasPlatyMcp,
           mcpSession?.capabilities?.has("device") === true,
           mcpSession?.capabilities?.has("preview") === true,
         );
-        if (hasAideMcp) {
+        if (hasPlatyMcp) {
           yield* OpenCodeRuntime.runOpenCodeSdk("mcp.add", () =>
             client.mcp.add({
-              name: "aide",
+              name: "platy",
               config: {
                 type: "remote",
                 url: mcpSession.endpoint,
@@ -1363,9 +1360,9 @@ export const makeOpenCodeAdapter = Effect.fn("makeOpenCodeAdapter")(function* (
             }),
           );
         }
-        // A server aide starts serves this session alone. An external one shares
+        // A server platy starts serves this session alone. An external one shares
         // added servers with every client in the directory, including threads
-        // that switched them off, so it gets none, like aide's own. One that fails
+        // that switched them off, so it gets none, like platy's own. One that fails
         // to register must not stop the session.
         yield* Effect.forEach(
           connection.external
@@ -1436,7 +1433,7 @@ export const makeOpenCodeAdapter = Effect.fn("makeOpenCodeAdapter")(function* (
         const variantCache: OpenCodeRuntime.OpenCodeVariantCache = new Map();
         // OpenCode reads its config once per server; undefined until read.
         let compactionConfig: { readonly value: OpenCodeCompactionConfig | undefined } | undefined;
-        // A server aide did not start may run with another output cap; OpenCode does not report it.
+        // A server platy did not start may run with another output cap; OpenCode does not report it.
         const outputTokenMax =
           (connection.external
             ? undefined
@@ -2050,7 +2047,7 @@ export const makeOpenCodeAdapter = Effect.fn("makeOpenCodeAdapter")(function* (
             const resumedChild = knownChild?.parentSubagent == null ? undefined : knownChild;
             const resumingUnknownChild =
               resumedChild === undefined && recordString(input, "task_id") === childSessionId;
-            // A child aide wrote before the marker existed holds parent rules aide no longer knows.
+            // A child platy wrote before the marker existed holds parent rules platy no longer knows.
             const childPermission = openCodeChildPermissionRules(
               parentRules,
               nativeChildSession.permission ?? [],
@@ -3450,7 +3447,7 @@ export const makeOpenCodeAdapter = Effect.fn("makeOpenCodeAdapter")(function* (
             onRunEndedWithoutStarting: () => stopWake(state, wake),
           });
 
-        // Callers hold eventPermit. A root user message with no aide turn starts a wake; its work stays
+        // Callers hold eventPermit. A root user message with no platy turn starts a wake; its work stays
         // held, with that of children no turn has claimed yet, until startTurn takes it.
         const acceptEvent = Effect.fnUntraced(function* (event: OpenCodeEvent) {
           const sessionId = sessionWorkEventSessionId(event);
@@ -4092,7 +4089,7 @@ export const makeOpenCodeAdapter = Effect.fn("makeOpenCodeAdapter")(function* (
               harness: "OpenCode",
               model: turn.modelSelection.model,
               reasoningEffort: variant,
-              agentFeedback: hasAideMcp ? turn.agentFeedback : "off",
+              agentFeedback: hasPlatyMcp ? turn.agentFeedback : "off",
               runtimePolicy: turn.runtimePolicy,
             }),
           ]

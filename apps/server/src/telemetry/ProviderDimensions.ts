@@ -1,7 +1,7 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { ServerProvider } from "@aide/contracts/server";
-import { scrubModelId } from "@aide/shared/telemetryScrub";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
+import type { ServerProvider } from "@platy/contracts/server";
+import { scrubModelId } from "@platy/shared/telemetryScrub";
 
 import { BUNDLED_MODEL_MANIFEST } from "../provider/ModelManifest.ts";
 
@@ -59,7 +59,7 @@ const SIGNS_IN_TO_VENDOR: Readonly<Record<string, (type: string | undefined) => 
 // A custom endpoint serves whatever names its owner chose, and so can one that could not be read.
 // A list that is not from a complete, ready probe can still hold such names: the registry keeps
 // earlier models when a probe fails.
-export const listsVendorModels = ({ driver, auth, status, modelsIncomplete }: ServerProvider) =>
+const listsVendorModels = ({ driver, auth, status, modelsIncomplete }: ServerProvider) =>
   status === "ready" &&
   modelsIncomplete !== true &&
   auth.endpoint === undefined &&
@@ -120,7 +120,7 @@ export function modelLabel(
 }
 
 /** The ids a catalog can list a reported model under: without its vendor, date or effort. */
-export function modelIdCandidates(model: string): ReadonlyArray<string> {
+function modelIdCandidates(model: string): ReadonlyArray<string> {
   const leaf = model.slice(model.lastIndexOf("/") + 1);
   return [model, leaf, leaf.replace(DATED_SNAPSHOT, ""), leaf.replace(EFFORT_SUFFIX, "")];
 }
@@ -216,7 +216,7 @@ export function handoffSettings(tool: string, args: unknown, result: unknown): F
         targetChosen: threads.some((thread) => asFields(thread).target !== undefined),
       };
     }
-    case "aide_thread_launch":
+    case "platy_thread_launch":
       return defined({
         targetChosen: input.modelSelection !== undefined,
         workspace:
@@ -228,7 +228,7 @@ export function handoffSettings(tool: string, args: unknown, result: unknown): F
                 "existing_worktree",
               ]) ?? "root"),
       });
-    case "aide_thread_send":
+    case "platy_thread_send":
       return defined({
         delivery: oneOf(stringField(output, "delivery"), [
           "started",
@@ -237,7 +237,7 @@ export function handoffSettings(tool: string, args: unknown, result: unknown): F
           "restarted",
         ]),
       });
-    case "aide_thread_send_attachments":
+    case "platy_thread_send_attachments":
       return { delivery: "auto" };
     case "schedule_task": {
       // Omitting the input lets the server decide, so read the saved task.

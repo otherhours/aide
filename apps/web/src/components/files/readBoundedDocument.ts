@@ -2,7 +2,7 @@ import {
   downloadError,
   downloadWithRetry,
   filePreviewResponseSize,
-} from "@aide/client-runtime/file-preview";
+} from "@platy/client-runtime/file-preview";
 import { isPreviewError, PreviewError } from "./previewFailure";
 
 interface ReadOptions {

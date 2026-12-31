@@ -2,7 +2,7 @@
 import * as NodeChildProcess from "node:child_process";
 import * as NodeOS from "node:os";
 import * as NodeSea from "node:sea";
-import type { SpeechStreamText } from "@aide/contracts/speech";
+import type { SpeechStreamText } from "@platy/contracts/speech";
 import { createSpeechAudio } from "./audio.ts";
 import { rawAsset } from "../rawAsset.ts";
 
@@ -11,7 +11,7 @@ const entry =
   rawAsset("speech/dictation.raw.mjs");
 
 type Reply = {
-  readonly type: "aide-speech-reply";
+  readonly type: "platy-speech-reply";
   readonly ok: boolean;
   readonly text?: string;
   readonly error?: string;
@@ -170,7 +170,7 @@ async function loadNativeSpeechModelOnce(
       typeof message !== "object" ||
       message === null ||
       !("type" in message) ||
-      message.type !== "aide-speech-reply"
+      message.type !== "platy-speech-reply"
     )
       return;
     const reply = message as Reply;

@@ -7,7 +7,7 @@ import {
   clearComposerDraftHistory,
   clearComposerDraftHistoryWhere,
   forgetComposerDraftEditorState,
-} from "@aide/client-runtime/composer-editor/draft-history-cache";
+} from "@platy/client-runtime/composer-editor/draft-history-cache";
 import {
   clearPendingKeysWhere,
   hasPendingKeys,
@@ -19,38 +19,35 @@ import {
 } from "./components/chat/preparingComposerImages";
 import { base64Bytes } from "./lib/base64";
 import { elementContextToPreviewAnnotation } from "./lib/elementContext";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PastedTextAttachmentSource,
   SnapShotSource,
-} from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/chatAttachment";
 import {
   ResponseContextRecord,
   ElementContextDetails,
   ThreadContextRecord,
   EnvironmentContextRecord,
-} from "@aide/contracts/composerContext";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
-import {
-  PreviewAnnotationPayloadSchema,
-  type PreviewAnnotationPayload,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/composerContext";
+import type { ScopedProjectRef, ScopedThreadRef } from "@platy/contracts/environment";
+import { PreviewAnnotationPayloadSchema, type PreviewAnnotationPayload } from "@platy/contracts/ipc";
 import {
   DEFAULT_MODEL,
   DEFAULT_MODEL_BY_PROVIDER,
   ProviderOptionSelection,
   ProviderOptionSelections,
-} from "@aide/contracts/model";
-import { ModelSelection } from "@aide/contracts/modelSelection";
-import { ThreadGroup, sameThreadGroup } from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/model";
+import { ModelSelection } from "@platy/contracts/modelSelection";
+import { ThreadGroup, sameThreadGroup } from "@platy/contracts/orchestrationV2";
 import {
   defaultInstanceIdForDriver,
   ProviderInstanceId,
   ProviderDriverKind,
-} from "@aide/contracts/providerInstance";
-import { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/contracts/providerInstance";
+import { ProviderInteractionMode, RuntimeMode } from "@platy/contracts/providerPolicy";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   lazyScopedThreadKeySet,
   parseScopedProjectKey,
@@ -59,7 +56,7 @@ import {
   scopeProjectRef,
   scopedThreadKey,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
+} from "@platy/client-runtime/environment";
 import * as Schema from "effect/Schema";
 import * as Equal from "effect/Equal";
 import * as Effect from "effect/Effect";
@@ -69,7 +66,7 @@ import {
   draftModelPickMatchesThread,
   normalizeCustomModelSlug,
   normalizeModelSlug,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -77,12 +74,12 @@ import * as Option from "effect/Option";
 import type {
   EnvironmentShellState,
   EnvironmentThreadShell,
-} from "@aide/client-runtime/state/shell";
+} from "@platy/client-runtime/state/shell";
 import {
   type AttachmentAddition,
   insertInAddedOrder,
-} from "@aide/client-runtime/state/attachments";
-import { subscribeMovedThreadDrafts } from "@aide/client-runtime/state/peerLinks";
+} from "@platy/client-runtime/state/attachments";
+import { subscribeMovedThreadDrafts } from "@platy/client-runtime/state/peerLinks";
 import { waitForDraftHeroTransition } from "./components/chat/draftHeroTransition";
 import { readThreadPreviewState } from "./previewStateStore";
 import {
@@ -108,7 +105,7 @@ import {
   ensureInlineContextReferences,
   formatInlineContextReference,
   removeInlineContextReference,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@platy/client-runtime/composer-editor/inline-context-references";
 import {
   fileContextReference,
   previewAnnotationContextId,
@@ -130,8 +127,8 @@ import {
   replaceComposerContextReferences,
   toComposerContextId,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
-import { UnifiedSettings } from "@aide/contracts/settings";
+} from "@platy/shared/composerContextReferences";
+import { UnifiedSettings } from "@platy/contracts/settings";
 
 const isElementContextDetails = Schema.is(ElementContextDetails);
 import { ReviewCommentContextSchema, type ReviewCommentContext } from "./reviewCommentContext";
@@ -144,7 +141,7 @@ const isSnapShotSource = Schema.is(SnapShotSource);
 const isPreviewAnnotationPayload = Schema.is(PreviewAnnotationPayloadSchema);
 const isResponseContextRecord = Schema.is(ResponseContextRecord);
 
-export const COMPOSER_DRAFT_STORAGE_KEY = "aide:composer-drafts:v1";
+export const COMPOSER_DRAFT_STORAGE_KEY = "platy:composer-drafts:v1";
 const COMPOSER_DRAFT_STORAGE_VERSION = 9;
 const DraftThreadEnvModeSchema = Schema.Literals(["local", "worktree"]);
 export type DraftThreadEnvMode = typeof DraftThreadEnvModeSchema.Type;
@@ -1807,11 +1804,14 @@ function getComposerDraftState(
 /** Where a draft lives now: its thread once promoted, or null once it was discarded. */
 export function resolveLiveComposerDraftTarget(
   target: ComposerThreadTarget,
+  activeTarget?: ComposerThreadTarget,
 ): ComposerThreadTarget | null {
   if (typeof target !== "string") return target;
   const state = composerDraftStore.getState();
   const promoted = state.promotedDraftRedirects[target];
   if (promoted) return promoted;
+  // Clearing the prompt can remove the last stored field while the queued edit stays open.
+  if (target === activeTarget && queuedRunEditThreadRef(target)) return target;
   return state.draftThreadsByThreadKey[target] || state.draftsByThreadKey[target] ? target : null;
 }
 
@@ -2384,7 +2384,7 @@ function normalizePersistedDraftsByThreadId(
       }
     }
     const migratedPrompt = promptCandidate.replace(
-      /!?\[([^\]\r\n]*)\]\(aide-context:\/\/v1\/([a-z-]+)\/([^/()\r\n]+)\)/g,
+      /!?\[([^\]\r\n]*)\]\(platy-context:\/\/v1\/([a-z-]+)\/([^/()\r\n]+)\)/g,
       (source, label: string, kind: string, id: string) => {
         const contextId = contextIds.get(`${kind}/${id}`);
         return contextId ? formatInlineContextReference({ kind, contextId, label }) : source;

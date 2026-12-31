@@ -3,9 +3,9 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./platy.ts";
 
 const decodeThread = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Struct({ threadId: Schema.String })),
@@ -14,14 +14,14 @@ const decodeThread = Schema.decodeUnknownSync(
 test(
   "Deleting the last thread removes its confirmed worktree",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("demo");
     const title = "Worktree thread";
     const git = async (...args: string[]) =>
       (await runPromise(run("git", args, { cwd: project }))).stdout.trim();
     const start = (model: string) =>
       runPromise(
-        makeState(AIDE_HOME).cli([
+        makeState(PLATY_HOME).cli([
           "thread",
           "start",
           project,
@@ -64,7 +64,7 @@ test(
     await git("--git-dir=.", "config", "core.bare", "true");
     await git("--git-dir=.", "worktree", "repair", worktree);
 
-    await aide.open(decodeThread(started.stdout));
+    await platy.open(decodeThread(started.stdout));
     await screen.getByRole("button", `Thread actions for ${title}`).tap();
     await screen.getByRole("menuitem", "Delete", { exact: true }).tap();
     const dialog = screen.getByRole("alertdialog");

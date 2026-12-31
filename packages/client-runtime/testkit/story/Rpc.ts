@@ -1,15 +1,15 @@
-import { ClientActivityReportInput } from "@aide/contracts/background";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { ClientActivityReportInput } from "@platy/contracts/background";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import {
   ServerConfig,
   ServerConfigStreamEvent,
   compactProviderModelCapabilities,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
-} from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@aide/contracts/settings";
-import { splitSocketFrame } from "@aide/shared/socketFrameParts";
+} from "@platy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@platy/contracts/settings";
+import { splitSocketFrame } from "@platy/shared/socketFrameParts";
 import { expect } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

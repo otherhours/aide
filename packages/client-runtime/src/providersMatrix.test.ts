@@ -1,7 +1,7 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceConfig } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceConfig } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,20 +1,20 @@
-import type { AssetCreateUrlResult, AssetResource } from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SnapShotSource } from "@aide/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { AssetCreateUrlResult, AssetResource } from "@platy/contracts/assets";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SnapShotSource } from "@platy/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 
 import type { ComposerFileAttachment } from "../../composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../types";
-import { imageMimeType } from "@aide/shared/image";
-import { videoMimeType } from "@aide/shared/video";
+import { imageMimeType } from "@platy/shared/image";
+import { videoMimeType } from "@platy/shared/video";
 import { getMessages, msg } from "gt-react";
 
-import { resolveMediaSource } from "@aide/client-runtime/media-source";
-import { resolveAssetUrl } from "@aide/client-runtime/state/assets";
+import { resolveMediaSource } from "@platy/client-runtime/media-source";
+import { resolveAssetUrl } from "@platy/client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import type { MediaActionSource } from "../media/MediaActions";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

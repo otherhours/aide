@@ -1,10 +1,10 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { VcsListRefsResult } from "@aide/contracts/git";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { VcsListRefsResult } from "@platy/contracts/git";
 import type {
   OrchestrationV2ShellSnapshot,
   OrchestrationV2ThreadDetailSnapshot,
-} from "@aide/contracts/orchestrationV2";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@platy/contracts/orchestrationV2";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -68,7 +68,7 @@ export class ConnectionTargetStore extends Context.Service<
       ConnectionPersistenceError
     >;
   }
->()("@aide/client-runtime/platform/persistence/ConnectionTargetStore") {}
+>()("@platy/client-runtime/platform/persistence/ConnectionTargetStore") {}
 
 export class ConnectionRegistrationStore extends Context.Service<
   ConnectionRegistrationStore,
@@ -111,7 +111,7 @@ export class ConnectionRegistrationStore extends Context.Service<
       routeId: string | null,
     ) => Effect.Effect<void, ConnectionPersistenceError>;
   }
->()("@aide/client-runtime/platform/persistence/ConnectionRegistrationStore") {}
+>()("@platy/client-runtime/platform/persistence/ConnectionRegistrationStore") {}
 
 export class EnvironmentCacheStore extends Context.Service<
   EnvironmentCacheStore,
@@ -185,11 +185,11 @@ export class EnvironmentCacheStore extends Context.Service<
       environmentId: EnvironmentId,
     ) => Effect.Effect<void, ConnectionPersistenceError>;
   }
->()("@aide/client-runtime/platform/persistence/EnvironmentCacheStore") {}
+>()("@platy/client-runtime/platform/persistence/EnvironmentCacheStore") {}
 
 export class EnvironmentOwnedDataCleanup extends Context.Reference<{
   readonly clear: (environmentId: EnvironmentId) => Effect.Effect<void>;
-}>("@aide/client-runtime/platform/persistence/EnvironmentOwnedDataCleanup", {
+}>("@platy/client-runtime/platform/persistence/EnvironmentOwnedDataCleanup", {
   defaultValue: () => ({
     clear: () => Effect.void,
   }),

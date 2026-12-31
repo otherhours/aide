@@ -1,9 +1,9 @@
-import type { ServerObservability } from "@aide/contracts/server";
+import type { ServerObservability } from "@platy/contracts/server";
 import {
   keepRoutineSample,
   ROUTINE_ATTRIBUTE,
   SLOW_ROUTINE_SPAN_NANOS,
-} from "@aide/shared/routineSpan";
+} from "@platy/shared/routineSpan";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -22,7 +22,7 @@ const MAX_PENDING = 512;
 const BATCH_SIZE = 64;
 const RECOVERY_GRACE_MS = 750;
 const MAX_STORED_UPLOADS = 16;
-const UNSENT_KEY = "aide:browser-traces:unsent";
+const UNSENT_KEY = "platy:browser-traces:unsent";
 const decodeUnsent = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Array(Schema.String)));
 
 type UploadPolicy = NonNullable<ServerObservability["browserTraceUpload"]>;

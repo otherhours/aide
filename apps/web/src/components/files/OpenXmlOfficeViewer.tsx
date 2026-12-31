@@ -1,7 +1,7 @@
 import { FilePasswordPrompt } from "./FilePasswordPrompt";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { lazyPanel } from "~/lib/lazyPanel";
-import type { OfficePreviewKind } from "@aide/shared/filePreview";
+import type { OfficePreviewKind } from "@platy/shared/filePreview";
 import { useMessages, msg, T, useGT } from "gt-react";
 import { useEffectEvent, useEffect, useRef, useState } from "react";
 
@@ -42,7 +42,7 @@ export default function OfficeViewer(
   const fail = useStableCallback((cause: unknown) =>
     setError(previewErrorText(cause, m(msg("Could not render this Office document.")), m)),
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Own the Open XML fetch, preparation worker, and timeout for this source and release them on cleanup.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Own the Open XML fetch, preparation worker, and timeout for this source and release them on cleanup.
   useEffect(() => {
     const controller = new AbortController();
     const worker = new Worker(new URL("./officePreview.worker.ts", import.meta.url), {

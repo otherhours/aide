@@ -1,12 +1,12 @@
 import { msg } from "gt-i18n";
 import { MarkedText, translatableMessage } from "../errors/translatable.ts";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@aide/contracts/environment";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { ServerSelfUpdateInput, ServerSelfUpdateResult } from "@aide/contracts/server";
+} from "@platy/contracts/environment";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import type { ServerSelfUpdateInput, ServerSelfUpdateResult } from "@platy/contracts/server";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -69,10 +69,6 @@ const reachOutdatedHost = Effect.fn("clientRuntime.connection.reachOutdatedHost"
   return { entry, prepared, descriptor };
 });
 
-// The normal session cannot read config from a host behind the protocol gate.
-export const describeOutdatedHost = (environmentId: EnvironmentId) =>
-  reachOutdatedHost(environmentId).pipe(Effect.map(({ descriptor }) => descriptor));
-
 /**
  * The normal session refuses to open against such a host, so this opens a bare
  * socket and calls only the self-update RPCs, whose wire shape has not changed
@@ -114,7 +110,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg`Update aide on ${{ host: descriptor.label }} manually; it cannot update itself.`,
+          msg`Update platy on ${{ host: descriptor.label }} manually; it cannot update itself.`,
         ),
       });
     }
@@ -236,7 +232,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg`${{ host: descriptor.label }} did not come back on a compatible aide version.`,
+          msg`${{ host: descriptor.label }} did not come back on a compatible platy version.`,
         ),
       });
     }

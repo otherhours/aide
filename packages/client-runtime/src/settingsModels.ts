@@ -1,14 +1,14 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerConfig, ServerProvider } from "@aide/contracts/server";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   resolveReportedProviderEnabled,
   type ServerSettings,
   textGeneratorForSelection,
-} from "@aide/contracts/settings";
-import { readCustomModelEntries } from "@aide/shared/model";
+} from "@platy/contracts/settings";
+import { readCustomModelEntries } from "@platy/shared/model";
 import * as Equal from "effect/Equal";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
@@ -30,7 +30,7 @@ export interface ModelSettingTarget {
 }
 
 /** How a model setting reads while no model is chosen. */
-export const UNSET_MODEL_LABELS: Readonly<Record<ModelSettingKey, string | Msg>> = {
+const UNSET_MODEL_LABELS: Readonly<Record<ModelSettingKey, string | Msg>> = {
   defaultModelSelection: msg("Automatic"),
   fallbackModelSelection: msg({ context: "no fallback model" })`None`,
   textGenerationModelSelection: msg("Automatic"),
@@ -40,7 +40,7 @@ export const UNSET_MODEL_LABELS: Readonly<Record<ModelSettingKey, string | Msg>>
  * What clearing the setting saves. Text generation has no null: with its default selection, the
  * server writes text with another provider when that one cannot run.
  */
-export const unsetModelSetting = (key: ModelSettingKey): ModelSelection | null =>
+const unsetModelSetting = (key: ModelSettingKey): ModelSelection | null =>
   DEFAULT_SERVER_SETTINGS[key];
 
 const findProvider = (
@@ -235,28 +235,4 @@ export function skipTargetsWithoutModel<
       ),
     note: lacking.length === 0 ? null : note,
   };
-}
-
-const textGenerationConfigs = new WeakMap<ServerConfig, ServerConfig>();
-
-/** The config with only the providers and models that write text such as titles. */
-export function textGenerationConfig(config: ServerConfig): ServerConfig {
-  let filtered = textGenerationConfigs.get(config);
-  if (filtered === undefined) {
-    filtered = {
-      ...config,
-      providers: config.providers.flatMap((provider) =>
-        provider.supportsTextGeneration === false
-          ? []
-          : [
-              {
-                ...provider,
-                models: provider.models.filter((model) => model.supportsTextGeneration !== false),
-              },
-            ],
-      ),
-    };
-    textGenerationConfigs.set(config, filtered);
-  }
-  return filtered;
 }

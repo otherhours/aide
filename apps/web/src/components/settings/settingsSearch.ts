@@ -1,17 +1,17 @@
 import { HOSTED_APP_CHANNEL } from "~/branding";
 import { isElectron } from "~/env";
 import { isMacPlatform, isWindowsPlatform, normalizeSearchText } from "~/lib/utils";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@aide/contracts/keybindings";
-import { hiddenSettingsTitle } from "@aide/client-runtime/hidden-settings";
-import { languageSearchTerms } from "@aide/client-runtime/locales";
-import type { EnvironmentConnectionPhase } from "@aide/client-runtime/connection";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@platy/contracts/keybindings";
+import { hiddenSettingsTitle } from "@platy/client-runtime/hidden-settings";
+import { languageSearchTerms } from "@platy/client-runtime/locales";
+import type { EnvironmentConnectionPhase } from "@platy/client-runtime/connection";
 import {
   sourceControlClients,
   type SourceControlDefinition,
   sourceControlProviderName,
-} from "@aide/client-runtime/source-control-clients";
-import { DEFAULT_KEYBINDINGS } from "@aide/shared/keybindings";
+} from "@platy/client-runtime/source-control-clients";
+import { DEFAULT_KEYBINDINGS } from "@platy/shared/keybindings";
 import * as Schema from "effect/Schema";
 import { mSource, msg, useMessages, type Msg } from "gt-react";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";
@@ -424,6 +424,12 @@ const SETTINGS_ROWS = [
     searchTerms: [msg("wide full width inline page render chart dashboard artifact centered")],
   },
   {
+    id: "thread-details-open-by-default",
+    title: msg("Show thread details"),
+    to: "/settings/appearance",
+    searchTerms: [msg("thread details card panel hide hidden default new threads space")],
+  },
+  {
     id: "thread-details-items",
     title: msg("Thread details"),
     to: "/settings/appearance",
@@ -454,6 +460,12 @@ const SETTINGS_ROWS = [
     title: msg("Render math"),
     to: "/settings/appearance",
     searchTerms: [msg("latex tex katex equations formulas markdown")],
+  },
+  {
+    id: "selection-actions",
+    title: msg("Selection actions"),
+    to: "/settings/appearance",
+    searchTerms: [msg("cite quote side chat read aloud select text double click popup toolbar")],
   },
   {
     id: "panel-animations",
@@ -657,7 +669,7 @@ const SETTINGS_ROWS = [
     title: msg("Guest links"),
     to: "/settings/labs",
     scope: "environment-defaults",
-    searchTerms: [msg("share guest invite link teammate watch aide connect tunnel")],
+    searchTerms: [msg("share guest invite link teammate watch platy connect tunnel")],
   },
   {
     id: "shared-threads",
@@ -1057,7 +1069,9 @@ const SETTINGS_ROWS = [
     id: "file-link-open-target",
     title: msg("Open file links in"),
     to: "/settings/chat",
-    searchTerms: [msg("click file path chip preview dialog popup modal right panel side panel")],
+    searchTerms: [
+      msg("click file path chip preview dialog popup modal right panel side panel editor vs code"),
+    ],
   },
   {
     id: "provider-update-checks",
@@ -1117,7 +1131,7 @@ const SETTINGS_ROWS = [
     scope: "project-defaults",
     searchTerms: [
       msg({ context: "settings section about creating worktrees" })`Creation`,
-      msg("git submodule init recursive top-level none worktree aide.json"),
+      msg("git submodule init recursive top-level none worktree platy.json"),
     ],
   },
   {
@@ -1215,7 +1229,7 @@ const SETTINGS_ROWS = [
   },
   {
     id: "cli-command",
-    title: msg("aide command"),
+    title: msg("platy command"),
     to: "/settings/about",
     searchTerms: [msg("cli terminal shell path install command line")],
     desktopOnly: true,
@@ -1274,7 +1288,7 @@ const SETTINGS_ROWS = [
     scope: "environment-defaults",
     agentFeedbackOnly: true,
     searchTerms: [
-      msg("report bug problem aide team send feedback agents tools automatic when i ask"),
+      msg("report bug problem platy team send feedback agents tools automatic when i ask"),
     ],
   },
   {
@@ -1509,7 +1523,7 @@ const SETTINGS_ROWS = [
   },
   {
     id: "pull-request-links-open-in-app",
-    title: msg("Open pull requests in aide"),
+    title: msg("Open pull requests in platy"),
     to: "/settings/diffs",
     searchTerms: [
       `pr commit links ${SOURCE_CONTROL_HOST_LABELS} browser external click default pull request view panel`,
@@ -1651,7 +1665,7 @@ const SETTINGS_ROWS = [
     title: msg("Actions"),
     to: "/settings/projects",
     scope: "project-defaults",
-    searchTerms: [msg("commands scripts setup run dev server checkout worktree aide.json import")],
+    searchTerms: [msg("commands scripts setup run dev server checkout worktree platy.json import")],
   },
   {
     id: "project-repositories",
@@ -1734,7 +1748,7 @@ const SETTINGS_ROWS = [
     to: "/settings/access",
     targetId: "access-settings",
     searchTerms: [
-      msg("aide connect devices approve deny trust revoke pairing code security account"),
+      msg("platy connect devices approve deny trust revoke pairing code security account"),
     ],
     cloudOnly: true,
     managedTunnelOnly: true,
@@ -1745,7 +1759,7 @@ const SETTINGS_ROWS = [
     title: msg("Hold webhooks while offline"),
     to: "/settings/access",
     targetId: "access-settings",
-    searchTerms: [msg("webhook automations offline queue mailbox aide connect")],
+    searchTerms: [msg("webhook automations offline queue mailbox platy connect")],
     cloudOnly: true,
     managedTunnelOnly: true,
   },
@@ -1789,7 +1803,7 @@ const SETTINGS_ROWS = [
     id: "remote-environments",
     title: msg("Environments"),
     to: "/settings/connections",
-    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved aide connect")],
+    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved platy connect")],
   },
   {
     id: "load-balancing",
@@ -1981,6 +1995,7 @@ const SETTINGS_SUBSECTIONS = {
       "chat-width",
       "html-preview-width",
       "thread-details-items",
+      "thread-details-open-by-default",
       "sidebar-row-layout",
       "effort-display",
       "math-rendering",

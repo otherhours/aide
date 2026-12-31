@@ -1,8 +1,8 @@
 import { assert, it } from "@effect/vitest";
-import { MessageId, ProviderTurnId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import { MessageId, ProviderTurnId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

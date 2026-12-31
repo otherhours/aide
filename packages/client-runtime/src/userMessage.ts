@@ -1,31 +1,30 @@
-import { ScheduledTaskId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment, ChatFileAttachment } from "@aide/contracts/chatAttachment";
+import { ScheduledTaskId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment, ChatFileAttachment } from "@platy/contracts/chatAttachment";
 import type {
   ComposerContextRecord,
   GuestMessageAttribution,
   OrchestrationMessageContext,
   ReviewCommentContextRecord,
-} from "@aide/contracts/composerContext";
+} from "@platy/contracts/composerContext";
 import type {
   OrchestrationV2Actor,
   OrchestrationV2CreationSource,
   OrchestrationV2IdleCompaction,
   OrchestrationV2TurnItem,
   OrchestrationV2UserMessageInputIntent,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   collectComposerContextReferences,
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@aide/shared/composerContextReferences";
-import { filePreviewKind } from "@aide/shared/filePreview";
-import { imageMimeType } from "@aide/shared/image";
-import { isFileQuoteReviewComment } from "@aide/shared/reviewCommentFormat";
-import { voiceMessageDuration } from "@aide/shared/speech";
-import { videoMimeType } from "@aide/shared/video";
+} from "@platy/shared/composerContextReferences";
+import { filePreviewKind } from "@platy/shared/filePreview";
+import { imageMimeType } from "@platy/shared/image";
+import { isFileQuoteReviewComment } from "@platy/shared/reviewCommentFormat";
+import { videoMimeType } from "@platy/shared/video";
 import { msg } from "gt-i18n";
 
-/** The working row while aide's own compaction runs. */
+/** The working row while platy's own compaction runs. */
 export const IDLE_COMPACTING_LABELS = {
   beforeCacheExpires: msg("Compacting before the cache expires…"),
   onReturn: msg("Compacting…"),
@@ -41,33 +40,6 @@ const LEGACY_AUTOMATION_PREFIX = /^\[Triggered by schedule task: [^\r\n]+\]\r?\n
 /** A message that moved here with its thread; see `importedMessageEvents` on the server. */
 const MOVED_MESSAGE_ID = /^thread:import:[0-9a-f]+:\d+$/;
 const LEGACY_AUTOMATION_MESSAGE_ID = /^scheduled-task-message:(.+):\d+:(?:scheduled|manual)$/;
-
-/** A recording shown as a player already has a visible attachment. Hide its inline file reference. */
-export function withoutVoiceReferences(
-  text: string,
-  context: OrchestrationMessageContext | undefined,
-  attachments: readonly { readonly id: string }[],
-): string {
-  const ids = context?.records.flatMap((record) =>
-    record.kind === "file" &&
-    "attachmentId" in record &&
-    voiceMessageDuration(record) !== null &&
-    attachments.some((attachment) => attachment.id === record.attachmentId)
-      ? [record.contextId]
-      : [],
-  );
-  if (!ids?.length) return text;
-  let result = "";
-  let cursor = 0;
-  for (const ref of collectComposerContextReferences(text)) {
-    if (!ids.includes(ref.contextId)) continue;
-    result += text.slice(cursor, ref.start);
-    cursor = ref.end;
-    if (text[cursor] === " " && (!result || result.endsWith(" "))) cursor++;
-    if (cursor === text.length && result.endsWith(" ")) result = result.slice(0, -1);
-  }
-  return result + text.slice(cursor);
-}
 
 export function fileQuotePreview(record: ReviewCommentContextRecord) {
   // A selection within an excerpt can have a zero-based index relative to that excerpt.
@@ -149,7 +121,7 @@ export function resolveUserMessagePresentation(message: {
   readonly context?: { readonly guest?: GuestMessageAttribution | undefined } | undefined;
 }): {
   readonly text: string;
-  readonly attribution: "automation" | "agent" | "aide" | "guest" | null;
+  readonly attribution: "automation" | "agent" | "platy" | "guest" | null;
   readonly scheduledTaskId: ScheduledTaskId | undefined;
   /** Set when `attribution` is "guest". */
   readonly guestName?: string;
@@ -192,18 +164,10 @@ export function resolveUserMessagePresentation(message: {
     // The agent needs words to start a turn; people sent only the attachments.
     text: isAttachmentOnlyBootstrapPrompt(message.text) ? "" : message.text,
     attribution:
-      message.createdBy !== "agent"
-        ? null
-        : message.creationSource === "server"
-          ? "aide"
-          : "agent",
+      message.createdBy !== "agent" ? null : message.creationSource === "server" ? "platy" : "agent",
     scheduledTaskId: undefined,
   };
 }
-
-type GroupableUserMessage = Parameters<typeof resolveUserMessagePresentation>[0] & {
-  readonly inputIntent?: OrchestrationV2UserMessageInputIntent;
-};
 
 function isSteerIntent(intent: OrchestrationV2UserMessageInputIntent | undefined) {
   return intent === "steer" || intent === "promoted_queued_to_steer";
@@ -225,20 +189,4 @@ export function resolveUserMessageDelivery(input: {
   if (input.status === "cancelled") return { isSteer, state: "cancelled" };
   if (input.continuesSteer) return null;
   return { isSteer, state: input.status === "pending" ? "unread" : "delivered" };
-}
-
-export function resolveUserMessageGrouping(
-  message: GroupableUserMessage | undefined,
-  previous: GroupableUserMessage | undefined,
-  next: GroupableUserMessage | undefined,
-) {
-  const isOwnMessage = (value: GroupableUserMessage | undefined) =>
-    value?.role === "user" && resolveUserMessagePresentation(value).attribution === null;
-  const isSteer = (value: GroupableUserMessage | undefined) => isSteerIntent(value?.inputIntent);
-  const groupedWithPrevious = isOwnMessage(message) && isOwnMessage(previous);
-  return {
-    groupedWithPrevious,
-    groupedWithNext: isOwnMessage(message) && isOwnMessage(next),
-    continuesSteer: groupedWithPrevious && isSteer(message) && isSteer(previous),
-  };
 }

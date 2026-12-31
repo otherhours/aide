@@ -31,11 +31,6 @@ export function maskHostRequestAddress(address: string): string {
   return `${address[0]}***${address.slice(at)}`;
 }
 
-/** Normalized recipient email digest; neither the relay nor host disk records store plaintext emails. */
-export function hostRequestAddressDigest(address: string): string {
-  return Base64Url.encode(hash(`aide-host-request-address-v1:${address.trim().toLowerCase()}`));
-}
-
 // Crockford base32: no I, L, O or U, so the code is easy to read aloud and compare.
 const CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
@@ -48,7 +43,7 @@ export function hostRequestCode(input: {
   readonly requestId: string;
   readonly hostKeyThumbprint: string;
 }): string {
-  const digest = hash(`aide-host-request-code-v1:${input.requestId}:${input.hostKeyThumbprint}`);
+  const digest = hash(`platy-host-request-code-v1:${input.requestId}:${input.hostKeyThumbprint}`);
   // 5 bytes = 40 bits = 8 base32 characters.
   let bits = 0n;
   for (const byte of digest.subarray(0, 5)) bits = (bits << 8n) | BigInt(byte);

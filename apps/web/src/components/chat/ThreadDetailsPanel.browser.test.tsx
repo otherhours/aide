@@ -1,13 +1,13 @@
 import "~/index.css";
 
 import { RegistryContext } from "@effect/atom-react";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { AuthSourceControlWriteScope, type AuthSessionState } from "@aide/contracts/auth";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { VcsRef } from "@aide/contracts/git";
-import { ThreadIssueLink } from "@aide/contracts/issue";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import { AuthSourceControlWriteScope, type AuthSessionState } from "@platy/contracts/auth";
+import { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { VcsRef } from "@platy/contracts/git";
+import { ThreadIssueLink } from "@platy/contracts/issue";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -16,7 +16,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
 const decodeIssueLink = Schema.decodeUnknownSync(ThreadIssueLink);
-const SCRATCH_ROOT = "/home/user/.aide/scratch";
+const SCRATCH_ROOT = "/home/user/.platy/scratch";
 
 const state = vi.hoisted(() => ({
   workspaceRoot: "",
@@ -31,8 +31,8 @@ const state = vi.hoisted(() => ({
   commitHook: Promise.withResolvers<{ createdBranch?: string }>(),
 }));
 
-// The read of aide.json is a cache: a re-read is the only way to see what is on disk now.
-const aideFile = vi.hoisted(() => ({
+// The read of platy.json is a cache: a re-read is the only way to see what is on disk now.
+const platyFile = vi.hoisted(() => ({
   disk: "",
   cached: "",
   listeners: new Set<() => void>(),
@@ -46,17 +46,17 @@ vi.mock(import("~/components/files/projectFilesQueryState"), async (importOrigin
     useProjectFileQuery: ((_environmentId: unknown, _cwd: string, relativePath: string | null) => {
       const contents = useSyncExternalStore(
         (listener) => {
-          aideFile.listeners.add(listener);
-          return () => aideFile.listeners.delete(listener);
+          platyFile.listeners.add(listener);
+          return () => platyFile.listeners.delete(listener);
         },
-        () => aideFile.cached,
+        () => platyFile.cached,
       );
       const refresh = () => {
-        aideFile.cached = aideFile.disk;
-        for (const listener of aideFile.listeners) listener();
+        platyFile.cached = platyFile.disk;
+        for (const listener of platyFile.listeners) listener();
       };
       const data =
-        relativePath === "aide.json" && contents !== ""
+        relativePath === "platy.json" && contents !== ""
           ? { relativePath, contents, byteLength: contents.length, truncated: false }
           : null;
       return {
@@ -140,7 +140,7 @@ vi.mock(import("~/state/session"), async (importOriginal) => {
         policy: "remote-reachable",
         bootstrapMethods: ["one-time-token"],
         sessionMethods: ["bearer-access-token"],
-        sessionCookieName: "aide_session",
+        sessionCookieName: "platy_session",
       },
     } as const satisfies AuthSessionState),
   );
@@ -410,16 +410,16 @@ function Panel({
 }
 
 it("updates the draft base branch instead of checking out a previous worktree when forceNewWorktree is set", async () => {
-  const worktreePath = "/work/repo/.aide/worktrees/prev";
+  const worktreePath = "/work/repo/.platy/worktrees/prev";
   const draftId = DraftId.make("multi-model-draft");
   using fixture = setup({
     workspaceRoot: "/work/repo",
     folder: worktreePath,
     hasServerThread: false,
     repo: {
-      currentBranch: "aide/previous",
+      currentBranch: "platy/previous",
       refs: [
-        { name: "aide/previous", current: true, isDefault: false, worktreePath },
+        { name: "platy/previous", current: true, isDefault: false, worktreePath },
         { name: "feature", current: false, isDefault: false, worktreePath: null },
         { name: "main", current: false, isDefault: true, worktreePath: "/work/repo" },
       ],
@@ -432,7 +432,7 @@ it("updates the draft base branch instead of checking out a previous worktree wh
     draftId,
   );
   store.setDraftThreadContext(draftId, {
-    branch: "aide/previous",
+    branch: "platy/previous",
     worktreePath,
     envMode: "worktree",
   });
@@ -450,7 +450,7 @@ it("updates the draft base branch instead of checking out a previous worktree wh
   );
 
   const branchTrigger = page.getByRole("combobox", { name: /^Branch:/ });
-  await expect.element(branchTrigger).toHaveAccessibleName("Branch: From aide/previous");
+  await expect.element(branchTrigger).toHaveAccessibleName("Branch: From platy/previous");
   await branchTrigger.click();
   await page.getByRole("option", { name: "feature", exact: true }).click();
 
@@ -574,8 +574,6 @@ it("gives screen readers the context row's details in its name, on an element wi
     />,
   );
 
-  const row = page.getByLabelText(/^Context: 9% used/);
-  // NVDA browse mode ignores the name of an element without a role.
-  await expect.element(row).toHaveAttribute("role");
+  const row = page.getByRole("button", { name: /^Context: 9% used/ });
   await expect.element(row).toHaveAccessibleName(/cached.*output.*compact/i);
 });

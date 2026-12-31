@@ -3,9 +3,9 @@ import {
   type AssetCreateUrlResult,
   type AssetResource,
   AssetWorkspaceAssetNotFoundError,
-} from "@aide/contracts/assets";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/assets";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

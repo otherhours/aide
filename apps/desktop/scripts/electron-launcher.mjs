@@ -13,11 +13,11 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "aide (Dev)" : "aide";
+const APP_DISPLAY_NAME = isDevelopment ? "platy (Dev)" : "platy";
 const APP_BUNDLE_ID = isDevelopment
-  ? `io.github.otherhours.aide.dev.${devBundleIdSuffix || "local"}`
-  : "io.github.otherhours.aide";
-const APP_PROTOCOL_SCHEMES = isDevelopment ? ["aide-dev"] : ["aide"];
+  ? `io.github.otherhours.platy.dev.${devBundleIdSuffix || "local"}`
+  : "io.github.otherhours.platy";
+const APP_PROTOCOL_SCHEMES = isDevelopment ? ["platy-dev"] : ["platy"];
 const LAUNCHER_VERSION = 22;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
@@ -25,8 +25,13 @@ const developmentMacIconPngPath = NodePath.join(
   "dev",
   "blueprint-macos-1024.png",
 );
-const productionMacIconPngPath = NodePath.join(repoRoot, "assets", "prod", "aide-dark-macos-1024.png");
-// oxlint-disable-next-line aide/no-global-process-runtime -- Standalone launcher script has no Effect runtime.
+const productionMacIconPngPath = NodePath.join(
+  repoRoot,
+  "assets",
+  "prod",
+  "platy-dark-macos-1024.png",
+);
+// oxlint-disable-next-line platy/no-global-process-runtime -- Standalone launcher script has no Effect runtime.
 const hostPlatform = NodeOS.platform();
 
 function setPlistString(plistPath, key, value) {
@@ -109,15 +114,15 @@ function shellSingleQuote(value) {
 export function makeDevelopmentEnvironmentScript(environment) {
   const envEntries = [
     ["VITE_DEV_SERVER_URL", environment.VITE_DEV_SERVER_URL],
-    ["AIDE_PORT", environment.AIDE_PORT],
-    ["AIDE_HOME", environment.AIDE_HOME],
-    ["AIDE_DESKTOP_USER_DATA_DIR", environment.AIDE_DESKTOP_USER_DATA_DIR],
-    ["AIDE_COMMIT_HASH", environment.AIDE_COMMIT_HASH],
-    ["AIDE_OTLP_TRACES_URL", environment.AIDE_OTLP_TRACES_URL],
-    ["AIDE_OTLP_EXPORT_INTERVAL_MS", environment.AIDE_OTLP_EXPORT_INTERVAL_MS],
-    ["AIDE_OTLP_HEADERS", environment.AIDE_OTLP_HEADERS],
-    ["AIDE_OTLP_PROTOCOL", environment.AIDE_OTLP_PROTOCOL],
-    ["AIDE_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
+    ["PLATY_PORT", environment.PLATY_PORT],
+    ["PLATY_HOME", environment.PLATY_HOME],
+    ["PLATY_DESKTOP_USER_DATA_DIR", environment.PLATY_DESKTOP_USER_DATA_DIR],
+    ["PLATY_COMMIT_HASH", environment.PLATY_COMMIT_HASH],
+    ["PLATY_OTLP_TRACES_URL", environment.PLATY_OTLP_TRACES_URL],
+    ["PLATY_OTLP_EXPORT_INTERVAL_MS", environment.PLATY_OTLP_EXPORT_INTERVAL_MS],
+    ["PLATY_OTLP_HEADERS", environment.PLATY_OTLP_HEADERS],
+    ["PLATY_OTLP_PROTOCOL", environment.PLATY_OTLP_PROTOCOL],
+    ["PLATY_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
   ].filter((entry) => typeof entry[1] === "string" && entry[1].trim().length > 0);
   return [
     ...envEntries.map(
@@ -137,7 +142,7 @@ function makeDevelopmentLauncherScript({
   return [
     "#!/bin/sh",
     `if [ -f ${shellSingleQuote(environmentFilePath)} ]; then . ${shellSingleQuote(environmentFilePath)}; fi`,
-    `exec ${shellSingleQuote(electronBinaryPath)} --aide-dev-root=${shellSingleQuote(desktopRoot)} ${shellSingleQuote(mainEntryPath)} "$@"`,
+    `exec ${shellSingleQuote(electronBinaryPath)} --platy-dev-root=${shellSingleQuote(desktopRoot)} ${shellSingleQuote(mainEntryPath)} "$@"`,
     "",
   ].join("\n");
 }
@@ -268,8 +273,8 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "aide captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "aide reads project files you open in the desktop app.",
+      "platy captures the active window when you use the snapshot shortcut.",
+    NSDocumentsFolderUsageDescription: "platy reads project files you open in the desktop app.",
   };
 }
 

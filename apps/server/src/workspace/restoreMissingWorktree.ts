@@ -1,7 +1,7 @@
-import { ThreadId, type ProjectId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2LinkOrigin } from "@aide/contracts/orchestrationV2";
-import type { Project } from "@aide/contracts/project";
-import type { TerminalCwdNotFoundError } from "@aide/contracts/terminal";
+import { ThreadId, type ProjectId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2LinkOrigin } from "@platy/contracts/orchestrationV2";
+import type { Project } from "@platy/contracts/project";
+import type { TerminalCwdNotFoundError } from "@platy/contracts/terminal";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Hex from "effect/encoding/Hex";
@@ -52,7 +52,7 @@ const LEFTOVER_WORKTREE_ENTRIES = new Set(["node_modules", ".next"]);
 
 // A stopped turn can interrupt recovery after `git worktree add` and before the submodules are in.
 // Kept in the worktree's Git admin folder: it outlasts a restart and leaves with the worktree.
-const PENDING_SUBMODULES_MARK = "aide-submodules-pending";
+const PENDING_SUBMODULES_MARK = "platy-submodules-pending";
 
 export interface RecreatedWorktree {
   readonly project: Project;
@@ -521,7 +521,7 @@ export class ThreadWorktreeRestore extends Context.Service<
       options: { readonly recreated: boolean },
     ) => Effect.Effect<A | undefined, E, R>;
   }
->()("aide/workspace/restoreMissingWorktree/ThreadWorktreeRestore") {}
+>()("platy/workspace/restoreMissingWorktree/ThreadWorktreeRestore") {}
 
 // Turn start restores under the same lease, so concurrent restores see each other's worktree.
 export const layerThreadWorktreeRestore = Layer.effect(

@@ -1,4 +1,4 @@
-import { RunId, ThreadId } from "@aide/contracts/baseSchemas";
+import { RunId, ThreadId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";

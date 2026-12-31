@@ -1,5 +1,5 @@
 {
-  "name": "@aide/source-control-gitlab",
+  "name": "@platy/source-control-gitlab",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,15 +7,15 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/shared": "workspace:*",
+    "@platy/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
+    "@platy/source-control-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@aide/source-control-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

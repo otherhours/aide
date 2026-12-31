@@ -4,7 +4,7 @@ import {
   COMPOSER_CONTEXT_SHORT_STRING_MAX_CHARS,
   type ComposerContextId,
   type ReviewCommentContextRecord,
-} from "@aide/contracts/composerContext";
+} from "@platy/contracts/composerContext";
 
 import { sanitizeComposerContextLabel } from "./composerContextReferences.ts";
 import {
@@ -21,7 +21,7 @@ export type ReviewCommentLine = DiffExcerptLine;
 export const FILE_COMMENT_SECTION_TITLE = "File comment";
 const FILE_EXCERPT_SECTION_TITLE = "File excerpt";
 
-// Matches ReviewCommentContextRecord schema limits in @aide/contracts.
+// Matches ReviewCommentContextRecord schema limits in @platy/contracts.
 const REVIEW_COMMENT_SECTION_ID_MAX_CHARS = 255;
 const REVIEW_COMMENT_FENCE_LANGUAGE_MAX_CHARS = 64;
 const DEFAULT_LEGACY_REVIEW_COMMENT_ID = "legacy_review-comment_1" as ComposerContextId;
@@ -62,29 +62,14 @@ export interface ReviewCommentTarget<Line extends ReviewCommentLine = ReviewComm
   readonly endIndex: number;
 }
 
-export function getSelectedReviewCommentLines<Line extends ReviewCommentLine>(
+function getSelectedReviewCommentLines<Line extends ReviewCommentLine>(
   target: ReviewCommentTarget<Line>,
 ): ReadonlyArray<Line> {
   return target.lines.slice(target.startIndex, target.endIndex + 1);
 }
 
-export function getReviewUnifiedLineNumber(line: ReviewCommentLine): number | null {
+function getReviewUnifiedLineNumber(line: ReviewCommentLine): number | null {
   return line.newLineNumber ?? line.oldLineNumber;
-}
-
-export function buildReviewCommentTarget<Line extends ReviewCommentLine>(
-  target: Pick<ReviewCommentTarget<Line>, "sectionId" | "sectionTitle" | "filePath" | "lines">,
-  anchorIndex: number,
-  lineIndex: number,
-): ReviewCommentTarget<Line> {
-  return {
-    sectionId: target.sectionId,
-    sectionTitle: target.sectionTitle,
-    filePath: target.filePath,
-    lines: target.lines,
-    startIndex: Math.min(anchorIndex, lineIndex),
-    endIndex: Math.max(anchorIndex, lineIndex),
-  };
 }
 
 export function isFileReviewSectionId(sectionId: string): boolean {
@@ -128,7 +113,7 @@ export function inferReviewCommentFenceLanguage(filePath: string): string {
   return clampReviewCommentFenceLanguage(rawLanguage) || "text";
 }
 
-export function formatReviewSelectedRangeLabel<Line extends ReviewCommentLine>(
+function formatReviewSelectedRangeLabel<Line extends ReviewCommentLine>(
   target: ReviewCommentTarget<Line>,
 ): string {
   const lines = getSelectedReviewCommentLines(target);

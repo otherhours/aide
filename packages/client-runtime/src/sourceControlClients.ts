@@ -1,27 +1,21 @@
-import { builtInSourceControlDefinitions } from "@aide/source-control-definitions/registry";
+import { builtInSourceControlDefinitions } from "@platy/source-control-definitions/registry";
 import {
   HostCredentialSettings,
   readSourceControlHostSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@aide/source-control-core/shared/definition";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
-import { PullRequestUnavailableError } from "@aide/contracts/pullRequest";
-import type { ServerSettings } from "@aide/contracts/settings";
+} from "@platy/source-control-core/shared/definition";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
+import { PullRequestUnavailableError } from "@platy/contracts/pullRequest";
+import type { ServerSettings } from "@platy/contracts/settings";
 import type {
   SourceControlAppAccessInput,
-  SourceControlProviderDiscoveryItem,
   SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
-import { parseGitRemoteRepository } from "@aide/shared/git";
-import * as Option from "effect/Option";
+} from "@platy/contracts/sourceControl";
+import { parseGitRemoteRepository } from "@platy/shared/git";
 import * as Schema from "effect/Schema";
-import { mSource, msg, type M } from "gt-i18n";
-
-import { sourceControlInstallHintText } from "./contractLabels.ts";
 
 export {
-  isMonochromeSourceControlIcon,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
   type ChangeRequestLink,
   type ChangeRequestTerminology,
@@ -34,7 +28,7 @@ export {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlIcon,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 
 export const sourceControlClients = builtInSourceControlDefinitions;
 
@@ -146,39 +140,4 @@ export function appSignInTargetForRemote(remoteUrl: string): {
     appSignIn,
     input: { provider: definition.kind, host: parsed.host, repository },
   };
-}
-
-/** The line under a provider's name: whether it works on this server, and what to do if not. */
-export function sourceControlProviderSummary(
-  item: SourceControlProviderDiscoveryItem,
-  resolve: M = mSource,
-): string {
-  const installHint = sourceControlInstallHintText(item.installHint, resolve);
-  if (item.status !== "available")
-    return resolve(msg`Not available on this server: ${{ hint: installHint }}`);
-  const { auth } = item;
-  const detail = Option.getOrNull(auth.detail);
-  if (auth.status === "authenticated") {
-    const account = Option.getOrNull(auth.account);
-    if (account && detail) return resolve(msg`Authenticated as ${{ account }} · ${{ detail }}`);
-    if (account) return resolve(msg`Authenticated as ${{ account }}`);
-    if (detail) return resolve(msg`Authenticated · ${{ detail }}`);
-    return resolve(msg("Authenticated"));
-  }
-  if (auth.status === "unauthenticated") {
-    if (!item.executable) return resolve(msg`Available. ${{ hint: installHint }}`);
-    if (auth.accounts?.some((entry) => entry.authenticated))
-      return (
-        detail ??
-        resolve(
-          msg`Every ${{ provider: sourceControlProviderName(item.kind, item.label) }} host is turned off.`,
-        )
-      );
-    return resolve(
-      msg`Not authenticated on this server. Sign in with the ${{ tool: item.executable }} tool on the server host, or save a token here.`,
-    );
-  }
-  return resolve(
-    msg`Could not verify ${{ provider: sourceControlProviderName(item.kind, item.label) }}. ${{ detail: detail ?? installHint }}`,
-  );
 }

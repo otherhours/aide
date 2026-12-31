@@ -1,4 +1,4 @@
-import type { EditorId } from "@aide/contracts/editor";
+import type { EditorId } from "@platy/contracts/editor";
 import { FolderClosedIcon } from "lucide-react";
 
 import { isMacPlatform, isWindowsPlatform } from "~/lib/utils";

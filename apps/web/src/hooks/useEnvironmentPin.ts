@@ -1,10 +1,10 @@
-import { errorDisplayMessage } from "@aide/client-runtime/errors";
+import { errorDisplayMessage } from "@platy/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+} from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
 import { useMessages, msg } from "gt-react";
 import type { KeyboardEvent } from "react";
 

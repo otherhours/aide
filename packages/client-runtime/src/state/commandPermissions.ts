@@ -2,9 +2,9 @@ import {
   sessionGrantsScope,
   type AuthSessionState,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { clientRpcRequiredScopes } from "@aide/contracts/clientRpcPermissions";
+} from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { clientRpcRequiredScopes } from "@platy/contracts/clientRpcPermissions";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

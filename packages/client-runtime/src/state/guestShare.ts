@@ -1,5 +1,5 @@
-import { managedCapabilityDenial } from "@aide/contracts/managedPolicy";
-import type { ServerConfig } from "@aide/contracts/server";
+import { managedCapabilityDenial } from "@platy/contracts/managedPolicy";
+import type { ServerConfig } from "@platy/contracts/server";
 
 /**
  * Whether an environment offers "Share with guest": the user may create links there, and its

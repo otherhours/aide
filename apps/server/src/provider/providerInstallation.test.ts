@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderInstallState } from "@aide/contracts/providerSetup";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderInstallState } from "@platy/contracts/providerSetup";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as FileSystem from "effect/FileSystem";
@@ -18,8 +18,8 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as CodexInstallation from "./CodexInstallation.ts";
 import * as AntigravityInstallation from "./AntigravityInstallation.ts";
 import * as ModelManifest from "./ModelManifest.ts";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
-import type { ProviderInstance } from "@aide/provider-core/server/driver";
+import { ProviderDriverError } from "@platy/provider-core/server/errors";
+import type { ProviderInstance } from "@platy/provider-core/server/driver";
 import * as ProviderInstallation from "./providerInstallation.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import * as ProviderRegistry from "./ProviderRegistry.ts";
@@ -81,7 +81,7 @@ const makeHarness = Effect.fn("providerInstallation.test.makeHarness")(function*
   let protectedPaths: ReadonlyArray<string> = [];
   const configured = input.instance ?? instance();
   const installationInfra = Layer.mergeAll(
-    ServerConfig.layerTest(process.cwd(), { prefix: "aide-provider-install-route-test-" }),
+    ServerConfig.layerTest(process.cwd(), { prefix: "platy-provider-install-route-test-" }),
     ModelManifest.layerTest,
     Layer.succeed(HostProcess.Environment, {}),
     Layer.succeed(
@@ -281,7 +281,9 @@ describe("provider installation routing", () => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const platform = yield* HostProcess.Platform;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "aide-provider-install-route-" });
+      const directory = yield* fs.makeTempDirectoryScoped({
+        prefix: "platy-provider-install-route-",
+      });
       const binary = platform === "win32" ? "agy-test.exe" : "agy-test";
       const executable = path.join(directory, binary);
       yield* fs.writeFileString(executable, "test");

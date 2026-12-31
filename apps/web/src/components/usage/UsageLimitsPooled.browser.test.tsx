@@ -1,7 +1,7 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { expect, it } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 

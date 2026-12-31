@@ -1,5 +1,5 @@
-import * as Bitbucket from "@aide/source-control-bitbucket/shared/definition";
-import { makeSourceControlDefinitionRegistry } from "@aide/source-control-core/shared/definition";
+import * as Bitbucket from "@platy/source-control-bitbucket/shared/definition";
+import { makeSourceControlDefinitionRegistry } from "@platy/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";

@@ -1,16 +1,13 @@
-import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@aide/contracts/device";
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@platy/contracts/device";
 import {
   type ServerSettings,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-} from "@aide/contracts/settings";
-import {
-  isSecretReference,
-  secretReferencesInSettings,
-} from "@aide/contracts/settingsSecretValue";
-import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@aide/contracts/speech";
-import { getProviderClient } from "@aide/client-runtime/provider-clients";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+} from "@platy/contracts/settings";
+import { isSecretReference, secretReferencesInSettings } from "@platy/contracts/settingsSecretValue";
+import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@platy/contracts/speech";
+import { getProviderClient } from "@platy/client-runtime/provider-clients";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
@@ -18,7 +15,7 @@ import type { MessageResolver } from "../../i18n/messages";
 import {
   deriveProviderSettingsFields,
   type SettingsFormDefinition,
-} from "@aide/client-runtime/provider-settings-form";
+} from "@platy/client-runtime/provider-settings-form";
 
 type SecretUseSettings = Pick<
   ServerSettings,

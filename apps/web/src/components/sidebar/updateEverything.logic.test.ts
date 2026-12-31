@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSelfUpdateCapability } from "@aide/contracts/environment";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerSelfUpdateCapability } from "@platy/contracts/environment";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -134,7 +134,7 @@ describe("collectServerUpdateTargets", () => {
       ["no-scope", "no permission"],
       ["busy", "already updating"],
       ["manual", "needs a manual update"],
-      ["wsl-backend", "update aide on that machine"],
+      ["wsl-backend", "update platy on that machine"],
       ["refused", "old launcher"],
     ]);
   });
@@ -197,7 +197,7 @@ describe("collectChannelSwitchTargets", () => {
     ]);
     expect(targets.every((target) => target.targetDatabaseMigration === 69)).toBe(true);
     expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["newer-service", "run `aide update --channel stable --allow-downgrade` there"],
+      ["newer-service", "run `platy update --channel stable --allow-downgrade` there"],
       [
         "new-service",
         "its database has changes 0.1.3 does not support yet; stay on Nightly until Stable has them",
@@ -246,11 +246,8 @@ describe("collectChannelSwitchTargets", () => {
         `its database has changes ${NIGHTLY} does not support yet; stay on Stable until Nightly has them`,
       ],
       ["old-desktop", "change the update track on that machine"],
-      ["behind-desktop", "update aide on that machine"],
-      [
-        "no-nightly",
-        "Example Corp manages aide updates. Only stable releases can be installed.",
-      ],
+      ["behind-desktop", "update platy on that machine"],
+      ["no-nightly", "Example Corp manages platy updates. Only stable releases can be installed."],
     ]);
   });
 });

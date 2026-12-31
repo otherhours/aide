@@ -1,5 +1,5 @@
-import type { ChangeRequestProjectIdentity } from "@aide/source-control-core/shared/definition";
-import { recognizeRemoteWith } from "@aide/source-control-core/shared/definition";
+import type { ChangeRequestProjectIdentity } from "@platy/source-control-core/shared/definition";
+import { recognizeRemoteWith } from "@platy/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";

@@ -1,5 +1,5 @@
 {
-  "name": "@aide/docs",
+  "name": "@platy/docs",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,6 +9,6 @@
     "check": "blume validate"
   },
   "dependencies": {
-    "blume": "2.2.7"
+    "blume": "2.3.2"
   }
 }

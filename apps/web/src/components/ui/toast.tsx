@@ -10,8 +10,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import {
   CircleAlertIcon,
   CircleCheckIcon,
@@ -448,7 +448,7 @@ function ToastBodyContent({
             </div>
           ) : Icon ? (
             <div
-              className="[&>svg]:h-lh [&>svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
+              className="[&_svg]:h-lh [&_svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0"
               data-slot="toast-icon"
             >
               <Icon className="in-data-[type=error]:text-destructive in-data-[type=info]:text-info in-data-[type=success]:text-success in-data-[type=warning]:text-warning in-data-[type=loading]:opacity-80" />
@@ -542,7 +542,7 @@ function ThreadToastVisibleAutoDismiss({
 }) {
   // The window that shows the toast counts as visible time.
   const workingWindow = useWorkingThreadPopout()?.window;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- dismiss timer that pauses on visibilitychange, focus and blur so it only counts visible time
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- dismiss timer that pauses on visibilitychange, focus and blur so it only counts visible time
   useEffect(() => {
     if (!dismissAfterVisibleMs || dismissAfterVisibleMs <= 0) return;
     if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -661,7 +661,7 @@ function Toasts({ position }: { position: ToastPosition }) {
   );
   const visibleToastLayout = buildVisibleToastLayout(visibleToasts);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- prunes the module-level remaining-time map of toasts the manager has dropped
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- prunes the module-level remaining-time map of toasts the manager has dropped
   useEffect(() => {
     const activeToastIds = new Set(toasts.map((toast) => toast.id));
     for (const toastId of threadToastVisibleTimeoutRemainingMs.keys()) {

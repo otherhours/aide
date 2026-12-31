@@ -1,12 +1,12 @@
-import type { UsageTokenTotals } from "@aide/contracts/usage";
+import type { UsageTokenTotals } from "@platy/contracts/usage";
 import {
   isModelCostUnknown,
   splitOutputTokens,
   type CategoryCost,
   type ModelTotals,
   type SpeedCost,
-} from "@aide/shared/usageMerge";
-import { formatDateTimeShort, formatHourShort } from "@aide/shared/usageFormat";
+} from "@platy/shared/usageMerge";
+import { formatDateTimeShort, formatHourShort } from "@platy/shared/usageFormat";
 
 import { msg } from "gt-react";
 

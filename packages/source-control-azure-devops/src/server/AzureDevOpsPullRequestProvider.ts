@@ -2,13 +2,13 @@ import {
   resolvePullRequestAuthorFilter,
   type PullRequestCapabilities,
   type PullRequestViewerPermissions,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Semaphore from "effect/Semaphore";
-import { rollupCheckStatuses } from "@aide/source-control-core/server/pullRequestChecks";
+import { rollupCheckStatuses } from "@platy/source-control-core/server/pullRequestChecks";
 
 import * as AzureDevOpsPullRequestCli from "./AzureDevOpsPullRequestCli.ts";
 import {
@@ -32,7 +32,7 @@ import {
   type ProviderChangeRequestSummary,
   type ProviderDiffSlice,
   type PullRequestProviderApi,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@platy/source-control-core/server/PullRequestProvider";
 import type {
   AzureDevOpsChangeEntry,
   AzureDevOpsItemContent,
@@ -505,7 +505,7 @@ export const make = Effect.gen(function* () {
           mergeCapabilities: {
             merge: forbidden?.has("noFastForward") !== true,
             squash: forbidden?.has("squash") !== true,
-            // aide's rebase stands for both of Azure's, with and without a merge commit.
+            // platy's rebase stands for both of Azure's, with and without a merge commit.
             rebase: !(forbidden?.has("rebase") && forbidden.has("rebaseMerge")),
           },
           viewerPermissions: AZURE_DEVOPS_VIEWER_PERMISSIONS,

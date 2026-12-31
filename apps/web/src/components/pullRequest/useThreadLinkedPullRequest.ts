@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { VcsStatusResult } from "@aide/contracts/git";
-import type { ThreadLinkedPullRequest } from "@aide/contracts/threadPullRequest";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { VcsStatusResult } from "@platy/contracts/git";
+import type { ThreadLinkedPullRequest } from "@platy/contracts/threadPullRequest";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { useMessages, msg } from "gt-react";
 import { useEffectEvent, useEffect, useRef } from "react";
 
@@ -57,7 +57,7 @@ export function useThreadLinkedPullRequest(input: {
 
   const relinkKeysRef = useRef(new Map<string, string>());
   const relinkWriteRef = useRef(Promise.resolve());
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- persists the detected PR to the server thread once per change and retargets the open right panel store
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- persists the detected PR to the server thread once per change and retargets the open right panel store
   useEffect(() => {
     if (serverThreadRef === null) return;
     const threadKey = scopedThreadKey(serverThreadRef);

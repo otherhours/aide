@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ThreadContextRecord } from "@aide/contracts/composerContext";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ThreadContextRecord } from "@platy/contracts/composerContext";
 import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
-import { collectInlineContextIds } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@platy/client-runtime/composer-editor/inline-context-references";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";
 
 /** Compare user content, including edited image bytes, without treating upload metadata as an edit. */

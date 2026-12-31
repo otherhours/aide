@@ -4,8 +4,8 @@ import {
   GuestShareId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { type ChatAttachment, ChatAttachmentId } from "@aide/contracts/chatAttachment";
+} from "@platy/contracts/baseSchemas";
+import { type ChatAttachment, ChatAttachmentId } from "@platy/contracts/chatAttachment";
 import {
   GUEST_SHARE_TTL_MS,
   GuestShareCreateError,
@@ -13,8 +13,8 @@ import {
   type GuestShareCreateResult,
   type GuestRedeemRequest,
   type GuestSubmitRequest,
-} from "@aide/contracts/guestShare";
-import type { GuestStreamEvent } from "@aide/contracts/guestStream";
+} from "@platy/contracts/guestShare";
+import type { GuestStreamEvent } from "@platy/contracts/guestStream";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2CommandOutputFrame,
@@ -23,8 +23,8 @@ import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadStreamItem,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { htmlRenderFromToolItem } from "@aide/shared/toolOutput";
+} from "@platy/contracts/orchestrationV2";
+import { htmlRenderFromToolItem } from "@platy/shared/toolOutput";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -224,7 +224,7 @@ export class GuestShareService extends Context.Service<
       path: string,
     ) => Effect.Effect<{ readonly path: string; readonly mimeType: string }, GuestShareAccessError>;
   }
->()("aide/guest/GuestShareService") {}
+>()("platy/guest/GuestShareService") {}
 
 /** A reply a guest's stream sent, with its image sources once a media request parsed them. */
 interface SentReply {
@@ -249,6 +249,11 @@ const threadOf = (event: OrchestrationV2DomainEvent): OrchestrationV2AppThread |
 const guestTurnItem = (item: OrchestrationV2TurnItem): OrchestrationV2TurnItem => {
   if (item.type === "command_execution" && item.savedOutputPath) {
     return { ...item, savedOutputPath: null };
+  }
+  // A file-change approval's prompt can hold the proposed diff or the new file body.
+  if (item.type === "approval_request" && item.requestKind === "file-change") {
+    const { prompt: _prompt, ...shown } = item;
+    return shown;
   }
   if (item.type !== "file_change") return item;
   const { diffStr: _diff, oldStr: _old, newStr: _new, ...shown } = item;
@@ -419,11 +424,11 @@ const make = Effect.gen(function* () {
         expiresAt,
       })
       .pipe(
-        // oxlint-disable-next-line aide/require-error-cause -- RPC wire error that carries only a reason code clients match on
+        // oxlint-disable-next-line platy/require-error-cause -- RPC wire error that carries only a reason code clients match on
         Effect.mapError(() => new GuestShareCreateError({ reason: "thread_unavailable" })),
       );
     const { thread } = yield* orchestrator.getThreadRecords(input.threadId, []).pipe(
-      // oxlint-disable-next-line aide/require-error-cause -- RPC wire error that carries only a reason code clients match on
+      // oxlint-disable-next-line platy/require-error-cause -- RPC wire error that carries only a reason code clients match on
       Effect.mapError(() => new GuestShareCreateError({ reason: "read_failed" })),
     );
     if (!thread.guestShare || thread.guestShare.id !== shareId) {
@@ -892,7 +897,7 @@ const make = Effect.gen(function* () {
     const sent = [...(sentImageReplies.get(share.id)?.replies.values() ?? [])];
     if (sent.length === 0) return yield* unavailable;
     const { chatMarkdownImageSources } = yield* Effect.promise(
-      () => import("@aide/shared/markdownPipeline"),
+      () => import("@platy/shared/markdownPipeline"),
     );
     // Each sent reply is parsed once, on the first request that needs it.
     if (

@@ -1,9 +1,9 @@
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   DEFAULT_SERVER_SETTINGS,
   DEFAULT_CLIENT_SETTINGS,
   type ClientSettings,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const persistenceMocks = vi.hoisted(() => ({
@@ -25,7 +25,7 @@ import {
   persistClientSettingsUpdate,
   prepareModelPreferencesPatch,
 } from "./useSettings";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+import { applyServerSettingsPatch } from "@platy/shared/serverSettings";
 
 beforeEach(() => {
   persistenceMocks.getClientSettings.mockReset().mockResolvedValue(null);
@@ -153,9 +153,7 @@ describe("persistClientSettingsPatch", () => {
       await ensureClientSettingsHydrated();
       const otherTabSettings = { ...DEFAULT_CLIENT_SETTINGS, timestampFormat: "12-hour" as const };
       persistenceMocks.getClientSettings.mockResolvedValue(otherTabSettings);
-      window.dispatchEvent(
-        Object.assign(new Event("storage"), { key: "aide:client-settings:v1" }),
-      );
+      window.dispatchEvent(Object.assign(new Event("storage"), { key: "platy:client-settings:v1" }));
 
       await persistClientSettingsPatch({ wordWrap: false });
 

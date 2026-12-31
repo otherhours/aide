@@ -1,23 +1,17 @@
 // Agent steps as threads: a step's turn is an ordinary thread turn that was asked for a result.
-import {
-  CommandId,
-  MessageId,
-  ProjectId,
-  ThreadId,
-  type RunId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ServerSettings as ServerSettingsValues } from "@aide/contracts/settings";
+import { CommandId, MessageId, ProjectId, ThreadId, type RunId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { ServerSettings as ServerSettingsValues } from "@platy/contracts/settings";
 import {
   SUBAGENT_RESULT_TURN_ITEM_TYPES,
   subagentResultForRun,
-} from "@aide/provider-core/server/subagentProjection";
-import { latestRootProviderFailure } from "@aide/shared/orchestrationV2ThreadError";
-import { replaceHiddenModel } from "@aide/shared/listedModels";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@aide/shared/usageLimits";
+} from "@platy/provider-core/server/subagentProjection";
+import { latestRootProviderFailure } from "@platy/shared/orchestrationV2ThreadError";
+import { replaceHiddenModel } from "@platy/shared/listedModels";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@platy/shared/usageLimits";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -47,7 +41,7 @@ import {
 } from "./WorkflowAgents.ts";
 import { noteReference } from "./runReferences.ts";
 import { type IssueAddress, linkedPullRequestReferences, WorkflowForge } from "./WorkflowForge.ts";
-import { withoutRoutineSpans } from "@aide/shared/observability";
+import { withoutRoutineSpans } from "@platy/shared/observability";
 
 // A turn can run for hours. Each look is bounded so a wait that lost its event is asked again.
 const WAIT_SLICE = Duration.minutes(10);

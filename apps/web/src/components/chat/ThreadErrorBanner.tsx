@@ -1,9 +1,9 @@
-import type { OrchestrationV2ProviderFailureClass } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2ProviderFailureClass } from "@platy/contracts/orchestrationV2";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_ADMIN_REQUEST,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@aide/shared/usageLimits";
+} from "@platy/shared/usageLimits";
 import { getMessages, msg, T, useGT } from "gt-react";
 import { memo } from "react";
 import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";

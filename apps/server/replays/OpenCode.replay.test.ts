@@ -1,16 +1,13 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { CommandId, MessageId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type {
-  OrchestrationV2Command,
-  ProviderReplayEntry,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import { readProviderReplayTranscript } from "@aide/provider-testing/replayTranscript";
-import { checkpointWorkspace } from "@aide/provider-testing/replayWorkspace";
+import { CommandId, MessageId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationV2Command, ProviderReplayEntry } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import { readProviderReplayTranscript } from "@platy/provider-testing/replayTranscript";
+import { checkpointWorkspace } from "@platy/provider-testing/replayWorkspace";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

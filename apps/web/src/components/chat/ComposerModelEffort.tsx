@@ -4,11 +4,11 @@ import {
   isReasoningControl,
   selectableProviderOptionChoices,
   serviceTierSpeed,
-} from "@aide/client-runtime/model-traits";
-import type { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { EffortDisplay } from "@aide/contracts/settings";
-import { getProviderOptionCurrentLabel } from "@aide/shared/model";
+} from "@platy/client-runtime/model-traits";
+import type { ProviderOptionDescriptor } from "@platy/contracts/model";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import type { EffortDisplay } from "@platy/contracts/settings";
+import { getProviderOptionCurrentLabel } from "@platy/shared/model";
 import { mSource, msg, T, useGT, useMessages } from "gt-react";
 import { CheckIcon, ChevronRightIcon, ChevronUpIcon, WorkflowIcon } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, use, useRef, useState } from "react";

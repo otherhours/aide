@@ -1,5 +1,5 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import {
   chunkTerminalWrite,
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
@@ -11,7 +11,7 @@ import {
   type TerminalResizeInput,
   type TerminalSummary,
   type TerminalWriteInput,
-} from "@aide/contracts/terminal";
+} from "@platy/contracts/terminal";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
@@ -297,6 +297,10 @@ export function createTerminalEnvironmentAtoms<R, E>(
     metadata: (target: { readonly environmentId: EnvironmentId; readonly input: null }) =>
       terminalMetadataSummaries(metadataFeed(target)),
     open,
+    run: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:terminal:run",
+      tag: WS_METHODS.terminalRun,
+    }),
     write: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:terminal:write",
       tag: WS_METHODS.terminalWrite,

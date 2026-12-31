@@ -7,18 +7,18 @@ import {
   MessageId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   type OrchestrationV2DomainEvent,
   OrchestrationV2ThreadStreamItem,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   type PeerLinkThreadReadError,
   PEER_LINK_THREAD_HISTORY_ROUTE,
   PEER_LINK_THREAD_STREAM_ROUTE,
-} from "@aide/contracts/peerLink";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
+} from "@platy/contracts/peerLink";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
 import { expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -31,7 +31,7 @@ import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { boundedSnapshotProjection } from "@aide/shared/orchestrationV2BoundedSnapshot";
+import { boundedSnapshotProjection } from "@platy/shared/orchestrationV2BoundedSnapshot";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
@@ -273,7 +273,7 @@ it.effect("serves a thread only to a link's own session", () =>
       // An outside agent's session reads through `/mcp`, never here.
       expect(yield* statusOf({ authorization: `Bearer ${agent.token}` })).toBe(403);
       // A browser page never holds a link's token, so no page's request is served.
-      expect(yield* statusOf({ authorization: linkBearer, origin: "https://aide.invalid" })).toBe(
+      expect(yield* statusOf({ authorization: linkBearer, origin: "https://platy.invalid" })).toBe(
         403,
       );
     }),

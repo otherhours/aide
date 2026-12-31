@@ -91,7 +91,7 @@ fragment LinearPageInfo on PageInfo {
   endCursor
 }
 
-query AideViewer {
+query PlatyViewer {
   viewer {
     ...LinearUser
   }
@@ -107,7 +107,12 @@ query AideViewer {
   }
 }
 
-query AideIssues($first: Int!, $after: String, $filter: IssueFilter!, $orderBy: PaginationOrderBy!) {
+query PlatyIssues(
+  $first: Int!
+  $after: String
+  $filter: IssueFilter!
+  $orderBy: PaginationOrderBy!
+) {
   issues(first: $first, after: $after, filter: $filter, orderBy: $orderBy) {
     nodes {
       ...LinearIssue
@@ -118,7 +123,7 @@ query AideIssues($first: Int!, $after: String, $filter: IssueFilter!, $orderBy: 
   }
 }
 
-query AideIssue($id: String!, $comments: Int!) {
+query PlatyIssue($id: String!, $comments: Int!) {
   issue(id: $id) {
     ...LinearIssue
     # Linear's cursor over an issue's labels repeats labels, so read them as one page.
@@ -189,7 +194,7 @@ query AideIssue($id: String!, $comments: Int!) {
   }
 }
 
-query AideComments($id: String!, $first: Int!, $after: String) {
+query PlatyComments($id: String!, $first: Int!, $after: String) {
   issue(id: $id) {
     comments(first: $first, after: $after, orderBy: createdAt) {
       nodes {
@@ -202,7 +207,7 @@ query AideComments($id: String!, $first: Int!, $after: String) {
   }
 }
 
-query AideTeam($key: String!) {
+query PlatyTeam($key: String!) {
   teams(first: 1, filter: { key: { eq: $key } }) {
     nodes {
       id
@@ -255,7 +260,7 @@ query AideTeam($key: String!) {
   }
 }
 
-mutation AideIssueCreate($input: IssueCreateInput!) {
+mutation PlatyIssueCreate($input: IssueCreateInput!) {
   issueCreate(input: $input) {
     success
     issue {
@@ -265,31 +270,31 @@ mutation AideIssueCreate($input: IssueCreateInput!) {
   }
 }
 
-mutation AideIssueUpdate($id: String!, $input: IssueUpdateInput!) {
+mutation PlatyIssueUpdate($id: String!, $input: IssueUpdateInput!) {
   issueUpdate(id: $id, input: $input) {
     success
   }
 }
 
-mutation AideCommentCreate($input: CommentCreateInput!) {
+mutation PlatyCommentCreate($input: CommentCreateInput!) {
   commentCreate(input: $input) {
     success
   }
 }
 
-mutation AideReactionCreate($input: ReactionCreateInput!) {
+mutation PlatyReactionCreate($input: ReactionCreateInput!) {
   reactionCreate(input: $input) {
     success
   }
 }
 
-mutation AideReactionDelete($id: String!) {
+mutation PlatyReactionDelete($id: String!) {
   reactionDelete(id: $id) {
     success
   }
 }
 
-query AideIssueReactions($id: String!) {
+query PlatyIssueReactions($id: String!) {
   issue(id: $id) {
     reactions {
       ...LinearReaction
@@ -297,7 +302,7 @@ query AideIssueReactions($id: String!) {
   }
 }
 
-query AideCommentReactions($id: String!) {
+query PlatyCommentReactions($id: String!) {
   comment(id: $id) {
     issue {
       id

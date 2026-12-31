@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
-import { ProjectSnapshot } from "@aide/contracts/project";
-import type { PullRequestDetail } from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { ProjectSnapshot } from "@platy/contracts/project";
+import type { PullRequestDetail } from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -9,19 +9,24 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "A long pull request description keeps the video after an indented example",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const workspace = await aide.project("Release");
+  async ({ platy, app, browser, screen }) => {
+    const workspace = await platy.project("Release");
     const origin = app.baseUrl!;
     const environment = await runPromise(environmentId(origin));
     const project = await runPromise(
       Effect.gen(function* () {
-        const issued = yield* makeState(AIDE_HOME).cli(["auth", "session", "issue", "--token-only"]);
+        const issued = yield* makeState(PLATY_HOME).cli([
+          "auth",
+          "session",
+          "issue",
+          "--token-only",
+        ]);
         const { projects } = yield* HttpClient.execute(
           HttpClientRequest.get(`${origin}/api/projects`).pipe(
             HttpClientRequest.bearerToken(issued.stdout.trim()),
@@ -87,7 +92,7 @@ test(
     };
     // Open a previously viewed PR from the saved detail so the scenario needs no forge access.
     const host = new URL(detail.url).host;
-    await aide.open();
+    await platy.open();
     await browser.evaluate(
       async ({ environment, host, detailJson }) => {
         const { writePullRequestDetailSnapshot } = await import(
@@ -106,7 +111,7 @@ test(
       selectedEnvironmentId: environment,
       selectedHost: host,
     });
-    await aide.open(`/pull-requests?${query}`);
+    await platy.open(`/pull-requests?${query}`);
 
     const end = screen.getByText("End of description.", { exact: true });
     await end.scrollIntoView();

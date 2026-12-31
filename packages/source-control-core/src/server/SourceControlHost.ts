@@ -1,18 +1,14 @@
-import type {
-  GitCommandError,
-  VcsSwitchRefInput,
-  VcsSwitchRefResult,
-} from "@aide/contracts/git";
+import type { GitCommandError, VcsSwitchRefInput, VcsSwitchRefResult } from "@platy/contracts/git";
 import type {
   ServerSettings,
   ServerSettingsError,
   ServerSettingsPatch,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import type {
   VcsError,
   VcsListRemotesResult,
   VcsProcessExitFailureKind,
-} from "@aide/contracts/vcs";
+} from "@platy/contracts/vcs";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
@@ -145,4 +141,4 @@ export class SourceControlHost extends Context.Service<
       ) => Effect.Effect<VcsSwitchRefResult, GitCommandError>;
     };
   }
->()("@aide/source-control-core/server/SourceControlHost") {}
+>()("@platy/source-control-core/server/SourceControlHost") {}

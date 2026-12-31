@@ -1,7 +1,7 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { issueEventSentence, issueWriteAccess } from "@aide/client-runtime/issue-presentation";
-import { createIssueCommentPager } from "@aide/client-runtime/state/issues";
-import { workflowRunsAboutIssue } from "@aide/client-runtime/workflows";
+import { issueEventSentence, issueWriteAccess } from "@platy/client-runtime/issue-presentation";
+import { createIssueCommentPager } from "@platy/client-runtime/state/issues";
+import { workflowRunsAboutIssue } from "@platy/client-runtime/workflows";
 import {
   issueAssigneeSelection,
   issueAssigneeSearchView,
@@ -12,12 +12,12 @@ import {
   issueWriteAfterPicks,
   matchingIssueLabels,
   noIssuePicks,
-} from "@aide/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@aide/client-runtime/pull-request-selection";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { executeAtomQuery, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/issue-selection";
+import { isSelected, toggleSelection } from "@platy/client-runtime/pull-request-selection";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
+import { executeAtomQuery, squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   IssueAssigneeCandidate,
   IssueComment,
@@ -29,9 +29,9 @@ import type {
   IssueListEntry,
   IssueReaction,
   IssueRef,
-} from "@aide/contracts/issue";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import { formatCount } from "@aide/shared/usageFormat";
+} from "@platy/contracts/issue";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
+import { formatCount } from "@platy/shared/usageFormat";
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -505,7 +505,7 @@ export function IssueDetailPanel({
   const editTitleButtonRef = useRef<HTMLButtonElement>(null);
   const titleFormRef = useRef<HTMLFormElement>(null);
   const editDescriptionButtonRef = useRef<HTMLButtonElement>(null);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- restores the issue scroller before paint, including when detail loads after a remount
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- restores the issue scroller before paint, including when detail loads after a remount
   useLayoutEffect(() => {
     const scroller = scrollRef.current;
     if (scrollKey === null || scroller === null) return;

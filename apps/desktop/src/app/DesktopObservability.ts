@@ -1,19 +1,19 @@
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aide/contracts/ipc";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@platy/contracts/ipc";
 import {
   makeLocalFileTracer,
   makeTraceSink,
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
   type SignalExport,
-} from "@aide/shared/observability";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as SharedObservability from "@aide/shared/observability";
-import * as OtelEnvironment from "@aide/shared/otelEnvironment";
-import { releaseChannelOf, releaseResourceAttributes } from "@aide/shared/releaseResource";
+} from "@platy/shared/observability";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as SharedObservability from "@platy/shared/observability";
+import * as OtelEnvironment from "@platy/shared/otelEnvironment";
+import { releaseChannelOf, releaseResourceAttributes } from "@platy/shared/releaseResource";
 import {
   parsePersistedServerObservabilitySettings,
   type PersistedServerObservabilitySettings,
-} from "@aide/shared/serverSettings";
+} from "@platy/shared/serverSettings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -66,7 +66,7 @@ export class DesktopBackendOutputLogFactory extends Context.Service<
   {
     readonly forInstance: (id: string) => Effect.Effect<DesktopBackendOutputLogShape>;
   }
->()("@aide/desktop/app/DesktopObservability/DesktopBackendOutputLogFactory") {}
+>()("@platy/desktop/app/DesktopObservability/DesktopBackendOutputLogFactory") {}
 
 const textEncoder = new TextEncoder();
 
@@ -655,12 +655,12 @@ const layerTelemetry = Layer.unwrap(
       ? environment.appVersion
       : desktopPackageJson.version;
     const resource = {
-      serviceName: "aide-desktop",
+      serviceName: "platy-desktop",
       serviceVersion,
       attributes: {
-        "service.namespace": "aide",
+        "service.namespace": "platy",
         "service.runtime": "desktop",
-        "aide.desktop.mode": environment.isDevelopment ? "development" : "packaged",
+        "platy.desktop.mode": environment.isDevelopment ? "development" : "packaged",
         "service.instance.id": processServiceInstanceId(endpoints.resourceAttributes),
         ...releaseResourceAttributes(
           environment.isDevelopment ? "dev" : releaseChannelOf(serviceVersion),

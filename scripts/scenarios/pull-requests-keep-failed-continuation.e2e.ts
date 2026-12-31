@@ -1,16 +1,16 @@
 /// <reference lib="dom" />
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestListInput, PullRequestListResult } from "@aide/contracts/pullRequest";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { PullRequestListInput, PullRequestListResult } from "@platy/contracts/pullRequest";
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, test, WEB } from "./aide.ts";
+import { makeState, test, WEB } from "./platy.ts";
 
 test(
   "Loading more pull requests keeps a failed environment available for retry",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo");
+  async ({ platy, app, screen, browser }) => {
+    await platy.project("demo");
     const server = startSecondServer(app.baseUrl ?? "");
     try {
       const { host, token } = await server.ready;
@@ -122,7 +122,7 @@ test(
         };
       }, new URL(host).host);
 
-      await aide.open("/settings/connections");
+      await platy.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");
       await dialog.getByPlaceholder("backend.example.com").fill(host);

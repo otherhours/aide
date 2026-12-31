@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopPortForward } from "@aide/contracts/ipc";
-import { allowsPreviewTunnel } from "@aide/contracts/managedPolicy";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { DesktopPortForward } from "@platy/contracts/ipc";
+import { allowsPreviewTunnel } from "@platy/contracts/managedPolicy";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -13,14 +13,10 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { type M, msg } from "gt-react";
 
-import type { ConnectionTarget } from "@aide/client-runtime/connection";
+import type { ConnectionTarget } from "@platy/client-runtime/connection";
 
 import { tunnelsEnvironmentLoopback } from "../browser/browserTargetResolver";
-import {
-  translatableError,
-  markedTextEnglish,
-  type MarkedText,
-} from "@aide/client-runtime/errors";
+import { translatableError, markedTextEnglish, type MarkedText } from "@platy/client-runtime/errors";
 import { environmentAtomList } from "./environmentAtomList";
 import { environmentSession } from "./session";
 
@@ -106,7 +102,7 @@ const localityResultAtom = Atom.family((environmentId: EnvironmentId) =>
       try: () => bridge.sharesLoopback(environmentId),
       catch: (cause) => new PortForwardLocalityError({ environmentId, cause }),
     }).pipe(
-      // oxlint-disable-next-line aide/no-unbounded-retry -- locality probe rides out reconnect races; the atom is rebuilt per connection and disposed when idle
+      // oxlint-disable-next-line platy/no-unbounded-retry -- locality probe rides out reconnect races; the atom is rebuilt per connection and disposed when idle
       Effect.retry(LOCALITY_RETRY_SCHEDULE),
       Effect.map((shares): ForwardLocality => (shares ? "local" : "remote")),
     );

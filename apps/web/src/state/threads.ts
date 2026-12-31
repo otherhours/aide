@@ -1,10 +1,10 @@
-import { createChildThreadApprovalsAtom } from "@aide/client-runtime/state/thread-requests";
+import { createChildThreadApprovalsAtom } from "@platy/client-runtime/state/thread-requests";
 import { useAtomValue } from "@effect/atom-react";
 import {
   type EnvironmentCatalogState,
   enabledEnvironmentIds,
-} from "@aide/client-runtime/state/connections";
-import { arrayElementsEqual } from "@aide/client-runtime/state/entities";
+} from "@platy/client-runtime/state/connections";
+import { arrayElementsEqual } from "@platy/client-runtime/state/entities";
 import {
   createEnvironmentThreadDetailAtoms,
   createEnvironmentThreadShellAtoms,
@@ -15,12 +15,12 @@ import {
   createOlderSettledThreadAtoms,
   createThreadEnvironmentAtoms,
   createThreadFamilyAtoms,
-} from "@aide/client-runtime/state/threads";
-import { isBranchPullRequestLinkedElsewhere } from "@aide/client-runtime/thread-pull-requests";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
+} from "@platy/client-runtime/state/threads";
+import { isBranchPullRequestLinkedElsewhere } from "@platy/client-runtime/thread-pull-requests";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

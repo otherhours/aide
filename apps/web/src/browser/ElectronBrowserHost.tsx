@@ -1,10 +1,10 @@
-import { parseScopedThreadKey } from "@aide/client-runtime/environment";
-import { AuthPreviewOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopPreviewBridge, DesktopPreviewOpenLinkEvent } from "@aide/contracts/ipc";
-import { FILL_PREVIEW_VIEWPORT } from "@aide/contracts/preview";
+import { parseScopedThreadKey } from "@platy/client-runtime/environment";
+import { AuthPreviewOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { DesktopPreviewBridge, DesktopPreviewOpenLinkEvent } from "@platy/contracts/ipc";
+import { FILL_PREVIEW_VIEWPORT } from "@platy/contracts/preview";
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
 import { type ComponentProps, useState } from "react";
 
 import { primaryEnvironmentIdAtom } from "~/state/primaryEnvironment";

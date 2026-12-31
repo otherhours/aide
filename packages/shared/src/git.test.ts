@@ -1,5 +1,5 @@
-import type { VcsStatusRemoteResult, VcsStatusResult } from "@aide/contracts/git";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { VcsStatusRemoteResult, VcsStatusResult } from "@platy/contracts/git";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -19,20 +19,20 @@ import {
 
 describe("normalizeGitRemoteUrl", () => {
   it("canonicalizes equivalent GitHub remotes across protocol variants", () => {
-    expect(normalizeGitRemoteUrl("git@github.com:otherhours/aide.git")).toBe(
-      "github.com/otherhours/aide",
+    expect(normalizeGitRemoteUrl("git@github.com:otherhours/platy.git")).toBe(
+      "github.com/otherhours/platy",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/otherhours/aide.git")).toBe(
-      "github.com/otherhours/aide",
+    expect(normalizeGitRemoteUrl("https://github.com/otherhours/platy.git")).toBe(
+      "github.com/otherhours/platy",
     );
-    expect(normalizeGitRemoteUrl("ssh://git@github.com/otherhours/aide")).toBe(
-      "github.com/otherhours/aide",
+    expect(normalizeGitRemoteUrl("ssh://git@github.com/otherhours/platy")).toBe(
+      "github.com/otherhours/platy",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/otherhours/aide.git?view=compact")).toBe(
-      "github.com/otherhours/aide",
+    expect(normalizeGitRemoteUrl("https://github.com/otherhours/platy.git?view=compact")).toBe(
+      "github.com/otherhours/platy",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/otherhours/aide.git#section")).toBe(
-      "github.com/otherhours/aide",
+    expect(normalizeGitRemoteUrl("https://github.com/otherhours/platy.git#section")).toBe(
+      "github.com/otherhours/platy",
     );
     expect(normalizeGitRemoteUrl("https://code.example.test/team/%C3%84pp.git")).toBe(
       normalizeGitRemoteUrl("git@code.example.test:team/Äpp.git"),
@@ -53,11 +53,11 @@ describe("normalizeGitRemoteUrl", () => {
   });
 
   it("preserves nested group paths for providers like GitLab", () => {
-    expect(normalizeGitRemoteUrl("git@gitlab.com:AideTools/platform/AideCode.git")).toBe(
-      "gitlab.com/aide/platform/aide",
+    expect(normalizeGitRemoteUrl("git@gitlab.com:Platy/platform/Platy.git")).toBe(
+      "gitlab.com/platy/platform/platy",
     );
-    expect(normalizeGitRemoteUrl("https://gitlab.com/AideTools/platform/AideCode.git")).toBe(
-      "gitlab.com/aide/platform/aide",
+    expect(normalizeGitRemoteUrl("https://gitlab.com/Platy/platform/Platy.git")).toBe(
+      "gitlab.com/platy/platform/platy",
     );
   });
 
@@ -178,12 +178,12 @@ describe("parseOriginUrlFromGitConfig", () => {
       '[remote "upstream"]',
       "\turl = https://github.com/other/repo.git",
       '[remote "origin"]',
-      "\turl = git@github.com:otherhours/aide.git",
+      "\turl = git@github.com:otherhours/platy.git",
       "\tfetch = +refs/heads/*:refs/remotes/origin/*",
       '[branch "main"]',
       "\tremote = origin",
     ].join("\n");
-    expect(parseOriginUrlFromGitConfig(config)).toBe("git@github.com:otherhours/aide.git");
+    expect(parseOriginUrlFromGitConfig(config)).toBe("git@github.com:otherhours/platy.git");
   });
 
   it("forgets only the remote whose URL list Git resets", () => {
@@ -385,7 +385,7 @@ describe("formatGeneratedBranchName", () => {
     expect(
       formatGeneratedBranchName("feat/Add Search", {
         mode: "semantic",
-        prefix: "aide",
+        prefix: "platy",
         instructions: "",
       }),
     ).toBe("feat/add-search");

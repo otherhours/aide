@@ -1,4 +1,4 @@
-import { fromLenientJson } from "@aide/shared/schemaJson";
+import { fromLenientJson } from "@platy/shared/schemaJson";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -31,7 +31,9 @@ export interface EarlyLinuxElectronOptions {
 }
 
 export const resolveLinuxDesktopEntryName = (isDevelopment: boolean): string =>
-  isDevelopment ? "io.github.otherhours.aide.Development.desktop" : "io.github.otherhours.aide.desktop";
+  isDevelopment
+    ? "io.github.otherhours.platy.Development.desktop"
+    : "io.github.otherhours.platy.desktop";
 
 const trimNonEmpty = (value: string | undefined): string | null => {
   const trimmed = value?.trim();
@@ -53,17 +55,17 @@ function resolveEarlyDesktopSettingsPath(input: {
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
 }): string {
-  const aideHome = Option.fromUndefinedOr(input.env.AIDE_HOME);
+  const platyHome = Option.fromUndefinedOr(input.env.PLATY_HOME);
   const baseDir = resolveDesktopBaseDir({
     homeDirectory: input.homeDirectory,
     joinPath: input.joinPath,
-    aideHome,
+    platyHome,
   });
   const stateDir = resolveDesktopStateDir({
     baseDir,
     isDevelopment: isDevelopmentEnvironment(input.env),
     joinPath: input.joinPath,
-    aideHome,
+    platyHome,
   });
   return input.joinPath(stateDir, "desktop-settings.json");
 }

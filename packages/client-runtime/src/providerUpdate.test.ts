@@ -1,5 +1,5 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { expect, it } from "vite-plus/test";
 
 import { providerVersionRow } from "./providerPageText.ts";
@@ -89,7 +89,7 @@ it("shows compatibility in the version popover even when the installed version i
   });
 });
 
-it("gives a phone one row: update it, or copy the command where aide can't", () => {
+it("gives a phone one row: update it, or copy the command where platy can't", () => {
   const behind = {
     ...provider,
     versionAdvisory: {

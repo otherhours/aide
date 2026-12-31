@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as NetService from "@platy/shared/Net";
 import { expect } from "e2e";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -11,7 +11,7 @@ import { APP_DIR } from "../e2e.config.ts";
 import { SECOND_HOME } from "./second-server.ts";
 import { run } from "./shell.ts";
 import { prepareHome, SCENARIO_MACHINE_ENV, start } from "./start-app.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./aide.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./platy.ts";
 
 const BACKUP = `${SECOND_HOME}-backup`;
 const freePort = () =>
@@ -47,7 +47,7 @@ const boot = (devUrl: string, port: number) => {
         env: {
           PATH: `${path.join(SECOND_HOME, "bin")}:${env.PATH ?? ""}`,
           HOME: env.HOME,
-          AIDE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
+          PLATY_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
           ...SCENARIO_MACHINE_ENV,
         },
         onLine: (line) => {
@@ -65,8 +65,8 @@ const boot = (devUrl: string, port: number) => {
 test(
   "Restoring an older backup removes the turns it does not have",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("local-demo");
+  async ({ platy, app, screen }) => {
+    await platy.project("local-demo");
     const devUrl = app.baseUrl ?? "";
     const machine = makeState(SECOND_HOME);
     const port = await freePort();
@@ -87,7 +87,7 @@ test(
       });
       const id = await runPromise(environmentId(`http://127.0.0.1:${port}`));
 
-      await aide.open("/settings/connections");
+      await platy.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");
       await dialog.getByPlaceholder("backend.example.com").fill(`http://127.0.0.1:${port}`);

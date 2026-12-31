@@ -1,5 +1,5 @@
-import { AgentFeedbackKind, AgentFeedbackTrace } from "@aide/contracts/agentFeedback";
-import { resolveAideMcpToolId } from "@aide/shared/aideMcpToolPresentation";
+import { AgentFeedbackKind, AgentFeedbackTrace } from "@platy/contracts/agentFeedback";
+import { resolvePlatyMcpToolId } from "@platy/shared/platyMcpToolPresentation";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
@@ -12,7 +12,7 @@ export const FEEDBACK_TRACE_TURNS = 5;
 
 const reportFields = {
   kind: AgentFeedbackKind,
-  subject: Schema.String.annotate({ description: "aide tool name, `aide` command, or `general`." }),
+  subject: Schema.String.annotate({ description: "platy tool name, `platy` command, or `general`." }),
   expected: FeedbackText,
   actual: FeedbackText,
   workaround: FeedbackText.annotate({ description: "What you did instead, or empty." }),
@@ -64,7 +64,7 @@ export const FeedbackSubmitResult = Schema.Struct({
 export const FEEDBACK_AWAITING_APPROVAL_NOTE =
   "The user sees this report in a card and chooses there whether to send it and whether to include the conversation. Nothing is sent until they do, and you will not learn their choice. Do not wait for it or send it another way. Call again only if the user asks to change it; that shows a new card.";
 
-/** What `aide_feedback` answers for a requested report: shown to the user, not yet sent. */
+/** What `platy_feedback` answers for a requested report: shown to the user, not yet sent. */
 export const FeedbackAwaitingApproval = Schema.Struct({
   status: Schema.Literal("awaiting_approval"),
   note: Schema.String,
@@ -72,7 +72,7 @@ export const FeedbackAwaitingApproval = Schema.Struct({
 export type FeedbackAwaitingApproval = typeof FeedbackAwaitingApproval.Type;
 
 export const FEEDBACK_OFF_MESSAGE =
-  "Agent feedback is off. Turn it on in aide under Settings > Maintenance, then try again.";
+  "Agent feedback is off. Turn it on in platy under Settings > Maintenance, then try again.";
 
 export class FeedbackOffError extends Schema.TaggedError<FeedbackOffError>()(
   "FeedbackOffError",
@@ -87,7 +87,7 @@ export type FeedbackSource = "mcp" | "cli";
 
 // Requested reports count when their card is shown, unprompted ones when stored.
 export const MAX_REPORTS_PER_TURN = 3;
-// Reports from no turn, such as `aide feedback`, have no turn to count in.
+// Reports from no turn, such as `platy feedback`, have no turn to count in.
 export const MAX_REPORTS_OUTSIDE_TURNS_PER_HOUR = 10;
 
 // One machine sends a problem (a subject and the failed call it follows) once in this long, so a
@@ -130,133 +130,133 @@ export class FeedbackStorageError extends Schema.TaggedError<FeedbackStorageErro
   }
 }
 
-/** The MCP client label `aide feedback` signs in with, so its reports count as `cli`. */
-export const FEEDBACK_CLI_CLIENT_LABEL = "aide feedback cli";
+/** The MCP client label `platy feedback` signs in with, so its reports count as `cli`. */
+export const FEEDBACK_CLI_CLIENT_LABEL = "platy feedback cli";
 
-/** Listed `aide` command paths a report may name. */
-const AIDE_CLI_COMMANDS: ReadonlyArray<string> = [
-  "aide",
-  "aide help",
-  "aide serve",
-  "aide app",
-  "aide pair",
-  "aide auth",
-  "aide auth connect-device",
-  "aide auth connect-device approve",
-  "aide auth connect-device list",
-  "aide auth connect-device revoke",
-  "aide auth pairing",
-  "aide auth pairing create",
-  "aide auth pairing list",
-  "aide auth pairing revoke",
-  "aide auth session",
-  "aide auth session issue",
-  "aide auth session list",
-  "aide auth session revoke",
-  "aide environment",
-  "aide environment name",
-  "aide environment link",
-  "aide environment list",
-  "aide environment unlink",
-  "aide mcp",
-  "aide mcp url",
-  "aide browser",
-  "aide browser open",
-  "aide browser setup",
-  "aide project",
-  "aide project add",
-  "aide project remove",
-  "aide project rename",
-  "aide thread",
-  "aide thread list",
-  "aide thread start",
-  "aide thread send",
-  "aide thread show",
-  "aide thread configure",
-  "aide thread settle",
-  "aide thread unsettle",
-  "aide usage",
-  "aide usage limits",
-  "aide usage tokens",
-  "aide usage cost",
-  "aide feedback",
-  "aide feedback list",
-  "aide workflow",
-  "aide workflow start",
-  "aide workflow list",
-  "aide workflow show",
-  "aide workflow resume",
-  "aide workflow cancel",
-  "aide workflow signal",
-  "aide workflow withdraw",
-  "aide workflow questions",
-  "aide workflow hooks",
-  "aide workflow store",
-  "aide workflow store list",
-  "aide workflow store set",
-  "aide workflow store delete",
-  "aide up",
-  "aide status",
-  "aide service",
-  "aide service install",
-  "aide service restart",
-  "aide service uninstall",
-  "aide service status",
-  "aide service protect",
-  "aide update",
-  "aide install",
-  "aide uninstall",
-  "aide theme",
-  "aide theme set",
-  "aide theme clear",
-  "aide theme show",
-  "aide trace",
-  "aide trace summary",
-  "aide doctor",
-  "aide policy",
-  "aide policy show",
-  "aide policy check",
-  "aide policy templates",
-  "aide policy settings",
-  "aide policy sign",
-  "aide triage",
-  "aide connect",
-  "aide connect link",
-  "aide connect login",
-  "aide connect logout",
-  "aide connect publish",
-  "aide connect request",
-  "aide connect request status",
-  "aide connect request cancel",
-  "aide connect status",
-  "aide connect unlink",
+/** Listed `platy` command paths a report may name. */
+const PLATY_CLI_COMMANDS: ReadonlyArray<string> = [
+  "platy",
+  "platy help",
+  "platy serve",
+  "platy app",
+  "platy pair",
+  "platy auth",
+  "platy auth connect-device",
+  "platy auth connect-device approve",
+  "platy auth connect-device list",
+  "platy auth connect-device revoke",
+  "platy auth pairing",
+  "platy auth pairing create",
+  "platy auth pairing list",
+  "platy auth pairing revoke",
+  "platy auth session",
+  "platy auth session issue",
+  "platy auth session list",
+  "platy auth session revoke",
+  "platy environment",
+  "platy environment name",
+  "platy environment link",
+  "platy environment list",
+  "platy environment unlink",
+  "platy mcp",
+  "platy mcp url",
+  "platy browser",
+  "platy browser open",
+  "platy browser setup",
+  "platy project",
+  "platy project add",
+  "platy project remove",
+  "platy project rename",
+  "platy thread",
+  "platy thread list",
+  "platy thread start",
+  "platy thread send",
+  "platy thread show",
+  "platy thread configure",
+  "platy thread settle",
+  "platy thread unsettle",
+  "platy usage",
+  "platy usage limits",
+  "platy usage tokens",
+  "platy usage cost",
+  "platy feedback",
+  "platy feedback list",
+  "platy workflow",
+  "platy workflow start",
+  "platy workflow list",
+  "platy workflow show",
+  "platy workflow resume",
+  "platy workflow cancel",
+  "platy workflow signal",
+  "platy workflow withdraw",
+  "platy workflow questions",
+  "platy workflow hooks",
+  "platy workflow store",
+  "platy workflow store list",
+  "platy workflow store set",
+  "platy workflow store delete",
+  "platy up",
+  "platy status",
+  "platy service",
+  "platy service install",
+  "platy service restart",
+  "platy service uninstall",
+  "platy service status",
+  "platy service protect",
+  "platy update",
+  "platy install",
+  "platy uninstall",
+  "platy theme",
+  "platy theme set",
+  "platy theme clear",
+  "platy theme show",
+  "platy trace",
+  "platy trace summary",
+  "platy doctor",
+  "platy policy",
+  "platy policy show",
+  "platy policy check",
+  "platy policy templates",
+  "platy policy settings",
+  "platy policy sign",
+  "platy triage",
+  "platy connect",
+  "platy connect link",
+  "platy connect login",
+  "platy connect logout",
+  "platy connect publish",
+  "platy connect request",
+  "platy connect request status",
+  "platy connect request cancel",
+  "platy connect status",
+  "platy connect unlink",
 ];
 
 export type FeedbackInput = typeof FeedbackInput.Type;
 export type FeedbackReport = typeof FeedbackReport.Type;
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
-// Codex also registers `aide-code-direct` for aide tools it keeps out of Code Mode.
-const AIDE_PREFIX = /^(?:mcp[-_]{1,2})?aide[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
+// Codex also registers `platy-code-direct` for platy tools it keeps out of Code Mode.
+const PLATY_PREFIX = /^(?:mcp[-_]{1,2})?platy[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
 
-/** The bare name of a registered aide tool however a provider prefixed it, else undefined. */
-export const resolveAideToolName = (name: string, toolNames: ReadonlyArray<string>) => {
-  const tool = resolveAideMcpToolId(name) ?? name.replace(AIDE_PREFIX, "");
+/** The bare name of a registered platy tool however a provider prefixed it, else undefined. */
+export const resolvePlatyToolName = (name: string, toolNames: ReadonlyArray<string>) => {
+  const tool = resolvePlatyMcpToolId(name) ?? name.replace(PLATY_PREFIX, "");
   if (toolNames.includes(tool)) return tool;
-  // OpenCode 2 prefixes tools with `aide-code-<thread>_`, underscores and all: the longest name wins.
-  if (!/^aide-code-/iu.test(name)) return undefined;
+  // OpenCode 2 prefixes tools with `platy-code-<thread>_`, underscores and all: the longest name wins.
+  if (!/^platy-code-/iu.test(name)) return undefined;
   return toolNames
     .filter((candidate) => name.endsWith(`_${candidate}`))
     .toSorted((a, b) => b.length - a.length)[0];
 };
 
 /**
- * The stored subject: a aide tool, a `aide` command, or `general` for anything else. An agent names
+ * The stored subject: a platy tool, a `platy` command, or `general` for anything else. An agent names
  * what it had trouble with, such as a bundled CLI; refusing that loses the report, and storing it
  * would send its free text.
  */
 export const resolveFeedbackSubject = (value: string, toolNames: ReadonlyArray<string>) => {
   const subject = value.trim();
-  if (AIDE_CLI_COMMANDS.includes(subject)) return subject;
-  return resolveAideToolName(subject, toolNames) ?? "general";
+  if (PLATY_CLI_COMMANDS.includes(subject)) return subject;
+  return resolvePlatyToolName(subject, toolNames) ?? "general";
 };

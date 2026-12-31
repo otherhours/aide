@@ -1,20 +1,20 @@
 {
-  "name": "@aide/source-control-definitions",
+  "name": "@platy/source-control-definitions",
   "private": true,
   "type": "module",
   "exports": {
     "./registry": "./src/registry.ts"
   },
   "dependencies": {
-    "@aide/source-control-azure-devops": "workspace:*",
-    "@aide/source-control-bitbucket": "workspace:*",
-    "@aide/source-control-bitbucket-data-center": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
-    "@aide/source-control-cursor-origin": "workspace:*",
-    "@aide/source-control-forgejo": "workspace:*",
-    "@aide/source-control-gitcafe": "workspace:*",
-    "@aide/source-control-github": "workspace:*",
-    "@aide/source-control-gitlab": "workspace:*",
-    "@aide/source-control-tanstack-source": "workspace:*"
+    "@platy/source-control-azure-devops": "workspace:*",
+    "@platy/source-control-bitbucket": "workspace:*",
+    "@platy/source-control-bitbucket-data-center": "workspace:*",
+    "@platy/source-control-core": "workspace:*",
+    "@platy/source-control-cursor-origin": "workspace:*",
+    "@platy/source-control-forgejo": "workspace:*",
+    "@platy/source-control-gitcafe": "workspace:*",
+    "@platy/source-control-github": "workspace:*",
+    "@platy/source-control-gitlab": "workspace:*",
+    "@platy/source-control-tanstack-source": "workspace:*"
   }
 }

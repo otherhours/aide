@@ -1,6 +1,6 @@
 import * as Function from "effect/Function";
-import type { DesktopBridge } from "@aide/contracts/ipc";
-import { safeErrorLogAttributes } from "@aide/client-runtime/errors";
+import type { DesktopBridge } from "@platy/contracts/ipc";
+import { safeErrorLogAttributes } from "@platy/client-runtime/errors";
 import * as Schema from "effect/Schema";
 import { useSyncExternalStore } from "react";
 import {
@@ -38,7 +38,7 @@ type ThemeSnapshot = {
 
 type DesktopThemeBridge = Pick<DesktopBridge, "setTheme">;
 
-const STORAGE_KEY = "aide:theme";
+const STORAGE_KEY = "platy:theme";
 const MEDIA_QUERY = "(prefers-color-scheme: dark)";
 const DEFAULT_THEME_SNAPSHOT: ThemeSnapshot = {
   theme: "system",

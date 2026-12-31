@@ -1,14 +1,14 @@
 /// <reference lib="dom" />
-import type { IssueDetail, IssueRef } from "@aide/contracts/issue";
+import type { IssueDetail, IssueRef } from "@platy/contracts/issue";
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A refused issue comment shows the tracker's reason without the operation prefix",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
+  async ({ platy, app, browser, screen }) => {
+    await platy.project("demo");
     await browser.addInitScript(() => {
       const send = WebSocket.prototype.send;
       WebSocket.prototype.send = function (data) {
@@ -94,7 +94,7 @@ test(
       };
     });
 
-    await aide.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
+    await platy.open("/issues?selectedProjectId=demo&tracker=github&scope=example/demo&key=42");
     await screen.getByRole("textbox", "Add a comment", { exact: true }).fill("Please reopen");
     await screen.getByRole("button", "Comment", { exact: true }).tap();
     await screen.getByText("The comment could not be posted", { exact: true }).waitFor();

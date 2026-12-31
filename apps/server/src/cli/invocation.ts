@@ -4,9 +4,9 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import type { ServerInstallation } from "@aide/contracts/environment";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveCommandPath } from "@aide/shared/shell";
+import type { ServerInstallation } from "@platy/contracts/environment";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveCommandPath } from "@platy/shared/shell";
 
 import packageJson from "../../package.json" with { type: "json" };
 import {
@@ -15,7 +15,7 @@ import {
   resolveLauncherPath,
 } from "../cloud/pinnedRuntime.ts";
 
-const PINNED_RUNTIME_ENTRY = /^(.*)\/runtime\/versions\/[^/]+\/aide$/;
+const PINNED_RUNTIME_ENTRY = /^(.*)\/runtime\/versions\/[^/]+\/platy$/;
 const MAX_SYMLINK_HOPS = 40;
 
 /** Follows a chain of links to the one that points into a runtime/versions dir, like the kernel would. */
@@ -54,7 +54,7 @@ const findLauncherScript = Effect.fn("invocation.findLauncherScript")(function* 
 
 export type CliRunner = "npx" | "pnpm dlx" | "bunx";
 
-/** Detection is best-effort; callers must fail closed to a plain `aide` command. */
+/** Detection is best-effort; callers must fail closed to a plain `platy` command. */
 export function detectCliRunner(entryPath: string): CliRunner | null {
   const path = entryPath.replaceAll("\\", "/");
   if (path.includes("/_npx/")) {
@@ -76,16 +76,16 @@ export function detectCliRunner(entryPath: string): CliRunner | null {
 const InstallManifest = Schema.Struct({
   name: Schema.String,
   version: Schema.String,
-  bin: Schema.optionalKey(Schema.Struct({ aide: Schema.String })),
+  bin: Schema.optionalKey(Schema.Struct({ platy: Schema.String })),
 });
 const decodeInstallManifest = Schema.decodeUnknownEffect(Schema.fromJsonString(InstallManifest));
 
 /**
- * `AIDE_NPM_LAUNCHER_PATH` is inherited by child shells, so accept it only for this package
- * version to avoid claiming another `aide` invocation is the npm install.
+ * `PLATY_NPM_LAUNCHER_PATH` is inherited by child shells, so accept it only for this package
+ * version to avoid claiming another `platy` invocation is the npm install.
  */
 export const resolveEntryPath = Effect.gen(function* () {
-  const npmLauncher = (yield* HostProcess.Environment).AIDE_NPM_LAUNCHER_PATH?.trim();
+  const npmLauncher = (yield* HostProcess.Environment).PLATY_NPM_LAUNCHER_PATH?.trim();
   if (npmLauncher) {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -94,7 +94,7 @@ export const resolveEntryPath = Effect.gen(function* () {
       .pipe(Effect.flatMap(decodeInstallManifest), Effect.option);
     if (
       Option.isSome(manifest) &&
-      manifest.value.name === "aide" &&
+      manifest.value.name === "platy" &&
       manifest.value.version === packageJson.version
     ) {
       return npmLauncher;
@@ -119,16 +119,16 @@ export const resolveServerInstallation = Effect.gen(function* () {
       : yield* findLauncherScript(launchedAs, path.join(runtime[1] || "/", "runtime/versions"));
     if (found === undefined) return null;
     const { launcher, target } = found;
-    // Keep the home as the launcher spells it; `aide update` only repoints launchers into that spelling.
+    // Keep the home as the launcher spells it; `platy update` only repoints launchers into that spelling.
     const linked = PINNED_RUNTIME_ENTRY.exec(target);
     if (!linked || (yield* fs.realPath(linked[1] || "/")) !== (runtime[1] || "/")) return null;
     return {
-      kind: "aide-launcher",
+      kind: "platy-launcher",
       launcher,
       baseDir: linked[1] || "/",
     } satisfies ServerInstallation;
   }
-  const match = /^(.*)\/lib\/node_modules\/aide\/(?:dist\/bin\.mjs|bin\/aide\.mjs)$/.exec(entry);
+  const match = /^(.*)\/lib\/node_modules\/platy\/(?:dist\/bin\.mjs|bin\/platy\.mjs)$/.exec(entry);
   if (!match) {
     const runner = detectCliRunner(entry);
     return runner === null
@@ -144,13 +144,13 @@ export const resolveServerInstallation = Effect.gen(function* () {
   )
     return null;
 
-  const packageRoot = path.join(prefix, "lib/node_modules/aide");
+  const packageRoot = path.join(prefix, "lib/node_modules/platy");
   const manifest = yield* fs
     .readFileString(path.join(packageRoot, "package.json"))
     .pipe(Effect.flatMap(decodeInstallManifest));
-  if (manifest.name !== "aide" || !manifest.bin) return null;
-  const bin = yield* fs.realPath(path.join(packageRoot, manifest.bin.aide));
-  const globalBin = yield* fs.realPath(path.join(prefix, "bin/aide"));
+  if (manifest.name !== "platy" || !manifest.bin) return null;
+  const bin = yield* fs.realPath(path.join(packageRoot, manifest.bin.platy));
+  const globalBin = yield* fs.realPath(path.join(prefix, "bin/platy"));
   if (globalBin !== bin || bin !== entry) return null;
   return { kind: "npm-global", prefix } satisfies ServerInstallation;
 }).pipe(Effect.orElseSucceed(() => null));
@@ -158,7 +158,7 @@ export const resolveServerInstallation = Effect.gen(function* () {
 /** The original package spec is unavailable at startup; infer its channel from the version. */
 function suggestedPackageSpec(version: string): string {
   const channel = /^[^-+]+-(nightly|preview)\./.exec(version)?.[1];
-  return channel === undefined ? "aide" : `aide@${channel}`;
+  return channel === undefined ? "platy" : `platy@${channel}`;
 }
 
 function formatCliCommand(input: {
@@ -168,7 +168,7 @@ function formatCliCommand(input: {
 }): string {
   const runner = detectCliRunner(input.entryPath);
   if (runner === null) {
-    return `aide ${input.subcommand}`;
+    return `platy ${input.subcommand}`;
   }
   return `${runner} ${suggestedPackageSpec(input.version)} ${input.subcommand}`;
 }
@@ -194,7 +194,7 @@ export const hostShellWord = (platform: NodeJS.Platform, value: string) =>
 /** Script installs have no single launcher; desktop shims and standalone binaries do. */
 const resolveInstallLauncher = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
-  const shim = (yield* HostProcess.Environment).AIDE_CLI_PATH?.trim();
+  const shim = (yield* HostProcess.Environment).PLATY_CLI_PATH?.trim();
   if (shim && (yield* fs.exists(shim).pipe(Effect.orElseSucceed(() => false)))) {
     return Option.some(shim);
   }
@@ -204,7 +204,7 @@ const resolveInstallLauncher = Effect.gen(function* () {
 });
 
 /**
- * Uses this install's `aide` on PATH, the originating runner, or its absolute launcher path.
+ * Uses this install's `platy` on PATH, the originating runner, or its absolute launcher path.
  * Arguments are quoted for POSIX shells or PowerShell on Windows.
  */
 export const resolveHostCliCommand = Effect.fn("invocation.resolveHostCliCommand")(function* (
@@ -214,17 +214,17 @@ export const resolveHostCliCommand = Effect.fn("invocation.resolveHostCliCommand
 ) {
   const platform = yield* HostProcess.Platform;
   const withArgs = (prefix: string) =>
-    // An empty subcommand names the root `aide` command.
+    // An empty subcommand names the root `platy` command.
     [prefix.trimEnd(), ...args.map((arg) => hostShellWord(platform, arg))].join(" ");
   const command = yield* resolveCliCommand(subcommand);
-  if (command !== `aide ${subcommand}`) return { command: withArgs(command), launcher: false };
-  const onPath = yield* resolveCommandPath("aide");
+  if (command !== `platy ${subcommand}`) return { command: withArgs(command), launcher: false };
+  const onPath = yield* resolveCommandPath("platy");
   if (onPath !== null) {
     const path = yield* Path.Path;
-    const shim = (yield* HostProcess.Environment).AIDE_CLI_PATH?.trim();
+    const shim = (yield* HostProcess.Environment).PLATY_CLI_PATH?.trim();
     const fs = yield* FileSystem.FileSystem;
     const real = (file: string) => fs.realPath(file).pipe(Effect.orElseSucceed(() => null));
-    // Windows `aide.cmd` shims are text files that never realpath to the executable they run.
+    // Windows `platy.cmd` shims are text files that never realpath to the executable they run.
     const own = shim
       ? yield* real(shim)
       : platform !== "win32" && (yield* HostProcess.IsExecutable)
@@ -245,7 +245,7 @@ export const resolveHostCliCommand = Effect.fn("invocation.resolveHostCliCommand
       (yield* real(launcherTarget)) === own;
     if (own === null || realOnPath === own || matchesLauncher) {
       const searchPath = (yield* HostProcess.Environment).PATH ?? "";
-      // With an empty or relative PATH entry, plain `aide` depends on the directory it runs from.
+      // With an empty or relative PATH entry, plain `platy` depends on the directory it runs from.
       const cwdDependent =
         platform !== "win32" &&
         searchPath.length > 0 &&
@@ -279,7 +279,7 @@ export const resolveHostCliHint = (
 
 /**
  * `sudo` resets PATH on most distributions, which drops a user-installed Node
- * (nvm, fnm, a tarball) and with it `npx` or a global `aide`, so the command
+ * (nvm, fnm, a tarball) and with it `npx` or a global `platy`, so the command
  * carries PATH through unless Node is on root's PATH too. An absolute launcher
  * needs neither.
  */

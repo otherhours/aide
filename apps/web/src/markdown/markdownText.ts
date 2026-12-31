@@ -2,12 +2,12 @@ import { decodeHTMLStrict } from "entities";
 import {
   codexArtifactTemplatePresentationLabel,
   resolveCodexArtifactTemplate,
-} from "@aide/shared/codexArtifactTemplates";
+} from "@platy/shared/codexArtifactTemplates";
 import {
   codexFileCitationMarkdown,
   resolveCodexFileCitationLink,
-} from "@aide/shared/codexFileCitations";
-import { isWindowsAbsolutePath } from "@aide/shared/path";
+} from "@platy/shared/codexFileCitations";
+import { isWindowsAbsolutePath } from "@platy/shared/path";
 
 import { codexDirectiveSources, type CodexDirectiveSource } from "./wordsHast";
 

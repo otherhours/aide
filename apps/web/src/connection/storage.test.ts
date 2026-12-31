@@ -1,9 +1,6 @@
-import {
-  ConnectionTransientError,
-  PrimaryConnectionTarget,
-} from "@aide/client-runtime/connection";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ConnectionCatalogDocument, Persistence } from "@aide/client-runtime/platform";
+import { ConnectionTransientError, PrimaryConnectionTarget } from "@platy/client-runtime/connection";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ConnectionCatalogDocument, Persistence } from "@platy/client-runtime/platform";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";

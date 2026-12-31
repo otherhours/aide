@@ -1,24 +1,20 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { PrimaryConnectionTarget } from "@aide/client-runtime/connection";
-import { chooseLoadBalancedEnvironment } from "@aide/client-runtime/load-balancing";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import { PrimaryConnectionTarget } from "@platy/client-runtime/connection";
+import { chooseLoadBalancedEnvironment } from "@platy/client-runtime/load-balancing";
 import * as Option from "effect/Option";
-import { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { VcsListRefsInput, VcsRef } from "@aide/contracts/git";
-import type { ProjectReadFileResult } from "@aide/contracts/project";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { VcsListRefsInput, VcsRef } from "@platy/contracts/git";
+import type { ProjectReadFileResult } from "@platy/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import type { EnvironmentPresentation } from "../../state/environments";
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import { createModelSelection } from "@aide/shared/model";
-import { DEFAULT_UNIFIED_SETTINGS } from "@aide/contracts/settings";
-import { threadContextRecord } from "@aide/shared/composerContextReferences";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@platy/client-runtime/environment";
+import { createModelSelection } from "@platy/shared/model";
+import { DEFAULT_UNIFIED_SETTINGS } from "@platy/contracts/settings";
+import { threadContextRecord } from "@platy/shared/composerContextReferences";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";
@@ -144,7 +140,7 @@ vi.mock(import("../files/projectFilesQueryState"), async (original) => ({
 
 function projectFileResult(contents: string) {
   return AsyncResult.success<ProjectReadFileResult>({
-    relativePath: "aide.json",
+    relativePath: "platy.json",
     byteLength: new TextEncoder().encode(contents).byteLength,
     contents,
     truncated: false,

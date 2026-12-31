@@ -9,9 +9,9 @@ import {
   ProviderSessionId,
   RuntimeRequestId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { OrchestrationV2ThreadProjection } from "@platy/contracts/orchestrationV2";
 import { describe, expect, it, vi } from "vite-plus/test";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

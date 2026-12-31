@@ -2,7 +2,7 @@ import {
   delayedStatusDeadline,
   shownDelayedStatus,
   stepDelayedStatus,
-} from "@aide/client-runtime/delayed-status";
+} from "@platy/client-runtime/delayed-status";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

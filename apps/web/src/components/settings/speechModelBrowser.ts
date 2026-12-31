@@ -1,6 +1,6 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@aide/contracts/speech";
-import { speechModelMatchesSearch } from "@aide/client-runtime/speech-model-search";
-import { recommendSpeechModels } from "@aide/shared/speech";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@platy/contracts/speech";
+import { speechModelMatchesSearch } from "@platy/client-runtime/speech-model-search";
+import { recommendSpeechModels } from "@platy/shared/speech";
 
 export type SpeechModelSort = "recommended" | "size" | "accuracy" | "speed";
 

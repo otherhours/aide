@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   UsageProviderKind,
   type UsageModelFilter,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@aide/contracts/usage";
+} from "@platy/contracts/usage";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import type * as Atom from "effect/reactivity/Atom";
@@ -49,17 +49,6 @@ export function withoutUsageProviders<E extends { readonly summary: UsageSummary
           },
         },
   );
-}
-
-export function toggleUsageProvider(
-  hidden: ReadonlySet<UsageProviderKind>,
-  provider: UsageProviderKind | null,
-) {
-  if (provider === null) return new Set(hidden.size === 0 ? UsageProviderKind.literals : []);
-  const next = new Set(hidden);
-  if (next.has(provider)) next.delete(provider);
-  else next.add(provider);
-  return next;
 }
 
 /** The server's reason a reset credit could not be used, or a generic line when it gave none. */

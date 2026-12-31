@@ -3,8 +3,8 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 const PREFIX = "Codex CLI command failed: ";
 const KEPT = `${PREFIX}${"The title model refused this request. ".repeat(10)}`.slice(0, 298);
@@ -17,15 +17,17 @@ exit 1
 test(
   "A long title regeneration failure ends without a broken character",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     const { fakeCodex, settingsPath, originalSettings } = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         return {
-          fakeCodex: path.join(AIDE_HOME, "bin/fake-codex"),
-          settingsPath: path.join(AIDE_HOME, "userdata/settings.json"),
-          originalSettings: yield* fs.readFileString(path.join(AIDE_HOME, "userdata/settings.json")),
+          fakeCodex: path.join(PLATY_HOME, "bin/fake-codex"),
+          settingsPath: path.join(PLATY_HOME, "userdata/settings.json"),
+          originalSettings: yield* fs.readFileString(
+            path.join(PLATY_HOME, "userdata/settings.json"),
+          ),
         };
       }),
     );
@@ -46,9 +48,9 @@ test(
         }),
       );
 
-      const project = await aide.project("demo");
-      const thread = await aide.thread({ project, title: "Earlier work", messages: ["first"] });
-      await aide.open(thread);
+      const project = await platy.project("demo");
+      const thread = await platy.thread({ project, title: "Earlier work", messages: ["first"] });
+      await platy.open(thread);
 
       await screen.getByRole("button", "Thread actions for Earlier work").tap();
       await screen.getByRole("menuitem", "Regenerate title").tap();

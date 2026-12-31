@@ -9,11 +9,11 @@ import {
   ProjectId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { WorktreeMcpHandoffInput } from "@aide/contracts/worktreeMcp";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { WorktreeMcpHandoffInput } from "@platy/contracts/worktreeMcp";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -163,7 +163,7 @@ const makeHarness = (options: HarnessOptions = {}) => {
 
   const layerDatabase = SqlitePersistence.layerMemory.pipe(Layer.provide(NodeServices.layer));
   const layerConfig = ServerConfig.layerTest(process.cwd(), {
-    prefix: "aide-worktree-mcp-test-",
+    prefix: "platy-worktree-mcp-test-",
   }).pipe(Layer.provide(NodeServices.layer));
   const layerSettings = ServerSettings.layerTest({
     newWorktreesStartFromOrigin: false,
@@ -391,7 +391,7 @@ const runHandoff = (
 
 const decodeHandoffInput = Schema.decodeUnknownEffect(WorktreeMcpHandoffInput);
 
-describe("aide_worktree_handoff", () => {
+describe("platy_worktree_handoff", () => {
   it.effect("rolls back a late handoff when another run has taken over the thread", () => {
     const harness = makeHarness();
     return Effect.gen(function* () {
@@ -599,7 +599,7 @@ describe("aide_worktree_handoff", () => {
   });
 });
 
-describe("aide_worktree_status", () => {
+describe("platy_worktree_status", () => {
   // regression: #51676 status returned the recorded branch after the agent switched it in the shell
   it.effect("reports the branch Git has checked out in the thread's worktree", () => {
     const harness = makeHarness({

@@ -1,5 +1,5 @@
-import { CommandId, MessageId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2Command } from "@aide/contracts/orchestrationV2";
+import { CommandId, MessageId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2Command } from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import type * as ProjectionStore from "./ProjectionStore.ts";
 

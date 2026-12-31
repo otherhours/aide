@@ -1,9 +1,6 @@
-import {
-  capitalizeTerm,
-  sourceControlClients,
-} from "@aide/client-runtime/source-control-clients";
-import type { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ChatFileAttachment, ChatImageAttachment } from "@aide/contracts/chatAttachment";
+import { capitalizeTerm, sourceControlClients } from "@platy/client-runtime/source-control-clients";
+import type { EnvironmentId, MessageId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ChatFileAttachment, ChatImageAttachment } from "@platy/contracts/chatAttachment";
 import {
   COMPOSER_CONTEXT_ELEMENT_STYLES_MAX_CHARS,
   COMPOSER_CONTEXT_PREVIEW_COMMENT_MAX_CHARS,
@@ -25,28 +22,28 @@ import {
   type ReviewCommentContextRecord,
   type TerminalContextRecord,
   type ThreadContextRecord,
-} from "@aide/contracts/composerContext";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
+} from "@platy/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@platy/contracts/ipc";
 import { mSource, msg, plural as gtPlural, part, select } from "gt-react";
-import { upgradeLegacyContextMessage } from "@aide/shared/composerContextLegacy";
-import { graphemeCutIndex, trimCutPrefix } from "@aide/shared/String";
-import { encodeComposerContextFragment } from "@aide/shared/composerContextClipboard";
+import { upgradeLegacyContextMessage } from "@platy/shared/composerContextLegacy";
+import { graphemeCutIndex, trimCutPrefix } from "@platy/shared/String";
+import { encodeComposerContextFragment } from "@platy/shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   sanitizeComposerContextLabel,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextReferences";
 import {
   clampReviewCommentFenceLanguage,
   clampReviewCommentSectionId,
   clampReviewCommentShortString,
   clampReviewCommentText,
-} from "@aide/shared/reviewCommentFormat";
+} from "@platy/shared/reviewCommentFormat";
 
 import {
   type ComposerContextReference,
   producerIdFromComposerContextId,
-} from "@aide/client-runtime/composer-editor/inline-context-references";
+} from "@platy/client-runtime/composer-editor/inline-context-references";
 import type { ComposerFileAttachment, ComposerImageAttachment } from "~/composerDraftStore";
 import type { AttachmentUploadState } from "./attachmentUploadState";
 import {
@@ -63,7 +60,7 @@ import {
 } from "./terminalContext";
 import type { ReviewCommentContext } from "~/reviewCommentContext";
 import type { MessageResolver } from "~/i18n/messages";
-import { voiceMessageDuration } from "@aide/shared/speech";
+import { voiceMessageDuration } from "@platy/shared/speech";
 import { changeRequestTermKind } from "~/components/pullRequest/changeRequestTerm";
 
 const PREVIEW_LABEL_MAX_CHARS = 48;

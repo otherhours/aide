@@ -4,7 +4,7 @@ import {
   type SpeechCustomWords,
   type SpeechAudioEncoding,
   type SpeechBenchmarkTier,
-} from "@aide/contracts/speech";
+} from "@platy/contracts/speech";
 import * as Schema from "effect/Schema";
 import recommendationPolicy from "./speechRecommendationPolicy.json" with { type: "json" };
 
@@ -254,7 +254,7 @@ export function encodeSpeechWav(samples: Float32Array | { readonly s16le: Uint8A
   return new Uint8Array(buffer);
 }
 
-export function voiceM4aMode(capabilities: object | undefined) {
+function voiceM4aMode(capabilities: object | undefined) {
   const mode = capabilities && "voiceM4a" in capabilities ? capabilities.voiceM4a : undefined;
   return mode === "decode" || mode === "passthrough" ? mode : undefined;
 }

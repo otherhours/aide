@@ -1,11 +1,11 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as SecretResolverCore from "@aide/secret-provider-core/server/SecretResolver";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as SecretResolverCore from "@platy/secret-provider-core/server/SecretResolver";
+import * as FeatureFlags from "@platy/shared/FeatureFlags";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -75,7 +75,7 @@ import * as ProjectCloneTracker from "../project/ProjectCloneTracker.ts";
 import * as ProjectEnrichmentService from "../project/ProjectEnrichmentService.ts";
 import * as ProjectFaviconResolver from "../project/ProjectFaviconResolver.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
-import * as AideProjectFileLoader from "../project/AideProjectFileLoader.ts";
+import * as PlatyProjectFileLoader from "../project/PlatyProjectFileLoader.ts";
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
 import * as PullRequestProviderRegistry from "../pullRequest/PullRequestProviderRegistry.ts";
 import * as PullRequestReadCache from "../pullRequest/PullRequestReadCache.ts";
@@ -190,14 +190,14 @@ const layerBase = Layer.mergeAll(
   SqlitePersistence.layerMemory,
   BackgroundPolicy.layer.pipe(Layer.provide(layerHostPowerMonitor)),
   SecretResolverCore.layer({ drivers: [], secretProviders: Effect.succeed({}) }),
-  ServerConfig.layerTest(process.cwd(), { prefix: "aide-agent-context-budget-" }),
+  ServerConfig.layerTest(process.cwd(), { prefix: "platy-agent-context-budget-" }),
 ).pipe(Layer.provideMerge(layerRoot));
 
 const layerSecrets = Layer.mergeAll(
   ServerSecretStore.layer,
   VcsProcess.layer,
   WorkspacePaths.layer,
-  AideProjectFileLoader.layer,
+  PlatyProjectFileLoader.layer,
 ).pipe(Layer.provideMerge(layerBase));
 
 const layerIdentityAndStores = Layer.mergeAll(
@@ -326,7 +326,7 @@ const claudeSystemAppend = () => {
     nativeThreadId: "context-budget",
     resume: false,
     cwd: null,
-    mcpServers: { "aide": { type: "http", url: "http://127.0.0.1/mcp" } },
+    mcpServers: { platy: { type: "http", url: "http://127.0.0.1/mcp" } },
   });
   return typeof systemPrompt === "object" && "append" in systemPrompt ? systemPrompt.append : "";
 };
@@ -344,7 +344,7 @@ const codexAdditionalContext = () =>
 it.layer(layerAdvertisedTools)("AgentContextBudget", (it) => {
   // Claude Code loads these tools up front instead of behind ToolSearch, outside this budget.
   it.effect(
-    "only aide_background_wait, request_secret, and send_to_user ask Claude Code to load them up front",
+    "only platy_background_wait, request_secret, and send_to_user ask Claude Code to load them up front",
     () =>
       Effect.gen(function* () {
         const mcp = yield* McpServer.McpServer;
@@ -352,7 +352,7 @@ it.layer(layerAdvertisedTools)("AgentContextBudget", (it) => {
           .filter(({ tool }) => tool._meta?.["anthropic/alwaysLoad"] !== undefined)
           .map(({ tool }) => [tool.name, tool._meta]);
         expect(alwaysLoad).toEqual([
-          ["aide_background_wait", { "anthropic/alwaysLoad": true }],
+          ["platy_background_wait", { "anthropic/alwaysLoad": true }],
           ["request_secret", { "anthropic/alwaysLoad": true }],
           ["send_to_user", { "anthropic/alwaysLoad": true }],
         ]);

@@ -1,6 +1,6 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_READ_ALOUD_SETTINGS } from "@aide/contracts/readAloud";
-import { readAloudText } from "@aide/shared/read-aloud";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_READ_ALOUD_SETTINGS } from "@platy/contracts/readAloud";
+import { readAloudText } from "@platy/shared/read-aloud";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type ReactElement } from "react";
 import { createPortal } from "react-dom";
@@ -12,7 +12,7 @@ import "../index.css";
 
 import { filesystemEnvironment } from "../state/filesystem";
 import { hostRightPanel, useRightPanelStore } from "../rightPanelStore";
-import { setMarkdownTaskChecked } from "@aide/shared/markdownTaskEdits";
+import { setMarkdownTaskChecked } from "@platy/shared/markdownTaskEdits";
 import { HostImageUrlContext } from "./chat/hostImageUrl";
 import { markdownTree } from "../markdown/wordsHast";
 
@@ -23,7 +23,7 @@ const { workspaceSearch, filesystemMetadata } = vi.hoisted(() => ({
 const parsedSources = vi.hoisted(() => [] as string[]);
 const resolvedFaviconUrls = vi.hoisted(() => new Set<string>());
 const nativeFileDrag = vi.hoisted(() => ({ enabled: false }));
-vi.mock(import("@aide/shared/favicon"), async (original) => {
+vi.mock(import("@platy/shared/favicon"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -57,7 +57,7 @@ vi.mock(import("../markdown/wordsHast"), async (original) => {
 });
 
 const modelMentionScans = vi.hoisted(() => ({ count: 0 }));
-vi.mock(import("@aide/client-runtime/composer-model-mentions"), async (original) => {
+vi.mock(import("@platy/client-runtime/composer-model-mentions"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -115,7 +115,7 @@ vi.mock(import("../state/server"), async (original) => {
   };
 });
 vi.mock(import("../state/session"), async (original) => {
-  const { AuthStandardClientScopes } = await import("@aide/contracts/auth");
+  const { AuthStandardClientScopes } = await import("@platy/contracts/auth");
   const granted = new Set<string>(AuthStandardClientScopes);
   const hasScope = (environmentId: unknown, scope: string) =>
     environmentId !== null && granted.has(scope);
@@ -215,7 +215,7 @@ const readAloudMath = vi.hoisted(() => ({
   words: undefined as ((tex: string) => string | undefined) | undefined,
 }));
 vi.mock(import("../speech/readAloud"), async () => {
-  const { createReadAloudController } = await import("@aide/client-runtime/read-aloud");
+  const { createReadAloudController } = await import("@platy/client-runtime/read-aloud");
   return {
     warmReadAloud: () => {},
     readAloudController: createReadAloudController(
@@ -249,7 +249,7 @@ import {
   serializeTableElementForChat,
   serializeTableElementToCsv,
   serializeTableElementToHtml,
-} from "@aide/shared/markdownClipboard";
+} from "@platy/shared/markdownClipboard";
 import { readAloudController } from "../speech/readAloud";
 import {
   jumpReadAloudOnClick,
@@ -259,7 +259,7 @@ import {
 
 it("paints the block and the repeated word being read aloud, and clears them on stop", async () => {
   const markdown =
-    "Status amber complete.\n\nStatus cedar complete.\n\n- The cat saw the **cat** nap.\n  - nested cat\n\nThen:\n\n1. The server starts.\n\n   The server stops.\n\n- Check the logs.\n  > Check the docs.\n\nSources:\n\n- See https://github.com/otherhours/aide\n  - Nested child one\n  - More on GitHub\n- > Quoted alpha words.";
+    "Status amber complete.\n\nStatus cedar complete.\n\n- The cat saw the **cat** nap.\n  - nested cat\n\nThen:\n\n1. The server starts.\n\n   The server stops.\n\n- Check the logs.\n  > Check the docs.\n\nSources:\n\n- See https://github.com/otherhours/platy\n  - Nested child one\n  - More on GitHub\n- > Quoted alpha words.";
   const reply = (isStreaming: boolean) => (
     <div ref={readAloudHighlightRoot("reply")}>
       <ChatMarkdown
@@ -288,51 +288,52 @@ it("paints the block and the repeated word being read aloud, and clears them on 
   for (const word of ["amber", "cedar"]) {
     const start = spoken.indexOf(word);
     await act(() => readAloudWords.emit({ start, end: start + word.length }));
-    expect(painted("aide-read-aloud-block")).toEqual([`Status ${word} complete.`]);
-    expect(painted("aide-read-aloud-word")).toEqual([word]);
+    expect(painted("platy-read-aloud-block")).toEqual([`Status ${word} complete.`]);
+    expect(painted("platy-read-aloud-word")).toEqual([word]);
   }
   const second = spoken.indexOf("cat nap");
   await act(() => readAloudWords.emit({ start: second, end: second + 3 }));
-  expect(painted("aide-read-aloud-word")).toEqual(["cat"]);
+  expect(painted("platy-read-aloud-word")).toEqual(["cat"]);
   expect(
-    [...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0]?.startContainer.parentElement?.tagName,
+    [...(CSS.highlights.get("platy-read-aloud-word") ?? [])][0]?.startContainer.parentElement
+      ?.tagName,
   ).toBe("STRONG");
-  expect(painted("aide-read-aloud-block")).toEqual(["The cat saw the cat nap."]);
+  expect(painted("platy-read-aloud-block")).toEqual(["The cat saw the cat nap."]);
   // Only the list item has a range; its second paragraph must not light the first.
   const stops = spoken.indexOf("The server stops");
   await act(() => readAloudWords.emit({ start: stops, end: stops + 3 }));
-  expect(painted("aide-read-aloud-block")).toEqual(["The server stops."]);
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0]?.startContainer.textContent).toBe(
-    "The server stops.",
-  );
+  expect(painted("platy-read-aloud-block")).toEqual(["The server stops."]);
+  expect(
+    [...(CSS.highlights.get("platy-read-aloud-word") ?? [])][0]?.startContainer.textContent,
+  ).toBe("The server stops.");
   // A tight item shows its words bare, so a quote under it must not take them.
   const logs = spoken.indexOf("Check the logs");
   await act(() => readAloudWords.emit({ start: logs, end: logs + 5 }));
-  expect(painted("aide-read-aloud-block")).toEqual(["Check the logs."]);
+  expect(painted("platy-read-aloud-block")).toEqual(["Check the logs."]);
   // The quote under it is its own block, though only the item has a range.
   const docs = spoken.indexOf("Check the docs");
   await act(() => readAloudWords.emit({ start: docs, end: docs + 5 }));
-  expect(painted("aide-read-aloud-block")).toEqual(["Check the docs."]);
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0]?.startContainer.textContent).toBe(
-    "Check the docs.",
-  );
+  expect(painted("platy-read-aloud-block")).toEqual(["Check the docs."]);
+  expect(
+    [...(CSS.highlights.get("platy-read-aloud-word") ?? [])][0]?.startContainer.textContent,
+  ).toBe("Check the docs.");
   // A link spoken by name shows no "on" or "GitHub"; the sublist under it must not take them.
   const on = spoken.indexOf("on GitHub");
   await act(() => readAloudWords.emit({ start: on, end: on + 2 }));
-  expect(painted("aide-read-aloud-block").map((block) => block.trim())).toEqual([
-    "See https://github.com/otherhours/aide",
+  expect(painted("platy-read-aloud-block").map((block) => block.trim())).toEqual([
+    "See https://github.com/otherhours/platy",
   ]);
-  expect(painted("aide-read-aloud-word")).toEqual([]);
+  expect(painted("platy-read-aloud-word")).toEqual([]);
   // An item that starts with a quote shows no words of its own; the quote's are found.
   const alpha = spoken.indexOf("alpha");
   await act(() => readAloudWords.emit({ start: alpha, end: alpha + 5 }));
-  expect(painted("aide-read-aloud-block")).toEqual(["Quoted alpha words."]);
-  expect(painted("aide-read-aloud-word")).toEqual(["alpha"]);
+  expect(painted("platy-read-aloud-block")).toEqual(["Quoted alpha words."]);
+  expect(painted("platy-read-aloud-word")).toEqual(["alpha"]);
   readAloudController.stop();
   await reading;
   expect(marked()).toBe(false);
-  expect(painted("aide-read-aloud-word")).toEqual([]);
-  expect(painted("aide-read-aloud-block")).toEqual([]);
+  expect(painted("platy-read-aloud-word")).toEqual([]);
+  expect(painted("platy-read-aloud-block")).toEqual([]);
 });
 
 it("reads from a clicked block or a selected point only while that reply is read", async () => {
@@ -395,7 +396,7 @@ it("highlights the words of a block whose last word renders as a chip or with a 
   const spoken = readAloudText(markdown, true);
   const painted = async (word: string, at = spoken.indexOf(word)) => {
     await act(() => readAloudWords.emit({ start: at, end: at + word.length }));
-    return [...(CSS.highlights.get("aide-read-aloud-word") ?? [])].map(
+    return [...(CSS.highlights.get("platy-read-aloud-word") ?? [])].map(
       (range) =>
         `${range.startContainer.parentElement?.closest("sup") ? "mark " : ""}${String(range)}`,
     );
@@ -430,7 +431,7 @@ it("highlights and seeks words on either side of raw <br> tags", async () => {
   const fixAt = spoken.indexOf("Fix");
   expect(fixAt).toBeGreaterThan(-1);
   await act(() => readAloudWords.emit({ start: fixAt, end: fixAt + 3 }));
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])].map(String)).toEqual(["Fix"]);
+  expect([...(CSS.highlights.get("platy-read-aloud-word") ?? [])].map(String)).toEqual(["Fix"]);
   const cell = screen.getByText("Fix lint", { exact: false }).element();
   const fixNode = [...cell.childNodes].find((node) => node.textContent?.includes("Fix"));
   expect(fixNode && readAloudSourceAt("reply", markdown, fixNode, 0)).toBe(markdown.indexOf("Fix"));
@@ -457,7 +458,7 @@ it.each([
   expect(spoken).toBe("Open app.ts line 12 then L, the next line of app.ts in src.");
   const painted = async (at: number, word: string) => {
     await act(() => readAloudWords.emit({ start: at, end: at + word.length }));
-    return [...(CSS.highlights.get("aide-read-aloud-word") ?? [])].map(
+    return [...(CSS.highlights.get("platy-read-aloud-word") ?? [])].map(
       (range) =>
         `${range.startContainer.parentElement?.closest("code, .chat-markdown-file-link") ? "path" : "prose"}: ${String(range)}`,
     );
@@ -491,10 +492,12 @@ it("highlights an inline-code path inside a link label as written", async () => 
   expect(spoken).toBe("See /tmp/a.ts then a.ts.");
   const pathAt = spoken.indexOf("/tmp/a.ts");
   await act(() => readAloudWords.emit({ start: pathAt, end: pathAt + "/tmp/a.ts".length }));
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])].map(String)).toEqual(["/tmp/a.ts"]);
+  expect([...(CSS.highlights.get("platy-read-aloud-word") ?? [])].map(String)).toEqual([
+    "/tmp/a.ts",
+  ]);
   const fileAt = spoken.lastIndexOf("a.ts");
   await act(() => readAloudWords.emit({ start: fileAt, end: fileAt + "a.ts".length }));
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])].map(String)).toEqual(["a.ts"]);
+  expect([...(CSS.highlights.get("platy-read-aloud-word") ?? [])].map(String)).toEqual(["a.ts"]);
   readAloudController.stop();
   await reading;
 });
@@ -524,7 +527,7 @@ it("finds a paragraph whose last word is a rendered formula, not an earlier head
   const spoken = readAloudText(markdown, true, { math: readAloudMath.words });
   const at = spoken.indexOf("The aligner");
   await act(() => readAloudWords.emit({ start: at, end: at + 3 }));
-  const word = [...(CSS.highlights.get("aide-read-aloud-word") ?? [])][0];
+  const word = [...(CSS.highlights.get("platy-read-aloud-word") ?? [])][0];
   expect(String(word)).toBe("The");
   expect(word?.startContainer.parentElement?.tagName).toBe("P");
 
@@ -537,9 +540,9 @@ it("finds a paragraph whose last word is a rendered formula, not an earlier head
     );
   expect(tinted("word")).toEqual(["\\hat{y}_i"]);
   expect(tinted("block")).toHaveLength(3);
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])]).toEqual([]);
+  expect([...(CSS.highlights.get("platy-read-aloud-word") ?? [])]).toEqual([]);
   const svgs = [...document.querySelectorAll("svg")];
-  for (const painted of CSS.highlights.get("aide-read-aloud-block") ?? [])
+  for (const painted of CSS.highlights.get("platy-read-aloud-block") ?? [])
     expect(svgs.some((svg) => (painted as Range).intersectsNode(svg))).toBe(false);
   readAloudController.stop();
   await reading;
@@ -571,7 +574,7 @@ it("tints a block formula while its words are spoken", async () => {
   const after = spoken.indexOf("that.");
   await act(() => readAloudWords.emit({ start: after, end: after + 4 }));
   expect(document.querySelector('[data-read-aloud="word"]')).toBeNull();
-  expect([...(CSS.highlights.get("aide-read-aloud-word") ?? [])].map(String)).toEqual(["that"]);
+  expect([...(CSS.highlights.get("platy-read-aloud-word") ?? [])].map(String)).toEqual(["that"]);
   readAloudController.stop();
   await reading;
   readAloudMath.words = undefined;
@@ -631,7 +634,7 @@ it("treats a thread link on the app's own origin as a thread, not a web page", a
     <ChatMarkdown
       cwd={undefined}
       text={[
-        "- [Hosted](https://aide.invalid/threads/env-1/thread-1)",
+        "- [Hosted](https://platy.invalid/threads/env-1/thread-1)",
         `- [Short](${origin}/env-1/thread-1)`,
         `- [Canonical](${origin}/threads/env-1/thread-1)`,
         `- [Elsewhere](${otherPort.origin}/threads/env-1/thread-1)`,
@@ -779,7 +782,7 @@ describe("ChatMarkdown favicon privacy", () => {
     expect([...resolvedFaviconUrls]).toEqual([expectedExampleFaviconUrl]);
     await rerender(markdown("https://example.com"));
     expect(container.querySelectorAll("img")).toHaveLength(1);
-    await rerender(markdown("https://github.com/otherhours/aide/pull/1"));
+    await rerender(markdown("https://github.com/otherhours/platy/pull/1"));
     expect(container.querySelectorAll("img")).toHaveLength(0);
     expect(container.querySelector("a svg")).not.toBeNull();
   });
@@ -821,11 +824,11 @@ describe("ChatMarkdown streaming", () => {
     );
     await using screen = await render(message("```bash\necho hello\n```", true));
     const { container, rerender } = screen;
-    const runButtons = () => buttonsLabelled(container, "Run in terminal");
+    const runButtons = () => buttonsLabelled(container, "Run and send output");
     expect(runButtons()).toHaveLength(0);
 
     await rerender(message("```bash\necho hello\n```"));
-    await act(async () => runButtons()[0]!.click());
+    await userEvent.dblClick(runButtons()[0]!);
     expect(onRunShellCommand).toHaveBeenCalledExactlyOnceWith("echo hello");
 
     for (const text of [
@@ -884,6 +887,21 @@ describe("ChatMarkdown streaming", () => {
     await rerender(message("- [ ] A longer first task\n- [ ] Second"));
     expect(checkboxes()[1]).toBe(original);
     expect(checkboxes()[1]!.checked).toBe(false);
+  });
+
+  it("steps the fade for blocks that arrive while streaming", async () => {
+    setup();
+    const message = (text: string) => <ChatMarkdown cwd="/tmp/project" text={text} isStreaming />;
+    await using screen = await render(message("First paragraph"));
+    await screen.rerender(message("First paragraph\n\nSecond paragraph"));
+    await vi.waitFor(() => {
+      const paragraphs = screen.container.querySelectorAll<HTMLElement>(".chat-markdown p");
+      expect(paragraphs).toHaveLength(2);
+      const style = getComputedStyle(paragraphs[1]!);
+      expect(style.transitionProperty).toBe("opacity");
+      expect(style.transitionDuration).toBe("0.6s");
+      expect(style.transitionTimingFunction).toBe("steps(6)");
+    });
   });
 });
 
@@ -1536,10 +1554,10 @@ describe("ChatMarkdown copy", () => {
     {
       label: "a non-drive backslash in a theme image",
       theme: "dark",
-      markdown: String.raw`See <picture><source media="(prefers-color-scheme: dark)" srcset="dir\.aide\shot.png"><img src="fallback.png" alt="Shot"></picture> now.`,
-      copy: String.raw`![Shot](dir\\.aide\\shot.png)`,
-      pastedCopy: "![Shot](dir%5C.aide%5Cshot.png)",
-      target: String.raw`/tmp/project/dir\.aide\shot.png`,
+      markdown: String.raw`See <picture><source media="(prefers-color-scheme: dark)" srcset="dir\.platy\shot.png"><img src="fallback.png" alt="Shot"></picture> now.`,
+      copy: String.raw`![Shot](dir\\.platy\\shot.png)`,
+      pastedCopy: "![Shot](dir%5C.platy%5Cshot.png)",
+      target: String.raw`/tmp/project/dir\.platy\shot.png`,
     },
   ];
 

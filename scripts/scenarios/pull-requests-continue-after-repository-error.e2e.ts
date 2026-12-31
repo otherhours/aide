@@ -1,9 +1,9 @@
-import { writeFakeCli } from "@aide/provider-testing/fakeCli";
+import { writeFakeCli } from "@platy/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./platy.ts";
 
 const HOST = "forgejo.scenario.invalid";
 
@@ -62,12 +62,12 @@ send(rows);
 test(
   "Loading older pull requests recovers a repository after a temporary error",
   WEB,
-  async ({ aide, app, screen }) => {
-    const seed = await aide.project("Pagination fixtures");
-    writeFakeCli({ directory: `${AIDE_HOME}/bin`, name: "gt", source: forgejoCli });
-    const { cli } = makeState(AIDE_HOME);
+  async ({ platy, app, screen }) => {
+    const seed = await platy.project("Pagination fixtures");
+    writeFakeCli({ directory: `${PLATY_HOME}/bin`, name: "gt", source: forgejoCli });
+    const { cli } = makeState(PLATY_HOME);
     for (const name of ["steady", "flaky"]) {
-      const repository = `${AIDE_HOME}/${name}`;
+      const repository = `${PLATY_HOME}/${name}`;
       await runPromise(run("git", ["clone", "--quiet", seed, repository]));
       await runPromise(
         run("git", ["remote", "set-url", "origin", `https://${HOST}/demo/${name}.git`], {
@@ -77,9 +77,9 @@ test(
       const added = await runPromise(cli(["project", "add", repository]));
       const id = /Added project (\S+) /.exec(added.stdout)?.[1];
       if (!id) throw new Error("The fixture project was not added.");
-      aide.trackProject(id);
+      platy.trackProject(id);
     }
-    await aide.open(`/pull-requests?host=${HOST}`);
+    await platy.open(`/pull-requests?host=${HOST}`);
     await screen.getByText("Flaky change 1", { exact: true }).waitFor();
     await screen.getByText("Steady change 1", { exact: true }).waitFor();
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// GitHub archives avoid npm scanning delays; output <output-dir>/aide/ and publishable aide.tgz.
+// GitHub archives avoid npm scanning delays; output <output-dir>/platy/ and publishable platy.tgz.
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
@@ -13,13 +13,13 @@ import * as Flag from "effect/cli/Flag";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import { fromJsonStringPretty } from "@aide/shared/schemaJson";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { fromJsonStringPretty } from "@platy/shared/schemaJson";
 import serverPackageJson from "../apps/server/package.json" with { type: "json" };
 
 import { windowsSystemTar } from "./lib/windows-tar.ts";
 
-export const NPM_LAUNCHER_PACKAGE_NAME = "aide";
+export const NPM_LAUNCHER_PACKAGE_NAME = "platy";
 
 const encodePackageJson = Schema.encodeEffect(fromJsonStringPretty(Schema.Unknown));
 
@@ -32,19 +32,19 @@ export class NpmLauncherCommandFailedError extends Schema.TaggedError<NpmLaunche
   }
 }
 
-/** engines requires import.meta.dirname and fetch. `aide` is read back by npmReleaseDatabaseMigration. */
+/** engines requires import.meta.dirname and fetch. `platy` is read back by npmReleaseDatabaseMigration. */
 export function npmLauncherPackageManifest(version: string, databaseMigration: number) {
   return {
     name: NPM_LAUNCHER_PACKAGE_NAME,
     version,
     description:
-      "aide CLI. Downloads the self-contained executable for this platform from the GitHub Release.",
+      "platy CLI. Downloads the self-contained executable for this platform from the GitHub Release.",
     license: serverPackageJson.license,
     repository: serverPackageJson.repository,
-    bin: { aide: "./bin/aide.mjs" },
+    bin: { platy: "./bin/platy.mjs" },
     files: ["bin", "dist"],
     engines: { node: ">=20.11" },
-    aide: { databaseMigration },
+    platy: { databaseMigration },
   };
 }
 
@@ -85,8 +85,8 @@ export const buildNpmLauncher = Effect.fn("buildNpmLauncher")(function* (input: 
       npmLauncherPackageManifest(input.version, yield* latestServerMigrationId()),
     )}\n`,
   );
-  yield* fs.copyFile(path.join(sourceDir, "aide.mjs"), path.join(stageDir, "bin/aide.mjs"));
-  yield* fs.chmod(path.join(stageDir, "bin/aide.mjs"), 0o755);
+  yield* fs.copyFile(path.join(sourceDir, "platy.mjs"), path.join(stageDir, "bin/platy.mjs"));
+  yield* fs.chmod(path.join(stageDir, "bin/platy.mjs"), 0o755);
   yield* fs.copyFile(path.join(sourceDir, "bin.mjs"), path.join(stageDir, "dist/bin.mjs"));
   const readme = yield* path.fromFileUrl(new URL("../apps/server/README.md", import.meta.url));
   if (yield* fs.exists(readme)) {
@@ -123,7 +123,7 @@ const command = Command.make(
     outputDir: Flag.String("output-dir").pipe(Flag.withDefault("npm-packages")),
   },
   buildNpmLauncher,
-).pipe(Command.withDescription("Build the aide npm launcher package."));
+).pipe(Command.withDescription("Build the platy npm launcher package."));
 
 if (import.meta.main) {
   Command.run(command, { version: "0.0.0" }).pipe(

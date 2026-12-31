@@ -1,6 +1,6 @@
-import { MessageId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import { MessageId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import { assert, it } from "vite-plus/test";
 import { makeAssistantStreamingFilter } from "./assistantStreaming.ts";

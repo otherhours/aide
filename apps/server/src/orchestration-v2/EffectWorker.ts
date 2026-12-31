@@ -1,9 +1,9 @@
-import { CommandId, type RunId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, type RunId, type ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2Run,
-} from "@aide/contracts/orchestrationV2";
-import { causeErrorTag, errorTag } from "@aide/shared/observability";
+} from "@platy/contracts/orchestrationV2";
+import { causeErrorTag, errorTag } from "@platy/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -99,7 +99,7 @@ export interface OrchestrationEffectExecutorV2Shape {
 export class OrchestrationEffectExecutorV2 extends Context.Service<
   OrchestrationEffectExecutorV2,
   OrchestrationEffectExecutorV2Shape
->()("aide/orchestration-v2/EffectWorker/OrchestrationEffectExecutorV2") {}
+>()("platy/orchestration-v2/EffectWorker/OrchestrationEffectExecutorV2") {}
 
 export const layerExecutor: Layer.Layer<
   OrchestrationEffectExecutorV2,
@@ -843,7 +843,7 @@ const retryWhile =
   (waitsOut: (error: EffectOutbox.EffectOutboxError) => boolean) =>
   <A>(settlement: Effect.Effect<A, EffectOutbox.EffectOutboxError>) =>
     Effect.interruptible(
-      // oxlint-disable-next-line aide/no-unbounded-retry -- an unsettled row blocks its thread until restart, so this waits out the lock or the full disk
+      // oxlint-disable-next-line platy/no-unbounded-retry -- an unsettled row blocks its thread until restart, so this waits out the lock or the full disk
       Effect.retry(settlement, { schedule: settlementRetrySchedule, while: waitsOut }),
     );
 const retryWhileLocked = retryWhile(isLocked);
@@ -871,7 +871,7 @@ export interface OrchestrationEffectWorkerV2Shape {
 export class OrchestrationEffectWorkerV2 extends Context.Service<
   OrchestrationEffectWorkerV2,
   OrchestrationEffectWorkerV2Shape
->()("aide/orchestration-v2/EffectWorker/OrchestrationEffectWorkerV2") {}
+>()("platy/orchestration-v2/EffectWorker/OrchestrationEffectWorkerV2") {}
 
 export interface OrchestrationEffectWorkerOptions {
   readonly workerId?: string;

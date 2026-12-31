@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 import JSZip from "jszip";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 async function readAlongBook() {
   const sampleRate = 8_000;
@@ -47,10 +47,10 @@ async function readAlongBook() {
 test(
   "An EPUB narration decoding error after playback starts is shown in the preview",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo", { "read-along.epub": await readAlongBook() });
-    const thread = await aide.thread({ project, title: "Read a book", messages: ["Start"] });
-    await aide.open(thread);
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("demo", { "read-along.epub": await readAlongBook() });
+    const thread = await platy.thread({ project, title: "Read a book", messages: ["Start"] });
+    await platy.open(thread);
     await screen.getByText("fixture turn complete", { exact: false }).waitFor();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("read-along.epub");

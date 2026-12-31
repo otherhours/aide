@@ -1,8 +1,5 @@
-import { ProviderSessionId, RuntimeRequestId, ThreadId } from "@aide/contracts/baseSchemas";
-import {
-  ProviderApprovalDecision,
-  ProviderUserInputAnswers,
-} from "@aide/contracts/providerPolicy";
+import { ProviderSessionId, RuntimeRequestId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderApprovalDecision, ProviderUserInputAnswers } from "@platy/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -60,7 +57,7 @@ export interface RuntimeRequestServiceV2Shape {
 export class RuntimeRequestServiceV2 extends Context.Service<
   RuntimeRequestServiceV2,
   RuntimeRequestServiceV2Shape
->()("aide/orchestration-v2/RuntimeRequestService/RuntimeRequestServiceV2") {}
+>()("platy/orchestration-v2/RuntimeRequestService/RuntimeRequestServiceV2") {}
 
 export const layer: Layer.Layer<
   RuntimeRequestServiceV2,

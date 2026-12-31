@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { isAtomCommandInterrupted } from "@aide/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { isAtomCommandInterrupted } from "@platy/client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 
 import { resolveBrowserDefaults } from "~/browser/browserDefaults";

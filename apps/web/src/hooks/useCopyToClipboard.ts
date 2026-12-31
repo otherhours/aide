@@ -1,10 +1,10 @@
 import * as React from "react";
-import { markedTextEnglish, type MarkedText, Marked } from "@aide/client-runtime/errors";
+import { markedTextEnglish, type MarkedText, Marked } from "@platy/client-runtime/errors";
 import * as Schema from "effect/Schema";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@aide/shared/composerContextClipboard";
+} from "@platy/shared/composerContextClipboard";
 import { msg, type Msg } from "gt-react";
 
 import { useStableCallback } from "./useStableCallback";
@@ -333,7 +333,7 @@ export function useCopyToClipboard<TContext = void>({
     settleCopy(writePngToClipboard(png, target), ctx);
   });
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- clears the copied-state reset timer on unmount
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- clears the copied-state reset timer on unmount
   React.useEffect(() => {
     return (): void => {
       if (timeoutIdRef.current) {

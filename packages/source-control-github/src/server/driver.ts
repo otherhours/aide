@@ -1,12 +1,12 @@
 import {
   SourceControlSignInError,
   type SourceControlProviderKind,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import {
   defineSourceControlDriver,
   withOwnServices,
   type SourceControlSignIn,
-} from "@aide/source-control-core/server/driver";
+} from "@platy/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as HttpClient from "effect/http/HttpClient";

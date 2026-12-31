@@ -1,12 +1,12 @@
 // Shared with the client settings form; keep schema code browser-safe.
-import { TrimmedString } from "@aide/contracts/baseSchemas";
-import { CustomModelSetting } from "@aide/contracts/model";
+import { TrimmedString } from "@platy/contracts/baseSchemas";
+import { CustomModelSetting } from "@platy/contracts/model";
 import {
   makeBinaryPathSetting,
   makeProviderSettingsSchema,
   secretSetting,
-} from "@aide/contracts/settings";
-import { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
+} from "@platy/contracts/settings";
+import { SettingsSecretValue } from "@platy/contracts/settingsSecretValue";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -30,7 +30,7 @@ export const OpenCodeSettings = makeProviderSettingsSchema(
       Schema.withDecodingDefault(Effect.succeed("")),
       Schema.annotateKey({
         title: "Server URL",
-        description: "Leave empty and aide starts one.",
+        description: "Leave empty and platy starts one.",
         providerSettingsForm: {
           placeholder: "http://127.0.0.1:4096",
           clearWhenEmpty: "omit",

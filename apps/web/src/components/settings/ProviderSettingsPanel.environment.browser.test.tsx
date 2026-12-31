@@ -1,9 +1,9 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderAuthState } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@aide/contracts/settings";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderAuthState } from "@platy/contracts/providerSetup";
+import type { ServerProvider } from "@platy/contracts/server";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@platy/contracts/settings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import type { ReactNode } from "react";
@@ -337,7 +337,8 @@ describe("EnvironmentProviderSettings routing", () => {
         displayName: "Antigravity",
       },
     ]);
-    await using _screen = await render(panel());
+    // Fork hides unallowlisted drivers unless explicitly opened by instanceId.
+    await using _screen = await render(panel({ openInstanceId: instanceId }));
     const rows = page.getByRole("navigation").getByRole("button", { name: /Antigravity/ });
     await expect.element(rows.first()).toBeVisible();
 

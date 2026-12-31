@@ -1,12 +1,12 @@
 {
-  "name": "@aide/secret-provider-definitions",
+  "name": "@platy/secret-provider-definitions",
   "private": true,
   "type": "module",
   "exports": {
     "./registry": "./src/registry.ts"
   },
   "dependencies": {
-    "@aide/secret-provider-core": "workspace:*",
-    "@aide/secret-provider-onepassword": "workspace:*"
+    "@platy/secret-provider-core": "workspace:*",
+    "@platy/secret-provider-onepassword": "workspace:*"
   }
 }

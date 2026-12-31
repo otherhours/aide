@@ -1,10 +1,6 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type {
-  DesktopBridge,
-  DesktopUpdateChannel,
-  DesktopUpdateState,
-} from "@aide/contracts/ipc";
-import { acceptsTrackSwitchRelease } from "@aide/shared/cliRelease";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@platy/contracts/ipc";
+import { acceptsTrackSwitchRelease } from "@platy/shared/cliRelease";
 import { mSource, getMessages, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

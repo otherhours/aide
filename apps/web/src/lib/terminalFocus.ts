@@ -1,5 +1,5 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey, scopeThreadRef } from "@platy/client-runtime/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 
 import { selectThreadRightPanelState, useRightPanelStore } from "../rightPanelStore";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";

@@ -1,7 +1,7 @@
-import { canCreateProjectInEnvironment } from "@aide/client-runtime/operations/projects";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import { AuthSourceControlWriteScope } from "@aide/contracts/auth";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { canCreateProjectInEnvironment } from "@platy/client-runtime/operations/projects";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import { AuthSourceControlWriteScope } from "@platy/contracts/auth";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

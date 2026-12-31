@@ -1,5 +1,5 @@
-import { deriveProjectGroupLabel } from "@aide/client-runtime/state/project-grouping";
-import type { ProjectIconOverride } from "@aide/contracts/project";
+import { deriveProjectGroupLabel } from "@platy/client-runtime/state/project-grouping";
+import type { ProjectIconOverride } from "@platy/contracts/project";
 
 import type {
   SidebarProjectGroupMember,

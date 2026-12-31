@@ -1,21 +1,18 @@
 // Scan skills without opening an ACP session and starting its MCP servers.
 
-import type { ServerProviderSkill } from "@aide/contracts/server";
+import type { ServerProviderSkill } from "@platy/contracts/server";
 import * as ByteSize from "effect/ByteSize";
-import { compareEntryNames, resolveEntryType } from "@aide/shared/directoryEntries";
+import { compareEntryNames, resolveEntryType } from "@platy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
-import * as HostProcess from "@aide/shared/HostProcess";
-import {
-  SKILL_MENTION_PATTERN,
-  SKILL_TRAILING_BOUNDARY,
-} from "@aide/shared/composerInlineTokens";
-import { SCRIPT_PUNCTUATION } from "@aide/shared/markdownLinks";
-import { routineSpan } from "@aide/shared/routineSpan";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { SKILL_MENTION_PATTERN, SKILL_TRAILING_BOUNDARY } from "@platy/shared/composerInlineTokens";
+import { SCRIPT_PUNCTUATION } from "@platy/shared/markdownLinks";
+import { routineSpan } from "@platy/shared/routineSpan";
 
 import { CURSOR_PUBLIC_MARKETPLACE, type CursorEnabledPlugin } from "./enabledPlugins.ts";
 
@@ -495,7 +492,7 @@ export const probeCursorSkills = Effect.fn("probeCursorSkills")(function* (
   return inspection.skills;
 });
 
-/** Cursor invokes Agent Skills with `/name`; aide composers insert `$name`. */
+/** Cursor invokes Agent Skills with `/name`; platy composers insert `$name`. */
 export function hasCursorSkillMention(prompt: string): boolean {
   return HAS_SKILL_MENTION_PATTERN.test(prompt);
 }

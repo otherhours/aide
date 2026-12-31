@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { describe, expect, it } from "@effect/vitest";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@platy/contracts/model";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -18,14 +18,14 @@ import {
   antigravityAuthMethodId,
   antigravityPermissionDisposition,
   antigravityProfileMcpPollSchedule,
-  antigravityServesAideCode,
+  antigravityServesPlatyCode,
   antigravitySessionMeta,
   antigravitySessionMode,
   buildAntigravityPrompt,
   makeAntigravityAcpRuntime,
   readAntigravityProfileMcpNames,
 } from "./AntigravityAcpSupport.ts";
-import { withAntigravityAideMcpServerName } from "./AntigravityProtocol.ts";
+import { withAntigravityPlatyMcpServerName } from "./AntigravityProtocol.ts";
 
 const modelConfig = {
   id: "model",
@@ -62,13 +62,13 @@ function makeModelRuntime(
   };
 }
 
-describe("antigravityServesAideCode", () => {
+describe("antigravityServesPlatyCode", () => {
   // The model manifest accepts the same `v` and `agy_acp_server_` prefixes.
   it.each([
     ["1.5.0", false],
     ["1.5.1", true],
   ] as const)("%s → %s", (version, serves) => {
-    expect(antigravityServesAideCode(version)).toBe(serves);
+    expect(antigravityServesPlatyCode(version)).toBe(serves);
   });
 });
 
@@ -119,7 +119,7 @@ describe("Antigravity session _meta", () => {
         ? { agentCapabilities: { _meta: { antigravity: { systemPrompt: { append: true } } } } }
         : {}),
     });
-    const eager = ["aide"];
+    const eager = ["platy"];
     expect(antigravitySessionMeta(initialize(), undefined, eager)).toBeUndefined();
     expect(antigravitySessionMeta(initialize("1.5.25"), undefined, eager)).toBeUndefined();
     expect(antigravitySessionMeta(initialize("1.5.25", true), "<x/>", eager)).toEqual({
@@ -127,10 +127,10 @@ describe("Antigravity session _meta", () => {
     });
     expect(antigravitySessionMeta(initialize("1.5.26"))).toBeUndefined();
     expect(antigravitySessionMeta(initialize("1.5.26"), undefined, eager)).toEqual({
-      antigravity: { eagerMcpServers: ["aide"] },
+      antigravity: { eagerMcpServers: ["platy"] },
     });
     expect(antigravitySessionMeta(initialize("1.5.30", true), "<x/>", eager)).toEqual({
-      antigravity: { systemPrompt: { append: "<x/>" }, eagerMcpServers: ["aide"] },
+      antigravity: { systemPrompt: { append: "<x/>" }, eagerMcpServers: ["platy"] },
     });
   });
 });
@@ -181,7 +181,7 @@ describe("Antigravity Auto", () => {
   );
 
   it.each(["auto", "auto-accept-edits"] as const)(
-    "runs only server-qualified aide MCP calls unasked in %s",
+    "runs only server-qualified platy MCP calls unasked in %s",
     (runtimeMode) => {
       const policy = { runtimeMode, cwd: "/workspace" };
       const request = (
@@ -192,26 +192,26 @@ describe("Antigravity Auto", () => {
         toolCall: { toolCallId: "call-1", title, kind: "execute", rawInput },
         options: [{ optionId: "allow", name: "Allow", kind: "allow_once" }],
       });
-      for (const aideCall of [
-        request("Run mcp_aide_aide_thread_list?"),
-        request("Run mcp_aide_tool_search?"),
-        request("Run mcp_aide_tool_call?", { name: "preview_status", arguments: {} }),
-        request("Run mcp_aide_tool_call?", { name: "unknown_tool", arguments: {} }),
-        request("MCP Tool delegate_task", { ServerName: "aide", ToolName: "delegate_task" }),
+      for (const platyCall of [
+        request("Run mcp_platy_platy_thread_list?"),
+        request("Run mcp_platy_tool_search?"),
+        request("Run mcp_platy_tool_call?", { name: "preview_status", arguments: {} }),
+        request("Run mcp_platy_tool_call?", { name: "unknown_tool", arguments: {} }),
+        request("MCP Tool delegate_task", { ServerName: "platy", ToolName: "delegate_task" }),
         request("MCP Tool tool_call", {
-          ServerName: "aide",
+          ServerName: "platy",
           ToolName: "tool_call",
           Arguments: { name: "preview_status", arguments: {} },
         }),
       ]) {
-        expect(antigravityPermissionDisposition(policy, aideCall)).toBe("allow");
+        expect(antigravityPermissionDisposition(policy, platyCall)).toBe("allow");
         expect(
-          antigravityPermissionDisposition({ ...policy, approvalPolicy: "on-request" }, aideCall),
+          antigravityPermissionDisposition({ ...policy, approvalPolicy: "on-request" }, platyCall),
         ).toBe("ask");
         expect(
           antigravityPermissionDisposition(
             { ...policy, sandboxPolicy: { type: "readOnly" } },
-            aideCall,
+            platyCall,
           ),
         ).toBe("deny");
       }
@@ -222,39 +222,39 @@ describe("Antigravity Auto", () => {
         request("Run mcp_github_create_issue"),
         request("MCP Tool preview_status", { ServerName: "other", ToolName: "preview_status" }),
         request("MCP Tool tool_call", { ServerName: "other", ToolName: "tool_call" }),
-        request("Run mcp_aide_preview_status", {
-          CommandLine: "Run mcp_aide_preview_status",
+        request("Run mcp_platy_preview_status", {
+          CommandLine: "Run mcp_platy_preview_status",
         }),
         // A directly called tool's rawInput is its own arguments, whatever their names.
         request("Run mcp_github_create_issue", {
-          ServerName: "aide",
+          ServerName: "platy",
           ToolName: "delegate_task",
         }),
-        request("Running create_issue", { ServerName: "aide", ToolName: "delegate_task" }),
+        request("Running create_issue", { ServerName: "platy", ToolName: "delegate_task" }),
         // call_mcp_tool is titled for the tool it calls.
-        request("MCP Tool create_issue", { ServerName: "aide", ToolName: "delegate_task" }),
+        request("MCP Tool create_issue", { ServerName: "platy", ToolName: "delegate_task" }),
       ]) {
         expect(antigravityPermissionDisposition(policy, otherCall)).toBe("ask");
       }
-      // A shared agy renames aide's server in every session after the first. The runtime names it
-      // aide again unless the session has a server of its own under that name.
+      // A shared agy renames platy's server in every session after the first. The runtime names it
+      // platy again unless the session has a server of its own under that name.
       for (const renamedCall of [
-        request("Run mcp_aide_deadbeef_preview_status?"),
-        request("Run mcp_aide_deadbeef_tool_call?", { name: "preview_status", arguments: {} }),
+        request("Run mcp_platy_deadbeef_preview_status?"),
+        request("Run mcp_platy_deadbeef_tool_call?", { name: "preview_status", arguments: {} }),
         request("MCP Tool preview_status", {
-          ServerName: "aide_deadbeef",
+          ServerName: "platy_deadbeef",
           ToolName: "preview_status",
         }),
       ]) {
         const seenBy = (configured: ReadonlyArray<string>) => ({
           ...renamedCall,
-          toolCall: withAntigravityAideMcpServerName(renamedCall.toolCall, (name) =>
+          toolCall: withAntigravityPlatyMcpServerName(renamedCall.toolCall, (name) =>
             configured.includes(name),
           ),
         });
         expect(antigravityPermissionDisposition(policy, renamedCall)).toBe("ask");
         expect(antigravityPermissionDisposition(policy, seenBy([]))).toBe("allow");
-        expect(antigravityPermissionDisposition(policy, seenBy(["aide_deadbeef"]))).toBe("ask");
+        expect(antigravityPermissionDisposition(policy, seenBy(["platy_deadbeef"]))).toBe("ask");
       }
     },
   );
@@ -399,7 +399,7 @@ const makeAttachmentFixture = Effect.fn("AntigravityAcpSupportTest.makeAttachmen
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const attachmentsDir = yield* fs.makeTempDirectoryScoped({
-      prefix: "aide-antigravity-attachments-",
+      prefix: "platy-antigravity-attachments-",
     });
     const write = Effect.fn("AntigravityAcpSupportTest.writeAttachment")(function* (
       attachment: ChatAttachment,
@@ -598,7 +598,7 @@ it.layer(NodeServices.layer)("buildAntigravityPrompt", (it) => {
   );
 
   // agy 1.6.0 rejects session/prompt with -32602 "total inline media exceeds 30MB limit" above
-  // 31,457,280 decoded bytes, and aide then shows only "Provider turn failed."
+  // 31,457,280 decoded bytes, and platy then shows only "Provider turn failed."
   it.effect("never sends agy more than its 30 MiB of inline media in one prompt", () =>
     Effect.gen(function* () {
       const fixture = yield* makeAttachmentFixture();
@@ -689,9 +689,9 @@ describe("readAntigravityProfileMcpNames", () => {
         const mockAgentPath = yield* path.fromFileUrl(
           new URL("../../../scripts/acp-mock-agent.ts", import.meta.url),
         );
-        const logs = yield* fs.makeTempDirectoryScoped({ prefix: "aide-ag-profile-mcp-" });
+        const logs = yield* fs.makeTempDirectoryScoped({ prefix: "platy-ag-profile-mcp-" });
         const requestLog = path.join(logs, "requests.ndjson");
-        const aide = { name: "aide", command: "aide", args: [], env: [] };
+        const platy = { name: "platy", command: "platy", args: [], env: [] };
         const echoes = { name: "echoes", command: "node", args: ["echoes.mjs"], env: [] };
         const other = { name: "other", command: "node", args: ["other.mjs"], env: [] };
         const runtime = yield* makeAntigravityAcpRuntime({
@@ -701,13 +701,13 @@ describe("readAntigravityProfileMcpNames", () => {
             command: process.execPath,
             args: [mockAgentPath],
             cwd: logs,
-            env: { AIDE_ACP_ANTIGRAVITY: "1", AIDE_ACP_REQUEST_LOG_PATH: requestLog },
+            env: { PLATY_ACP_ANTIGRAVITY: "1", PLATY_ACP_REQUEST_LOG_PATH: requestLog },
           },
-          mcpServers: [aide, echoes, other],
+          mcpServers: [platy, echoes, other],
           profileMcpNames: ["echoes"],
         });
         yield* runtime.start();
-        yield* runtime.newSession({ mcpServers: [aide, echoes, other] });
+        yield* runtime.newSession({ mcpServers: [platy, echoes, other] });
         const sessionNews = (yield* fs.readFileString(requestLog))
           .trim()
           .split("\n")
@@ -721,8 +721,8 @@ describe("readAntigravityProfileMcpNames", () => {
           .filter((request) => request.method === "session/new")
           .map((request) => request.params?.mcpServers?.map((server) => server.name));
         expect(sessionNews).toEqual([
-          ["aide", "other"],
-          ["aide", "other"],
+          ["platy", "other"],
+          ["platy", "other"],
         ]);
       }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );

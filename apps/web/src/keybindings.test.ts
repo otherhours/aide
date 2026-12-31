@@ -3,14 +3,14 @@ import {
   compileResolvedKeybindingsConfig,
   DEFAULT_RESOLVED_KEYBINDINGS,
   mergeWithDefaultKeybindings,
-} from "@aide/shared/keybindings";
+} from "@platy/shared/keybindings";
 
 import type {
   KeybindingCommand,
   KeybindingShortcut,
   KeybindingWhenNode,
   ResolvedKeybindingsConfig,
-} from "@aide/contracts/keybindings";
+} from "@platy/contracts/keybindings";
 import {
   findStepFromShortcut,
   formatShortcutLabel,

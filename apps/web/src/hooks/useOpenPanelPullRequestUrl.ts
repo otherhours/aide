@@ -1,7 +1,7 @@
-import { pullRequestReferenceHostTarget } from "@aide/client-runtime/change-request-links";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { pullRequestReferenceHostTarget } from "@platy/client-runtime/change-request-links";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 

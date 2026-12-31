@@ -1,5 +1,5 @@
-import type { DeviceScreenSize } from "@aide/client-runtime/device/stream";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { DeviceScreenSize } from "@platy/client-runtime/device/stream";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 export const deviceScreenKey = (environmentId: EnvironmentId, hostId: string, deviceId: string) =>

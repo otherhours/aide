@@ -1,7 +1,7 @@
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/models";
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import { groupIconFallbacks } from "@aide/client-runtime/state/project-grouping";
-import type { ContextMenuSource } from "@aide/contracts/ipc";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/models";
+import { scopedThreadKey, scopeThreadRef } from "@platy/client-runtime/environment";
+import { groupIconFallbacks } from "@platy/client-runtime/state/project-grouping";
+import type { ContextMenuSource } from "@platy/contracts/ipc";
 import { ChevronDownIcon, PinIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, useState } from "react";
@@ -17,7 +17,7 @@ import { ProjectFavicon } from "../ProjectFavicon";
 import { Button } from "../ui/button";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
-const PROJECT_DRAG_TYPE = "application/x-aide-project-folder";
+const PROJECT_DRAG_TYPE = "application/x-platy-project-folder";
 
 const FOLDER_DOT_CLASS_NAME = {
   attention: "bg-warning",

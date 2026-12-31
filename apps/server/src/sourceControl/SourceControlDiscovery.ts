@@ -1,8 +1,5 @@
-import type {
-  SourceControlDiscoveryResult,
-  VcsDiscoveryItem,
-} from "@aide/contracts/sourceControl";
-import type { VcsDriverKind } from "@aide/contracts/vcs";
+import type { SourceControlDiscoveryResult, VcsDiscoveryItem } from "@platy/contracts/sourceControl";
+import type { VcsDriverKind } from "@platy/contracts/vcs";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -18,7 +15,7 @@ import {
   failedProbeHint,
   firstNonEmptyLine,
   isExecutableOnPath,
-} from "@aide/source-control-core/server/discovery";
+} from "@platy/source-control-core/server/discovery";
 import * as SourceControlProviderRegistry from "./SourceControlProviderRegistry.ts";
 
 interface DiscoveryProbe {
@@ -70,7 +67,7 @@ export class SourceControlDiscovery extends Context.Service<
   {
     readonly discover: Effect.Effect<SourceControlDiscoveryResult>;
   }
->()("aide/sourceControl/SourceControlDiscovery") {}
+>()("platy/sourceControl/SourceControlDiscovery") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

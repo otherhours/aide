@@ -1,14 +1,11 @@
 import {
   ENVIRONMENT_MACHINE_KIND_LABELS,
   environmentIconLock,
-} from "@aide/client-runtime/environment-identity";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import {
-  ENVIRONMENT_MACHINE_KINDS,
-  isEnvironmentMachineKind,
-} from "@aide/contracts/environment";
-import { resolveEnvironmentMachineKind, type ServerConfig } from "@aide/contracts/server";
+} from "@platy/client-runtime/environment-identity";
+import { AuthSettingsWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ENVIRONMENT_MACHINE_KINDS, isEnvironmentMachineKind } from "@platy/contracts/environment";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@platy/contracts/server";
 import { T, useGT, useMessages } from "gt-react";
 
 import { useUpdateEnvironmentSettings } from "../../hooks/useSettings";

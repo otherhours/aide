@@ -6,20 +6,20 @@ import {
   textGeneratorDisplayName,
   textGeneratorKeyNote,
   textGeneratorKeyProblem,
-} from "@aide/client-runtime/text-generators";
-import { secretForUrl } from "@aide/client-runtime/secret-request";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { SecretReference } from "@aide/contracts/secretReference";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/client-runtime/text-generators";
+import { secretForUrl } from "@platy/client-runtime/secret-request";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { SecretReference } from "@platy/contracts/secretReference";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   TextGeneratorConfig,
   type TextGeneratorModel,
   type TextGeneratorUpdate,
-} from "@aide/contracts/settings";
-import { isSecretReference } from "@aide/contracts/settingsSecretValue";
-import { pickModelSelection } from "@aide/shared/model";
-import { foldSearchText } from "@aide/shared/path";
+} from "@platy/contracts/settings";
+import { isSecretReference } from "@platy/contracts/settingsSecretValue";
+import { pickModelSelection } from "@platy/shared/model";
+import { foldSearchText } from "@platy/shared/path";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { formatEnvironmentQueryError } from "~/state/query";
 import * as Option from "effect/Option";

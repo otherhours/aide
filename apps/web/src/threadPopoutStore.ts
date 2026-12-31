@@ -1,7 +1,7 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { isMacPlatform } from "@aide/shared/keybindings";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import type { AssistantCitation } from "@platy/contracts/assistantCitations";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { isMacPlatform } from "@platy/shared/keybindings";
 import { create } from "zustand";
 
 import { isElectron } from "./env";
@@ -317,7 +317,7 @@ export async function openThreadPopout(
   cancelPendingOpens.add(cancel);
   try {
     openedPopouts += 1;
-    const name = `aide-thread-popout:${openedPopouts}`;
+    const name = `platy-thread-popout:${openedPopouts}`;
     await window.desktopBridge?.allowThreadPopout(name);
     if (cancelled) return true;
     const child = window.open("about:blank", name, "popup");

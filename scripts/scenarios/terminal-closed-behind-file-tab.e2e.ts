@@ -1,20 +1,20 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@platy/contracts/baseSchemas";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "A right-panel terminal closed while viewing a file stays closed",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { "notes.txt": "Workspace notes" });
-    const thread = await aide.thread({ project, title: "Shared terminals", messages: ["Start"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo", { "notes.txt": "Workspace notes" });
+    const thread = await platy.thread({ project, title: "Shared terminals", messages: ["Start"] });
     const threadId = ThreadId.make(thread.threadId);
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByRole("button", "Terminal T", { exact: true }).tap();
     const input = browser
@@ -29,7 +29,7 @@ test(
 
     const label = await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl);
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl);
         const terminal = yield* client.subscribeTerminalMetadata({}).pipe(
           Stream.flatMap((event) =>
             Stream.fromIterable(

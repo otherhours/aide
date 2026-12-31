@@ -1,19 +1,19 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import {
   planThreadPullRequestMutation,
   threadPullRequestLinkMode,
-} from "@aide/client-runtime/thread-pull-request-compatibility";
+} from "@platy/client-runtime/thread-pull-request-compatibility";
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@aide/client-runtime/thread-pull-requests";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+} from "@platy/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { useMessages, msg } from "gt-react";

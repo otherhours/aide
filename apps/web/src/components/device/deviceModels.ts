@@ -2,8 +2,8 @@ import {
   resolveDeviceModelId,
   type DeviceAccessorySource,
   type DeviceModelSource,
-} from "@aide/client-runtime/device/model";
-import type { DevicePlatform } from "@aide/contracts/device";
+} from "@platy/client-runtime/device/model";
+import type { DevicePlatform } from "@platy/contracts/device";
 import iphoneDuo from "./models/iphone-duo.glb?url";
 import iphone18Pro from "./models/iphone-18-pro.glb?url";
 import iphone18ProMax from "./models/iphone-18-pro-max.glb?url";

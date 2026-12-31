@@ -1,21 +1,21 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentProject } from "@aide/client-runtime/state/models";
-import { createEnvironmentProjectAtoms } from "@aide/client-runtime/state/projects";
-import { createProjectEnvironmentAtoms } from "@aide/client-runtime/state/projects";
-import { createEnvironmentRpcQueryAtomFamily } from "@aide/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@platy/client-runtime/state/models";
+import { createEnvironmentProjectAtoms } from "@platy/client-runtime/state/projects";
+import { createProjectEnvironmentAtoms } from "@platy/client-runtime/state/projects";
+import { createEnvironmentRpcQueryAtomFamily } from "@platy/client-runtime/state/runtime";
 import {
   buildProjectGroups,
   memberIconFallbacks,
   sameProjects,
   type ProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/client-runtime/state/project-grouping";
+import { WS_METHODS } from "@platy/contracts/rpc";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell, environmentSnapshotAtom, expectsPrimaryEnvironment } from "./shell";
-import { parseScopedProjectKey } from "@aide/client-runtime/environment";
-import { AVAILABLE_CONNECTION_STATE } from "@aide/client-runtime/connection";
+import { parseScopedProjectKey } from "@platy/client-runtime/environment";
+import { AVAILABLE_CONNECTION_STATE } from "@platy/client-runtime/connection";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

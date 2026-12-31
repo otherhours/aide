@@ -3,26 +3,26 @@ import * as NodeHttp from "node:http";
 import * as NodePath from "node:path";
 
 import { assert, describe, it } from "@effect/vitest";
-import { McpServerName } from "@aide/contracts/agentTools";
+import { McpServerName } from "@platy/contracts/agentTools";
 import {
   CheckpointId,
   EnvironmentId,
   ProviderSessionId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2TurnItem,
   OrchestrationV2UserInputQuestion,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderUserInputAnswers, RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderUserInputAnswers, RuntimeMode } from "@platy/contracts/providerPolicy";
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_LITERAL_EMPTY_OPTION_VALUE,
-} from "@aide/provider-acp/server/sessionConfig";
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
+} from "@platy/provider-acp/server/sessionConfig";
+import type * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
 import {
   AcpProviderCapabilities,
   type AcpAdapterExtensionContext,
@@ -33,7 +33,7 @@ import {
   acpScopedNativeId,
   acpToolCallDiffPatch,
   makeAcpAdapter,
-} from "@aide/provider-acp/server/adapter";
+} from "@platy/provider-acp/server/adapter";
 import {
   acpRequestError,
   acpTransportError,
@@ -42,7 +42,7 @@ import {
   type FakeAcpRuntimeAttachment,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@aide/provider-acp/testing";
+} from "@platy/provider-acp/testing";
 import {
   acpRegistryPromptFailure,
   extractCopilotSubagentUpdate,
@@ -51,20 +51,20 @@ import {
   normalizeDevinSessionUpdate,
   normalizeDevinToolCall,
   registerMistralVibeAcpExtensions,
-} from "@aide/provider-acp-registry/testing";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@platy/provider-acp-registry/testing";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import {
-  aideAcpInstructions,
-  aideAcpPromptWithInstructions,
-} from "@aide/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@aide/provider-core/server/runtimeInstructions";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+  platyAcpInstructions,
+  platyAcpPromptWithInstructions,
+} from "@platy/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@platy/provider-core/server/runtimeInstructions";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@platy/shared/nodeRuntime";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -751,14 +751,14 @@ describe("AcpAdapter", () => {
       assert.equal(t2.terminal.status, "completed");
       assert.deepEqual(promptRuntimes, [1, 2], "the next turn runs on a fresh runtime");
       assert.include(promptTexts[1] ?? "", "<runtime_info>");
-      assert.include(promptTexts[1] ?? "", "aide interaction mode: Default");
+      assert.include(promptTexts[1] ?? "", "platy interaction mode: Default");
       assert.equal(watchedSessions.length, 2);
       assert.equal(watchedSessions[0], watchedSessions[1]);
 
-      const aide = yield* acp.thread.turn("turn 3");
-      assert.equal(aide.terminal.status, "failed");
-      assert.deepEqual(aide.terminal.failure, poisoned);
-      assert.equal(aide.terminal.threadDisposition, "broken");
+      const platy = yield* acp.thread.turn("turn 3");
+      assert.equal(platy.terminal.status, "failed");
+      assert.deepEqual(platy.terminal.failure, poisoned);
+      assert.equal(platy.terminal.threadDisposition, "broken");
       assert.equal(acp.eventsOf("provider_thread.updated").at(-1)?.providerThread.status, "error");
       const resumed = yield* Effect.result(
         acp.harness.session.resumeThread({
@@ -840,7 +840,7 @@ describe("AcpAdapter", () => {
       assert.deepEqual(promptTexts.slice(3), ["continue"], "a turn resumes only once");
       assert.deepEqual(turnStarts, [undefined, watchedChecks[0], undefined, watchedChecks[2]]);
 
-      // A blank reply keeps the runtime, and may follow a aide tool that worked.
+      // A blank reply keeps the runtime, and may follow a platy tool that worked.
       blankReply = { blankReply: true };
       yield* acp.thread.turn("turn 3");
       const spawned = acp.spawnCount();
@@ -850,10 +850,10 @@ describe("AcpAdapter", () => {
       ] as const) {
         const sent = promptTexts.length;
         toolUpdates = [
-          u.tcu(`aide-${toolStatus}`, {
-            title: "Run mcp_aide_watch_pull_request",
+          u.tcu(`platy-${toolStatus}`, {
+            title: "Run mcp_platy_watch_pull_request",
             status: toolStatus,
-            rawInput: { ServerName: "aide", ToolName: "watch_pull_request" },
+            rawInput: { ServerName: "platy", ToolName: "watch_pull_request" },
           }),
         ];
         assert.equal((yield* acp.thread.turn(`${toolStatus} tool`)).terminal.status, status);
@@ -1058,7 +1058,7 @@ describe("AcpAdapter", () => {
 
         const cmd = yield* runTurn("/compact");
         assert.isTrue(cmd.prompt.startsWith("/compact"));
-        assert.notInclude(cmd.prompt, "<aide_code_instructions>");
+        assert.notInclude(cmd.prompt, "<platy_code_instructions>");
         assert.equal(cmd.textBlockCount, 1);
 
         const wsCmd = yield* runTurn("  /repro-skill");
@@ -1067,9 +1067,9 @@ describe("AcpAdapter", () => {
 
         const firstDef = yield* runTurn("/src/app.ts crashes on startup.");
         assert.equal(firstDef.textBlockCount, 2);
-        assert.include(firstDef.prompt, "aide interaction mode: Default");
-        assert.notInclude(firstDef.prompt, "## aide browser");
-        assert.include(firstDef.prompt, "aide orchestration");
+        assert.include(firstDef.prompt, "platy interaction mode: Default");
+        assert.notInclude(firstDef.prompt, "## platy browser");
+        assert.include(firstDef.prompt, "platy orchestration");
         assert.include(firstDef.prompt, "<runtime_info>");
         assert.equal(firstDef.configWriteCount, 0);
 
@@ -1080,7 +1080,7 @@ describe("AcpAdapter", () => {
         const firstPlan = yield* runTurn("Plan this change.", {
           runtimePolicy: { interactionMode: "plan" },
         });
-        assert.include(firstPlan.prompt, "aide interaction mode: Plan");
+        assert.include(firstPlan.prompt, "platy interaction mode: Plan");
         assert.deepEqual(firstPlan.modeSets, [planModeId]);
         assert.include(
           (yield* runTurn("Continue planning.", { runtimePolicy: { interactionMode: "plan" } }))
@@ -1091,7 +1091,7 @@ describe("AcpAdapter", () => {
         const restored = yield* runTurn("Implement the change.", {
           runtimePolicy: { interactionMode: "default" },
         });
-        assert.include(restored.prompt, "aide interaction mode: Default");
+        assert.include(restored.prompt, "platy interaction mode: Default");
         assert.deepEqual(restored.modeSets, [buildModeId]);
 
         const switched = yield* runTurn("Switch models.", {
@@ -1107,9 +1107,9 @@ describe("AcpAdapter", () => {
     request: string,
   ) => {
     const text = blocks[0]?.text ?? "";
-    assert.include(text, "aide interaction mode: Default");
-    assert.include(text, "## aide browser");
-    assert.include(text, "aide orchestration");
+    assert.include(text, "platy interaction mode: Default");
+    assert.include(text, "## platy browser");
+    assert.include(text, "platy orchestration");
     assert.include(text, `<user_request>\n${request}\n</user_request>`);
     assert.include(blocks[1]?.text ?? "", "<runtime_info>");
   };
@@ -1978,6 +1978,56 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
+  it.effect.each([
+    { request: "omits the diff", shown: "proposed" },
+    { request: "only describes the edit", shown: "proposed" },
+    { request: "revises the edit", shown: "revised" },
+  ])("shows the latest edit before approval when the request $request", ({ request, shown }) =>
+    Effect.gen(function* () {
+      const path = "/repo/math.ts";
+      const target = shown === "revised" ? "/repo/scale.ts" : path;
+      const diff = (path: string, newText: string) => [
+        { type: "diff" as const, path, oldText: "original", newText },
+      ];
+      const acp = yield* openAcpHarness({
+        runtimeMode: "approval-required",
+        runtime: {
+          onPrompt: Effect.fn("editApproval.onPrompt")(function* (_p, _o, ctrl) {
+            yield* emit(
+              ctrl,
+              u.tc("edit", "Edit math.ts", "edit", "in_progress", { locations: [{ path }] }),
+              u.tcu("edit", { content: diff(path, "proposed") }),
+            );
+            yield* ctrl.requestPermission({
+              sessionId: SESSION_ID,
+              toolCall: {
+                toolCallId: "edit",
+                kind: "edit",
+                title: "Edit math.ts",
+                ...(shown === "revised"
+                  ? { locations: [{ path: target }], content: diff(target, "revised") }
+                  : {}),
+                ...(request === "only describes the edit"
+                  ? { content: [{ type: "content", content: { type: "text", text: "Allow?" } }] }
+                  : {}),
+              },
+              options: [{ optionId: "allow-once", name: "Allow", kind: "allow_once" }],
+            });
+            return END_TURN;
+          }),
+        },
+      });
+      const turn = yield* acp.thread.startTurn("edit");
+      const approval = yield* turn.awaitRequest();
+      const item = acp.items().findLast((i) => i.type === "file_change");
+      assert.include(item?.diffStr, `+${shown}`);
+      assert.equal(item?.fileName, target);
+      assert.equal(item?.status, "running");
+      yield* turn.respond({ requestId: approval.id, decision: "accept" });
+      yield* turn.awaitTerminal();
+    }).pipe(Effect.provide(layerTest)),
+  );
+
   it.effect("persists a bounded subset of streamed root and child tool updates", () =>
     Effect.gen(function* () {
       const file = `${"x = 1\n".repeat(800)}END_OF_FILE\n`;
@@ -2199,7 +2249,7 @@ describe("AcpAdapter", () => {
           (i) =>
             i.threadId === task?.childThreadId &&
             i.type === "dynamic_tool" &&
-            i.toolName === "aide-code.task_status",
+            i.toolName === "platy.task_status",
         ),
       );
       for (const tid of [acp.threadId, task?.childThreadId]) {
@@ -2600,8 +2650,8 @@ describe("AcpAdapter", () => {
         assert.deepEqual(
           (acp.controller().attachedInput().mcpServers ?? []).map((s) => s.name),
           includeUnbridgedHttp
-            ? ["aide", "linear", "local", "sentry", "notes"]
-            : ["aide", "local", "notes"],
+            ? ["platy", "linear", "local", "sentry", "notes"]
+            : ["platy", "local", "notes"],
         );
         assert.deepEqual(
           acp
@@ -2611,7 +2661,7 @@ describe("AcpAdapter", () => {
             ),
           Array.from({ length: noticed }, () => ({
             message:
-              "MCP servers skipped: linear, sentry\n\nThis agent does not accept MCP servers that connect over HTTP, so aide left them out of this session. Local command servers and signed-in servers routed through the MCP gateway still work.",
+              "MCP servers skipped: linear, sentry\n\nThis agent does not accept MCP servers that connect over HTTP, so platy left them out of this session. Local command servers and signed-in servers routed through the MCP gateway still work.",
             level: "warning" as const,
           })),
         );
@@ -2700,12 +2750,12 @@ describe("AcpAdapter", () => {
           "structured-search-single-file",
           {
             rawInput: { pattern: "name", path: "package.json" },
-            rawOutput: '2:  "name": "aide",\n3:  "version": "0.0.0",\n',
+            rawOutput: '2:  "name": "platy",\n3:  "version": "0.0.0",\n',
           },
           {
             pattern: "name",
             results: [
-              { fileName: "package.json", line: 2, preview: '  "name": "aide",' },
+              { fileName: "package.json", line: 2, preview: '  "name": "platy",' },
               { fileName: "package.json", line: 3, preview: '  "version": "0.0.0",' },
             ],
           },
@@ -2817,11 +2867,11 @@ describe("AcpAdapter", () => {
                 rawOutput: {
                   action: {
                     type: "search",
-                    query: "aide code",
+                    query: "platy code",
                     sources: [
-                      { type: "url", url: "https://github.com/otherhours/aide" },
-                      { type: "url", url: "https://github.com/otherhours/aide" },
-                      { type: "url", url: "https://github.com/otherhours/aide" },
+                      { type: "url", url: "https://platy.invalid" },
+                      { type: "url", url: "https://platy.invalid" },
+                      { type: "url", url: "https://github.com/otherhours/platy" },
                     ],
                   },
                   id: "grok-web-search",
@@ -2829,14 +2879,14 @@ describe("AcpAdapter", () => {
                 },
               }),
               u.done("grok-web-fetch", {
-                title: "Fetch: https://github.com/otherhours/aide",
+                title: "Fetch: https://github.com/otherhours/platy",
                 kind: "fetch",
-                rawInput: { variant: "WebFetch", url: "https://github.com/otherhours/aide" },
+                rawInput: { variant: "WebFetch", url: "https://github.com/otherhours/platy" },
                 rawOutput: {
                   type: "WebFetch",
-                  Content: { url: "https://github.com/otherhours/aide", content: "aide page" },
+                  Content: { url: "https://github.com/otherhours/platy", content: "platy page" },
                 },
-                content: [{ type: "content", content: { type: "text", text: "aide page" } }],
+                content: [{ type: "content", content: { type: "text", text: "platy page" } }],
               }),
               u.done("antigravity-shell", {
                 title: "run_command",
@@ -2996,9 +3046,9 @@ describe("AcpAdapter", () => {
         [
           "grok-web-search",
           "completed",
-          "Web search: aide code",
-          ["aide code"],
-          [{ url: "https://github.com/otherhours/aide" }, { url: "https://github.com/otherhours/aide" }],
+          "Web search: platy code",
+          ["platy code"],
+          [{ url: "https://platy.invalid" }, { url: "https://github.com/otherhours/platy" }],
         ],
         [
           "antigravity-web-search",
@@ -3038,9 +3088,9 @@ describe("AcpAdapter", () => {
         (c) => c.type === "web_search" && c.nativeItemRef?.nativeId?.endsWith("grok-web-fetch"),
       );
       assert.deepEqual(fetchItem?.type === "web_search" ? fetchItem.results : null, [
-        { url: "https://github.com/otherhours/aide", snippet: "aide page" },
+        { url: "https://github.com/otherhours/platy", snippet: "platy page" },
       ]);
-      assert.equal(fetchItem?.title, "Fetch: https://github.com/otherhours/aide");
+      assert.equal(fetchItem?.title, "Fetch: https://github.com/otherhours/platy");
 
       const completedCompaction = items.find(
         (i) =>
@@ -3338,21 +3388,21 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("strips aide instructions from a replayed long prompt before the display limit", () =>
+  it.effect("strips platy instructions from a replayed long prompt before the display limit", () =>
     Effect.gen(function* () {
       const prompt = `Summarize this log.\n${"x".repeat(70_000)}`;
       const acp = yield* openAcpHarness({
         initialNativeThreadId: "persisted-session",
         runtime: {
           sessionId: "persisted-session",
-          // agy 1.6 replays aide's whole prompt envelope as one user_message_chunk on session/load.
+          // agy 1.6 replays platy's whole prompt envelope as one user_message_chunk on session/load.
           onStart: Effect.fn("longReplay.onStart")(function* (ctrl) {
             const target = ctrl.attachedInput().resumeSessionId ?? "fresh";
-            const envelope = aideAcpPromptWithInstructions({
+            const envelope = platyAcpPromptWithInstructions({
               prompt,
               state: {
                 interactionMode: "default",
-                hasAideMcp: false,
+                hasPlatyMcp: false,
                 hasDeviceTools: false,
                 hasBrowserTools: false,
               },
@@ -3374,16 +3424,16 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("unwraps long aide prompts replayed in chunks and echoed live", () =>
+  it.effect("unwraps long platy prompts replayed in chunks and echoed live", () =>
     Effect.gen(function* () {
       const state = {
         interactionMode: "default",
-        hasAideMcp: false,
+        hasPlatyMcp: false,
         hasDeviceTools: false,
         hasBrowserTools: false,
       } as const;
       const prompt = `${"x".repeat(79_997)}END`;
-      const envelope = aideAcpPromptWithInstructions({ prompt, state });
+      const envelope = platyAcpPromptWithInstructions({ prompt, state });
       const runtimeBlock = `\n${buildRuntimeInstructions({ harness: "acp", model: "default" })}`;
       const replayed = (
         chunks: ReadonlyArray<string | EffectAcpSchema.ContentBlock>,
@@ -3423,7 +3473,7 @@ describe("AcpAdapter", () => {
 
       const image = { type: "image", mimeType: "image/png", data: "aGVsbG8=" } as const;
       const imageLabel = "[ACP image (image/png)]";
-      const imageOnlyEnvelope = aideAcpPromptWithInstructions({ prompt: "", state });
+      const imageOnlyEnvelope = platyAcpPromptWithInstructions({ prompt: "", state });
       const quotedRuntime = `Explain this:${runtimeBlock}`;
       const question = "\nWhy is this here?";
       for (const whole of [false, true]) {
@@ -3434,7 +3484,7 @@ describe("AcpAdapter", () => {
         assert.deepEqual(yield* replayed([imageOnlyEnvelope, image, runtimeBlock], whole), [
           imageLabel,
         ]);
-        // Only a trailing runtime block is aide's: a quoted one before more content stays.
+        // Only a trailing runtime block is platy's: a quoted one before more content stays.
         assert.deepEqual(yield* replayed([quotedRuntime, image, question], whole), [
           [quotedRuntime, imageLabel, question].join(separator),
         ]);
@@ -3459,14 +3509,14 @@ describe("AcpAdapter", () => {
       assert.deepEqual(yield* replayed([quoted]), [quoted.slice(0, 65_536)]);
 
       // Conversations from before the request went first still replay instructions-first.
-      const instructionsFirst = `<aide_code_instructions>\n${aideAcpInstructions(state)}\n</aide_code_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
+      const instructionsFirst = `<platy_code_instructions>\n${platyAcpInstructions(state)}\n</platy_code_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
       assert.deepEqual(yield* replayed([instructionsFirst, runtimeBlock]), [
         prompt.slice(0, 65_536),
       ]);
 
       // Two cut chunks leave a hole between them: the unbroken start is shown instead.
       const long = `${"a".repeat(100_000)}${"b".repeat(100_000)}`;
-      const longEnvelope = aideAcpPromptWithInstructions({ prompt: long, state });
+      const longEnvelope = platyAcpPromptWithInstructions({ prompt: long, state });
       assert.deepEqual(
         yield* replayed([longEnvelope.slice(0, 100_000), longEnvelope.slice(100_000)]),
         [long.slice(0, 65_536)],
@@ -3619,7 +3669,7 @@ describe("AcpAdapter", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
-  it.effect("does not resend delivered aide instructions when the native session is reopened", () =>
+  it.effect("does not resend delivered platy instructions when the native session is reopened", () =>
     Effect.gen(function* () {
       const open = (initialNativeThreadId?: string) =>
         openAcpHarness({
@@ -3630,7 +3680,7 @@ describe("AcpAdapter", () => {
       const delivered = yield* Effect.gen(function* () {
         const acp = yield* open();
         yield* acp.thread.turn("Say hi");
-        assert.include(promptText(acp.controller().prompts().at(-1)), "<aide_code_instructions>");
+        assert.include(promptText(acp.controller().prompts().at(-1)), "<platy_code_instructions>");
         return acp.thread.currentProviderThread();
       }).pipe(Effect.scoped);
 
@@ -3647,7 +3697,7 @@ describe("AcpAdapter", () => {
       yield* reopened.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 2);
       const prompt = promptText(reopened.controller().prompts().at(-1));
       assert.include(prompt, "Say bye");
-      assert.notInclude(prompt, "<aide_code_instructions>");
+      assert.notInclude(prompt, "<platy_code_instructions>");
       assert.notInclude(prompt, "<runtime_info>");
 
       // A compaction before the reopened session's first prompt must survive the next reopen too.
@@ -3668,7 +3718,7 @@ describe("AcpAdapter", () => {
       );
       yield* afterCompaction.harness.awaitEventOf("turn.terminal", (e) => e.runOrdinal === 3);
       const resent = promptText(afterCompaction.controller().prompts().at(-1));
-      assert.include(resent, "<aide_code_instructions>");
+      assert.include(resent, "<platy_code_instructions>");
     }).pipe(Effect.provide(layerTest)),
   );
 
@@ -4155,16 +4205,16 @@ describe("AcpAdapter", () => {
       assert.equal(forked.forkedFrom?.providerThreadId, sourceProviderThread.id);
       assert.deepEqual(forkActivation?.mcpServers, [
         {
-          name: "aide",
+          name: "platy",
           command: process.execPath,
           args: [
-            process.argv[1] === undefined ? "aide" : NodePath.resolve(process.argv[1]),
+            process.argv[1] === undefined ? "platy" : NodePath.resolve(process.argv[1]),
             "acp-mcp-bridge",
           ],
           env: [
             { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-            { name: "AIDE_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
-            { name: "AIDE_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
+            { name: "PLATY_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
+            { name: "PLATY_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
           ],
         },
       ]);
@@ -4183,14 +4233,14 @@ describe("AcpAdapter", () => {
       assert.equal(
         yield* runEnvTerminal(
           "mock-child-session-without-credential-scope",
-          "process.stdout.write(process.env.AIDE_ACP_MCP_AUTHORIZATION ?? '')",
+          "process.stdout.write(process.env.PLATY_ACP_MCP_AUTHORIZATION ?? '')",
         ),
         "",
       );
       assert.equal(
         yield* runEnvTerminal(
           `${SESSION_ID}-fork`,
-          "process.stdout.write(`${process.env.AIDE_THREAD_ID ?? ''}\n${process.env.AIDE_ACP_MCP_AUTHORIZATION ?? ''}`)",
+          "process.stdout.write(`${process.env.PLATY_THREAD_ID ?? ''}\n${process.env.PLATY_ACP_MCP_AUTHORIZATION ?? ''}`)",
         ),
         "thread-acp-native-fork-target\nBearer target-thread-token",
       );
@@ -4243,7 +4293,7 @@ describe("AcpAdapter", () => {
         threadId,
         runtime: {
           onPrompt: Effect.fn("sseStop.onPrompt")(function* (_p, _o, ctrl) {
-            const conn = yield* ctrl.mcpConnect({ serverId: "aide" });
+            const conn = yield* ctrl.mcpConnect({ serverId: "platy" });
             yield* ctrl
               .mcpMessage({
                 connectionId: conn.connectionId,
@@ -4303,9 +4353,85 @@ describe("AcpAdapter", () => {
       expectedPrompt: "rm -rf /tmp/probe",
       granted: undefined,
     },
+    {
+      label: "does not grant execution to an approval answered cancelled for offering only bypass",
+      runtimeMode: "approval-required" as const,
+      antigravity: false,
+      tool: u.tc("tracked-tool-call", "Run command", "execute", "in_progress", {
+        rawInput: { command: "git status" },
+      }),
+      reqToolCall: { toolCallId: "tracked-tool-call" },
+      subject: undefined,
+      decision: "accept" as const,
+      expectedPrompt: "git status",
+      granted: false,
+      options: [
+        {
+          optionId: "run-bypass",
+          name: "Yes, and bypass permissions",
+          kind: "allow_once" as const,
+        },
+        { optionId: "reject-once", name: "Reject", kind: "reject_once" as const },
+      ],
+      outcome: { outcome: "cancelled" as const },
+    },
+    {
+      label: "approves an ordinary command whose one-time option id reads like a mode",
+      runtimeMode: "approval-required" as const,
+      antigravity: false,
+      tool: u.tc("tracked-tool-call", "Run command", "execute", "in_progress", {
+        rawInput: { command: "git status" },
+      }),
+      reqToolCall: { toolCallId: "tracked-tool-call" },
+      subject: undefined,
+      decision: "accept" as const,
+      expectedPrompt: "git status",
+      granted: true,
+      options: [{ optionId: "auto", name: "Allow once", kind: "allow_once" as const }],
+      outcome: { outcome: "selected" as const, optionId: "auto" },
+    },
+    {
+      // Options from claude-agent-acp 0.120.1, whose session option turns on its accept-edits mode.
+      label: "keeps an edit approved for the session under a managed Supervised maximum",
+      runtimeMode: "approval-required" as const,
+      maxRuntimeMode: "approval-required" as const,
+      antigravity: false,
+      tool: u.tc("tracked-tool-call", "Edit file", "edit", "in_progress", {
+        locations: [{ path: "src/app.ts" }],
+      }),
+      reqToolCall: { toolCallId: "tracked-tool-call" },
+      subject: undefined,
+      decision: "acceptForSession" as const,
+      expectedPrompt: "src/app.ts",
+      expectedKind: "file-change" as const,
+      granted: undefined,
+      options: [
+        { optionId: "allow-once", name: "Yes", kind: "allow_once" as const },
+        {
+          optionId: "allow-with-updates",
+          name: "Yes, allow all edits during this session",
+          kind: "allow_always" as const,
+        },
+        { optionId: "reject", name: "No", kind: "reject_once" as const },
+      ],
+      outcome: { outcome: "selected" as const, optionId: "allow-once" },
+    },
   ])(
     "$label",
-    ({ runtimeMode, antigravity, tool, reqToolCall, subject, decision, expectedPrompt, granted }) =>
+    ({
+      runtimeMode,
+      antigravity,
+      tool,
+      reqToolCall,
+      subject,
+      decision,
+      expectedPrompt,
+      expectedKind,
+      granted,
+      options,
+      outcome,
+      maxRuntimeMode,
+    }) =>
       Effect.gen(function* () {
         const acp = yield* openAcpHarness({
           runtimeMode,
@@ -4321,7 +4447,7 @@ describe("AcpAdapter", () => {
               ctrl.emitSessionUpdate(tool).pipe(Effect.andThen(Effect.never)),
           },
         });
-        const t1 = yield* acp.thread.startTurn("go");
+        const t1 = yield* acp.thread.startTurn("go", { runtimePolicy: { maxRuntimeMode } });
         yield* acp.harness.awaitEventOf(
           "turn_item.updated",
           (e) => e.turnItem.nativeItemRef?.nativeId === "tracked-tool-call",
@@ -4332,7 +4458,9 @@ describe("AcpAdapter", () => {
             sessionId: SESSION_ID,
             ...(subject ? { subject } : {}),
             toolCall: reqToolCall,
-            options: [{ optionId: "allow-once", name: "Allow once", kind: "allow_once" }],
+            options: options ?? [
+              { optionId: "allow-once", name: "Allow once", kind: "allow_once" },
+            ],
           })
           .pipe(Effect.forkScoped);
         const approvalEvt = yield* acp.harness.awaitEventOf(
@@ -4342,10 +4470,11 @@ describe("AcpAdapter", () => {
         if (approvalEvt.turnItem.type !== "approval_request")
           return assert.fail("expected approval");
         yield* t1.respond({ requestId: approvalEvt.turnItem.requestId, decision });
-        yield* Fiber.join(permFiber);
+        const reply = yield* Fiber.join(permFiber);
+        if (outcome !== undefined) assert.deepEqual(reply.outcome, outcome);
         assert.deepEqual(
           [approvalEvt.turnItem.prompt, approvalEvt.turnItem.requestKind],
-          [expectedPrompt, "command"],
+          [expectedPrompt, expectedKind ?? "command"],
         );
         if (granted !== undefined) {
           const termExit = yield* acp
@@ -4364,8 +4493,8 @@ describe("AcpAdapter", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const workspace = yield* fs.makeTempDirectoryScoped({ prefix: "aide-acp-edit-cwd-" });
-        const elsewhere = yield* fs.makeTempDirectoryScoped({ prefix: "aide-acp-edit-out-" });
+        const workspace = yield* fs.makeTempDirectoryScoped({ prefix: "platy-acp-edit-cwd-" });
+        const elsewhere = yield* fs.makeTempDirectoryScoped({ prefix: "platy-acp-edit-out-" });
         const inside = path.join(workspace, "src", "a.ts");
         const outside = path.join(elsewhere, "b.ts");
         const options = [
@@ -4513,21 +4642,21 @@ describe("AcpAdapter", () => {
         yield* acp.turnInputFor(rolledBack.providerThread, "turn 2", 2, rollbackThreadId),
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.AIDE_ACP_MCP_AUTHORIZATION,
+        acp.runtimeInputs[1]?.processEnvironment?.PLATY_ACP_MCP_AUTHORIZATION,
         "Bearer rollback-target-token",
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.AIDE_THREAD_ID,
+        acp.runtimeInputs[1]?.processEnvironment?.PLATY_THREAD_ID,
         "thread-acp-rollback-session-target",
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.AIDE_LISTENER_OWNER,
+        acp.runtimeInputs[1]?.processEnvironment?.PLATY_LISTENER_OWNER,
         encodeURIComponent(acp.harness.session.providerSessionId),
       );
       const mcp = acp.runtimeInputs[1]?.mcpServers?.[0];
       assert.equal(
         (mcp !== undefined && "env" in mcp && Array.isArray(mcp.env) ? mcp.env : undefined)?.find(
-          (v) => v.name === "AIDE_ACP_MCP_AUTHORIZATION",
+          (v) => v.name === "PLATY_ACP_MCP_AUTHORIZATION",
         )?.value,
         "Bearer rollback-target-token",
       );
@@ -5090,9 +5219,9 @@ describe("AcpAdapter", () => {
       assert.equal((yield* t2.awaitTerminal()).status, "completed");
       assert.isTrue(yield* pendingWork);
 
-      const aide = yield* acp.thread.startTurn("Background task completed.", acp.continuation);
+      const platy = yield* acp.thread.startTurn("Background task completed.", acp.continuation);
       yield* TestClock.adjust("3 seconds");
-      assert.equal((yield* aide.awaitTerminal()).status, "completed");
+      assert.equal((yield* platy.awaitTerminal()).status, "completed");
       assert.isTrue(
         acp
           .eventsOf("message.updated")
@@ -5643,14 +5772,14 @@ describe("AcpAdapter", () => {
         yield* t2.awaitTerminal();
 
         const g3 = yield* queueGate();
-        const aide = yield* acp.thread.startTurn("Start native turn 3", {
+        const platy = yield* acp.thread.startTurn("Start native turn 3", {
           appContext: ctx("Note C"),
         });
         yield* Deferred.await(g3.started);
         assert.include(prompts.at(-1) ?? "", tag("Note C"));
         const injectedSent = yield* Deferred.make<void>();
         steerOutcomes.push({ _tag: "waitId", steerId: "steer-injected-1", sent: injectedSent });
-        const injectedFiber = yield* aide
+        const injectedFiber = yield* platy
           .steer("Injected steer", { appContext: ctx("Note D") })
           .pipe(Effect.forkScoped);
         yield* Deferred.await(injectedSent);
@@ -5661,7 +5790,7 @@ describe("AcpAdapter", () => {
         yield* Fiber.join(injectedFiber);
         assert.include(steeredTexts.at(-1) ?? "", tag("Note D"));
         yield* Deferred.succeed(g3.gate, END_TURN);
-        yield* aide.awaitTerminal();
+        yield* platy.awaitTerminal();
 
         yield* acp.thread.turn("Start native turn 4", { appContext: ctx("Note D") });
         assert.notInclude(prompts.at(-1) ?? "", "external_mcp_app_item-1");
@@ -5711,7 +5840,7 @@ describe("AcpAdapter", () => {
       assert.equal(lookups, 2);
       assert.deepEqual(
         opened.runtimeInputs[0]?.mcpServers?.flatMap((server) =>
-          "command" in server && server.name !== "aide" ? [server.command] : [],
+          "command" in server && server.name !== "platy" ? [server.command] : [],
         ),
         ["/resolved/srv1-bin", "missing-bin"],
       );
@@ -5721,7 +5850,7 @@ describe("AcpAdapter", () => {
         command: process.execPath,
         args: [
           "-e",
-          "process.stdout.write(`${process.env.AIDE_THREAD_ID}|${process.env.AIDE_ACP_MCP_AUTHORIZATION}`)",
+          "process.stdout.write(`${process.env.PLATY_THREAD_ID}|${process.env.PLATY_ACP_MCP_AUTHORIZATION}`)",
         ],
       });
       yield* controller.terminalWaitForExit({

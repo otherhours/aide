@@ -1,11 +1,11 @@
-import type { OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2AppThread } from "@platy/contracts/orchestrationV2";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestKey,
   ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
-import { canonicalRepositoryPath } from "@aide/shared/git";
-import { visibleThreadPullRequests } from "@aide/shared/threadPullRequests";
+} from "@platy/contracts/threadPullRequest";
+import { canonicalRepositoryPath } from "@platy/shared/git";
+import { visibleThreadPullRequests } from "@platy/shared/threadPullRequests";
 
 import type { SourceControlDefinitionRegistry } from "./definition.ts";
 

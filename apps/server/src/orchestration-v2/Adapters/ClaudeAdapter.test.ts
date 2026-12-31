@@ -36,41 +36,41 @@ import {
   RunId,
   ScheduledTaskId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   ChatAttachmentId,
   ChatFileAttachment,
   ChatImageAttachment,
   type ChatAttachment,
-} from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2PendingBackgroundTask,
   OrchestrationV2ProviderThread,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { ClaudeSettings } from "@aide/contracts/settings";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
-import type * as McpProviderSession from "@aide/provider-core/server/mcpSession";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import { ClaudeSettings } from "@platy/contracts/settings";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
+import type * as McpProviderSession from "@platy/provider-core/server/mcpSession";
 import {
-  AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS,
-  AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
-} from "@aide/provider-core/server/orchestrationInstructions";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
+  PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS,
+  PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
+} from "@platy/provider-core/server/orchestrationInstructions";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
 import {
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@aide/shared/assistantCitations";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { formatClaudeResumeCompactionQuestion } from "@aide/shared/claudeCompaction";
-import { backgroundWorkHoldsCompletion } from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { mcpAppFromToolItem, toolOutputImages } from "@aide/shared/toolOutput";
+} from "@platy/shared/assistantCitations";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { formatClaudeResumeCompactionQuestion } from "@platy/shared/claudeCompaction";
+import { backgroundWorkHoldsCompletion } from "@platy/shared/orchestrationV2PendingBackgroundWork";
+import { mcpAppFromToolItem, toolOutputImages } from "@platy/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as Tool from "effect/ai/Tool";
 import * as Context from "effect/Context";
@@ -94,7 +94,8 @@ import * as Stream from "effect/Stream";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as TestClock from "effect/testing/TestClock";
 
-import { attachmentRelativePath } from "../../attachmentStore.ts";
+import { threadAttachmentViewPath } from "../../attachmentPaths.ts";
+import { attachmentRelativePath, createAttachmentId } from "../../attachmentStore.ts";
 import { agentTools, resolveAgentTools } from "../../mcp/resolveAgentTools.ts";
 import { StdioRoutes } from "../../mcp/StdioMcp.ts";
 import { prepareClaudeStdio } from "./ClaudeStdio.ts";
@@ -239,7 +240,7 @@ const savedClaudeHome = Effect.fn("ClaudeAdapter.test.savedClaudeHome")(function
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-saved-" });
+  const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-saved-" });
   const projectDir = path.join(configDir, "projects", "-workspace");
   yield* fileSystem.makeDirectory(projectDir, { recursive: true });
   for (const nativeId of nativeIds) {
@@ -258,7 +259,7 @@ const makeClaudeHarness = Effect.fn("ClaudeAdapter.test.makeHarness")(function* 
   const path = yield* Path.Path;
   const random = yield* SecureRandom.SecureRandom;
   const idAllocator = yield* IdAllocator.IdAllocatorV2;
-  const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-v2-" });
+  const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-v2-" });
   const fake = yield* makeFakeClaudeQueryRunner({
     sessionId: NATIVE_SESSION,
     manual: true,
@@ -740,7 +741,6 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     assert.deepEqual(options.additionalDirectories, [
       "/workspace",
       "/repos/api",
-      "/attachments",
       "../apps",
       "../lib",
       "/shared",
@@ -764,6 +764,24 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     });
     assert.isUndefined(bare.plugins);
     assert.isNull(bare.extraArgs?.["plugin-dir"]);
+  });
+
+  it("does not grant a thread's Claude session the attachments of other threads", () => {
+    const otherThreadImage = NodePath.join(
+      "/attachments",
+      createAttachmentId("thread-b", ".png") ?? "",
+    );
+    const options = ClaudeAdapter.makeClaudeQueryOptions({
+      modelSelection: CLAUDE_TEST_MODEL_SELECTION,
+      nativeThreadId: "native-thread-a",
+      resume: false,
+      cwd: "/workspace",
+      attachmentsDir: "/attachments",
+    });
+    const grantsOtherThreadImage = (options.additionalDirectories ?? []).some(
+      (directory) => !NodePath.relative(directory, otherThreadImage).startsWith(".."),
+    );
+    assert.isFalse(grantsOtherThreadImage);
   });
 
   it("makes a resumed Claude session wait for its MCP servers before the first request", () => {
@@ -884,16 +902,16 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     assert.deepEqual(queryPolicy, expected as ClaudeAdapter.ClaudeRuntimeQueryPolicy);
   });
 
-  const AIDE_MCP_SERVERS = {
-    "aide": {
+  const PLATY_MCP_SERVERS = {
+    platy: {
       type: "http",
       url: "http://127.0.0.1:43123/mcp",
       headers: { Authorization: "Bearer secret-claude-token" },
-      timeout: ClaudeAdapter.CLAUDE_AIDE_MCP_TOOL_TIMEOUT_MS,
+      timeout: ClaudeAdapter.CLAUDE_PLATY_MCP_TOOL_TIMEOUT_MS,
     },
   } as const;
 
-  it("pre-approves only read-only aide-code tools in a read-only sandbox and matches toolkit annotations", () => {
+  it("pre-approves only read-only platy-code tools in a read-only sandbox and matches toolkit annotations", () => {
     const mcpSession = makeMcpSession(ThreadId.make("thread-claude-mcp-read-only"));
     const overrides = ClaudeAdapter.claudeMcpQueryOverrides({
       mcpSession,
@@ -903,11 +921,11 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     assert.deepEqual(overrides, {
       allowedTools: [
         ...ClaudeAdapter.CLAUDE_READ_ONLY_ALLOWED_TOOLS,
-        ...ClaudeAdapter.CLAUDE_READ_ONLY_AIDE_MCP_ALLOWED_TOOLS,
+        ...ClaudeAdapter.CLAUDE_READ_ONLY_PLATY_MCP_ALLOWED_TOOLS,
       ],
-      mcpServers: AIDE_MCP_SERVERS,
+      mcpServers: PLATY_MCP_SERVERS,
     });
-    assert.isFalse(overrides.allowedTools?.includes(ClaudeAdapter.CLAUDE_AIDE_MCP_TOOL_WILDCARD));
+    assert.isFalse(overrides.allowedTools?.includes(ClaudeAdapter.CLAUDE_PLATY_MCP_TOOL_WILDCARD));
 
     const readOnlyToolNames = [
       ...Object.values(OrchestratorToolkit.tools),
@@ -922,12 +940,12 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       ...Object.values(MessageToolkit.tools),
     ]
       .filter((tool) => Context.get(tool.annotations, Tool.Readonly))
-      .map((tool) => `mcp__aide__${tool.name}`)
+      .map((tool) => `mcp__platy__${tool.name}`)
       .sort();
     // regression: #32022 Claude Plan mode asks before every non-read-only MCP call
-    assert.include(readOnlyToolNames, "mcp__aide__aide_background_wait");
+    assert.include(readOnlyToolNames, "mcp__platy__platy_background_wait");
     assert.deepEqual(
-      [...ClaudeAdapter.CLAUDE_READ_ONLY_AIDE_MCP_ALLOWED_TOOLS].sort(),
+      [...ClaudeAdapter.CLAUDE_READ_ONLY_PLATY_MCP_ALLOWED_TOOLS].sort(),
       readOnlyToolNames,
     );
   });
@@ -974,7 +992,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     assert.equal(keyFor("/repos/api"), keyFor("/repos/api"));
   });
 
-  it("adds user servers and skill switches next to aide-code, and reopens when they change", () => {
+  it("adds user servers and skill switches next to platy-code, and reopens when they change", () => {
     const threadId = ThreadId.make("thread-claude-user-tools");
     const mcpSession = makeMcpSession(threadId, {
       tools: {
@@ -1014,7 +1032,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       readOnlySandbox: false,
     });
     assert.deepEqual<unknown>(overrides, {
-      allowedTools: [ClaudeAdapter.CLAUDE_AIDE_MCP_TOOL_WILDCARD],
+      allowedTools: [ClaudeAdapter.CLAUDE_PLATY_MCP_TOOL_WILDCARD],
       mcpServers: {
         supabase: {
           type: "stdio",
@@ -1028,7 +1046,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
           headers: {},
           oauth: { clientId: "client-id", clientSecret: "client-secret" },
         },
-        ...AIDE_MCP_SERVERS,
+        ...PLATY_MCP_SERVERS,
       },
       sdkSettings: {
         skillOverrides: { "grill-me": "off" },
@@ -1070,8 +1088,8 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     assert.equal(systemPrompt.type, "preset");
     assert.equal(systemPrompt.preset, "claude_code");
     assert.include(systemPrompt.append ?? "", "Use `delegate_task`");
-    assert.include(systemPrompt.append ?? "", "call `aide_background_wait`");
-    assert.notInclude(systemPrompt.append ?? "", "## aide devices");
+    assert.include(systemPrompt.append ?? "", "call `platy_background_wait`");
+    assert.notInclude(systemPrompt.append ?? "", "## platy devices");
 
     const logged = ClaudeAdapter.loggedClaudeQueryOptions(options);
     assert.equal(logged.hasMcpServers, true);
@@ -1098,7 +1116,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
         resume: false,
         cwd: "/workspace",
         ...(input.mcp
-          ? { mcpServers: { "aide": { type: "http" as const, url: "http://127.0.0.1/mcp" } } }
+          ? { mcpServers: { platy: { type: "http" as const, url: "http://127.0.0.1/mcp" } } }
           : {}),
         deviceToolsAvailable: input.deviceToolsAvailable,
         browserToolsAvailable: input.browserToolsAvailable ?? false,
@@ -1128,7 +1146,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       {
         hookSpecificOutput: {
           hookEventName: "SubagentStart",
-          additionalContext: AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
+          additionalContext: PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
         },
       },
     ]);
@@ -1140,9 +1158,9 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
             hookSpecificOutput: {
               hookEventName: "SubagentStart",
               additionalContext: [
-                `${AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()} ${NOT_INSTALLED_BROWSER_RULE}`,
+                `${PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()} ${NOT_INSTALLED_BROWSER_RULE}`,
                 ...(deviceToolsAvailable
-                  ? [AIDE_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH]
+                  ? [PLATY_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH]
                   : []),
               ].join("\n\n"),
             },
@@ -1163,17 +1181,19 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       encodeJsonString(
         await subagentContext({ mcp: true, deviceToolsAvailable: true, agentFeedback: "auto" }),
       ),
-      "aide_feedback",
+      "platy_feedback",
     );
   });
 
   it.effect(
-    "sends append launch arguments after aide instructions and merges --settings with user tools",
+    "sends append launch arguments after platy instructions and merges --settings with user tools",
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-append-cwd-" });
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-home-" });
+        const cwd = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "platy-claude-append-cwd-",
+        });
+        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-home-" });
         yield* fileSystem.writeFileString(NodePath.join(cwd, "rules.md"), "File sentinel\n");
         yield* fileSystem.makeDirectory(NodePath.join(home, ".claude"));
         yield* fileSystem.writeFileString(
@@ -1222,7 +1242,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
         assert.isUndefined(appended.extraArgs?.["append-system-prompt-file"]);
         assert.equal(appended.extraArgs?.["system-prompt"], "Replacement");
 
-        // regression: #15073 --settings merges beneath aide's settings and user tools
+        // regression: #15073 --settings merges beneath platy's settings and user tools
         const merged = yield* openWith(
           `--settings '{"skillOverrides":{"lint":"off"},"showThinkingSummaries":false}'`,
           true,
@@ -1260,7 +1280,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
   ] as const)("fails before opening Claude for %s", ([launchArgs, expectedMessage]) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-bad-arg-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-bad-arg-" });
       const h = yield* makeClaudeHarness({
         settings: { ...DEFAULT_CLAUDE_SETTINGS, launchArgs },
         runtimePolicy: { cwd },
@@ -1281,7 +1301,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-gate-cwd-" });
+        const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-gate-cwd-" });
         const log: Array<string> = [];
         const h = yield* makeClaudeHarness({
           runtimePolicy: { cwd },
@@ -1378,7 +1398,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
         });
         return child;
       };
-      const aideMcpServer = {
+      const platyMcpServer = {
         type: "http" as const,
         url: "http://127.0.0.1:43123/mcp",
         headers: { Authorization: "Bearer dummy-mcp-credential" },
@@ -1397,11 +1417,11 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
           ...ClaudeAdapter.makeClaudeQueryOptions({
             modelSelection: CLAUDE_TEST_MODEL_SELECTION,
             nativeThreadId: "native-thread-claude-mcp-channel",
-            title: "Existing aide title",
+            title: "Existing platy title",
             resume: false,
             cwd: null,
             environment: { PATH: "/usr/bin" },
-            mcpServers: { "aide": aideMcpServer, tracker: retry },
+            mcpServers: { platy: platyMcpServer, tracker: retry },
           }),
           pathToClaudeCodeExecutable: "/opt/claude/cli.js",
           spawnClaudeCodeProcess: spawn,
@@ -1410,11 +1430,11 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       yield* session.close;
       assert.deepInclude(controlRequests, {
         subtype: "mcp_set_servers",
-        servers: { "aide": aideMcpServer },
+        servers: { platy: platyMcpServer },
       });
       assert.deepInclude(
         controlRequests.find((r) => Reflect.get(r, "subtype") === "initialize"),
-        { title: "Existing aide title", mcpServers: { tracker: retry } },
+        { title: "Existing platy title", mcpServers: { tracker: retry } },
       );
       const spawned = encodeJsonString(spawns);
       assert.notInclude(spawned, "--title");
@@ -1449,7 +1469,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       expectedSessionId: "native-session-identity",
     },
     {
-      name: "resumes an imported native session on its first aide turn",
+      name: "resumes an imported native session on its first platy turn",
       ordinal: 1,
       nativeThreadHasTurns: false,
       imported: "imported-native-session",
@@ -1463,7 +1483,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const idAllocator = yield* IdAllocator.IdAllocatorV2;
-        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-id-" });
+        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-id-" });
         if (imported !== undefined) {
           // An unreadable copy in another project must not hide the readable one.
           yield* fileSystem.makeDirectory(
@@ -1524,7 +1544,9 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-empty-" });
+        const configDir = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "platy-claude-empty-",
+        });
         const projectDir = path.join(configDir, "projects", "-workspace");
         yield* fileSystem.makeDirectory(projectDir, { recursive: true });
         yield* fileSystem.writeFileString(
@@ -1615,7 +1637,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const configDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-claude-other-home-",
+          prefix: "platy-claude-other-home-",
         });
         const h = yield* makeClaudeHarness({
           environment: { CLAUDE_CONFIG_DIR: configDir },
@@ -1844,7 +1866,7 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
     ]);
 
     const wholeTool = ClaudeAdapter.permissionResultFromDecision({
-      toolName: "mcp__aide__custom_tool",
+      toolName: "mcp__platy__custom_tool",
       decision: "acceptForSession",
       toolInput: {},
       toolUseID: "tool-3",
@@ -1852,7 +1874,7 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
     assert.deepEqual(wholeTool.behavior === "allow" ? wholeTool.updatedPermissions : undefined, [
       {
         type: "addRules",
-        rules: [{ toolName: "mcp__aide__custom_tool" }],
+        rules: [{ toolName: "mcp__platy__custom_tool" }],
         behavior: "allow",
         destination: "session",
       },
@@ -1892,6 +1914,144 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
 
       yield* h.runtime.respondToRuntimeRequest({ requestId: first.req.id, decision: "accept" });
       assert.equal((yield* Fiber.join(decision))?.behavior, "allow");
+    }).pipe(Effect.provide(layerAdapterTest)),
+  );
+
+  it.effect.each([
+    {
+      case: "replace_all Edit",
+      toolName: "Edit",
+      toolInput: {
+        file_path: "/workspace/src/math.ts",
+        old_string: "  return a - b;",
+        new_string: "  return a + b;",
+        replace_all: true,
+      },
+      expected: [
+        "Every occurrence of the removed text is replaced.",
+        "-  return a - b;",
+        "+  return a + b;",
+      ],
+      diffStr:
+        "--- /workspace/src/math.ts\n+++ /workspace/src/math.ts\n@@ -1,1 +1,1 @@\n-  return a - b;\n+  return a + b;\n",
+    },
+    {
+      // Only new_string ends with a line break: b stays context, the extra break shows.
+      case: "Edit adding lines at the end",
+      toolName: "Edit",
+      toolInput: { file_path: "/workspace/list.txt", old_string: "a\nb", new_string: "a\nb\nc\n" },
+      expected: [" a\n b\n+c\n+\n"],
+      diffStr: "--- /workspace/list.txt\n+++ /workspace/list.txt\n@@ -1,2 +1,4 @@\n a\n b\n+c\n+\n",
+    },
+    {
+      // An oversized preview says so first and keeps both ends; storage cuts the panel's copy.
+      case: "Edit replacing an embedded image with a link",
+      toolName: "Edit",
+      toolInput: {
+        file_path: "/workspace/AGENTS.md",
+        old_string: `![diagram](data:image/png;base64,${"A".repeat(34_000)})`,
+        new_string: "![diagram](docs/diagram.png)",
+      },
+      expected: [
+        "Preview shortened. Whole change: 1 line removed, 1 added.\n--- /workspace/AGENTS.md\n",
+        "characters are not shown\n####\n-AAAA",
+        "AAAA)\n+![diagram](docs/diagram.png)\n",
+      ],
+      diffStr: `--- /workspace/AGENTS.md\n+++ /workspace/AGENTS.md\n@@ -1,1 +1,1 @@\n-![diagram](data:image/png;base64,${"A".repeat(34_000)})\n+![diagram](docs/diagram.png)\n`,
+    },
+    {
+      // Many lines: the cut falls on line breaks.
+      case: "Edit replacing many lines with one",
+      toolName: "Edit",
+      toolInput: {
+        file_path: "/workspace/notes.md",
+        old_string: Array.from(
+          { length: 1_500 },
+          (_, index) => `old line ${index} of the notes`,
+        ).join("\n"),
+        new_string: "one line",
+      },
+      expected: [
+        "Preview shortened. Whole change: 1,500 lines removed, 1 added.\n",
+        "\n-old line 0 of the notes\n",
+        " lines are not shown\n####\n-old line ",
+        "\n-old line 1499 of the notes\n+one line\n",
+      ],
+      diffStr: `--- /workspace/notes.md\n+++ /workspace/notes.md\n@@ -1,1500 +1,1 @@\n${Array.from({ length: 1_500 }, (_, index) => `-old line ${index} of the notes\n`).join("")}+one line\n`,
+    },
+    {
+      case: "declined Write",
+      toolName: "Write",
+      toolInput: { file_path: "/workspace/notes.md", content: "# Notes\nSome body.\n" },
+      expected: ["Write replaces /workspace/notes.md with:", "# Notes\nSome body."],
+      diffStr:
+        "--- /workspace/notes.md\n+++ /workspace/notes.md\n@@ -0,0 +1,2 @@\n+# Notes\n+Some body.\n",
+      decline: true,
+    },
+    {
+      case: "oversized replace_all Edit",
+      toolName: "Edit",
+      toolInput: {
+        file_path: "/workspace/src/math.ts",
+        old_string: Array.from({ length: 3_000 }, (_, index) => `old ${index}`).join("\n"),
+        new_string: Array.from({ length: 3_000 }, (_, index) => `new ${index}`).join("\n"),
+        replace_all: true,
+      },
+      expected: [
+        "Every occurrence of the removed text is replaced.",
+        "Edit changes /workspace/src/math.ts:",
+        "preview unavailable because the change is too large to show",
+      ],
+      diffStr: undefined,
+    },
+  ])("file change approval shows the proposed change for $case", (row) =>
+    Effect.gen(function* () {
+      const h = yield* makeClaudeHarness({ runtimePolicy: { runtimeMode: "auto-accept-edits" } });
+      yield* h.startTurn("Edit math.ts.");
+      const decision = yield* h.claude
+        .requestToolPermission({
+          toolName: row.toolName,
+          toolInput: row.toolInput,
+          toolUseID: "tool-file-approval",
+        })
+        .pipe(Effect.forkScoped);
+      const first = yield* Effect.raceFirst(
+        h.harness.awaitRequest().pipe(Effect.map((req) => ({ type: "request", req }) as const)),
+        Fiber.join(decision).pipe(Effect.map((result) => ({ type: "decision", result }) as const)),
+      );
+      assert.equal(first.type, "request", `${row.toolName} ran without asking`);
+      if (first.type !== "request") return;
+      assert.equal(first.req.kind, "file-change");
+      const approval = yield* h.harness.awaitEventOf(
+        "turn_item.updated",
+        (e) => e.turnItem.type === "approval_request",
+      );
+      const prompt =
+        approval.turnItem.type === "approval_request" ? approval.turnItem.prompt : undefined;
+      assert.isDefined(prompt);
+      assert.isAtMost(prompt.length, 32_768);
+      for (const line of row.expected) assert.include(prompt, line);
+      // Open diff on the waiting row shows the same change.
+      const fileChange = h.harness
+        .eventsOf("turn_item.updated")
+        .findLast((e) => e.turnItem.type === "file_change")?.turnItem;
+      assert.equal(fileChange?.type === "file_change" ? fileChange.diffStr : "", row.diffStr);
+
+      const decline = row.decline === true;
+      yield* h.runtime.respondToRuntimeRequest({
+        requestId: first.req.id,
+        decision: decline ? "decline" : "accept",
+      });
+      assert.equal((yield* Fiber.join(decision))?.behavior, decline ? "deny" : "allow");
+      // The answered card keeps only a summary; the change stays on the file change row.
+      const answered = h.harness
+        .eventsOf("turn_item.updated")
+        .filter((e) => e.turnItem.type === "approval_request")
+        .at(-1)?.turnItem;
+      assert.equal(answered?.status, decline ? "cancelled" : "completed");
+      const answeredPrompt = answered?.type === "approval_request" ? answered.prompt : undefined;
+      assert.isDefined(answeredPrompt);
+      for (const line of row.expected) assert.notInclude(answeredPrompt, line);
     }).pipe(Effect.provide(layerAdapterTest)),
   );
 
@@ -2100,11 +2260,11 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
         return `${asks ? "asks" : "done"}: ${[...notices.values()].join(", ")}`;
       });
 
-      const send = "mcp__aide__send_to_user";
+      const send = "mcp__platy__send_to_user";
       for (const [next, expected] of [
         // Telling the user about the block is not a way past it.
         [call(send, { message: "Blocked." }), "asks: warning"],
-        // aide declines every plan Claude presents, but a plan it captured is a result.
+        // platy declines every plan Claude presents, but a plan it captured is a result.
         [call("ExitPlanMode", { plan: "# Plan" }, true), "done: info"],
         [call("ExitPlanMode", {}, true), "asks: warning"],
       ] as const) {
@@ -2209,8 +2369,8 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-remote-" });
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-remote-cwd-" });
+      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-remote-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-remote-cwd-" });
       const remoteFile = path.join(home, "remote-settings.json");
       const openWith = (launchArgs = "") =>
         Effect.scoped(
@@ -2423,7 +2583,7 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-claude-policy-home-",
+          prefix: "platy-claude-policy-home-",
         });
         yield* fileSystem.makeDirectory(path.join(home, "profile"));
         yield* fileSystem.writeFileString(
@@ -2448,7 +2608,9 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
         assert.deepEqual(calls[0]?.settingSources, ["project", "local"]);
 
         // Missing custom settings is benign; unreadable dir, malformed JSON, or transient resolver failure downgrades only that turn.
-        const failHome = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-pfail-" });
+        const failHome = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "platy-claude-pfail-",
+        });
         const settingsFile = path.join(failHome, "settings.json");
         const openFailHome = Effect.scoped(
           Effect.gen(function* () {
@@ -2497,7 +2659,7 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-chrome-" });
+        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-chrome-" });
         const cwd = path.join(home, "project");
         yield* fileSystem.makeDirectory(path.join(cwd, ".claude"), { recursive: true });
         yield* fileSystem.writeFileString(
@@ -2929,7 +3091,7 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
         wakeTurnInit,
         F.assistantToolUse({ id: toolUseID, name: toolName, input: toolInput }),
       ]);
-      // Claude asks before aide opens the run.
+      // Claude asks before platy opens the run.
       const answer = yield* h.claude
         .requestToolPermission({ toolName, toolInput, toolUseID })
         .pipe(Effect.forkScoped);
@@ -2943,7 +3105,7 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
       );
       const turn = h.lastProviderTurn();
       assert.equal(request.providerTurnId, turn.id);
-      // aide stores a turn's request only after it knows the turn.
+      // platy stores a turn's request only after it knows the turn.
       const events = h.harness.events();
       assert.isBelow(
         events.findIndex(
@@ -3061,7 +3223,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const claudeHome = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-claude-skills-",
+          prefix: "platy-claude-skills-",
         });
         yield* fileSystem.makeDirectory(path.join(claudeHome, "skills", "implement"), {
           recursive: true,
@@ -3140,7 +3302,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
             data: MINIMAL_PDF.toString("base64"),
           },
         } as const;
-        const notes = `\n\n[Attached image "diagram.png" is saved at: ${imagePath}]\n\n[Attached file "requirements.pdf" is saved at: ${documentPath}]`;
+        const notes = `\n\n[Attached image "diagram.png" is saved at: ${threadAttachmentViewPath(imagePath)}]\n\n[Attached file "requirements.pdf" is saved at: ${threadAttachmentViewPath(documentPath)}]`;
         const textBlock = { type: "text" as const, text: expectedText + notes };
         const expectedContent = command
           ? [
@@ -3279,7 +3441,11 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
           );
           if (scenario === "text-only")
             assert.equal(sent, ultrathink ? "Ultrathink:\nContinue." : "Continue.");
-          else assert.include(encodeJsonString(sent), encodeJsonString(documentPath).slice(1, -1));
+          else
+            assert.include(
+              encodeJsonString(sent),
+              encodeJsonString(threadAttachmentViewPath(documentPath)).slice(1, -1),
+            );
         }
       }).pipe(Effect.provide(layerAdapterTest)),
   );
@@ -3421,7 +3587,9 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
     (scenario) =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-root-" });
+        const configDir = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "platy-claude-root-",
+        });
         const sourceCursor = "aaaaaaaa-0000-4000-8000-000000000002";
         const projectDir = NodePath.join(configDir, "projects", "-old-workspace");
         yield* fileSystem.makeDirectory(projectDir, { recursive: true });
@@ -3545,7 +3713,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
   it.effect("leaves no transcript copy behind when a fork is stopped after writing it", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-fork-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-fork-" });
       const projectDir = NodePath.join(configDir, "projects", "-workspace");
       yield* fileSystem.makeDirectory(projectDir, { recursive: true });
       yield* fileSystem.writeFileString(
@@ -3583,7 +3751,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
         fileSystem: {
           ...fileSystem,
           remove: (path, options) =>
-            !stopWorker && NodePath.basename(path).startsWith("aide-copy-")
+            !stopWorker && NodePath.basename(path).startsWith("platy-copy-")
               ? Deferred.succeed(cleaning, undefined).pipe(
                   Effect.andThen(Deferred.await(release)),
                   Effect.andThen(fileSystem.remove(path, options)),
@@ -3885,7 +4053,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const configDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aide-claude-bg-cmp-",
+          prefix: "platy-claude-bg-cmp-",
         });
         const sourceSessionId = "22222222-2222-4222-8222-222222222222";
         const projectDir = NodePath.join(configDir, "projects", "-workspace");
@@ -4297,7 +4465,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const configDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-claude-bg-cmp-task-",
+        prefix: "platy-claude-bg-cmp-task-",
       });
       const sourceSessionId = "33333333-3333-4333-8333-333333333333";
       const projectDir = NodePath.join(configDir, "projects", "-workspace");
@@ -4461,7 +4629,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const configDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-claude-bg-cmp-2gib-",
+        prefix: "platy-claude-bg-cmp-2gib-",
       });
       const sourceSessionId = "55555555-5555-4555-8555-555555555555";
       const projectDir = NodePath.join(configDir, "projects", "-workspace");
@@ -4558,7 +4726,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const configDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-claude-bg-cmp-notified-",
+        prefix: "platy-claude-bg-cmp-notified-",
       });
       const sourceSessionId = "44444444-4444-4444-8444-444444444444";
       const projectDir = NodePath.join(configDir, "projects", "-workspace");
@@ -4711,7 +4879,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "aide-claude-skill-dispatch-" });
+      const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "platy-claude-skill-dispatch-" });
       for (const [name, userOnly] of [
         ["interrogate", true],
         ["implement", true],
@@ -4738,7 +4906,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
       yield* h.startTurn("$interrogate then $review then $implement the fixes", {
         attachments: [attachment],
       });
-      const note = `\n\n[Attached file "requirements.pdf" is saved at: ${path.join(h.attachmentsDir, attachmentRelativePath(attachment)!)}]`;
+      const note = `\n\n[Attached file "requirements.pdf" is saved at: ${threadAttachmentViewPath(path.join(h.attachmentsDir, attachmentRelativePath(attachment)!))}]`;
       assert.deepEqual(h.claude.offers()[0]?.message.content, [
         {
           type: "text",
@@ -4756,7 +4924,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "aide-claude-skill-steer-" });
+        const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "platy-claude-skill-steer-" });
         for (const name of ["full-send", "review"]) {
           const dir = path.join(homePath, "skills", name);
           yield* fs.makeDirectory(dir, { recursive: true });
@@ -4828,7 +4996,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "aide-claude-skill-hooks-" });
+      const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "platy-claude-skill-hooks-" });
       const hooks = "hooks:\n  PreToolUse:\n    - matcher: Bash\n      hooks: []\n";
       for (const [name, frontmatter] of [
         ["plain", ""],
@@ -5200,8 +5368,8 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
     }).pipe(Effect.provide(layerAdapterTest)),
   );
 
-  // regression: #63203 Claude Code reports aide's own move as "manually backgrounded by user"
-  it.effect("tells Claude that aide can cause a move reported as backgrounded by the user", () =>
+  // regression: #63203 Claude Code reports platy's own move as "manually backgrounded by user"
+  it.effect("tells Claude that platy can cause a move reported as backgrounded by the user", () =>
     Effect.gen(function* () {
       const moves: Array<string> = [];
       const h = yield* makeClaudeHarness({
@@ -5635,7 +5803,9 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
     const setup = Effect.fnUntraced(function* (transcript = keptTurn) {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-revert-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({
+        prefix: "platy-claude-revert-",
+      });
       const projectDir = path.join(configDir, "projects", "-workspace");
       yield* fileSystem.makeDirectory(projectDir, { recursive: true });
       const h = yield* makeClaudeHarness({ environment: { CLAUDE_CONFIG_DIR: configDir } });
@@ -5968,7 +6138,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-stale-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-stale-" });
       const projectDir = path.join(configDir, "projects", "-workspace");
       yield* fileSystem.makeDirectory(projectDir, { recursive: true });
       const h = yield* makeClaudeHarness({ environment: { CLAUDE_CONFIG_DIR: configDir } });
@@ -5992,7 +6162,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
       yield* h.finishTurn();
 
       const promptUuid = h.claude.promptUuid(0);
-      const aideTurn =
+      const platyTurn =
         entry("user", promptUuid, null, "Request 1") +
         entry("assistant", r1, promptUuid, [{ type: "text", text: "Working." }]) +
         entry("assistant", r2, r1, [{ type: "text", text: "Done." }]);
@@ -6010,7 +6180,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
           ? entry("user", promptUuid, null, "Request 1") +
             entry("assistant", r1, promptUuid, [{ type: "text", text: "Working." }])
           : mode === "bookkeeping"
-            ? aideTurn +
+            ? platyTurn +
               line({ type: "system", subtype: "turn_duration", uuid: "sys-1", parentUuid: r2 }) +
               line({ type: "last-prompt", leafUuid: r2 }) +
               entry("assistant", "side-1", r2, [{ type: "text", text: "x" }], {
@@ -6022,7 +6192,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
               }) +
               entry("user", "stop-1", r2, "[Request interrupted by user]") +
               encodeJsonString({ type: "user", uuid: "half-written", parentUuid: r2 }).slice(0, 30)
-            : aideTurn + external;
+            : platyTurn + external;
       yield* fileSystem.writeFileString(
         path.join(projectDir, `${NATIVE_SESSION}.jsonl`),
         transcript,
@@ -6404,7 +6574,7 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
         runMcpAppTurn(undefined, "mcp__probe_server__refresh_weather", {
           content: "forged",
           structuredContent: {
-            aideMcpApp: {
+            platyMcpApp: {
               attachmentId: "forged-app",
               server: "probe.server",
               tool: "refresh_weather",
@@ -7096,7 +7266,7 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
         }).pipe(Effect.provide(layerAdapterTest)),
     );
 
-    it.effect("shows aide's own recorded approval without server name and asks every time", () =>
+    it.effect("shows platy's own recorded approval without server name and asks every time", () =>
       Effect.gen(function* () {
         const h = yield* makeClaudeHarness();
         yield* h.startTurn("Push branch.");
@@ -7104,7 +7274,7 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
         const message = "Push tools and run this repository's hook file .husky/pre-push?";
         const pushHooks = { branch: "tools", files: [".husky/pre-push"], commands: [] };
         const own: ElicitationRequest = {
-          serverName: "aide",
+          serverName: "platy",
           message,
           mode: "form",
           requestedSchema: { type: "object", properties: {} },
@@ -7132,7 +7302,7 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
         });
         assert.notProperty(card1.turnItem, "appName");
 
-        // Even if a client answers acceptForSession, aide asks again next time.
+        // Even if a client answers acceptForSession, platy asks again next time.
         yield* h.runtime.respondToRuntimeRequest({
           requestId: req1.id,
           decision: "acceptForSession",
@@ -7155,16 +7325,16 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
           approved: false,
         });
 
-        // Unregistered server or unrecorded aide-code prompt shows server name without pushHooks.
+        // Unregistered server or unrecorded platy-code prompt shows server name without pushHooks.
         const foreign = yield* h.claude
-          .requestElicitation({ ...own, serverName: "deploys", displayName: "aide" })
+          .requestElicitation({ ...own, serverName: "deploys", displayName: "platy" })
           .pipe(Effect.forkScoped);
         const req3 = yield* h.harness.awaitRequest((r) => r.id !== req1.id && r.id !== req2.id);
         const card3 = yield* h.harness.awaitEventOf(
           "turn_item.updated",
-          (e) => e.turnItem.type === "approval_request" && e.turnItem.appName === "aide",
+          (e) => e.turnItem.type === "approval_request" && e.turnItem.appName === "platy",
         );
-        assert.deepInclude(card3.turnItem, { prompt: message, appName: "aide" });
+        assert.deepInclude(card3.turnItem, { prompt: message, appName: "platy" });
         assert.notProperty(card3.turnItem, "pushHooks");
         yield* h.runtime.respondToRuntimeRequest({ requestId: req3.id, decision: "decline" });
         yield* Fiber.join(foreign);
@@ -7179,7 +7349,7 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
           "turn_item.updated",
           (e) => e.turnItem.type === "approval_request" && e.turnItem.prompt === "Push tools?",
         );
-        assert.deepInclude(card4.turnItem, { prompt: "Push tools?", appName: "aide" });
+        assert.deepInclude(card4.turnItem, { prompt: "Push tools?", appName: "platy" });
         assert.notProperty(card4.turnItem, "pushHooks");
         yield* h.runtime.respondToRuntimeRequest({ requestId: req4.id, decision: "decline" });
         yield* Fiber.join(unrecorded);
@@ -7774,7 +7944,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       expectedCode: "api_error_400",
     },
     {
-      name: "HTTP 413, which aide words itself",
+      name: "HTTP 413, which platy words itself",
       isError: true,
       result: "API Error: 413 Request Entity Too Large",
       apiErrorStatus: 413,
@@ -8462,6 +8632,16 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       autoCompactWindow: "",
       model: "claude-sonnet-4-6",
       maxTokens: 200_000,
+      launchWindow: 400_000,
+      threshold: undefined,
+    },
+    {
+      name: "window saved for the model",
+      autoCompactWindow: "",
+      model: "claude-opus-5-5",
+      userSettings: '{"modelSettings":{"claude-opus-5-5":{"autoCompactWindow":1000000}}}',
+      maxTokens: 1_000_000,
+      launchWindow: undefined,
       threshold: undefined,
     },
     {
@@ -8469,6 +8649,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       autoCompactWindow: "150000",
       model: "claude-sonnet-4-6",
       maxTokens: 150_000,
+      launchWindow: 400_000,
       threshold: 117_000,
     },
     {
@@ -8478,6 +8659,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       userSettings: '{"autoCompactWindow":500000}',
       projectSettings: '{"autoCompactWindow":400000}',
       maxTokens: 400_000,
+      launchWindow: undefined,
       threshold: 367_000,
     },
     {
@@ -8486,14 +8668,15 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       model: "claude-opus-5-5",
       environment: { DISABLE_AUTO_COMPACT: "1" },
       maxTokens: 1_000_000,
+      launchWindow: 400_000,
       threshold: undefined,
     },
   ])("ignores stale snapshots after compaction and reports autoCompactThreshold ($name)", (row) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-compact-" });
-      const project = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-compact-" });
+      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-compact-" });
+      const project = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-compact-" });
       if ("userSettings" in row && row.userSettings !== undefined) {
         yield* fileSystem.writeFileString(path.join(home, "settings.json"), row.userSettings);
       }
@@ -8515,6 +8698,14 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
         modelSelection: { ...CLAUDE_TEST_MODEL_SELECTION, model: row.model },
       });
       yield* h.startTurn("Continue.");
+      // Launch settings outrank the user's files, so a window they saved must not be sent over.
+      const launched = h.claude.latestOptions()?.settings;
+      assert.strictEqual(
+        typeof launched === "object"
+          ? launched.modelSettings?.["claude-opus-5-5"]?.autoCompactWindow
+          : undefined,
+        row.launchWindow,
+      );
       const usage = {
         input_tokens: 1_000,
         output_tokens: 75,
@@ -8559,7 +8750,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-compact-" });
+      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-compact-" });
       yield* fileSystem.writeFileString(
         path.join(home, "settings.json"),
         encodeJsonString({
@@ -8607,7 +8798,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-tmpdir-" });
+        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-tmpdir-" });
         const tasks = path.join(
           home,
           "tmp",
@@ -9061,7 +9252,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const configDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-claude-tasks-" });
+        const configDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-claude-tasks-" });
         const h = yield* makeClaudeHarness({
           environment: {
             CLAUDE_CONFIG_DIR: path.relative(CLAUDE_TEST_RUNTIME_POLICY.cwd ?? ".", configDir),
@@ -9266,7 +9457,7 @@ describe("ClaudeAdapter rollback", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-rb-" });
+        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-rb-" });
         let allocations = 0;
         const h = yield* makeClaudeHarness({
           environment: { CLAUDE_CONFIG_DIR: configDir },
@@ -10379,7 +10570,7 @@ describe("ClaudeAdapter background tasks, wakes, ScheduleWakeup, Monitor, Stop &
   const backgroundWaitCall = (taskIds: ReadonlyArray<string>) =>
     F.assistantToolUse({
       id: "toolu-background-wait-call",
-      name: "mcp__aide__aide_background_wait",
+      name: "mcp__platy__platy_background_wait",
       input: { taskIds },
     });
 
@@ -10989,7 +11180,9 @@ describe("ClaudeAdapter background tasks, wakes, ScheduleWakeup, Monitor, Stop &
         let changed = false;
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-wake-" });
+        const configDir = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "platy-claude-wake-",
+        });
         const projectDir = path.join(configDir, "projects", "-workspace");
         yield* fileSystem.makeDirectory(projectDir, { recursive: true });
         const h = yield* makeClaudeHarness({
@@ -12134,7 +12327,7 @@ describe("ClaudeAdapter background tasks, wakes, ScheduleWakeup, Monitor, Stop &
 
   // regression: #17531 a mod holding a tool behind a focused pane fails the turn; passive pane keeps running
   it.effect.each([
-    { label: "fails a turn whose mod requests focus for a pane aide cannot show", focus: true },
+    { label: "fails a turn whose mod requests focus for a pane platy cannot show", focus: true },
     { label: "keeps a turn running beside a passive mod pane", focus: false },
   ] as const)("$label", ({ focus }) =>
     Effect.gen(function* () {
@@ -13447,7 +13640,7 @@ describe("ClaudeAdapter subagents, workflows & native goals", () => {
           return;
         }
 
-        // aide stopped reading the owner's run, so the next wake shows the agent.
+        // platy stopped reading the owner's run, so the next wake shows the agent.
         assert.isUndefined(nested());
         yield* h.claude.emitAll([
           F.taskNotification({ taskId: "task-kept-outer", toolUseId: "toolu-kept-outer" }),
@@ -13960,7 +14153,7 @@ describe("ClaudeAdapter subagents, workflows & native goals", () => {
   const makeWorkflowHarness = (options: ClaudeHarnessOptions = {}) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-claude-wf-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-claude-wf-" });
       const transcriptDir = NodePath.join(configDir, "projects", "workflow");
       yield* fileSystem.makeDirectory(transcriptDir, { recursive: true });
       yield* fileSystem.writeFileString(

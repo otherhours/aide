@@ -7,7 +7,7 @@ describe("appLinkUrl", () => {
     expect(appLinkUrl("obsidian://open?vault=vault&file=Note")).toBe(
       "obsidian://open?vault=vault&file=Note",
     );
-    expect(appLinkUrl("aide-thread://v2/env/thread")).toBe("aide-thread://v2/env/thread");
+    expect(appLinkUrl("platy-thread://v2/env/thread")).toBe("platy-thread://v2/env/thread");
     expect(appLinkUrl("mailto:a@example.com")).toBe("mailto:a@example.com");
   });
 

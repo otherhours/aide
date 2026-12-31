@@ -3,7 +3,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 const PROBE = String.raw`import { existsSync, writeFileSync } from "node:fs";
 const file = (name) => new URL(name, import.meta.url);
@@ -36,10 +36,10 @@ const timer = setInterval(() => {
 test(
   "A second viewer answers terminal queries after the first viewer closes during a pending write",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     await browser.emulateMedia({ colorScheme: "dark" });
-    const project = await aide.project("demo", { "cursor-probe.mjs": PROBE });
-    const thread = await aide.thread({ project, title: "Shared terminal", messages: ["hello"] });
+    const project = await platy.project("demo", { "cursor-probe.mjs": PROBE });
+    const thread = await platy.thread({ project, title: "Shared terminal", messages: ["hello"] });
     const read = (name: string) =>
       runPromise(
         Effect.gen(function* () {
@@ -69,7 +69,7 @@ test(
       };
     });
 
-    await aide.open(thread);
+    await platy.open(thread);
     const toggle = screen.getByRole("button", "Toggle terminal drawer");
     const first = screen.getByLabel("Terminal input");
     await browser.evaluate(() => {

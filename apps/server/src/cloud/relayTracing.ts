@@ -1,12 +1,9 @@
-import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type { TelemetryTier } from "@aide/contracts/settings";
-import * as HostProcess from "@aide/shared/HostProcess";
-import {
-  nodeProcessRuntimeAttributes,
-  processServiceInstanceId,
-} from "@aide/shared/observability";
-import { isRelayTracingEnabled } from "@aide/shared/otelEnvironment";
-import * as RelayTracing from "@aide/shared/relayTracing";
+import type { ManagedPolicySummary } from "@platy/contracts/managedPolicy";
+import type { TelemetryTier } from "@platy/contracts/settings";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { nodeProcessRuntimeAttributes, processServiceInstanceId } from "@platy/shared/observability";
+import { isRelayTracingEnabled } from "@platy/shared/otelEnvironment";
+import * as RelayTracing from "@platy/shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
@@ -32,7 +29,7 @@ export const allowedFor = (
 ) =>
   !isRelayTracingHardDisabled() &&
   policy?.limits?.telemetry !== false &&
-  env.AIDE_DESKTOP_SHELL_DISCOVERY_PENDING !== "1" &&
+  env.PLATY_DESKTOP_SHELL_DISCOVERY_PENDING !== "1" &&
   isRelayTracingEnabled(env, { configuredTier });
 
 /** Gives `set` the saved tier now and after each settings change. Unreadable settings read `off`. */
@@ -87,7 +84,7 @@ export const relayLayer = <E, R>(
 
 export const layerHeadlessRelayClient = relayLayer(
   {
-    serviceName: "aide-server",
+    serviceName: "platy-server",
     runtime: "node",
     attributes: nodeProcessRuntimeAttributes(),
     client: "headless-cli",
@@ -97,7 +94,7 @@ export const layerHeadlessRelayClient = relayLayer(
 
 export const layerServerRelayBroker = relayLayer(
   {
-    serviceName: "aide-server",
+    serviceName: "platy-server",
     runtime: "node",
     attributes: nodeProcessRuntimeAttributes(),
     client: "environment-server",

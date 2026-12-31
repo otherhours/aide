@@ -6,9 +6,8 @@ import type { M } from "gt-i18n";
  * once, when the projection reports it, wherever the user is in the app. It also
  * owns the edit's save, because a save outlives the view that started it.
  */
-import type { RunId } from "@aide/contracts/baseSchemas";
-import type { ComposerContextRecord } from "@aide/contracts/composerContext";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { RunId } from "@platy/contracts/baseSchemas";
+import type { ComposerContextRecord } from "@platy/contracts/composerContext";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
@@ -64,18 +63,6 @@ export function resolveQueuedEditExit(input: {
 }): "kept" | "discarded" | "clean" {
   if (!input.editChanged) return "clean";
   return input.threadDraftEmpty ? "kept" : "discarded";
-}
-
-/**
- * The model an edited queued message is pinned to: the pick made while editing, else its own.
- * Undefined while it follows the thread, so saving other changes leaves it following.
- */
-export function pinnedQueuedEditModel(edit: {
-  readonly modelSelection: ModelSelection;
-  readonly followsThreadSelection: boolean;
-  readonly pickedModel?: ModelSelection;
-}): ModelSelection | undefined {
-  return edit.pickedModel ?? (edit.followsThreadSelection ? undefined : edit.modelSelection);
 }
 
 /**

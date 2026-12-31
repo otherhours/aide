@@ -1,10 +1,10 @@
-import { PositiveInt, TrimmedNonEmptyString, ThreadId } from "@aide/contracts/baseSchemas";
-import { GitCommandFailureReason, GitManagerFailureReason } from "@aide/contracts/git";
+import { PositiveInt, TrimmedNonEmptyString, ThreadId } from "@platy/contracts/baseSchemas";
+import { GitCommandFailureReason, GitManagerFailureReason } from "@platy/contracts/git";
 import {
   OrchestratorMcpEnvironmentTarget,
   OrchestratorMcpFailure,
-} from "@aide/contracts/orchestratorMcp";
-import { McpCapabilityUnavailableError } from "@aide/contracts/previewAutomation";
+} from "@platy/contracts/orchestratorMcp";
+import { McpCapabilityUnavailableError } from "@platy/contracts/previewAutomation";
 import {
   PullRequestCheck,
   PullRequestCommentKind,
@@ -18,16 +18,16 @@ import {
   PullRequestState,
   PullRequestUnavailableError,
   PullRequestVisibility,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import {
   PullRequestReviewGuide,
   PullRequestReviewGuideRun,
-} from "@aide/contracts/pullRequestReviewGuide";
-import { SourceControlFailureReason } from "@aide/contracts/sourceControl";
+} from "@platy/contracts/pullRequestReviewGuide";
+import { SourceControlFailureReason } from "@platy/contracts/sourceControl";
 import {
   PullRequestWatchUntil,
   ThreadPullRequestLinkSource,
-} from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/threadPullRequest";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
@@ -107,8 +107,8 @@ export class PullRequestThreadRequiredError extends Schema.TaggedError<PullReque
         : "Pass threadId explicitly for calls to a linked environment.";
     }
     return this.acceptsThreadId === false
-      ? "This tool requires a aide thread: this MCP client is not running inside one."
-      : "Pass threadId: this MCP client is not running inside a aide thread.";
+      ? "This tool requires a platy thread: this MCP client is not running inside one."
+      : "Pass threadId: this MCP client is not running inside a platy thread.";
   }
 }
 
@@ -144,7 +144,7 @@ export class PullRequestProjectNotFoundError extends Schema.TaggedError<PullRequ
   { repository: Schema.String },
 ) {
   override get message(): string {
-    return `No project in this environment is a checkout of ${this.repository}, so its pull requests cannot be read here. Add one with aide_project_create.`;
+    return `No project in this environment is a checkout of ${this.repository}, so its pull requests cannot be read here. Add one with platy_project_create.`;
   }
 }
 
@@ -511,7 +511,7 @@ const WatchPullRequestInput = Schema.Struct({
 
 const WatchPullRequestTool = Tool.make("watch_pull_request", {
   description:
-    "Watch an open PR for this thread, linking it if needed. aide wakes you on failed checks, passed required checks, new comments or reviews, conflicts, and once on merge or close unless you did it via CLI. Handle old comments first; only new ones wake you. After this call, end your turn. The watch stays on: do not call this again on a wake. A wake is not a merge decision. Check readiness yourself.",
+    "Watch an open PR for this thread, linking it if needed. platy wakes you on failed checks, passed required checks, new comments or reviews, conflicts, and once on merge or close unless you did it via CLI. Handle old comments first; only new ones wake you. After this call, end your turn. The watch stays on: do not call this again on a wake. A wake is not a merge decision. Check readiness yourself.",
   parameters: WatchPullRequestInput,
   success: WatchPullRequestResult,
   failure: PullRequestToolError,

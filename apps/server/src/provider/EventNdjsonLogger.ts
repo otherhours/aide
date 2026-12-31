@@ -4,10 +4,10 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { makeAsyncRotatingFileSink, rotationSidecarBase } from "@aide/shared/logging";
-import { errorTag } from "@aide/shared/observability";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import { makeAsyncRotatingFileSink, rotationSidecarBase } from "@platy/shared/logging";
+import { errorTag } from "@platy/shared/observability";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

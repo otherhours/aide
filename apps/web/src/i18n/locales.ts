@@ -1,4 +1,4 @@
-import { resolveLocale } from "@aide/client-runtime/locales";
+import { resolveLocale } from "@platy/client-runtime/locales";
 
 import gtConfig from "../../gt.config.json";
 

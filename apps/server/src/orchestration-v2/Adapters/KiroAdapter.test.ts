@@ -8,15 +8,15 @@ import {
   ThreadId,
   type ProviderTurnId,
   type RuntimeRequestId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ProviderApprovalDecision, RuntimeMode } from "@aide/contracts/providerPolicy";
-import { AcpScript, makeAcpContractDriver } from "@aide/provider-acp/testing";
-import * as AdapterContract from "@aide/provider-testing/adapterContract";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
-import { htmlRenderFromToolItem } from "@aide/shared/toolOutput";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ProviderApprovalDecision, RuntimeMode } from "@platy/contracts/providerPolicy";
+import { AcpScript, makeAcpContractDriver } from "@platy/provider-acp/testing";
+import * as AdapterContract from "@platy/provider-testing/adapterContract";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@platy/shared/nodeRuntime";
+import { htmlRenderFromToolItem } from "@platy/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -32,8 +32,8 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+import type * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
 import {
   ProviderAdapterTurnStartError,
   type ProviderAdapterError,
@@ -41,25 +41,22 @@ import {
   type ProviderAdapterTurnInput,
   ProviderCompactionUnsupportedError,
   ProviderAdapterRuntimePolicy,
-} from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/provider-core/server/ProviderAdapter";
 import {
   decodeAcpReplayTranscript,
   makeAcpReplayCompletenessAssertion,
   makeAcpReplayRuntime,
 } from "./AcpAdapter.testkit.ts";
-import {
-  makeProviderReplayGate,
-  type ProviderReplayGate,
-} from "@aide/provider-testing/replayGate";
-import { readProviderReplayTranscript } from "@aide/provider-testing/replayTranscript";
-import { KiroSettings } from "@aide/provider-kiro/settings";
+import { makeProviderReplayGate, type ProviderReplayGate } from "@platy/provider-testing/replayGate";
+import { readProviderReplayTranscript } from "@platy/provider-testing/replayTranscript";
+import { KiroSettings } from "@platy/provider-kiro/settings";
 import {
   KIRO_PROVIDER,
   kiroApprovalOptions,
   kiroAutopilotValue,
   kiroPermissionDisposition,
   makeKiroAdapter,
-} from "@aide/provider-kiro/testing";
+} from "@platy/provider-kiro/testing";
 
 const testLayer = AdapterHarness.testLayer();
 
@@ -215,7 +212,7 @@ const configResult = (configOptions: ReadonlyArray<unknown>) =>
   answer("session/set_config_option", { configOptions });
 const reasoning = (value: string) => [{ id: "reasoningEffort", value }];
 
-/** Kiro's `session/new` result, recorded from 2.27.0 and trimmed to what aide reads. */
+/** Kiro's `session/new` result, recorded from 2.27.0 and trimmed to what platy reads. */
 const sessionSetup = (configOptions: ReadonlyArray<unknown>) => ({
   _meta: { schemaVersion: "1.0.0", id: SESSION_ID, agentMode: "vibe", source: "local" },
   sessionId: SESSION_ID,
@@ -230,13 +227,13 @@ const sessionSetup = (configOptions: ReadonlyArray<unknown>) => ({
   configOptions,
 });
 
-/** What Kiro sends right after `initialize` and around `session/new`, all unknown to aide. */
+/** What Kiro sends right after `initialize` and around `session/new`, all unknown to platy. */
 const kiroSessionNoise: ReadonlyArray<Frame> = [
   kiroNotification("_kiro/mcp/status", { sessionId: SESSION_ID, servers: [] }),
   kiroNotification("_kiro/sessions/changed", { upserted: [], deleted: [] }),
 ];
 
-// Kiro advertises `sessionCapabilities.close`, so aide closes the session on teardown.
+// Kiro advertises `sessionCapabilities.close`, so platy closes the session on teardown.
 const closeSession: ReadonlyArray<Frame> = [
   outbound("session/close", { sessionId: SESSION_ID }),
   answer("session/close", {}),
@@ -292,7 +289,7 @@ const runKiroScript = Effect.fn("runKiroScript")(function* (input: {
       model: string,
       options?: ModelSelection["options"],
     ) => Effect.Effect<void, ProviderAdapterError>;
-    /** Runs aide's compact action as turn `ordinal`. */
+    /** Runs platy's compact action as turn `ordinal`. */
     readonly compact: (ordinal: number) => Effect.Effect<void, ProviderAdapterError>;
     readonly interrupt: (
       providerTurnId: ProviderTurnId,
@@ -307,7 +304,7 @@ const runKiroScript = Effect.fn("runKiroScript")(function* (input: {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const replayDir = yield* fileSystem.makeTempDirectoryScoped({
-    prefix: `aide-kiro-${input.scenario}-`,
+    prefix: `platy-kiro-${input.scenario}-`,
   });
   const statusPath = path.join(replayDir, "status.json");
   const transcript = yield* decodeAcpReplayTranscript(
@@ -469,7 +466,7 @@ describe("KiroAdapter", () => {
         outbound("initialize"),
         answer("initialize", KIRO_V3_INITIALIZE_WITHOUT_EXTENSIONS),
         outbound("session/new", { cwd: "<workspace>", mcpServers: "<any>" }),
-        // No autopilot option advertised, so aide sends no config write.
+        // No autopilot option advertised, so platy sends no config write.
         answer("session/new", sessionSetup([modeOption])),
         turnPrompt,
         update({
@@ -482,7 +479,7 @@ describe("KiroAdapter", () => {
         Effect.gen(function* () {
           yield* startTurn;
           assert.equal(terminalStatus(yield* collectTurn(events)), "completed");
-          // `_kiro/session/compact` is not advertised, so aide must not send it.
+          // `_kiro/session/compact` is not advertised, so platy must not send it.
           const compacted = yield* Effect.exit(compact(2));
           const error = Exit.isFailure(compacted) ? Cause.squash(compacted.cause) : undefined;
           assert.instanceOf(error, ProviderAdapterTurnStartError);
@@ -833,7 +830,7 @@ describe("KiroAdapter early Stop", () => {
 
   /**
    * Runs a Kiro turn and presses Stop as soon as it runs. Once Stop holds its
-   * cancel, `drive` gets the replay gate, a receipt for the cancel aide sends,
+   * cancel, `drive` gets the replay gate, a receipt for the cancel platy sends,
    * and Stop's exit.
    */
   const earlyStop = (input: {
@@ -1001,16 +998,16 @@ describe("KiroAdapter early Stop", () => {
 });
 
 describe("KiroAdapter MCP tools", () => {
-  // Probed live on Kiro 2.33.1 against a stdio MCP server named aide-code, without
-  // the permission round trip. Kiro titles the call "@aide-code/html_render", names
+  // Probed live on Kiro 2.33.1 against a stdio MCP server named platy-code, without
+  // the permission round trip. Kiro titles the call "@platy-code/html_render", names
   // it in `tool_id`, and keeps only the result's text.
-  it.effect("shows aide's html_render as aide's tool with the page aide published", () =>
+  it.effect("shows platy's html_render as platy's tool with the page platy published", () =>
     Effect.gen(function* () {
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       const toolCallId = "tooluse_4N3LnlI9PRlphUtzdBQGDD";
       const args = { html: "<p>hi</p>", title: "Probe", height: 120 };
-      const rawInput = { tool_id: "aide-code::html_render", arguments: args };
-      const kiroMeta = { kiro: { serverName: "aide", toolOrigin: "default" } };
+      const rawInput = { tool_id: "platy-code::html_render", arguments: args };
+      const kiroMeta = { kiro: { serverName: "platy", toolOrigin: "default" } };
       const page = { attachmentId: "kiro-mcp-html-render-page", title: "Probe", height: 120 };
       yield* runKiroScript({
         scenario: "mcp-html-render",
@@ -1023,7 +1020,7 @@ describe("KiroAdapter MCP tools", () => {
           update({
             sessionUpdate: "tool_call",
             toolCallId,
-            title: "@aide-code/html_render",
+            title: "@platy-code/html_render",
             kind: "other",
             status: "pending",
             rawInput,
@@ -1040,7 +1037,7 @@ describe("KiroAdapter MCP tools", () => {
             sessionUpdate: "tool_call_update",
             toolCallId,
             status: "completed",
-            title: "@aide-code/html_render",
+            title: "@platy-code/html_render",
             rawInput,
             rawOutput: { response: "Rendered.", imageBase64Urls: [], message: "Rendered." },
             content: [{ type: "content", content: { type: "text", text: "Rendered." } }],
@@ -1051,7 +1048,7 @@ describe("KiroAdapter MCP tools", () => {
         ],
         drive: ({ events, startTurn }) =>
           Effect.gen(function* () {
-            // aide's MCP server records the page when Kiro calls html_render.
+            // platy's MCP server records the page when Kiro calls html_render.
             yield* mcpSessions.recordHtmlRender(
               ThreadId.make("thread-kiro-mcp-html-render"),
               args,
@@ -1069,7 +1066,7 @@ describe("KiroAdapter MCP tools", () => {
             const completed = items.at(-1);
             assert.deepEqual(
               items.map((item) => item.toolName),
-              items.map(() => "aide-code.html_render"),
+              items.map(() => "platy.html_render"),
             );
             assert.equal(completed?.status, "completed");
             assert.deepEqual(completed?.input, args);
@@ -1085,7 +1082,7 @@ describe("KiroAdapter MCP tools", () => {
 
 describe("KiroAdapter unknown model", () => {
   // Recorded live from Kiro 2.27.0 with the thread on a model id the account
-  // lacks. Kiro has not advertised `model` yet, so aide sends the id; Kiro
+  // lacks. Kiro has not advertised `model` yet, so platy sends the id; Kiro
   // accepts it and fails the prompt with its own explanation.
   it.effect("fails the turn with Kiro's own unavailable-model message", () =>
     Effect.gen(function* () {
@@ -1117,7 +1114,7 @@ describe("KiroAdapter unknown model", () => {
       yield* runKiroScript({
         scenario: "unknown-model",
         model: "not-a-kiro-model",
-        // As recorded: Kiro already runs on Autopilot, so aide writes only the model.
+        // As recorded: Kiro already runs on Autopilot, so platy writes only the model.
         runtimeMode: "full-access",
         frames: [
           ...(frames as ReadonlyArray<Frame>),

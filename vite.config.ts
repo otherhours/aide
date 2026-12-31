@@ -3,18 +3,11 @@ import { defineConfig } from "vite-plus";
 import { cachedTestTasks } from "./scripts/lib/cached-tests.ts";
 import { cliTestFiles } from "./scripts/lib/cli-test-files.ts";
 import packageConfig from "./vite.package.config.ts";
-import legacyMockSoupAllowlist from "./oxlint-plugin-aide/legacy-mock-soup-allowlist.json" with { type: "json" };
+import legacyMockSoupAllowlist from "./oxlint-plugin-platy/legacy-mock-soup-allowlist.json" with { type: "json" };
 
 // Directories whose tests belong to a package's own test config. desktop also
 // owns the kde-snap-shot tests through its `include`.
-const TEST_CONFIG_PACKAGES = [
-  "apps/desktop",
-  "apps/mobile",
-  "apps/mobile-nitro",
-  "apps/server",
-  "apps/web",
-  "packages/client-runtime",
-];
+const TEST_CONFIG_PACKAGES = ["apps/desktop", "apps/server", "apps/web", "packages/client-runtime"];
 
 // `vp test run <file>` from the repo root hands each file to its package's
 // config. Other directories that load this config, such as apps/server, keep one
@@ -36,37 +29,19 @@ const includesTestProject = (project: string) => ownedTestProjects?.has(project)
 
 const RESTRICTED_IMPORT_PATHS = [
   {
-    name: "react-native",
-    importNames: ["FlatList"],
+    name: "@platy/client-runtime",
     message:
-      "Use LegendList from @legendapp/list/react-native, with renderScrollComponent={NativeScrollView} in a screen. Pass whatever renderItem reads through extraData: rows only re-render when their item or extraData changes.",
+      "Import from an explicit @platy/client-runtime/* subpath. The package has no root export.",
   },
   {
-    name: "@aide/client-runtime",
+    name: "@platy/contracts",
     message:
-      "Import from an explicit @aide/client-runtime/* subpath. The package has no root export.",
-  },
-  {
-    name: "@aide/contracts",
-    message:
-      "Import from an explicit @aide/contracts/* subpath. The package has no root export: a barrel loads every schema.",
+      "Import from an explicit @platy/contracts/* subpath. The package has no root export: a barrel loads every schema.",
   },
   {
     name: "@pierre/diffs/react",
     importNames: ["CodeView"],
     message: "Use StyledDiffCodeView so web diff surfaces share styling and virtualized geometry.",
-  },
-  {
-    name: "react-native-screens",
-    importNames: ["ScrollViewMarker"],
-    message:
-      "Use NativeScrollViewMarker or NativeScrollView (src/native/NativeScrollViewMarker.tsx): they carry the header's scroll-edge blur under the Duo's vertical bar.",
-  },
-  {
-    name: "react-native",
-    importNames: ["RefreshControl"],
-    message:
-      "Use RefreshControl from src/components/ui/RefreshControl: Android bottom sheets own the pull at the top, so it steps aside there.",
   },
 ];
 
@@ -277,38 +252,27 @@ export const lintIgnorePatterns = [
   "**/*.graphql.ts",
   "packages/source-control-github/schema/**",
   "apps/server/schema/**",
-  "apps/mobile/android/**",
-  "apps/mobile/ios/**",
-  "apps/mobile/uniwind-types.d.ts",
-  // These re-export nitrogen output, which exists only after a native prepare.
-  "apps/mobile-nitro/Modules/**/*.nitro.ts",
 ];
 
 // Registered always so a disable comment for intentional English counts as used.
 // `vp run i18n:untranslated` runs it alone through vite.i18n-audit.config.ts.
 export const untranslatedCopy = {
-  files: [
-    "apps/web/src/**",
-    "apps/mobile/src/**",
-    "apps/mobile-nitro/src/**",
-    "packages/client-runtime/src/**",
-  ],
+  files: ["apps/web/src/**", "packages/client-runtime/src/**"],
   excludeFiles: [
     "**/*.{test,spec,story,bench}.{ts,tsx}",
     "**/{test,testkit,testing,fixtures}/**",
     "**/*.test-fixtures.ts",
     "**/{test-fixtures,*TestFixtures}.ts",
-    "apps/mobile/src/features/development/**",
     "packages/client-runtime/src/rpc/**",
   ],
-  rules: { "aide/no-untranslated-copy": "error" as const },
+  rules: { "platy/no-untranslated-copy": "error" as const },
 };
 
 export default defineConfig({
   run: {
     cache: taskCacheConfig,
     tasks: {
-      ...cachedTestTasks(process.env.AIDE_CACHED_TESTS_FILE),
+      ...cachedTestTasks(process.env.PLATY_CACHED_TESTS_FILE),
     },
   },
   resolve: packageConfig.resolve!,
@@ -356,15 +320,6 @@ export default defineConfig({
       "**/*.graphql.ts",
       "packages/source-control-github/schema/**",
       "apps/server/schema/**",
-      "apps/mobile/android/**",
-      "apps/mobile/ios/**",
-      "apps/mobile/uniwind-types.d.ts",
-      // Vendored and generated C.
-      "apps/mobile/modules/aide-highlights/Vendor/**",
-      "apps/mobile/modules/aide-highlights/cpp/generated/**",
-      "apps/mobile/modules/aide-highlights/nitrogen/generated/**",
-      "apps/mobile-nitro/Modules/AideHighlights/lexer/Vendor/**",
-      "apps/mobile-nitro/Modules/AideHighlights/lexer/generated/**",
       "*.icon/**",
     ],
     sortPackageJson: {},
@@ -396,7 +351,7 @@ export default defineConfig({
       // Only the Effect build of Oxlint knows this plugin, so lint runs through `effect-tsgo vp`.
       "effecttsgo" as never,
     ],
-    jsPlugins: ["./oxlint-plugin-aide/index.ts", "@shadcn/lint"],
+    jsPlugins: ["./oxlint-plugin-platy/index.ts", "@shadcn/lint"],
     settings: {
       shadcn: { ui: "~/components/ui" },
     },
@@ -479,29 +434,29 @@ export default defineConfig({
         { paths: [...RESTRICTED_IMPORT_PATHS, RESTRICTED_PULL_REQUEST_GLYPH_IMPORTS] },
       ],
       ...EFFECT_RULES,
-      "aide/no-global-process-runtime": "error",
-      "aide/no-inline-schema-compile": "error",
-      "aide/no-low-value-comments": "error",
-      "aide/no-manual-effect-runtime-in-tests": "error",
-      "aide/no-native-title-tooltip": "error",
+      "platy/no-global-process-runtime": "error",
+      "platy/no-inline-schema-compile": "error",
+      "platy/no-low-value-comments": "error",
+      "platy/no-manual-effect-runtime-in-tests": "error",
+      "platy/no-native-title-tooltip": "error",
       // Test files only (the rule checks the filename).
-      "aide/no-polling-loop-in-tests": "error",
-      "aide/no-layout-command-approval-writes": "error",
-      "aide/no-raw-mcp-registration": "error",
-      "aide/no-real-time-wait-in-tests": "error",
-      "aide/no-test-in-loop": "error",
-      "aide/no-test-timeout-or-unreasoned-skip": "error",
-      "aide/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }],
-      "aide/no-unbounded-retry": "error",
-      "aide/no-unscoped-has": "error",
-      "aide/no-wall-clock-in-tests": "error",
-      "aide/namespace-node-imports": "error",
-      "aide/prefer-catch-tags": "error",
-      "aide/prefer-effect-fn": "error",
-      "aide/prefer-redacted-config": "error",
-      "aide/require-centered-scroll-gutter": "error",
-      "aide/require-error-cause": "error",
-      "aide/require-suppression-reason": "error",
+      "platy/no-polling-loop-in-tests": "error",
+      "platy/no-layout-command-approval-writes": "error",
+      "platy/no-raw-mcp-registration": "error",
+      "platy/no-real-time-wait-in-tests": "error",
+      "platy/no-test-in-loop": "error",
+      "platy/no-test-timeout-or-unreasoned-skip": "error",
+      "platy/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }],
+      "platy/no-unbounded-retry": "error",
+      "platy/no-unscoped-has": "error",
+      "platy/no-wall-clock-in-tests": "error",
+      "platy/namespace-node-imports": "error",
+      "platy/prefer-catch-tags": "error",
+      "platy/prefer-effect-fn": "error",
+      "platy/prefer-redacted-config": "error",
+      "platy/require-centered-scroll-gutter": "error",
+      "platy/require-error-cause": "error",
+      "platy/require-suppression-reason": "error",
     },
     overrides: [
       {
@@ -510,7 +465,7 @@ export default defineConfig({
           "**/{test,tests,testkit,testing,fixtures}/**",
           "packages/provider-testing/**",
         ],
-        rules: { "aide/prefer-effect-fn": "off" },
+        rules: { "platy/prefer-effect-fn": "off" },
       },
       {
         files: [
@@ -531,12 +486,7 @@ export default defineConfig({
       },
       {
         // The clients have no Effect platform layer to supply these.
-        files: [
-          "apps/web/**",
-          "apps/mobile/**",
-          "apps/mobile-nitro/**",
-          "packages/terminal-ghostty/**",
-        ],
+        files: ["apps/web/**", "packages/terminal-ghostty/**"],
         rules: {
           "effecttsgo/global-console": "off",
           "effecttsgo/global-date": "off",
@@ -546,44 +496,35 @@ export default defineConfig({
         },
       },
       {
-        files: [
-          "apps/mobile/scripts/*.{ts,mts}",
-          "apps/mobile/fingerprint.config.js",
-          "apps/mobile/**/*.test.{ts,tsx}",
-          "apps/mobile/**/*.test-support.ts",
-        ],
-        rules: { "effecttsgo/node-builtin-import": "off" },
-      },
-      {
         // Ban vi.mock / vi.doMock / Layer.mock / Proxy doubles / hand-rolled stub bags in tests and testkits; ratchet down the legacy allowlist as suites migrate to Story / scenarios.
         files: [
           "**/*.{test,spec,story,testkit}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
           "**/testkit/**/*.{ts,tsx}",
         ],
         excludeFiles: legacyMockSoupAllowlist,
-        rules: { "aide/no-mock-soup-in-tests": "error" },
+        rules: { "platy/no-mock-soup-in-tests": "error" },
       },
       {
-        files: ["apps/web/src/**", "apps/mobile/src/**", "apps/desktop/src/**"],
+        files: ["apps/web/src/**", "apps/desktop/src/**"],
         // Users still pick their own project icon from the full Lucide set.
         excludeFiles: ["apps/web/src/projectIconOptions.ts"],
-        rules: { "aide/no-sparkles-icon": "error" },
+        rules: { "platy/no-sparkles-icon": "error" },
       },
       {
         files: ["apps/web/**/*.test.{ts,tsx}"],
-        rules: { "aide/require-disposable-render": "error" },
+        rules: { "platy/require-disposable-render": "error" },
       },
       {
         files: ["apps/web/src/**/*.browser.test.{ts,tsx}"],
-        rules: { "aide/no-frame-waits-in-browser-tests": "error" },
+        rules: { "platy/no-frame-waits-in-browser-tests": "error" },
       },
       {
         files: ["apps/**/src/**", "packages/**/src/**"],
-        rules: { "aide/no-dom-test-environment": "error" },
+        rules: { "platy/no-dom-test-environment": "error" },
       },
       {
-        files: ["packages/client-runtime/src/state/**", "apps/{web,mobile,desktop}/src/**"],
-        rules: { "aide/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
+        files: ["packages/client-runtime/src/state/**", "apps/{web,desktop}/src/**"],
+        rules: { "platy/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
       },
       {
         files: [
@@ -591,7 +532,7 @@ export default defineConfig({
           "packages/client-runtime/src/state/vcsAction.ts",
         ],
         rules: {
-          "aide/no-rpc-permission-bypass": [
+          "platy/no-rpc-permission-bypass": [
             "error",
             { allowGuardInstallation: true, allowRawClientAccess: false },
           ],
@@ -600,38 +541,37 @@ export default defineConfig({
       {
         files: [
           "apps/web/src/components/settings/AuthorizedClientsSettings.tsx",
-          "apps/mobile/src/features/updates/app-updates.ts",
           "apps/web/src/components/device/DevicePhoneViewport.tsx",
           "apps/web/src/components/device/DeviceDuoViewport.tsx",
         ],
-        rules: { "aide/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }] },
+        rules: { "platy/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }] },
       },
       {
         files: ["packages/client-runtime/src/connection/outdatedHostUpdate.ts"],
-        rules: { "aide/no-rpc-permission-bypass": "off" },
+        rules: { "platy/no-rpc-permission-bypass": "off" },
       },
       {
         files: [
           "packages/client-runtime/src/rpc/**",
           "**/*.{test,spec,story}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
-        rules: { "aide/no-rpc-permission-bypass": "off" },
+        rules: { "platy/no-rpc-permission-bypass": "off" },
       },
       {
         files: ["packages/shared/src/HostProcess.ts"],
-        rules: { "aide/no-global-process-runtime": "off" },
+        rules: { "platy/no-global-process-runtime": "off" },
       },
       {
-        // The `aide` npm launcher is published as plain, dependency-free Node.
+        // The `platy` npm launcher is published as plain, dependency-free Node.
         files: ["scripts/npm-launcher/**"],
         rules: {
-          "aide/no-global-process-runtime": "off",
-          "aide/namespace-node-imports": "off",
+          "platy/no-global-process-runtime": "off",
+          "platy/namespace-node-imports": "off",
         },
       },
       {
         files: ["apps/server/src/mcp/McpHttpServer.ts"],
-        rules: { "aide/no-raw-mcp-registration": "off" },
+        rules: { "platy/no-raw-mcp-registration": "off" },
       },
       {
         // The client RPC, the layer that builds it, and the tests that stand in for a person.
@@ -641,7 +581,7 @@ export default defineConfig({
           "apps/server/src/ws.test.ts",
           "apps/server/src/workspace/TaskFolders.testkit.ts",
         ],
-        rules: { "aide/no-layout-command-approval-writes": "off" },
+        rules: { "platy/no-layout-command-approval-writes": "off" },
       },
       {
         files: ["apps/web/src/**"],
@@ -678,16 +618,16 @@ export default defineConfig({
                     "expo",
                     "expo-*",
                     "lucide-react",
-                    "@aide/client-runtime",
-                    "@aide/client-runtime/*",
+                    "@platy/client-runtime",
+                    "@platy/client-runtime/*",
                     "../client/*",
                     "../server/*",
                     "../../client/*",
                     "../../server/*",
                     "../../../client/*",
                     "../../../server/*",
-                    "@aide/source-control-*/client/*",
-                    "@aide/source-control-*/server/*",
+                    "@platy/source-control-*/client/*",
+                    "@platy/source-control-*/server/*",
                   ],
                   message:
                     "Shared forge definitions load on the server and every client; keep UI and server code out.",
@@ -707,7 +647,7 @@ export default defineConfig({
               patterns: [
                 {
                   group: [
-                    "@aide/source-control-*/client/*",
+                    "@platy/source-control-*/client/*",
                     "../client/*",
                     "../../client/*",
                     "../../../client/*",
@@ -716,35 +656,14 @@ export default defineConfig({
                     "A forge's client entry is UI-only; the server reads its `shared/definition`.",
                 },
                 {
-                  group: ["@aide/shared/*Copy"],
+                  group: ["@platy/shared/*Copy"],
                   message:
-                    "The server stays English without gt-i18n; import the non-Copy sibling from @aide/shared.",
+                    "The server stays English without gt-i18n; import the non-Copy sibling from @platy/shared.",
                 },
               ],
             },
           ],
         },
-      },
-      {
-        files: ["apps/mobile/src/**"],
-        rules: {
-          "aide/no-mobile-uniwind-theme-escape-hatches": "error",
-          "aide/require-registered-list-scroll": "error",
-        },
-      },
-      {
-        files: ["apps/mobile/src/**"],
-        excludeFiles: [
-          "apps/mobile/src/components/ui/AppSymbol.tsx",
-          "apps/mobile/src/components/ui/AppSymbol.android.tsx",
-          "apps/mobile/src/features/pull-requests/pullRequestGlyphs.ts",
-        ],
-        rules: { "aide/no-mobile-pull-request-glyph-literals": "error" },
-      },
-      {
-        files: ["apps/mobile/src/**"],
-        excludeFiles: ["**/*.test.{ts,tsx}"],
-        rules: { "aide/no-ambiguous-detail-navigation": "error" },
       },
       {
         // Raw ResizeObserver state commits miss the paint; observeResize flushes derived layout together.
@@ -753,7 +672,7 @@ export default defineConfig({
           "apps/web/src/lib/observeResize.ts",
           "**/*.{test,spec,story}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
-        rules: { "aide/no-raw-resize-observer": "error" },
+        rules: { "platy/no-raw-resize-observer": "error" },
       },
       {
         files: ["apps/web/src/**"],
@@ -761,11 +680,11 @@ export default defineConfig({
       },
       {
         files: ["apps/web/src/**"],
-        rules: { "aide/no-outset-state-indicators": "error" },
+        rules: { "platy/no-outset-state-indicators": "error" },
       },
       {
         files: ["apps/web/src/**"],
-        rules: { "aide/max-settings-description-length": "error" },
+        rules: { "platy/max-settings-description-length": "error" },
       },
       {
         files: ["apps/*/src/**", "packages/*/src/**"],
@@ -774,7 +693,7 @@ export default defineConfig({
           "**/testkit/**",
           "**/_generated/**",
         ],
-        rules: { "aide/no-em-dash-copy": "error" },
+        rules: { "platy/no-em-dash-copy": "error" },
       },
       {
         files: ["apps/web/src/**"],
@@ -841,7 +760,7 @@ export default defineConfig({
           "react/jsx-no-constructed-context-values": "off",
           "react/memo-dependencies": "error",
           "react/preserve-manual-memoization": "error",
-          // Render-time clock reads use @aide/client-runtime/clock or state seeded with the
+          // Render-time clock reads use @platy/client-runtime/clock or state seeded with the
           // time; any other read carries a suppression that says why. oxlint also flags time reads
           // inside event handlers (oxc#27309); those suppressions cite it.
           "react/purity": "error",
@@ -850,64 +769,18 @@ export default defineConfig({
           "react/set-state-in-render": "error",
           "react/static-components": "error",
           "react/unsupported-syntax": "error",
-          "aide/no-manual-memo": "error",
+          "platy/no-manual-memo": "error",
         },
       },
       {
-        // ESNext types allow APIs absent from Hermes; restrict shared client code, exempting Node tests.
-        files: [
-          "apps/mobile/src/**",
-          "packages/client-runtime/src/**",
-          "packages/contracts/src/**",
-          "packages/shared/src/**",
-        ],
-        excludeFiles: ["**/*.{test,story}.{ts,tsx}"],
-        rules: { "aide/no-hermes-unsupported-apis": "error" },
-      },
-      {
-        // Directives hide bailouts from mobile's compiler-coverage check; retain hooks until its allowlist is empty.
-        files: ["apps/mobile/src/**/*.{ts,tsx}"],
-        rules: { "aide/no-manual-memo": ["error", { allowMemoHooks: true }] },
-      },
-      {
-        files: ["apps/web/src/**", "apps/mobile/src/**", "packages/*/src/**"],
-        rules: { "aide/no-unreasoned-state-sync": "error" },
+        files: ["apps/web/src/**", "packages/*/src/**"],
+        rules: { "platy/no-unreasoned-state-sync": "error" },
       },
       {
         // React Compiler caches use* functions only if they call a hook.
-        files: ["apps/web/src/**/*.{ts,tsx}", "apps/mobile/src/**/*.{ts,tsx}"],
+        files: ["apps/web/src/**/*.{ts,tsx}"],
         excludeFiles: ["**/*.{test,story}.{ts,tsx}"],
-        rules: { "aide/no-hookless-use-function": "error" },
-      },
-      {
-        files: [
-          "apps/mobile/src/features/archive/ArchivedThreadsScreen.tsx",
-          "apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx",
-          "apps/mobile/src/features/files/FileMarkdownPreview.tsx",
-          "apps/mobile/src/features/files/SourceFileSurface.tsx",
-          "apps/mobile/src/features/files/AttachmentFileScreen.tsx",
-          "apps/mobile/src/features/files/ThreadFilesRouteScreen.tsx",
-          "apps/mobile/src/features/files/thread-file-navigator-pane.tsx",
-          "apps/mobile/src/features/layout/nested-stacks.tsx",
-          "apps/mobile/src/features/review/ReviewSheet.tsx",
-          "apps/mobile/src/features/review/useNativeReviewDiffBridge.ts",
-          "apps/mobile/src/features/settings/SettingsEnvironmentsRouteScreen.tsx",
-          "apps/mobile/src/features/threads/ThreadComposer.tsx",
-          "apps/mobile/src/components/ComposerSurface.tsx",
-          "apps/mobile/src/features/threads/ThreadFeed.tsx",
-          "apps/mobile/src/features/threads/ThreadQueueControl.tsx",
-          "apps/mobile/src/features/review/ReviewCommentCard.tsx",
-          "apps/mobile/src/features/threads/thread-list-items.tsx",
-          "apps/mobile/src/components/ui/SecretTextInput.android.tsx",
-          "apps/mobile/src/lib/useMobileNavigationTheme.ts",
-          "apps/mobile/src/native/AideComposerEditor.ios.tsx",
-          "apps/mobile/src/native/AideComposerEditor.native.tsx",
-          "apps/mobile/src/native/SelectableMarkdownText.tsx",
-          "apps/mobile/src/native/useEnrichedLinkVariants.ts",
-        ],
-        rules: {
-          "aide/no-mobile-uniwind-theme-escape-hatches": ["error", { allowUniwindTheme: true }],
-        },
+        rules: { "platy/no-hookless-use-function": "error" },
       },
     ],
     options: {

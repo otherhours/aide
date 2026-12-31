@@ -1,28 +1,28 @@
 /// <reference lib="dom" />
-import { CommandId, ThreadId, type ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestActivity, PullRequestDetail } from "@aide/contracts/pullRequest";
+import { CommandId, ThreadId, type ProjectId } from "@platy/contracts/baseSchemas";
+import type { PullRequestActivity, PullRequestDetail } from "@platy/contracts/pullRequest";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "A linked pull request tab shows the merged state from its detail",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
     const input = {
       project,
       title: "Linked changes",
       messages: ["Start"],
     };
     // Replay advertises only its default until discovery publishes the named recordings.
-    const thread = await aide.thread({ ...input, model: "default" }).catch((error: unknown) => {
+    const thread = await platy.thread({ ...input, model: "default" }).catch((error: unknown) => {
       if (!String(error).includes("Model default is not advertised by provider devReplay.")) {
         throw error;
       }
-      return aide.thread(input);
+      return platy.thread(input);
     });
     const key = {
       threadId: ThreadId.make(thread.threadId),
@@ -36,7 +36,7 @@ test(
     const mergedAt = "2026-01-02T00:00:00.000Z";
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl ?? "");
         yield* client["orchestration.dispatchCommand"]({
           type: "thread.pull-request.link",
           commandId: CommandId.make(`${thread.threadId}-link`),
@@ -154,7 +154,7 @@ test(
       { project, url, title, openAt, mergedAt },
     );
     await browser.setViewport({ width: 1440, height: 900 });
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByRole("button", "Linked items L", { exact: true }).tap();
     await screen.getByRole("link", new RegExp(`^#42 ${title}`)).tap();

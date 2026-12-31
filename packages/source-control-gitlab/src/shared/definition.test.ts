@@ -1,7 +1,7 @@
 import {
   makeSourceControlDefinitionRegistry,
   recognizeRemoteWith,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";
@@ -11,11 +11,11 @@ const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
 
 describe("GitLab change request URLs", () => {
   it("reads a merge request on any host, nested groups and all", () => {
-    expect(parse("https://gitlab.com/aide/platform/aide/-/merge_requests/42")).toEqual({
+    expect(parse("https://gitlab.com/platy/platform/platy/-/merge_requests/42")).toEqual({
       host: "gitlab.com",
-      repository: "otherhours/platform/aide",
+      repository: "platy/platform/platy",
       number: 42,
-      repositoryUrl: "https://gitlab.com/aide/platform/aide",
+      repositoryUrl: "https://gitlab.com/platy/platform/platy",
     });
     expect(parse("https://code.acme.test/team/project/-/merge_requests/9")).toMatchObject({
       host: "code.acme.test",
@@ -31,7 +31,7 @@ describe("GitLab change request URLs", () => {
       "https://gitlab.com/g/p#/-/merge_requests/5",
       "https://gitlab.com?x=/g/p/-/merge_requests/5",
       "https://gitlab.com#/g/p/-/merge_requests/5",
-      "https://gitlab.com/aide/-/merge_requests/12",
+      "https://gitlab.com/platy/-/merge_requests/12",
       "https://gitlab.com/g//-/merge_requests/5",
     ]) {
       expect(definition.isChangeRequestReference(url), url).toBe(false);

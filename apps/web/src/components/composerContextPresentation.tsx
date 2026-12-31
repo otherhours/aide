@@ -5,20 +5,20 @@ import {
   isFileReviewSectionId,
   isUserAuthoredReviewComment,
   resolveReviewCommentSectionTitle,
-} from "@aide/shared/reviewCommentFormat";
+} from "@platy/shared/reviewCommentFormat";
 import { ReadOnlySourcePreview } from "./files/AttachmentFilePreview";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
 import type {
   ComposerContextId,
   EnvironmentContextRecord,
   ThreadContextRecord,
-} from "@aide/contracts/composerContext";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import { formatAttachmentSize } from "@aide/client-runtime/state/attachments";
+} from "@platy/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@platy/contracts/ipc";
+import { formatAttachmentSize } from "@platy/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
-import { videoMimeType } from "@aide/shared/video";
-import { voiceMessageDuration } from "@aide/shared/speech";
+import { videoMimeType } from "@platy/shared/video";
+import { voiceMessageDuration } from "@platy/shared/speech";
 import { InlineAudioPreview } from "./files/InlineAudioPreview";
 import { MessageCircleIcon, MousePointerClickIcon, QuoteIcon } from "lucide-react";
 import { createContext, type ReactElement, type ReactNode, use } from "react";

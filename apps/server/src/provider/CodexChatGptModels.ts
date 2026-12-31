@@ -1,4 +1,4 @@
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";

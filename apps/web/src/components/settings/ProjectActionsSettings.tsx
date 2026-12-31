@@ -1,19 +1,19 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { scopedSettingsTargetMember } from "./scopedSettings";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { AideProjectFileScript } from "@aide/contracts/aideProjectFile";
+import { AuthSettingsWriteScope } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PlatyProjectFileScript } from "@platy/contracts/platyProjectFile";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aide/shared/keybindings";
+} from "@platy/client-runtime/state/runtime";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@platy/shared/keybindings";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { useMessages, T, useGT } from "gt-react";
 import { useState } from "react";
-import { useAideProjectFileState } from "../../hooks/useAideProjectFileScripts";
+import { usePlatyProjectFileState } from "../../hooks/usePlatyProjectFileScripts";
 import { textDirection } from "../../textDirection";
 import { useEnvironments } from "../../state/environments";
 import {
@@ -82,11 +82,11 @@ export function ProjectActionsSettings() {
   );
 
   const representativeMember = target ? scopedSettingsTargetMember(scope, target) : undefined;
-  const aideFile = useAideProjectFileState(
+  const platyFile = usePlatyProjectFileState(
     representativeMember?.environmentId ?? EnvironmentId.make("none"),
     representativeMember?.workspaceRoot ?? null,
   );
-  const importableScripts = aideFile.scripts.filter(
+  const importableScripts = platyFile.scripts.filter(
     (fileScript) =>
       !scripts.some(
         (script) =>
@@ -94,7 +94,7 @@ export function ProjectActionsSettings() {
           script.name.toLowerCase() === fileScript.name.toLowerCase(),
       ),
   );
-  const importFileScript = async (fileScript: AideProjectFileScript) => {
+  const importFileScript = async (fileScript: PlatyProjectFileScript) => {
     const payload: NewProjectScriptInput = {
       name: fileScript.name,
       command: fileScript.command,
@@ -150,7 +150,7 @@ export function ProjectActionsSettings() {
         <MenuPopup align="end">
           <MenuGroup>
             <MenuGroupLabel>
-              <T>Import from aide.json</T>
+              <T>Import from platy.json</T>
             </MenuGroupLabel>
             <p className="px-2 pb-2 text-pretty text-sm text-muted-foreground">
               <T>Add actions declared by this checkout without editing them first.</T>
@@ -236,10 +236,10 @@ export function ProjectActionsSettings() {
           </Button>
         }
       />
-      {aideFile.status === "invalid" ? (
+      {platyFile.status === "invalid" ? (
         <SettingsRow
-          title={gt`aide.json is invalid`}
-          description={gt`A aide.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.`}
+          title={gt`platy.json is invalid`}
+          description={gt`A platy.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.`}
           className="text-warning"
         />
       ) : null}

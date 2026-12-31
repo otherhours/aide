@@ -1,11 +1,11 @@
-import { pullRequestAuthorPriority } from "@aide/client-runtime/thread-pull-requests";
+import { pullRequestAuthorPriority } from "@platy/client-runtime/thread-pull-requests";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2PendingBackgroundTask } from "@aide/contracts/orchestrationV2";
-import type { PullRequestSummary, PullRequestRef } from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
-import { pullRequestWatchTaskId } from "@aide/shared/orchestrationV2PendingBackgroundWork";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { OrchestrationV2PendingBackgroundTask } from "@platy/contracts/orchestrationV2";
+import type { PullRequestSummary, PullRequestRef } from "@platy/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
+import { pullRequestWatchTaskId } from "@platy/shared/orchestrationV2PendingBackgroundWork";
 import * as Atom from "effect/reactivity/Atom";
 import { useGT, useMessages, plural, part } from "gt-react";
 import { useState, type MouseEvent } from "react";

@@ -5,18 +5,18 @@ import {
   REVIEW_GUIDE_INSTRUCTIONS_PLACEHOLDER,
   SOURCE_CONTROL_WRITING_STYLES,
   uniformWritingStyle,
-} from "@aide/client-runtime/source-control-writing";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { isProviderCheckoutInvestigationCapable } from "@aide/contracts/server";
+} from "@platy/client-runtime/source-control-writing";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { isProviderCheckoutInvestigationCapable } from "@platy/contracts/server";
 import {
   type SourceControlWritingStyleMode,
   DEFAULT_UNIFIED_SETTINGS,
-} from "@aide/contracts/settings";
-import { createModelSelection, pickModelSelection } from "@aide/shared/model";
+} from "@platy/contracts/settings";
+import { createModelSelection, pickModelSelection } from "@platy/shared/model";
 import {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@aide/shared/serverSettings";
+} from "@platy/shared/serverSettings";
 import { T, useGT, useMessages } from "gt-react";
 
 import {

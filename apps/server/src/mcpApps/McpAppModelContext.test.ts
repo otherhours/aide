@@ -1,6 +1,6 @@
-import { ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import { assert, it } from "@effect/vitest";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";

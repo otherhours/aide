@@ -1,10 +1,10 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 
 import * as BuiltInDrivers from "../sourceControl/builtInDrivers.ts";
-import type { PullRequestProviderApi } from "@aide/source-control-core/server/PullRequestProvider";
+import type { PullRequestProviderApi } from "@platy/source-control-core/server/PullRequestProvider";
 
 export class PullRequestProviderRegistry extends Context.Service<
   PullRequestProviderRegistry,
@@ -12,7 +12,7 @@ export class PullRequestProviderRegistry extends Context.Service<
     readonly get: (kind: SourceControlProviderKind) => Effect.Effect<PullRequestProviderApi | null>;
     readonly loaded: () => ReadonlyArray<PullRequestProviderApi>;
   }
->()("aide/pullRequest/PullRequestProviderRegistry") {}
+>()("platy/pullRequest/PullRequestProviderRegistry") {}
 
 export function fromProviders(
   providers: ReadonlyArray<PullRequestProviderApi>,

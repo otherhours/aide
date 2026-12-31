@@ -1,6 +1,6 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ProjectScript } from "@aide/contracts/project";
-import type { ServerSettings } from "@aide/contracts/settings";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ProjectScript } from "@platy/contracts/project";
+import type { ServerSettings } from "@platy/contracts/settings";
 
 type ProjectScriptSettings = Pick<
   ServerSettings,
@@ -43,10 +43,10 @@ export function projectScriptRuntimeEnv(
   input: ProjectScriptRuntimeEnvInput,
 ): Record<string, string> {
   const env: Record<string, string> = {
-    AIDE_PROJECT_ROOT: input.project.cwd,
+    PLATY_PROJECT_ROOT: input.project.cwd,
   };
   if (input.worktreePath) {
-    env.AIDE_WORKTREE_PATH = input.worktreePath;
+    env.PLATY_WORKTREE_PATH = input.worktreePath;
   }
   if (input.extraEnv) {
     return { ...env, ...input.extraEnv };

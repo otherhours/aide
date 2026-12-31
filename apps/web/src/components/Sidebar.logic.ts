@@ -1,38 +1,38 @@
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
+import { scopeThreadRef, scopedThreadKey } from "@platy/client-runtime/environment";
 import {
   resolveThreadConnectionStatus,
   resolveThreadWorkingStartedAt,
-} from "@aide/client-runtime/state/models";
-import { isShownUnderParent } from "@aide/client-runtime/state/threads";
-import { type ThreadListSection } from "@aide/client-runtime/state/thread-list";
+} from "@platy/client-runtime/state/models";
+import { isShownUnderParent } from "@platy/client-runtime/state/threads";
+import { type ThreadListSection } from "@platy/client-runtime/state/thread-list";
 import {
   hasUnseenCompletion,
   resolveThreadListRowStatus,
   resolveThreadListStatus,
   type ThreadListStatusInput,
   waitsOnlyOnUserAction,
-} from "@aide/client-runtime/state/thread-status";
-import { backgroundWorkHoldsCompletion } from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { threadPullRequestSearchTerms } from "@aide/shared/threadPullRequests";
+} from "@platy/client-runtime/state/thread-status";
+import { backgroundWorkHoldsCompletion } from "@platy/shared/orchestrationV2PendingBackgroundWork";
+import { threadPullRequestSearchTerms } from "@platy/shared/threadPullRequests";
 import * as React from "react";
 import { type M, type Msg, mSource, msg } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
 import {
   isAtomCommandInterrupted,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { defaultAnimateLayoutChanges, type AnimateLayoutChanges } from "@dnd-kit/sortable";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ContextMenuItem } from "@aide/contracts/ipc";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ContextMenuItem } from "@platy/contracts/ipc";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@platy/contracts/settings";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
   effectiveSnoozed,
   hasUnseenPermissionDenial,
   type ThreadSnoozeShell,
-} from "@aide/client-runtime/state/thread-settled";
+} from "@platy/client-runtime/state/thread-settled";
 import {
   activeOrderKeyAt,
   getThreadSortTimestamp,
@@ -40,13 +40,13 @@ import {
   planPinnedReorder,
   toSortableTimestamp,
   type ThreadSortInput,
-} from "@aide/client-runtime/state/thread-sort";
+} from "@platy/client-runtime/state/thread-sort";
 import type { SidebarThreadSummary, Thread } from "../types";
 import { normalizeSearchText } from "../lib/utils";
 import { isLatestRunSettled } from "../session-logic";
-import { THREAD_STATUS_TEXT } from "@aide/client-runtime/state/thread-activity-announcement";
+import { THREAD_STATUS_TEXT } from "@platy/client-runtime/state/thread-activity-announcement";
 import { observeIntersection } from "../lib/observeIntersection";
-import { deadlineAfter, deadlineStore, type ClockStore } from "@aide/client-runtime/clock";
+import { deadlineAfter, deadlineStore, type ClockStore } from "@platy/client-runtime/clock";
 import { useDeadlinePassed } from "../hooks/useDeadline";
 import { legacyProjectCwdPreferenceKey } from "../uiStateStore";
 import { isElectron } from "../env";
@@ -1156,7 +1156,7 @@ export function resolveWindowTitleThreadStatus(
   }
 }
 
-export { resolveProjectFolderDot as resolveSidebarFolderDot } from "@aide/client-runtime/state/thread-list";
+export { resolveProjectFolderDot as resolveSidebarFolderDot } from "@platy/client-runtime/state/thread-list";
 
 /**
  * Keys the old per-project sidebar saved folder open state under, most
@@ -1220,7 +1220,7 @@ export type SidebarTopStatusKind =
   | "working";
 
 export { pinOrderKeyBetween };
-export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@aide/client-runtime/state/thread-sort";
+export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@platy/client-runtime/state/thread-sort";
 
 export function pullRequestMatchesSearchQuery(
   pullRequest: Parameters<typeof threadPullRequestSearchTerms>[0],

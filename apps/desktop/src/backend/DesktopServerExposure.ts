@@ -1,22 +1,19 @@
 import {
   createAdvertisedEndpoint,
   type CreateAdvertisedEndpointInput,
-} from "@aide/shared/advertisedEndpoint";
-import { isBenchmarkingAddressHost } from "@aide/shared/hostClassification";
+} from "@platy/shared/advertisedEndpoint";
+import { isBenchmarkingAddressHost } from "@platy/shared/hostClassification";
 import {
   DesktopServerExposureModeSchema,
   type DesktopServerExposureMode,
   type DesktopServerExposureState,
-} from "@aide/contracts/ipc";
-import type {
-  AdvertisedEndpoint,
-  AdvertisedEndpointProvider,
-} from "@aide/contracts/remoteAccess";
+} from "@platy/contracts/ipc";
+import type { AdvertisedEndpoint, AdvertisedEndpointProvider } from "@platy/contracts/remoteAccess";
 import {
   disableOwnedTailscaleServe,
   isTailscaleIpv4Address,
   readTailscaleStatus,
-} from "@aide/tailscale";
+} from "@platy/tailscale";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -303,7 +300,7 @@ export class DesktopServerExposure extends Context.Service<
     readonly disableRetiredTailscaleServe: Effect.Effect<void>;
     readonly getAdvertisedEndpoints: Effect.Effect<readonly AdvertisedEndpoint[]>;
   }
->()("@aide/desktop/backend/DesktopServerExposure") {}
+>()("@platy/desktop/backend/DesktopServerExposure") {}
 
 interface RuntimeState {
   readonly requestedMode: DesktopServerExposureMode;

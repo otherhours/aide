@@ -1,4 +1,4 @@
-import { createMcpAppEnvironmentAtoms } from "@aide/client-runtime/state/mcp-apps";
+import { createMcpAppEnvironmentAtoms } from "@platy/client-runtime/state/mcp-apps";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

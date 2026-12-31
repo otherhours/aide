@@ -13,12 +13,12 @@ import {
   ComposerModelPicker,
   type RuntimeModeOption,
 } from "./ComposerFooterControls";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { EffortDisplay } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { EffortDisplay } from "@platy/contracts/settings";
 import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";
 import { useApplyThreadModelPick } from "./useApplyThreadModelPick";
@@ -132,7 +132,7 @@ export function ComposerControlsBar(props: {
     getModelDisabledReason,
   } = props;
   const pickerOpen = useStore(modelPickerOpen);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- dismiss the portaled menu before hidden composer controls paint
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- dismiss the portaled menu before hidden composer controls paint
   useLayoutEffect(() => {
     if (composerControlsHidden && pickerOpen) modelPickerOpen.setState(false);
   }, [composerControlsHidden, pickerOpen, modelPickerOpen]);

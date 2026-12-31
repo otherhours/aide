@@ -8,7 +8,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 import {
   makeAcpClientTerminals,
@@ -65,25 +65,25 @@ describe("AcpClientTerminals", () => {
           sessionId === "unknown"
             ? undefined
             : {
-                AIDE_ACP_MCP_AUTHORIZATION: sessionId === "session-a" ? "token-a" : "token-b",
-                AIDE_THREAD_ID: sessionId,
+                PLATY_ACP_MCP_AUTHORIZATION: sessionId === "session-a" ? "token-a" : "token-b",
+                PLATY_THREAD_ID: sessionId,
               },
       });
       yield* Effect.addFinalizer(() => terminals.disposeAll);
-      inheritedEnvironment.AIDE_TEST_INHERITED = "refreshed";
+      inheritedEnvironment.PLATY_TEST_INHERITED = "refreshed";
 
       for (const [sessionId, expected] of [
         [
           "session-a",
-          "token-a||session-a|refreshed|AIDE_LISTENER_OWNER=provider%2Fsession|AIDE_TEST_OVERRIDE=request",
+          "token-a||session-a|refreshed|PLATY_LISTENER_OWNER=provider%2Fsession|PLATY_TEST_OVERRIDE=request",
         ],
         [
           "session-b",
-          "token-b||session-b|refreshed|AIDE_LISTENER_OWNER=provider%2Fsession|AIDE_TEST_OVERRIDE=request",
+          "token-b||session-b|refreshed|PLATY_LISTENER_OWNER=provider%2Fsession|PLATY_TEST_OVERRIDE=request",
         ],
         [
           "unknown",
-          "|||refreshed|AIDE_LISTENER_OWNER=provider%2Fsession|AIDE_TEST_OVERRIDE=inherited",
+          "|||refreshed|PLATY_LISTENER_OWNER=provider%2Fsession|PLATY_TEST_OVERRIDE=inherited",
         ],
       ] as const) {
         const created = yield* terminals.create({
@@ -91,16 +91,16 @@ describe("AcpClientTerminals", () => {
           command: process.execPath,
           args: [
             "-e",
-            "const env = process.env; process.stdout.write([env.AIDE_ACP_MCP_AUTHORIZATION ?? '', env.aide_Acp_Mcp_Endpoint ?? '', env.AIDE_THREAD_ID ?? '', env.AIDE_TEST_INHERITED, ...Object.keys(env).filter((name) => ['AIDE_TEST_OVERRIDE', 'AIDE_LISTENER_OWNER'].includes(name.toUpperCase())).map((name) => name + '=' + env[name])].join('|'))",
+            "const env = process.env; process.stdout.write([env.PLATY_ACP_MCP_AUTHORIZATION ?? '', env.platy_Acp_Mcp_Endpoint ?? '', env.PLATY_THREAD_ID ?? '', env.PLATY_TEST_INHERITED, ...Object.keys(env).filter((name) => ['PLATY_TEST_OVERRIDE', 'PLATY_LISTENER_OWNER'].includes(name.toUpperCase())).map((name) => name + '=' + env[name])].join('|'))",
           ],
           ...(sessionId === "unknown"
             ? {}
             : {
                 env: [
-                  { name: "AideCode_Listener_Owner", value: "request-owner" },
-                  { name: "AIDE_TEST_OVERRIDE", value: "first" },
-                  { name: "aide_Test_Override", value: "second" },
-                  { name: "AIDE_TEST_OVERRIDE", value: "request" },
+                  { name: "PlatyCode_Listener_Owner", value: "request-owner" },
+                  { name: "PLATY_TEST_OVERRIDE", value: "first" },
+                  { name: "platy_Test_Override", value: "second" },
+                  { name: "PLATY_TEST_OVERRIDE", value: "request" },
                 ],
               }),
         });
@@ -111,12 +111,12 @@ describe("AcpClientTerminals", () => {
     }).pipe(
       Effect.provideService(HostProcess.Environment, {
         ...process.env,
-        AIDE_ACP_MCP_AUTHORIZATION: "launching-thread-token",
-        aide_Acp_Mcp_Endpoint: "launching-thread-endpoint",
-        AIDE_THREAD_ID: "launching-thread",
-        AIDE_LISTENER_OWNER: "launching-session",
-        AIDE_TEST_INHERITED: "kept",
-        AIDE_TEST_OVERRIDE: "inherited",
+        PLATY_ACP_MCP_AUTHORIZATION: "launching-thread-token",
+        platy_Acp_Mcp_Endpoint: "launching-thread-endpoint",
+        PLATY_THREAD_ID: "launching-thread",
+        PLATY_LISTENER_OWNER: "launching-session",
+        PLATY_TEST_INHERITED: "kept",
+        PLATY_TEST_OVERRIDE: "inherited",
       }),
       // Exercise Windows' case-insensitive variable names on every OS.
       Effect.provideService(HostProcess.Platform, "win32"),
@@ -130,12 +130,12 @@ describe("AcpClientTerminals", () => {
         defaultCwd: process.cwd(),
         providerSessionId: "provider/session",
         shellCommands: true,
-        environmentForSession: () => ({ AIDE_ACP_MCP_NODE: "mailbox-probe" }),
+        environmentForSession: () => ({ PLATY_ACP_MCP_NODE: "mailbox-probe" }),
       });
       yield* Effect.addFinalizer(() => terminals.disposeAll);
       const terminal = yield* terminals.create({
         sessionId: "devin",
-        command: 'printf "%s\\n" "$AIDE_ACP_MCP_NODE" | tr a-z A-Z',
+        command: 'printf "%s\\n" "$PLATY_ACP_MCP_NODE" | tr a-z A-Z',
       });
       const exit = yield* terminals.waitForExit({ sessionId: "devin", ...terminal });
       const output = yield* terminals.output({ sessionId: "devin", ...terminal });
@@ -381,14 +381,14 @@ describe("resolveEmbeddedTerminalContent", () => {
         toolCallId: "call-1",
         content: [
           { type: "content" as const, content: { type: "text" as const, text: "before" } },
-          { type: "terminal" as const, terminalId: "aide-term-1" },
-          { type: "terminal" as const, terminalId: "aide-term-unknown" },
+          { type: "terminal" as const, terminalId: "platy-term-1" },
+          { type: "terminal" as const, terminalId: "platy-term-unknown" },
         ],
       },
     };
 
     const resolved = resolveEmbeddedTerminalContent(notification, (sessionId, terminalId) =>
-      sessionId === "session" && terminalId === "aide-term-1"
+      sessionId === "session" && terminalId === "platy-term-1"
         ? { output: "compiled 3 files", truncated: false, exitStatus: undefined }
         : undefined,
     );
@@ -397,7 +397,7 @@ describe("resolveEmbeddedTerminalContent", () => {
       content: [
         { type: "content", content: { type: "text", text: "before" } },
         { type: "content", content: { type: "text", text: "compiled 3 files" } },
-        { type: "content", content: { type: "text", text: "[terminal aide-term-unknown]" } },
+        { type: "content", content: { type: "text", text: "[terminal platy-term-unknown]" } },
       ],
     });
   });

@@ -27,10 +27,10 @@ import {
   parsePermissionRequest,
   parseSessionUpdateEvent,
   withTrackedPermissionToolCall,
-} from "@aide/provider-acp/server/runtimeModel";
-import { acpToolCallDiffPatch } from "@aide/provider-acp/server/adapter";
-import { acpChangedPathsOfToolCall } from "@aide/provider-acp/server/clientPolicy";
-import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@aide/shared/toolOutput";
+} from "@platy/provider-acp/server/runtimeModel";
+import { acpToolCallDiffPatch } from "@platy/provider-acp/server/adapter";
+import { acpChangedPathsOfToolCall } from "@platy/provider-acp/server/clientPolicy";
+import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@platy/shared/toolOutput";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 
@@ -884,7 +884,7 @@ describe("Antigravity tool results", () => {
     );
   });
 
-  it("keeps bounded screenshot bytes from aide MCP tool results", () => {
+  it("keeps bounded screenshot bytes from platy MCP tool results", () => {
     const png =
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
     const tooLarge = "A".repeat(MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH + 4);
@@ -1023,7 +1023,7 @@ describe("Antigravity served reads", () => {
       },
     }).update;
 
-  it("credits a read aide served before the agent announced it", () => {
+  it("credits a read platy served before the agent announced it", () => {
     const reads = makeAntigravityReadRepair();
     reads.attempted("/repo/a.ts", true);
     const announced = reads.repair({
@@ -1045,7 +1045,7 @@ describe("Antigravity served reads", () => {
     });
   });
 
-  it("names aide's server aide when a shared agy renamed it, and leaves other servers alone", () => {
+  it("names platy's server platy when a shared agy renamed it, and leaves other servers alone", () => {
     const normalized = (
       title: string,
       rawInput: Record<string, unknown>,
@@ -1070,44 +1070,44 @@ describe("Antigravity served reads", () => {
         : undefined;
     };
     expect(
-      normalized("Run mcp_aide_304930ae_tool_call", {
+      normalized("Run mcp_platy_304930ae_tool_call", {
         name: "html_render",
         arguments: { html: "<p>Chart</p>" },
         toolSummary: "Render chart",
       }),
     ).toEqual({
-      title: "Run mcp_aide_tool_call",
+      title: "Run mcp_platy_tool_call",
       rawInput: { name: "html_render", arguments: { html: "<p>Chart</p>" } },
     });
     const proxied = {
-      ServerName: "aide_304930ae",
+      ServerName: "platy_304930ae",
       ToolName: "html_render",
       Arguments: { html: "<p>Chart</p>" },
     };
     expect(normalized("MCP Tool html_render", proxied)).toEqual({
       title: "MCP Tool html_render",
-      rawInput: { ...proxied, ServerName: "aide" },
+      rawInput: { ...proxied, ServerName: "platy" },
     });
     for (const [title, rawInput, configured] of [
-      ["Run mcp_aide_304930ae_html_render", { html: "<p>Chart</p>" }, ["aide_304930ae"]],
-      ["MCP Tool html_render", proxied, ["aide_304930ae"]],
-      ["Run mcp_aide-deadbeef_get_weather", { city: "Oslo" }, []],
-      ["Run mcp_aide_deadbeef_get_weather", { city: "Oslo" }, []],
-      ["MCP Tool get_weather", { ServerName: "aide_deadbeef", ToolName: "get_weather" }, []],
+      ["Run mcp_platy_304930ae_html_render", { html: "<p>Chart</p>" }, ["platy_304930ae"]],
+      ["MCP Tool html_render", proxied, ["platy_304930ae"]],
+      ["Run mcp_platy-deadbeef_get_weather", { city: "Oslo" }, []],
+      ["Run mcp_platy_deadbeef_get_weather", { city: "Oslo" }, []],
+      ["MCP Tool get_weather", { ServerName: "platy_deadbeef", ToolName: "get_weather" }, []],
     ] as const) {
       expect(normalized(title, rawInput, configured)).toEqual({ title, rawInput });
     }
   });
 
-  it("drops agy's toolSummary from aide MCP call arguments only", () => {
-    const aideCall = normalizeAntigravityToolCall(
+  it("drops agy's toolSummary from platy MCP call arguments only", () => {
+    const platyCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_aide_send",
-            title: "Run mcp_aide_send_to_user",
+            toolCallId: "call_platy_send",
+            title: "Run mcp_platy_send_to_user",
             kind: "other",
             status: "in_progress",
             rawInput: { message: "Hello", toolSummary: "Send greeting" },
@@ -1115,16 +1115,16 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(aideCall.data.rawInput).toEqual({ message: "Hello" });
+    expect(platyCall.data.rawInput).toEqual({ message: "Hello" });
 
-    const proxiedAideCall = normalizeAntigravityToolCall(
+    const proxiedPlatyCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_aide_proxy_send",
-            title: "Run mcp_aide_tool_call",
+            toolCallId: "call_platy_proxy_send",
+            title: "Run mcp_platy_tool_call",
             kind: "other",
             status: "in_progress",
             rawInput: {
@@ -1136,23 +1136,23 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(proxiedAideCall.data.rawInput).toEqual({
+    expect(proxiedPlatyCall.data.rawInput).toEqual({
       name: "send_to_user",
       arguments: { message: "Hello" },
     });
 
-    const callMcpProxiedAideCall = normalizeAntigravityToolCall(
+    const callMcpProxiedPlatyCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_aide_call_mcp_proxy_send",
+            toolCallId: "call_platy_call_mcp_proxy_send",
             title: "MCP Tool tool_call",
             kind: "execute",
             status: "in_progress",
             rawInput: {
-              ServerName: "aide",
+              ServerName: "platy",
               ToolName: "tool_call",
               Arguments: {
                 name: "send_to_user",
@@ -1164,8 +1164,8 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(callMcpProxiedAideCall.data.rawInput).toEqual({
-      ServerName: "aide",
+    expect(callMcpProxiedPlatyCall.data.rawInput).toEqual({
+      ServerName: "platy",
       ToolName: "tool_call",
       Arguments: {
         name: "send_to_user",

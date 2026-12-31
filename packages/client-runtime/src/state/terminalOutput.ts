@@ -5,7 +5,7 @@ import {
   terminalSequenceEnd,
   terminalSequenceStateAfter,
   type TerminalSessionSnapshot,
-} from "@aide/contracts/terminal";
+} from "@platy/contracts/terminal";
 
 export interface TerminalOutputChunk {
   readonly startOffset: number;
@@ -463,12 +463,6 @@ export function withoutTerminalQueries(output: TerminalOutputState): TerminalOut
     data: blanked.slice(offset, (offset += chunk.data.length)),
   }));
   return { ...output, chunks };
-}
-
-/** Everything a fresh emulator replays: retained output from outside any control sequence. */
-export function terminalOutputReplay(output: TerminalOutputState): string {
-  const text = output.chunks.map((chunk) => chunk.data).join("");
-  return text.slice(terminalSequenceEnd(output.sequenceState, text));
 }
 
 /** The output as plain text, for surfaces that do not interpret escape sequences. */

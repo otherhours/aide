@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SshDeviceHostConfig } from "@aide/contracts/device";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SshDeviceHostConfig } from "@platy/contracts/device";
 import { describe, expect, it } from "vite-plus/test";
 import {
   deviceHostRemoved,

@@ -1,14 +1,14 @@
-import type { ModelCapabilities, ProviderOptionDescriptor } from "@aide/contracts/model";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderInstanceConfig } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ModelCapabilities, ProviderOptionDescriptor } from "@platy/contracts/model";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ProviderInstanceConfig } from "@platy/contracts/providerInstance";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import {
   type CustomModelDefinition,
   createModelCapabilities,
   normalizeCustomModelSlug,
   readCustomModelEntries,
   toCustomModelSetting,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 export interface EditorChoice {
@@ -318,7 +318,7 @@ export const customModelPlaceholder = (driver: ProviderDriverKind | null): strin
 /** Antigravity's models come from its own account only. */
 export const supportsCustomModels = (driver: string | null): boolean => driver !== "antigravity";
 
-/** The options aide knows how to pass to a driver, labelled in the UI language. */
+/** The options platy knows how to pass to a driver, labelled in the UI language. */
 export const optionPresets = (
   driver: ProviderDriverKind | null,
   resolve: M,
@@ -337,8 +337,6 @@ export const optionSources = (models: ReadonlyArray<ServerProviderModel>) =>
   models.filter(
     (model) => !model.isCustom && (model.capabilities?.optionDescriptors?.length ?? 0) > 0,
   );
-
-const EMPTY_CUSTOM_MODEL: CustomModelDraft = { slug: "", name: "", descriptors: [] };
 
 export const withOption = (
   draft: CustomModelDraft,
@@ -470,45 +468,6 @@ const savedForm = (model: CustomModelDefinition) =>
 export type CustomModelMode =
   | { readonly kind: "add" }
   | { readonly kind: "edit"; readonly entry: CustomModelDefinition };
-
-export const customModelDraft = (mode: CustomModelMode): CustomModelDraft =>
-  mode.kind === "add" ? EMPTY_CUSTOM_MODEL : draftFromDefinition(mode.entry);
-
-/** Whether closing the form would lose something, incomplete options included. */
-function customModelDraftChanged(mode: CustomModelMode, draft: CustomModelDraft): boolean {
-  const content = ({ slug, name, descriptors }: CustomModelDraft) =>
-    JSON.stringify([
-      slug,
-      name,
-      descriptors.map(({ key: _key, choices, ...descriptor }) => [
-        descriptor,
-        choices.map(({ key: _choiceKey, ...choice }) => choice),
-      ]),
-    ]);
-  return content(draft) !== content(customModelDraft(mode));
-}
-
-/** What to ask before the form closes, or null when closing it loses nothing. */
-export const customModelCloseQuestion = (
-  mode: CustomModelMode,
-  draft: CustomModelDraft,
-  saving: boolean,
-) =>
-  saving
-    ? {
-        title: msg("Close while it's being saved?"),
-        message: msg("Closing doesn't stop it. You'll see a message if it fails."),
-        stay: msg("Keep open"),
-        leave: msg("Close"),
-      }
-    : customModelDraftChanged(mode, draft)
-      ? {
-          title: msg("Discard changes?"),
-          message: msg("Your unsaved changes will be lost."),
-          stay: msg("Keep editing"),
-          leave: msg("Discard changes"),
-        }
-      : null;
 
 export type SettledCustomModel =
   | { readonly kind: "problem"; readonly field: "slug" | "options" | "form"; readonly text: string }

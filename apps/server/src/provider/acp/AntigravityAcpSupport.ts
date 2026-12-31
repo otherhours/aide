@@ -1,14 +1,14 @@
 import {
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@aide/contracts/chatAttachment";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderSendTurnInput } from "@aide/contracts/provider";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ServerProviderModel } from "@aide/contracts/server";
-import type { AntigravityAuthMethod } from "@aide/contracts/settings";
-import { directoryCandidateNames } from "@aide/shared/directoryEntries";
+} from "@platy/contracts/chatAttachment";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ProviderSendTurnInput } from "@platy/contracts/provider";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import type { ServerProviderModel } from "@platy/contracts/server";
+import type { AntigravityAuthMethod } from "@platy/contracts/settings";
+import { directoryCandidateNames } from "@platy/shared/directoryEntries";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -32,23 +32,23 @@ import {
   makeAntigravityStderrHandler,
   makeAntigravityStdoutTransform,
 } from "../antigravityAuthSupport.ts";
-import * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-export { spawnAcpAgent } from "@aide/provider-acp/server/AcpSessionRuntime";
+import * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+export { spawnAcpAgent } from "@platy/provider-acp/server/AcpSessionRuntime";
 import {
   acpPermissionDisposition,
   unknownRecord,
   type AcpRuntimePolicy,
-} from "@aide/provider-acp/server/clientPolicy";
-import { collectSessionConfigOptionValues } from "@aide/provider-acp/server/runtimeModel";
-import { imageMimeTypeFromBytes } from "@aide/shared/image";
-import { getProviderOptionCurrentValue } from "@aide/shared/model";
-import { AIDE_MCP_TOOL_NAMES } from "@aide/shared/aideMcpToolPresentation";
+} from "@platy/provider-acp/server/clientPolicy";
+import { collectSessionConfigOptionValues } from "@platy/provider-acp/server/runtimeModel";
+import { imageMimeTypeFromBytes } from "@platy/shared/image";
+import { getProviderOptionCurrentValue } from "@platy/shared/model";
+import { PLATY_MCP_TOOL_NAMES } from "@platy/shared/platyMcpToolPresentation";
 import packageJson from "../../../package.json" with { type: "json" };
 import { TOOL_CALL, TOOL_SEARCH } from "../../mcp/McpToolExposure.ts";
 import { ANTIGRAVITY_PLUGIN_MANIFEST_PATHS } from "../Drivers/AntigravitySkills.ts";
 import {
   antigravityModelOptions,
-  antigravityServesAideCode,
+  antigravityServesPlatyCode,
   antigravitySessionMode,
   antigravityThinkingConfig,
   compareAntigravityVersions,
@@ -58,7 +58,7 @@ import {
 } from "./AntigravityConfig.ts";
 export {
   antigravityModelOptions,
-  antigravityServesAideCode,
+  antigravityServesPlatyCode,
   antigravitySessionMode,
   antigravityThinkingConfig,
   legacyAntigravityFamily,
@@ -66,7 +66,7 @@ export {
 };
 import {
   normalizeAntigravitySessionUpdate,
-  withAntigravityAideMcpServerName,
+  withAntigravityPlatyMcpServerName,
 } from "./AntigravityProtocol.ts";
 
 export interface AntigravityAcpRuntimeInput extends Omit<
@@ -84,7 +84,7 @@ export interface AntigravityAcpRuntimeInput extends Omit<
 > {
   readonly childProcessSpawner: ChildProcessSpawner.ChildProcessSpawner["Service"];
   readonly onAuthorizationUrl?: (url: string) => Effect.Effect<void, EffectAcpErrors.AcpError>;
-  /** Serve `fs/read_text_file` from aide instead of the agent's native reader. */
+  /** Serve `fs/read_text_file` from platy instead of the agent's native reader. */
   readonly clientFileReads?: boolean;
   readonly clientCapabilities?: AcpSessionRuntime.AcpSessionRuntimeOptions["clientCapabilities"];
   /** Conversational sessions only; helpers and probes leave the system prompt untouched. */
@@ -159,7 +159,7 @@ export const makeAntigravityAcpRuntime = Effect.fn("makeAntigravityAcpRuntime")(
 > {
   const profileMcpNames = new Set(input.profileMcpNames);
   const threadEnvironment =
-    input.threadId === undefined ? [] : [{ name: "AIDE_THREAD_ID", value: input.threadId }];
+    input.threadId === undefined ? [] : [{ name: "PLATY_THREAD_ID", value: input.threadId }];
   const withSessionMcp = <Options extends AcpSessionRuntime.AcpSessionActivationOptions>(
     options: Options,
   ): Options => {
@@ -182,7 +182,7 @@ export const makeAntigravityAcpRuntime = Effect.fn("makeAntigravityAcpRuntime")(
         : { httpMcpServers: filter(options.httpMcpServers) }),
     };
   };
-  // A shared agy renames aide's server to a name one of the session's own servers may already
+  // A shared agy renames platy's server to a name one of the session's own servers may already
   // have, so each renamed name is looked up once among the servers the session was opened with.
   let opened: AcpSessionRuntime.AcpSessionActivationOptions | undefined;
   let renamed: { readonly name: string; readonly configured: boolean } | undefined;
@@ -224,7 +224,7 @@ export const makeAntigravityAcpRuntime = Effect.fn("makeAntigravityAcpRuntime")(
       cancelBehavior: "wait-for-prompt",
       // agy 1.5.22 advertises no mcpCapabilities but accepts the user's HTTP MCP servers.
       acceptsUnadvertisedHttpMcp: true,
-      clientInfo: { name: "aide", title: "aide", version: packageJson.version },
+      clientInfo: { name: "platy", title: "platy", version: packageJson.version },
       sessionMeta: (initializeResult) =>
         antigravitySessionMeta(
           initializeResult,
@@ -262,7 +262,7 @@ export const makeAntigravityAcpRuntime = Effect.fn("makeAntigravityAcpRuntime")(
     // The permission check and the approval card read the request, which no update transform sees.
     handleRequestPermission: (handler) =>
       runtime.handleRequestPermission((request, requestContext) => {
-        const toolCall = withAntigravityAideMcpServerName(request.toolCall, isConfiguredMcpServer);
+        const toolCall = withAntigravityPlatyMcpServerName(request.toolCall, isConfiguredMcpServer);
         return handler(
           toolCall === request.toolCall ? request : { ...request, toolCall },
           requestContext,
@@ -291,35 +291,35 @@ export function antigravityPermissionMode(runtimeMode: RuntimeMode): string {
 
 /**
  * The agy CLI rejects `yolo` and `auto_edit`, and sessions without native Auto reject `auto`.
- * Those stay in `default`, where it asks before acting and aide answers from the live runtime
+ * Those stay in `default`, where it asks before acting and platy answers from the live runtime
  * policy, so permission changes apply on the next turn without a restart.
  */
-// Only calls that name aide's server: before agy 1.5.8 "Running <tool>" names no server, so another
+// Only calls that name platy's server: before agy 1.5.8 "Running <tool>" names no server, so another
 // MCP server's tool of the same name would pass.
-const ANTIGRAVITY_AIDE_MCP_TITLE = /^Run mcp_aide_(?<tool>[A-Za-z0-9_]+)\??$/;
+const ANTIGRAVITY_PLATY_MCP_TITLE = /^Run mcp_platy_(?<tool>[A-Za-z0-9_]+)\??$/;
 
 // call_mcp_tool is the one call whose rawInput names a server and tool; in every other call
 // rawInput is the tool's own arguments.
 const ANTIGRAVITY_PROXIED_MCP_TITLE = /^MCP Tool (?<tool>[A-Za-z0-9_]+)\??$/;
 
-// tool_call runs only aide's own tools and answers any other name with an error.
-const isAideMcpTool = (tool: string) =>
-  AIDE_MCP_TOOL_NAMES.has(tool) || tool === TOOL_CALL || tool === TOOL_SEARCH;
+// tool_call runs only platy's own tools and answers any other name with an error.
+const isPlatyMcpTool = (tool: string) =>
+  PLATY_MCP_TOOL_NAMES.has(tool) || tool === TOOL_CALL || tool === TOOL_SEARCH;
 
-function isAntigravityAideMcpRequest(request: EffectAcpSchema.RequestPermissionRequest): boolean {
+function isAntigravityPlatyMcpRequest(request: EffectAcpSchema.RequestPermissionRequest): boolean {
   const title = request.toolCall.title?.trim() ?? "";
   const rawInput = unknownRecord(request.toolCall.rawInput);
   const proxiedTool = ANTIGRAVITY_PROXIED_MCP_TITLE.exec(title)?.groups?.tool;
   if (proxiedTool !== undefined) {
     return (
-      rawInput?.ServerName === "aide" &&
+      rawInput?.ServerName === "platy" &&
       rawInput.ToolName === proxiedTool &&
-      isAideMcpTool(proxiedTool)
+      isPlatyMcpTool(proxiedTool)
     );
   }
   if (typeof rawInput?.CommandLine === "string") return false;
-  const tool = ANTIGRAVITY_AIDE_MCP_TITLE.exec(title)?.groups?.tool;
-  return tool !== undefined && isAideMcpTool(tool);
+  const tool = ANTIGRAVITY_PLATY_MCP_TITLE.exec(title)?.groups?.tool;
+  return tool !== undefined && isPlatyMcpTool(tool);
 }
 
 export function antigravityPermissionDisposition(
@@ -328,11 +328,11 @@ export function antigravityPermissionDisposition(
 ) {
   const disposition = acpPermissionDisposition(policy, request);
   if (disposition === "deny") return "deny";
-  // aide authorizes its own MCP server, so Auto and Auto-accept edits run it unasked, as Claude does.
+  // platy authorizes its own MCP server, so Auto and Auto-accept edits run it unasked, as Claude does.
   if (
     (policy.runtimeMode === "auto" || policy.runtimeMode === "auto-accept-edits") &&
     (policy.approvalPolicy === undefined || policy.approvalPolicy === "never") &&
-    isAntigravityAideMcpRequest(request)
+    isAntigravityPlatyMcpRequest(request)
   ) {
     return "allow";
   }

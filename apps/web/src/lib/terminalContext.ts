@@ -1,10 +1,10 @@
-import { draftPromptPreview } from "@aide/client-runtime/composer-editor/inline-context-references";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import { draftPromptPreview } from "@platy/client-runtime/composer-editor/inline-context-references";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
 import { msg } from "gt-react";
 import {
   formatComposerContextReference,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextReferences";
 import type { MessageResolver } from "~/i18n/messages";
 
 export interface TerminalContextSelection {

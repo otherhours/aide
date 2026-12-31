@@ -2,13 +2,13 @@ import {
   AuthProvidersManageScope,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import {
   isManagedDriverAllowed,
   isManagedSettingPath,
   type ManagedPolicySummary,
-} from "@aide/contracts/managedPolicy";
+} from "@platy/contracts/managedPolicy";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
@@ -16,9 +16,9 @@ import {
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   type ProviderInstanceMutation,
-} from "@aide/contracts/providerInstance";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ServerConfig, ServerProvider } from "@aide/contracts/server";
+} from "@platy/contracts/providerInstance";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ServerConfig, ServerProvider } from "@platy/contracts/server";
 import {
   DEFAULT_SERVER_SETTINGS,
   disallowedProviderMessage,
@@ -29,8 +29,8 @@ import {
   type ProjectSettingsOverrides,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@aide/contracts/settings";
-import type { ProviderSignInKey } from "@aide/provider-core/client";
+} from "@platy/contracts/settings";
+import type { ProviderSignInKey } from "@platy/provider-core/client";
 import { mSource, msg, type M } from "gt-i18n";
 
 import {
@@ -389,19 +389,6 @@ export function readCodexSetupMode(config: unknown): "managed" | "existing" {
   return readProviderConfigText(config, "setupMode") === "managed" ? "managed" : "existing";
 }
 
-export const withCodexSetupMode = (
-  instance: ProviderInstanceConfig,
-  setupMode: "managed" | "existing",
-): ProviderInstanceConfig => ({
-  ...instance,
-  enabled: true,
-  config: {
-    ...(instance.config !== null && typeof instance.config === "object" ? instance.config : {}),
-    enabled: true,
-    setupMode,
-  },
-});
-
 /** Older settings can also keep `enabled: false` inside `config`, which would still turn it off. */
 export function withProviderEnabled(
   instance: ProviderInstanceConfig,
@@ -556,9 +543,7 @@ export function settleProviderInstanceSave(
   return providerInstanceFieldsDropped(sent.instance, instance)
     ? {
         saved: false,
-        error: resolve(
-          msg("This environment does not support this setting. Update aide on it."),
-        ),
+        error: resolve(msg("This environment does not support this setting. Update platy on it.")),
       }
     : { saved: true, instance };
 }
@@ -695,7 +680,7 @@ export function describeProviderInstance(
             msg`The selected project has no checkout on ${{ environment: config.environment.label }}.`,
           )
         : enablement.projectDenial === "unsupported"
-          ? resolve(msg("This environment does not support this setting. Update aide on it."))
+          ? resolve(msg("This environment does not support this setting. Update platy on it."))
           : enablement.mixed
             ? resolve(msg("On in some of this project's checkouts, off in others."))
             : enablement.overridden
@@ -711,7 +696,7 @@ export function describeProviderInstance(
       isManagedSettingPath(managedPolicy, `providerInstances.${instanceId}`)
         ? resolve(msg`Managed by ${{ organization: managedPolicy.organization }}.`)
         : undefined,
-    /** A managed Codex runtime takes its path and home from aide, so it has no fields. */
+    /** A managed Codex runtime takes its path and home from platy, so it has no fields. */
     configFields:
       definition === undefined ||
       (driver === "codex" && readCodexSetupMode(instance.config) === "managed")

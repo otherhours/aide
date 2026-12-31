@@ -1,7 +1,7 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { DevicePlatform } from "@aide/contracts/device";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey, scopeThreadRef } from "@platy/client-runtime/environment";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { DevicePlatform } from "@platy/contracts/device";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { create } from "zustand";
 
 export interface PreviewMiniPlayerPosition {

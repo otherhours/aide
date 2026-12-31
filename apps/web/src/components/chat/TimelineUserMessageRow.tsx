@@ -1,8 +1,8 @@
-import type { ProviderMentionSkill } from "@aide/client-runtime/providerSkills";
+import type { ProviderMentionSkill } from "@platy/client-runtime/providerSkills";
 import { copySnapshot as copySnapshotToClipboard } from "./copySnapshot";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
-import { filePreviewKind } from "@aide/shared/filePreview";
-import { voiceMessageDuration } from "@aide/shared/speech";
+import { filePreviewKind } from "@platy/shared/filePreview";
+import { voiceMessageDuration } from "@platy/shared/speech";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { part, plural, T, useGT, useMessages, Var } from "gt-react";
 import { findRevealRef } from "./markdownFindContext";
@@ -11,16 +11,16 @@ import {
   type MessageId,
   type ScheduledTaskId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import type { OrchestrationV2LinkedSender } from "@aide/contracts/orchestrationV2";
-import { isThreadMoveMessage } from "@aide/contracts/orchestratorMcp";
-import { messageSenderReference, threadReferenceRef } from "@aide/client-runtime/thread-origin";
+} from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@platy/contracts/environment";
+import type { OrchestrationV2LinkedSender } from "@platy/contracts/orchestrationV2";
+import { isThreadMoveMessage } from "@platy/contracts/orchestratorMcp";
+import { messageSenderReference, threadReferenceRef } from "@platy/client-runtime/thread-origin";
 import {
   resolveUserMessageDelivery,
   resolveUserMessagePresentation,
   splitUserMessageFileQuotes,
-} from "@aide/client-runtime/user-message";
+} from "@platy/client-runtime/user-message";
 import { Link } from "@tanstack/react-router";
 import { SideThreadsOpenContext } from "../../hooks/useSideThreadTrigger";
 import { useThreadTitle } from "../../state/threadTitles";
@@ -28,8 +28,8 @@ import { useEnvironmentLabel, useEnvironmentMachine } from "../../state/environm
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
-import { replaceComposerContextReferences } from "@aide/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@aide/shared/composerInlineTokens";
+import { replaceComposerContextReferences } from "@platy/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@platy/shared/composerInlineTokens";
 import { memo, use, useState, type ReactNode } from "react";
 import {
   createMessageAttachmentPreviewProjector,
@@ -83,13 +83,13 @@ import {
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
-} from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextReferences";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@aide/shared/composerContextClipboard";
-import { chatMarkdownClipboardPayload } from "@aide/shared/markdownClipboard";
+} from "@platy/shared/composerContextClipboard";
+import { chatMarkdownClipboardPayload } from "@platy/shared/markdownClipboard";
 import type { ChatMarkdownContextReference } from "../ChatMarkdown";
 import { cn } from "~/lib/utils";
 import { markdownProseDirection, textDirection } from "~/textDirection";
@@ -104,8 +104,8 @@ import {
   OwnerMessageAuthorContext,
   TimelineRowTimestamp,
 } from "./TimelineRowParts";
-import { loneVideoFrame } from "@aide/client-runtime/lone-video-frame";
-import { linkPastedSecretReferences } from "@aide/client-runtime/secret-request";
+import { loneVideoFrame } from "@platy/client-runtime/lone-video-frame";
+import { linkPastedSecretReferences } from "@platy/client-runtime/secret-request";
 import { SavedSecretChip } from "./SavedSecretChip";
 import { UserMessageContextReferenceChip } from "./UserMessageContextChips";
 import {
@@ -748,7 +748,7 @@ function UserTimelineRow({
   const userMessage = resolveUserMessagePresentation(row.message);
   const ownerAuthor =
     use(OwnerMessageAuthorContext) ?? gt({ context: "author of the user's own message" })`You`;
-  const author = userMessage.attribution === "aide" ? "aide" : ownerAuthor;
+  const author = userMessage.attribution === "platy" ? "platy" : ownerAuthor;
   // Messages from other agents fold to one line so the user's own messages stay easy to find.
   const folded = userMessage.attribution === "agent";
   const [expanded, setExpanded] = useState(false);
@@ -1193,12 +1193,9 @@ function UserTimelineRow({
       className="group @container flex flex-col items-end gap-1"
       data-user-message-attribution={folded ? "agent" : undefined}
     >
-      {userMessage.attribution === "aide" ? (
-        <p
-          className="me-1 text-2xs text-muted-foreground/70"
-          data-user-message-attribution="aide"
-        >
-          <T>Sent by aide</T>
+      {userMessage.attribution === "platy" ? (
+        <p className="me-1 text-2xs text-muted-foreground/70" data-user-message-attribution="platy">
+          <T>Sent by platy</T>
         </p>
       ) : null}
       {/* The row's heading already names the guest for screen readers. */}

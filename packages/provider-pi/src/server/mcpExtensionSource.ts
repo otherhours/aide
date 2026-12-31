@@ -1,31 +1,31 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Unbundled Node loads the extension as text in dev and tests.
 import * as NodeFS from "node:fs";
 import {
-  AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS,
-  AIDE_CODE_ORCHESTRATION_INSTRUCTIONS,
-  aideCodeOrchestrationSections,
-} from "@aide/provider-core/server/orchestrationInstructions";
-import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@aide/provider-core/server/runtimeInstructions";
-import { SKILL_TRAILING_PUNCTUATION } from "@aide/shared/composerInlineTokens";
-import { SCRIPT_PUNCTUATION } from "@aide/shared/markdownLinks";
+  PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS,
+  PLATY_CODE_ORCHESTRATION_INSTRUCTIONS,
+  platyCodeOrchestrationSections,
+} from "@platy/provider-core/server/orchestrationInstructions";
+import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@platy/provider-core/server/runtimeInstructions";
+import { SKILL_TRAILING_PUNCTUATION } from "@platy/shared/composerInlineTokens";
+import { SCRIPT_PUNCTUATION } from "@platy/shared/markdownLinks";
 
-export const PI_AIDE_MCP_EXTENSION_FILENAME = "pi-aide-mcp-extension.ts";
+export const PI_PLATY_MCP_EXTENSION_FILENAME = "pi-platy-mcp-extension.ts";
 
-export const AIDE_MCP_BROWSER_TOOLS_ENV = "AIDE_MCP_BROWSER_TOOLS";
+export const PLATY_MCP_BROWSER_TOOLS_ENV = "PLATY_MCP_BROWSER_TOOLS";
 
-export const AIDE_MCP_URL_ENV = "AIDE_MCP_URL";
-export const AIDE_MCP_BEARER_ENV = "AIDE_MCP_BEARER_TOKEN";
-export const AIDE_PI_RUNTIME_MODE_ENV = "AIDE_PI_RUNTIME_MODE";
-export const AIDE_PI_MCP_EXTENSION_PATH_ENV = "AIDE_PI_MCP_EXTENSION_PATH";
-export const PI_AIDE_SERVICE_TIER_COMMAND = "aide-service-tier";
+export const PLATY_MCP_URL_ENV = "PLATY_MCP_URL";
+export const PLATY_MCP_BEARER_ENV = "PLATY_MCP_BEARER_TOKEN";
+export const PLATY_PI_RUNTIME_MODE_ENV = "PLATY_PI_RUNTIME_MODE";
+export const PLATY_PI_MCP_EXTENSION_PATH_ENV = "PLATY_PI_MCP_EXTENSION_PATH";
+export const PI_PLATY_SERVICE_TIER_COMMAND = "platy-service-tier";
 // Tells the extension how much of the next prompt is handed-off history: "<history length> <prompt length>".
-export const PI_AIDE_INLINE_CONTEXT_COMMAND = "aide-inline-context";
-export const PI_AIDE_PREPARED_COMPACTION_COMMAND = "aide-prepared-compaction";
+export const PI_PLATY_INLINE_CONTEXT_COMMAND = "platy-inline-context";
+export const PI_PLATY_PREPARED_COMPACTION_COMMAND = "platy-prepared-compaction";
 // Pi reports no compaction settings over RPC, so the extension reports its model's compaction
 // point as this status whenever a turn starts or the model changes.
-export const PI_AIDE_COMPACTION_POINT_STATUS = "aide-compaction-point";
-// Turns that status on; aide sends it before each turn while background compaction is on.
-export const PI_AIDE_COMPACTION_POINT_COMMAND = "aide-compaction-point";
+export const PI_PLATY_COMPACTION_POINT_STATUS = "platy-compaction-point";
+// Turns that status on; platy sends it before each turn while background compaction is on.
+export const PI_PLATY_COMPACTION_POINT_COMMAND = "platy-compaction-point";
 // Pi's built-in compaction.reserveTokens.
 const PI_DEFAULT_COMPACTION_RESERVE_TOKENS = 16_384;
 // Anthropic models with fast mode (the \`speed\` field, no beta header); Pi's catalog lists no tiers for them.
@@ -40,16 +40,16 @@ export const PI_FILE_CHANGE_TOOLS = ["edit", "write"] as const;
 
 // Pi serializes the first 2,000 characters of a tool result. Keep that prefix intact
 // and show a bounded continuation only to the summarizer on the copy.
-export const AIDE_PI_CACHE_SESSION_ID_ENV = "AIDE_PI_CACHE_SESSION_ID";
+export const PLATY_PI_CACHE_SESSION_ID_ENV = "PLATY_PI_CACHE_SESSION_ID";
 
 /**
  * Loaded into a prompt-suggestion copy of a session: nothing the prediction asks for may run,
  * and requests carry the live session's id, which providers like OpenAI key their cache on.
  */
-export const PI_AIDE_SUGGESTION_GUARD_EXTENSION_SOURCE = `\
-const LIVE_SESSION_ID = process.env[${JSON.stringify("AIDE_PI_CACHE_SESSION_ID")}];
+export const PI_PLATY_SUGGESTION_GUARD_EXTENSION_SOURCE = `\
+const LIVE_SESSION_ID = process.env[${JSON.stringify("PLATY_PI_CACHE_SESSION_ID")}];
 
-export default function aideSuggestionGuard(pi) {
+export default function platySuggestionGuard(pi) {
   pi.on("tool_call", () => ({
     block: true,
     reason: "Tools are unavailable while predicting the next prompt.",
@@ -69,7 +69,7 @@ export default function aideSuggestionGuard(pi) {
 }
 `;
 
-export const PI_AIDE_COMPACTION_EXTENSION_SOURCE = `\
+export const PI_PLATY_COMPACTION_EXTENSION_SOURCE = `\
 import * as Pi from "@earendil-works/pi-coding-agent";
 
 function preserveToolOutput(preparation) {
@@ -86,7 +86,7 @@ function preserveToolOutput(preparation) {
   preparation.turnPrefixMessages = preparation.turnPrefixMessages.flatMap(withTail);
 }
 
-export default function aideCompaction(pi: Pi.ExtensionAPI) {
+export default function platyCompaction(pi: Pi.ExtensionAPI) {
   pi.on("session_before_compact", ({ preparation }) => {
     const { messagesToSummarize, turnPrefixMessages, settings, tokensBefore } = preparation;
     const messages = [...messagesToSummarize, ...turnPrefixMessages];
@@ -102,20 +102,20 @@ export default function aideCompaction(pi: Pi.ExtensionAPI) {
 `;
 
 export const piMcpConfig = {
-  URL_ENV: AIDE_MCP_URL_ENV,
-  TOKEN_ENV: AIDE_MCP_BEARER_ENV,
-  RUNTIME_MODE_ENV: AIDE_PI_RUNTIME_MODE_ENV,
-  EXTENSION_PATH_ENV: AIDE_PI_MCP_EXTENSION_PATH_ENV,
-  BROWSER_TOOLS_ENV: AIDE_MCP_BROWSER_TOOLS_ENV,
-  BROWSER_INSTRUCTIONS: AIDE_CODE_BROWSER_TOOL_INSTRUCTIONS.trim(),
-  ORCHESTRATION_INSTRUCTIONS: AIDE_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),
-  DELEGATE_ONLY_INSTRUCTIONS: aideCodeOrchestrationSections(false).join("\n\n"),
+  URL_ENV: PLATY_MCP_URL_ENV,
+  TOKEN_ENV: PLATY_MCP_BEARER_ENV,
+  RUNTIME_MODE_ENV: PLATY_PI_RUNTIME_MODE_ENV,
+  EXTENSION_PATH_ENV: PLATY_PI_MCP_EXTENSION_PATH_ENV,
+  BROWSER_TOOLS_ENV: PLATY_MCP_BROWSER_TOOLS_ENV,
+  BROWSER_INSTRUCTIONS: PLATY_CODE_BROWSER_TOOL_INSTRUCTIONS.trim(),
+  ORCHESTRATION_INSTRUCTIONS: PLATY_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),
+  DELEGATE_ONLY_INSTRUCTIONS: platyCodeOrchestrationSections(false).join("\n\n"),
   PULL_REQUEST_LINKING_INSTRUCTIONS,
-  SERVICE_TIER_COMMAND: PI_AIDE_SERVICE_TIER_COMMAND,
-  INLINE_CONTEXT_COMMAND: PI_AIDE_INLINE_CONTEXT_COMMAND,
-  PREPARED_COMPACTION_COMMAND: PI_AIDE_PREPARED_COMPACTION_COMMAND,
-  COMPACTION_POINT_STATUS: PI_AIDE_COMPACTION_POINT_STATUS,
-  COMPACTION_POINT_COMMAND: PI_AIDE_COMPACTION_POINT_COMMAND,
+  SERVICE_TIER_COMMAND: PI_PLATY_SERVICE_TIER_COMMAND,
+  INLINE_CONTEXT_COMMAND: PI_PLATY_INLINE_CONTEXT_COMMAND,
+  PREPARED_COMPACTION_COMMAND: PI_PLATY_PREPARED_COMPACTION_COMMAND,
+  COMPACTION_POINT_STATUS: PI_PLATY_COMPACTION_POINT_STATUS,
+  COMPACTION_POINT_COMMAND: PI_PLATY_COMPACTION_POINT_COMMAND,
   DEFAULT_COMPACTION_RESERVE_TOKENS: PI_DEFAULT_COMPACTION_RESERVE_TOKENS,
   ANTHROPIC_FAST_MODE_MODELS: PI_ANTHROPIC_FAST_MODE_MODELS,
   SKILL_MENTION_PATTERN: String.raw`(?<=(?:^|\s|${SCRIPT_PUNCTUATION.source})[*~]*)\p{Sc}((?:(?!${SCRIPT_PUNCTUATION.source})\S)+)`,
@@ -123,15 +123,15 @@ export const piMcpConfig = {
   FILE_CHANGE_TOOLS: PI_FILE_CHANGE_TOOLS,
 };
 
-declare const __AIDE_PI_MCP_EXTENSION__: string;
+declare const __PLATY_PI_MCP_EXTENSION__: string;
 
 const extension =
-  typeof __AIDE_PI_MCP_EXTENSION__ === "string"
-    ? __AIDE_PI_MCP_EXTENSION__
+  typeof __PLATY_PI_MCP_EXTENSION__ === "string"
+    ? __PLATY_PI_MCP_EXTENSION__
     : NodeFS.readFileSync(new URL("./mcpExtension.ts", import.meta.url), "utf8");
 
 // Pi loads this file from its cache and resolves its own dependencies.
-export const PI_AIDE_MCP_EXTENSION_SOURCE = extension.replace(
+export const PI_PLATY_MCP_EXTENSION_SOURCE = extension.replace(
   'import { piMcpConfig } from "./mcpExtensionSource.ts";',
   () => `const piMcpConfig = ${JSON.stringify(piMcpConfig)};`,
 );

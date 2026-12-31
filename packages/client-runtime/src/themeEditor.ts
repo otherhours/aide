@@ -5,7 +5,7 @@ import {
   isThemeColor,
   themeColorToHex,
   updateThemeColorFamily,
-} from "@aide/shared/themeColors";
+} from "@platy/shared/themeColors";
 import {
   getThemeModes,
   isReservedThemeId,
@@ -14,20 +14,20 @@ import {
   THEME_FILE_VERSION,
   themeIdFromName,
   withInstalledThemeId,
-} from "@aide/shared/themeFile";
+} from "@platy/shared/themeFile";
 import {
   getThemeColorsForAppearance,
   type ThemeAppearance,
   type ThemeColorRole,
   type ThemeColors,
   type ThemeDefinition,
-} from "@aide/shared/themePalettes";
+} from "@platy/shared/themePalettes";
 import {
   humanizeThemeName,
   numberedThemeName,
   parseThemeImport,
   truncateThemeName,
-} from "@aide/shared/vscodeThemeImport";
+} from "@platy/shared/vscodeThemeImport";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 import { translatableError } from "./errors/translatable.ts";
@@ -308,7 +308,7 @@ function mobileTheme(theme: ThemeDefinition): ThemeDefinition {
   };
 }
 
-/** Reads a aide or VS Code theme file. `replaces` is set when that theme is already installed. */
+/** Reads a platy or VS Code theme file. `replaces` is set when that theme is already installed. */
 export function readMobileThemeImport(
   source: string,
   installed: ReadonlyArray<ThemeDefinition>,
@@ -319,16 +319,6 @@ export function readMobileThemeImport(
   }
   const theme = mobileTheme(withInstalledThemeId(parseThemeImport(source, resolve), installed));
   return { theme, replaces: installed.some((existing) => existing.id === theme.id) };
-}
-
-/** `themes` with `theme` in place of the one that has its id, or at the end. */
-export function withMobileTheme(
-  themes: ReadonlyArray<ThemeDefinition>,
-  theme: ThemeDefinition,
-): ReadonlyArray<ThemeDefinition> {
-  return themes.some((existing) => existing.id === theme.id)
-    ? themes.map((existing) => (existing.id === theme.id ? theme : existing))
-    : [...themes, theme];
 }
 
 /** Mobile paints no search match colors. */

@@ -1,5 +1,5 @@
-import { CommandId, ProjectId } from "@aide/contracts/baseSchemas";
-import { OrchestrationV2ThreadLaunchError } from "@aide/contracts/orchestrationV2";
+import { CommandId, ProjectId } from "@platy/contracts/baseSchemas";
+import { OrchestrationV2ThreadLaunchError } from "@platy/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 

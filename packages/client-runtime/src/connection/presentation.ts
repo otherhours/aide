@@ -1,5 +1,5 @@
-import type { ServerConfig } from "@aide/contracts/server";
-import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
+import type { ServerConfig } from "@platy/contracts/server";
+import { isLocalLoopbackHost } from "@platy/shared/hostClassification";
 import * as Option from "effect/Option";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
@@ -148,35 +148,6 @@ export function connectionStatusTitle(
     return resolve(msg("Failed to connect. Reconnecting..."));
   }
   return connectionStatusText({ ...connection, error: null }, resolve);
-}
-
-/** An environment's status in a list: one short line. Its own page says what went wrong. */
-export function connectionListStatus(
-  connection: Pick<EnvironmentConnectionPresentation, "phase"> & {
-    readonly error: string | null;
-    readonly awaitingApproval?: boolean | undefined;
-  },
-  enabled: boolean,
-  resolve: M = mSource,
-): string {
-  if (!enabled && connection.phase !== "unsupported") {
-    return resolve(msg({ context: "environment is switched off" })`Off`);
-  }
-  if (connection.error !== null && connection.awaitingApproval !== true) {
-    if (connection.phase === "connecting" || connection.phase === "reconnecting") {
-      return resolve(msg("Can't connect · trying again"));
-    }
-    if (connection.phase === "error") return resolve(msg("Can't connect"));
-  }
-  return connectionStatusTitle(
-    {
-      phase: connection.phase,
-      error: null,
-      traceId: null,
-      ...(connection.awaitingApproval === true ? { awaitingApproval: true } : {}),
-    },
-    resolve,
-  );
 }
 
 /**

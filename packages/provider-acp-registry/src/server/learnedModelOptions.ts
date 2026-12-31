@@ -1,8 +1,8 @@
-import { ProviderOptionDescriptor } from "@aide/contracts/model";
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@aide/contracts/server";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { createModelCapabilities } from "@aide/shared/model";
+import { ProviderOptionDescriptor } from "@platy/contracts/model";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@platy/contracts/server";
+import type { ServerSettings } from "@platy/contracts/settings";
+import { createModelCapabilities } from "@platy/shared/model";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
@@ -13,7 +13,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
+import { writeFileStringAtomically } from "@platy/shared/atomicWrite";
 import type { AcpRegistrySettings } from "../settings.ts";
 import type { AcpRegistryLiveConfiguration } from "./probe.ts";
 

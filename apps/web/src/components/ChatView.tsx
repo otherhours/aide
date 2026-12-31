@@ -1,11 +1,10 @@
 import {
   composerRequiresModifier,
   composerShortcutEmpty,
-} from "@aide/client-runtime/composer-shortcut-context";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
+} from "@platy/client-runtime/composer-shortcut-context";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { msg, useGT, useMessages, plural, part as gtPart } from "gt-react";
-import { resolveThreadOrigin } from "@aide/client-runtime/thread-origin";
+import { resolveThreadOrigin } from "@platy/client-runtime/thread-origin";
 import { useThreadTitle } from "../state/threadTitles";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
 import {
@@ -13,16 +12,17 @@ import {
   draftSupportedRuntimeModes,
 } from "./chat/runtimeModeConfig";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import { resolveNewThreadModelSelection } from "@aide/shared/usageLimits";
-import { queuedRunEditBlockedReason } from "@aide/client-runtime/queued-run-edit";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
+import { resolveNewThreadModelSelection } from "@platy/shared/usageLimits";
+import { serializeCodeBlockToMarkdown } from "@platy/shared/markdownClipboard";
+import { queuedRunEditBlockedReason } from "@platy/client-runtime/queued-run-edit";
 import { ScrollToEndButton, WorkspaceFileDropOverlay } from "./chat/TimelineOverlays";
 import { usePasteToFocusComposer } from "./chat/usePasteToFocusComposer";
 import { useFocusComposerOnThreadOpen } from "./chat/useFocusComposerOnThreadOpen";
 import {
   announcedRun,
   isDetailBehindShell,
-} from "@aide/client-runtime/state/thread-activity-announcement";
+} from "@platy/client-runtime/state/thread-activity-announcement";
 import {
   deriveAvailableRevertTurnCounts,
   presentThreadShellFromProjection,
@@ -70,46 +70,53 @@ import {
   filterNonRolledBackSubagentShells,
   hasAnyThreadSubagents,
   partitionProjectionSubagents,
-} from "@aide/client-runtime/state/thread-subagents";
+} from "@platy/client-runtime/state/thread-subagents";
 import {
   deriveProactiveSubagentsKey,
   hasActiveFamilySubagents,
 } from "./chat/threadSubagentsPanel.logic";
-import { subagentRequest } from "@aide/client-runtime/state/threads";
+import { subagentRequest } from "@platy/client-runtime/state/threads";
 import { usePendingThreadRequests } from "./chat/usePendingThreadRequests";
-import { createWorktreeWhileTyping } from "@aide/client-runtime/state/vcs";
-import { isScratchProject } from "@aide/client-runtime/state/projects";
-import { resolveWorktreeRepositorySelection } from "@aide/client-runtime/state/thread-repositories";
-import { visibleThreadPullRequests } from "@aide/shared/threadPullRequests";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
+import { createWorktreeWhileTyping } from "@platy/client-runtime/state/vcs";
+import { isScratchProject } from "@platy/client-runtime/state/projects";
+import { resolveWorktreeRepositorySelection } from "@platy/client-runtime/state/thread-repositories";
+import { visibleThreadPullRequests } from "@platy/shared/threadPullRequests";
+import type { AssistantCitation } from "@platy/contracts/assistantCitations";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   AuthPreviewOperateScope,
   AuthTerminalOperateScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ChatFileAttachment } from "@aide/contracts/chatAttachment";
-import type {
-  ResponseContextRecord,
-  ThreadContextRecord,
-} from "@aide/contracts/composerContext";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/auth";
+import {
+  CommandId,
+  type EnvironmentId,
+  type MessageId,
+  type ThreadId,
+} from "@platy/contracts/baseSchemas";
+import type { ChatFileAttachment } from "@platy/contracts/chatAttachment";
+import type { ResponseContextRecord, ThreadContextRecord } from "@platy/contracts/composerContext";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PreviewAnnotationPayload } from "@platy/contracts/ipc";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   missingWorkspacePath,
   WORKSPACE_MISSING_ERROR_CODE,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { UsageLimitSourceSnapshots } from "@aide/contracts/providerUsageLimits";
-import type { ServerProvider } from "@aide/contracts/server";
-import { resolveIdleCompaction } from "@aide/contracts/settings";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { ProviderInteractionMode, RuntimeMode } from "@platy/contracts/providerPolicy";
+import type { UsageLimitSourceSnapshots } from "@platy/contracts/providerUsageLimits";
+import type { ServerProvider } from "@platy/contracts/server";
+import { resolveIdleCompaction } from "@platy/contracts/settings";
 import { feedbackBannerItem } from "./chat/ComposerFeedback";
 import { freshSessionBannerItem } from "./chat/ComposerFreshSession";
 import { heldComposerSendBannerItem } from "./chat/ComposerHeldSendBanner";
-import { armFreshSession, disarmFreshSession, useFreshSessionArmed } from "./chat/freshSessionArms";
+import {
+  armFreshSession,
+  disarmFreshSession,
+  readFreshSessionArm,
+  useFreshSessionArmed,
+} from "./chat/freshSessionArms";
 import {
   cancelHeldComposerSend,
   countPreparingComposerImages,
@@ -132,7 +139,7 @@ import {
   selectThreadStartCheckpointInPagedHistory,
 } from "./chat/threadSelections";
 import { useChatShortcuts } from "./chat/useChatShortcuts";
-import { threadCanStartHandoff } from "@aide/client-runtime/state/peerLinks";
+import { threadCanStartHandoff } from "@platy/client-runtime/state/peerLinks";
 import { canMoveThreadWorkspaceAtom } from "../state/threadWorkspace";
 import { MissingWorkspaceWarning } from "./chat/ThreadWorkspaceDialog";
 import { ChatBannerLane } from "./chat/ChatBannerLane";
@@ -149,18 +156,18 @@ import {
   shellPendingBackgroundTasks,
   limitRecoveryOwnsSnooze,
   threadLimitNoticeResetAt,
-} from "@aide/client-runtime/state/thread-execution";
+} from "@platy/client-runtime/state/thread-execution";
 import {
   resolveWorkflowOpening,
   workflowOpeningParentThreadId,
-} from "@aide/client-runtime/state/subagentRuntime";
+} from "@platy/client-runtime/state/subagentRuntime";
 import {
   getUserQueuedThreadRuns,
   hasPendingMergeBack,
   threadCanSteer,
   threadSupportsProviderHandoff,
-} from "@aide/client-runtime/state/thread-workflows";
-import { canContinueConversation, resolvePendingHandoff } from "@aide/client-runtime/handoff";
+} from "@platy/client-runtime/state/thread-workflows";
+import { canContinueConversation, resolvePendingHandoff } from "@platy/client-runtime/handoff";
 import { PendingMergeBackRow } from "./chat/V2LifecycleRow";
 import {
   codexFeedbackMessage,
@@ -169,19 +176,19 @@ import {
   shouldShowLoadEarlierControl,
   type CodexFeedbackSubmission,
   resolveLatestForkTarget,
-} from "@aide/client-runtime/state/threads";
+} from "@platy/client-runtime/state/threads";
 import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
-import { formatModelSlugName, resolveSelectableModel } from "@aide/shared/model";
-import { projectScriptCwd, resolveProjectScripts } from "@aide/shared/projectScripts";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
-import { backgroundWorkHoldsCompletion } from "@aide/shared/orchestrationV2PendingBackgroundWork";
-import { orchestrationV2WorktreePending } from "@aide/shared/orchestrationV2ThreadError";
-import { resolveTerminalSessionLabel } from "@aide/shared/terminalLabelsCopy";
+} from "@platy/client-runtime/environment";
+import { formatModelSlugName, resolveSelectableModel } from "@platy/shared/model";
+import { projectScriptCwd, resolveProjectScripts } from "@platy/shared/projectScripts";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
+import { backgroundWorkHoldsCompletion } from "@platy/shared/orchestrationV2PendingBackgroundWork";
+import { orchestrationV2WorktreePending } from "@platy/shared/orchestrationV2ThreadError";
+import { resolveTerminalSessionLabel } from "@platy/shared/terminalLabelsCopy";
 import { useAtomValue } from "@effect/atom-react";
 import {
   type CSSProperties,
@@ -206,12 +213,14 @@ import { useStore } from "zustand";
 import { shallow } from "zustand/vanilla/shallow";
 import { useShallow } from "zustand/react/shallow";
 import {
+  atomCommandFailureMessage,
   isAtomCommandInterrupted,
+  isAtomCommandOutcomeUnknown,
   mapAtomCommandResult,
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { isElectron } from "../env";
 import { useActiveThreadRef } from "../hooks/useActiveThreadRef";
@@ -270,13 +279,13 @@ import { ComposerContextPermissions } from "./ComposerContextPermissions";
 import { makeWorkspaceFileDropHandlers } from "./chat/workspaceFileDrop";
 import { isEditableFocused } from "../lib/editableFocus";
 import { backgroundVoiceInput, hasPresentedActiveVoiceInput } from "../speech/voiceInputSession";
-import { DEFAULT_RESOLVED_KEYBINDINGS, isMacPlatform } from "@aide/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS, isMacPlatform } from "@platy/shared/keybindings";
 import { effectiveShortcutsForCommand, shortcutLabelForCommand } from "../keybindings";
 import { cn } from "~/lib/utils";
 import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "~/workspaceTitlebar";
 import { toastManager } from "./ui/toast";
 import { projectScriptIdFromCommand } from "~/projectScripts";
-import { newMessageId } from "~/lib/utils";
+import { newMessageId, randomUUID } from "~/lib/utils";
 import { isInSideChatPane, type SideChatParentPanel } from "~/lib/sideChatPane";
 import { useOwnerWindow } from "~/lib/ownerWindow";
 import {
@@ -308,7 +317,7 @@ import { readNewThreadProjectRef } from "../lib/newThreadProject";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@platy/client-runtime/state/project-grouping";
 import {
   isSameFileDropTarget,
   useSidebarPendingFileDropStore,
@@ -323,8 +332,9 @@ import {
   DraftId,
 } from "../composerDraftStore";
 import { type TerminalContextDraft } from "../lib/terminalContext";
-import { collectInlineContextIds } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@platy/client-runtime/composer-editor/inline-context-references";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
+import { terminalEnvironment } from "../state/terminal";
 import { useKnownTerminalSessions, useThreadRunningTerminalIds } from "../state/terminalSessions";
 import { useEnvironmentQuery, useEnvironmentQueryRefresh } from "../state/query";
 import { filesystemEnvironment } from "../state/filesystem";
@@ -336,12 +346,17 @@ import {
 } from "../state/server";
 import { holdBrowserTraceUploads } from "../state/browserTraceUpload";
 import { hostEnvironmentIdAtom } from "../state/primaryEnvironment";
-import { FORK_UNAVAILABLE } from "@aide/client-runtime/state/composer-dispatch";
+import {
+  FORK_UNAVAILABLE,
+  resolveComposerDispatchMode,
+  shellCommandUnconfirmed,
+  type ComposerDispatchMode,
+} from "@platy/client-runtime/state/composer-dispatch";
 import { environmentThreadDetails, threadEnvironment } from "../state/threads";
 import {
   resolveProviderMentionSkillsForCwd,
   resolveProvidersForCwd,
-} from "@aide/client-runtime/providerSkills";
+} from "@platy/client-runtime/providerSkills";
 import { vcsEnvironment } from "../state/vcs";
 import {
   type EnvironmentPresentation,
@@ -367,7 +382,6 @@ import {
   useDescendantSubagentShells,
   useSubagentChildShellsComplete,
   useQuietThreadShell,
-  useQuietThreadShellSelector,
   useReopenedRemoteTasks,
   useThreadCheckpointSummaries,
 } from "../state/entities";
@@ -400,7 +414,7 @@ import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
 import { useSideChat } from "./chat/useSideChat";
-import { sideThreadComposer, sideThreadKindOf } from "@aide/client-runtime/side-thread";
+import { sideThreadComposer, sideThreadKindOf } from "@platy/client-runtime/side-thread";
 import { useOpenSurfaceInMainView } from "../hooks/useOpenSurfaceInMainView";
 import { useRemoteOpenState } from "~/remoteOpen";
 import { shouldShowOpenInPicker } from "./chat/OpenInPicker.logic";
@@ -446,7 +460,7 @@ import {
   keptProviderTurns,
   latestProviderTurnTokenUsage,
   resumeCompactionAvailableAtMs,
-} from "@aide/client-runtime/state/context-window";
+} from "@platy/client-runtime/state/context-window";
 import { MOBILE_DRAFT_HEADLINE_VIEW_TRANSITION_NAME } from "./chat/draftHeroTransition";
 import {
   buildLocalDraftThread,
@@ -481,12 +495,12 @@ import { ChatTerminalDrawers } from "./chat/ChatTerminalDrawers";
 import { RightPanelTerminalReconciler } from "./PersistentThreadTerminals";
 import { ChatRightPanel } from "./chat/ChatRightPanel";
 import type { RightPanelTabsHandle } from "./RightPanelTabs";
-import { pastedSecretReferenceFiles } from "@aide/client-runtime/secret-request";
+import { pastedSecretReferenceFiles } from "@platy/client-runtime/secret-request";
 import { useDraftEnvironmentRouting } from "./chat/useDraftEnvironmentRouting";
 import { branchMismatchBannerItem, extensionStatusBannerItem } from "./chat/ThreadActivityBanners";
 import { ThreadNow, ThreadSyncStatus } from "./chat/ThreadNow";
-import { threadRuntimeIsActive, type ThreadStructure } from "@aide/client-runtime/state/shell";
-import { resolveUnstartedThreadModelSelection } from "@aide/client-runtime/state/unstarted-thread-model";
+import { threadRuntimeIsActive, type ThreadStructure } from "@platy/client-runtime/state/shell";
+import { resolveUnstartedThreadModelSelection } from "@platy/client-runtime/state/unstarted-thread-model";
 import { useDelayedStatus } from "../hooks/useDelayedStatus";
 import { useTimelineFollow } from "./chat/useTimelineFollow";
 import { useCodexCliNotice } from "./chat/useCodexCliNotice";
@@ -516,7 +530,7 @@ const EMPTY_USAGE_LIMIT_SOURCES: UsageLimitSourceSnapshots = [];
 import {
   codexArtifactTemplatePromptToAppend,
   type CodexArtifactTemplate,
-} from "@aide/shared/codexArtifactTemplates";
+} from "@platy/shared/codexArtifactTemplates";
 
 const EMPTY_FEEDBACK_SUBMISSIONS: ReadonlyArray<CodexFeedbackSubmission> = [];
 const EMPTY_PROVIDER_SKILLS: ServerProvider["skills"] = [];
@@ -618,9 +632,6 @@ function createPromptHistoryReader(input: {
   };
 }
 
-const selectShellWorktreePath = (shell: EnvironmentThreadShell | null) =>
-  shell?.worktreePath ?? null;
-
 export default function ChatView(props: ChatViewProps) {
   const gt = useGT();
   const messages = useMessages();
@@ -638,10 +649,6 @@ export default function ChatView(props: ChatViewProps) {
   // A thread pop-out draws the whole workspace in its own window. It is pinned to its thread:
   // only the main window's chat follows the app's route and takes app-wide actions.
   const poppedOut = !embedded && view !== window;
-  const panelHostWorktreePath = useQuietThreadShellSelector(
-    parentPanel?.hostRef ?? null,
-    selectShellWorktreePath,
-  );
   const canOperateThread = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const canOperateTerminal = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
   const draftId = routeKind === "draft" ? props.draftId : null;
@@ -649,7 +656,7 @@ export default function ChatView(props: ChatViewProps) {
   const routeThreadRef = scopeThreadRef(environmentId, threadId);
   const routeThreadKey = scopedThreadKey(routeThreadRef);
   const currentRouteThreadKeyRef = useRef<string | null>(routeThreadKey);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- publishes the committed route thread key to a ref that async handlers check before applying results
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- publishes the committed route thread key to a ref that async handlers check before applying results
   useLayoutEffect(() => {
     currentRouteThreadKeyRef.current = routeThreadKey;
     return () => {
@@ -762,7 +769,7 @@ export default function ChatView(props: ChatViewProps) {
     environmentId === primaryEnvironment?.environmentId &&
     threadSyncError === null &&
     (threadSyncPhase === "loading" || threadSyncPhase === "syncing");
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Keep telemetry off the link while this view catches up.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Keep telemetry off the link while this view catches up.
   useEffect(
     () => (syncingPrimaryThread ? holdBrowserTraceUploads() : undefined),
     [syncingPrimaryThread],
@@ -974,7 +981,7 @@ export default function ChatView(props: ChatViewProps) {
     setIsWorkspaceFileDragActive(false);
   }
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- window dragend listener that clears the workspace file drag state
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- window dragend listener that clears the workspace file drag state
   useEffect(() => {
     if (!isWorkspaceFileDragActive) return;
     const clearWorkspaceFileDrag = () => setIsWorkspaceFileDragActive(false);
@@ -1480,7 +1487,7 @@ export default function ChatView(props: ChatViewProps) {
   };
   const handleFilePendingChangeStable = useStableCallback(handleFilePendingChange);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- drops file surfaces from the right panel store once bootstrap shows the thread has no workspace
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- drops file surfaces from the right panel store once bootstrap shows the thread has no workspace
   useEffect(() => {
     if (!activeThreadRef || !activeEnvironmentBootstrapComplete) return;
     useRightPanelStore.getState().reconcileFileSurfaces(activeThreadRef, activeProject !== null);
@@ -2099,7 +2106,7 @@ export default function ChatView(props: ChatViewProps) {
   });
   const [resumeCompactionPermanentlyDismissed, setResumeCompactionPermanentlyDismissed] =
     useLocalStorage(
-      `aide:resume-compaction-dismissed:${environmentId}:${activeProviderInstanceId ?? "claudeAgent"}`,
+      `platy:resume-compaction-dismissed:${environmentId}:${activeProviderInstanceId ?? "claudeAgent"}`,
       false,
       Schema.Boolean,
     );
@@ -2111,7 +2118,7 @@ export default function ChatView(props: ChatViewProps) {
         payload: { answers: request.answers },
       })),
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- persists the server-reported resume compaction dismissal to localStorage
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- persists the server-reported resume compaction dismissal to localStorage
   useEffect(() => {
     if (nativeResumeCompactionDismissed && !resumeCompactionPermanentlyDismissed) {
       setResumeCompactionPermanentlyDismissed(true);
@@ -2122,7 +2129,7 @@ export default function ChatView(props: ChatViewProps) {
     setResumeCompactionPermanentlyDismissed,
   ]);
   const [dismissedFallbackWindow, setDismissedFallbackWindow] = useLocalStorage(
-    `aide:fallback-notice-dismissed:${environmentId}`,
+    `platy:fallback-notice-dismissed:${environmentId}`,
     null,
     DismissedFallbackWindowSchema,
   );
@@ -2144,7 +2151,7 @@ export default function ChatView(props: ChatViewProps) {
   const activeTerminalLaunchContext =
     terminalUiLaunchContext?.threadId === activeThreadId ? terminalUiLaunchContext : null;
   const liveIsGitRepo = gitStatusQuery.data?.isRepo;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- records live git repo status in the session cache read while the status query is unavailable
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- records live git repo status in the session cache read while the status query is unavailable
   useEffect(() => {
     if (gitStatusCwd !== null && liveIsGitRepo !== undefined) {
       rememberCheckoutIsRepo(environmentId, gitStatusCwd, liveIsGitRepo);
@@ -2266,7 +2273,7 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const onInterruptStable = useStableCallback(onInterrupt);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- window listener for the desktop snapshot event that focuses the composer
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- window listener for the desktop snapshot event that focuses the composer
   useEffect(
     () => (embedded || poppedOut ? undefined : subscribeSnapShotComposerFocus(focusComposerStable)),
     [embedded, poppedOut, focusComposerStable],
@@ -2320,7 +2327,6 @@ export default function ChatView(props: ChatViewProps) {
     closePanelTerminalStable,
     lastInvokedScriptByProjectId,
     runProjectScriptStable,
-    runShellCommandStable,
     setTerminalOpenStable,
     splitPanelTerminalStable,
     splitPanelTerminalVerticalStable,
@@ -2367,7 +2373,12 @@ export default function ChatView(props: ChatViewProps) {
   const canvasPreview = useThreadPreviewCanvasSource(activeThreadRef, shownPreviewMiniPlayer);
   const detailsCardThread = embedded ? null : activeThreadRef;
   const threadPanelInlineOpen = useRightPanelStore((state) =>
-    selectThreadPanelOpen(state.threadPanelVisibilityByThreadKey, detailsCardThread, "inline"),
+    selectThreadPanelOpen(
+      state.threadPanelVisibilityByThreadKey,
+      detailsCardThread,
+      "inline",
+      state.threadPanelInlineOpenByDefault,
+    ),
   );
   // Selects only the mode, so canvas resizes rerender the chat view only when the
   // card switches presentation.
@@ -2387,6 +2398,7 @@ export default function ChatView(props: ChatViewProps) {
       state.threadPanelVisibilityByThreadKey,
       activeThreadRef,
       threadPanelPresentation,
+      state.threadPanelInlineOpenByDefault,
     ),
   );
   const supportsThreadPullRequests = serverConfig !== null;
@@ -2510,7 +2522,7 @@ export default function ChatView(props: ChatViewProps) {
     hasActiveSubagents,
     onDiffPanelOpen,
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- consumes a pending maximize request from the right panel store once the panel can maximize
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- consumes a pending maximize request from the right panel store once the panel can maximize
   useEffect(() => {
     if (!canMaximizeRightPanel) return;
     if (useRightPanelStore.getState().consumeMaximizeRequest(routeThreadRef)) {
@@ -2634,7 +2646,7 @@ export default function ChatView(props: ChatViewProps) {
     isCoarsePointer ? ignoreComposerFocus : focusComposerStable,
   );
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- window focus listener that refocuses the composer after the window regains focus on a fine pointer
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- window focus listener that refocuses the composer after the window regains focus on a fine pointer
   useEffect(() => {
     if (
       embedded ||
@@ -2836,7 +2848,7 @@ export default function ChatView(props: ChatViewProps) {
     setScrollToEndClearance(clearance);
   };
   const publishComposerOverlayHeightStable = useStableCallback(publishComposerOverlayHeight);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- measures the composer overlay element before paint for a new thread or composer mount
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- measures the composer overlay element before paint for a new thread or composer mount
   useLayoutEffect(() => {
     if (!composerOverlayElement) return;
     composerTimelineInsetRef.current = 0;
@@ -2851,7 +2863,7 @@ export default function ChatView(props: ChatViewProps) {
     publishComposerOverlayHeightStable,
   ]);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- observes the composer overlay element's size before paint and publishes its height
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- observes the composer overlay element's size before paint and publishes its height
   useLayoutEffect(() => {
     if (!composerOverlayElement) return;
 
@@ -3505,7 +3517,7 @@ export default function ChatView(props: ChatViewProps) {
 
   // A focused desktop browser page forwards these chords as menu actions. The page is in the
   // main window, so they are the main chat's.
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to desktop bridge menu actions that toggle or close the right panel
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- subscribes to desktop bridge menu actions that toggle or close the right panel
   useEffect(() => {
     if (embedded || backgroundThread || poppedOut) return;
     return window.desktopBridge?.onMenuAction((action) => {
@@ -3549,9 +3561,6 @@ export default function ChatView(props: ChatViewProps) {
       if (activeThread) setThreadError(activeThread.id, message);
     },
   });
-  // An embedded thread's commands run in its host's terminal, which is the host's checkout.
-  const runsOutsideHostCheckout =
-    embedded && (activeThread?.worktreePath ?? null) !== panelHostWorktreePath;
   // Main-thread surfaces show this reason; `/side` sent anyway gets it as a toast.
   const sideChatDisabledReason =
     activeThread?.lineage.sideChat === true
@@ -3561,7 +3570,7 @@ export default function ChatView(props: ChatViewProps) {
         : serverConfig === null
           ? gt`Side chats are not ready yet. Try again in a moment.`
           : serverConfig.environment.capabilities.sideChats !== true
-            ? gt`Update this environment's aide server to use side chats.`
+            ? gt`Update this environment's platy server to use side chats.`
             : poppedOut
               ? gt`Return to the main window to start a side chat.`
               : sideChatsOffered && !isServerThread
@@ -3678,6 +3687,115 @@ export default function ChatView(props: ChatViewProps) {
     scrollToEnd,
     setThreadError,
   });
+  const canRunShellCommand =
+    isServerThread &&
+    !isProviderSubagent &&
+    canOperateThread &&
+    canOperateTerminal &&
+    serverConfig?.environment.capabilities.terminalRun === true;
+  const runTerminalCommand = useAtomCommand(terminalEnvironment.run, { reportFailure: false });
+  /** Resolves false when the command did not run, so the caller can put it back. */
+  const runShellCommand = async (command: string, dispatchMode: ComposerDispatchMode) => {
+    const modelSelection = composerRef.current?.getSendContext().selectedModelSelection;
+    const freshArm = readFreshSessionArm(routeThreadKey);
+    const messageId = newMessageId();
+    const createdAt = new Date().toISOString();
+    if (dispatchMode !== "queue") anchorNewTurn(routeThreadKey, messageId);
+    setThreadError(threadId, null);
+    setOptimisticUserMessages((existing) => [
+      ...existing,
+      {
+        id: messageId,
+        role: "user",
+        text: serializeCodeBlockToMarkdown(`$ ${command}\n${gt`Running…`}`, "console"),
+        runId: null,
+        createdAt,
+        updatedAt: createdAt,
+        streaming: false,
+        ...(dispatchMode === "queue" ? { inputIntent: "queued_turn" } : {}),
+        ...(dispatchMode === "steer" ? { inputIntent: "steer" } : {}),
+      },
+    ]);
+    const settings = await persistThreadSettingsForNextTurn({
+      threadId,
+      createdAt,
+      runtimeMode,
+      interactionMode: DEFAULT_INTERACTION_MODE,
+    });
+    const result =
+      settings._tag === "Failure"
+        ? settings
+        : await runTerminalCommand({ environmentId, input: { threadId, command } });
+    if (result._tag === "Failure") {
+      setOptimisticUserMessages((existing) => existing.filter(({ id }) => id !== messageId));
+      const mayHaveRun = settings._tag === "Success" && isAtomCommandOutcomeUnknown(result);
+      setThreadError(
+        threadId,
+        mayHaveRun
+          ? messages(shellCommandUnconfirmed(command))
+          : atomCommandFailureMessage(result, messages),
+      );
+      return mayHaveRun;
+    }
+    const text = result.value;
+    setOptimisticUserMessages((existing) =>
+      existing.map((message) => (message.id === messageId ? { ...message, text } : message)),
+    );
+    let commandId = CommandId.make(randomUUID());
+    const send = async (): Promise<void> => {
+      // Another message may have used the armed session while the command ran.
+      const freshContext =
+        freshArm !== undefined && readFreshSessionArm(routeThreadKey) === freshArm;
+      const sent = await startThreadTurn({
+        environmentId,
+        input: {
+          commandId,
+          threadId,
+          message: { messageId, role: "user", text, attachments: [] },
+          runtimeMode,
+          interactionMode: DEFAULT_INTERACTION_MODE,
+          dispatchMode,
+          ...(modelSelection ? { modelSelection } : {}),
+          freshContext,
+        },
+      });
+      if (sent._tag === "Success") {
+        if (freshContext) disarmFreshSession(routeThreadKey, freshArm);
+        return;
+      }
+      // The same id cannot start a second run if only the reply was lost, but stays rejected once
+      // the server has refused it.
+      if (!isAtomCommandOutcomeUnknown(sent)) commandId = CommandId.make(randomUUID());
+      const failed = toastManager.add({
+        type: "error",
+        title: gt`The command ran, but its output was not sent.`,
+        timeout: 0,
+        actionProps: {
+          children: gt`Send again`,
+          onClick: () => {
+            toastManager.close(failed);
+            void send();
+          },
+        },
+      });
+    };
+    await send();
+    return true;
+  };
+  const runButtonCommandsRef = useRef(new Set<string>());
+  const runShellCommandStable = useStableCallback(async (command: string) => {
+    const key = `${routeThreadKey} ${command}`;
+    if (runButtonCommandsRef.current.has(key)) return;
+    runButtonCommandsRef.current.add(key);
+    const dispatchMode = resolveComposerDispatchMode({
+      running: phase === "running" || phase === "connecting",
+      alternateModifier: false,
+      canSteer,
+      activeTurnDefault: settings.followUpBehavior,
+    });
+    await runShellCommand(command, dispatchMode);
+    runButtonCommandsRef.current.delete(key);
+  });
   const { onSend, captureDetachedSend } = useComposerSend({
     environmentId,
     workspaceMissing: missingWorkspace !== null,
@@ -3723,6 +3841,7 @@ export default function ChatView(props: ChatViewProps) {
     keepFullHistory,
     freshSessionAvailable: freshSessionCommandAvailable,
     onForkLatest,
+    onShellCommand: canRunShellCommand ? runShellCommand : undefined,
     resumeCompactionTokens,
     usageLimitsKey,
     usageLimitsOffered,
@@ -3792,7 +3911,7 @@ export default function ChatView(props: ChatViewProps) {
     threadKey: routeThreadKey,
     key: pendingGuestMessageKey,
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- scrolls the timeline list to the end when a new pending guest message joins its footer
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- scrolls the timeline list to the end when a new pending guest message joins its footer
   useEffect(() => {
     const previous = previousPendingGuestMessagesRef.current;
     previousPendingGuestMessagesRef.current = {
@@ -3936,7 +4055,7 @@ export default function ChatView(props: ChatViewProps) {
     !activeEnvironmentUnavailable &&
     !activePendingUserInput &&
     !feedbackUploading;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- switches the draft to local mode, then resends the waiting message once sending is idle
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- switches the draft to local mode, then resends the waiting message once sending is idle
   useEffect(() => {
     if (
       !workLocallyResendReady ||
@@ -4035,7 +4154,7 @@ export default function ChatView(props: ChatViewProps) {
   const consumePendingFileDrop = useSidebarPendingFileDropStore(
     (state) => state.consumePendingFileDrop,
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- hands pending sidebar file drops to the composer's imperative API once it mounts
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- hands pending sidebar file drops to the composer's imperative API once it mounts
   useEffect(() => {
     if (pendingSidebarFileDrops.length === 0) return;
     if (
@@ -4085,7 +4204,6 @@ export default function ChatView(props: ChatViewProps) {
   const sideChatParentPanel = {
     hostRef: scopeThreadRef(environmentId, threadId),
     openToolDiff: onOpenToolDiffStable,
-    runShellCommand: runShellCommandStable,
   };
 
   if (!activeThread) {
@@ -4354,9 +4472,7 @@ export default function ChatView(props: ChatViewProps) {
                     ? { onAskAssistantTextInSideChat: askInSideChatStable }
                     : {})}
                   onReplyToResponse={replyToResponseStable}
-                  {...(activeProject && !runsOutsideHostCheckout
-                    ? { onRunShellCommand: parentPanel?.runShellCommand ?? runShellCommandStable }
-                    : {})}
+                  {...(canRunShellCommand ? { onRunShellCommand: runShellCommandStable } : {})}
                   isWorking={isWorking}
                   runlessWorkActive={runlessWorkStartedAt !== null}
                   isCompacting={isCompacting}
@@ -4510,7 +4626,7 @@ export default function ChatView(props: ChatViewProps) {
                       "relative z-10",
                       // Only while the transition runs: the name stops the glass inside from blurring.
                       forceExpandedMobileComposer &&
-                        "in-data-[mobile-composer-route-transition=true]:[view-transition-name:aide-mobile-composer]",
+                        "in-data-[mobile-composer-route-transition=true]:[view-transition-name:platy-mobile-composer]",
                     )}
                   >
                     <ChildThreadApprovals
@@ -4630,6 +4746,7 @@ export default function ChatView(props: ChatViewProps) {
                                 sideChatAvailable={sideChat.available}
                                 sideChatDisabledReason={sideChatDisabledReason}
                                 onForkLatest={onForkLatest}
+                                runsShellCommands={canRunShellCommand}
                                 onFreshSession={
                                   freshSessionCommandAvailable ? armFreshSessionStable : undefined
                                 }
@@ -4908,6 +5025,7 @@ export default function ChatView(props: ChatViewProps) {
                   onAddProjectScript={saveProjectScriptStable}
                   onUpdateProjectScript={updateProjectScriptStable}
                   onDeleteProjectScript={deleteProjectScriptStable}
+                  onCompactContext={compactDisabled ? undefined : onComposerCompactContextStable}
                   usage={{
                     providerInstanceId: activeProviderInstanceId,
                     model: activeUsageModel,
@@ -4958,7 +5076,7 @@ export default function ChatView(props: ChatViewProps) {
           workspaceLayoutElement={workspaceLayoutElement}
           // `undefined` selects the hook's single app-wide key.
           widthStorageKey={
-            settings.sharedPanelWidth ? undefined : `aide:preview-panel-width:${activeThreadKey}`
+            settings.sharedPanelWidth ? undefined : `platy:preview-panel-width:${activeThreadKey}`
           }
           sheetAnimationDurationMs={panelAnimationsActive ? panelAnimationDurationMs : 0}
           onCloseSheet={closePreviewPanelStable}

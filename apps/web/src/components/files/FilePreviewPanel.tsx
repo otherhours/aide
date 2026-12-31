@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { type FileTabMode, useRightPanelStore } from "~/rightPanelStore";
 import {
   DownloadIcon,
@@ -16,13 +16,13 @@ import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { Button } from "~/components/ui/button";
 import { Spinner } from "~/components/ui/spinner";
-import type { AssetResource } from "@aide/contracts/assets";
-import { AuthPreviewOperateScope, AuthFilesystemWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
-import { filePreviewDelimiter } from "@aide/shared/delimitedPreview";
+import type { AssetResource } from "@platy/contracts/assets";
+import { AuthPreviewOperateScope, AuthFilesystemWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { EditorId } from "@platy/contracts/editor";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
+import { filePreviewDelimiter } from "@platy/shared/delimitedPreview";
 import {
   isWorkspaceAudioPreviewPath,
   isWorkspaceImagePreviewPath,
@@ -30,7 +30,7 @@ import {
   isWorkspaceVideoPreviewPath,
   officePreviewKind,
   binaryPreviewKind,
-} from "@aide/shared/filePreview";
+} from "@platy/shared/filePreview";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import {
@@ -54,8 +54,8 @@ import { useFilesystemReadAccess } from "~/state/filesystem";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { mediaFileReference } from "@aide/client-runtime/media-reference";
+} from "@platy/client-runtime/state/runtime";
+import { mediaFileReference } from "@platy/client-runtime/media-reference";
 import { FolderTree, Globe2, WrapTextIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import {
@@ -93,11 +93,16 @@ import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
 import { cn } from "~/lib/utils";
 import { requestWorkspaceFocus } from "~/lib/workspaceFocus";
 import type { ChatFileAttachment } from "~/types";
-import { isHostPath } from "@aide/shared/path";
-import { resolvePathLinkTarget } from "@aide/shared/fileLinks";
+import { isHostPath } from "@platy/shared/path";
+import { resolvePathLinkTarget } from "@platy/shared/fileLinks";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
-import { type DraftId, useComposerDraftStore } from "~/composerDraftStore";
+import {
+  type DraftId,
+  type ComposerThreadTarget,
+  resolveLiveComposerDraftTarget,
+  useComposerDraftStore,
+} from "~/composerDraftStore";
 import {
   buildFileReviewComment,
   fileLineRange,
@@ -173,14 +178,14 @@ import {
   shouldShowFileExplorer,
   workspaceAssetResource,
 } from "./filePreviewMode";
-import { setMarkdownTaskChecked } from "@aide/shared/markdownTaskEdits";
+import { setMarkdownTaskChecked } from "@platy/shared/markdownTaskEdits";
 import {
   changeFileSaveSession,
   dropFileDraft,
   saveOverChangedFile,
   useFileSaveSession,
 } from "./fileSaveSessions";
-import { revisionedQuery } from "@aide/client-runtime/state/revisionedQuery";
+import { revisionedQuery } from "@platy/client-runtime/state/revisionedQuery";
 import {
   getOptimisticProjectFileQueryData,
   getProjectFileContents,
@@ -227,9 +232,9 @@ const MermaidFilePreview = lazy(() =>
   import("./MermaidFilePreview").then((module) => ({ default: module.MermaidFilePreview })),
 );
 
-const FILE_EXPLORER_STORAGE_KEY = "aide.fileExplorerOpen";
-const RENDER_BROWSER_FILE_STORAGE_KEY = "aide.renderBrowserFile";
-const RENDER_TABLE_STORAGE_KEY = "aide.renderTable";
+const FILE_EXPLORER_STORAGE_KEY = "platy.fileExplorerOpen";
+const RENDER_BROWSER_FILE_STORAGE_KEY = "platy.renderBrowserFile";
+const RENDER_TABLE_STORAGE_KEY = "platy.renderTable";
 type FilePostRender = <LAnnotation>(
   fileContainer: HTMLElement,
   instance: FileInstance<LAnnotation, undefined>,
@@ -408,7 +413,7 @@ export function WorkspaceBrowserPreview(props: {
       void refreshAssetUrl().catch(() => undefined);
     }
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- mints a fresh URL shortly before the loaded page's grant expires
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- mints a fresh URL shortly before the loaded page's grant expires
   useEffect(() => {
     if (frame === null) return;
     const timer = setTimeout(() => renewGrant(frame.url), frame.renewAt - Date.now());
@@ -1430,7 +1435,7 @@ function EditableFileSurface({
   const hasOpenCommentForm = lineAnnotations.some((annotation) =>
     annotation.metadata.entries.some((entry) => entry.kind === "draft"),
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- installs selection dismissal listeners on the editor surface DOM node
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- installs selection dismissal listeners on the editor surface DOM node
   useEffect(() => {
     const root = surfaceRef.current;
     if (!root) return;
@@ -1612,6 +1617,8 @@ function EditableFileSurface({
 
 function RenderedMarkdownSurface({
   environmentId,
+  projectId,
+  composerDraftTarget,
   cwd,
   relativePath,
   contents,
@@ -1622,7 +1629,6 @@ function RenderedMarkdownSurface({
 }: Omit<
   EditableFileSurfaceProps,
   | "resolvedTheme"
-  | "composerDraftTarget"
   | "revealLine"
   | "revealRequestId"
   | "wordWrap"
@@ -1633,6 +1639,43 @@ function RenderedMarkdownSurface({
   readOnly: boolean;
   workspaceMutationId: string | null;
 }) {
+  const messages = useMessages();
+  const addReviewComment = useComposerDraftStore((store) => store.addReviewComment);
+  const [draft, setDraft] = useState<{
+    range: FileLineSelectionRange;
+    contents: string;
+    target: ComposerThreadTarget;
+  } | null>(null);
+  const submit = (
+    range: FileLineSelectionRange,
+    text: string,
+    source: string,
+    target: ComposerThreadTarget,
+  ) => {
+    const live = draft ? resolveLiveComposerDraftTarget(target, composerDraftTarget) : target;
+    if (live === null) {
+      toastManager.add({
+        type: "error",
+        title: messages(msg("This draft is no longer available.")),
+      });
+      return;
+    }
+    addReviewComment(
+      live,
+      buildFileReviewComment({
+        id: nextFileCommentId(),
+        filePath: relativePath,
+        ...range,
+        text,
+        contents: source,
+      }),
+    );
+    setDraft(null);
+  };
+  // Dictation can finish after the queued edit closes or the annotation changes.
+  const submitComment = useStableCallback((original: NonNullable<typeof draft>, text: string) => {
+    if (draft === original) submit(original.range, text, original.contents, original.target);
+  });
   const saveTarget = { environmentId, cwd, relativePath };
   useFileSaveSession(saveTarget, onPendingChange);
   const math = useClientSettings((settings) => settings.mathRenderingEnabled);
@@ -1648,15 +1691,42 @@ function RenderedMarkdownSurface({
       };
 
   return (
-    <ChunkedMarkdown
-      text={contents}
-      pieces={markdownPieces(contents, math)}
-      cwd={cwd}
-      relativePath={relativePath}
-      threadRef={threadRef}
-      workspaceMutationId={workspaceMutationId}
-      onTaskListChange={onTaskListChange}
-    />
+    <>
+      <ChunkedMarkdown
+        onQuoteSelection={
+          draft ? undefined : (range) => submit(range, "", contents, composerDraftTarget)
+        }
+        onCommentSelection={
+          readOnly || draft
+            ? undefined
+            : (range) => setDraft({ range, contents, target: composerDraftTarget })
+        }
+        text={contents}
+        pieces={markdownPieces(contents, math)}
+        cwd={cwd}
+        relativePath={relativePath}
+        threadRef={threadRef}
+        workspaceMutationId={workspaceMutationId}
+        onTaskListChange={onTaskListChange}
+      />
+      {draft && (
+        <div className="border-t border-border bg-background">
+          <DiffCommentAnnotation
+            environmentId={environmentId}
+            projectId={projectId}
+            kind="draft"
+            rangeLabel={formatFileCommentRange(
+              draft.range.startLine,
+              draft.range.endLine,
+              messages,
+            )}
+            text=""
+            onCancel={() => setDraft(null)}
+            onComment={(text) => submitComment(draft, text)}
+          />
+        </div>
+      )}
+    </>
   );
 }
 
@@ -1848,7 +1918,7 @@ function FilePreviewPanelContent({
   const isMarkdown = previewPath ? isMarkdownPreviewFile(previewPath) : false;
   const isMermaid = previewPath !== null && /\.(mmd|mermaid)$/i.test(previewPath);
   const [renderMermaidPreferred, setRenderMermaidPreferred] = useLocalStorage(
-    "aide.renderMermaid",
+    "platy.renderMermaid",
     true,
     Schema.Boolean,
   );
@@ -2037,7 +2107,7 @@ function FilePreviewPanelContent({
       : NO_FILE_REVISION_ATOM,
   );
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- scrolls the breadcrumb DOM so the deepest and current crumbs are in view after commit and when it narrows
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- scrolls the breadcrumb DOM so the deepest and current crumbs are in view after commit and when it narrows
   useEffect(() => {
     const breadcrumbs = breadcrumbRef.current;
     if (!breadcrumbs) return;
@@ -2110,7 +2180,7 @@ function FilePreviewPanelContent({
     if (fileAccess.isPending) {
       return (
         <div className="flex min-h-0 flex-1 items-center justify-center gap-2 text-sm text-muted-foreground">
-          <Spinner className="size-4" />
+          <Spinner size="md" />
           <T>Checking file access...</T>
         </div>
       );
@@ -2525,7 +2595,9 @@ function FilePreviewPanelContent({
               </Suspense>
             ) : isMarkdown && renderMarkdown ? (
               <RenderedMarkdownSurface
-                key={relativePath}
+                projectId={projectId}
+                composerDraftTarget={composerDraftTarget}
+                key={`${environmentId}:${threadRef.threadId}:${relativePath}`}
                 environmentId={environmentId}
                 cwd={cwd}
                 relativePath={relativePath}

@@ -1,7 +1,7 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
-import { boundedZip } from "@aide/client-runtime/zip/bounded-zip";
+import { graphemePrefix } from "@platy/shared/graphemes";
+import { boundedZip } from "@platy/client-runtime/zip/bounded-zip";
 import JSZip from "jszip";
-import { checkZipDirectory } from "@aide/client-runtime/zip/directory";
+import { checkZipDirectory } from "@platy/client-runtime/zip/directory";
 import { SaxesParser } from "saxes";
 import { externalUrl } from "./office/links";
 import { columnDigitWidth } from "./office/sheet-sizing";

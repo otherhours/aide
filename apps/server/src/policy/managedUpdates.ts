@@ -2,8 +2,8 @@ import {
   managedNightlyDeniedMessage,
   managedUpdatesMessage,
   type ManagedPolicyDocument,
-} from "@aide/contracts/managedPolicy";
-import type { CliReleaseChannel } from "@aide/shared/cliRelease";
+} from "@platy/contracts/managedPolicy";
+import type { CliReleaseChannel } from "@platy/shared/cliRelease";
 
 /**
  * The update mirror the policy sends updates to, or `undefined` for the public releases. It wins

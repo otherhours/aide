@@ -1,17 +1,13 @@
 import { describe, it } from "@effect/vitest";
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import { AcpScript, makeAcpContractDriver } from "@aide/provider-acp/testing";
-import { FxSettings } from "@aide/provider-fx/settings";
-import {
-  FX_ACP_CANCEL_BEHAVIOR,
-  FX_DRIVER_KIND,
-  makeFxAdapter,
-} from "@aide/provider-fx/testing";
-import * as AdapterContract from "@aide/provider-testing/adapterContract";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@aide/shared/nodeRuntime";
+import { ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import { AcpScript, makeAcpContractDriver } from "@platy/provider-acp/testing";
+import { FxSettings } from "@platy/provider-fx/settings";
+import { FX_ACP_CANCEL_BEHAVIOR, FX_DRIVER_KIND, makeFxAdapter } from "@platy/provider-fx/testing";
+import * as AdapterContract from "@platy/provider-testing/adapterContract";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@platy/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -123,7 +119,7 @@ const openFxSession = Effect.fn("openFxSession")(function* (input: {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const replayDir = yield* fileSystem.makeTempDirectoryScoped({
-    prefix: `aide-fx-${input.scenario}-`,
+    prefix: `platy-fx-${input.scenario}-`,
   });
   const statusPath = path.join(replayDir, "status.json");
   const transcript = yield* decodeAcpReplayTranscript(
@@ -253,7 +249,7 @@ describe("FxAdapter", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const replayDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: `aide-fx-${scenario}-`,
+        prefix: `platy-fx-${scenario}-`,
       });
       const statusPath = path.join(replayDir, "status.json");
       const sent =
@@ -373,7 +369,7 @@ describe("FxAdapter", () => {
       scenario: "supervised-mode-policy",
       runtimeMode: "approval-required",
       modeOptions: [
-        { id: "_aide/session-mode", value: "auto" },
+        { id: "_platy/session-mode", value: "auto" },
         { id: "mode", value: "auto" },
       ],
       frames: [

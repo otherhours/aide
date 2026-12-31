@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
 import { useEnvironmentScope } from "../../state/session";
 import { useEnvironmentsWithScope, readEnvironmentScope } from "../../state/session";
@@ -26,34 +26,31 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { T, useGT, useMessages } from "gt-react";
-import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@platy/contracts/auth";
 import type {
   KeybindingCommand,
   KeybindingRule,
   KeybindingShortcut,
   KeybindingWhenNode,
-} from "@aide/contracts/keybindings";
+} from "@platy/contracts/keybindings";
 import type {
   ServerConfigIssue,
   ServerRemoveKeybindingInput,
   ServerUpsertKeybindingInput,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import {
   mergeWithDefaultKeybindings,
   parseKeybindingWhenExpression,
-} from "@aide/shared/keybindings";
+} from "@platy/shared/keybindings";
 import {
   keybindingIssueReason,
   removableKeybindingIssueTarget,
-} from "@aide/client-runtime/keybinding-issues";
-import {
-  omitUnsetWhenConditions,
-  unsetWhenCondition,
-} from "@aide/client-runtime/keybinding-when";
+} from "@platy/client-runtime/keybinding-issues";
+import { omitUnsetWhenConditions, unsetWhenCondition } from "@platy/client-runtime/keybinding-when";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 
 import { isElectron } from "../../env";
 import { useOpenInPreferredEditor } from "../../editorPreferences";
@@ -280,7 +277,7 @@ function UnknownWhenVariableWarning({
   return (
     <WarningTooltipIcon label={label} focusable={focusable} className="size-4.5">
       <T>
-        aide does not recognize this condition yet. It can still be saved, but it may not match
+        platy does not recognize this condition yet. It can still be saved, but it may not match
         unless the runtime provides it.
       </T>
     </WarningTooltipIcon>
@@ -1550,7 +1547,7 @@ function KeybindingIssuesSection({
       title={gt`Needs attention`}
       description={
         issues.some((issue) => issue.kind === "keybindings.invalid-entry")
-          ? gt`aide ignores these entries in keybindings.json until they are fixed or removed.`
+          ? gt`platy ignores these entries in keybindings.json until they are fixed or removed.`
           : undefined
       }
     >

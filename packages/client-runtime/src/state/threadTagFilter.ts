@@ -1,9 +1,9 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import {
   isListedThreadLineage,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 
 import { threadKey } from "./entities.ts";
 
@@ -32,15 +32,6 @@ export function visibilityParentKey(
     return threadKey({ environmentId, threadId: parentId });
   }
   return thread.delegatedFrom === undefined ? null : threadKey(thread.delegatedFrom);
-}
-
-/** Items referencing a scoped thread that the tag filter leaves visible. */
-export function visibleThreadRefs<Row extends ScopedThreadRef>(
-  rows: ReadonlyArray<Row>,
-  hiddenKeys: ReadonlySet<string>,
-): ReadonlyArray<Row> {
-  if (hiddenKeys.size === 0) return rows;
-  return rows.filter((row) => !hiddenKeys.has(threadKey(row)));
 }
 
 /**

@@ -1,10 +1,7 @@
-import { parseAssistantCitationHref } from "@aide/shared/assistantCitations";
-import { parseComposerContextHref } from "@aide/shared/composerContextReferences";
-import {
-  isWindowsDrivePathHref,
-  parseMarkdownSandboxFileLink,
-} from "@aide/shared/markdownLinks";
-import { parseThreadLinkHref } from "@aide/shared/threadLinks";
+import { parseAssistantCitationHref } from "@platy/shared/assistantCitations";
+import { parseComposerContextHref } from "@platy/shared/composerContextReferences";
+import { isWindowsDrivePathHref, parseMarkdownSandboxFileLink } from "@platy/shared/markdownLinks";
+import { parseThreadLinkHref } from "@platy/shared/threadLinks";
 
 import { isLocalEditorFileHref, rewriteMarkdownFileUriHref } from "../../markdown-links";
 

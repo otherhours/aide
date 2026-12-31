@@ -1,12 +1,12 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { resolveProviderMaintenanceCapabilitiesEffect } from "@aide/provider-core/server/maintenanceResolver";
+import { resolveProviderMaintenanceCapabilitiesEffect } from "@platy/provider-core/server/maintenanceResolver";
 import { PiMaintenanceResolver } from "./maintenance.ts";
 
 const noSpawn = ChildProcessSpawner.make(() =>
@@ -19,7 +19,7 @@ const resolveStandalone = Effect.fn(function* (
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-pi-maintenance-" });
+  const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-pi-maintenance-" });
   const releaseBinary = path.join(root, "pi release", "pi");
   yield* fileSystem.makeDirectory(path.join(root, "pi release", "export-html"), {
     recursive: true,

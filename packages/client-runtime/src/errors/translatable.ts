@@ -4,7 +4,6 @@ import * as Schema from "effect/Schema";
 /** What `msg()` returns: plain text, or an object that carries the text's values or context. */
 export type Marked = string | Msg;
 export const Marked = Schema.Union([Schema.String, Schema.declare(isMsg)]);
-export const isMarked = Schema.is(Marked);
 
 /**
  * One or more `msg()` sentences shown together, joined by a space. Errors carry it beside
@@ -97,7 +96,7 @@ export function translatableError(
 }
 
 /**
- * Attaches marked text to an error whose class lives in `@aide/contracts`, so it cannot
+ * Attaches marked text to an error whose class lives in `@platy/contracts`, so it cannot
  * declare the field. Use only when the error's `message` is exactly that text in English.
  */
 export function withI18nMessage<E extends Error>(

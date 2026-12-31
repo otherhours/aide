@@ -6,23 +6,20 @@ import * as NodeDns from "node:dns";
 import * as NodeOS from "node:os";
 import * as NodeSea from "node:sea";
 
-export const Platform = Context.Reference<NodeJS.Platform>("@aide/shared/HostProcess/Platform", {
+export const Platform = Context.Reference<NodeJS.Platform>("@platy/shared/HostProcess/Platform", {
   defaultValue: () => process.platform,
 });
 
 export const Architecture = Context.Reference<NodeJS.Architecture>(
-  "@aide/shared/HostProcess/Architecture",
+  "@platy/shared/HostProcess/Architecture",
   {
     defaultValue: () => process.arch,
   },
 );
 
-export const KernelRelease = Context.Reference<string>(
-  "@aide/shared/HostProcess/KernelRelease",
-  {
-    defaultValue: () => NodeOS.release(),
-  },
-);
+export const KernelRelease = Context.Reference<string>("@platy/shared/HostProcess/KernelRelease", {
+  defaultValue: () => NodeOS.release(),
+});
 
 // Both defaults need the same process report. A failed read can be transient.
 let cachedGlibcVersionRuntime: string | undefined;
@@ -46,26 +43,23 @@ function readGlibcVersionRuntime(): string | undefined {
   }
 }
 
-export const LinuxLibc = Context.Reference<"gnu" | "musl">(
-  "@aide/shared/HostProcess/LinuxLibc",
-  {
-    defaultValue: () => (readGlibcVersionRuntime() === undefined ? "musl" : "gnu"),
-  },
-);
+export const LinuxLibc = Context.Reference<"gnu" | "musl">("@platy/shared/HostProcess/LinuxLibc", {
+  defaultValue: () => (readGlibcVersionRuntime() === undefined ? "musl" : "gnu"),
+});
 
 /** The running glibc, such as `2.39`; undefined off glibc. */
 export const GlibcVersion = Context.Reference<string | undefined>(
-  "@aide/shared/HostProcess/GlibcVersion",
+  "@platy/shared/HostProcess/GlibcVersion",
   {
     defaultValue: readGlibcVersionRuntime,
   },
 );
 
-export const Hostname = Context.Reference<string>("@aide/shared/HostProcess/Hostname", {
+export const Hostname = Context.Reference<string>("@platy/shared/HostProcess/Hostname", {
   defaultValue: () => NodeOS.hostname(),
 });
 
-export const Username = Context.Reference<string | null>("@aide/shared/HostProcess/Username", {
+export const Username = Context.Reference<string | null>("@platy/shared/HostProcess/Username", {
   defaultValue: () => {
     try {
       return NodeOS.userInfo().username.trim() || null;
@@ -75,47 +69,41 @@ export const Username = Context.Reference<string | null>("@aide/shared/HostProce
   },
 });
 
-export const HomeDirectory = Context.Reference<string>(
-  "@aide/shared/HostProcess/HomeDirectory",
-  {
-    defaultValue: () => NodeOS.homedir(),
-  },
-);
+export const HomeDirectory = Context.Reference<string>("@platy/shared/HostProcess/HomeDirectory", {
+  defaultValue: () => NodeOS.homedir(),
+});
 
 export const Environment = Context.Reference<NodeJS.ProcessEnv>(
-  "@aide/shared/HostProcess/Environment",
+  "@platy/shared/HostProcess/Environment",
   {
     defaultValue: () => process.env,
   },
 );
 
 export const WorkingDirectory = Context.Reference<string>(
-  "@aide/shared/HostProcess/WorkingDirectory",
+  "@platy/shared/HostProcess/WorkingDirectory",
   {
     defaultValue: () => process.cwd(),
   },
 );
 
-export const ExecutablePath = Context.Reference<string>(
-  "@aide/shared/HostProcess/ExecutablePath",
-  {
-    defaultValue: () => process.execPath,
-  },
-);
+export const ExecutablePath = Context.Reference<string>("@platy/shared/HostProcess/ExecutablePath", {
+  defaultValue: () => process.execPath,
+});
 
 export const Arguments = Context.Reference<ReadonlyArray<string>>(
-  "@aide/shared/HostProcess/Arguments",
+  "@platy/shared/HostProcess/Arguments",
   {
     defaultValue: () => process.argv,
   },
 );
 
 /** Original shell command spelling; argv[0] and execPath instead identify the resolved binary. */
-export const InvokedAs = Context.Reference<string>("@aide/shared/HostProcess/InvokedAs", {
+export const InvokedAs = Context.Reference<string>("@platy/shared/HostProcess/InvokedAs", {
   defaultValue: () => process.argv0,
 });
 
-export const IsExecutable = Context.Reference<boolean>("@aide/shared/HostProcess/IsExecutable", {
+export const IsExecutable = Context.Reference<boolean>("@platy/shared/HostProcess/IsExecutable", {
   defaultValue: () => NodeSea.isSea(),
 });
 
@@ -130,7 +118,7 @@ export class HostnameLookupError extends Schema.TaggedError<HostnameLookupError>
 
 /** Includes hostname-resolved addresses absent from interfaces, such as Debian's 127.0.1.1 used by Firefox locks. */
 export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
-  "@aide/shared/HostProcess/Addresses",
+  "@platy/shared/HostProcess/Addresses",
   {
     // The enclosing operation owns the span for this inline handler.
     defaultValue: Effect.fnUntraced(function* () {
@@ -155,7 +143,7 @@ export const Addresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
  * (macOS utun, WireGuard, tun), which no LAN peer reaches.
  */
 export const TunnelAddresses = Context.Reference<Effect.Effect<ReadonlySet<string>>>(
-  "@aide/shared/HostProcess/TunnelAddresses",
+  "@platy/shared/HostProcess/TunnelAddresses",
   {
     defaultValue: () =>
       Effect.sync(
@@ -173,7 +161,7 @@ export const TunnelAddresses = Context.Reference<Effect.Effect<ReadonlySet<strin
 
 export const NetworkInterfaces = Context.Reference<
   () => ReturnType<typeof NodeOS.networkInterfaces>
->("@aide/shared/HostProcess/NetworkInterfaces", {
+>("@platy/shared/HostProcess/NetworkInterfaces", {
   defaultValue: () => NodeOS.networkInterfaces,
 });
 
@@ -195,7 +183,7 @@ const readInternetAddress = Effect.promise(async () => {
 
 /** The local IPv4 address new internet connections use; undefined offline and on Windows. */
 export const InternetAddress = Context.Reference<Effect.Effect<string | undefined>>(
-  "@aide/shared/HostProcess/InternetAddress",
+  "@platy/shared/HostProcess/InternetAddress",
   {
     // Not tried on Windows yet: the UDP bind may make its firewall ask the user.
     defaultValue: () =>
@@ -204,18 +192,18 @@ export const InternetAddress = Context.Reference<Effect.Effect<string | undefine
 );
 
 export const AvailableMemoryBytes = Context.Reference<() => number>(
-  "@aide/shared/HostProcess/AvailableMemoryBytes",
+  "@platy/shared/HostProcess/AvailableMemoryBytes",
   { defaultValue: () => process.availableMemory },
 );
 
 export const TotalMemoryBytes = Context.Reference<() => number>(
-  "@aide/shared/HostProcess/TotalMemoryBytes",
+  "@platy/shared/HostProcess/TotalMemoryBytes",
   {
     defaultValue: () => NodeOS.totalmem,
   },
 );
 
-export const UserId = Context.Reference<number | undefined>("@aide/shared/HostProcess/UserId", {
+export const UserId = Context.Reference<number | undefined>("@platy/shared/HostProcess/UserId", {
   defaultValue: () => process.getuid?.(),
 });
 

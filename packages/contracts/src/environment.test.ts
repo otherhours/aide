@@ -19,7 +19,7 @@ describe("ExecutionEnvironmentDescriptor", () => {
     for (const installation of [
       { kind: "npx" },
       { kind: "npm-global", prefix: "/opt/node" },
-      { kind: "aide-launcher", launcher: "/opt/bin/aide", baseDir: "/data/aide" },
+      { kind: "platy-launcher", launcher: "/opt/bin/platy", baseDir: "/data/platy" },
     ]) {
       expect(
         decodeDescriptor({
@@ -28,7 +28,7 @@ describe("ExecutionEnvironmentDescriptor", () => {
         }).capabilities.serverInstallation,
       ).toEqual(installation);
     }
-    const spaced = { kind: "aide-launcher", launcher: "/opt/bin/aide ", baseDir: " /data/aide " };
+    const spaced = { kind: "platy-launcher", launcher: "/opt/bin/platy ", baseDir: " /data/platy " };
     expect(
       decodeDescriptor({
         ...descriptor,
@@ -38,7 +38,7 @@ describe("ExecutionEnvironmentDescriptor", () => {
     for (const installation of [
       { kind: "future-manager" },
       { kind: "npm-global" },
-      { kind: "aide-launcher", launcher: "aide" },
+      { kind: "platy-launcher", launcher: "platy" },
     ]) {
       expect(
         decodeDescriptor({

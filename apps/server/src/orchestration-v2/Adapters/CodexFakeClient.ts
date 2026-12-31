@@ -397,8 +397,7 @@ export const makeFakeCodexClient = Effect.fn("CodexFakeClient.make")(function* (
     switch (method) {
       case "initialize":
         return Effect.succeed({
-          userAgent:
-            options.userAgent ?? "aide/0.200.0 (Linux 6.8.0; x86_64) test (aide; 0.1.0)",
+          userAgent: options.userAgent ?? "platy/0.200.0 (Linux 6.8.0; x86_64) test (platy; 0.1.0)",
           codexHome: options.codexHome ?? "/tmp/fake-codex-home",
           platformFamily: "unix",
           platformOs: "linux",

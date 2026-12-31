@@ -1,4 +1,4 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@platy/shared/graphemes";
 import { formatFixed } from "../../lib/formatBytes";
 
 export function formatDiagnosticsDuration(value: number): string {

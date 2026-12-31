@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderSessionId, ThreadId } from "@aide/contracts/baseSchemas";
-import { AgentScope } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { ProviderSessionId, ThreadId } from "@platy/contracts/baseSchemas";
+import { AgentScope } from "@platy/shared/AgentScope";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -259,7 +259,7 @@ describe("CursorAgentSdkProcessRunner", () => {
   const writeFakeWorker = Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const dir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cursor-worker-test-" });
+    const dir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-cursor-worker-test-" });
     const scriptPath = path.join(dir, "fake-worker.cjs");
     yield* fs.writeFileString(scriptPath, FAKE_WORKER_SCRIPT);
     return scriptPath;

@@ -1,4 +1,4 @@
-import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
+import type { EnvironmentCloudLinkStateResult } from "@platy/contracts/environmentHttp";
 import { describe, expect, it } from "vite-plus/test";
 
 import { cloudChangeReplacesLink } from "./remoteRelayState.ts";

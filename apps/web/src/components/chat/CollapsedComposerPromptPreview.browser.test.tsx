@@ -1,11 +1,11 @@
 import "~/index.css";
 
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { serializeAssistantCitation } from "@aide/shared/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@platy/contracts/baseSchemas";
+import { serializeAssistantCitation } from "@platy/shared/assistantCitations";
 import { expect, it } from "vite-plus/test";
 
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
-import { environmentContextRecord } from "@aide/shared/composerContextReferences";
+import { formatInlineContextReference } from "@platy/client-runtime/composer-editor/inline-context-references";
+import { environmentContextRecord } from "@platy/shared/composerContextReferences";
 import { environmentContextReference } from "~/lib/composerContextRecords";
 import { composerContextRecordsFromDraft } from "../composerContextPresentation";
 import { render } from "../../../test/render";

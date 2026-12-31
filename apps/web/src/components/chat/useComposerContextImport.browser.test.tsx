@@ -1,22 +1,22 @@
 import {
   collectComposerContextReferences,
   toKindScopedComposerContextId,
-} from "@aide/shared/composerContextReferences";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+} from "@platy/shared/composerContextReferences";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import {
   makeThreadRequestsResolvedAnnouncer,
   type PendingThreadRequests,
-} from "@aide/client-runtime/state/thread-requests";
+} from "@platy/client-runtime/state/thread-requests";
 import * as Atom from "effect/reactivity/Atom";
 import { useEffect } from "react";
-import { EnvironmentId, RuntimeRequestId, ThreadId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aide/contracts/chatAttachment";
-import { type ComposerContextRecord, ComposerContextId } from "@aide/contracts/composerContext";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@platy/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@platy/contracts/chatAttachment";
+import { type ComposerContextRecord, ComposerContextId } from "@platy/contracts/composerContext";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render, stubGlobal } from "../../../test/render";
 import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@platy/client-runtime/composer-editor/inline-context-references";
 import { rememberCopiedComposerAttachments } from "../../lib/copiedComposerAttachments";
 import {
   questionAttachmentDraftId,

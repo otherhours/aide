@@ -1,7 +1,7 @@
-import { ORCHESTRATION_V2_WS_METHODS } from "@aide/contracts/orchestrationV2";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import type { TerminalAttachStreamEvent, TerminalEvent } from "@aide/contracts/terminal";
-import { SOCKET_BYTE_WINDOWED_STREAMS } from "@aide/shared/socketFrameParts";
+import { ORCHESTRATION_V2_WS_METHODS } from "@platy/contracts/orchestrationV2";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import type { TerminalAttachStreamEvent, TerminalEvent } from "@platy/contracts/terminal";
+import { SOCKET_BYTE_WINDOWED_STREAMS } from "@platy/shared/socketFrameParts";
 import type * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";

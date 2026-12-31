@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-kiro",
+  "name": "@platy/provider-kiro",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,10 +9,10 @@
     "./testing": "./src/testing.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-acp": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-acp": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

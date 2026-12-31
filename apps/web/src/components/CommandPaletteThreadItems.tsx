@@ -1,19 +1,19 @@
-import { scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@platy/client-runtime/environment";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
   leadFor,
   nextShownOrder,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@aide/client-runtime/state/thread-search";
+} from "@platy/client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   isMessageWordMatch,
   PALETTE_MESSAGE_LIMIT,
   pickedQuery,
   rankMessageMatches,
-} from "@aide/shared/paletteSearch";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+} from "@platy/shared/paletteSearch";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import * as Atom from "effect/reactivity/Atom";
@@ -36,7 +36,7 @@ import { threadEnvironment } from "../state/threads";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { useAtomCommand } from "../state/use-atom-command";
 import { buildThreadRouteParams } from "../threadRoutes";
-import { formatRelativeTimeLabel } from "@aide/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@platy/client-runtime/relative-time";
 import type { SidebarThreadSummary } from "../types";
 import { buildThreadActionItems, ITEM_ICON_CLASS } from "./CommandPalette.logic";
 import { useEnvironmentLookups, useProjectLookups } from "./CommandPaletteLookups";

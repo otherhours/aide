@@ -1,4 +1,4 @@
-import { AssetCreateUrlInput } from "@aide/contracts/assets";
+import { AssetCreateUrlInput } from "@platy/contracts/assets";
 import {
   authScopeRequiredResponse,
   AuthAccessReadScope,
@@ -18,27 +18,27 @@ import {
   AuthTerminalReadScope,
   EnvironmentAuthorizationError,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
+} from "@platy/contracts/auth";
 import {
   CLIENT_GUARDED_RPC_SCOPES,
   clientRpcRequiredScopes,
-} from "@aide/contracts/clientRpcPermissions";
-import type { DeviceListInput } from "@aide/contracts/device";
+} from "@platy/contracts/clientRpcPermissions";
+import type { DeviceListInput } from "@platy/contracts/device";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2Command,
   type OrchestrationV2ThreadLaunchInput,
-} from "@aide/contracts/orchestrationV2";
-import { ProjectMutation } from "@aide/contracts/project";
-import { ProviderInstanceMutation } from "@aide/contracts/providerInstance";
-import { RpcScopeAuthorization, WS_METHODS, WsRpcGroup } from "@aide/contracts/rpc";
-import { SecretRequestAnswerInput, SecretStorePastedInput } from "@aide/contracts/secretRequest";
+} from "@platy/contracts/orchestrationV2";
+import { ProjectMutation } from "@platy/contracts/project";
+import { ProviderInstanceMutation } from "@platy/contracts/providerInstance";
+import { RpcScopeAuthorization, WS_METHODS, WsRpcGroup } from "@platy/contracts/rpc";
+import { SecretRequestAnswerInput, SecretStorePastedInput } from "@platy/contracts/secretRequest";
 import {
   ServerSettingsPatch,
   requiredScopesForServerSettingsPatch,
   requiredScopesForProjectMutation,
-} from "@aide/contracts/settings";
-import { containsSecretReference } from "@aide/contracts/settingsSecretValue";
+} from "@platy/contracts/settings";
+import { containsSecretReference } from "@platy/contracts/settingsSecretValue";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Layer from "effect/Layer";
@@ -248,6 +248,7 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.terminalOpen]: AuthTerminalOperateScope,
   [WS_METHODS.terminalAttach]: AuthTerminalOperateScope,
   [WS_METHODS.terminalObserve]: AuthTerminalReadScope,
+  [WS_METHODS.terminalRun]: AuthTerminalOperateScope,
   [WS_METHODS.terminalWrite]: AuthTerminalOperateScope,
   [WS_METHODS.terminalResize]: AuthTerminalOperateScope,
   [WS_METHODS.terminalClear]: AuthTerminalOperateScope,

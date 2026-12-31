@@ -13,17 +13,17 @@ import * as Result from "effect/Result";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Schema from "effect/Schema";
 
-export const RELAY_LINK_PROOF_TYP = "aide-env-link+jwt";
-export const RELAY_MINT_REQUEST_TYP = "aide-cloud-mint+jwt";
-export const RELAY_HEALTH_REQUEST_TYP = "aide-cloud-health+jwt";
-export const RELAY_MINT_RESPONSE_TYP = "aide-env-mint+jwt";
-export const RELAY_HEALTH_RESPONSE_TYP = "aide-env-health+jwt";
-export const RELAY_ACTIVITY_PUBLISH_TYP = "aide-env-activity+jwt";
-export const RELAY_MANAGED_TUNNEL_RECOVERY_TYP = "aide-env-managed-tunnel-recovery+jwt";
-export const RELAY_HOOK_DELIVERY_TYP = "aide-relay-hook-delivery+jwt";
-export const RELAY_HOST_REQUEST_TYP = "aide-env-host-request+jwt";
-export const RELAY_HOOK_DELIVERY_HEADER = "x-aide-relay-delivery";
-const RELAY_KEY_MANIFEST_TYP = "aide-relay-key-manifest+jwt";
+export const RELAY_LINK_PROOF_TYP = "platy-env-link+jwt";
+export const RELAY_MINT_REQUEST_TYP = "platy-cloud-mint+jwt";
+export const RELAY_HEALTH_REQUEST_TYP = "platy-cloud-health+jwt";
+export const RELAY_MINT_RESPONSE_TYP = "platy-env-mint+jwt";
+export const RELAY_HEALTH_RESPONSE_TYP = "platy-env-health+jwt";
+export const RELAY_ACTIVITY_PUBLISH_TYP = "platy-env-activity+jwt";
+export const RELAY_MANAGED_TUNNEL_RECOVERY_TYP = "platy-env-managed-tunnel-recovery+jwt";
+export const RELAY_HOOK_DELIVERY_TYP = "platy-relay-hook-delivery+jwt";
+export const RELAY_HOST_REQUEST_TYP = "platy-env-host-request+jwt";
+export const RELAY_HOOK_DELIVERY_HEADER = "x-platy-relay-delivery";
+const RELAY_KEY_MANIFEST_TYP = "platy-relay-key-manifest+jwt";
 
 export class RelayJwtError extends Schema.TaggedError<RelayJwtError>()("RelayJwtError", {
   operation: Schema.Literals(["sign", "verify", "decode"]),
@@ -74,7 +74,7 @@ export const importRelayPrivateKey = (pem: string) =>
   Jwk.importPkcs8(Redacted.make(normalizePem(pem)), "EdDSA");
 
 /** Parses an SPKI PEM relay verification key once, for callers that verify repeatedly. */
-export const importRelayPublicKey = (pem: string) => Jwk.importSpki(normalizePem(pem), "EdDSA");
+const importRelayPublicKey = (pem: string) => Jwk.importSpki(normalizePem(pem), "EdDSA");
 
 // A parsed key carries its own algorithm, and a token must name that same one. PEM keys are EdDSA.
 const requireRelayAlgorithm = <K extends Jwk.PrivateKey | Jwk.PublicKey>(key: K) =>

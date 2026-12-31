@@ -1,7 +1,7 @@
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import type { ProviderUsageScan } from "@aide/provider-core/server/usage";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import type { ProviderUsageScan } from "@platy/provider-core/server/usage";
+import { writeFileStringAtomically } from "@platy/shared/atomicWrite";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -50,7 +50,7 @@ export class CursorUsageAccounts extends Context.Service<
     }) => Effect.Effect<ReadonlyArray<ProviderUsageScan>>;
     readonly awaitPersisted: Effect.Effect<void>;
   }
->()("@aide/provider-cursor/server/CursorUsageAccounts") {}
+>()("@platy/provider-cursor/server/CursorUsageAccounts") {}
 
 const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;

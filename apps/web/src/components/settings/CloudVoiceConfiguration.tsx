@@ -1,27 +1,24 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@aide/shared/speechCopy";
-import type { PreparedConnection } from "@aide/client-runtime/connection";
-import { hasFeatureFlag } from "@aide/client-runtime/state/server";
+import { cloudSpeechDisclosure } from "@platy/shared/speechCopy";
+import type { PreparedConnection } from "@platy/client-runtime/connection";
+import { hasFeatureFlag } from "@platy/client-runtime/state/server";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@aide/client-runtime/secret-request";
+} from "@platy/client-runtime/secret-request";
 import {
   getCloudSpeechKeys,
   getCloudSpeechModels,
   setCloudSpeechKey,
-} from "@aide/client-runtime/voice-input";
+} from "@platy/client-runtime/voice-input";
 import {
   AuthOrchestrationOperateScope,
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
-} from "@aide/contracts/auth";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import type { VoiceTranscriptionDestination } from "@aide/contracts/settings";
-import {
-  isSecretReference,
-  type SettingsSecretValue,
-} from "@aide/contracts/settingsSecretValue";
+} from "@platy/contracts/auth";
+import type { SecretProviderId } from "@platy/contracts/secretReference";
+import type { VoiceTranscriptionDestination } from "@platy/contracts/settings";
+import { isSecretReference, type SettingsSecretValue } from "@platy/contracts/settingsSecretValue";
 import {
   CloudSpeechApiKey,
   DEFAULT_OPENROUTER_TRANSCRIPTION_MODEL,
@@ -29,7 +26,7 @@ import {
   CLOUD_SPEECH_PROVIDER_NAMES,
   type CloudSpeechModel,
   type CloudSpeechProvider,
-} from "@aide/contracts/speech";
+} from "@platy/contracts/speech";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

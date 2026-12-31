@@ -5,22 +5,22 @@ import {
   AgentSessionSource,
   type AgentSessionImportInput,
   type AgentSessionImportResult,
-} from "@aide/contracts/agentSessions";
-import { EventId, ProjectId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_MODEL, DEFAULT_MODEL_BY_PROVIDER } from "@aide/contracts/model";
+} from "@platy/contracts/agentSessions";
+import { EventId, ProjectId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_MODEL, DEFAULT_MODEL_BY_PROVIDER } from "@platy/contracts/model";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
   OrchestrationV2ProviderThread,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import {
   DEFAULT_PROVIDER_INTERACTION_MODE,
   DEFAULT_RUNTIME_MODE,
   isRuntimeModeAbove,
-} from "@aide/contracts/providerPolicy";
-import { normalizeProjectPathForComparison } from "@aide/shared/path";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@platy/contracts/providerPolicy";
+import { normalizeProjectPathForComparison } from "@platy/shared/path";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -31,7 +31,7 @@ import * as Stream from "effect/Stream";
 
 import * as EventSink from "../orchestration-v2/EventSink.ts";
 import * as ImportedHistory from "../orchestration-v2/importedHistory.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectionMaintenance from "../orchestration-v2/ProjectionMaintenance.ts";
 import * as ProviderAdapterRegistry from "../orchestration-v2/ProviderAdapterRegistry.ts";
@@ -696,6 +696,6 @@ type AgentSessionImporterShape = Effect.Success<typeof make>;
 export class AgentSessionImporter extends Context.Service<
   AgentSessionImporter,
   AgentSessionImporterShape
->()("aide/project/AgentSessionImporter") {}
+>()("platy/project/AgentSessionImporter") {}
 
 export const layer = Layer.effect(AgentSessionImporter, make);

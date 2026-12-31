@@ -1,4 +1,4 @@
-import { secretForUrl } from "@aide/client-runtime/secret-request";
+import { secretForUrl } from "@platy/client-runtime/secret-request";
 import {
   type UsageSourceKind,
   usageSourceId,
@@ -8,12 +8,12 @@ import {
   usageSourceUrlProblem,
   usageSourceUrlTaken,
   usageSourceWithUrl,
-} from "@aide/client-runtime/usage-sources";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SecretReference } from "@aide/contracts/secretReference";
-import type { UnifiedSettings, UsageLimitSourceConfig } from "@aide/contracts/settings";
-import { isSecretReference } from "@aide/contracts/settingsSecretValue";
-import type { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
+} from "@platy/client-runtime/usage-sources";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SecretReference } from "@platy/contracts/secretReference";
+import type { UnifiedSettings, UsageLimitSourceConfig } from "@platy/contracts/settings";
+import { isSecretReference } from "@platy/contracts/settingsSecretValue";
+import type { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useId, useState } from "react";
 

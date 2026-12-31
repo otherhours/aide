@@ -1,10 +1,10 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
-test("A new thread title does not split a joined emoji", WEB, async ({ aide, app, screen }) => {
-  await aide.project("demo");
-  await aide.open();
+test("A new thread title does not split a joined emoji", WEB, async ({ platy, app, screen }) => {
+  await platy.project("demo");
+  await platy.open();
 
   const prefix = "Please review the changes we made in this module";
   const composer = screen.getByRole("textbox");

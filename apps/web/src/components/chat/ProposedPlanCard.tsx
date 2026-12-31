@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@aide/shared/proposedPlanText";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@platy/shared/proposedPlanText";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, useState, useId, type ComponentProps } from "react";
 import { AssistantCitationSource } from "./AssistantCitationSource";
@@ -7,10 +7,10 @@ import { findRevealRef } from "./markdownFindContext";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthFilesystemWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/state/runtime";
+import { AuthFilesystemWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import {
   buildCollapsedProposedPlanPreviewMarkdown,
   buildProposedPlanMarkdownFilename,

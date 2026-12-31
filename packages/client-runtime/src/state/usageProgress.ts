@@ -1,4 +1,4 @@
-import type { UsageProviderKind, UsageSummary } from "@aide/contracts/usage";
+import type { UsageProviderKind, UsageSummary } from "@platy/contracts/usage";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -37,41 +37,6 @@ export function updatingProvidersLabel(
   return providers.length === 1
     ? resolve(msg`Updating ${{ provider: providerLabel(providers[0]!) }}…`)
     : resolve(msg`Updating ${{ count: providers.length }} providers…`);
-}
-
-export function usageProgress(
-  environments: readonly UsageProgressEnvironment[],
-  {
-    refreshing = false,
-    providerLabel,
-  }: {
-    readonly refreshing?: boolean;
-    readonly providerLabel: (provider: UsageProviderKind) => string;
-  },
-  resolve: M = mSource,
-) {
-  const progress = environments.map((environment) => ({
-    label: environment.label,
-    ...usageEnvironmentProgress(environment, refreshing),
-  }));
-  const waiting = progress.filter(({ phase }) => phase === "loading" || phase === "stale");
-  const providers = [
-    ...new Set(progress.flatMap((entry) => (entry.phase === "partway" ? entry.providers : []))),
-  ];
-  const answered = progress.some(({ phase }) => phase === "partway" || phase === "ready");
-  return {
-    dimmed: !answered && progress.some(({ phase }) => phase === "stale"),
-    label:
-      waiting.length === 0
-        ? providers.length === 0
-          ? null
-          : updatingProvidersLabel(providers, providerLabel, resolve)
-        : environments.length === 1
-          ? resolve(msg("Updating…"))
-          : waiting.length === 1
-            ? resolve(msg`Updating ${{ environment: waiting[0]!.label }}…`)
-            : resolve(msg`Updating ${{ count: waiting.length }} environments…`),
-  };
 }
 
 export function usageLoadingState(

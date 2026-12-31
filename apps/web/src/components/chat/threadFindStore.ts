@@ -1,7 +1,7 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { OrchestrationV2SearchThreadResult } from "@aide/contracts/orchestrationV2";
-import type { OrchestrationThreadSearchMatch } from "@aide/contracts/threadSearch";
-import { parseScopedThreadKey, scopedThreadKey } from "@aide/client-runtime/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { OrchestrationV2SearchThreadResult } from "@platy/contracts/orchestrationV2";
+import type { OrchestrationThreadSearchMatch } from "@platy/contracts/threadSearch";
+import { parseScopedThreadKey, scopedThreadKey } from "@platy/client-runtime/environment";
 import {
   findMessagePhrase,
   findSearchTokenRanges,
@@ -9,7 +9,7 @@ import {
   isMessageWordAt,
   isMessageWordStartAt,
   messageSearchTokens,
-} from "@aide/shared/paletteSearch";
+} from "@platy/shared/paletteSearch";
 import { create, useStore } from "zustand";
 import { useOwnerWindow } from "~/lib/ownerWindow";
 import type { ThemeAppearance } from "~/themePalette";

@@ -3,8 +3,8 @@
 // base and passes on head. See docs/internals/15_testing.md#scenarios.
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { fromJsonStringPretty } from "@aide/shared/schemaJson";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { fromJsonStringPretty } from "@platy/shared/schemaJson";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -258,7 +258,7 @@ const runSide = Effect.fn("prove.runSide")(function* (
       ["run", scenarioPath, "--target", target, "--output", path.relative(scripts, outDir)],
       {
         cwd: scripts,
-        env: { ...environment, AIDE_SCENARIO_APP_DIR: appDir, E2E_TELEMETRY_DISABLED: "1" },
+        env: { ...environment, PLATY_SCENARIO_APP_DIR: appDir, E2E_TELEMETRY_DISABLED: "1" },
         // The report says how the run went; e2e's exit code only repeats it.
         allowExit: [0, 1, 2, 3, 4],
         echo: true,
@@ -280,14 +280,6 @@ const runSide = Effect.fn("prove.runSide")(function* (
   return result;
 });
 
-/** The one target a scenario runs on: an iOS scenario imports `aide-mobile.ts`, a web one does not. */
-const targetOf = Effect.fn("prove.targetOf")(function* (scenarioPath: string) {
-  const fs = yield* FileSystem.FileSystem;
-  const source = yield* fs.readFileString(scenarioPath).pipe(Effect.orElseSucceed(() => ""));
-  return source.includes("aide-mobile") ? "ios" : "web";
-});
-
-/** Uploads the captures and maps each to its URL; a failed upload leaves the map empty. */
 const upload = Effect.fn("prove.upload")(function* (
   uploadCommand: string,
   captures: ReadonlyArray<string>,
@@ -326,8 +318,8 @@ const prove = Effect.fn("prove")(function* (input: {
   // A proof left by an earlier run must not be read as this one's.
   yield* fs.remove(proveDir, { recursive: true, force: true });
   yield* fs.makeDirectory(proveDir, { recursive: true });
-  // Only that target's app starts: a web scenario needs no Metro and no device.
-  const target = Option.getOrElse(input.target, () => "") || (yield* targetOf(scenarioPath));
+  // Only the web target runs.
+  const target = Option.getOrElse(input.target, () => "") || "web";
   const base = yield* runSide("base", input.base, scenarioPath, target);
   const head = yield* runSide("head", input.head, scenarioPath, target);
   const links = Option.isSome(input.uploadCommand)
@@ -369,9 +361,7 @@ const command = Command.make(
       Flag.optional,
     ),
     target: Flag.String("target").pipe(
-      Flag.withDescription(
-        "Target to run on: web or ios. Default: ios when the scenario imports aide-mobile.ts, else web.",
-      ),
+      Flag.withDescription("Target to run on (defaults to web)."),
       Flag.optional,
     ),
   },

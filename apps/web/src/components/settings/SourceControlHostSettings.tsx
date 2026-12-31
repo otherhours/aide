@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SourceControlDefinition } from "@aide/client-runtime/source-control-clients";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SourceControlDefinition } from "@platy/client-runtime/source-control-clients";
 import * as Equal from "effect/Equal";
 import { T } from "gt-react";
 import { useState } from "react";

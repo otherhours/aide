@@ -4,9 +4,9 @@ import {
   isSharedAddressSpaceHost,
   isTailnetHost,
   normalizeHostname,
-} from "@aide/shared/hostClassification";
-import { parseUrl } from "@aide/shared/url";
-import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
+} from "@platy/shared/hostClassification";
+import { parseUrl } from "@platy/shared/url";
+import type { DesktopSshEnvironmentTarget } from "@platy/contracts/ipc";
 import * as Option from "effect/Option";
 
 import {
@@ -633,11 +633,6 @@ export function pendingRouteOrder(
   const saved = new Set(savedIds);
   if (!pending.every((id) => saved.has(id))) return null;
   return pending.some((id, index) => id !== savedIds[index]) ? pending : null;
-}
-
-/** Whether a remote relay sign-out removes the whole environment. */
-export function removedWithRelay(entry: ConnectionCatalogEntry): boolean {
-  return routesAfterSignOut(connectionRoutes(entry)).length === 0;
 }
 
 export function sshTargetKey(target: DesktopSshEnvironmentTarget): string {

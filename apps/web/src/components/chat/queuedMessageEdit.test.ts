@@ -1,15 +1,15 @@
-import { EnvironmentId, MessageId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, MessageId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import {
   ComposerContextId,
   type ReviewCommentContextRecord,
-} from "@aide/contracts/composerContext";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+} from "@platy/contracts/composerContext";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import {
   environmentContextRecord,
   formatComposerContextReference,
   threadContextRecord,
-} from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextReferences";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import {
   composerTargetKey,

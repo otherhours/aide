@@ -1,29 +1,29 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A BOM-prefixed paste keeps its fenced thread link literal and chips the link after it",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const linked = await aide.thread({
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const linked = await platy.thread({
       project,
       title: "Release notes",
       messages: ["Draft the notes"],
     });
-    const thread = await aide.thread({
+    const thread = await platy.thread({
       project,
       title: "Follow-up",
       messages: ["Start a follow-up"],
     });
-    await aide.open(thread);
+    await platy.open(thread);
     const composer = screen.getByRole("textbox");
     await composer.tap();
     await browser.evaluate((threadId: string) => {
       const environmentId = decodeURIComponent(window.location.pathname.split("/")[1]!);
-      const link = `<aide-thread://v2/${environmentId}/${threadId}>`;
+      const link = `<platy-thread://v2/${environmentId}/${threadId}>`;
       const clipboardData = new DataTransfer();
       clipboardData.setData("text/plain", `\uFEFF~~~\n${link}\n~~~\n${link}`);
       const editor = document.activeElement;
@@ -34,7 +34,7 @@ test(
     }, linked.threadId);
     await composer.getByText("Plain text", { exact: true }).waitFor();
     await app.screenshot("pasted-bom-fence");
-    await expect(composer.getByText(/^<aide-thread:\/\/v2\//)).toBeVisible();
+    await expect(composer.getByText(/^<platy-thread:\/\/v2\//)).toBeVisible();
     await expect(composer.getByText("Release notes", { exact: true })).toBeVisible();
   },
 );

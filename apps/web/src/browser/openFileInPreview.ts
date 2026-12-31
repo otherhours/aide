@@ -1,12 +1,9 @@
-import type { AssetCreateUrlResult, AssetResource } from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewOpenInput, PreviewSessionSnapshot } from "@aide/contracts/preview";
-import { mediaFileReference } from "@aide/client-runtime/media-reference";
-import {
-  type AtomCommandResult,
-  mapAtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
+import type { AssetCreateUrlResult, AssetResource } from "@platy/contracts/assets";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PreviewOpenInput, PreviewSessionSnapshot } from "@platy/contracts/preview";
+import { mediaFileReference } from "@platy/client-runtime/media-reference";
+import { type AtomCommandResult, mapAtomCommandResult } from "@platy/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -29,7 +26,7 @@ import {
 
 import { resolveBrowserDefaults } from "./browserDefaults";
 import { getMessages, msg } from "gt-react";
-import { markedTextEnglish, type MarkedText } from "@aide/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@platy/client-runtime/errors";
 
 export const isBrowserPreviewFile = (path: string): boolean => /\.(?:html?|pdf)$/i.test(path);
 

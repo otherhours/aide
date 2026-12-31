@@ -1,6 +1,6 @@
-import { TextGenerationError } from "@aide/contracts/git";
-import type { OrchestrationV2ProviderCapabilities } from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { TextGenerationError } from "@platy/contracts/git";
+import type { OrchestrationV2ProviderCapabilities } from "@platy/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

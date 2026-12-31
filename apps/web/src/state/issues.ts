@@ -6,11 +6,11 @@ import {
   type IssueCandidatesTarget,
   type IssueListTarget,
   type MergedIssueList,
-} from "@aide/client-runtime/state/issues";
+} from "@platy/client-runtime/state/issues";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { IssueState, ThreadIssueLink } from "@aide/contracts/issue";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { IssueState, ThreadIssueLink } from "@platy/contracts/issue";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";

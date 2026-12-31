@@ -1,11 +1,11 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { PROVIDER_DISPLAY_NAMES } from "@platy/contracts/model";
 import {
   defaultInstanceIdForDriver,
   type ProviderDriverKind,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+} from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { type M, mSource, msg, part, plural } from "gt-i18n";
 
 import { thrownErrorMessage } from "./errors/translatable.ts";
@@ -14,7 +14,6 @@ import {
   isProviderUpdateActive,
   providerUpdateCheckFailed,
 } from "./providerUpdate.ts";
-import type { ProvidersEnvironment } from "./providersMatrix.ts";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
@@ -91,7 +90,7 @@ function hasOneClickUpdateProviderCandidate(
     return false;
   }
 
-  // A null command is an installer aide runs itself, such as a managed runtime.
+  // A null command is an installer platy runs itself, such as a managed runtime.
   const updateCommands = new Set<string | null>();
   for (const provider of driverProviders) {
     if (!isProviderUpdateCandidate(provider)) {
@@ -116,7 +115,7 @@ export function canOneClickUpdateProviderCandidate(
   );
 }
 
-/** What "Update all" updates on one environment: each driver once, where aide can do it itself. */
+/** What "Update all" updates on one environment: each driver once, where platy can do it itself. */
 export const providerUpdateTargets = (
   providers: ReadonlyArray<ServerProvider>,
 ): ReadonlyArray<ProviderUpdateCandidate> =>
@@ -255,16 +254,7 @@ export interface ProviderUpdateMachine {
   readonly candidates: ReadonlyArray<Pick<ServerProvider, "driver" | "instanceId">>;
 }
 
-/** The environments that "Update all" reaches, of those a page covers. */
-export const providerUpdateMachines = (
-  environments: ReadonlyArray<ProvidersEnvironment>,
-): ReadonlyArray<ProviderUpdateMachine> =>
-  environments.flatMap(({ environmentId, label, online, canManage, providers }) => {
-    const candidates = online && canManage ? providerUpdateTargets(providers) : [];
-    return candidates.length === 0 ? [] : [{ environmentId, label, candidates }];
-  });
-
-/** Names the providers aide could update here, but whose latest version it could not look up. */
+/** Names the providers platy could update here, but whose latest version it could not look up. */
 export const uncheckedProviderNames = (providers: ReadonlyArray<ServerProvider>): string => {
   const names = providers
     .filter(
@@ -286,21 +276,6 @@ export function uncheckedProvidersNote(
   if (unchecked.length === 0) return null;
   const list = unchecked.map(({ label, names }) => `${label} (${names})`).join(", ");
   return resolve(msg`Could not check for provider updates: ${{ machines: list }}`);
-}
-
-/** What "Update all" says on a page: what it updates, if anything, then what it could not check. */
-export function providerUpdateFooter(
-  summary: string | null,
-  environments: ReadonlyArray<ProvidersEnvironment>,
-  resolve: M = mSource,
-): string | null {
-  const note = uncheckedProvidersNote(
-    environments.flatMap(({ label, online, canManage, providers }) =>
-      online && canManage ? [{ label, names: uncheckedProviderNames(providers) }] : [],
-    ),
-    resolve,
-  );
-  return [summary, note].filter((line) => line !== null).join("\n") || null;
 }
 
 /** Updates every machine's providers at once. */
@@ -337,30 +312,4 @@ export async function updateProvidersOn(
     }),
   );
   return batches.flat();
-}
-
-/** One line on what "Update all" is about to update: "3 updates on Mac mini." */
-export function providerUpdateSummary(
-  machines: ReadonlyArray<ProviderUpdateMachine>,
-  resolve: M = mSource,
-): string {
-  const count = machines.reduce((total, { candidates }) => total + candidates.length, 0);
-  const [only] = machines;
-  return resolve(
-    machines.length === 1 && only !== undefined
-      ? msg`${plural(
-          { count },
-          {
-            one: part`${{ count }} update on ${{ environment: only.label }}.`,
-            other: part`${{ count }} updates on ${{ environment: only.label }}.`,
-          },
-        )}`
-      : msg`${plural(
-          { count },
-          {
-            one: part`${{ count }} update on ${{ environments: machines.length }} environments.`,
-            other: part`${{ count }} updates on ${{ environments: machines.length }} environments.`,
-          },
-        )}`,
-  );
 }

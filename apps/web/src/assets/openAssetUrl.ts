@@ -1,5 +1,5 @@
-import type { AssetResource } from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { AssetResource } from "@platy/contracts/assets";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { useState } from "react";
 
 import { type AssetUrlState, useAssetUrlState, useShownImageAssetUrlState } from "./assetUrls";

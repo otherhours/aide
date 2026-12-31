@@ -1,27 +1,24 @@
-import {
-  AuthOrchestrationOperateScope,
-  EnvironmentAuthorizationError,
-} from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { EDITORS, EditorId } from "@aide/contracts/editor";
+import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { EDITORS, EditorId } from "@platy/contracts/editor";
 import {
   mapAtomCommandResult,
   type AtomCommandFailure,
   type AtomCommandResult,
-} from "@aide/client-runtime/state/runtime";
-import { parseFileUrlHref, splitFilePathPosition } from "@aide/shared/fileLinks";
-import { safeDecodeURIComponent } from "@aide/shared/markdownLinks";
+} from "@platy/client-runtime/state/runtime";
+import { parseFileUrlHref, splitFilePathPosition } from "@platy/shared/fileLinks";
+import { safeDecodeURIComponent } from "@platy/shared/markdownLinks";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";
 import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "./hooks/useLocalStorage";
-import { markedTextEnglish, type MarkedText } from "@aide/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@platy/client-runtime/errors";
 import { shellEnvironment } from "./state/shell";
 import { useAtomCommand } from "./state/use-atom-command";
 import { readEnvironmentScope } from "./state/session";
 
-const LAST_EDITOR_KEY = "aide:last-editor";
+const LAST_EDITOR_KEY = "platy:last-editor";
 
 export class PreferredEditorEnvironmentRequiredError extends Schema.TaggedError<PreferredEditorEnvironmentRequiredError>()(
   "PreferredEditorEnvironmentRequiredError",

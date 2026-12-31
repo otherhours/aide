@@ -1,14 +1,17 @@
 import type {
   ProviderApprovalOption,
   ProviderUserInputAnswers,
-} from "@aide/contracts/providerPolicy";
-import type { UserInputQuestion } from "@aide/contracts/providerRuntime";
-import { isWorkspaceImagePreviewPath } from "@aide/shared/filePreview";
-import { resolveAideMcpToolId, AIDE_MCP_TOOL_NAMES } from "@aide/shared/aideMcpToolPresentation";
+} from "@platy/contracts/providerPolicy";
+import type { UserInputQuestion } from "@platy/contracts/providerRuntime";
+import { isWorkspaceImagePreviewPath } from "@platy/shared/filePreview";
+import {
+  resolvePlatyMcpToolId,
+  PLATY_MCP_TOOL_NAMES,
+} from "@platy/shared/platyMcpToolPresentation";
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
-} from "@aide/shared/toolOutput";
+} from "@platy/shared/toolOutput";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
@@ -18,19 +21,19 @@ import * as AcpWireSchema from "effect-acp/schema-v1";
 import {
   ACP_RAW_INPUT_PATH_KEYS,
   acpChangedPathsOfToolCall,
-} from "@aide/provider-acp/server/clientPolicy";
+} from "@platy/provider-acp/server/clientPolicy";
 import type {
   AcpAdapterFlavor,
   AcpApprovalPresentation,
   AcpPromptSteerBoundary,
-} from "@aide/provider-acp/server/adapter";
-import { parseElicitationForm } from "@aide/provider-acp/server/elicitationForm";
+} from "@platy/provider-acp/server/adapter";
+import { parseElicitationForm } from "@platy/provider-acp/server/elicitationForm";
 import {
   extractMcpToolCallIdentity,
   extractPermissionFilePaths,
   type AcpPermissionRequest,
   type AcpToolCallState,
-} from "@aide/provider-acp/server/runtimeModel";
+} from "@platy/provider-acp/server/runtimeModel";
 
 import { TOOL_CALL, TOOL_SEARCH } from "../../mcp/McpToolExposure.ts";
 import {
@@ -619,7 +622,7 @@ function antigravityClientReadPath(update: {
 
 /**
  * The agent never completes a subagent's `client_view_file` call, then fails every open call
- * with the next unrelated step error. Report reads aide served as completed instead.
+ * with the next unrelated step error. Report reads platy served as completed instead.
  */
 export function makeAntigravityReadRepair() {
   type Outcome = "served" | "refused";
@@ -637,7 +640,7 @@ export function makeAntigravityReadRepair() {
     },
     /**
      * Each `fs/read_text_file` request answers the oldest open read of its path, in order.
-     * Returns the call a served read completes, so aide can report it without waiting.
+     * Returns the call a served read completes, so platy can report it without waiting.
      */
     attempted: (path: string, served: boolean) => {
       const outcome = served ? "served" : "refused";
@@ -717,40 +720,40 @@ function stripAntigravityToolSummary(value: unknown): unknown {
   return next;
 }
 
-const isAideMcpTool = (tool: string) =>
-  AIDE_MCP_TOOL_NAMES.has(tool) || tool === TOOL_CALL || tool === TOOL_SEARCH;
+const isPlatyMcpTool = (tool: string) =>
+  PLATY_MCP_TOOL_NAMES.has(tool) || tool === TOOL_CALL || tool === TOOL_SEARCH;
 
-const RENAMED_AIDE_MCP_SERVER = /^aide_[0-9a-f]{8}$/;
-const RENAMED_AIDE_MCP_TITLE =
-  /^Run mcp_(?<server>aide_[0-9a-f]{8})_(?<tool>[A-Za-z0-9_]+)(?<ask>\??)$/;
+const RENAMED_PLATY_MCP_SERVER = /^platy_[0-9a-f]{8}$/;
+const RENAMED_PLATY_MCP_TITLE =
+  /^Run mcp_(?<server>platy_[0-9a-f]{8})_(?<tool>[A-Za-z0-9_]+)(?<ask>\??)$/;
 
 /**
- * Sessions of one agy register aide's server under one name with their own credentials, and agy
- * calls every one after the first `aide_<8 hex>`. This names it `aide` again in the title of a
+ * Sessions of one agy register platy's server under one name with their own credentials, and agy
+ * calls every one after the first `platy_<8 hex>`. This names it `platy` again in the title of a
  * call and in what call_mcp_tool is given. A server the session configured under such a name is
- * the user's own and keeps it, as does any call to a tool that is not aide's.
+ * the user's own and keeps it, as does any call to a tool that is not platy's.
  */
-export function withAntigravityAideMcpServerName<
+export function withAntigravityPlatyMcpServerName<
   Call extends { readonly title?: string | null | undefined; readonly rawInput?: unknown },
 >(call: Call, isConfiguredMcpServer: (name: string) => boolean): Call {
   const renamed =
-    typeof call.title === "string" ? RENAMED_AIDE_MCP_TITLE.exec(call.title)?.groups : undefined;
+    typeof call.title === "string" ? RENAMED_PLATY_MCP_TITLE.exec(call.title)?.groups : undefined;
   if (
     renamed?.server !== undefined &&
     renamed.tool !== undefined &&
-    isAideMcpTool(renamed.tool) &&
+    isPlatyMcpTool(renamed.tool) &&
     !isConfiguredMcpServer(renamed.server)
   ) {
-    return { ...call, title: `Run mcp_aide_${renamed.tool}${renamed.ask ?? ""}` };
+    return { ...call, title: `Run mcp_platy_${renamed.tool}${renamed.ask ?? ""}` };
   }
   const rawInput = call.rawInput;
   return Predicate.isObject(rawInput) &&
     typeof rawInput.ServerName === "string" &&
     typeof rawInput.ToolName === "string" &&
-    RENAMED_AIDE_MCP_SERVER.test(rawInput.ServerName) &&
-    isAideMcpTool(rawInput.ToolName) &&
+    RENAMED_PLATY_MCP_SERVER.test(rawInput.ServerName) &&
+    isPlatyMcpTool(rawInput.ToolName) &&
     !isConfiguredMcpServer(rawInput.ServerName)
-    ? { ...call, rawInput: { ...rawInput, ServerName: "aide" } }
+    ? { ...call, rawInput: { ...rawInput, ServerName: "platy" } }
     : call;
 }
 
@@ -760,11 +763,11 @@ type AntigravityToolUpdate = Extract<
 >;
 
 /**
- * agy adds its own `toolSummary` to MCP call arguments. aide records its MCP results under the
+ * agy adds its own `toolSummary` to MCP call arguments. platy records its MCP results under the
  * arguments it received, so the summary is dropped before the shared adapter matches them.
- * Untitled updates cannot be identified and are stripped too; titled non-aide calls keep it.
+ * Untitled updates cannot be identified and are stripped too; titled non-platy calls keep it.
  */
-function withoutAideMcpToolSummary(update: AntigravityToolUpdate): unknown {
+function withoutPlatyMcpToolSummary(update: AntigravityToolUpdate): unknown {
   const rawInput = update.rawInput;
   if (!Predicate.isObject(rawInput) || Array.isArray(rawInput)) return rawInput;
   if (typeof update.title === "string") {
@@ -779,7 +782,7 @@ function withoutAideMcpToolSummary(update: AntigravityToolUpdate): unknown {
     });
     if (
       identity === undefined ||
-      resolveAideMcpToolId(`${identity.server}.${identity.tool}`) === null
+      resolvePlatyMcpToolId(`${identity.server}.${identity.tool}`) === null
     ) {
       return rawInput;
     }
@@ -788,7 +791,7 @@ function withoutAideMcpToolSummary(update: AntigravityToolUpdate): unknown {
 }
 
 /** Stands in for a content entry the size limits removed or cut, so its paths read as unknown. */
-const UNREAD_TOOL_CONTENT = { type: "_aide_unknown", originalType: "unread", raw: null } as const;
+const UNREAD_TOOL_CONTENT = { type: "_platy_unknown", originalType: "unread", raw: null } as const;
 
 function namesSamePaths(
   sent: { readonly content: ReadonlyArray<unknown> },
@@ -847,7 +850,7 @@ export function normalizeAntigravitySessionUpdate(
   if (sent.sessionUpdate !== "tool_call" && sent.sessionUpdate !== "tool_call_update") {
     return notification;
   }
-  const update = withAntigravityAideMcpServerName(sent, isConfiguredMcpServer);
+  const update = withAntigravityPlatyMcpServerName(sent, isConfiguredMcpServer);
   const contentBudget = { nodes: 512, text: 32_000, images: MAX_TOOL_OUTPUT_IMAGES };
   const content = update.content?.flatMap((entry) => {
     const decoded = Option.getOrUndefined(
@@ -872,7 +875,7 @@ export function normalizeAntigravitySessionUpdate(
               update.rawInput,
               withSentRawInputPaths(
                 update.rawInput,
-                sanitizeAntigravityToolPayload(withoutAideMcpToolSummary(update)),
+                sanitizeAntigravityToolPayload(withoutPlatyMcpToolSummary(update)),
               ),
               update.status,
             ),

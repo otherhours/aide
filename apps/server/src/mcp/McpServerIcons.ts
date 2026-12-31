@@ -1,10 +1,10 @@
 /**
  * MCP server icons for Settings → Tools, sent as data URLs so clients load no arbitrary hosts. A
- * server aide is signed in to is asked for the icon it advertises (`serverInfo.icons`, over
+ * server platy is signed in to is asked for the icon it advertises (`serverInfo.icons`, over
  * `effect/ai`'s McpClient); otherwise, or failing that, the configured address's favicon.
  */
-import { readImageDimensions } from "@aide/shared/imageDimensions";
-import { extractPng } from "@aide/shared/png";
+import { readImageDimensions } from "@platy/shared/imageDimensions";
+import { extractPng } from "@platy/shared/png";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -103,7 +103,7 @@ export class McpServerIcons extends Context.Service<
   {
     /**
      * A data URL for the server at this address, or undefined when it shows none. `headers` are
-     * the ones an MCP request to it carries once signed in, aide's token included: with them, the
+     * the ones an MCP request to it carries once signed in, platy's token included: with them, the
      * icon it advertises comes first.
      */
     readonly iconFor: (
@@ -111,7 +111,7 @@ export class McpServerIcons extends Context.Service<
       headers?: Readonly<Record<string, string>>,
     ) => Effect.Effect<string | undefined>;
   }
->()("aide/mcp/McpServerIcons") {}
+>()("platy/mcp/McpServerIcons") {}
 
 const make = Effect.gen(function* () {
   const http = yield* HttpClient.HttpClient;
@@ -173,7 +173,7 @@ const make = Effect.gen(function* () {
   /** The first icon `initialize` advertises, from a session that closes as soon as it's read. */
   const advertised = Effect.fn("McpServerIcons.advertised")(
     function* (url: URL, headers: Readonly<Record<string, string>>) {
-      const client = yield* McpClient.make({ name: "aide", version: "1.0.0" }).pipe(
+      const client = yield* McpClient.make({ name: "platy", version: "1.0.0" }).pipe(
         Effect.provideServiceEffect(
           McpClient.Transport,
           McpClient.http({ url, protocol: McpProtocol.v2025_11_25, headers }),
@@ -190,7 +190,7 @@ const make = Effect.gen(function* () {
   );
 
   /**
-   * An advertised icon aide may fetch: inline data, or an address on the server's own origin. One
+   * An advertised icon platy may fetch: inline data, or an address on the server's own origin. One
    * elsewhere could name a private address behind a public host, so it isn't followed.
    */
   const advertisedImage = (
@@ -240,7 +240,7 @@ const make = Effect.gen(function* () {
     ) {
       return cached.icon;
     }
-    // Only addresses aide would contact for the server itself.
+    // Only addresses platy would contact for the server itself.
     const destination = parseCredentialDestination(url);
     if (destination === undefined) return undefined;
     const icon = yield* lookUp(destination, headers);

@@ -4,17 +4,17 @@ import type { AgentOptions, RunResult, SDKModel } from "@cursor/sdk";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { TextGenerationError } from "@aide/contracts/git";
-import type { ProviderSetupError } from "@aide/contracts/providerSetup";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import { TextGenerationError } from "@platy/contracts/git";
+import type { ProviderSetupError } from "@platy/contracts/providerSetup";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import type { CursorSettings } from "../settings.ts";
 
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@platy/provider-core/server/textGenerationOperations";
 import { cursorSdkModelSelection } from "./sdkModel.ts";
 import type { CursorAuth } from "./auth.ts";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import * as CursorSdk from "./CursorSdk.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 const CURSOR_TIMEOUT_MS = 180_000;
 
@@ -192,7 +192,7 @@ export const makeCursorTextGeneration = Effect.fn("makeCursorTextGeneration")(fu
     if (!cursorSettings.enabled) {
       return yield* new TextGenerationError({
         operation,
-        detail: "Grok Build is disabled in aide settings.",
+        detail: "Grok Build is disabled in platy settings.",
       });
     }
 
@@ -226,9 +226,9 @@ export const makeCursorTextGeneration = Effect.fn("makeCursorTextGeneration")(fu
             "Grok Build text generation cannot enforce workspace isolation with a custom ~/.cursor/sandbox.json. Use another text-generation provider.",
         });
       }
-      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cursor-text-" });
+      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "platy-cursor-text-" });
       // Only store disposal releases SDK SQLite handles; keep state outside the empty workspace.
-      const stateRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aide-cursor-text-state-" });
+      const stateRoot = yield* fs.makeTempDirectoryScoped({ prefix: "platy-cursor-text-state-" });
       const resolvedModel = cursorSdkModelSelection(
         modelSelection,
         getModels?.() ?? [],

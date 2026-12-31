@@ -3,12 +3,12 @@ import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
   DesktopSshEnvironmentEnsureOptions,
-} from "@aide/contracts/ipc";
-import { CLI_RELEASE_BASE_URL_ENV } from "@aide/shared/cliRelease";
-import * as NetService from "@aide/shared/Net";
-import * as SshAuth from "@aide/ssh/auth";
-import { resolveSshTarget } from "@aide/ssh/command";
-import { discoverSshHosts } from "@aide/ssh/config";
+} from "@platy/contracts/ipc";
+import { CLI_RELEASE_BASE_URL_ENV } from "@platy/shared/cliRelease";
+import * as NetService from "@platy/shared/Net";
+import * as SshAuth from "@platy/ssh/auth";
+import { resolveSshTarget } from "@platy/ssh/command";
+import { discoverSshHosts } from "@platy/ssh/config";
 import {
   SshCommandError,
   SshHostDiscoveryError,
@@ -17,8 +17,8 @@ import {
   SshPairingError,
   SshPasswordPromptError,
   SshReadinessError,
-} from "@aide/ssh/errors";
-import * as SshTunnel from "@aide/ssh/tunnel";
+} from "@platy/ssh/errors";
+import * as SshTunnel from "@platy/ssh/tunnel";
 import * as Context from "effect/Context";
 import type * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -76,18 +76,18 @@ export class DesktopSshEnvironment extends Context.Service<
     ) => Effect.Effect<void, DesktopSshEnvironmentOperationError>;
     readonly closeAllTunnels: Effect.Effect<void>;
   }
->()("@aide/desktop/ssh/DesktopSshEnvironment") {}
+>()("@platy/desktop/ssh/DesktopSshEnvironment") {}
 
 export interface DesktopSshEnvironmentLayerOptions {
-  readonly resolveCliRunner?: Effect.Effect<SshTunnel.RemoteAideRunnerOptions>;
+  readonly resolveCliRunner?: Effect.Effect<SshTunnel.RemotePlatyRunnerOptions>;
   readonly resolveLauncherId?: Effect.Effect<string | null>;
 }
 
 export const resolveDesktopSshCliRunner = (
   environment: DesktopEnvironment.DesktopEnvironment["Service"],
   env: NodeJS.ProcessEnv,
-): SshTunnel.RemoteAideRunnerOptions => {
-  const devRemoteEntryPath = Option.getOrUndefined(environment.devRemoteAideServerEntryPath);
+): SshTunnel.RemotePlatyRunnerOptions => {
+  const devRemoteEntryPath = Option.getOrUndefined(environment.devRemotePlatyServerEntryPath);
   if (environment.isDevelopment && devRemoteEntryPath !== undefined) {
     return {
       nodeScriptPath: devRemoteEntryPath,
@@ -151,7 +151,7 @@ function toSshPasswordPromptError(
       break;
     case "DesktopSshPromptWindowUnavailableError":
     case "DesktopSshPromptPresentationError":
-      message = "aide window is not available for SSH authentication.";
+      message = "platy window is not available for SSH authentication.";
       break;
     case "DesktopSshPromptTimedOutError":
       message = `SSH authentication timed out for ${cause.destination}.`;

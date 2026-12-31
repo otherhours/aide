@@ -1,8 +1,5 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import {
-  TaskFolderError,
-  type WorktreeLayoutCommandKind,
-} from "@aide/contracts/workspaceFolders";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import { TaskFolderError, type WorktreeLayoutCommandKind } from "@platy/contracts/workspaceFolders";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
@@ -16,7 +13,7 @@ import * as SqlSchema from "effect/sql/SqlSchema";
  * Which of a project's `worktreeLayout` commands a person approved, by the hash of the exact
  * text. This side only reads. Recording an approval is `LayoutCommandApprovalWrites`, which only
  * the client RPC that a person's session calls may import
- * (aide/no-layout-command-approval-writes).
+ * (platy/no-layout-command-approval-writes).
  */
 export class LayoutCommandApprovals extends Context.Service<
   LayoutCommandApprovals,
@@ -27,7 +24,7 @@ export class LayoutCommandApprovals extends Context.Service<
       readonly command: string;
     }) => Effect.Effect<boolean, TaskFolderError>;
   }
->()("aide/workspace/LayoutCommandApprovals") {}
+>()("platy/workspace/LayoutCommandApprovals") {}
 
 export const failed = (cause: unknown) =>
   new TaskFolderError({

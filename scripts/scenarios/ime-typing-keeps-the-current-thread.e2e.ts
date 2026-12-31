@@ -3,23 +3,23 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "IME typing in the composer does not run a letter shortcut",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("ime-typing");
-    const thread = await aide.thread({ project, title: "IME work", messages: ["Start"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("ime-typing");
+    const thread = await platy.thread({ project, title: "IME work", messages: ["Start"] });
     const restore = await runPromise(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const keybindingsPath = (yield* Path.Path).join(AIDE_HOME, "userdata/keybindings.json");
+        const keybindingsPath = (yield* Path.Path).join(PLATY_HOME, "userdata/keybindings.json");
         const original = (yield* fs.exists(keybindingsPath))
           ? yield* fs.readFileString(keybindingsPath)
           : null;
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl);
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl);
         yield* client["server.upsertKeybinding"]({ key: "k", command: "chat.new" });
         return original === null
           ? fs.remove(keybindingsPath, { force: true })
@@ -28,7 +28,7 @@ test(
     );
 
     try {
-      await aide.open(thread);
+      await platy.open(thread);
       const composer = screen.getByTestId("composer-editor");
       await composer.fill("draft");
       await composer.tap();

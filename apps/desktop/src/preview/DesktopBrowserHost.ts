@@ -4,8 +4,8 @@ import {
   DesktopBrowserCommand,
   DesktopBrowserEvent,
   type DesktopBrowserEvent as DesktopBrowserEventType,
-} from "@aide/contracts/desktopBrowser";
-import type { PreviewAutomationLoadError } from "@aide/contracts/previewAutomation";
+} from "@platy/contracts/desktopBrowser";
+import type { PreviewAutomationLoadError } from "@platy/contracts/previewAutomation";
 import * as Context from "effect/Context";
 import * as NodePath from "node:path";
 import * as Effect from "effect/Effect";
@@ -274,7 +274,7 @@ export class DesktopBrowserHost extends Context.Service<
       readonly size: { readonly width: number; readonly height: number } | null;
     }>;
   }
->()("@aide/desktop/preview/DesktopBrowserHost") {}
+>()("@platy/desktop/preview/DesktopBrowserHost") {}
 
 export const make = Effect.gen(function* () {
   const outbox = yield* PubSub.unbounded<DesktopBrowserEventType>();

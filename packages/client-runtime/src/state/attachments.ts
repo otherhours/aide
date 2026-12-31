@@ -2,17 +2,17 @@ import type {
   AttachmentCreateUploadUrlInput,
   AttachmentCreateUploadUrlResult,
   AttachmentDeleteInput,
-} from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/assets";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_DIRECT_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@aide/contracts/chatAttachment";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/chatAttachment";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
-import { GENERIC_MIME_TYPES, imageMimeTypeFromBytes } from "@aide/shared/image";
+import { GENERIC_MIME_TYPES, imageMimeTypeFromBytes } from "@platy/shared/image";
 import { mSource, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -53,7 +53,7 @@ export function createAttachmentEnvironmentAtoms<R, E>(
  * lookup. A structural `_tag` check rather than a schema check: the squashed cause of a failed
  * RPC is not guaranteed to be a decoded error class instance, only a tagged value.
  */
-export function isAssetAttachmentNotFoundFailure(error: unknown): boolean {
+function isAssetAttachmentNotFoundFailure(error: unknown): boolean {
   return (
     typeof error === "object" &&
     error !== null &&
@@ -222,7 +222,7 @@ export function runAttachmentUploadCycle<E, RE, TE>(input: {
  * The contract caps what a turn may reference, so a larger advertised value must not admit
  * files the send would then refuse.
  */
-export function clampFileAttachmentUploadBytes(advertisedMaxUploadBytes: number): number {
+function clampFileAttachmentUploadBytes(advertisedMaxUploadBytes: number): number {
   return Math.min(advertisedMaxUploadBytes, PROVIDER_SEND_TURN_MAX_FILE_BYTES);
 }
 

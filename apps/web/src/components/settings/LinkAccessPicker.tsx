@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess } from "@aide/contracts/auth";
+import { AuthMcpClientAccess } from "@platy/contracts/auth";
 import { T, useMessages } from "gt-react";
 import { useId } from "react";
 

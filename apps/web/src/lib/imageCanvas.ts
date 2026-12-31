@@ -1,8 +1,5 @@
-import { fitImageAttachmentSize } from "@aide/client-runtime/image-attachment-size";
-import {
-  IMAGE_DIMENSIONS_HEADER_BYTES,
-  readImageDimensions,
-} from "@aide/shared/imageDimensions";
+import { fitImageAttachmentSize } from "@platy/client-runtime/image-attachment-size";
+import { IMAGE_DIMENSIONS_HEADER_BYTES, readImageDimensions } from "@platy/shared/imageDimensions";
 
 // Canvas work shared by the main thread and imageCompression.worker.ts, so it imports no UI code.
 

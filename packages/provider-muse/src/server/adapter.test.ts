@@ -10,18 +10,18 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { MUSE_DEFAULT_MODEL } from "@aide/contracts/model";
-import type { OrchestrationV2ProviderThread } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import type { ProviderUsageLimitsReport } from "@aide/provider-core/server/snapshot";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { AgentScope } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { symlinksSupported } from "@aide/shared/testing/symlinks";
+} from "@platy/contracts/baseSchemas";
+import { MUSE_DEFAULT_MODEL } from "@platy/contracts/model";
+import type { OrchestrationV2ProviderThread } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import type { ProviderUsageLimitsReport } from "@platy/provider-core/server/snapshot";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { AgentScope } from "@platy/shared/AgentScope";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { symlinksSupported } from "@platy/shared/testing/symlinks";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -138,7 +138,7 @@ describe("MuseAdapter", () => {
         const call = yield* fake.takeCall(nativeId ? "session/resume" : "session/start");
         assert.deepStrictEqual(call.params.config, {
           mcpServers: {
-            "aide": {
+            platy: {
               transport: "streamableHttp",
               mode: "optional",
               url: "http://127.0.0.1:43210/mcp",
@@ -164,8 +164,8 @@ describe("MuseAdapter", () => {
           agentFeedback: "auto",
         });
         const turnInputJson = JSON.stringify((yield* fake.takeCall("turn/start")).params.input);
-        assert.match(turnInputJson, /aide_feedback/);
-        assert.equal(turnInputJson.includes("## aide browser"), browser);
+        assert.match(turnInputJson, /platy_feedback/);
+        assert.equal(turnInputJson.includes("## platy browser"), browser);
       }
     }).pipe(Effect.scoped, Effect.provide(MUSE_TEST_LAYER)),
   );
@@ -306,8 +306,8 @@ describe("MuseAdapter", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const repo = yield* fs.makeTempDirectoryScoped({ prefix: "aide-muse-repo-" });
-        const base = yield* fs.makeTempDirectoryScoped({ prefix: "aide-muse-roots-" });
+        const repo = yield* fs.makeTempDirectoryScoped({ prefix: "platy-muse-repo-" });
+        const base = yield* fs.makeTempDirectoryScoped({ prefix: "platy-muse-roots-" });
         const target = path.join(base, "target");
         const link = path.join(base, "link");
         yield* fs.makeDirectory(target);
@@ -482,7 +482,7 @@ describe("MuseAdapter", () => {
           Effect.provideService(AgentScope, {
             ...AgentScope.defaultValue(),
             wrap: ({ command, args }) =>
-              Effect.succeed({ command, args, unit: "aide-muse-test.scope" }),
+              Effect.succeed({ command, args, unit: "platy-muse-test.scope" }),
             stop: (unit) =>
               Effect.sync(() => {
                 stopped.push({ unit, hostExited });
@@ -500,7 +500,7 @@ describe("MuseAdapter", () => {
             yield* TestClock.adjust("1 millis");
             assert.deepStrictEqual(
               [...stopped],
-              [{ unit: "aide-muse-test.scope", hostExited: false }],
+              [{ unit: "platy-muse-test.scope", hostExited: false }],
             );
             yield* Fiber.join(releasing);
           }).pipe(Effect.ensuring(Effect.sync(() => pipeClosed.resolve())));
@@ -509,7 +509,7 @@ describe("MuseAdapter", () => {
         }
         assert.strictEqual(fake.closeCount(), 1);
         assert.deepStrictEqual(stopped, [
-          { unit: "aide-muse-test.scope", hostExited: shutdown === "normal" },
+          { unit: "platy-muse-test.scope", hostExited: shutdown === "normal" },
         ]);
         yield* Effect.promise(() => fake.host.exited);
         assert.isTrue(hostExited);
@@ -540,7 +540,7 @@ describe("MuseAdapter", () => {
           yield* turn.awaitRequest();
           yield* fake.exitProcess();
           yield* Deferred.await(stopped);
-          assert.deepStrictEqual(units, ["aide-muse-exit.scope"]);
+          assert.deepStrictEqual(units, ["platy-muse-exit.scope"]);
           const terminal = yield* turn.awaitTerminal();
           assert.strictEqual(terminal.status, "failed");
           assert.strictEqual(terminal.threadDisposition, "broken");
@@ -562,14 +562,14 @@ describe("MuseAdapter", () => {
           Effect.provideService(AgentScope, {
             ...AgentScope.defaultValue(),
             wrap: ({ command, args }) =>
-              Effect.succeed({ command, args, unit: "aide-muse-exit.scope" }),
+              Effect.succeed({ command, args, unit: "platy-muse-exit.scope" }),
             stop: (unit) =>
               Effect.sync(() => units.push(unit)).pipe(
                 Effect.andThen(Deferred.succeed(stopped, undefined)),
               ),
           }),
         );
-        assert.deepStrictEqual(units, ["aide-muse-exit.scope"]);
+        assert.deepStrictEqual(units, ["platy-muse-exit.scope"]);
       }).pipe(Effect.provide(MUSE_TEST_LAYER)),
   );
 

@@ -1,12 +1,12 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
 import {
   MAX_SCRIPT_ID_LENGTH,
   SCRIPT_RUN_COMMAND_PATTERN,
   type KeybindingCommand,
-} from "@aide/contracts/keybindings";
-import type { ProjectScript } from "@aide/contracts/project";
-import type { ServerSettings } from "@aide/contracts/settings";
-import { resolveProjectScripts } from "@aide/shared/projectScripts";
+} from "@platy/contracts/keybindings";
+import type { ProjectScript } from "@platy/contracts/project";
+import type { ServerSettings } from "@platy/contracts/settings";
+import { resolveProjectScripts } from "@platy/shared/projectScripts";
 import * as Schema from "effect/Schema";
 const isScriptRunCommand = Schema.is(SCRIPT_RUN_COMMAND_PATTERN);
 

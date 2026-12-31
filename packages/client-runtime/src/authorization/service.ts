@@ -1,11 +1,11 @@
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import { AuthAccessTokenType, connectDeviceVerificationCode } from "@aide/contracts/auth";
-import { type ClientConnectionMethod, EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
-import { RelayEnvironmentConnectScope } from "@aide/contracts/relay";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { withRelayClientTracing } from "@aide/shared/relayTracing";
+import { AuthAccessTokenType, connectDeviceVerificationCode } from "@platy/contracts/auth";
+import { type ClientConnectionMethod, EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@platy/contracts/environment";
+import { RelayEnvironmentConnectScope } from "@platy/contracts/relay";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { withRelayClientTracing } from "@platy/shared/relayTracing";
 import {
   directWebSocketUrl,
   exchangeRemoteDpopAccessToken,
@@ -154,7 +154,7 @@ export class RemoteEnvironmentAuthorization extends Context.Service<
       readonly directConnection?: DirectDpopConnection;
     }) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@aide/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
+>()("@platy/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
 
 const CACHED_ENDPOINT_SOCKET_TIMEOUT_MS = 3_000;
 const DPOP_AUTHORIZATION_TIMEOUT_MS = 30_000;

@@ -1,11 +1,7 @@
-import type { UsageModelPriceOverride } from "@aide/contracts/settings";
-import type {
-  UsageCategoryCost,
-  UsageCostSource,
-  UsageTokenTotals,
-} from "@aide/contracts/usage";
+import type { UsageModelPriceOverride } from "@platy/contracts/settings";
+import type { UsageCategoryCost, UsageCostSource, UsageTokenTotals } from "@platy/contracts/usage";
 
-import type { UsageRecord, UsageSpeed } from "@aide/provider-core/server/usage";
+import type { UsageRecord, UsageSpeed } from "@platy/provider-core/server/usage";
 
 export interface TokenRates {
   readonly inputCostPerToken: number;

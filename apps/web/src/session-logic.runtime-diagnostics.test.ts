@@ -1,5 +1,5 @@
-import { RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import { RunId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

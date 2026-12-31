@@ -1,4 +1,4 @@
-import { isCommitSha } from "@aide/source-control-core/server/pullRequestUtils";
+import { isCommitSha } from "@platy/source-control-core/server/pullRequestUtils";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -21,11 +21,11 @@ import type {
   PullRequestReviewThread,
   PullRequestReviewVerdict,
   PullRequestReviewerCandidateList,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
-import { parseDiffFileRevisions } from "@aide/source-control-core/server/diffFileRevisions";
-import { sortChecks } from "@aide/source-control-core/server/pullRequestChecks";
+import { parseDiffFileRevisions } from "@platy/source-control-core/server/diffFileRevisions";
+import { sortChecks } from "@platy/source-control-core/server/pullRequestChecks";
 import {
   buildReviewThreads,
   decodeCommentsJson,
@@ -53,7 +53,7 @@ import {
   type ProviderCheckReference,
   type ProviderCheckRerun,
   type ProviderListCursor,
-} from "@aide/source-control-core/server/PullRequestProvider";
+} from "@platy/source-control-core/server/PullRequestProvider";
 
 export class BitbucketPullRequestReadError extends Schema.TaggedError<BitbucketPullRequestReadError>()(
   "BitbucketPullRequestReadError",
@@ -315,7 +315,7 @@ export class BitbucketPullRequestApi extends Context.Service<
       readonly resolved: boolean;
     }) => Effect.Effect<void, BitbucketPullRequestApiError>;
   }
->()("@aide/source-control-bitbucket/server/BitbucketPullRequestApi") {}
+>()("@platy/source-control-bitbucket/server/BitbucketPullRequestApi") {}
 
 function repositorySegments(
   repository: string,

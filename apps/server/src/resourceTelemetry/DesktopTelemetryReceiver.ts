@@ -4,7 +4,7 @@ import * as NodeNet from "node:net";
 import * as NodeTls from "node:tls";
 
 import * as NodeStream from "@effect/platform-node/NodeStream";
-import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
+import type { DesktopUpdateChannel } from "@platy/contracts/ipc";
 import {
   DesktopHostTelemetryMessage,
   DesktopTelemetryControlMessage,
@@ -14,10 +14,10 @@ import {
   type DesktopRendererGoneReport,
   type DesktopUpdateStatusReport,
   type ResourceTelemetrySourceStatus,
-} from "@aide/contracts/resourceTelemetry";
-import { resolveServerBackgroundActivitySettings } from "@aide/shared/backgroundActivitySettings";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { applyShellEnvironment } from "@aide/shared/shell";
+} from "@platy/contracts/resourceTelemetry";
+import { resolveServerBackgroundActivitySettings } from "@platy/shared/backgroundActivitySettings";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { applyShellEnvironment } from "@platy/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -217,7 +217,7 @@ export class DesktopTelemetryReceiver extends Context.Service<
     /** The reason each time the desktop app's main window renderer process dies. */
     readonly rendererGone: Stream.Stream<DesktopRendererGoneReport["reason"]>;
   }
->()("aide/resourceTelemetry/DesktopTelemetryReceiver") {}
+>()("platy/resourceTelemetry/DesktopTelemetryReceiver") {}
 
 class DesktopShellCertificatesUpdateFailed extends Schema.TaggedError<DesktopShellCertificatesUpdateFailed>()(
   "DesktopShellCertificatesUpdateFailed",
@@ -280,7 +280,7 @@ export function makeApplyDesktopShellEnvironmentSnapshot(
       );
     }
     // Only the user's own login shell rules out a profile opt-out. A cache or a fallback cannot.
-    if (message.profileKnown) delete environment.AIDE_DESKTOP_SHELL_DISCOVERY_PENDING;
+    if (message.profileKnown) delete environment.PLATY_DESKTOP_SHELL_DISCOVERY_PENDING;
   });
 }
 

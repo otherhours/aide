@@ -1,16 +1,16 @@
 import { scopedProjectKey, scopeProjectRef } from "../environment/scoped.ts";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   repositoryGroupingDisplayNameOf,
   repositoryGroupingKeyOf,
   type ScopedProjectRef,
-} from "@aide/contracts/environment";
-import type { SidebarProjectGroupingMode, ClientSettings } from "@aide/contracts/settings";
+} from "@platy/contracts/environment";
+import type { SidebarProjectGroupingMode, ClientSettings } from "@platy/contracts/settings";
 import {
   isUncPath,
   isWindowsAbsolutePath,
   normalizeProjectPathForDispatch,
-} from "@aide/shared/path";
+} from "@platy/shared/path";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
 import { normalizeProjectPathForComparison, preferredPathSeparator } from "./projects.ts";
@@ -709,32 +709,6 @@ export function buildProjectGroups<TProject extends EnvironmentProject>(
       archived: pickableProjects.length === 0,
     };
   });
-}
-
-type ProjectGroupOrder = ReadonlyArray<{
-  readonly memberProjectRefs: ReadonlyArray<ScopedProjectRef>;
-  readonly pinned: boolean;
-  readonly archived: boolean;
-}>;
-
-/** Whether two group orders rank every project the same, for atoms that recompute on each shell update. */
-export function sameProjectGroupOrder(previous: ProjectGroupOrder, next: ProjectGroupOrder) {
-  return (
-    previous.length === next.length &&
-    previous.every((group, index) => {
-      const other = next[index]!;
-      return (
-        group.pinned === other.pinned &&
-        group.archived === other.archived &&
-        group.memberProjectRefs.length === other.memberProjectRefs.length &&
-        group.memberProjectRefs.every(
-          (ref, member) =>
-            ref.environmentId === other.memberProjectRefs[member]!.environmentId &&
-            ref.projectId === other.memberProjectRefs[member]!.projectId,
-        )
-      );
-    })
-  );
 }
 
 export function sortProjectsByGroupOrder<

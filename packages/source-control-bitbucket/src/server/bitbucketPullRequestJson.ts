@@ -2,13 +2,13 @@ import {
   isCommitSha,
   trimOptionalString as trimmed,
   toIsoUtc,
-} from "@aide/source-control-core/server/pullRequestUtils";
-import type { ProviderCheck } from "@aide/source-control-core/server/PullRequestProvider";
+} from "@platy/source-control-core/server/pullRequestUtils";
+import type { ProviderCheck } from "@platy/source-control-core/server/PullRequestProvider";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+import { TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestCheckStatus,
@@ -18,10 +18,10 @@ import type {
   PullRequestReviewThread,
   PullRequestReviewerCandidate,
   PullRequestState,
-} from "@aide/contracts/pullRequest";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
+} from "@platy/contracts/pullRequest";
+import { decodeJsonResult } from "@platy/shared/schemaJson";
 
-import { dedupeChecks } from "@aide/source-control-core/server/pullRequestChecks";
+import { dedupeChecks } from "@platy/source-control-core/server/pullRequestChecks";
 
 /** Unknown enum values must not fail the whole payload. */
 const RawUserSchema = Schema.Struct({

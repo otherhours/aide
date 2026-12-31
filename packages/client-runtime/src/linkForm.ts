@@ -1,9 +1,7 @@
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PeerLinkCreateInput } from "@aide/contracts/peerLink";
+import type { AuthMcpClientAccess } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 
-import { linkBatchFailureLabel, linkFailure } from "./linkBatch.ts";
 import { ANOTHER_ADDRESS, type LinkableMachine } from "./linkRequest.ts";
 import type { PeerLinkHealth } from "./state/peerLinks.ts";
 
@@ -21,12 +19,6 @@ export interface LinkDraft {
   };
 }
 
-export const EMPTY_LINK_DRAFT: LinkDraft = {
-  choice: null,
-  address: "",
-  access: "approval-required",
-};
-
 /** The machine a link goes to. With no other machines known, only an address is left. */
 export function linkFormTarget<Machine extends LinkableMachine>(
   machines: ReadonlyArray<Machine>,
@@ -43,37 +35,6 @@ export function linkFormTarget<Machine extends LinkableMachine>(
     /** Names the target a pasted code is for, so it never goes to another machine or address. */
     key: `${selected ?? ""}\n${needsAddress ? draft.address.trim() : ""}`,
   };
-}
-
-/**
- * The link to make, or null while something is missing. A typed address links alone: only known
- * addresses, this app's own or those of a link being renewed, name the machine that must answer.
- */
-export function linkFormInput(
-  { machine, needsAddress }: Pick<ReturnType<typeof linkFormTarget>, "machine" | "needsAddress">,
-  draft: Pick<LinkDraft, "address" | "access" | "renews">,
-  pairingCode: string,
-): PeerLinkCreateInput | null {
-  const address = draft.address.trim();
-  const renews = machine === null && draft.renews?.urls[0] === address ? draft.renews : null;
-  const known = machine !== null && !needsAddress ? machine : renews;
-  const [url, ...alternateUrls] = known?.urls ?? [address];
-  if (!url || pairingCode.trim() === "") return null;
-  return {
-    url,
-    ...(alternateUrls.length > 0 ? { alternateUrls } : {}),
-    ...(known === null
-      ? {}
-      : { expectedEnvironmentId: known.environmentId, expectedLabel: known.label }),
-    pairingCode: pairingCode.trim(),
-    access: draft.access,
-  };
-}
-
-/** Why a link was not made. Only the linking environment's own message is safe to show. */
-export function linkFailureMessage(failure: unknown, resolve: M = mSource): string {
-  const { failure: kind, detail } = linkFailure(failure);
-  return detail ?? linkBatchFailureLabel(kind, resolve);
 }
 
 /** What a link's health means for the user, in a sentence. */
@@ -98,34 +59,4 @@ export function peerLinkStatusText(health: PeerLinkHealth, resolve: M = mSource)
             )}`,
           );
   }
-}
-
-/** Where a machine stands beside its name in a picker, or null when it can simply be linked. */
-export function linkableMachineStatus(
-  machine: Pick<LinkableMachine, "linked" | "connected" | "connectOnly">,
-  resolve: M = mSource,
-): string | null {
-  if (machine.linked) return resolve(msg("Linked"));
-  if (machine.connected) return null;
-  return machine.connectOnly ? "remote relay" : resolve(msg("Not connected"));
-}
-
-/** What to open the form with to renew `link`: the machine if this app knows it, else its address. */
-export function renewLinkDraft(
-  link: {
-    readonly environmentId: EnvironmentId;
-    readonly label: string;
-    readonly urls: ReadonlyArray<string>;
-    readonly access: AuthMcpClientAccess;
-  },
-  known: boolean,
-): LinkDraft {
-  return known
-    ? { choice: link.environmentId, address: "", access: link.access }
-    : {
-        choice: ANOTHER_ADDRESS,
-        address: link.urls[0] ?? "",
-        access: link.access,
-        renews: { environmentId: link.environmentId, label: link.label, urls: link.urls },
-      };
 }

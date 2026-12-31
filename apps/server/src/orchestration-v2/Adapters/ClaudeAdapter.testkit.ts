@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   ProviderReplayEntry,
   type ProviderReplayTranscript,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderApprovalDecision } from "@aide/contracts/providerPolicy";
-import { ClaudeSettings } from "@aide/contracts/settings";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderApprovalDecision } from "@platy/contracts/providerPolicy";
+import { ClaudeSettings } from "@platy/contracts/settings";
 import {
   query,
   type CanUseTool,
@@ -15,8 +15,8 @@ import {
 } from "@anthropic-ai/claude-agent-sdk";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { SpawnExecutableResolution } from "@aide/shared/shell";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { SpawnExecutableResolution } from "@platy/shared/shell";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Duration from "effect/Duration";
@@ -35,16 +35,16 @@ import {
 } from "../../provider/Drivers/ClaudeExecutable.ts";
 import * as ClaudeAdapter from "./ClaudeAdapter.ts";
 import { claudeTaskOutputRoot } from "./ClaudeTaskOutputTail.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import * as ProviderInstallationGate from "../../provider/ProviderInstallationGate.ts";
-import { ProviderAdapterDriverCreateError } from "@aide/provider-core/server/adapterDriver";
+import { ProviderAdapterDriverCreateError } from "@platy/provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import { randomUuidV4 } from "@aide/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@platy/provider-core/server/randomUuid";
 import {
   makeReplayServerConfig,
   type OrchestratorV2ProviderReplayHarness,
 } from "../../../testkit/ProviderReplayHarness.ts";
-import type { ProviderReplayGate } from "@aide/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@platy/provider-testing/replayGate";
 
 export const CLAUDE_AGENT_SDK_REPLAY_PROTOCOL = "claude-agent-sdk.query" as const;
 export const claudeBackgroundWakeResultLabel = (wakeNumber: number) =>
@@ -412,13 +412,18 @@ async function waitForReplayDelay(afterMs: number, signal: AbortSignal): Promise
 function stableClaudeQueryOptions(
   options: ClaudeAdapter.ClaudeAgentSdkQueryOptions,
 ): ClaudeAdapter.ClaudeAgentSdkQueryOptions {
+  // The auto-compact windows follow the model catalog and this machine's Claude settings.
+  const { modelSettings: _windows, ...settings } =
+    typeof options.settings === "object" ? options.settings : {};
   const stable = {
     model: options.model,
     tools: options.tools,
     permissionMode: options.permissionMode,
     ...(options.allowedTools === undefined ? {} : { allowedTools: options.allowedTools }),
     ...(options.disallowedTools === undefined ? {} : { disallowedTools: options.disallowedTools }),
-    ...(options.settings === undefined ? {} : { settings: options.settings }),
+    ...(options.settings === undefined
+      ? {}
+      : { settings: typeof options.settings === "string" ? options.settings : settings }),
     ...(options.allowDangerouslySkipPermissions === true
       ? { allowDangerouslySkipPermissions: true }
       : {}),

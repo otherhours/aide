@@ -6,7 +6,7 @@ import type {
   PullRequestDetail,
   PullRequestReaction,
   PullRequestReactionContent,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 
 export function canReactPullRequestComment(
   detail: Pick<PullRequestDetail, "provider" | "capabilities">,
@@ -15,13 +15,6 @@ export function canReactPullRequestComment(
   if (detail.capabilities.reactions !== true) return false;
   if (comment.kind !== "review") return true;
   return !["gitcafe", "gitlab", "bitbucket-data-center"].includes(detail.provider);
-}
-
-/** Bitbucket Data Center takes reactions on comments only. */
-export function canReactPullRequestDescription(
-  detail: Pick<PullRequestDetail, "provider" | "capabilities">,
-): boolean {
-  return detail.capabilities.reactions === true && detail.provider !== "bitbucket-data-center";
 }
 
 export const PULL_REQUEST_REACTION_ORDER: ReadonlyArray<PullRequestReactionContent> = [

@@ -1,4 +1,4 @@
-import { compileResolvedKeybindingsConfig } from "@aide/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@platy/shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

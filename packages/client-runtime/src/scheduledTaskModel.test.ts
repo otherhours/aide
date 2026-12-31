@@ -1,9 +1,9 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import { ANTIGRAVITY_DEFAULT_MODEL } from "@aide/contracts/model";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerConfig } from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@platy/contracts/model";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerConfig } from "@platy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
 
 import { scheduledTaskDefaultModel } from "./scheduledTaskModel.ts";
 

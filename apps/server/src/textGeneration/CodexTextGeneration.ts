@@ -8,34 +8,34 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { TextGenerationError } from "@aide/contracts/git";
-import { DEFAULT_TEXT_GENERATION_REASONING_EFFORT } from "@aide/contracts/model";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { CodexSettings } from "@aide/contracts/settings";
-import { resolveSpawnCommand } from "@aide/shared/shell";
-import { compareSemverVersions, parseSemver } from "@aide/shared/semver";
+import { TextGenerationError } from "@platy/contracts/git";
+import { DEFAULT_TEXT_GENERATION_REASONING_EFFORT } from "@platy/contracts/model";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { CodexSettings } from "@platy/contracts/settings";
+import { resolveSpawnCommand } from "@platy/shared/shell";
+import { compareSemverVersions, parseSemver } from "@platy/shared/semver";
 
 import { resolveAttachmentPath } from "../attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
 import {
   codexExecLaunchArgs,
   codexMcpListLaunchArgs,
   resolveCodexLaunchArgs,
 } from "../provider/codexLaunchArgs.ts";
 import { codexAppServerEnvironment, probeCodexCliVersion } from "../provider/CodexProvider.ts";
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@platy/provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@aide/provider-core/server/textGenerationUtils";
+} from "@platy/provider-core/server/textGenerationUtils";
 import {
   codexModelFamily,
   getModelSelectionStringOptionValue,
   readCustomModelEntries,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 import { getCodexServiceTierOptionValue } from "../codexModelOptions.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 const CODEX_TIMEOUT_MS = 180_000;
 const CODEX_MCP_LIST_TIMEOUT_MS = 10_000;
@@ -99,7 +99,7 @@ export const makeCodexTextGeneration = Effect.fn("makeCodexTextGeneration")(func
   }),
   resolveRuntime?: Effect.Effect<
     import("../provider/CodexManagedRuntime.ts").CodexEffectiveRuntime,
-    import("@aide/contracts/providerSetup").ProviderSetupError,
+    import("@platy/contracts/providerSetup").ProviderSetupError,
     Scope.Scope
   >,
 ) {
@@ -135,7 +135,7 @@ export const makeCodexTextGeneration = Effect.fn("makeCodexTextGeneration")(func
   ): Effect.Effect<string, TextGenerationError> =>
     fileSystem
       .makeTempFile({
-        prefix: `aide-${prefix}-${process.pid}-`,
+        prefix: `platy-${prefix}-${process.pid}-`,
       })
       .pipe(
         // Codex cannot open a path that runs through a symlinked temp directory (Arch's /tmp),
@@ -373,6 +373,9 @@ export const makeCodexTextGeneration = Effect.fn("makeCodexTextGeneration")(func
           "--skip-git-repo-check",
           "-s",
           "read-only",
+          // Otherwise a user's approval policy lets it request escalation out of read-only.
+          "--config",
+          'approval_policy="never"',
           "--model",
           model,
           "--config",

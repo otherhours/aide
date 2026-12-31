@@ -1,6 +1,6 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
+import { graphemePrefix } from "@platy/shared/graphemes";
 
-import { TextGenerationError } from "@aide/contracts/git";
+import { TextGenerationError } from "@platy/contracts/git";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

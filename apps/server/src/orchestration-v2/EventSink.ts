@@ -10,7 +10,7 @@ import {
   NodeId,
   ThreadId,
   type ProjectId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   type OrchestrationV2Run,
   OrchestrationV2ProviderThread,
@@ -20,16 +20,16 @@ import {
   OrchestrationV2ProviderGoal,
   OrchestrationV2ProviderThreadNativeMetadata,
   OrchestrationV2StoredEvent,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderUserInputAnswers } from "@aide/contracts/providerPolicy";
-import { ThreadTokenUsageSnapshot } from "@aide/contracts/providerRuntime";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderUserInputAnswers } from "@platy/contracts/providerPolicy";
+import { ThreadTokenUsageSnapshot } from "@platy/contracts/providerRuntime";
 import * as ProviderCommitBatch from "./ProviderCommitBatch.ts";
 import * as ThreadViewers from "./ThreadViewers.ts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import type * as Statement from "effect/sql/Statement";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -92,7 +92,7 @@ interface ProviderBatchPublication {
   eventCount: number;
 }
 const CurrentProviderBatch = Context.Reference<ProviderBatchPublication | undefined>(
-  "aide/orchestration-v2/EventSink/CurrentProviderBatch",
+  "platy/orchestration-v2/EventSink/CurrentProviderBatch",
   { defaultValue: () => undefined },
 );
 // Projecting `provider-thread.updated` also rewrites its app thread's row.
@@ -337,7 +337,7 @@ const reactorBatch = (
     : events.filter((stored) => reactorEventStreamIncludes(reactor, stored));
 
 export class EventSinkV2 extends Context.Service<EventSinkV2, EventSinkV2Shape>()(
-  "aide/orchestration-v2/EventSink/EventSinkV2",
+  "platy/orchestration-v2/EventSink/EventSinkV2",
 ) {}
 
 // Decode only the defaults. Decoding a stored row can discard unknown fields

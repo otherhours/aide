@@ -56,7 +56,7 @@ function layerEnvironment(baseDir: string, appVersion = "0.0.17") {
       Layer.mergeAll(
         NodeServices.layer,
         NodeCrypto.layer,
-        DesktopConfig.layerTest({ AIDE_HOME: baseDir }),
+        DesktopConfig.layerTest({ PLATY_HOME: baseDir }),
       ),
     ),
   );
@@ -73,7 +73,7 @@ const withSettings = <A, E, R>(
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "aide-desktop-settings-test-",
+      prefix: "platy-desktop-settings-test-",
     });
     return yield* effect.pipe(
       Effect.provide(

@@ -1,4 +1,4 @@
-import { foldSearchText } from "@aide/shared/path";
+import { foldSearchText } from "@platy/shared/path";
 import type { ReactNode } from "react";
 import {
   Combobox,

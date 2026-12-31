@@ -1,9 +1,9 @@
-import type { ProjectFaviconTarget } from "@aide/client-runtime/project-favicon-cache";
+import type { ProjectFaviconTarget } from "@platy/client-runtime/project-favicon-cache";
 import {
   createAssetEnvironmentAtoms,
   createProjectFaviconUrlAtomFamily,
-} from "@aide/client-runtime/state/assets";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/assets";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";

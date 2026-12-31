@@ -1,4 +1,4 @@
-import type { DiscoveredLocalServer } from "@aide/contracts/preview";
+import type { DiscoveredLocalServer } from "@platy/contracts/preview";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mergeServers } from "./useDiscoveredLocalServers";

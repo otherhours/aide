@@ -4,9 +4,9 @@ import {
   resolveV2ItemSupport,
   v2ItemSupportEqual,
   type V2ItemSupport,
-} from "@aide/client-runtime/state/item-support";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+} from "@platy/client-runtime/state/item-support";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentThreadDetails } from "./threads";

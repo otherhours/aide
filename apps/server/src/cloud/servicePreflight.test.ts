@@ -2,8 +2,8 @@ import * as NodeSqlite from "node:sqlite";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { updatingTroubleshootingUrl } from "@aide/contracts/server";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { updatingTroubleshootingUrl } from "@platy/contracts/server";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -37,10 +37,10 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   const reason = result.status === "blocked" ? result.reason : "";
   expect(reason).toMatch(new RegExp(`\\b${launcherProtocol}\\b`));
   expect(reason).toMatch(new RegExp(`\\b${SERVICE_LAUNCHER_PROTOCOL}\\b`));
-  expect(reason).toContain("curl -fsSL https://github.com/otherhours/aide | AIDE_VERSION=9.8.7 sh");
-  expect(reason).toContain("~/.local/bin/aide service install");
-  expect(reason).toContain("aide --version");
-  expect(reason).toContain("which -a aide");
+  expect(reason).toContain("curl -fsSL https://github.com/otherhours/platy | PLATY_VERSION=9.8.7 sh");
+  expect(reason).toContain("~/.local/bin/platy service install");
+  expect(reason).toContain("platy --version");
+  expect(reason).toContain("which -a platy");
 });
 
 // regression: #34502 every installed launcher was protocol 3, so protocol 4 blocked every remote update
@@ -59,7 +59,7 @@ it.each([3, SERVICE_LAUNCHER_PROTOCOL])(
 );
 
 const GiB = 1024 ** 3;
-const noMemory = { cacheBytes: 0, updateCommand: "aide update --yes" };
+const noMemory = { cacheBytes: 0, updateCommand: "platy update --yes" };
 const timedOut = {
   id: "update-1",
   fromVersion: "0.1.16",
@@ -105,7 +105,7 @@ it.each([
   });
 
   expect(result.status).toBe(status);
-  if (result.status === "blocked") expect(result.reason).toContain("`aide update --yes`");
+  if (result.status === "blocked") expect(result.reason).toContain("`platy update --yes`");
 });
 
 it.each([
@@ -114,9 +114,9 @@ it.each([
     {
       runningLauncherVersion: "0.1.17-nightly.20261217.6347",
       nextLauncherVersion: "0.1.18-nightly.20261223.6656",
-      restartCommand: "aide service restart --base-dir /home/me/.aide",
+      restartCommand: "platy service restart --base-dir /home/me/.platy",
     },
-    "Run `aide service restart --base-dir /home/me/.aide`",
+    "Run `platy service restart --base-dir /home/me/.platy`",
     true,
   ],
   [
@@ -124,9 +124,9 @@ it.each([
     {
       runningLauncherVersion: "0.1.17-nightly.20261217.6347",
       nextLauncherVersion: "0.1.17-nightly.20261217.6347",
-      restartCommand: "aide service restart --base-dir /home/me/.aide",
+      restartCommand: "platy service restart --base-dir /home/me/.platy",
     },
-    "The running aide@0.1.17-nightly.20261217.6347 service launcher cannot update safely.",
+    "The running platy@0.1.17-nightly.20261217.6347 service launcher cannot update safely.",
     true,
   ],
   [
@@ -134,9 +134,9 @@ it.each([
     {
       runningLauncherVersion: null,
       nextLauncherVersion: "0.1.18-nightly.20261223.6656",
-      restartCommand: "aide service restart",
+      restartCommand: "platy service restart",
     },
-    "Run `aide service restart`",
+    "Run `platy service restart`",
     false,
   ],
   [
@@ -167,7 +167,7 @@ const makeDatabase = Effect.fn("makeDatabase")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const databasePath = path.join(
-    yield* fs.makeTempDirectoryScoped({ prefix: "aide-preflight-" }),
+    yield* fs.makeTempDirectoryScoped({ prefix: "platy-preflight-" }),
     "statev2.sqlite",
   );
   const db = new NodeSqlite.DatabaseSync(databasePath);
@@ -193,7 +193,7 @@ const askPreflight = (
   }).pipe(
     Effect.provideService(HostProcess.Environment, {
       ...env,
-      ...(context === undefined ? {} : { AIDE_SERVICE_LAUNCHER_CONTEXT: context }),
+      ...(context === undefined ? {} : { PLATY_SERVICE_LAUNCHER_CONTEXT: context }),
     }),
     Effect.provide(Layer.fresh(TestConsole.layer)),
   );
@@ -216,12 +216,12 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       {},
     ],
     [
-      "`aide update` in a aide terminal, after an older launcher timed out",
+      "`platy update` in a platy terminal, after an older launcher timed out",
       "ready",
       { ...launcher, update: timedOut },
-      { AIDE_THREAD_ID: "thread-1" },
+      { PLATY_THREAD_ID: "thread-1" },
     ],
-    ["`aide update` in a plain shell", "ready", undefined, {}],
+    ["`platy update` in a plain shell", "ready", undefined, {}],
   ] as const)("an update of a small database asked for by %s is %s", ([, status, context, env]) =>
     Effect.gen(function* () {
       const databasePath = yield* makeDatabase();
@@ -240,14 +240,14 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       const trial = yield* trialUnderLauncher("/missing/statev2.sqlite", SERVICE_LAUNCHER_PROTOCOL);
       expect(trial !== undefined).toBe(expected);
     }).pipe(
-      Effect.provideService(HostProcess.Environment, { AIDE_SERVICE_LAUNCHER_CONTEXT: context }),
+      Effect.provideService(HostProcess.Environment, { PLATY_SERVICE_LAUNCHER_CONTEXT: context }),
     ),
   );
 
   // The steps must back up and update the home the service serves, not the shell's default.
   it.effect.each([
-    ["a V1 server in the default home", ".aide", "state.sqlite"],
-    ["a V2 server in another home", "aide-work", "statev2.sqlite"],
+    ["a V1 server in the default home", ".platy", "state.sqlite"],
+    ["a V2 server in another home", "platy-work", "statev2.sqlite"],
   ] as const)("the steps for %s name its database and home", ([, directory, file]) =>
     Effect.gen(function* () {
       const path = yield* Path.Path;
@@ -261,12 +261,12 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       ).pipe(Effect.provideService(HostProcess.HomeDirectory, home));
       const word = hostShellWord(yield* HostProcess.Platform, baseDir);
       expect(reason).toContain(`copy ${databasePath} and any -wal and -shm files`);
-      expect(reason).toContain(`\`aide update ${version} --yes --base-dir ${word}\``);
+      expect(reason).toContain(`\`platy update ${version} --yes --base-dir ${word}\``);
     }),
   );
 
   it.effect.each([
-    ["a local update", undefined, { AIDE_SERVICE_LAUNCHER_CONTEXT: "" }],
+    ["a local update", undefined, { PLATY_SERVICE_LAUNCHER_CONTEXT: "" }],
     ["the server's request", SERVICE_LAUNCHER_PROTOCOL, undefined],
   ] as const)("the staged preflight of %s gets the right context", ([, protocol, expected]) =>
     Effect.gen(function* () {
@@ -292,7 +292,11 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
               };
             }),
         }),
-        runtime: { versionDir: "/aide", entryPath: "/aide/aide", sentinelPath: "/aide/.install-complete" },
+        runtime: {
+          versionDir: "/platy",
+          entryPath: "/platy/platy",
+          sentinelPath: "/platy/.install-complete",
+        },
         targetVersion: "9.8.7",
         databasePath: "/missing/statev2.sqlite",
         ...(protocol === undefined ? {} : { launcherProtocol: protocol }),
@@ -306,7 +310,7 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const databasePath = path.join(
-        yield* fs.makeTempDirectoryScoped({ prefix: "aide-preflight-" }),
+        yield* fs.makeTempDirectoryScoped({ prefix: "platy-preflight-" }),
         "state.sqlite",
       );
       const db = new NodeSqlite.DatabaseSync(databasePath);

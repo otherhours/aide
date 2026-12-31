@@ -1,7 +1,7 @@
 import { ServerConfig } from "../../config.ts";
 import * as CodexSampleUsage from "../../usage/CodexSampleUsage.ts";
-import type { CodexSettings } from "@aide/contracts/settings";
-import type { UsageTokenTotals } from "@aide/contracts/usage";
+import type { CodexSettings } from "@platy/contracts/settings";
+import type { UsageTokenTotals } from "@platy/contracts/usage";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
@@ -12,7 +12,7 @@ import {
   type TranscriptUsageFormat,
   type UsageRecord,
   type UsageSpeed,
-} from "@aide/provider-core/server/usage";
+} from "@platy/provider-core/server/usage";
 
 import * as CodexUsageHistory from "../../usage/CodexUsageHistory.ts";
 import { resolveCodexHomeLayout } from "./CodexHomeLayout.ts";

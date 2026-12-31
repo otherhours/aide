@@ -1,13 +1,13 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { currentDesktopBootstrapToken } from "@aide/shared/desktopBootstrapToken";
+import { currentDesktopBootstrapToken } from "@platy/shared/desktopBootstrapToken";
 import {
   DESKTOP_READINESS_CHALLENGE_PARAM,
   DESKTOP_READINESS_PROOF_PATH,
   desktopReadinessProof,
-} from "@aide/shared/desktopReadinessProof";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/shared/desktopReadinessProof";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -92,14 +92,14 @@ function layerEnvironment(
         NodeServices.layer,
         NodeCrypto.layer,
         DesktopConfig.layerTest({
-          AIDE_HOME: baseDir,
-          AIDE_PORT: "9999",
-          AIDE_MODE: "desktop",
-          AIDE_DESKTOP_LAN_HOST: "192.168.1.50",
+          PLATY_HOME: baseDir,
+          PLATY_PORT: "9999",
+          PLATY_MODE: "desktop",
+          PLATY_DESKTOP_LAN_HOST: "192.168.1.50",
           VITE_DEV_SERVER_URL: options?.devServerUrl,
-          AIDE_OTLP_TRACES_URL: options?.otlpTracesUrl,
-          AIDE_OTLP_METRICS_URL: options?.otlpMetricsUrl,
-          AIDE_OTLP_LOGS_URL: options?.otlpLogsUrl,
+          PLATY_OTLP_TRACES_URL: options?.otlpTracesUrl,
+          PLATY_OTLP_METRICS_URL: options?.otlpMetricsUrl,
+          PLATY_OTLP_LOGS_URL: options?.otlpLogsUrl,
         }),
       ),
     ),
@@ -120,7 +120,7 @@ const withHarness = <A, E, R>(
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "aide-desktop-backend-config-test-",
+      prefix: "platy-desktop-backend-config-test-",
     });
 
     return yield* effect.pipe(
@@ -167,7 +167,7 @@ const withPackagedWslHarness = <A, E, R>(
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "aide-desktop-backend-config-test-",
+      prefix: "platy-desktop-backend-config-test-",
     });
     const archivePath = path.join(baseDir, "wsl-runtime.tar.gz");
     const hashPath = `${archivePath}.sha256`;
@@ -239,7 +239,8 @@ describe("DesktopBackendConfiguration", () => {
         const second = yield* configuration.resolvePrimary;
 
         assert.equal(first.executablePath, process.execPath);
-        assert.deepEqual(first.args.slice(0, 3), [
+        assert.deepEqual(first.args.slice(0, 4), [
+          "--no-memory-pool",
           "--require",
           environment.compileCachePath,
           environment.backendEntryPath,
@@ -248,16 +249,16 @@ describe("DesktopBackendConfiguration", () => {
         assert.equal(first.cwd, environment.backendCwd);
         assert.equal(first.captureOutput, true);
         assert.equal(first.env.ELECTRON_RUN_AS_NODE, "1");
-        assert.equal(first.env.AIDE_DESKTOP_SHELL_DISCOVERY_PENDING, "1");
-        assert.isUndefined(first.env.AIDE_PORT);
-        assert.isUndefined(first.env.AIDE_MODE);
-        assert.isUndefined(first.env.AIDE_DESKTOP_LAN_HOST);
+        assert.equal(first.env.PLATY_DESKTOP_SHELL_DISCOVERY_PENDING, "1");
+        assert.isUndefined(first.env.PLATY_PORT);
+        assert.isUndefined(first.env.PLATY_MODE);
+        assert.isUndefined(first.env.PLATY_DESKTOP_LAN_HOST);
 
         assert.equal(first.bootstrap.mode, "desktop");
         assert.equal(first.bootstrap.noBrowser, true);
         assert.equal(first.bootstrap.port, 4888);
         assert.equal(first.bootstrap.host, "0.0.0.0");
-        assert.equal(first.bootstrap.aideHome, environment.baseDir);
+        assert.equal(first.bootstrap.platyHome, environment.baseDir);
         assert.equal(first.bootstrap.tailscaleServeEnabled, true);
         assert.equal(first.bootstrap.tailscaleServePort, 8443);
         assert.match(first.bootstrap.desktopBootstrapSecret ?? "", /^[0-9a-f]{64}$/i);
@@ -284,7 +285,7 @@ describe("DesktopBackendConfiguration", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-desktop-backend-config-test-",
+        prefix: "platy-desktop-backend-config-test-",
       });
       const hostEnv = { __COMPAT_LAYER: "DetectorsAppHealth" };
 
@@ -318,7 +319,7 @@ describe("DesktopBackendConfiguration", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-desktop-backend-config-test-",
+        prefix: "platy-desktop-backend-config-test-",
       });
       const entryPath = path.join(baseDir, "apps/server/dist/bin.mjs");
       yield* fileSystem.makeDirectory(path.dirname(entryPath), { recursive: true });
@@ -351,7 +352,7 @@ describe("DesktopBackendConfiguration", () => {
                     ok: true,
                     nodePath: "/usr/bin/node",
                     resolvedPath: "/usr/bin:/bin",
-                    aideHome: null,
+                    platyHome: null,
                   };
                 },
                 getDistroIp: (distro) => {
@@ -383,12 +384,12 @@ describe("DesktopBackendConfiguration", () => {
       windowsArchivePath: string;
       runtimeId: string;
       sha256: string;
-      aideHome: string | null;
+      platyHome: string | null;
     }> = [];
     let probeCount = 0;
     let legacyCleanupCount = 0;
-    const aideHome = "/home/test/.config/aide";
-    const linuxAppRoot = `${aideHome}/wsl-runtime/1.2.3-x64`;
+    const platyHome = "/home/test/.config/platy";
+    const linuxAppRoot = `${platyHome}/wsl-runtime/1.2.3-x64`;
     const resolvedPath = "/home/test/.local/bin:/usr/bin:/bin";
 
     return withPackagedWslHarness(
@@ -399,18 +400,18 @@ describe("DesktopBackendConfiguration", () => {
           legacyCleanupCount += 1;
         }),
         wsl: () => ({
-          prepareRuntime: (_distro, archive, archiveAideHome) => {
+          prepareRuntime: (_distro, archive, archivePlatyHome) => {
             observedArchives.push({
               windowsArchivePath: archive.windowsPath,
               runtimeId: archive.runtimeId,
               sha256: archive.sha256,
-              aideHome: archiveAideHome,
+              platyHome: archivePlatyHome,
             });
             return { ok: true, linuxAppRoot };
           },
           probeRuntime: () => {
             probeCount += 1;
-            return { ok: true, resolvedPath, aideHome };
+            return { ok: true, resolvedPath, platyHome };
           },
           ensureNodePty: () => {
             throw new Error("the staged runtime must not probe for node-pty");
@@ -428,7 +429,7 @@ describe("DesktopBackendConfiguration", () => {
               windowsArchivePath: archivePath,
               runtimeId: `sha256-${archiveHash}`,
               sha256: archiveHash,
-              aideHome,
+              platyHome,
             },
           ]);
           assert.equal(probeCount, 1);
@@ -446,14 +447,14 @@ describe("DesktopBackendConfiguration", () => {
             "-u",
             "SHELL",
             `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${resolvedPath}`,
-            `AIDE_HOME=${aideHome}`,
-            `${linuxAppRoot}/aide`,
+            `PLATY_HOME=${platyHome}`,
+            `${linuxAppRoot}/platy`,
             "--bootstrap-fd",
             "0",
           ]);
           assert.notInclude(config.args, "/usr/bin/node");
           assert.equal(config.wslRuntimeId, `sha256-${archiveHash}`);
-          assert.equal(config.wslAideHome, aideHome);
+          assert.equal(config.wslPlatyHome, platyHome);
           assert.equal(legacyCleanupCount, 1);
           assert.isTrue(Option.isNone(config.preflightFailure));
         }),
@@ -476,7 +477,7 @@ describe("DesktopBackendConfiguration", () => {
             ok: true,
             nodePath: "/usr/bin/node",
             resolvedPath: "/usr/bin:/bin",
-            aideHome: null,
+            platyHome: null,
           }),
         }),
       },
@@ -492,9 +493,9 @@ describe("DesktopBackendConfiguration", () => {
 
           assert.deepEqual(observedRuntimeIds, [`sha256-${firstHash}`, `sha256-${secondHash}`]);
           assert.equal(first.wslRuntimeId, observedRuntimeIds[0]);
-          assert.include(first.args, `/runtime/sha256-${firstHash}/aide`);
+          assert.include(first.args, `/runtime/sha256-${firstHash}/platy`);
           assert.equal(second.wslRuntimeId, observedRuntimeIds[1]);
-          assert.include(second.args, `/runtime/sha256-${secondHash}/aide`);
+          assert.include(second.args, `/runtime/sha256-${secondHash}/platy`);
           assert.isUndefined(invalidIdentity.wslRuntimeId);
           assert.include(invalidIdentity.args, "/usr/bin/node");
           assert.include(invalidIdentity.args, `${mountedAppRoot}/apps/server/dist/bin.mjs`);
@@ -515,7 +516,7 @@ describe("DesktopBackendConfiguration", () => {
               ok: true,
               nodePath: "/usr/bin/node",
               resolvedPath: "/usr/bin:/bin",
-              aideHome: null,
+              platyHome: null,
             };
           },
         }),
@@ -529,6 +530,7 @@ describe("DesktopBackendConfiguration", () => {
           assert.equal(config.entryPath, mountedEntryPath);
           assert.include(config.args, "/usr/bin/node");
           assert.include(config.args, `${mountedAppRoot}/apps/server/dist/bin.mjs`);
+          assert.notInclude(config.args, "--no-memory-pool");
           assert.isUndefined(config.wslRuntimeId);
           assert.isTrue(Option.isNone(config.preflightFailure));
         }),
@@ -619,15 +621,15 @@ describe("DesktopBackendConfiguration", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-desktop-backend-config-test-",
+        prefix: "platy-desktop-backend-config-test-",
       });
       const launch = Effect.gen(function* () {
         const configuration = yield* DesktopBackendConfiguration.DesktopBackendConfiguration;
         const primary = yield* configuration.resolvePrimary;
         const wsl = yield* configuration.resolveWsl({ port: 5050, distro: null });
-        assert.equal(wsl.env.AIDE_DESKTOP_HOST_SCOPE, primary.env.AIDE_DESKTOP_HOST_SCOPE);
-        assert.include((wsl.env.WSLENV ?? "").split(":"), "AIDE_DESKTOP_HOST_SCOPE");
-        return primary.env.AIDE_DESKTOP_HOST_SCOPE;
+        assert.equal(wsl.env.PLATY_DESKTOP_HOST_SCOPE, primary.env.PLATY_DESKTOP_HOST_SCOPE);
+        assert.include((wsl.env.WSLENV ?? "").split(":"), "PLATY_DESKTOP_HOST_SCOPE");
+        return primary.env.PLATY_DESKTOP_HOST_SCOPE;
       }).pipe(
         Effect.provide(
           layerBackendConfiguration().pipe(
@@ -656,7 +658,7 @@ describe("DesktopBackendConfiguration", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "aide-desktop-backend-config-test-",
+        prefix: "platy-desktop-backend-config-test-",
       });
 
       yield* Effect.gen(function* () {
@@ -672,10 +674,10 @@ describe("DesktopBackendConfiguration", () => {
         assert.equal(config.httpBaseUrl.href, "http://172.27.0.99:5050/");
         assert.equal(config.env.OPENAI_API_KEY, "openai-key");
         assert.equal(config.env.ANTHROPIC_API_KEY, "anthropic-key");
-        assert.equal(config.env.AIDE_OTLP_PROTOCOL, "http/protobuf");
+        assert.equal(config.env.PLATY_OTLP_PROTOCOL, "http/protobuf");
         assert.equal(
           config.env.WSLENV,
-          "GOPATH/p:OPENAI_API_KEY/u:EMPTY::AZURE_DEVOPS_EXT_PAT/u:AIDE_DESKTOP_HOST_SCOPE:ANTHROPIC_API_KEY:AIDE_OTLP_HEADERS:AIDE_OTLP_PROTOCOL",
+          "GOPATH/p:OPENAI_API_KEY/u:EMPTY::AZURE_DEVOPS_EXT_PAT/u:PLATY_DESKTOP_HOST_SCOPE:ANTHROPIC_API_KEY:PLATY_OTLP_HEADERS:PLATY_OTLP_PROTOCOL",
         );
       }).pipe(
         Effect.provide(
@@ -697,15 +699,15 @@ describe("DesktopBackendConfiguration", () => {
           WSLENV: "GOPATH/p:OPENAI_API_KEY/u:EMPTY::AZURE_DEVOPS_EXT_PAT/u",
           OPENAI_API_KEY: "openai-key",
           ANTHROPIC_API_KEY: "anthropic-key",
-          AIDE_OTLP_HEADERS: 'authorization="Bearer%20my-token"',
-          AIDE_OTLP_PROTOCOL: "http/protobuf",
+          PLATY_OTLP_HEADERS: 'authorization="Bearer%20my-token"',
+          PLATY_OTLP_PROTOCOL: "http/protobuf",
         }),
       );
     }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
   );
 
   it("resolvePrimaryLabel is runSync-safe against the real WSL availability probe", async () => {
-    // oxlint-disable-next-line aide/no-manual-effect-runtime-in-tests -- This test intentionally replicates the sync IPC handler's runSync path to catch a regression to async-only resolution; it.effect would mask it.
+    // oxlint-disable-next-line platy/no-manual-effect-runtime-in-tests -- This test intentionally replicates the sync IPC handler's runSync path to catch a regression to async-only resolution; it.effect would mask it.
     const runtime = ManagedRuntime.make(
       layerBackendConfiguration().pipe(
         Layer.provideMerge(layerServerExposure),
@@ -727,10 +729,10 @@ describe("DesktopBackendConfiguration", () => {
             ),
           ),
         ),
-        Layer.provideMerge(layerEnvironment("/tmp/aide-wsl-isavailable", { platform: "win32" })),
+        Layer.provideMerge(layerEnvironment("/tmp/platy-wsl-isavailable", { platform: "win32" })),
         // A WINDIR with no wsl.exe keeps the probe off the host's real System32 on Windows.
         Layer.provideMerge(
-          Layer.succeed(HostProcess.Environment, { WINDIR: "/tmp/aide-wsl-isavailable/Windows" }),
+          Layer.succeed(HostProcess.Environment, { WINDIR: "/tmp/platy-wsl-isavailable/Windows" }),
         ),
         Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       ),
@@ -739,7 +741,7 @@ describe("DesktopBackendConfiguration", () => {
       const configuration = await runtime.runPromise(
         DesktopBackendConfiguration.DesktopBackendConfiguration,
       );
-      // oxlint-disable-next-line aide/no-manual-effect-runtime-in-tests -- Same reason: this is the synchronous resolution the IPC handler performs.
+      // oxlint-disable-next-line platy/no-manual-effect-runtime-in-tests -- Same reason: this is the synchronous resolution the IPC handler performs.
       const label = Effect.runSync(configuration.resolvePrimaryLabel);
       assert.equal(label, "Windows");
     } finally {

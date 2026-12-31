@@ -1,8 +1,8 @@
-import { NodeId, ProviderThreadId, ProviderTurnId, RunId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ProviderTurn } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { TurnTokenUsage } from "@aide/contracts/providerRuntime";
-import type { ServerProvider } from "@aide/contracts/server";
+import { NodeId, ProviderThreadId, ProviderTurnId, RunId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ProviderTurn } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { TurnTokenUsage } from "@platy/contracts/providerRuntime";
+import type { ServerProvider } from "@platy/contracts/server";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

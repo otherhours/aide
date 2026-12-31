@@ -5,6 +5,7 @@ import {
   type CollectComposerInlineTokensOptions,
   composerFileLinksToPlainText,
   composerMathRanges,
+  parseShellCommand,
   restoreTrailingTokenSpace,
 } from "./composerInlineTokens.ts";
 import { markdownMathRanges } from "./markdownMath.ts";
@@ -14,6 +15,28 @@ const collectComposerInlineTokens = (
   text: string,
   options: CollectComposerInlineTokensOptions = {},
 ) => collectWithoutMath(text, { findMath: markdownMathRanges, ...options });
+
+describe("parseShellCommand", () => {
+  const link = serializeComposerFileLink;
+  it.each([
+    ["!ls -la", "ls -la"],
+    [" ! git status\n", "git status"],
+    ["!git add [a.ts](src/a.ts) ", "git add src/a.ts"],
+    ['!cat "[a.ts](src/a.ts)"', 'cat "src/a.ts"'],
+    [`!cat ${link("my docs/a.md")}`, "cat 'my docs/a.md'"],
+    [`!cat ${link("-n.txt")}`, "cat ./-n.txt"],
+    ["!", ""],
+    ["![logo](a.png)", null],
+    // A file name must never run code.
+    [`!cat ${link("$(id).md")}`, "cat '$(id).md'"],
+    [`!echo "see ${link("$(id).md")}"`, null],
+    [`!cat <<EOF\n${link("$(id).md")}\nEOF`, null],
+    [`!cat ${link("a';id;'.md")}`, null],
+    [`!echo ok # ${link("a\nid #.md")}`, null],
+  ])("reads %j", (text, command) => {
+    expect(parseShellCommand(text)).toBe(command);
+  });
+});
 
 describe("collectComposerInlineTokens", () => {
   it("collects file links, mentions, and skills with source ranges", () => {
@@ -82,7 +105,7 @@ describe("collectComposerInlineTokens", () => {
 
   it("ignores `$` in file links and context references wherever they sit", () => {
     const text =
-      "$a$ [cost $a+b$](aide-context://v1/image/ctx_abc) [posts.$id.tsx](posts.$id.tsx) and $x$ ok";
+      "$a$ [cost $a+b$](platy-context://v1/image/ctx_abc) [posts.$id.tsx](posts.$id.tsx) and $x$ ok";
     expect(
       composerMathRanges(text, markdownMathRanges).map(({ source, start }) => [source, start]),
     ).toEqual([
@@ -366,11 +389,11 @@ describe("collectComposerInlineTokens", () => {
 
   it("leaves a context reference link alone", () => {
     expect(
-      collectComposerInlineTokens("see [checkout.png](aide-context://v1/image/ctx_abc) ok"),
+      collectComposerInlineTokens("see [checkout.png](platy-context://v1/image/ctx_abc) ok"),
     ).toEqual([]);
-    expect(collectComposerInlineTokens("see ![ctx_abc](aide-context://v1/image/ctx_abc) ok")).toEqual(
-      [],
-    );
+    expect(
+      collectComposerInlineTokens("see ![ctx_abc](platy-context://v1/image/ctx_abc) ok"),
+    ).toEqual([]);
   });
 
   it.each(["app/routes/posts.$postId.tsx", "pages/posts/[id].tsx"])(

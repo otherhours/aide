@@ -4,21 +4,6 @@ import { composerFileLinkPath } from "./composerTrigger.ts";
 import { SCRIPT_PUNCTUATION } from "./markdownLinks.ts";
 import { fileBasename } from "./path.ts";
 
-// A transcript can shift an open chip. Only follow it if exactly one side still anchors it.
-export function resolveComposerChipRange(
-  original: string,
-  current: string,
-  { source, start, end }: { readonly source: string; readonly start: number; readonly end: number },
-) {
-  if (original.slice(start, end) !== source) return null;
-  if (current === original) return { current, start, end };
-  const before = current.startsWith(original.slice(0, end));
-  const after = current.endsWith(original.slice(start));
-  if (before === after) return null;
-  const offset = after ? current.length - original.length : 0;
-  return { current, start: start + offset, end: end + offset };
-}
-
 /** The formulas a Markdown parser finds in text, as source offsets. */
 export type FindMathRanges = (
   text: string,
@@ -219,7 +204,7 @@ function collectMentionTokens(text: string): ComposerInlineToken[] {
 
 /**
  * Formulas in composer text, ignoring `$` and `\[` inside file links such as `posts.$postId.tsx`
- * and `aide-context://` references. Links are masked with letters, not spaces, so a leading link
+ * and `platy-context://` references. Links are masked with letters, not spaces, so a leading link
  * cannot become an indented code block. Bare `@path` mentions stay unmasked so `@README.md$` can
  * still close a formula.
  */
@@ -439,14 +424,33 @@ export function restoreTrailingTokenSpace(
 }
 
 /** Shows each `@`-file link by its file name, as its composer chip does, for one-line previews. */
-export function composerFileLinksToPlainText(text: string): string {
+export function composerFileLinksToPlainText(text: string, show = fileBasename): string {
   let result = "";
   let cursor = 0;
   // The composer reads a link as a mention only before whitespace, so one may end the text.
   for (const token of collectMentionTokens(`${text} `)) {
     if (!token.source.startsWith("[")) continue;
-    result += text.slice(cursor, token.start) + fileBasename(token.value);
+    result += text.slice(cursor, token.start) + show(token.value);
     cursor = token.end;
   }
   return result + text.slice(cursor);
+}
+
+/** The command in `!command`, its `@`-file links as paths; empty for a bare `!`. `![` is an image. */
+export function parseShellCommand(text: string): string | null {
+  const command = /^\s*!(?!\[)([\s\S]*)$/.exec(text)?.[1]?.trim();
+  if (command === undefined) return null;
+  // Shells disagree on what ends or escapes a quote. Single quotes keep a file name literal in all
+  // of them, but only with no other quote in the name or the command, and outside a heredoc.
+  const quotes = /["'`\\\u2018-\u201f]|<</;
+  const canQuote = !quotes.test(composerFileLinksToPlainText(command, () => ""));
+  let safe = true;
+  const expanded = composerFileLinksToPlainText(command, (link) => {
+    const path = link.startsWith("-") ? `./${link}` : link;
+    if (/^[\w+=:./-]+$/.test(path)) return path;
+    // A line break in the name would end a comment and run the rest of the name.
+    safe &&= canQuote && !quotes.test(path) && !/\p{Cc}/u.test(path);
+    return `'${path}'`;
+  });
+  return safe ? expanded : null;
 }

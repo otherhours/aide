@@ -7,8 +7,8 @@ import type {
   AuthCreatePairingCredentialInput,
   AuthRevokeClientSessionInput,
   AuthRevokePairingLinkInput,
-} from "@aide/contracts/auth";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/auth";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import type * as HttpClient from "effect/http/HttpClient";

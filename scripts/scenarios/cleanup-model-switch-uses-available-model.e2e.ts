@@ -1,10 +1,10 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 const claude = ProviderInstanceId.make("claudeAgent");
 
@@ -58,18 +58,18 @@ const cleanupProvider = (home: string, origin: string) =>
 test(
   "The cleanup model switch saves a model the environments have",
   WEB,
-  async ({ aide, app, screen }) => {
-    await aide.project("demo");
+  async ({ platy, app, screen }) => {
+    await platy.project("demo");
     const origin = app.baseUrl ?? "";
     const server = startSecondServer(origin);
     try {
       const { host, token } = await server.ready;
-      await useClaudeWithoutCodex(AIDE_HOME, origin);
+      await useClaudeWithoutCodex(PLATY_HOME, origin);
       await useClaudeWithoutCodex(SECOND_HOME, host);
 
       const cleanupSwitch = screen.getByRole("switch", "Use a separate cleanup model");
       const openCleanup = async () => {
-        await aide.open("/settings/voice");
+        await platy.open("/settings/voice");
         await screen.getByRole("switch", "Clean up transcripts").waitFor();
         if (!(await cleanupSwitch.isVisible())) {
           await screen.getByRole("button", "Advanced", { exact: true }).tap();
@@ -78,7 +78,7 @@ test(
       };
 
       const cleanup = screen.getByRole("switch", "Clean up transcripts");
-      await aide.open("/settings/voice");
+      await platy.open("/settings/voice");
       await cleanup.waitFor({ timeout: 60_000 });
       await cleanup.tap();
       await expect(cleanup).toBeChecked();
@@ -86,11 +86,11 @@ test(
       await cleanupSwitch.tap();
       await expect(cleanupSwitch).toBeChecked();
       await app.screenshot("one-environment");
-      await expect.soft(await cleanupProvider(AIDE_HOME, origin)).toBe(claude);
+      await expect.soft(await cleanupProvider(PLATY_HOME, origin)).toBe(claude);
       await cleanupSwitch.tap();
       await expect(cleanupSwitch).not.toBeChecked();
 
-      await aide.open("/settings/connections");
+      await platy.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog", "Add Environment", { exact: true });
       await dialog.getByPlaceholder("backend.example.com").fill(host);
@@ -102,11 +102,11 @@ test(
       await cleanupSwitch.tap();
       await app.screenshot("two-environments");
       await expect(cleanupSwitch).toBeChecked();
-      expect(await cleanupProvider(AIDE_HOME, origin)).toBe(claude);
+      expect(await cleanupProvider(PLATY_HOME, origin)).toBe(claude);
       expect(await cleanupProvider(SECOND_HOME, host)).toBe(claude);
 
       const writerSwitch = screen.getByRole("switch", "Use a separate source control writer model");
-      await aide.open("/settings/source-control");
+      await platy.open("/settings/source-control");
       const advanced = screen.getByRole("button", "Advanced", { exact: true });
       await advanced.waitFor();
       if (!(await writerSwitch.isVisible())) await advanced.tap();
@@ -115,7 +115,7 @@ test(
       await app.screenshot("writer-two-environments");
       await expect(writerSwitch).toBeChecked();
       for (const [home, address] of [
-        [AIDE_HOME, origin],
+        [PLATY_HOME, origin],
         [SECOND_HOME, host],
       ] as const) {
         expect(await savedProvider(home, address, "sourceControlWriterModelSelection")).toBe(

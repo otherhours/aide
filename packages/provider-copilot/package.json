@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-copilot",
+  "name": "@platy/provider-copilot",
   "private": true,
   "type": "module",
   "exports": {
@@ -8,16 +8,16 @@
     "./server": "./src/server.ts"
   },
   "dependencies": {
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-acp": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
     "@microsoft/copilot-sdk": "2.0.16",
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-acp": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
+    "@platy/provider-testing": "workspace:*",
     "@effect/vitest": "catalog:",
-    "@aide/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

@@ -1,8 +1,5 @@
-import {
-  type LinkedThreadOpen,
-  resolveLinkedThreadOpen,
-} from "@aide/client-runtime/linked-thread";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { type LinkedThreadOpen, resolveLinkedThreadOpen } from "@platy/client-runtime/linked-thread";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 
 import { useConnectedEnvironmentIds, useEnvironmentLabel } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";

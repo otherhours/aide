@@ -1,7 +1,7 @@
 import * as MacPermissions from "../permissions/MacPermissions.ts";
 import { assert, it } from "@effect/vitest";
-import { DesktopPendingSnapShot, type DesktopSnapShotEvent } from "@aide/contracts/ipc";
-import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@aide/contracts/settings";
+import { DesktopPendingSnapShot, type DesktopSnapShotEvent } from "@platy/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@platy/contracts/settings";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -487,9 +487,9 @@ const layerTest = (
           DesktopEnvironment.DesktopEnvironment,
           DesktopEnvironment.DesktopEnvironment.of({
             platform,
-            displayName: "aide (Dev)",
+            displayName: "platy (Dev)",
             stateDir: "/state",
-            linuxDesktopEntryName: "io.github.otherhours.aide.desktop",
+            linuxDesktopEntryName: "io.github.otherhours.platy.desktop",
             appRoot: "/repo",
             rootDir: "/repo",
             processArch: "arm64",
@@ -1186,7 +1186,7 @@ it.each([["darwin", "", "value", 650]] as const)(
 it.each([["com.google.Chrome", "Google Chrome – Profile"]])(
   "reads macOS %s page context with an accessibility title suffix",
   async (bundleId, suffix) => {
-    const title = "Issues · otherhours/aide";
+    const title = "Issues · otherhours/platy";
     const bounds = { x: 0, y: 33, width: 1470, height: 857 };
     const window = {
       role: "window",
@@ -1233,7 +1233,7 @@ it.effect("flags revoked macOS permissions on read and re-registers once they re
       const revoked = yield* service.state;
       assert.equal(
         revoked.message,
-        "Allow Screen Recording in System Settings, then restart aide.",
+        "Allow Screen Recording in System Settings, then restart platy.",
       );
       assert.deepEqual(revoked.macPermissions, { screenRecording: false, accessibility: true });
 
@@ -1246,7 +1246,7 @@ it.effect("flags revoked macOS permissions on read and re-registers once they re
       const blocked = yield* service.state;
       assert.equal(
         blocked.message,
-        "Allow Screen Recording in System Settings, then restart aide.",
+        "Allow Screen Recording in System Settings, then restart platy.",
       );
       assert.isFalse(blocked.shortcutRegistered);
 
@@ -1483,7 +1483,7 @@ it.effect("keeps the macOS shortcut registered if the native helper exits before
         .configure(enabledSettings())
         .pipe(Effect.forkScoped({ startImmediately: true }));
       const native = spawnedPollers.at(-1)!;
-      assert.isTrue(native.command.endsWith("aide-mac-modifier-pair"));
+      assert.isTrue(native.command.endsWith("platy-mac-modifier-pair"));
       native.emitExit(1);
       yield* Fiber.join(enabled);
       const fallback = spawnedPollers.at(-1)!;
@@ -1570,7 +1570,7 @@ it.effect("cleans up after testing macOS capture without publishing it", () => {
     platform: "macos",
     id: 42,
     title: "Setup",
-    owner: { name: "aide", processId: 123, path: "/Applications/aide.app" },
+    owner: { name: "platy", processId: 123, path: "/Applications/platy.app" },
     bounds: { x: 0, y: 0, width: 800, height: 600 },
   };
   activeWindowMock.mockReset().mockResolvedValue(active);

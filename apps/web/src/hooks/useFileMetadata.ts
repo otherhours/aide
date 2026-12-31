@@ -1,20 +1,20 @@
-import { AuthFilesystemReadScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { FILESYSTEM_METADATA_PATH_MAX_LENGTH } from "@aide/contracts/filesystem";
+import { AuthFilesystemReadScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { FILESYSTEM_METADATA_PATH_MAX_LENGTH } from "@platy/contracts/filesystem";
 import {
   joinPath,
   parseFileUrlHref,
   resolvePathLinkTarget,
   splitFilePathPosition,
-} from "@aide/shared/fileLinks";
+} from "@platy/shared/fileLinks";
 import {
   isAbsolutePath,
   isNetworkPath,
   isWindowsAbsolutePath,
   normalizeFileMetadataPath,
-} from "@aide/shared/path";
-import { safeDecodeURIComponent } from "@aide/shared/markdownLinks";
+} from "@platy/shared/path";
+import { safeDecodeURIComponent } from "@platy/shared/markdownLinks";
 import { useContext } from "react";
 
 import { useEnvironmentScope } from "../state/session";

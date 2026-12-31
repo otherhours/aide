@@ -4,17 +4,17 @@ import * as NodeHttp from "node:http";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodePathLayer from "@effect/platform-node/NodePath";
-import { codexAuthHandoffUrl, readCodexAuthDelivery } from "@aide/shared/codexAuthHandoff";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { codexAuthHandoffUrl, readCodexAuthDelivery } from "@platy/shared/codexAuthHandoff";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as HostProcess from "@platy/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import { afterAll, beforeEach, vi } from "vite-plus/test";
 
-const clerkStateDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-desktop-clerk-"));
+const clerkStateDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-desktop-clerk-"));
 afterAll(() => {
   NodeFS.rmSync(clerkStateDir, { recursive: true, force: true });
 });
@@ -149,19 +149,19 @@ describe("DesktopClerk", () => {
       name: "packaged macOS",
       isDevelopment: false,
       platform: "darwin" as const,
-      userData: "/tmp/app-data/aide-v2",
+      userData: "/tmp/app-data/platy-v2",
     },
     {
       name: "packaged Windows",
       isDevelopment: false,
       platform: "win32" as const,
-      userData: "/tmp/app-data/aide-v2",
+      userData: "/tmp/app-data/platy-v2",
     },
     {
       name: "development",
       isDevelopment: true,
       platform: "win32" as const,
-      userData: "/tmp/app-data/aide-dev",
+      userData: "/tmp/app-data/platy-dev",
     },
   ])(
     "creates the bridge before startup can yield to the event loop ($name)",
@@ -172,7 +172,7 @@ describe("DesktopClerk", () => {
         events.push("createClerkBridge");
         return { cleanup: vi.fn(), isPrimaryInstance: true };
       });
-      // oxlint-disable-next-line aide/no-manual-effect-runtime-in-tests -- The assertion IS that the layer builds synchronously; it.effect would mask a regression to async.
+      // oxlint-disable-next-line platy/no-manual-effect-runtime-in-tests -- The assertion IS that the layer builds synchronously; it.effect would mask a regression to async.
       Effect.runSync(
         Effect.scoped(
           Layer.build(
@@ -219,11 +219,11 @@ describe("DesktopClerk", () => {
 
       return Effect.gen(function* () {
         const clerk = yield* DesktopClerk.DesktopClerk;
-        if (entry === "before configure") listeners.get("second-instance")?.({}, ["aide"]);
+        if (entry === "before configure") listeners.get("second-instance")?.({}, ["platy"]);
         yield* clerk.configure();
 
         assert.equal(quit.mock.calls.length, 0);
-        if (entry === "after configure") listeners.get("second-instance")!({}, ["aide"]);
+        if (entry === "after configure") listeners.get("second-instance")!({}, ["platy"]);
         assert.strictEqual(yield* Effect.promise(() => revealed.promise), window);
       }).pipe(
         Effect.scoped,
@@ -259,7 +259,7 @@ describe("DesktopClerk", () => {
           revealed.resolve();
         }),
     } as unknown as ElectronWindow.ElectronWindow["Service"];
-    const launcher = { stageLabel: "Dev", execPath: "/opt/aide/aide" };
+    const launcher = { stageLabel: "Dev", execPath: "/opt/platy/platy" };
 
     return Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
@@ -267,14 +267,14 @@ describe("DesktopClerk", () => {
       yield* clerk.configure();
       // A restart or update install also sets quitting, but keeps the window and owns the exit.
       yield* Ref.set(state.quitting, true);
-      listeners.get("second-instance")!({}, ["aide"], "/tmp", launcher);
+      listeners.get("second-instance")!({}, ["platy"], "/tmp", launcher);
       yield* Effect.promise(() => revealed.promise);
       assert.deepEqual(relaunches, []);
       assert.equal(reveal.mock.calls.length, 1);
 
       yield* Ref.set(state.quitClosedWindows, true);
-      listeners.get("second-instance")!({}, ["aide", "--flag"], "/tmp", launcher);
-      listeners.get("second-instance")!({}, ["aide", "--again"], "/tmp", launcher);
+      listeners.get("second-instance")!({}, ["platy", "--flag"], "/tmp", launcher);
+      listeners.get("second-instance")!({}, ["platy", "--again"], "/tmp", launcher);
 
       assert.deepEqual(relaunches, [{ execPath: launcher.execPath, args: ["--flag"] }]);
       assert.equal(reveal.mock.calls.length, 1);
@@ -294,10 +294,10 @@ describe("DesktopClerk", () => {
     createClerkBridgeMock.mockReturnValue({ cleanup: vi.fn(), isPrimaryInstance: true });
     const listeners = new Map<string, (...args: unknown[]) => void>();
     const received: string[] = [];
-    const first = "aide://new?prompt=first";
-    const second = "aide://threads/env-1/thread-1";
-    const later = "aide://new?prompt=later";
-    const launchPair = "aide://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
+    const first = "platy://new?prompt=first";
+    const second = "platy://threads/env-1/thread-1";
+    const later = "platy://new?prompt=later";
+    const launchPair = "platy://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
     const delivered = Promise.withResolvers<void>();
     const electronApp = {
       on: (name: string, listener: (...args: unknown[]) => void) =>
@@ -308,14 +308,14 @@ describe("DesktopClerk", () => {
 
     return Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
-      listeners.get("second-instance")?.({}, ["aide", first]);
-      listeners.get("second-instance")?.({}, ["aide", second]);
+      listeners.get("second-instance")?.({}, ["platy", first]);
+      listeners.get("second-instance")?.({}, ["platy", second]);
       listeners.get("open-url")?.({ preventDefault: () => undefined }, launchPair);
       listeners.get("open-file")?.({ preventDefault: () => undefined }, "/tmp/page.html");
       assert.deepEqual(received, []);
 
       yield* clerk.configure();
-      listeners.get("second-instance")!({}, ["aide", later]);
+      listeners.get("second-instance")!({}, ["platy", later]);
       yield* Effect.promise(() => delivered.promise);
 
       assert.deepEqual(received, [launchPair, "file:///tmp/page.html", first, second, later]);
@@ -363,7 +363,7 @@ describe("DesktopClerk", () => {
 
         assert.isTrue(Exit.hasInterrupts(exit));
         assert.deepEqual(events, [
-          "setPath:userData:/tmp/app-data/aide-v2",
+          "setPath:userData:/tmp/app-data/platy-v2",
           "requestSingleInstanceLock",
           "completeForwardedLaunch",
           "quit",
@@ -404,20 +404,20 @@ describe("DesktopClerk", () => {
     } as unknown as ElectronWindow.ElectronWindow["Service"];
     const nightly = {
       stageLabel: "Nightly",
-      execPath: NodePath.join(clerkStateDir, "aide (Nightly)"),
+      execPath: NodePath.join(clerkStateDir, "platy (Nightly)"),
     };
 
     return Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
       assert.deepEqual(requestSingleInstanceLockMock.mock.calls, [
-        [{ stageLabel: "Latest", execPath: "/opt/aide.AppImage" }],
+        [{ stageLabel: "Latest", execPath: "/opt/platy.AppImage" }],
       ]);
       yield* clerk.configure({ relaunch });
 
       // Clerk OAuth callbacks on the app scheme never trigger a channel-switch prompt.
       listeners.get("second-instance")!(
         {},
-        ["nightly", "aide://app/?__clerk_oauth_attempt=abc"],
+        ["nightly", "platy://app/?__clerk_oauth_attempt=abc"],
         "/tmp",
         nightly,
       );
@@ -459,7 +459,7 @@ describe("DesktopClerk", () => {
           NodePathLayer.layer,
         ),
       ),
-      Effect.provideService(HostProcess.Environment, { APPIMAGE: "/opt/aide.AppImage" }),
+      Effect.provideService(HostProcess.Environment, { APPIMAGE: "/opt/platy.AppImage" }),
       Effect.provideService(ElectronApp.ElectronApp, electronApp),
       Effect.provideService(ElectronDialog.ElectronDialog, electronDialog),
       Effect.provideService(ElectronWindow.ElectronWindow, electronWindow),
@@ -492,19 +492,17 @@ it.effect(
       const clerk = yield* DesktopClerk.DesktopClerk;
       yield* clerk.configure();
       const event = { preventDefault: vi.fn() };
-      listeners.get("open-url")!(event, "aide-dev://app/auth/callback?code=clerk-code");
-      listeners.get("open-url")!(event, "aide://app/welcome");
+      listeners.get("open-url")!(event, "platy-dev://app/auth/callback?code=clerk-code");
+      listeners.get("open-url")!(event, "platy://app/welcome");
       assert.equal(loadURL.mock.calls.length, 0);
       assert.equal(event.preventDefault.mock.calls.length, 0);
       listeners.get("second-instance")!({}, [
-        "aide",
-        "aide-dev://app/settings/providers?instanceId=work&code=never-forward",
+        "platy",
+        "platy-dev://app/settings/providers?instanceId=work&code=never-forward",
       ]);
       yield* Effect.promise(() => revealed.promise);
-      assert.deepEqual(loadURL.mock.calls, [
-        ["aide-dev://app/settings/providers?instanceId=work"],
-      ]);
-      listeners.get("open-url")!(event, "aide-dev://app/welcome#agents:machine-id");
+      assert.deepEqual(loadURL.mock.calls, [["platy-dev://app/settings/providers?instanceId=work"]]);
+      listeners.get("open-url")!(event, "platy-dev://app/welcome#agents:machine-id");
       assert.equal(event.preventDefault.mock.calls.length, 1);
     }).pipe(
       Effect.scoped,
@@ -543,7 +541,7 @@ it.effect.each(["startup", "open-url", "early-second-instance"] as const)(
       }).toString();
       const request = {
         authorizationUrl: authorize.toString(),
-        returnUrl: "https://aide.invalid/welcome#agents:remote-one",
+        returnUrl: "https://platy.invalid/welcome#agents:remote-one",
         environmentId: EnvironmentId.make("remote-one"),
         instanceId: ProviderInstanceId.make("work"),
         flowId: "flow-one",
@@ -579,7 +577,7 @@ it.effect.each(["startup", "open-url", "early-second-instance"] as const)(
       yield* Effect.gen(function* () {
         const clerk = yield* DesktopClerk.DesktopClerk;
         if (entry === "early-second-instance") {
-          listeners.get("second-instance")?.({}, ["aide", link]);
+          listeners.get("second-instance")?.({}, ["platy", link]);
         }
         yield* clerk.configure();
         if (entry === "open-url") {
@@ -594,7 +592,10 @@ it.effect.each(["startup", "open-url", "early-second-instance"] as const)(
         assert.strictEqual(delivery?.returnUrl, request.returnUrl);
       }).pipe(
         Effect.provide(layerDesktopClerk(true, [], "darwin", undefined, shell, listeners)),
-        Effect.provideService(HostProcess.Arguments, entry === "startup" ? ["aide", link] : ["aide"]),
+        Effect.provideService(
+          HostProcess.Arguments,
+          entry === "startup" ? ["platy", link] : ["platy"],
+        ),
         Effect.provideService(ElectronApp.ElectronApp, electronApp),
         Effect.provideService(ElectronDialog.ElectronDialog, ignoreDialog),
         Effect.provideService(
@@ -620,7 +621,7 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
         }),
     } as unknown as ElectronApp.ElectronApp["Service"];
     const received: Array<string> = [];
-    const pairLink = "aide://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
+    const pairLink = "platy://pair?pairingUrl=https%3A%2F%2Fvps.example.com%2F%23token%3Dabc";
     yield* Effect.gen(function* () {
       const clerk = yield* DesktopClerk.DesktopClerk;
       yield* clerk.configure();
@@ -631,23 +632,23 @@ it.effect("hands web and app links to the renderer and leaves other links alone"
       };
       assert.strictEqual(open("https://example.com/page"), 1);
       assert.strictEqual(open("http://localhost:3000/"), 1);
-      assert.strictEqual(open("aide://new?prompt=hi"), 1);
-      assert.strictEqual(open("aide://threads/env-1/thread-1"), 1);
+      assert.strictEqual(open("platy://new?prompt=hi"), 1);
+      assert.strictEqual(open("platy://threads/env-1/thread-1"), 1);
       assert.strictEqual(open(pairLink), 1);
-      assert.strictEqual(open("aide://pair"), 0);
+      assert.strictEqual(open("platy://pair"), 0);
       assert.strictEqual(open("mailto:hello@example.com"), 0);
-      assert.strictEqual(open("aide://somewhere-else"), 0);
+      assert.strictEqual(open("platy://somewhere-else"), 0);
       yield* Effect.yieldNow;
       assert.deepStrictEqual(received, [
         "https://example.com/page",
         "http://localhost:3000/",
-        "aide://new?prompt=hi",
-        "aide://threads/env-1/thread-1",
+        "platy://new?prompt=hi",
+        "platy://threads/env-1/thread-1",
         pairLink,
       ]);
     }).pipe(
       Effect.provide(layerDesktopClerk(true, [], "darwin", undefined, undefined, listeners)),
-      Effect.provideService(HostProcess.Arguments, ["aide"]),
+      Effect.provideService(HostProcess.Arguments, ["platy"]),
       Effect.provideService(ElectronApp.ElectronApp, electronApp),
       Effect.provideService(ElectronDialog.ElectronDialog, ignoreDialog),
       Effect.provideService(

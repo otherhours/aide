@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { ExternalLinkIcon, PackagePlusIcon, PaletteIcon, SearchIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
@@ -8,7 +8,7 @@ import {
   searchOpenVsxThemes,
   type OpenVsxThemeExtension,
   type OpenVsxThemeSort,
-} from "@aide/shared/openVsxThemes";
+} from "@platy/shared/openVsxThemes";
 import {
   getCustomThemes,
   getStoredCustomThemeCollection,

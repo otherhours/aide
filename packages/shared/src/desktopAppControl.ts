@@ -24,7 +24,7 @@ export function resolveDesktopAppControlAddress(input: {
   const stateHash = shortHash(input.stateDir);
   if (input.platform === "win32") {
     return {
-      address: `\\\\.\\pipe\\aide-app-${stateHash}`,
+      address: `\\\\.\\pipe\\platy-app-${stateHash}`,
       directory: null,
     };
   }
@@ -33,9 +33,9 @@ export function resolveDesktopAppControlAddress(input: {
     input.userId === undefined ? shortHash(input.stateDir).slice(0, 12) : input.userId;
   const socketName = `${stateHash}.sock`;
   const maxPathBytes = input.platform === "linux" ? 107 : 103;
-  let directory = input.joinPath(input.tempDir, `aide-${userKey}`);
+  let directory = input.joinPath(input.tempDir, `platy-${userKey}`);
   if (new TextEncoder().encode(input.joinPath(directory, socketName)).byteLength > maxPathBytes) {
-    directory = input.joinPath("/tmp", `aide-${userKey}`);
+    directory = input.joinPath("/tmp", `platy-${userKey}`);
   }
   return {
     address: input.joinPath(directory, socketName),

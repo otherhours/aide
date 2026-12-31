@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { expect, it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { WorkflowHook, WorkflowRun } from "@aide/contracts/workflow";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { WorkflowHook, WorkflowRun } from "@platy/contracts/workflow";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import type * as Schema from "effect/Schema";
@@ -18,7 +18,7 @@ import * as McpToolAccessTestkit from "../../McpToolAccess.testkit.ts";
 import * as WorkflowHandlers from "./handlers.ts";
 import { WorkflowToolkit } from "./tools.ts";
 
-const fullAccess = { sessionId: "session-1", label: "aide CLI", access: "full-access" } as const;
+const fullAccess = { sessionId: "session-1", label: "platy CLI", access: "full-access" } as const;
 const supervised = { sessionId: "session-2", label: "Bot", access: "approval-required" } as const;
 
 const handlersWith = (
@@ -71,7 +71,7 @@ const emptyRun = { run: makeRun("run-1"), steps: [], references: [], questions: 
 const call = (input: WorkflowCallInput) =>
   Effect.gen(function* () {
     const toolkit = yield* WorkflowToolkit;
-    return yield* toolkit.handle("aide_workflow", input).pipe(
+    return yield* toolkit.handle("platy_workflow", input).pipe(
       Stream.unwrap,
       Stream.runCollect,
       Effect.map((parts) => parts.at(-1)?.result),
@@ -189,7 +189,7 @@ it.effect(
         const answer = (invocation: McpInvocationContext.McpInvocationScope) =>
           server
             .callTool({
-              name: "aide_workflow",
+              name: "platy_workflow",
               arguments: {
                 action: "signal",
                 runId: "run-1",
@@ -245,11 +245,11 @@ it.effect(
         ),
       );
       expect(result.refusals).toEqual([
-        "Tool 'aide_workflow' not found",
-        "Tool 'aide_workflow' not found",
+        "Tool 'platy_workflow' not found",
+        "Tool 'platy_workflow' not found",
       ]);
       expect(result.sent).toBe(false);
-      expect(named).toEqual(["aide CLI"]);
+      expect(named).toEqual(["platy CLI"]);
     }),
 );
 
