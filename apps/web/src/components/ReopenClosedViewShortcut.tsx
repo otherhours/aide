@@ -1,10 +1,6 @@
 import { thrownErrorMessage } from "@aide/client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import {
-  scopeProjectRef,
-  scopedThreadKey,
-  scopeThreadRef,
-} from "@aide/client-runtime/environment";
+import { scopeProjectRef, scopedThreadKey, scopeThreadRef } from "@aide/client-runtime/environment";
 import { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aide/contracts/environment";
 import type { OrchestrationV2ThreadFamily } from "@aide/contracts/orchestrationV2";

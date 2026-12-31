@@ -1,7 +1,4 @@
-import {
-  AuthOrchestrationOperateScope,
-  EnvironmentAuthorizationError,
-} from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@aide/contracts/auth";
 import { EnvironmentId } from "@aide/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

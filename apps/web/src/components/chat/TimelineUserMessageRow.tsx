@@ -1194,10 +1194,7 @@ function UserTimelineRow({
       data-user-message-attribution={folded ? "agent" : undefined}
     >
       {userMessage.attribution === "aide" ? (
-        <p
-          className="me-1 text-2xs text-muted-foreground/70"
-          data-user-message-attribution="aide"
-        >
+        <p className="me-1 text-2xs text-muted-foreground/70" data-user-message-attribution="aide">
           <T>Sent by aide</T>
         </p>
       ) : null}

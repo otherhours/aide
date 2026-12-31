@@ -730,7 +730,7 @@ const claudeQueryOptions = (
     nativeThreadId: "mcp-tool-use-eval",
     resume: false,
     cwd: null,
-    mcpServers: { "aide": { type: "http", url: "http://127.0.0.1/mcp" } },
+    mcpServers: { aide: { type: "http", url: "http://127.0.0.1/mcp" } },
     agentFeedback,
     deviceToolsAvailable: device,
     browserToolsAvailable: browser,
@@ -878,7 +878,12 @@ export const buildBase = (
     options.nativeSubagent || options.outsideClient
       ? ""
       : forArm(
-          aideSystemAppend(model, options.deviceAccess, options.browserAccess, options.agentFeedback),
+          aideSystemAppend(
+            model,
+            options.deviceAccess,
+            options.browserAccess,
+            options.agentFeedback,
+          ),
           options.arm,
         );
   const modelLine = `You are powered by the model named ${MODELS[model]}. The exact model ID is ${model}.`;
@@ -2840,7 +2845,12 @@ export const answerToolCall = Effect.fn("evaluateMcpToolUse.answerToolCall")(fun
     const result = yield* sample.devices.call(name, input, failure);
     return result.isError ? failed(result.text) : toolResult(call.id, result.text);
   }
-  if (sample.backgroundWait && isAideName(call.name) && name === "aide_background_wait" && fromWorld) {
+  if (
+    sample.backgroundWait &&
+    isAideName(call.name) &&
+    name === "aide_background_wait" &&
+    fromWorld
+  ) {
     const result = yield* sample.backgroundWait(input);
     return result.isError ? failed(result.text) : toolResult(call.id, result.text);
   }
@@ -2867,7 +2877,11 @@ export const answerToolCall = Effect.fn("evaluateMcpToolUse.answerToolCall")(fun
     const refused = productRefusal(sample, name, input);
     if (refused !== undefined) return failed(refused);
   }
-  if (isAideName(call.name) && name === "aide_feedback" && (mock === undefined || mock === "default")) {
+  if (
+    isAideName(call.name) &&
+    name === "aide_feedback" &&
+    (mock === undefined || mock === "default")
+  ) {
     const decoded = decodeFeedbackInput(input);
     if (Result.isFailure(decoded)) return failed(decoded.failure.message);
     const report = decoded.success;

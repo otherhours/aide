@@ -18,10 +18,7 @@ import {
 } from "@aide/contracts/auth";
 import type { SecretProviderId } from "@aide/contracts/secretReference";
 import type { VoiceTranscriptionDestination } from "@aide/contracts/settings";
-import {
-  isSecretReference,
-  type SettingsSecretValue,
-} from "@aide/contracts/settingsSecretValue";
+import { isSecretReference, type SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
 import {
   CloudSpeechApiKey,
   DEFAULT_OPENROUTER_TRANSCRIPTION_MODEL,

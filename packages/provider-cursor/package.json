@@ -16,18 +16,18 @@
     "./server/CursorSdk": "./src/server/CursorSdk.ts"
   },
   "dependencies": {
-    "@cursor/sdk": "1.7.0",
     "@aide/contracts": "workspace:*",
     "@aide/provider-core": "workspace:*",
     "@aide/shared": "workspace:*",
+    "@cursor/sdk": "1.7.0",
     "effect": "catalog:",
     "jsonc-parser": "catalog:",
     "yaml": "catalog:"
   },
   "devDependencies": {
+    "@aide/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@aide/provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

@@ -34,10 +34,7 @@ import {
   type RunId,
   ThreadId,
 } from "@aide/contracts/baseSchemas";
-import type {
-  OrchestrationV2Run,
-  OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
 import type { WorktreeSetupSnapshot } from "@aide/contracts/worktreeSetup";
 import { deriveTimelineMinimapItems } from "./timelineMinimapItems";
 import { parseScopedThreadKey } from "@aide/client-runtime/environment";

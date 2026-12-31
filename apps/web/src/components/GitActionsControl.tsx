@@ -6,10 +6,7 @@ import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
 import { useDiffTotalFormat } from "./chat/DiffStatLabel";
 import { ThreadDetailsControl } from "./chat/ThreadDetailsControl";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aide/contracts/auth";
 import type { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aide/contracts/environment";
 import type { GitStackedAction, VcsStatusResult } from "@aide/contracts/git";

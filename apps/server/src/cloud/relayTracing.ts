@@ -1,10 +1,7 @@
 import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
 import type { TelemetryTier } from "@aide/contracts/settings";
 import * as HostProcess from "@aide/shared/HostProcess";
-import {
-  nodeProcessRuntimeAttributes,
-  processServiceInstanceId,
-} from "@aide/shared/observability";
+import { nodeProcessRuntimeAttributes, processServiceInstanceId } from "@aide/shared/observability";
 import { isRelayTracingEnabled } from "@aide/shared/otelEnvironment";
 import * as RelayTracing from "@aide/shared/relayTracing";
 import * as Effect from "effect/Effect";

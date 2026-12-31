@@ -63,10 +63,7 @@ import type {
 } from "@aide/contracts/composerContext";
 import type { ScopedThreadRef } from "@aide/contracts/environment";
 import { EnvironmentRequestInvalidError } from "@aide/contracts/environmentHttp";
-import {
-  type PreviewAnnotationPayload,
-  PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@aide/contracts/ipc";
+import { type PreviewAnnotationPayload, PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aide/contracts/ipc";
 import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
 import { clampManagedRuntimeMode } from "@aide/contracts/managedPolicy";
 import type { ModelSelection } from "@aide/contracts/modelSelection";

@@ -134,7 +134,9 @@ const layerAnalytics = Layer.succeed(
   AnalyticsService.AnalyticsService,
   makeTestAnalytics(() => Effect.succeed(true)),
 );
-const makeLayerTest = (getHostname: Effect.Effect<string | null> = Effect.succeed("env.aide.test")) =>
+const makeLayerTest = (
+  getHostname: Effect.Effect<string | null> = Effect.succeed("env.aide.test"),
+) =>
   GuestShareService.layer.pipe(
     Layer.provideMerge(
       CommandOutputHub.layer.pipe(

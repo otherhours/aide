@@ -14,10 +14,7 @@ import {
   ThreadId,
   TurnItemId,
 } from "@aide/contracts/baseSchemas";
-import type {
-  OrchestrationV2AppThread,
-  OrchestrationV2Run,
-} from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2AppThread, OrchestrationV2Run } from "@aide/contracts/orchestrationV2";
 import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

@@ -3,10 +3,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { useId, useState, type ReactNode } from "react";
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type { SimlockDeviceHostConfig } from "@aide/contracts/device";
-import {
-  isSecretReference,
-  type SettingsSecretValue,
-} from "@aide/contracts/settingsSecretValue";
+import { isSecretReference, type SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

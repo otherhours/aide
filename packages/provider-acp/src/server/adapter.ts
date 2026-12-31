@@ -48,11 +48,7 @@ import { AgentScope, AgentScopeThreadId } from "@aide/shared/AgentScope";
 import { parseGrepOutput } from "@aide/shared/grepOutput";
 import * as HostProcess from "@aide/shared/HostProcess";
 import { HTML_RENDER_TOOL_NAME } from "@aide/shared/htmlRender";
-import {
-  modelSelectionsEqual,
-  SLASH_COMMAND_PATTERN,
-  trimMessageText,
-} from "@aide/shared/model";
+import { modelSelectionsEqual, SLASH_COMMAND_PATTERN, trimMessageText } from "@aide/shared/model";
 import { looksLikeInterimNarration } from "@aide/shared/orchestrationV2Timeline";
 import { isSubstantiveReply } from "@aide/shared/turnFoldReplies";
 import { type SelfInvocation, selfInvocationArgs } from "@aide/shared/nodeRuntime";
@@ -179,10 +175,7 @@ import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
 } from "@aide/provider-core/server/notification";
-import {
-  makeProviderFailure,
-  makeProviderRetryTurnItem,
-} from "@aide/provider-core/server/failure";
+import { makeProviderFailure, makeProviderRetryTurnItem } from "@aide/provider-core/server/failure";
 import { acpSelectionTransition } from "@aide/provider-core/server/selectionTransition";
 import {
   hasWavHeader,

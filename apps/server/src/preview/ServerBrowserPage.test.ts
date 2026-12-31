@@ -199,7 +199,8 @@ describe("server browser element refs", () => {
   it("fills a large page's tree with the same lines a full read has", async () => {
     const secret = "s3cret".repeat(40);
     const rows = Array.from({ length: 1_500 }, (_, i) => `<li><button>Row ${i}</button></li>`);
-    const nativeRefs = (tree: unknown) => String(tree).replace(/\[ref=aide-\S+-(\w+)\]/g, "[ref=$1]");
+    const nativeRefs = (tree: unknown) =>
+      String(tree).replace(/\[ref=aide-\S+-(\w+)\]/g, "[ref=$1]");
     await page.setContent(`<ul>${rows.join("")}</ul>`);
     const full = await page.ariaSnapshot({ mode: "ai", boxes: true });
     expect(full.length).toBeGreaterThan(100_000);

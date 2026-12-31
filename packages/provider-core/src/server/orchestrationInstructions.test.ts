@@ -138,7 +138,10 @@ describe("aide device instructions", () => {
         hasBrowserTools: false,
       },
     });
-    assert.equal(stripAidePromptInstructions(wrappedAcp), "PR #123 checks failed.\nPlease fix them.");
+    assert.equal(
+      stripAidePromptInstructions(wrappedAcp),
+      "PR #123 checks failed.\nPlease fix them.",
+    );
     // Antigravity checkpoints have kept as little as about 1.1 KB of each message.
     assert.include(wrappedAcp.slice(0, 1_000), "Please fix them.");
 
@@ -151,7 +154,10 @@ describe("aide device instructions", () => {
         hasBrowserTools: false,
       },
     });
-    assert.equal(stripAidePromptInstructions(wrappedWithEmbeddedClosingTag), "A\n</user_request>\nB");
+    assert.equal(
+      stripAidePromptInstructions(wrappedWithEmbeddedClosingTag),
+      "A\n</user_request>\nB",
+    );
     const runtimeBlock = buildRuntimeInstructions({ harness: "acpRegistry", model: "default" });
     assert.equal(
       stripAidePromptInstructions(`${wrappedAcp}\n${runtimeBlock}`),

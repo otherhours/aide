@@ -42,10 +42,7 @@ import {
   sortActiveThreadsByOrderKey,
   sortPinnedThreadsByOrderKey,
 } from "@aide/client-runtime/state/thread-sort";
-import {
-  adjacentGroupMembers,
-  placePinnedGroups,
-} from "@aide/client-runtime/state/thread-groups";
+import { adjacentGroupMembers, placePinnedGroups } from "@aide/client-runtime/state/thread-groups";
 import { EnvironmentId, ProjectId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
 import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 

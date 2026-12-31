@@ -7,14 +7,14 @@
     "test": "vp test run"
   },
   "dependencies": {
-    "@e2e-dev/web": "0.15.5",
-    "@effect/platform-node": "catalog:",
-    "@electron/asar": "^4.3.0",
-    "@electron/osx-sign": "2.7.0",
     "@aide/contracts": "workspace:*",
     "@aide/provider-testing": "workspace:*",
     "@aide/shared": "workspace:*",
     "@aide/tailscale": "workspace:*",
+    "@e2e-dev/web": "0.15.5",
+    "@effect/platform-node": "catalog:",
+    "@electron/asar": "^4.3.0",
+    "@electron/osx-sign": "2.7.0",
     "e2e": "0.24.0",
     "effect": "catalog:",
     "playwright-core": "1.64.1",

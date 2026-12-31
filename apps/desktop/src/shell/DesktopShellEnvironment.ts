@@ -528,11 +528,7 @@ const installWindowsEnvironment = Effect.fn("desktop.shellEnvironment.installWin
     if (!config.env.FNM_MULTISHELL_PATH && profile.FNM_MULTISHELL_PATH) {
       config.env.FNM_MULTISHELL_PATH = profile.FNM_MULTISHELL_PATH;
     }
-    for (const name of [
-      "AIDE_TELEMETRY_ENABLED",
-      "AIDE_TELEMETRY_TIER",
-      "DO_NOT_TRACK",
-    ] as const) {
+    for (const name of ["AIDE_TELEMETRY_ENABLED", "AIDE_TELEMETRY_TIER", "DO_NOT_TRACK"] as const) {
       if (!config.env[name] && profile[name]) {
         config.env[name] = profile[name];
       }

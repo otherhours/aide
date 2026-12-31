@@ -302,9 +302,7 @@ const pairDirectlyConnection = Effect.fn("clientRuntime.connection.onboarding.pa
         );
       }
       if (!supportsDirectPairing(prepared.descriptor)) {
-        return yield* directPairingError(
-          msg("Update aide on this environment to pair directly."),
-        );
+        return yield* directPairingError(msg("Update aide on this environment to pair directly."));
       }
       return yield* executeConnectedEnvironmentHttpRequest({
         group: "auth",

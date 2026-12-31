@@ -4,10 +4,7 @@ import {
   TextGeneratorConfig,
   UsageLimitSourceConfig,
 } from "@aide/contracts/settings";
-import {
-  isSecretReference,
-  secretReferencesInSettings,
-} from "@aide/contracts/settingsSecretValue";
+import { isSecretReference, secretReferencesInSettings } from "@aide/contracts/settingsSecretValue";
 import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@aide/contracts/speech";
 import { getProviderClient } from "@aide/client-runtime/provider-clients";
 import { sourceControlClients } from "@aide/client-runtime/source-control-clients";

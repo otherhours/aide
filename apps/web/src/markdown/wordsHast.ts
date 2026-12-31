@@ -17,10 +17,7 @@ import { markdownWithWholeDisplayMath, mayContainMath } from "@aide/shared/markd
 import { expandIndentedCodeTabs } from "@aide/shared/markdownListIndentation";
 import { ascendingRangeLookup, type MarkdownRange } from "@aide/shared/markdownRanges";
 import { taskListMarkerOffset } from "@aide/shared/markdownTaskEdits";
-import {
-  GITHUB_ALERT_MARKER,
-  GITHUB_ALERT_MARKER_PREFIX,
-} from "@aide/shared/markdownGithubAlerts";
+import { GITHUB_ALERT_MARKER, GITHUB_ALERT_MARKER_PREFIX } from "@aide/shared/markdownGithubAlerts";
 import { parseUrl } from "@aide/shared/url";
 import { isWindowsDrivePath } from "@aide/shared/path";
 import { absoluteFilePathMatches, literalFileLinkLabel } from "@aide/shared/markdownLinks";

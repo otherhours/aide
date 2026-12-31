@@ -34,10 +34,7 @@ import {
   type ResponseStreamingMode,
   type QuitConfirmationMode,
 } from "@aide/contracts/settings";
-import {
-  managedUpdatesDenial,
-  managedUpdatesMessage,
-} from "@aide/client-runtime/contract-labels";
+import { managedUpdatesDenial, managedUpdatesMessage } from "@aide/client-runtime/contract-labels";
 import { desktopDownloadPage, desktopUpdateChannelOf } from "@aide/shared/cliRelease";
 import { createModelSelection, pickModelSelection } from "@aide/shared/model";
 import { resolvePastedPath } from "@aide/shared/path";

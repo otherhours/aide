@@ -9,10 +9,7 @@ import {
   type OrchestrationV2SearchThreadsResult,
   type OrchestrationV2ThreadShellSnapshot,
 } from "@aide/contracts/orchestrationV2";
-import {
-  ThreadLinkedPullRequest,
-  ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
+import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
 import {
   OrchestrationThreadSearchSource,
   type OrchestrationSearchThreadsInput,

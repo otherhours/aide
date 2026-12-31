@@ -10,10 +10,7 @@ import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as HostProcess from "@aide/shared/HostProcess";
-import {
-  SKILL_MENTION_PATTERN,
-  SKILL_TRAILING_BOUNDARY,
-} from "@aide/shared/composerInlineTokens";
+import { SKILL_MENTION_PATTERN, SKILL_TRAILING_BOUNDARY } from "@aide/shared/composerInlineTokens";
 import { SCRIPT_PUNCTUATION } from "@aide/shared/markdownLinks";
 import { routineSpan } from "@aide/shared/routineSpan";
 

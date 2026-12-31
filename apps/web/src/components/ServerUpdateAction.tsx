@@ -6,10 +6,7 @@ import {
   type AuthSessionState,
 } from "@aide/contracts/auth";
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type {
-  ServerInstallation,
-  ServerSelfUpdateCapability,
-} from "@aide/contracts/environment";
+import type { ServerInstallation, ServerSelfUpdateCapability } from "@aide/contracts/environment";
 import type { DesktopUpdateChannel } from "@aide/contracts/ipc";
 import { managedUpdatesDenial } from "@aide/client-runtime/contract-labels";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";

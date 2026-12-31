@@ -1,7 +1,4 @@
-import {
-  ConnectionTransientError,
-  PrimaryConnectionTarget,
-} from "@aide/client-runtime/connection";
+import { ConnectionTransientError, PrimaryConnectionTarget } from "@aide/client-runtime/connection";
 import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
 import { ConnectionCatalogDocument, Persistence } from "@aide/client-runtime/platform";
 import { describe, expect, it } from "@effect/vitest";

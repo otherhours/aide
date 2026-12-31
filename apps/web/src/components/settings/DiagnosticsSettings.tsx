@@ -4,10 +4,7 @@ import { isStaleProcessSignalMessage } from "@aide/client-runtime/process-signal
 import { ProcessSignalActions } from "./ProcessSignalActions";
 import { resolveUsageAccess } from "@aide/client-runtime/state/usage-access";
 import { environmentSession } from "../../state/session";
-import {
-  AuthOrchestrationOperateScope,
-  AuthEnvironmentMaintainScope,
-} from "@aide/contracts/auth";
+import { AuthOrchestrationOperateScope, AuthEnvironmentMaintainScope } from "@aide/contracts/auth";
 import type {
   ServerProcessDiagnosticsEntry,
   ServerProcessResourceHistorySummary,

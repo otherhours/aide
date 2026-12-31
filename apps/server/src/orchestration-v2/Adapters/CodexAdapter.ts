@@ -12023,7 +12023,9 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                         : {
                             modelSelection: threadInput.modelSelection,
                             reasoningEffort: codexReasoningEffort(
-                              adapterOptions.models === undefined ? [] : yield* adapterOptions.models,
+                              adapterOptions.models === undefined
+                                ? []
+                                : yield* adapterOptions.models,
                               threadInput.modelSelection,
                             ),
                           }),

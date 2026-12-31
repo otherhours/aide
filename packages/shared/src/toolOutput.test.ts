@@ -48,7 +48,10 @@ describe("compactDynamicToolOutput", () => {
       }),
     ).toEqual({ id: "thread-rec-1" });
     expect(
-      compactAideMcpToolOutput("aide-code.preview_recording_stop", { isError: true, id: "ignored" }),
+      compactAideMcpToolOutput("aide-code.preview_recording_stop", {
+        isError: true,
+        id: "ignored",
+      }),
     ).toEqual({ isError: true });
     expect(compactAideMcpToolOutput("other.send_to_user", output)).toBeUndefined();
   });

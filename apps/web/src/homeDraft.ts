@@ -3,10 +3,7 @@ import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
 } from "@aide/client-runtime/state/project-grouping";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@aide/client-runtime/state/shell";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import type { AnyRouter } from "@tanstack/react-router";
 

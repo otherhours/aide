@@ -6,15 +6,15 @@ Run aide as a background user service on Linux, macOS, or Windows so your host s
 
 Install the `aide` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
 
-| Task                                    | Command                                                   |
-| --------------------------------------- | --------------------------------------------------------- |
-| Set up access from other devices        | `aide up`                                                   |
-| Check how other devices reach it        | `aide status`                                               |
-| Install and start (or repair)           | `aide service install`                                      |
-| Check status and log path               | `aide service status`                                       |
-| Update to a newer release               | `aide update`                                               |
-| Restart                                 | `aide service restart`                                      |
-| Stop and remove from startup            | `aide service uninstall`                                    |
+| Task                                    | Command                                                       |
+| --------------------------------------- | ------------------------------------------------------------- |
+| Set up access from other devices        | `aide up`                                                     |
+| Check how other devices reach it        | `aide status`                                                 |
+| Install and start (or repair)           | `aide service install`                                        |
+| Check status and log path               | `aide service status`                                         |
+| Update to a newer release               | `aide update`                                                 |
+| Restart                                 | `aide service restart`                                        |
+| Stop and remove from startup            | `aide service uninstall`                                      |
 | Remove service, launcher, and downloads | `aide uninstall` (keeps `~/.aide/userdata` and `service.env`) |
 
 - Pairing codes are never written to logs; run `aide pair` or `aide up` on the host to connect a device.
@@ -85,13 +85,13 @@ offered and a swipe hides the pill for an hour.
 
 Run `aide service status` on the host to see the log path and health checks:
 
-| Status                                 | Fix                                                                                                                                             |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status                                 | Fix                                                                                                                                          |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run aide as root. |
-| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                           |
-| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                                |
-| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status aide.service`, then run `aide service install`.                                                      |
-| `restart-pending`                      | Run `aide service restart` to switch to the newly installed version.                                                                              |
+| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                        |
+| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                             |
+| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status aide.service`, then run `aide service install`.                                                   |
+| `restart-pending`                      | Run `aide service restart` to switch to the newly installed version.                                                                         |
 
 For remote relay issues, see [remote relay troubleshooting](./remote-relay-troubleshooting.md).
 

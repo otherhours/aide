@@ -38,8 +38,8 @@ Enable Clerk's Native API, add `aide-dev://app/` and `aide://app/` to the SSO re
 
 In Clerk **Native applications > Allowlist for mobile SSO redirect**, allow each variant's callback:
 
-| Variant     | Callback                                      |
-| ----------- | --------------------------------------------- |
+| Variant     | Callback                                             |
+| ----------- | ---------------------------------------------------- |
 | Development | `clerk://io.github.otherhours.aide.dev.callback`     |
 | Preview     | `clerk://io.github.otherhours.aide.preview.callback` |
 | Production  | `clerk://io.github.otherhours.aide.callback`         |

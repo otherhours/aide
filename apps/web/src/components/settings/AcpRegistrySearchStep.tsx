@@ -5,10 +5,7 @@ import {
 } from "@aide/contracts/acpRegistry";
 import { AuthProvidersManageScope } from "@aide/contracts/auth";
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import {
-  type ProviderInstanceConfig,
-  ProviderDriverKind,
-} from "@aide/contracts/providerInstance";
+import { type ProviderInstanceConfig, ProviderDriverKind } from "@aide/contracts/providerInstance";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,

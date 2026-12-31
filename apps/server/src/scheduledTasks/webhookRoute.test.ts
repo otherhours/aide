@@ -20,10 +20,7 @@ import * as TestClock from "effect/testing/TestClock";
 import { RELAY_HOOK_DELIVERY_TYP, signRelayJwt } from "@aide/shared/relayJwt";
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
 import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
-import {
-  ScheduledTaskWebhookDeliveryId,
-  ScheduledTaskError,
-} from "@aide/contracts/scheduledTask";
+import { ScheduledTaskWebhookDeliveryId, ScheduledTaskError } from "@aide/contracts/scheduledTask";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import { CLOUD_MINT_PUBLIC_KEY, RELAY_ISSUER_SECRET, RELAY_URL_SECRET } from "../cloud/config.ts";
 import * as ServerConfig from "../config.ts";

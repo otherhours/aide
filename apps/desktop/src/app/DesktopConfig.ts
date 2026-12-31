@@ -54,9 +54,7 @@ export const DesktopConfig = Config.all({
   otlpTracesUrl: trimmedString("AIDE_OTLP_TRACES_URL"),
   otlpMetricsUrl: trimmedString("AIDE_OTLP_METRICS_URL"),
   otlpLogsUrl: trimmedString("AIDE_OTLP_LOGS_URL"),
-  otlpExportIntervalMs: Config.Int("AIDE_OTLP_EXPORT_INTERVAL_MS").pipe(
-    Config.withDefault(10_000),
-  ),
+  otlpExportIntervalMs: Config.Int("AIDE_OTLP_EXPORT_INTERVAL_MS").pipe(Config.withDefault(10_000)),
   otlpHeaders: Config.schema(OtlpHeadersFromString, "AIDE_OTLP_HEADERS").pipe(Config.option),
   otlpProtocol: Config.schema(OtlpProtocol, "AIDE_OTLP_PROTOCOL").pipe(
     Config.withDefault("http/json"),

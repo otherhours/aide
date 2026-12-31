@@ -72,10 +72,7 @@ import {
 import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@aide/contracts/settings";
 import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
 import type { TerminalAttachStreamEvent } from "@aide/contracts/terminal";
-import {
-  KEYBINDINGS_DEFAULTS_DIGEST,
-  mergeWithDefaultKeybindings,
-} from "@aide/shared/keybindings";
+import { KEYBINDINGS_DEFAULTS_DIGEST, mergeWithDefaultKeybindings } from "@aide/shared/keybindings";
 import * as PtyAdapter from "@aide/shared/PtyAdapter";
 import { SpawnExecutableResolution } from "@aide/shared/shell";
 import * as Clock from "effect/Clock";

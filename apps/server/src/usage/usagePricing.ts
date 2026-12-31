@@ -1,9 +1,5 @@
 import type { UsageModelPriceOverride } from "@aide/contracts/settings";
-import type {
-  UsageCategoryCost,
-  UsageCostSource,
-  UsageTokenTotals,
-} from "@aide/contracts/usage";
+import type { UsageCategoryCost, UsageCostSource, UsageTokenTotals } from "@aide/contracts/usage";
 
 import type { UsageRecord, UsageSpeed } from "@aide/provider-core/server/usage";
 

@@ -1,7 +1,4 @@
-import type {
-  OrchestrationV2Run,
-  OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
 import { FEEDBACK_TRACE_TURNS, type FeedbackTrace, resolveAideToolName } from "./FeedbackReport.ts";

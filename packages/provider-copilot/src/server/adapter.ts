@@ -15,10 +15,7 @@ import {
 import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import { parseElicitationForm } from "@aide/provider-acp/server/elicitationForm";
 import { providerMessageTextWithAttachmentPaths } from "@aide/provider-core/server/attachmentPrompt";
-import {
-  makeProviderFailure,
-  makeProviderRetryTurnItem,
-} from "@aide/provider-core/server/failure";
+import { makeProviderFailure, makeProviderRetryTurnItem } from "@aide/provider-core/server/failure";
 import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
 import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
 import * as McpProviderSession from "@aide/provider-core/server/mcpSession";

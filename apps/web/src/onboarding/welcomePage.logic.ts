@@ -1,7 +1,4 @@
-import {
-  managedCapabilityDenial,
-  type ManagedPolicySummary,
-} from "@aide/contracts/managedPolicy";
+import { managedCapabilityDenial, type ManagedPolicySummary } from "@aide/contracts/managedPolicy";
 import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import { isProviderAvailable, type ServerProvider } from "@aide/contracts/server";
 import {

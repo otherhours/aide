@@ -177,8 +177,8 @@ function ActiveSshPasswordPrompt({
               <code>
                 <Var>{target}</Var>
               </code>
-              . aide passes your response to the local SSH process and keeps it in memory to
-              reuse for this host. aide does not write it to disk.
+              . aide passes your response to the local SSH process and keeps it in memory to reuse
+              for this host. aide does not write it to disk.
             </T>
           </DialogDescription>
         </DialogHeader>

@@ -12,12 +12,17 @@ test(
   WEB,
   async ({ aide, app, browser, screen }) => {
     const project = await aide.project("demo");
-    const snoozed = await aide.thread({ project, title: "Snoozed for a week", messages: ["Start"] });
+    const snoozed = await aide.thread({
+      project,
+      title: "Snoozed for a week",
+      messages: ["Start"],
+    });
     const awake = await aide.thread({ project, title: "Awake", messages: ["Start"] });
 
     const withClient = <A, E>(
       use: (client: Effect.Success<ReturnType<typeof rpcClient>>) => Effect.Effect<A, E>,
-    ) => runPromise(rpcClient(AIDE_HOME, app.baseUrl ?? "").pipe(Effect.flatMap(use), Effect.scoped));
+    ) =>
+      runPromise(rpcClient(AIDE_HOME, app.baseUrl ?? "").pipe(Effect.flatMap(use), Effect.scoped));
     const nextWeek = await withClient((client) =>
       Effect.gen(function* () {
         const snoozedUntil = DateTime.formatIso(DateTime.add(yield* DateTime.now, { days: 7 }));

@@ -780,9 +780,7 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
 
         // Not offered: the config is unreadable, so the repository could be bare; and
         // the main checkout is reached through a symlink into aide's own state.
-        const configBaseDir = yield* fileSystem.realPath(
-          yield* makeTempDir("aide-scanner-base-"),
-        );
+        const configBaseDir = yield* fileSystem.realPath(yield* makeTempDir("aide-scanner-base-"));
         const links = yield* makeTempDir("aide-workspace-links-");
         const unknown = yield* makeTempDir("aide-workspace-unknown-");
         yield* fileSystem.makeDirectory(path.join(configBaseDir, "state-repo"));

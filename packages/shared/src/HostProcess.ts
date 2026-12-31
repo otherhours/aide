@@ -17,12 +17,9 @@ export const Architecture = Context.Reference<NodeJS.Architecture>(
   },
 );
 
-export const KernelRelease = Context.Reference<string>(
-  "@aide/shared/HostProcess/KernelRelease",
-  {
-    defaultValue: () => NodeOS.release(),
-  },
-);
+export const KernelRelease = Context.Reference<string>("@aide/shared/HostProcess/KernelRelease", {
+  defaultValue: () => NodeOS.release(),
+});
 
 // Both defaults need the same process report. A failed read can be transient.
 let cachedGlibcVersionRuntime: string | undefined;
@@ -46,12 +43,9 @@ function readGlibcVersionRuntime(): string | undefined {
   }
 }
 
-export const LinuxLibc = Context.Reference<"gnu" | "musl">(
-  "@aide/shared/HostProcess/LinuxLibc",
-  {
-    defaultValue: () => (readGlibcVersionRuntime() === undefined ? "musl" : "gnu"),
-  },
-);
+export const LinuxLibc = Context.Reference<"gnu" | "musl">("@aide/shared/HostProcess/LinuxLibc", {
+  defaultValue: () => (readGlibcVersionRuntime() === undefined ? "musl" : "gnu"),
+});
 
 /** The running glibc, such as `2.39`; undefined off glibc. */
 export const GlibcVersion = Context.Reference<string | undefined>(
@@ -75,12 +69,9 @@ export const Username = Context.Reference<string | null>("@aide/shared/HostProce
   },
 });
 
-export const HomeDirectory = Context.Reference<string>(
-  "@aide/shared/HostProcess/HomeDirectory",
-  {
-    defaultValue: () => NodeOS.homedir(),
-  },
-);
+export const HomeDirectory = Context.Reference<string>("@aide/shared/HostProcess/HomeDirectory", {
+  defaultValue: () => NodeOS.homedir(),
+});
 
 export const Environment = Context.Reference<NodeJS.ProcessEnv>(
   "@aide/shared/HostProcess/Environment",
@@ -96,12 +87,9 @@ export const WorkingDirectory = Context.Reference<string>(
   },
 );
 
-export const ExecutablePath = Context.Reference<string>(
-  "@aide/shared/HostProcess/ExecutablePath",
-  {
-    defaultValue: () => process.execPath,
-  },
-);
+export const ExecutablePath = Context.Reference<string>("@aide/shared/HostProcess/ExecutablePath", {
+  defaultValue: () => process.execPath,
+});
 
 export const Arguments = Context.Reference<ReadonlyArray<string>>(
   "@aide/shared/HostProcess/Arguments",

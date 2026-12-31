@@ -4,10 +4,7 @@ import type {
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
 } from "@aide/contracts/desktopAppActivation";
-import type {
-  ExecutionEnvironmentPlatformOs,
-  ScopedProjectRef,
-} from "@aide/contracts/environment";
+import type { ExecutionEnvironmentPlatformOs, ScopedProjectRef } from "@aide/contracts/environment";
 
 export interface DesktopAppActivationProject {
   readonly id: ProjectId;

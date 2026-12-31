@@ -383,10 +383,7 @@ export function resolveTelemetryStatus(input: {
   // A value we cannot read may be an opt-out, so it never turns telemetry on.
   if (tier !== "") return locked(isTelemetryTier(tier) ? tier : "off", "AIDE_TELEMETRY_TIER");
   if (AIDE_TRUE.includes(enabled)) {
-    return locked(
-      configuredTier === "off" ? "minimal" : configuredTier,
-      "AIDE_TELEMETRY_ENABLED",
-    );
+    return locked(configuredTier === "off" ? "minimal" : configuredTier, "AIDE_TELEMETRY_ENABLED");
   }
   if (isCiEnvironment(input.env)) return locked("off", "CI");
   return { effectiveTier: configuredTier, configuredTier };

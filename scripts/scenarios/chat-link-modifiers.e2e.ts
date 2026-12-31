@@ -11,10 +11,7 @@ test(
   async ({ aide, app, browser, screen }) => {
     // The setting's control is desktop-only, so seed the stored web preference.
     await browser.addInitScript(() => {
-      localStorage.setItem(
-        "aide:client-settings:v1",
-        JSON.stringify({ browserLinkTarget: "app" }),
-      );
+      localStorage.setItem("aide:client-settings:v1", JSON.stringify({ browserLinkTarget: "app" }));
     });
     const project = await aide.project("demo");
     const thread = await aide.thread({ project, title: "Docs", messages: [MESSAGE] });

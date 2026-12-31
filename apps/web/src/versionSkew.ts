@@ -1,8 +1,5 @@
 import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type {
-  ServerInstallation,
-  ServerSelfUpdateCapability,
-} from "@aide/contracts/environment";
+import type { ServerInstallation, ServerSelfUpdateCapability } from "@aide/contracts/environment";
 import type { ServerConfig } from "@aide/contracts/server";
 import type { ServerUpdateState } from "@aide/client-runtime/state/server";
 import { compareSemverVersions, parseSemver } from "@aide/shared/semver";

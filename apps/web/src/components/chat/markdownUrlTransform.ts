@@ -1,9 +1,6 @@
 import { parseAssistantCitationHref } from "@aide/shared/assistantCitations";
 import { parseComposerContextHref } from "@aide/shared/composerContextReferences";
-import {
-  isWindowsDrivePathHref,
-  parseMarkdownSandboxFileLink,
-} from "@aide/shared/markdownLinks";
+import { isWindowsDrivePathHref, parseMarkdownSandboxFileLink } from "@aide/shared/markdownLinks";
 import { parseThreadLinkHref } from "@aide/shared/threadLinks";
 
 import { isLocalEditorFileHref, rewriteMarkdownFileUriHref } from "../../markdown-links";

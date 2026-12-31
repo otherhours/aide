@@ -448,7 +448,9 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer arch
       );
       expect(availableTools.length).toBeGreaterThan(0);
       for (const checksumTool of availableTools) {
-        const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "aide-install-checksum-"));
+        const root = await NodeFSP.mkdtemp(
+          NodePath.join(NodeOS.tmpdir(), "aide-install-checksum-"),
+        );
         const home = NodePath.join(root, homeName);
         const version = "1.2.3";
         const stem = `aide-${version}-linux-${HostProcess.Architecture.defaultValue()}`;

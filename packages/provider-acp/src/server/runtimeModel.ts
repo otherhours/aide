@@ -1,8 +1,5 @@
 import * as EffectAcpSchema from "effect-acp/compat";
-import {
-  deriveToolActivityPresentation,
-  mergeToolActivityData,
-} from "@aide/shared/toolActivity";
+import { deriveToolActivityPresentation, mergeToolActivityData } from "@aide/shared/toolActivity";
 import { AIDE_MCP_TOOL_NAMES } from "@aide/shared/aideMcpToolPresentation";
 import {
   acpChangedPathsOfToolCall,
@@ -1187,7 +1184,10 @@ function acpMcpFallbackCall(command: string): AcpMcpToolCallIdentity | undefined
     heredocEnd = SHELL_HEREDOC_START.exec(line)?.[1];
     for (const match of line.matchAll(ACP_MCP_FALLBACK_CALL)) {
       const tool = match[1];
-      if (tool === undefined || !(AIDE_MCP_TOOL_NAMES.has(tool) || tool === AIDE_MCP_TOOL_CALL_PROXY)) {
+      if (
+        tool === undefined ||
+        !(AIDE_MCP_TOOL_NAMES.has(tool) || tool === AIDE_MCP_TOOL_CALL_PROXY)
+      ) {
         continue;
       }
       // Arguments may span lines (multi-line JSON), end at the line (a following command), or come

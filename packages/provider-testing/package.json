@@ -12,10 +12,10 @@
     "./TestProviderHost": "./src/TestProviderHost.ts"
   },
   "dependencies": {
-    "@effect/platform-node": "catalog:",
     "@aide/contracts": "workspace:*",
     "@aide/provider-core": "workspace:*",
     "@aide/shared": "workspace:*",
+    "@effect/platform-node": "catalog:",
     "effect": "catalog:"
   },
   "devDependencies": {

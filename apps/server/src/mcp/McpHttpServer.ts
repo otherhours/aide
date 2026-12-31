@@ -32,12 +32,7 @@ import * as HttpBody from "effect/http/HttpBody";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
-import {
-  AuthSessionId,
-  ThreadId,
-  type ProjectId,
-  type RunId,
-} from "@aide/contracts/baseSchemas";
+import { AuthSessionId, ThreadId, type ProjectId, type RunId } from "@aide/contracts/baseSchemas";
 import { DeviceToolError } from "@aide/contracts/device";
 import { managedCapabilityDenial } from "@aide/contracts/managedPolicy";
 import { OrchestrationV2LinkedSender } from "@aide/contracts/orchestrationV2";
@@ -1971,8 +1966,7 @@ const registerToolCall = Effect.fn("McpHttpServer.registerToolCall")(function* (
   yield* server.addTool({
     tool: new McpSchema.Tool({
       name: McpToolExposure.TOOL_CALL,
-      description:
-        "Invoke any aide MCP tool by exact name (find schemas with tool_search first).",
+      description: "Invoke any aide MCP tool by exact name (find schemas with tool_search first).",
       inputSchema: {
         type: "object",
         properties: {

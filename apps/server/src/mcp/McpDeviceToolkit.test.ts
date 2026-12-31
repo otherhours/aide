@@ -8,11 +8,7 @@ import {
   RunId,
   ThreadId,
 } from "@aide/contracts/baseSchemas";
-import {
-  DeviceHostUnavailableError,
-  DeviceId,
-  DeviceOperationError,
-} from "@aide/contracts/device";
+import { DeviceHostUnavailableError, DeviceId, DeviceOperationError } from "@aide/contracts/device";
 import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
 import * as HostProcess from "@aide/shared/HostProcess";
 import * as NetService from "@aide/shared/Net";

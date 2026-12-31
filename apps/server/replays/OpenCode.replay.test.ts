@@ -3,10 +3,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import { CommandId, MessageId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
 import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type {
-  OrchestrationV2Command,
-  ProviderReplayEntry,
-} from "@aide/contracts/orchestrationV2";
+import type { OrchestrationV2Command, ProviderReplayEntry } from "@aide/contracts/orchestrationV2";
 import { ProviderInstanceId } from "@aide/contracts/providerInstance";
 import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
 import { readProviderReplayTranscript } from "@aide/provider-testing/replayTranscript";

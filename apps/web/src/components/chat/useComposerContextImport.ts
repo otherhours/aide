@@ -1,9 +1,6 @@
 import { useMessages, msg } from "gt-react";
 
-import {
-  ConnectionBlockedError,
-  ConnectionTransientError,
-} from "@aide/client-runtime/connection";
+import { ConnectionBlockedError, ConnectionTransientError } from "@aide/client-runtime/connection";
 import { EnvironmentRpcUnavailableError } from "@aide/client-runtime/rpc";
 import { scopeThreadRef } from "@aide/client-runtime/environment";
 import {

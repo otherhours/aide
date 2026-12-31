@@ -7,10 +7,7 @@ import { getCloudSpeechKeys, setCloudSpeechKey } from "@aide/client-runtime/voic
 import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@aide/contracts/auth";
 import { READ_ALOUD_LABELS, type CloudSpeechSynthesisProvider } from "@aide/contracts/readAloud";
 import type { SecretProviderId } from "@aide/contracts/secretReference";
-import {
-  isSecretReference,
-  type SettingsSecretValue,
-} from "@aide/contracts/settingsSecretValue";
+import { isSecretReference, type SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
 import { CloudSpeechApiKey, CLOUD_SPEECH_PROVIDER_NAMES } from "@aide/contracts/speech";
 import { T, useGT, useMessages, Var } from "gt-react";
 import * as Option from "effect/Option";

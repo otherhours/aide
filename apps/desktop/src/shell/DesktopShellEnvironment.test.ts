@@ -39,11 +39,7 @@ const decodeCache = Schema.decodeUnknownEffect(cacheCodec);
 
 function envOutput(values: Readonly<Record<string, string>>): string {
   return Object.entries(values)
-    .flatMap(([name, value]) => [
-      `__AIDE_ENV_${name}_START__`,
-      value,
-      `__AIDE_ENV_${name}_END__`,
-    ])
+    .flatMap(([name, value]) => [`__AIDE_ENV_${name}_START__`, value, `__AIDE_ENV_${name}_END__`])
     .join("\n");
 }
 
@@ -187,7 +183,8 @@ describe("DesktopShellEnvironment", () => {
       const fs = yield* FileSystem.FileSystem;
       const stateDir = yield* fs.makeTempDirectoryScoped();
       const cachePath = `${stateDir}/shell-environment-cache.json`;
-      const inheritedPath = "/tmp/.mount_Aide-Codold123/usr/bin:/launcher/bin:/opt/aide.AppDir/usr/bin";
+      const inheritedPath =
+        "/tmp/.mount_Aide-Codold123/usr/bin:/launcher/bin:/opt/aide.AppDir/usr/bin";
       const cachedPath = "/cached/bin:/tmp/.mount_Aide-Codcache1/usr/bin";
       const discoveredPath = "/fresh/bin:/tmp/.mount_Aide-Codprobe1/usr/bin";
       const retainedPath = "/tmp/tools:/tmp/.mount_Other123/usr/bin:/opt/aide.AppDir-backup/bin";
