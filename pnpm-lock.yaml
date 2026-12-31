@@ -406,8 +406,8 @@ importers:
   .:
     devDependencies:
       '@coderabbitai/config':
-        specifier: 1.2.0
-        version: 1.2.0
+        specifier: 5.6.1
+        version: 5.6.1
       '@effect/tsgo':
         specifier: 0.80.0
         version: 0.80.0
@@ -3092,8 +3092,8 @@ packages:
       react-dom:
         optional: true
 
-  '@coderabbitai/config@1.2.0':
-    resolution: {integrity: sha512-o9CzGIJcXj8JZtJ167xFZ0CQgxXzaWHiO7aP5m4STKTFXHU3l6/RMxjJRmz87ufncu2KMBLY1hOraAnCeXDBHQ==}
+  '@coderabbitai/config@5.6.1':
+    resolution: {integrity: sha512-nMk7lATXgMEde5Jxg3FfwwVgwG6ReDV++VqqCs9iVI1J4kNiO4cIDlzlS2rNBXPMO5cwZR4Y3WcSLQZExPOMCA==}
 
   '@crowecawcaw/xa11y-darwin-arm64@0.15.4':
     resolution: {integrity: sha512-/8I+o3JR2tY8thwH/lEcmIuyTxHY8rLW422UFFcP0jI4XRD4+kx5fSjSGV2QIUaQ9tlNsyZkPS0cTYX4oF9GKw==}
@@ -13061,7 +13061,7 @@ snapshots:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
 
-  '@coderabbitai/config@1.2.0':
+  '@coderabbitai/config@5.6.1':
     dependencies:
       zod: 4.6.7
 
