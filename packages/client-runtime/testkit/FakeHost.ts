@@ -1,18 +1,18 @@
-import { AuthStandardClientScopes, type AuthEnvironmentScope } from "@aide/contracts/auth";
-import { ClientActivityReportInput } from "@aide/contracts/background";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { AuthStandardClientScopes, type AuthEnvironmentScope } from "@platy/contracts/auth";
+import { ClientActivityReportInput } from "@platy/contracts/background";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@aide/contracts/environment";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/environment";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import {
   ServerConfig,
   ServerConfigStreamEvent,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
-} from "@aide/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+} from "@platy/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -252,7 +252,7 @@ export interface HostEndpointBehavior {
   httpDelay: Duration.Input | null;
   /** Reject HTTP requests with a network/DNS error (`TypeError: Failed to fetch`). */
   httpNetworkError: boolean;
-  /** Artificial HTTP error status (e.g. 503) for `/.well-known/aide/environment`. */
+  /** Artificial HTTP error status (e.g. 503) for `/.well-known/platy/environment`. */
   descriptorStatus: number | null;
   /** Override descriptor returned by this origin (e.g. wrong machine on a LAN IP). */
   descriptorOverride: ExecutionEnvironmentDescriptor | null;
@@ -428,7 +428,7 @@ export const makeDefaultServerConfig = (
     policy: "loopback-browser",
     bootstrapMethods: ["one-time-token"],
     sessionMethods: ["browser-session-cookie", "bearer-access-token"],
-    sessionCookieName: "aide_session",
+    sessionCookieName: "platy_session",
   },
   cwd: "/tmp/workspace",
   keybindingsConfigPath: "/tmp/workspace/keybindings.json",
@@ -633,7 +633,7 @@ export const makeFakeHost = Effect.fn("ClientTestkit.makeFakeHost")(function* (
         }
       }
 
-      if (url.pathname === "/.well-known/aide/environment") {
+      if (url.pathname === "/.well-known/platy/environment") {
         if (behavior.descriptorStatus !== null) {
           return new Response("service unavailable", { status: behavior.descriptorStatus });
         }

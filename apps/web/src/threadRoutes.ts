@@ -1,8 +1,8 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import type { EnvironmentShellStatus } from "@aide/client-runtime/state/shell";
-import type { EnvironmentThreadState } from "@aide/client-runtime/state/threads";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import type { EnvironmentShellStatus } from "@platy/client-runtime/state/shell";
+import type { EnvironmentThreadState } from "@platy/client-runtime/state/threads";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import * as Option from "effect/Option";
 import type { DraftId } from "./composerDraftStore";
 

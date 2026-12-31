@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { createLegacyTextEncodingDetector } from "@aide/shared/filePreview";
+import { createLegacyTextEncodingDetector } from "@platy/shared/filePreview";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";

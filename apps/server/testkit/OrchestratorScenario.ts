@@ -1,4 +1,4 @@
-import type { CommandId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import type { CommandId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2Command,
   OrchestrationV2DomainEvent,
@@ -8,11 +8,11 @@ import type {
   OrchestrationV2StoredEvent,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import type {
   ProviderApprovalDecision,
   ProviderUserInputAnswers,
-} from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/providerPolicy";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -26,7 +26,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import * as Orchestrator from "../src/orchestration-v2/Orchestrator.ts";
 import type { RecordedCommandOutput } from "./CommandOutputRecorder.ts";
-import type { ProviderReplayGate } from "@aide/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@platy/provider-testing/replayGate";
 
 export type OrchestratorV2ScenarioStep =
   | {

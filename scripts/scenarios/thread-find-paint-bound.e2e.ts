@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 // The thread CLI takes at most 120,000 characters per message: 3,000 lines of ten "the".
 const SEEDED_MATCHES = 30_000;
@@ -15,8 +15,8 @@ const findTotal = `(() => {
 })()`;
 
 const paint = `(() => {
-  const inactive = CSS.highlights.get("aide-thread-find");
-  const active = CSS.highlights.get("aide-thread-find-active");
+  const inactive = CSS.highlights.get("platy-thread-find");
+  const active = CSS.highlights.get("platy-thread-find-active");
   let onScreen = 0;
   for (const highlight of [inactive, active])
     for (const range of highlight ?? []) {
@@ -33,14 +33,14 @@ const paint = `(() => {
 test(
   "Find paints only matches near the viewport of a message with 30,000 matches",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("find-paint");
-    const thread = await aide.thread({
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("find-paint");
+    const thread = await platy.thread({
       project,
       title: "Paint bound proof",
       messages: [LONG_MESSAGE],
     });
-    await aide.open(thread);
+    await platy.open(thread);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible({
       timeout: 120_000,
     });

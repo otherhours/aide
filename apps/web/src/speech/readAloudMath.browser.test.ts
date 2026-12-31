@@ -1,4 +1,4 @@
-import { readAloudText } from "@aide/shared/read-aloud";
+import { readAloudText } from "@platy/shared/read-aloud";
 import { setLocale } from "gt-react";
 import { Engine } from "speech-rule-engine/mjs/common/engine.js";
 import { expect, it, vi } from "vite-plus/test";

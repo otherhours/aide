@@ -4,18 +4,18 @@ import {
   type AgentMcpServer,
   type AgentMcpServerSource,
   type McpServerConfig,
-} from "@aide/contracts/agentTools";
-import { AuthSettingsWriteScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { isManagedSettingPath } from "@aide/contracts/managedPolicy";
-import type { McpGatewayServer } from "@aide/contracts/provider";
-import { codexMcpToolApprovalKey, type ServerSettings } from "@aide/contracts/settings";
+} from "@platy/contracts/agentTools";
+import { AuthSettingsWriteScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { isManagedSettingPath } from "@platy/contracts/managedPolicy";
+import type { McpGatewayServer } from "@platy/contracts/provider";
+import { codexMcpToolApprovalKey, type ServerSettings } from "@platy/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
-import { AIDE_TOOLS_TITLE, alwaysAllowedCount } from "@aide/client-runtime/state/shared-settings";
+import { PLATY_TOOLS_TITLE, alwaysAllowedCount } from "@platy/client-runtime/state/shared-settings";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { writeAgentMcpServerOff } from "@aide/client-runtime/state/server";
-import { isAgentMcpServerOff } from "@aide/shared/agentTools";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { writeAgentMcpServerOff } from "@platy/client-runtime/state/server";
+import { isAgentMcpServerOff } from "@platy/shared/agentTools";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import { BuildingIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
@@ -63,7 +63,7 @@ import {
   GATEWAY_OFF_MESSAGES,
   gatewayOffImpact,
   groupMcpServers,
-  isAgentMcpServerInAide,
+  isAgentMcpServerInPlaty,
   MCP_SERVER_GROUP_LABELS,
   mcpFailureKey,
   mcpFailureSettingPath,
@@ -80,7 +80,7 @@ import {
   type McpServerNote,
   type McpServerNoteTone,
   type McpServerSource,
-} from "@aide/client-runtime/tools-settings";
+} from "@platy/client-runtime/tools-settings";
 
 const TOOLS_GRID_ACTIONS =
   "@min-[42rem]/tools-table:grid @min-[42rem]/tools-table:grid-cols-[13rem_minmax(0,1fr)_max-content_max-content]";
@@ -93,7 +93,7 @@ const SUBGRID_ROW =
 
 /**
  * Settings → Tools: the environment's own MCP servers, which every agent there gets, the sign-ins
- * aide holds for them, and the servers agents load from their own configs, ready to add. With a
+ * platy holds for them, and the servers agents load from their own configs, ready to add. With a
  * project selected, the servers that project adds come first.
  */
 export function ToolsSettingsPanel() {
@@ -329,7 +329,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
       {rememberedApprovals.length > 0 ? (
         <FoldedSettingsSection
           id="remembered-tool-approvals"
-          title={m(AIDE_TOOLS_TITLE)}
+          title={m(PLATY_TOOLS_TITLE)}
           summary={m(alwaysAllowedCount(rememberedApprovals.length))}
         >
           {rememberedApprovals.map((approval) => {
@@ -614,7 +614,7 @@ function RemoveMcpServer({
         variant={compact ? "ghost" : "outline"}
         size={compact ? "icon-sm" : "sm"}
         disabled={disabled}
-        aria-label={gt`Remove ${{ server: name }} from aide`}
+        aria-label={gt`Remove ${{ server: name }} from platy`}
         onClick={() => setRemoving("confirm")}
       >
         <Trash2Icon aria-hidden />
@@ -736,7 +736,7 @@ function McpGatewayServerRow({
   };
   const group = classifyMcpServerGroup(server);
   const offersSignIn = offersMcpSignIn(server);
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
   useEffect(() => {
     if (!signInNext) return;
     onSignInNextHandled?.();
@@ -795,7 +795,7 @@ function McpGatewayServerRow({
               size="sm"
               variant="outline"
               disabled={!canEdit}
-              aria-label={gt`Turn ${{ server: server.name }} back on for agents in aide`}
+              aria-label={gt`Turn ${{ server: server.name }} back on for agents in platy`}
               onClick={() =>
                 void save({
                   environmentId,
@@ -1029,7 +1029,7 @@ function AgentMcpServerRows({
       <Button
         size="sm"
         variant="outline"
-        aria-label={gt`Turn ${{ server: name }} back on for agents in aide`}
+        aria-label={gt`Turn ${{ server: name }} back on for agents in platy`}
         disabled={!canSwitch || switchLockedReason !== undefined}
         onClick={() => {
           if (perServerUpdates) {
@@ -1058,7 +1058,7 @@ function AgentMcpServerRows({
       title={gt`Found in your agents`}
       description={
         <T>
-          Servers from your agents' own configs. Adding one copies it to aide without changing their
+          Servers from your agents' own configs. Adding one copies it to platy without changing their
           files.
         </T>
       }
@@ -1165,7 +1165,7 @@ function AgentMcpServerRows({
           <span />
         </div>
         {servers.map((server, index) => {
-          const added = isAgentMcpServerInAide(server, configs);
+          const added = isAgentMcpServerInPlaty(server, configs);
           const unsupported = server.transport === undefined;
           const off = isAgentMcpServerOff(ownSettings, server.name);
           const quiet = added || unsupported || off;
@@ -1227,10 +1227,10 @@ function AgentMcpServerRows({
                     render={
                       <span className="inline-flex cursor-default items-center gap-1 text-xs leading-5 text-muted-foreground" />
                     }
-                    label={gt`Already in aide.`}
+                    label={gt`Already in platy.`}
                   >
                     <CheckIcon aria-hidden className="size-3.5 shrink-0" />
-                    <T context="agent MCP server already added to aide">Added</T>
+                    <T context="agent MCP server already added to platy">Added</T>
                   </SharedTooltipTrigger>
                 ) : unsupported ? (
                   <SharedTooltipTrigger
@@ -1240,7 +1240,7 @@ function AgentMcpServerRows({
                         className="inline-flex cursor-default items-center gap-1.5 rounded-xs text-xs leading-5 text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                       />
                     }
-                    label={gt`Uses SSE, which aide doesn't support.`}
+                    label={gt`Uses SSE, which platy doesn't support.`}
                   >
                     <span aria-hidden className="size-2 shrink-0 rounded-full bg-warning" />
                     <T context="agent MCP server uses unsupported transport">Unsupported</T>
@@ -1250,11 +1250,11 @@ function AgentMcpServerRows({
                     <Button
                       size="sm"
                       variant="outline"
-                      aria-label={gt`Add ${{ server: server.name }} to aide`}
+                      aria-label={gt`Add ${{ server: server.name }} to platy`}
                       disabled={!canAdd}
                       onClick={() => onImport(server, suggestMcpServerName(server.name, names))}
                     >
-                      <T context="verb, adds an agent's MCP server to aide">Add</T>
+                      <T context="verb, adds an agent's MCP server to platy">Add</T>
                     </Button>
                   </EditControl>
                 )}

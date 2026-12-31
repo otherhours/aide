@@ -1,9 +1,9 @@
-import { CommandId, ProjectId, type ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { ThreadWorkspaceDestination } from "@aide/contracts/rpc";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as KeyedLock from "@aide/shared/KeyedLock";
+import { CommandId, ProjectId, type ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
+import type { ThreadWorkspaceDestination } from "@platy/contracts/rpc";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as KeyedLock from "@platy/shared/KeyedLock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -69,7 +69,7 @@ export class ThreadWorkspaceService extends Context.Service<
       readonly threadId: ThreadId;
     }) => Effect.Effect<{ readonly projectId: ProjectId }, ThreadWorkspaceError>;
   }
->()("aide/project/ThreadWorkspaceService") {}
+>()("platy/project/ThreadWorkspaceService") {}
 
 const make = Effect.gen(function* () {
   const managedFolders = yield* ManagedProjectFolders.ManagedProjectFolders;

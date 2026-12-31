@@ -1,8 +1,8 @@
-import { CloudEnvironmentLinkError } from "@aide/client-runtime/cloud-link";
-import { EnvironmentRegistry } from "@aide/client-runtime/connection";
-import { request, runStream } from "@aide/client-runtime/rpc";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { CloudEnvironmentLinkError } from "@platy/client-runtime/cloud-link";
+import { EnvironmentRegistry } from "@platy/client-runtime/connection";
+import { request, runStream } from "@platy/client-runtime/rpc";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
@@ -36,7 +36,7 @@ export const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelay
     if (status.status === "unsupported") {
       return yield* new CloudEnvironmentLinkError({
         message: m(
-          msg`aide cannot install the relay client automatically on ${{ platform: status.platform }}-${{ arch: status.arch }}.`,
+          msg`platy cannot install the relay client automatically on ${{ platform: status.platform }}-${{ arch: status.arch }}.`,
         ),
       });
     }
@@ -74,7 +74,7 @@ export const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelay
         message:
           installedStatus.status === "unsupported"
             ? m(
-                msg`aide cannot install the relay client automatically on ${{ platform: installedStatus.platform }}-${{ arch: installedStatus.arch }}.`,
+                msg`platy cannot install the relay client automatically on ${{ platform: installedStatus.platform }}-${{ arch: installedStatus.arch }}.`,
               )
             : m(msg("The relay client is still unavailable after installation.")),
       });

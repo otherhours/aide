@@ -1,31 +1,31 @@
-import { TextGenerationError } from "@aide/contracts/git";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { TextGenerationError } from "@platy/contracts/git";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import { KiroSettings } from "../settings.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import type * as ProviderHost from "@platy/provider-core/server/ProviderHost";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { ProviderDriverError } from "@aide/provider-core/server/errors";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@aide/provider-core/server/maintenanceResolver";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
+} from "@platy/provider-core/server/driver";
+import { ProviderDriverError } from "@platy/provider-core/server/errors";
+import { mergeProviderInstanceEnvironment } from "@platy/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import { withInstanceIdentity } from "@platy/provider-core/server/instanceIdentity";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@platy/provider-core/server/maintenanceResolver";
+import { makeManagedServerProvider } from "@platy/provider-core/server/managedProvider";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@aide/provider-core/server/textGeneration";
-import { makeLazyProviderAdapter } from "@aide/provider-core/server/lazyAdapter";
-import { acpSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+} from "@platy/provider-core/server/snapshotSettings";
+import type { ProviderTextGeneration } from "@platy/provider-core/server/textGeneration";
+import { makeLazyProviderAdapter } from "@platy/provider-core/server/lazyAdapter";
+import { acpSelectionTransition } from "@platy/provider-core/server/selectionTransition";
 import type { KiroAdapterDriverEnv } from "./adapter.ts";
 import { KiroProviderCapabilities } from "./constants.ts";
 import {
@@ -37,7 +37,7 @@ import {
 const DRIVER_KIND = ProviderDriverKind.make("kiro");
 const decodeKiroSettings = Schema.decodeSync(KiroSettings);
 // Kiro updates itself in the background (`kiro-cli update` reports only), so
-// aide offers no one-click update.
+// platy offers no one-click update.
 const MAINTENANCE = makeManualOnlyProviderMaintenanceCapabilities({
   provider: DRIVER_KIND,
   packageName: null,

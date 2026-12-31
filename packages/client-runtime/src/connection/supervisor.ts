@@ -1,7 +1,7 @@
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import { withRelayClientTracing } from "@aide/shared/relayTracing";
+import { withRelayClientTracing } from "@platy/shared/relayTracing";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -381,7 +381,7 @@ export class EnvironmentSupervisor extends Context.Service<
      */
     readonly closed?: Effect.Effect<void>;
   }
->()("@aide/client-runtime/connection/supervisor/EnvironmentSupervisor") {}
+>()("@platy/client-runtime/connection/supervisor/EnvironmentSupervisor") {}
 
 export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
   entry: ConnectionCatalogEntry,

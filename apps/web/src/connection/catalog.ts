@@ -1,4 +1,4 @@
-import { createEnvironmentCatalogAtoms } from "@aide/client-runtime/state/connections";
+import { createEnvironmentCatalogAtoms } from "@platy/client-runtime/state/connections";
 
 import { connectionAtomRuntime } from "./runtime";
 

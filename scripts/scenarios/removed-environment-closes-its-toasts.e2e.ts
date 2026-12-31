@@ -1,20 +1,20 @@
 import { expect } from "e2e";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Removing an environment closes the in-app notifications it raised",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo");
-    const primaryThread = await aide.thread({
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("demo");
+    const primaryThread = await platy.thread({
       project,
       title: "Finished here",
       messages: ["first"],
     });
-    const primary = makeState(AIDE_HOME);
+    const primary = makeState(PLATY_HOME);
     const second = makeState(SECOND_HOME);
     const server = startSecondServer(app.baseUrl ?? "");
     try {
@@ -26,7 +26,7 @@ test(
         messages: ["first"],
       });
 
-      await aide.open("/settings/general");
+      await platy.open("/settings/general");
       await screen.getByRole("switch", "In-app notifications").check();
       await app.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();

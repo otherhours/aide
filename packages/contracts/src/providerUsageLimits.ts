@@ -59,7 +59,7 @@ export const ServerProviderUsageLimits = Schema.Struct({
       url: TrimmedNonEmptyString,
     }),
   ),
-  /** Limits need aide to read the provider's sign-in, and the user has not allowed usage access. */
+  /** Limits need platy to read the provider's sign-in, and the user has not allowed usage access. */
   needsUsageAccess: Schema.optional(Schema.Literal(true)),
   /** Set with `needsUsageAccess` when the user turned usage access off instead of not answering. */
   usageAccessDenied: Schema.optional(Schema.Literal(true)),
@@ -121,7 +121,7 @@ export const UsageLimitSourceSnapshot = Schema.Struct({
   checkedAt: IsoDateTime,
   accounts: ForwardCompatibleArray(UsageLimitSourceAccount),
   quotaAccounts: Schema.optional(ForwardCompatibleArray(HttpQuotaAccount)),
-  /** Hub provider names of enabled accounts that aide cannot read. */
+  /** Hub provider names of enabled accounts that platy cannot read. */
   unreadProviders: Schema.optional(Schema.Array(TrimmedNonEmptyString)),
   error: Schema.optional(TrimmedNonEmptyString),
 });

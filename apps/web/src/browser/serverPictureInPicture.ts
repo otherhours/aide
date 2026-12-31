@@ -2,10 +2,10 @@ import {
   createPreviewFramePainter,
   createPreviewStreamClient,
   type PreviewStreamClient,
-} from "@aide/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import { previewPdfAssetUrl } from "@aide/shared/preview";
+} from "@platy/client-runtime/preview/server-browser-stream";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import { previewPdfAssetUrl } from "@platy/shared/preview";
 import { useSyncExternalStore } from "react";
 
 import { readPreviewStreamAccess } from "~/state/previewStream";

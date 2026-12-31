@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
 import { expect, it, vi } from "vite-plus/test";
 

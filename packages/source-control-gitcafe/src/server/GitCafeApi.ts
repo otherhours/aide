@@ -51,7 +51,7 @@ export class GitCafeApi extends Context.Service<
   {
     readonly request: (input: GitCafeApiRequest) => Effect.Effect<string, GitCafeApiError>;
   }
->()("@aide/source-control-gitcafe/server/GitCafeApi") {}
+>()("@platy/source-control-gitcafe/server/GitCafeApi") {}
 
 const decodeProblem = Schema.decodeUnknownOption(
   Schema.fromJsonString(
@@ -151,7 +151,7 @@ export const make = Effect.gen(function* () {
     const send = (url: string) => {
       const base = HttpClientRequest.make(method)(url).pipe(
         HttpClientRequest.bearerToken(Redacted.value(credential.token)),
-        HttpClientRequest.setHeaders({ accept: "application/json", "user-agent": "aide" }),
+        HttpClientRequest.setHeaders({ accept: "application/json", "user-agent": "platy" }),
       );
       return Effect.gen(function* () {
         const response = yield* httpClient

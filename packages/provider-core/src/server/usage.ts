@@ -1,11 +1,11 @@
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerSettings } from "@aide/contracts/settings";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerSettings } from "@platy/contracts/settings";
 import type {
   UsageProviderKind,
   UsageReadError,
   UsageSource,
   UsageTokenTotals,
-} from "@aide/contracts/usage";
+} from "@platy/contracts/usage";
 import type * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";
 
@@ -126,7 +126,7 @@ export type ProviderUsageReader<Config, R> =
       readonly kind: "transcripts";
       readonly provider: UsageProviderKind;
       readonly format: TranscriptUsageFormat<unknown>;
-      /** The transcript's session id from the id aide stores for its thread, when they differ. */
+      /** The transcript's session id from the id platy stores for its thread, when they differ. */
       readonly sessionIdOf?: (nativeThreadId: string) => string | undefined;
       readonly resolveServiceTiers?: (
         records: readonly UsageRecord[],

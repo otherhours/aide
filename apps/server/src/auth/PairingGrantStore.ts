@@ -12,11 +12,11 @@ import {
   type AuthMcpClientAccess,
   type AuthPairingLink,
   type ServerAuthBootstrapMethod,
-} from "@aide/contracts/auth";
+} from "@platy/contracts/auth";
 import {
   DESKTOP_BOOTSTRAP_TOKEN_WINDOW_MS,
   isValidDesktopBootstrapToken,
-} from "@aide/shared/desktopBootstrapToken";
+} from "@platy/shared/desktopBootstrapToken";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -306,7 +306,7 @@ export class PairingGrantStore extends Context.Service<
       },
     ) => Effect.Effect<BootstrapGrant, BootstrapCredentialError>;
   }
->()("aide/auth/PairingGrantStore") {}
+>()("platy/auth/PairingGrantStore") {}
 
 interface StoredBootstrapGrant extends BootstrapGrant {
   readonly remainingUses: number | "unbounded";

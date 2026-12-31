@@ -1,10 +1,10 @@
 import {
   createMcpApprovalCodeCommand,
   createPeerPairingCodeCommand,
-} from "@aide/client-runtime/state/peerPairingCode";
-import { runAtomCommand, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { AuthMcpClientAccess, AuthPairingCredentialResult } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/state/peerPairingCode";
+import { runAtomCommand, squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import type { AuthMcpClientAccess, AuthPairingCredentialResult } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";

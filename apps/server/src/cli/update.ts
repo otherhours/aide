@@ -1,4 +1,4 @@
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import {
   CLI_RELEASE_BASE_URL_ENV,
   CLI_RELEASE_CHANNELS,
@@ -8,7 +8,7 @@ import {
   releaseAssetUrl,
   updateFeedFileName,
   type CliReleaseChannel,
-} from "@aide/shared/cliRelease";
+} from "@platy/shared/cliRelease";
 import * as Cause from "effect/Cause";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
@@ -99,7 +99,7 @@ const buildAuthenticatedUpdateCommand = (input: {
   readonly allowDowngrade?: boolean;
   readonly assumeYes?: boolean;
 }): string => {
-  const parts = ["aide", "update"];
+  const parts = ["platy", "update"];
   if (input.requestedVersion !== undefined) {
     parts.push(input.requestedVersion);
   } else if (input.channel !== undefined) {
@@ -142,18 +142,18 @@ export const resolveNewestVersion = Effect.fn("cli.update.resolve_newest")(funct
         if (githubToken !== undefined && (status === 401 || status === 403)) {
           return new CliUpdateError({
             reason:
-              "GitHub rejected the provided token while listing aide releases. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
+              "GitHub rejected the provided token while listing platy releases. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
             cause: error,
           });
         }
-        return new CliUpdateError({ reason: "Could not list aide releases.", cause: error });
+        return new CliUpdateError({ reason: "Could not list platy releases.", cause: error });
       }),
       Effect.timeoutOrElse({
         duration: RELEASE_INDEX_TIMEOUT,
         orElse: () =>
           Effect.fail(
             new CliUpdateError({
-              reason: "Timed out listing aide releases.",
+              reason: "Timed out listing platy releases.",
               cause: new Cause.TimeoutError(),
             }),
           ),
@@ -162,7 +162,7 @@ export const resolveNewestVersion = Effect.fn("cli.update.resolve_newest")(funct
     const releases = yield* decodeReleaseIndex(body).pipe(
       Effect.mapError(
         (cause) =>
-          new CliUpdateError({ reason: "The aide release index had an unexpected shape.", cause }),
+          new CliUpdateError({ reason: "The platy release index had an unexpected shape.", cause }),
       ),
     );
     const version = newestCliReleaseVersion(releases, channel, {
@@ -177,7 +177,7 @@ export const resolveNewestVersion = Effect.fn("cli.update.resolve_newest")(funct
       reason:
         githubToken === undefined
           ? `No published preview release was found. If it's behind auth, run \`${command}\`.`
-          : "No preview release was found. Make sure your GitHub token has access to otherhours/aide.",
+          : "No preview release was found. Make sure your GitHub token has access to otherhours/platy.",
     });
   }
   return yield* new CliUpdateError({ reason: `No published ${channel} release was found.` });
@@ -213,7 +213,7 @@ export const resolveMirrorVersion = Effect.fn("cli.update.resolve_mirror")(funct
       orElse: () => Effect.fail(unreadable),
     }),
   );
-  const { fromYaml } = yield* Effect.promise(() => import("@aide/shared/schemaYaml"));
+  const { fromYaml } = yield* Effect.promise(() => import("@platy/shared/schemaYaml"));
   const { version } = yield* Schema.decodeEffect(
     fromYaml(Schema.Struct({ version: Schema.String })),
   )(body).pipe(Effect.mapError(() => unreadable));
@@ -243,7 +243,7 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
       Effect.mapError(
         (cause) =>
           new CliUpdateError({
-            reason: `Could not record the aide launcher at ${launcher}.`,
+            reason: `Could not record the platy launcher at ${launcher}.`,
             cause,
           }),
       ),
@@ -274,7 +274,7 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
         Effect.mapError(
           (cause) =>
             new CliUpdateError({
-              reason: `Could not rewrite the aide launcher at ${shimPath}.`,
+              reason: `Could not rewrite the platy launcher at ${shimPath}.`,
               cause,
             }),
         ),
@@ -300,7 +300,7 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
       Effect.mapError(
         (cause) =>
           new CliUpdateError({
-            reason: `Could not repoint the aide launcher at ${launcher}.`,
+            reason: `Could not repoint the platy launcher at ${launcher}.`,
             cause,
           }),
       ),
@@ -318,12 +318,12 @@ const findWindowsShims = Effect.fn("cli.update.find_windows_shims")(function* (
   const path = yield* Path.Path;
   const environment = yield* HostProcess.Environment;
   const candidates = [
-    ...(environment["AIDE_INSTALL_BIN_DIR"] ? [environment["AIDE_INSTALL_BIN_DIR"]] : []),
+    ...(environment["PLATY_INSTALL_BIN_DIR"] ? [environment["PLATY_INSTALL_BIN_DIR"]] : []),
     ...(environment["PATH"] ?? environment["Path"] ?? "").split(";"),
   ]
     .filter((entry) => entry.trim().length > 0)
     .map((directory) => ({
-      shimPath: path.join(directory, "aide.cmd"),
+      shimPath: path.join(directory, "platy.cmd"),
       parseTarget: windowsShimTarget,
     }));
   if (versionsDir !== undefined) {
@@ -331,7 +331,7 @@ const findWindowsShims = Effect.fn("cli.update.find_windows_shims")(function* (
       .readFileString(path.join(path.dirname(versionsDir), "launchers"))
       .pipe(Effect.orElseSucceed(() => ""));
     for (const shimPath of recorded.split(/\r?\n/)) {
-      if (path.isAbsolute(shimPath) && path.basename(shimPath).toLowerCase() === "aide.cmd") {
+      if (path.isAbsolute(shimPath) && path.basename(shimPath).toLowerCase() === "platy.cmd") {
         candidates.push({ shimPath, parseTarget: generatedWindowsShimTarget });
       }
     }
@@ -363,7 +363,7 @@ const updateFlags = {
   ...projectLocationFlags,
   channel: Flag.Literals("channel", CLI_RELEASE_CHANNELS).pipe(
     Flag.withDescription(
-      "Release channel to follow. Defaults to the channel this aide was published on.",
+      "Release channel to follow. Defaults to the channel this platy was published on.",
     ),
     Flag.optional,
   ),
@@ -398,7 +398,7 @@ export const updateCommand = Command.make("update", {
   version: versionArgument,
 }).pipe(
   Command.withDescription(
-    "Download a newer aide and switch this machine to it, including the background service when one is installed.",
+    "Download a newer platy and switch this machine to it, including the background service when one is installed.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -449,7 +449,7 @@ const belongsToBootService = Effect.fn("cli.update.belongs_to_boot_service")(fun
   const runner = yield* ProcessRunner.ProcessRunner;
   if (platform === "linux") {
     const cgroup = yield* fs.readFileString(`/proc/${pid}/cgroup`).pipe(Effect.option);
-    return Option.isSome(cgroup) && cgroup.value.includes("/aide.service");
+    return Option.isSome(cgroup) && cgroup.value.includes("/platy.service");
   }
   if (platform === "darwin") {
     const parent = yield* runner
@@ -506,7 +506,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   }
   if (input.requestedVersion !== undefined && !isExactServiceVersion(input.requestedVersion)) {
     return yield* new CliUpdateError({
-      reason: `'${input.requestedVersion}' is not an exact aide version.`,
+      reason: `'${input.requestedVersion}' is not an exact platy version.`,
     });
   }
   const retryCommand = buildAuthenticatedUpdateCommand({
@@ -530,10 +530,10 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   if (targetChannel === "preview" && currentChannel !== "preview") {
     yield* Console.log(
       [
-        `aide@${targetVersion} is a preview build.`,
+        `platy@${targetVersion} is a preview build.`,
         "  Preview builds are cut by maintainers from unreleased branches to exercise the release",
         "  pipeline. They can be broken, receive no fixes, and are never offered as updates; you",
-        `  will have to switch back to ${currentChannel} yourself with \`aide update --channel ${currentChannel} --allow-downgrade\`.`,
+        `  will have to switch back to ${currentChannel} yourself with \`platy update --channel ${currentChannel} --allow-downgrade\`.`,
       ].join("\n"),
     );
     if (!(process.stdin.isTTY && process.stdout.isTTY)) {
@@ -574,14 +574,14 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   if (executableCurrent && serviceCurrent) {
     yield* Console.log(
       serviceVersion !== undefined
-        ? `aide and its background service are already on ${targetVersion} (${targetChannel}).`
-        : `aide is already on ${targetVersion} (${targetChannel}).`,
+        ? `platy and its background service are already on ${targetVersion} (${targetChannel}).`
+        : `platy is already on ${targetVersion} (${targetChannel}).`,
     );
     return;
   }
   if (!input.allowDowngrade && compareExactServiceVersions(targetVersion, newestInstalled) < 0) {
     return yield* new CliUpdateError({
-      reason: `aide@${targetVersion} is older than the installed ${newestInstalled}. Pass --allow-downgrade to install it anyway.`,
+      reason: `platy@${targetVersion} is older than the installed ${newestInstalled}. Pass --allow-downgrade to install it anyway.`,
     });
   }
 
@@ -598,8 +598,8 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       : executableCurrent
         ? `Updating the background service ${serviceVersion ?? "(unknown version)"} -> ${targetVersion} (${targetChannel}).`
         : alreadyOnDisk
-          ? "Switching aide"
-          : "Updating aide",
+          ? "Switching platy"
+          : "Updating platy",
     executableCurrent
       ? ""
       : `${currentVersion} → ${targetVersion}${targetChannel === "stable" ? "" : ` (${targetChannel})`}`,
@@ -607,7 +607,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   let restartService = false;
   if (serviceInstalled && !serviceCurrent) {
     yield* Console.log(
-      "  A background service is installed for this aide home. Restarting it interrupts anything running in it: agent turns, terminals, remote clients.",
+      "  A background service is installed for this platy home. Restarting it interrupts anything running in it: agent turns, terminals, remote clients.",
     );
     if (input.assumeYes) {
       restartService = true;
@@ -620,7 +620,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       ).pipe(Effect.catchTags({ QuitError: () => Effect.succeed(false) }));
     } else {
       yield* Console.log(
-        "  Not a terminal, so the service keeps running its current version. Rerun with --yes to restart it now, or run `aide service restart` later.",
+        "  Not a terminal, so the service keeps running its current version. Rerun with --yes to restart it now, or run `platy service restart` later.",
       );
     }
   }
@@ -654,7 +654,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
                 ? error
                 : new PinnedRuntimePreflightBlockedError({
                     version: targetVersion,
-                    reason: `aide@${targetVersion} could not confirm it supports this database (its check exited with code ${error.exitCode}), so aide did not switch to it.`,
+                    reason: `platy@${targetVersion} could not confirm it supports this database (its check exited with code ${error.exitCode}), so platy did not switch to it.`,
                   }),
             ),
         }),
@@ -676,7 +676,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
         Effect.fail(
           new CliUpdateError({
             reason:
-              "GitHub rejected the provided token while downloading aide. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
+              "GitHub rejected the provided token while downloading platy. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
             cause: error,
           }),
         ),
@@ -685,20 +685,20 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       if (mirror !== undefined) {
         return Effect.fail(
           new CliUpdateError({
-            reason: `${mirror.organization}'s update mirror has no aide@${targetVersion} for this machine.`,
+            reason: `${mirror.organization}'s update mirror has no platy@${targetVersion} for this machine.`,
           }),
         );
       }
       if (githubToken === undefined) {
         return Effect.fail(
           new CliUpdateError({
-            reason: `No release archive was found for aide@${targetVersion}. If it's behind auth, run \`${retryCommand}\`.`,
+            reason: `No release archive was found for platy@${targetVersion}. If it's behind auth, run \`${retryCommand}\`.`,
           }),
         );
       }
       return Effect.fail(
         new CliUpdateError({
-          reason: `No release archive was found for aide@${targetVersion}. Make sure the release exists and your GitHub token has access to otherhours/aide.`,
+          reason: `No release archive was found for platy@${targetVersion}. Make sure the release exists and your GitHub token has access to otherhours/platy.`,
         }),
       );
     }),
@@ -734,7 +734,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       Effect.mapError(
         (error) =>
           new CliUpdateError({
-            reason: `aide@${targetVersion} is installed but the background service could not be ${restartService ? "updated" : "pointed at it"}: ${error.message}`,
+            reason: `platy@${targetVersion} is installed but the background service could not be ${restartService ? "updated" : "pointed at it"}: ${error.message}`,
             cause: error,
           }),
       ),
@@ -754,9 +754,9 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
     });
   }
 
-  progress.success(`Installed aide ${targetVersion}`);
+  progress.success(`Installed platy ${targetVersion}`);
   if (Option.isSome(repointed)) {
-    yield* Console.log("  Run aide to get started.\n");
+    yield* Console.log("  Run platy to get started.\n");
   } else {
     // Command Prompt and PowerShell share no quoted form, so Windows keeps the bare path.
     const entry =
@@ -780,11 +780,11 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
           ? `the version before ${serviceVersion}`
           : serviceVersion;
     yield* Console.log(
-      `  Background service still running ${running}. Run \`aide service restart\` when you are ready to switch it to ${targetVersion}.`,
+      `  Background service still running ${running}. Run \`platy service restart\` when you are ready to switch it to ${targetVersion}.`,
     );
   } else if (status.installed && status.installedBaseDir === undefined) {
     yield* Console.log(
-      `  A background service definition was found, but its aide home could not be determined, so it was left unchanged. Check ${status.unitPath}.`,
+      `  A background service definition was found, but its platy home could not be determined, so it was left unchanged. Check ${status.unitPath}.`,
     );
   } else if (status.installed && !servesThisHome) {
     yield* Console.log(

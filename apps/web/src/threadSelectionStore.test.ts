@@ -1,4 +1,4 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@platy/contracts/baseSchemas";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { useThreadSelectionStore } from "./threadSelectionStore";

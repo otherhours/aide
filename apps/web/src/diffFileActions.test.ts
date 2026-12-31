@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { openDiffFilePrimaryAction, resolveDiffPathForWorkspace } from "./diffFileActions";

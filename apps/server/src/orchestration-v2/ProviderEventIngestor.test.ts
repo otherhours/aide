@@ -10,16 +10,16 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   OrchestrationV2DomainEventJson,
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2ExecutionNode,
   type OrchestrationV2PlanArtifact,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

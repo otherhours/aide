@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ProviderInteractionMode, RuntimeMode } from "@aide/contracts/providerPolicy";
-import { modelSelectionsEqual } from "@aide/shared/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@platy/contracts/providerPolicy";
+import { modelSelectionsEqual } from "@platy/shared/model";
 
-import type { ProviderContinuationIdentity } from "@aide/provider-core/server/driver";
-import type { ProviderSelectionTransitionPlan } from "@aide/provider-core/server/selectionTransition";
+import type { ProviderContinuationIdentity } from "@platy/provider-core/server/driver";
+import type { ProviderSelectionTransitionPlan } from "@platy/provider-core/server/selectionTransition";
 
 export type ProviderSessionTransition =
   | { readonly type: "reuse" }

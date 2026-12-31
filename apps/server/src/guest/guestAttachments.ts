@@ -1,11 +1,11 @@
 import {
   GUEST_MESSAGE_MAX_ATTACHMENT_BYTES,
   GUEST_MESSAGE_MAX_ATTACHMENTS,
-} from "@aide/contracts/guestShare";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import { imageMimeType } from "@aide/shared/image";
-import { markdownDestinationHostPath } from "@aide/shared/markdownLinks";
-import { isAbsolutePath, isNetworkPath } from "@aide/shared/path";
+} from "@platy/contracts/guestShare";
+import { splitsSurrogatePair } from "@platy/shared/assistantCitations";
+import { imageMimeType } from "@platy/shared/image";
+import { markdownDestinationHostPath } from "@platy/shared/markdownLinks";
+import { isAbsolutePath, isNetworkPath } from "@platy/shared/path";
 
 /** A file from a guest's message request, saved by the multipart parser to a temporary path. */
 export interface GuestUpload {

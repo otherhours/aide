@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@aide/contracts/settings";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@platy/contracts/settings";
 import { useSyncExternalStore } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

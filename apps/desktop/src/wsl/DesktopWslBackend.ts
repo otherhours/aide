@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 
-import * as NetService from "@aide/shared/Net";
+import * as NetService from "@platy/shared/Net";
 
 import * as DesktopObservability from "../app/DesktopObservability.ts";
 import * as DesktopBackendConfiguration from "../backend/DesktopBackendConfiguration.ts";
@@ -25,7 +25,7 @@ export class DesktopWslBackend extends Context.Service<
     readonly reconcile: Effect.Effect<void>;
     readonly lastPreflightError: Effect.Effect<Option.Option<string>>;
   }
->()("@aide/desktop/wsl/DesktopWslBackend") {}
+>()("@platy/desktop/wsl/DesktopWslBackend") {}
 
 const { logInfo: logWslBackendInfo, logWarning: logWslBackendWarning } =
   DesktopObservability.makeComponentLogger("desktop-wsl-backend");
@@ -128,7 +128,7 @@ export const layer = Layer.effect(
             failure.kind === "incompatible-database" ? recordRefusal(failure.reason) : Effect.void,
           onStateDirOwned: () =>
             recordRefusal(
-              "Another aide server is using this distro's aide home, or an older background service is set up for it. Stop that server or pair with it, or try `aide update` in the distro. If the older launcher cannot update, run `aide service uninstall` and optionally reinstall with `aide service install` from a current CLI in the distro. Use `npx aide@latest` if `aide` is missing or outdated, and pass `--base-dir` with the service's aide home to each command.",
+              "Another platy server is using this distro's platy home, or an older background service is set up for it. Stop that server or pair with it, or try `platy update` in the distro. If the older launcher cannot update, run `platy service uninstall` and optionally reinstall with `platy service install` from a current CLI in the distro. Use `npx platy@latest` if `platy` is missing or outdated, and pass `--base-dir` with the service's platy home to each command.",
             ),
           onReady: () =>
             Ref.set(refusedInstanceRef, Option.none()).pipe(

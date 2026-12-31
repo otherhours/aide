@@ -1,5 +1,5 @@
-import { speechLanguageLabel } from "@aide/client-runtime/speech-model-search";
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@aide/contracts/speech";
+import { speechLanguageLabel } from "@platy/client-runtime/speech-model-search";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@platy/contracts/speech";
 import { T, useLocale, Var } from "gt-react";
 
 import { useFormattingLocale } from "../../i18n/I18nProvider";

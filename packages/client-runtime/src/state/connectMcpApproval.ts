@@ -8,8 +8,8 @@ import type {
   AuthMcpApprovalDecisionRequest,
   AuthMcpApprovalDetails,
   AuthMcpAuthorizationRequest,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import type * as HttpClient from "effect/http/HttpClient";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { findProjectByPath } from "@aide/client-runtime/state/projects";
+import { findProjectByPath } from "@platy/client-runtime/state/projects";
 
 describe("projectPaths", () => {
   it("finds existing projects even when the input formatting differs", () => {

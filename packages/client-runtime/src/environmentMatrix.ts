@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@platy/contracts/environment";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "./state/runtime.ts";
 import type { AtomCommandResult } from "./state/runtime.ts";
 import { errorDisplayMessage } from "./errors/index.ts";

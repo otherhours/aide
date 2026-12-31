@@ -1,6 +1,6 @@
-import { excludeOverlappingRanges } from "@aide/shared/composerInlineTokens";
-import { foldSearchText } from "@aide/shared/path";
-import { composerCodeBlockRanges } from "@aide/shared/composerCodeFence";
+import { excludeOverlappingRanges } from "@platy/shared/composerInlineTokens";
+import { foldSearchText } from "@platy/shared/path";
+import { composerCodeBlockRanges } from "@platy/shared/composerCodeFence";
 import { rankModelPickerSearch, type ModelPickerSearchableModel } from "./modelSearch.ts";
 
 const COMPOSER_MODEL_MENTION_LIMIT = 8;

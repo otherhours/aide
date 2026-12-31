@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
 
 import type { ModelEsque } from "./providerIconUtils";
 

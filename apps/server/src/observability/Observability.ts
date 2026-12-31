@@ -1,8 +1,8 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as HttpObservability from "@aide/shared/httpObservability";
-import { makeLocalFileTracer, makeTraceSink } from "@aide/shared/observability";
-import * as SharedObservability from "@aide/shared/observability";
-import * as OtelEnvironment from "@aide/shared/otelEnvironment";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as HttpObservability from "@platy/shared/httpObservability";
+import { makeLocalFileTracer, makeTraceSink } from "@platy/shared/observability";
+import * as SharedObservability from "@platy/shared/observability";
+import * as OtelEnvironment from "@platy/shared/otelEnvironment";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as References from "effect/References";

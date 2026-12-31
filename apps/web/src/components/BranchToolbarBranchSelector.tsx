@@ -2,21 +2,21 @@ import { ThreadDetailsControl } from "./chat/ThreadDetailsControl";
 import { contextMenuSourceOf } from "../contextMenuSource";
 import { ComposerContextLabel } from "./ComposerContextLabel";
 import { useRightPanelStore } from "../rightPanelStore";
-import { scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
-import { resolveCheckoutBranch } from "@aide/client-runtime/checkout-branch";
+import { scopeProjectRef, scopeThreadRef } from "@platy/client-runtime/environment";
+import { resolveCheckoutBranch } from "@platy/client-runtime/checkout-branch";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aide/contracts/auth";
+} from "@platy/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@platy/contracts/auth";
 import {
   trimAsciiWhitespace,
   type EnvironmentId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { VcsRef } from "@aide/contracts/git";
-import type { ContextMenuItem } from "@aide/contracts/ipc";
+} from "@platy/contracts/baseSchemas";
+import type { VcsRef } from "@platy/contracts/git";
+import type { ContextMenuItem } from "@platy/contracts/ipc";
 import { msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
 import { GitBranchIcon } from "lucide-react";
 import {
@@ -51,10 +51,10 @@ import { cn } from "../lib/utils";
 import { THREAD_DETAILS_PANEL_ICON_CLASS } from "./chat/threadDetailsPanelStyles";
 import { ThreadDetailsThreadPrRows } from "./chat/ThreadDetailsPrRows";
 import { ThreadDetailsThreadIssueRows } from "./chat/ThreadDetailsIssueRows";
-import { parsePullRequestReference } from "@aide/client-runtime/pull-request-link-input";
+import { parsePullRequestReference } from "@platy/client-runtime/pull-request-link-input";
 import { getSourceControlPresentation } from "../sourceControlPresentation";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
-import { resolveDefaultWorktreeBaseBranch } from "@aide/client-runtime/state/vcs";
+import { resolveDefaultWorktreeBaseBranch } from "@platy/client-runtime/state/vcs";
 import { useComposerMenuProps } from "./chat/composerEventScope";
 import {
   type BranchHold,
@@ -728,11 +728,11 @@ export function BranchToolbarBranchSelector({
       input: { cwd: branchCwd },
     });
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- refs listed while the project was cloning are empty; reload them past the server's snapshot when the clone finishes
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- refs listed while the project was cloning are empty; reload them past the server's snapshot when the clone finishes
   useEffect(() => {
     if (projectCloneDone) refreshStaleRefs();
   }, [projectCloneDone]);
-  // A checkout made outside aide, such as a clone finishing, leaves refs listed before it.
+  // A checkout made outside platy, such as a clone finishing, leaves refs listed before it.
   const statusBranch = branchStatusQuery.data?.refName ?? null;
   const refreshRefsMissingStatusBranch = useEffectEvent((branch: string | null) => {
     if (branch === null || branchCwd === null) return;
@@ -746,12 +746,12 @@ export function BranchToolbarBranchSelector({
     if (!shouldLoadBranches || isInitialBranchesLoadPending) return;
     if (branchByName.get(branch)?.current !== true) refreshStaleRefs();
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- reloads refs from the server once per branch live status reports that they do not list as checked out
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- reloads refs from the server once per branch live status reports that they do not list as checked out
   useEffect(() => {
     refreshRefsMissingStatusBranch(statusBranch);
   }, [statusBranch]);
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- writes a default base branch to the server thread or draft once branches load for a new worktree thread
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- writes a default base branch to the server thread or draft once branches load for a new worktree thread
   useEffect(() => {
     if (
       threadStarted ||

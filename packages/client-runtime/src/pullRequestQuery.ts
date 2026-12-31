@@ -1,5 +1,5 @@
-import type { PullRequestListFilters } from "@aide/contracts/pullRequest";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
+import type { PullRequestListFilters } from "@platy/contracts/pullRequest";
+import { splitsSurrogatePair } from "@platy/shared/assistantCitations";
 
 const REVIEW_VALUES: Record<string, PullRequestListFilters["review"]> = {
   approved: "approved",

@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -34,11 +34,11 @@ import * as Workflows from "./Workflows.ts";
 import * as WorkflowStore from "./WorkflowStore.ts";
 
 /** Waits to be let go. */
-const hold = `aide.workflow("hold", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () =>
-  Effect.map(aide.wait("go", { returns: Schema.String }), (said) => Option.getOrElse(said, () => "nobody")),
+const hold = `platy.workflow("hold", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () =>
+  Effect.map(platy.wait("go", { returns: Schema.String }), (said) => Option.getOrElse(said, () => "nobody")),
 );
 `;
-const greet = (says: string) => `const { workflow } = aide;
+const greet = (says: string) => `const { workflow } = platy;
 workflow("greet", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () =>
   Effect.succeed(${JSON.stringify(says)}),
 );
@@ -94,7 +94,7 @@ const waitForProblem = (
 const makeFolder = Effect.fn("makeFolder")(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-workflow-defs-" });
+  const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-workflow-defs-" });
   const directory = path.join(home, "workflows");
   const at = (name: string) => path.join(directory, name);
   yield* fileSystem.makeDirectory(directory);
@@ -167,7 +167,7 @@ it.effect(
         yield* workflows.waitFor(held.runId, (run) => run.status === "waiting");
 
         // A file that does not parse is not written, and says where it breaks.
-        const broken = yield* definitions.save("greet.ts", "aide.workflow(\n  'x',\n];\n");
+        const broken = yield* definitions.save("greet.ts", "platy.workflow(\n  'x',\n];\n");
         assert.isFalse(broken.changed);
         assert.deepStrictEqual(
           broken.problems.map((problem) => [problem.file, problem.line]),
@@ -193,32 +193,32 @@ it.effect(
         // Nor one with an option nothing reads, or a time a schedule cannot fire at.
         const misspelt = yield* definitions.save(
           "misspelt.ts",
-          'aide.workflow("misspelt", { version: 1, payload: Schema.Struct({}), retries: 2 }, () => Effect.void);\n',
+          'platy.workflow("misspelt", { version: 1, payload: Schema.Struct({}), retries: 2 }, () => Effect.void);\n',
         );
         assert.include(misspelt.problems[0]?.message ?? "", "does not take `retries`");
         const late = yield* definitions.save(
           "late.ts",
-          'aide.workflow("late", { version: 1, payload: aide.Tick, triggers: [aide.daily("9am")] }, () => Effect.void);\n',
+          'platy.workflow("late", { version: 1, payload: platy.Tick, triggers: [platy.daily("9am")] }, () => Effect.void);\n',
         );
         assert.include(late.problems[0]?.message ?? "", "24-hour time");
         const weekday = yield* definitions.save(
           "weekday.ts",
-          'aide.workflow("weekday", { version: 1, payload: aide.Tick, triggers: [aide.daily("09:00", 1)] }, () => Effect.void);\n',
+          'platy.workflow("weekday", { version: 1, payload: platy.Tick, triggers: [platy.daily("09:00", 1)] }, () => Effect.void);\n',
         );
         assert.include(weekday.problems[0]?.message ?? "", "options must be an object");
         const banana = yield* definitions.save(
           "banana.ts",
-          'aide.workflow("banana", { version: 1, payload: aide.Tick, triggers: [aide.every("banana")] }, () => Effect.void);\n',
+          'platy.workflow("banana", { version: 1, payload: platy.Tick, triggers: [platy.every("banana")] }, () => Effect.void);\n',
         );
         assert.include(banana.problems[0]?.message ?? "", 'Write one such as "5 minutes"');
         const minute = yield* definitions.save(
           "minute.ts",
-          'aide.workflow("minute", { version: 1, payload: Schema.Struct({}), resumeAfter: [{ minute: 5 }] }, () => Effect.void);\n',
+          'platy.workflow("minute", { version: 1, payload: Schema.Struct({}), resumeAfter: [{ minute: 5 }] }, () => Effect.void);\n',
         );
         assert.include(minute.problems[0]?.message ?? "", "does not take `minute`");
         const twoHooks = yield* definitions.save(
           "hooks.ts",
-          'aide.workflow("hooks", { version: 1, payload: aide.WebhookRequest, triggers: [aide.webhook("in"), aide.webhook("in")] }, () => Effect.void);\n',
+          'platy.workflow("hooks", { version: 1, payload: platy.WebhookRequest, triggers: [platy.webhook("in"), platy.webhook("in")] }, () => Effect.void);\n',
         );
         assert.include(twoHooks.problems[0]?.message ?? "", 'two hooks named "in"');
         assert.include((yield* definitions.remove("hold.ts")).problems[0]?.message ?? "", "hold@1");
@@ -236,7 +236,7 @@ it.effect(
         );
         // Only that file is held back: another file's change still runs, and the held one says why.
         const other =
-          'aide.workflow("other", { version: 1, payload: Schema.Struct({}) }, () => Effect.void);\n';
+          'platy.workflow("other", { version: 1, payload: Schema.Struct({}) }, () => Effect.void);\n';
         // A file the folder's naming leaves out says so, instead of never running without a word.
         yield* fileSystem.writeFileString(at("my flow.ts"), other);
         assert.deepStrictEqual(yield* definitions.save("other.ts", other), {
@@ -286,7 +286,7 @@ it.effect(
 
         // Someone breaks a file outside the app: its last good version keeps running, and the
         // other files go on changing.
-        yield* writeOutside("greet.ts", "aide.workflow(");
+        yield* writeOutside("greet.ts", "platy.workflow(");
         yield* waitForProblem(workflows, true);
         const read = yield* definitions.read;
         assert.deepStrictEqual(
@@ -401,7 +401,7 @@ it.effect("a definition without a payload is reported and keeps the other files'
     const { fileSystem, at, runtime } = yield* setup();
     yield* fileSystem.writeFileString(
       at("nopayload.ts"),
-      'aide.workflow("nopayload", { version: 1 }, () => Effect.succeed("hi"));\n',
+      'platy.workflow("nopayload", { version: 1 }, () => Effect.succeed("hi"));\n',
     );
     yield* Effect.gen(function* () {
       const workflows = yield* Workflows.Workflows;
@@ -432,7 +432,7 @@ it.live("a file loads again with the current version of the helpers it imports",
     yield* fileSystem.writeFileString(at("_helpers.ts"), 'export const x = "old";\n');
     yield* fileSystem.writeFileString(
       at("demo.ts"),
-      'import { x } from "./_helpers.ts";\naide.workflow("demo", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () => Effect.succeed(x));\n',
+      'import { x } from "./_helpers.ts";\nplaty.workflow("demo", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () => Effect.succeed(x));\n',
     );
     const twice = `
       import * as NodeFS from "node:fs";
@@ -513,7 +513,7 @@ it.live("a load that cannot find a helper counts it among the files it imports",
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
     yield* fileSystem.writeFileString(
       at("demo.ts"),
-      'import { value } from "./helpers/value.ts";\naide.workflow("demo", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () => Effect.succeed(value));\n',
+      'import { value } from "./helpers/value.ts";\nplaty.workflow("demo", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () => Effect.succeed(value));\n',
     );
     const twice = `
       import * as NodeFS from "node:fs";
@@ -567,13 +567,13 @@ it.live("a load that cannot find a helper counts it among the files it imports",
 );
 
 const other = (triggers: string) =>
-  `aide.workflow("other", { version: 1, payload: aide.Tick, triggers: [${triggers}] }, () => Effect.void);\n`;
-const monthly = `aide.workflow("monthly", { version: 1, payload: aide.Tick, triggers: [aide.every("30 days")] }, () =>
+  `platy.workflow("other", { version: 1, payload: platy.Tick, triggers: [${triggers}] }, () => Effect.void);\n`;
+const monthly = `platy.workflow("monthly", { version: 1, payload: platy.Tick, triggers: [platy.every("30 days")] }, () =>
   Effect.void,
 );
 `;
 it.effect.each([
-  ["does not load", "aide.workflow(("],
+  ["does not load", "platy.workflow(("],
   ["defines what another file does", hold + monthly],
 ] as const)("a schedule keeps its next time while its file %s at start", ([, unusable]) =>
   Effect.gen(function* () {
@@ -604,7 +604,7 @@ it.effect.each([
         Effect.raceFirst(Effect.forever(TestClock.adjust("1 second"))),
       );
     yield* fileSystem.writeFileString(at("monthly.ts"), monthly);
-    yield* fileSystem.writeFileString(at("other.ts"), other('aide.every("60 days")'));
+    yield* fileSystem.writeFileString(at("other.ts"), other('platy.every("60 days")'));
     const first = yield* boot(
       Effect.andThen(
         Effect.flatMap(Workflows.Workflows, (workflows) => workflows.sweep),
@@ -771,8 +771,8 @@ it.effect(
       });
       yield* fileSystem.writeFileString(
         at("helper.ts"),
-        `aide.workflow("helper", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () =>
-  Effect.map(aide.agent("work", { brief: "Do it.", project: "p" }), (done) => done.value),
+        `platy.workflow("helper", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () =>
+  Effect.map(platy.agent("work", { brief: "Do it.", project: "p" }), (done) => done.value),
 );
 `,
       );
@@ -860,8 +860,8 @@ it.effect("cancellation stops linked launches and corrections acknowledged late"
       });
       yield* fileSystem.writeFileString(
         at("helper.ts"),
-        `aide.workflow("helper", { version: 1, payload: Schema.Struct({}) }, () =>
-  Effect.asVoid(aide.agent("work", { brief: "Do it.", project: "p", environment: "env-b", returns: Schema.Struct({ head: Schema.String }) })),
+        `platy.workflow("helper", { version: 1, payload: Schema.Struct({}) }, () =>
+  Effect.asVoid(platy.agent("work", { brief: "Do it.", project: "p", environment: "env-b", returns: Schema.Struct({ head: Schema.String }) })),
 );
 `,
       );
@@ -893,9 +893,9 @@ it.effect(
       // Its top level counts the times it was loaded.
       yield* fileSystem.writeFileString(
         at("counted.ts"),
-        "globalThis.aideGatedLoads = (globalThis.aideGatedLoads ?? 0) + 1;\nexport default [];\n",
+        "globalThis.platyGatedLoads = (globalThis.platyGatedLoads ?? 0) + 1;\nexport default [];\n",
       );
-      const loads = () => (globalThis as { aideGatedLoads?: number }).aideGatedLoads ?? 0;
+      const loads = () => (globalThis as { platyGatedLoads?: number }).platyGatedLoads ?? 0;
       yield* Effect.gen(function* () {
         const { turn, context } = yield* WorkflowRuntime.gate(made, directory);
         const workflows = Context.get(context, Workflows.Workflows);
@@ -929,8 +929,8 @@ it.effect("an answer reaches its run after the client that sent it disconnects",
     const { fileSystem, at, directory, made } = yield* setup();
     yield* fileSystem.writeFileString(
       at("asks.ts"),
-      `aide.workflow("asks", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () =>
-  Effect.map(aide.ask("sure", { title: "Sure?", choices: ["Yes", "No"] }), (said) =>
+      `platy.workflow("asks", { version: 1, payload: Schema.Struct({}), returns: Schema.String }, () =>
+  Effect.map(platy.ask("sure", { title: "Sure?", choices: ["Yes", "No"] }), (said) =>
     Option.isSome(said) ? said.value.choice : "nobody"),
 );
 `,

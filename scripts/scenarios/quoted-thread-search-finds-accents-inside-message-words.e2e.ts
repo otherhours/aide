@@ -1,20 +1,20 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Quoted search finds messages with a decomposed accent inside a word",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    await aide.open("/");
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    await platy.open("/");
     await screen.getByRole("button", "New thread in demo", { exact: true }).first().waitFor();
     for (const [title, message] of [
       ["First notes", "résumé draft"],
       ["Second notes", "re\u0301sume\u0301 draft"],
     ] as const) {
-      const thread = await aide.thread({ project, title, messages: ["Start"] });
-      await aide.open(thread);
+      const thread = await platy.thread({ project, title, messages: ["Start"] });
+      await platy.open(thread);
       await screen.getByText("first fixture turn complete").waitFor();
       const composer = screen.getByRole("textbox");
       await composer.fill(message);

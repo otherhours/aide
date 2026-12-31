@@ -105,7 +105,7 @@ export const removeLocalStorageItem = (key: string) => {
   }
 };
 
-const LOCAL_STORAGE_CHANGE_EVENT = "aide:local_storage_change";
+const LOCAL_STORAGE_CHANGE_EVENT = "platy:local_storage_change";
 
 interface LocalStorageChangeDetail {
   key: string;

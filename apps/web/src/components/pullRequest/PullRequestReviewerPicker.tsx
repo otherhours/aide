@@ -1,18 +1,18 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef, PullRequestReviewerCandidate } from "@aide/contracts/pullRequest";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestRef, PullRequestReviewerCandidate } from "@platy/contracts/pullRequest";
 import {
   hostReviewerQuery,
   reviewerCandidateView,
   type ReviewerTruncation,
-} from "@aide/client-runtime/pull-request-reviewers";
+} from "@platy/client-runtime/pull-request-reviewers";
 import {
   emptySelection,
   isSelected,
   changeBatches,
   selectionChanges,
   toggleSelection,
-} from "@aide/client-runtime/pull-request-selection";
+} from "@platy/client-runtime/pull-request-selection";
 import { CheckIcon, UserPlusIcon } from "lucide-react";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
@@ -22,7 +22,7 @@ import { type MessageResolver } from "~/i18n/messages";
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
 import { useDebouncedValue } from "~/state/queries";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
 
 import { toastManager } from "../ui/toast";
 import { PullRequestCandidatePicker } from "./PullRequestCandidatePicker";

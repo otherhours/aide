@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { DeviceScreenSize } from "@aide/client-runtime/device/stream";
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { PreviewStreamViewport } from "@aide/client-runtime/preview/server-browser-stream";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import { FILL_PREVIEW_VIEWPORT } from "@aide/contracts/preview";
+import type { DeviceScreenSize } from "@platy/client-runtime/device/stream";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import type { PreviewStreamViewport } from "@platy/client-runtime/preview/server-browser-stream";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import { FILL_PREVIEW_VIEWPORT } from "@platy/contracts/preview";
 import * as Atom from "effect/reactivity/Atom";
 import { create } from "zustand";
 

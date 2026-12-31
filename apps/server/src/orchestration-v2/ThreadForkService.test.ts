@@ -9,14 +9,14 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

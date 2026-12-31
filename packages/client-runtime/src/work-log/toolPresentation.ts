@@ -1,11 +1,11 @@
-import { viewedImagePreviewPath } from "@aide/shared/mediaPreview";
-import { COMPUTER_USE_TOOL_SOURCE, dynamicToolSurface } from "@aide/shared/toolActivity";
+import { viewedImagePreviewPath } from "@platy/shared/mediaPreview";
+import { COMPUTER_USE_TOOL_SOURCE, dynamicToolSurface } from "@platy/shared/toolActivity";
 import type {
   ToolActivityIcon,
   ToolActivityNativeAppReference,
   ToolActivitySource,
   ToolActivitySurface,
-} from "@aide/contracts/providerRuntime";
+} from "@platy/contracts/providerRuntime";
 
 export interface ExtractedToolActivityPresentation {
   readonly viewedImagePath?: string;

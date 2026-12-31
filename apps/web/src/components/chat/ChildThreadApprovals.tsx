@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ChildThreadApproval } from "@aide/client-runtime/state/thread-requests";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ChildThreadApproval } from "@platy/client-runtime/state/thread-requests";
 import {
   fullAccessOverrideExplanation,
   PUSH_HOOKS_APPROVAL_QUESTION,
-} from "@aide/client-runtime/state/thread-requests";
+} from "@platy/client-runtime/state/thread-requests";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 import { useEnvironmentScope } from "../../state/session";

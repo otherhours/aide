@@ -1,7 +1,7 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadHandoffProjectChoice } from "@aide/contracts/rpc";
-import { projectsWithRepository } from "@aide/shared/repositoryProjects";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ThreadHandoffProjectChoice } from "@platy/contracts/rpc";
+import { projectsWithRepository } from "@platy/shared/repositoryProjects";
 import { useGT } from "gt-react";
 import { useState } from "react";
 

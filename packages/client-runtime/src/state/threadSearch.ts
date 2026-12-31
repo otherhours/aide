@@ -1,14 +1,14 @@
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
 import {
   isListedThreadLineage,
   type OrchestrationV2SearchThreadsInput,
   type OrchestrationV2SearchThreadsResult,
   type OrchestrationV2ThreadFamily,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   OrchestrationSearchThreadsInput,
   type OrchestrationThreadSearchMatch,
-} from "@aide/contracts/threadSearch";
+} from "@platy/contracts/threadSearch";
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -21,9 +21,9 @@ import {
   messageSearchTokens,
   THREAD_OPEN_DEDUPE_MS,
   type ThreadSearchSubject,
-} from "@aide/shared/paletteSearch";
-import { foldLatinDiacritics } from "@aide/shared/path";
-import { threadSearchPullRequests } from "@aide/shared/threadPullRequests";
+} from "@platy/shared/paletteSearch";
+import { foldLatinDiacritics } from "@platy/shared/path";
+import { threadSearchPullRequests } from "@platy/shared/threadPullRequests";
 
 import { threadKey } from "./entities.ts";
 import type { EnvironmentThreadShell } from "./models.ts";
@@ -128,7 +128,7 @@ export const threadSearchRecency = appThreadOpens.recency;
 
 /** The client's open ledger, for clients that read client-runtime without atoms. */
 export class ThreadOpens extends Context.Service<ThreadOpens, ThreadOpenLedger>()(
-  "@aide/client-runtime/state/threadSearch/ThreadOpens",
+  "@platy/client-runtime/state/threadSearch/ThreadOpens",
 ) {
   static readonly layer = Layer.sync(ThreadOpens, makeThreadOpenLedger);
 }

@@ -3,12 +3,12 @@ import {
   OrchestrationV2ThreadShell,
   ORCHESTRATION_V2_WS_METHODS,
   withCompactShellStreamItemWire,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   RpcScopeAuthorization,
   WsOrchestrationV2SubscribeShellRpc,
   WsRpcGroup,
-} from "@aide/contracts/rpc";
+} from "@platy/contracts/rpc";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as RpcSchema from "effect/rpc/RpcSchema";

@@ -1,11 +1,11 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadStreamItem,
-} from "@aide/contracts/orchestrationV2";
-import type { PeerLinkClientPairingResult } from "@aide/contracts/peerLink";
+} from "@platy/contracts/orchestrationV2";
+import type { PeerLinkClientPairingResult } from "@platy/contracts/peerLink";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

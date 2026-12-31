@@ -1,5 +1,5 @@
-import { resolveAccessEnvironmentId } from "@aide/client-runtime/environment-access";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { resolveAccessEnvironmentId } from "@platy/client-runtime/environment-access";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 
 import { useEnvironments, usePrimaryEnvironmentId } from "../../state/environments";
 import { settingsScopeEnvironmentLabel } from "./settingsScopeAxis";

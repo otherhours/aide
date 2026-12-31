@@ -6,16 +6,16 @@ import {
   ProviderSessionId,
   ProviderThreadId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2ProviderSession,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ProviderSetupError, type ProviderAuthState } from "@aide/contracts/providerSetup";
-import type { ServerProvider } from "@aide/contracts/server";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { WindowsShellEnvironment } from "@aide/shared/shell";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthState } from "@platy/contracts/providerSetup";
+import type { ServerProvider } from "@platy/contracts/server";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { WindowsShellEnvironment } from "@platy/shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -27,8 +27,8 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ProviderSessionManager from "../orchestration-v2/ProviderSessionManager.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import { AcpProviderCapabilities } from "@aide/provider-acp/server/adapter";
-import type { ProviderInstance } from "@aide/provider-core/server/driver";
+import { AcpProviderCapabilities } from "@platy/provider-acp/server/adapter";
+import type { ProviderInstance } from "@platy/provider-core/server/driver";
 import * as ProviderAuthService from "./ProviderAuthService.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import { makeProviderSession, makeThread } from "../../testkit/PersistenceFixtures.ts";

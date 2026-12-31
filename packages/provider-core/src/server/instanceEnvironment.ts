@@ -1,13 +1,13 @@
-import type { ProviderInstanceEnvironment } from "@aide/contracts/providerInstance";
-import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { vendorCliInstallDirectories } from "@aide/shared/vendorCliInstall";
+import type { ProviderInstanceEnvironment } from "@platy/contracts/providerInstance";
+import { stripAppImageRuntimeEnv } from "@platy/shared/appImageRuntimeEnv";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { vendorCliInstallDirectories } from "@platy/shared/vendorCliInstall";
 import * as Effect from "effect/Effect";
 
 import { expandHomeVariable } from "./pathExpansion.ts";
 
 /**
- * Appends the vendor CLI install folders after PATH's own entries, so a CLI aide just installed
+ * Appends the vendor CLI install folders after PATH's own entries, so a CLI platy just installed
  * resolves by name without a restart and never shadows the user's copy. A PATH-less env stays so.
  * Only for envs that run those CLIs. `installEnv` locates the folders when `env` is an overlay.
  */

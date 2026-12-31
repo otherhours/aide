@@ -1,4 +1,4 @@
-import { EnvironmentAuthorizationError } from "@aide/contracts/auth";
+import { EnvironmentAuthorizationError } from "@platy/contracts/auth";
 import {
   EnvironmentId,
   EventId,
@@ -8,7 +8,7 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2GetThreadProjectionError,
@@ -18,8 +18,8 @@ import {
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
@@ -39,7 +39,7 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as TestClock from "effect/testing/TestClock";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { pendingBackgroundTurnItems } from "@aide/shared/orchestrationV2PendingBackgroundWork";
+import { pendingBackgroundTurnItems } from "@platy/shared/orchestrationV2PendingBackgroundWork";
 
 import type { WsRpcProtocolClient } from "../rpc/protocol.ts";
 import {

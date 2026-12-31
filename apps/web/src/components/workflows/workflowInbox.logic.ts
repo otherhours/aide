@@ -6,16 +6,16 @@ import {
   workflowReferencePullRequest,
   workflowReferenceThreadId,
   type WorkflowQuestionView,
-} from "@aide/client-runtime/workflows";
+} from "@platy/client-runtime/workflows";
 import {
   workflowQuestionKey,
   type WorkflowQuestion,
   type WorkflowRun,
   type WorkflowRunSubject,
   type WorkflowRunsSnapshot,
-} from "@aide/contracts/workflow";
-import { foldSearchText } from "@aide/shared/path";
-import { parseUrl } from "@aide/shared/url";
+} from "@platy/contracts/workflow";
+import { foldSearchText } from "@platy/shared/path";
+import { parseUrl } from "@platy/shared/url";
 
 /** A question open on a run: what a row is decided by. */
 export interface WorkflowInboxAsk {

@@ -4,20 +4,20 @@ import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
 } from "../sourceControl/threadPullRequests.ts";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import { threadIssueKeyOf } from "@aide/contracts/issue";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import { threadIssueKeyOf } from "@platy/contracts/issue";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   PullRequestLinkedThreadsResult,
   PullRequestOperationError,
-} from "@aide/contracts/pullRequest";
-import type { ThreadPullRequestKey } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/pullRequest";
+import type { ThreadPullRequestKey } from "@platy/contracts/threadPullRequest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 

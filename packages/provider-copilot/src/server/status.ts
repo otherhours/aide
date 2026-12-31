@@ -1,13 +1,13 @@
-import type { ServerProvider, ServerProviderSkill } from "@aide/contracts/server";
-import { causeErrorTag } from "@aide/shared/observability";
+import type { ServerProvider, ServerProviderSkill } from "@platy/contracts/server";
+import { causeErrorTag } from "@platy/shared/observability";
 import {
   brokenVersionDetail,
   type ProviderCompatibilityLookup,
-} from "@aide/provider-core/server/compatibility";
+} from "@platy/provider-core/server/compatibility";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   type ProviderMaintenanceCapabilities,
-} from "@aide/provider-core/server/maintenanceResolver";
+} from "@platy/provider-core/server/maintenanceResolver";
 import {
   buildServerProvider,
   COMPACT_SLASH_COMMAND,
@@ -15,7 +15,7 @@ import {
   type ProviderProbeResult,
   providerProbeEnvironment,
   resolveProviderProbeTimeoutMs,
-} from "@aide/provider-core/server/snapshotProbe";
+} from "@platy/provider-core/server/snapshotProbe";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -124,7 +124,7 @@ export const makePendingCopilotProvider = Effect.fn("makePendingCopilotProvider"
     auth: { status: "unknown" },
     message: settings.enabled
       ? "Checking GitHub Copilot CLI availability..."
-      : "GitHub Copilot is disabled in aide settings.",
+      : "GitHub Copilot is disabled in platy settings.",
   });
 });
 

@@ -19,9 +19,9 @@ import * as Layer from "effect/Layer";
 
 import * as Electron from "electron";
 
-import * as NetService from "@aide/shared/Net";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { WindowsPathRegistry, makeWindowsPathReader } from "@aide/shared/shell";
+import * as NetService from "@platy/shared/Net";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { WindowsPathRegistry, makeWindowsPathReader } from "@platy/shared/shell";
 
 import * as DesktopIpc from "./ipc/DesktopIpc.ts";
 import * as ElectronApp from "./electron/ElectronApp.ts";

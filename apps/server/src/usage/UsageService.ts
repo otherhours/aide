@@ -4,12 +4,12 @@ import {
   defaultInstanceIdForDriver,
   ProviderInstanceId,
   type ProviderInstanceConfig,
-} from "@aide/contracts/providerInstance";
+} from "@platy/contracts/providerInstance";
 import {
   providerInstanceConfigEnabledFlag,
   resolveProviderInstanceEnabled,
   type ServerSettings as ServerSettingsValue,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import {
   type UsageAccessRequest,
   type UsageProviderKind,
@@ -19,9 +19,9 @@ import {
   USAGE_CONTRACT_VERSION,
   UsageSummary,
   UsageReadError,
-} from "@aide/contracts/usage";
-import { readOnly } from "@aide/shared/nodeSqliteClient";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/contracts/usage";
+import { readOnly } from "@platy/shared/nodeSqliteClient";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -41,19 +41,19 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { ATOMIC_WRITE_TEMP_PREFIX, writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import { formatMalformedUsageWarning } from "@aide/shared/usageFormat";
+import { ATOMIC_WRITE_TEMP_PREFIX, writeFileStringAtomically } from "@platy/shared/atomicWrite";
+import { formatMalformedUsageWarning } from "@platy/shared/usageFormat";
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { BUILT_IN_USAGE_DRIVERS, type BuiltInUsageReadersEnv } from "../provider/builtInDrivers.ts";
-import type { ProviderDriver } from "@aide/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@aide/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import type { ProviderDriver } from "@platy/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@platy/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
 import type {
   ProviderUsageInstance,
   TranscriptUsageFormat,
   UsageRecord,
-} from "@aide/provider-core/server/usage";
+} from "@platy/provider-core/server/usage";
 import { grokUsageFormat } from "./grokTranscriptUsage.ts";
 import {
   canonicalModelFilter,
@@ -71,7 +71,7 @@ import {
   type RateTable,
   sameRateTable,
 } from "./usagePricing.ts";
-import { piLaunchSessionDir } from "@aide/provider-pi/server/usage";
+import { piLaunchSessionDir } from "@platy/provider-pi/server/usage";
 import {
   DESKTOP_HOST_SCOPE_ENV,
   hashCacheDiscriminator,
@@ -353,7 +353,7 @@ export class UsageService extends Context.Service<
     readonly refreshRates: Effect.Effect<UsagePricing>;
     readonly readRates: Effect.Effect<RateTable | null>;
   }
->()("aide/usage/UsageService") {}
+>()("platy/usage/UsageService") {}
 
 export const make = Effect.gen(function* () {
   const serviceScope = yield* Effect.scope;
@@ -366,9 +366,9 @@ export const make = Effect.gen(function* () {
   const hostEnvironment = yield* HostProcess.Environment;
   const hostPlatform = yield* HostProcess.Platform;
 
-  // Without them usage still adds up, only not how much of it aide ran. An imported session ran
-  // elsewhere until aide resumes it, and then a run attempt names it.
-  const readAideSessions = sql<{ readonly sessionId: string; readonly driver: string | null }>`
+  // Without them usage still adds up, only not how much of it platy ran. An imported session ran
+  // elsewhere until platy resumes it, and then a run attempt names it.
+  const readPlatySessions = sql<{ readonly sessionId: string; readonly driver: string | null }>`
     SELECT json_extract(payload_json, '$.nativeThreadRef.nativeId') AS "sessionId", driver
     FROM orchestration_v2_projection_provider_threads
     WHERE json_extract(payload_json, '$.nativeThreadRef.nativeId') IS NOT NULL
@@ -390,23 +390,23 @@ export const make = Effect.gen(function* () {
   `.pipe(
     readOnly,
     Effect.map((rows) => {
-      const aideSessions = new Set<string>();
-      const aideProviderSessions = new Map<UsageProviderKind, Set<string>>();
+      const platySessions = new Set<string>();
+      const platyProviderSessions = new Map<UsageProviderKind, Set<string>>();
       for (const { sessionId, driver } of rows) {
-        aideSessions.add(sessionId);
+        platySessions.add(sessionId);
         const reader = driver === null ? undefined : readersByDriver.get(driver);
         const recordedId = reader?.sessionIdOf?.(sessionId);
         if (reader === undefined || recordedId === undefined) continue;
-        const ids = aideProviderSessions.get(reader.provider);
-        if (ids === undefined) aideProviderSessions.set(reader.provider, new Set([recordedId]));
+        const ids = platyProviderSessions.get(reader.provider);
+        if (ids === undefined) platyProviderSessions.set(reader.provider, new Set([recordedId]));
         else ids.add(recordedId);
       }
-      return { aideSessions, aideProviderSessions };
+      return { platySessions, platyProviderSessions };
     }),
     Effect.catchCause((cause) =>
-      Effect.logWarning("Could not read which sessions aide ran", cause).pipe(Effect.as({})),
+      Effect.logWarning("Could not read which sessions platy ran", cause).pipe(Effect.as({})),
     ),
-    Effect.withSpan("UsageService.readAideSessions"),
+    Effect.withSpan("UsageService.readPlatySessions"),
   );
   const hostScope = hostEnvironment[DESKTOP_HOST_SCOPE_ENV]?.trim();
   // A mount or a directory's on-disk name does not change under a running server.
@@ -587,7 +587,7 @@ export const make = Effect.gen(function* () {
       Effect.provideService(Path.Path, path),
     );
   const hostIdPath = path.join(config.baseDir, "usage-host-id");
-  const explicitHostId = hostEnvironment["AIDE_HOST_ID"]?.trim();
+  const explicitHostId = hostEnvironment["PLATY_HOST_ID"]?.trim();
   const hostId =
     explicitHostId ||
     (yield* fileSystem.readFileString(hostIdPath).pipe(
@@ -2290,7 +2290,7 @@ export const make = Effect.gen(function* () {
     const rateModelResolver = (provider: UsageProviderKind, model: string) =>
       providerRateModels.get(provider)?.(model);
 
-    const aideSessionOptions = yield* readAideSessions;
+    const platySessionOptions = yield* readPlatySessions;
     const aggregator = new UsageAggregator({
       timeZone: input.timeZone,
       sinceDay: input.sinceDay,
@@ -2302,7 +2302,7 @@ export const make = Effect.gen(function* () {
       modelAliases,
       rateModel: rateModelResolver,
       ...(input.modelFilter === undefined ? {} : { modelFilter: input.modelFilter }),
-      ...aideSessionOptions,
+      ...platySessionOptions,
     });
 
     let resolvedAny = false;

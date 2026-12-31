@@ -2,10 +2,10 @@ import {
   AVAILABLE_CONNECTION_STATE,
   EnvironmentRegistry,
   type SupervisorConnectionState,
-} from "@aide/client-runtime/connection";
-import type { ClientActivityReportInput } from "@aide/contracts/background";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/client-runtime/connection";
+import type { ClientActivityReportInput } from "@platy/contracts/background";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import { afterEach, beforeEach, describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -20,10 +20,10 @@ import { vi } from "vite-plus/test";
 
 const reports = vi.hoisted((): Array<ClientActivityReportInput> => []);
 
-vi.mock("@aide/client-runtime/rpc", async (importOriginal) => {
+vi.mock("@platy/client-runtime/rpc", async (importOriginal) => {
   const { void: sent } = await import("effect/Effect");
   return {
-    ...(await importOriginal<typeof import("@aide/client-runtime/rpc")>()),
+    ...(await importOriginal<typeof import("@platy/client-runtime/rpc")>()),
     request: (_method: string, input: ClientActivityReportInput) => {
       reports.push(input);
       return sent;

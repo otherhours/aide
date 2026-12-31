@@ -6,12 +6,12 @@ import {
   AuthGrantScope,
   mcpClientScopes,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
-import type { DpopFailureReason } from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/auth";
+import type { DpopFailureReason } from "@platy/contracts/baseSchemas";
 import {
   EnvironmentHttpForbiddenError,
   EnvironmentScopeRequiredError,
-} from "@aide/contracts/environmentConnectHttp";
+} from "@platy/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentConnectApprovalPendingError,
@@ -27,9 +27,9 @@ import {
   type EnvironmentInternalErrorReason,
   type EnvironmentRequestInvalidReason,
   type EnvironmentResourceNotFoundReason,
-} from "@aide/contracts/environmentHttp";
-import { parseOAuthScope } from "@aide/shared/oauthScope";
-import { causeErrorTag } from "@aide/shared/observability";
+} from "@platy/contracts/environmentHttp";
+import { parseOAuthScope } from "@platy/shared/oauthScope";
+import { causeErrorTag } from "@platy/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

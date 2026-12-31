@@ -1,10 +1,10 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { useGT } from "gt-react";
 import { Volume2Icon } from "lucide-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ReadAloudSettings } from "@aide/contracts/readAloud";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ReadAloudSettings } from "@platy/contracts/readAloud";
 import { useClientSettings } from "../../hooks/useSettings";
-import { readAloudButtonAction } from "@aide/client-runtime/read-aloud";
+import { readAloudButtonAction } from "@platy/client-runtime/read-aloud";
 import { readAloudController, warmReadAloud } from "../../speech/readAloud";
 import { Button } from "../ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
@@ -46,7 +46,7 @@ function EnabledReadAloudButton({
     const state = readAloudController.getSnapshot();
     return state.id === id ? state.error : undefined;
   });
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- Loading the environment's local model while replies are on screen hides its startup from the first click.
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- Loading the environment's local model while replies are on screen hides its startup from the first click.
   useEffect(() => warmReadAloud(settings), [settings]);
   const gt = useGT();
   const reading = action !== "read";

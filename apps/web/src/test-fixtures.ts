@@ -1,4 +1,4 @@
-import { presentThreadShell } from "@aide/client-runtime/state/shell";
+import { presentThreadShell } from "@platy/client-runtime/state/shell";
 import {
   EnvironmentId,
   MessageId,
@@ -7,13 +7,13 @@ import {
   TurnItemId,
   ProjectId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2TurnItem,
   OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 
 import type { ChatMessage, Thread } from "./types";

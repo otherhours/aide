@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { type MessageResolver } from "../i18n/messages";
-import { promptLinkRepositoryOf } from "@aide/client-runtime/prompt-links";
-import { threadPullRequestLinkMode } from "@aide/client-runtime/thread-pull-request-compatibility";
-import { visibleThreadPullRequests } from "@aide/shared/threadPullRequests";
+import { promptLinkRepositoryOf } from "@platy/client-runtime/prompt-links";
+import { threadPullRequestLinkMode } from "@platy/client-runtime/thread-pull-request-compatibility";
+import { visibleThreadPullRequests } from "@platy/shared/threadPullRequests";
 
-import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@platy/client-runtime/environment";
 import {
   canCreateProjectInEnvironment,
   getCloneDestinationBrowsePath,
@@ -28,37 +28,37 @@ import {
   sortAddProjectProviderSources,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@aide/client-runtime/operations/projects";
+} from "@platy/client-runtime/operations/projects";
 import {
   sourceControlClients,
   sourceControlProviderName,
-} from "@aide/client-runtime/source-control-clients";
-import { connectionStatusText } from "@aide/client-runtime/connection";
+} from "@platy/client-runtime/source-control-clients";
+import { connectionStatusText } from "@platy/client-runtime/connection";
 import {
   canPreloadBrowsePath,
   createBrowseNavigationCoordinator,
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
   getFilesystemBrowseTabCompletion,
-} from "@aide/client-runtime/state/filesystem";
+} from "@platy/client-runtime/state/filesystem";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   AuthFilesystemReadScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { FilesystemBrowseResult } from "@aide/contracts/filesystem";
-import { type DesktopWslState, PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aide/contracts/ipc";
-import type { Project } from "@aide/contracts/project";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
+} from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
+import type { FilesystemBrowseResult } from "@platy/contracts/filesystem";
+import { type DesktopWslState, PRIMARY_LOCAL_ENVIRONMENT_ID } from "@platy/contracts/ipc";
+import type { Project } from "@platy/contracts/project";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
 import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   AppWindowIcon,
@@ -138,7 +138,7 @@ import { useAtomQueryRunner } from "../state/use-atom-query-runner";
 import { useScratchProject } from "../hooks/useScratchProject";
 import { useWorkflowEnvironmentIds } from "./workflows/useWorkflowEnvironmentIds";
 import { useStartTriage } from "../hooks/useStartTriage";
-import { pickTriageEnvironment } from "@aide/client-runtime/state/triage-target";
+import { pickTriageEnvironment } from "@platy/client-runtime/state/triage-target";
 import { useNewProject } from "../hooks/useNewProject";
 import { useSetEnvironmentPinned } from "../hooks/useEnvironmentPin";
 import { useOrderWhileOpen } from "../hooks/useOrderWhileOpen";
@@ -159,8 +159,8 @@ import {
   useThreadHasSubagents,
   waitForProject,
 } from "../state/entities";
-import { visibleLinkedThreads } from "@aide/client-runtime/state/threads";
-import { filterSearchableThreads } from "@aide/client-runtime/state/thread-search";
+import { visibleLinkedThreads } from "@platy/client-runtime/state/threads";
+import { filterSearchableThreads } from "@platy/client-runtime/state/thread-search";
 import {
   resolveThreadActionProjectRef,
   startNewThreadFromContext,
@@ -179,8 +179,8 @@ import {
   hasUnrepresentableProjectPathWhitespace,
   isUnsupportedWindowsProjectPath,
   resolveProjectPathForDispatch,
-} from "@aide/client-runtime/state/projects";
-import { resolvePastedPath } from "@aide/shared/path";
+} from "@platy/client-runtime/state/projects";
+import { resolvePastedPath } from "@platy/shared/path";
 import {
   getCommandPaletteReturnFocus,
   useCommandPalettePopupMount,
@@ -192,8 +192,8 @@ import {
   selectActiveRightPanel,
   useRightPanelStore,
 } from "../rightPanelStore";
-import { getLatestThreadForProject, sortThreads } from "@aide/client-runtime/state/thread-sort";
-import { effectiveSnoozed } from "@aide/client-runtime/state/thread-settled";
+import { getLatestThreadForProject, sortThreads } from "@platy/client-runtime/state/thread-sort";
+import { effectiveSnoozed } from "@platy/client-runtime/state/thread-settled";
 import {
   cn,
   getLocalFileManagerName,
@@ -295,15 +295,15 @@ import { Button } from "./ui/button";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { suggestAppAccessForRemote } from "./sourceControlAppAccessToast";
 import { useComposerHandleContext } from "../composerHandleContext";
-import { pickableProjectGroups } from "@aide/client-runtime/state/project-grouping";
-import { projectHasReadyProvider } from "@aide/client-runtime/state/new-thread-project";
+import { pickableProjectGroups } from "@platy/client-runtime/state/project-grouping";
+import { projectHasReadyProvider } from "@platy/client-runtime/state/new-thread-project";
 import { buildSidebarProjectPickerEntries } from "../sidebarProjectGrouping";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { readPullRequestListPreferences } from "~/components/pullRequest/pullRequestListPreferences";
 import { readIssueListPreferences } from "~/components/issue/issueListPreferences";
 import { IssueGlyph } from "~/components/issue/issuePresentation";
 import { useThreadRouteTarget } from "../hooks/useThreadRouteTarget";
-import { threadRecentUse } from "@aide/shared/paletteSearch";
+import { threadRecentUse } from "@platy/shared/paletteSearch";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 
 const EMPTY_BROWSE_ENTRIES: FilesystemBrowseResult["entries"] = [];
@@ -1007,7 +1007,7 @@ function OpenCommandPaletteDialog(props: {
     });
   };
 
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- invalidates the browse navigation coordinator and in-flight clone lookups when the palette session unmounts
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- invalidates the browse navigation coordinator and in-flight clone lookups when the palette session unmounts
   useEffect(
     () => () => {
       browseNavigation.invalidate();
@@ -1595,7 +1595,7 @@ function OpenCommandPaletteDialog(props: {
       value: "action:triage",
       searchTerms: ["triage", "bug", "issue", "report", "broken", "debug", "help", "support"],
       title: gt`Triage an issue`,
-      description: gt`An agent investigates a aide problem and helps file an issue`,
+      description: gt`An agent investigates a platy problem and helps file an issue`,
       icon: <BugIcon className={ITEM_ICON_CLASS} />,
       run: () => startTriage(triageEnvironmentId),
     });
@@ -2024,7 +2024,7 @@ function OpenCommandPaletteDialog(props: {
       "openclaw",
       "hermes",
     ],
-    title: gt`Use aide in another app (MCP)`,
+    title: gt`Use platy in another app (MCP)`,
     icon: <PlugIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
       openUseInAnotherApp(
@@ -2130,7 +2130,7 @@ function OpenCommandPaletteDialog(props: {
         "grouping",
         "checkout",
         "remove",
-        "aide.json",
+        "platy.json",
       ],
       title: gt`Project settings`,
       description: contextualProjectGroup.displayName,

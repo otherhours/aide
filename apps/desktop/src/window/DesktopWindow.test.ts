@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { DesktopSnapShotId } from "@aide/contracts/ipc";
+import { DesktopSnapShotId } from "@platy/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
@@ -17,7 +17,7 @@ vi.mock("electron", async (importOriginal) => ({
   ...(await importOriginal<typeof import("electron")>()),
   session: {
     fromPartition: vi.fn(() => ({
-      getUserAgent: vi.fn(() => "Mozilla/5.0 Electron/41.5.0 aide/1.2.3"),
+      getUserAgent: vi.fn(() => "Mozilla/5.0 Electron/41.5.0 platy/1.2.3"),
       setPermissionRequestHandler: vi.fn(),
       setUserAgent: vi.fn(),
     })),
@@ -93,7 +93,7 @@ function makeFakeBrowserWindow() {
     copyImageAt: vi.fn(),
     focus: vi.fn(),
     isDestroyed: vi.fn(() => false),
-    getURL: vi.fn(() => "aide-dev://app/"),
+    getURL: vi.fn(() => "platy-dev://app/"),
     getZoomLevel: vi.fn(() => zoomLevel),
     getZoomFactor: vi.fn(() => 1.2 ** zoomLevel),
     setZoomLevel: vi.fn((level: number) => {
@@ -232,7 +232,7 @@ const layerDesktopEnvironmentFor = (platform: NodeJS.Platform) =>
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          AIDE_PORT: "3773",
+          PLATY_PORT: "3773",
           VITE_DEV_SERVER_URL: "http://127.0.0.1:5733",
         }),
       ),
@@ -393,8 +393,8 @@ function layerTest(input: {
           getBrowserSession: () => Effect.succeed({} as Electron.Session),
           setMainWindow: input.setPreviewMainWindow ?? (() => Effect.void),
           prepareWebview: () => Effect.void,
-          isBrowserPartition: (partition) => partition.startsWith("persist:aide-preview-"),
-          getBrowserPartition: () => Effect.succeed("persist:aide-preview-test"),
+          isBrowserPartition: (partition) => partition.startsWith("persist:platy-preview-"),
+          getBrowserPartition: () => Effect.succeed("persist:platy-preview-test"),
           reapplyZoom: () =>
             Effect.sync(() => {
               input.previewZoomReapplies?.push(input.window.webContents.getZoomLevel());
@@ -428,7 +428,7 @@ describe("DesktopWindow", () => {
   });
 
   it("rejects renderer navigations whose origin only serializes as null", () => {
-    for (const applicationUrl of ["aide://app/", "aide-dev://app/"]) {
+    for (const applicationUrl of ["platy://app/", "platy-dev://app/"]) {
       assert.isTrue(
         DesktopWindow.isSameOriginRendererNavigation({
           applicationUrl,
@@ -438,21 +438,21 @@ describe("DesktopWindow", () => {
       );
     }
     for (const navigationUrl of [
-      "aide://other/",
-      "aide://app.example/",
-      "aide://app:8080/",
-      "aide://user@other/",
-      "aide:app",
-      "aide-dev://app/",
+      "platy://other/",
+      "platy://app.example/",
+      "platy://app:8080/",
+      "platy://user@other/",
+      "platy:app",
+      "platy-dev://app/",
       "file:///etc/passwd",
       "data:text/html,<p>hi</p>",
       "javascript:alert(1)",
       "about:blank",
-      "blob:aide://app/0b5e2c4a",
+      "blob:platy://app/0b5e2c4a",
     ]) {
       assert.isFalse(
         DesktopWindow.isSameOriginRendererNavigation({
-          applicationUrl: "aide://app/",
+          applicationUrl: "platy://app/",
           navigationUrl,
         }),
         navigationUrl,
@@ -673,11 +673,11 @@ describe("DesktopWindow", () => {
         // A reload keeps its page and gets the message; a new window opens at Settings.
         yield* openSettingsWhileLoading;
         assert.equal(fakeWindow.send.mock.calls.length, 2);
-        assert.equal(fakeWindow.loadURL.mock.lastCall?.[0], "aide-dev://app/");
+        assert.equal(fakeWindow.loadURL.mock.lastCall?.[0], "platy-dev://app/");
         yield* Ref.set(mainWindow, Option.none());
         yield* openSettingsWhileLoading;
         assert.equal(fakeWindow.send.mock.calls.length, 2);
-        assert.equal(fakeWindow.loadURL.mock.lastCall?.[0], "aide-dev://app/#/settings");
+        assert.equal(fakeWindow.loadURL.mock.lastCall?.[0], "platy-dev://app/#/settings");
       }).pipe(Effect.provide(layer));
     }),
   );
@@ -1007,7 +1007,7 @@ describe("DesktopWindow", () => {
           }
           const webPreferences: Electron.WebPreferences = { preload: "/repo/elsewhere/other.cjs" };
           willAttachWebview({ preventDefault: () => {} }, webPreferences, {
-            partition: "persist:aide-preview-test",
+            partition: "persist:platy-preview-test",
           });
 
           assert.deepEqual(webPreferences.additionalArguments, expected);
@@ -1043,9 +1043,9 @@ describe("DesktopWindow", () => {
           return yield* Effect.die("will-navigate listener was not registered");
         }
         for (const [url, expectedPrevented] of [
-          ["aide-dev://app/threads?id=1#latest", false],
-          ["aide-dev://other/", true],
-          ["aide://app/", true],
+          ["platy-dev://app/threads?id=1#latest", false],
+          ["platy-dev://other/", true],
+          ["platy://app/", true],
         ] as const) {
           const preventDefault = vi.fn();
           willNavigate({ preventDefault }, url);
@@ -1111,10 +1111,10 @@ describe("DesktopWindow", () => {
         // A thread pop-out needs a ticket for its exact name, and a ticket buys one window.
         const popout = {
           url: "about:blank",
-          frameName: "aide-thread-popout:1",
+          frameName: "platy-thread-popout:1",
         } as Electron.HandlerDetails;
         assert.deepEqual(openHandler(popout), { action: "deny" });
-        yield* desktopWindow.allowThreadPopout("aide-thread-popout:1");
+        yield* desktopWindow.allowThreadPopout("platy-thread-popout:1");
         assert.deepEqual(openHandler({ ...popout, frameName: "other" }), { action: "deny" });
         const admitted = openHandler(popout);
         assert.strictEqual(admitted.action, "allow");
@@ -1161,7 +1161,7 @@ describe("DesktopWindow", () => {
         createCount,
         mainWindow,
         onReveal: () => {
-          foreground = "aide";
+          foreground = "platy";
           operations.push("reveal");
         },
       });
@@ -1174,7 +1174,7 @@ describe("DesktopWindow", () => {
         operations.length = 0;
         foreground = "Discord";
         yield* desktopWindow.dispatchSnapShotEvent({ type: "started", id: captureOne });
-        assert.equal(foreground, "aide");
+        assert.equal(foreground, "platy");
         foreground = "Explorer";
         yield* desktopWindow.dispatchSnapShotEvent({ type: "ready", id: captureOne });
         yield* desktopWindow.dispatchSnapShotEvent({ type: "failed", id: captureTwo });
@@ -1240,7 +1240,7 @@ describe("DesktopWindow", () => {
         if (!didCreateWindow) {
           return yield* Effect.die("did-create-window listener was not registered");
         }
-        didCreateWindow(popout.window, { frameName: "aide-thread-popout:1" });
+        didCreateWindow(popout.window, { frameName: "platy-thread-popout:1" });
 
         const popoutBeforeInput = popout.webContentsListeners.get("before-input-event");
         if (!popoutBeforeInput) {
@@ -1307,7 +1307,7 @@ describe("DesktopWindow", () => {
           popout.setBounds.mockImplementation((next: typeof bounds) => {
             bounds = next;
           });
-          didCreateWindow(popout.window, { frameName: `aide-thread-popout:${index}` });
+          didCreateWindow(popout.window, { frameName: `platy-thread-popout:${index}` });
           return popout;
         };
         const position = (popout: ReturnType<typeof open>) => {
@@ -1417,7 +1417,7 @@ describe("DesktopWindow", () => {
           if (!didCreateWindow) {
             return yield* Effect.die("did-create-window listener was not registered");
           }
-          didCreateWindow(popout.window, { frameName: "aide-thread-popout:1" });
+          didCreateWindow(popout.window, { frameName: "platy-thread-popout:1" });
 
           const afterRestoreEvent = Effect.callback<void>((resume) => {
             setImmediate(() => resume(Effect.void));

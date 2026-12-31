@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import { groupIconFallbacks } from "@aide/client-runtime/state/project-grouping";
-import { projectSearchPathTerm } from "@aide/shared/paletteSearch";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@platy/contracts/environment";
+import { groupIconFallbacks } from "@platy/client-runtime/state/project-grouping";
+import { projectSearchPathTerm } from "@platy/shared/paletteSearch";
 import { mSource, T, useGT } from "gt-react";
 import { MessageSquareDashedIcon } from "lucide-react";
 import { Fragment } from "react";

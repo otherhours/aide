@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   UsageProviderKind,
   type UsageModelFilter,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@aide/contracts/usage";
+} from "@platy/contracts/usage";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import type * as Atom from "effect/reactivity/Atom";

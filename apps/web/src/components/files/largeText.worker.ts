@@ -1,11 +1,11 @@
-import { filePreviewResponseSize } from "@aide/client-runtime/file-preview";
-import { createCsvPreviewDetector, parseDelimitedPreview } from "@aide/shared/delimitedPreview";
+import { filePreviewResponseSize } from "@platy/client-runtime/file-preview";
+import { createCsvPreviewDetector, parseDelimitedPreview } from "@platy/shared/delimitedPreview";
 import {
   createLegacyTextEncodingDetector,
   FILE_TEXT_SAMPLE_BYTES,
   filePreviewEncoding,
   type LegacyTextEncoding,
-} from "@aide/shared/filePreview";
+} from "@platy/shared/filePreview";
 import {
   LARGE_TEXT_MAX_BYTES,
   LARGE_TEXT_MAX_ROWS,

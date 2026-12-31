@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.otherhours.platy</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>platy</name>
+  <summary>Desktop GUI for coding agents</summary>
+  <developer id="io.github.otherhours">
+    <name>otherhours</name>
+  </developer>
+  <description>
+    <p>
+      platy is an unofficial, MIT-licensed desktop app for coding agents based on
+      the T3 Code source code. It is not affiliated with, endorsed by, or
+      maintained by T3 Tools, Inc.
+    </p>
+  </description>
+  <launchable type="desktop-id">platy.desktop</launchable>
+  <icon type="stock">platy</icon>
+  <provides>
+    <binary>platy</binary>
+  </provides>
+  <categories>
+    <category>Development</category>
+  </categories>
+  <url type="homepage">https://github.com/otherhours/platy</url>
+  <url type="bugtracker">https://github.com/otherhours/platy/issues</url>
+  <url type="vcs-browser">https://github.com/otherhours/platy</url>
+</component>

@@ -1,6 +1,6 @@
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
-import type { AssetResource } from "@aide/contracts/assets";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
+import type { AssetResource } from "@platy/contracts/assets";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import { expect, it, vi } from "vite-plus/test";
 
 import { render } from "../../../test/render";

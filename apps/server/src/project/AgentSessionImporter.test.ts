@@ -1,19 +1,19 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import type { AgentSessionSource } from "@aide/contracts/agentSessions";
-import type { ApplicationStoredEvent } from "@aide/contracts/applicationEvent";
-import { EventId, ProjectId, MessageId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { AgentSessionSource } from "@platy/contracts/agentSessions";
+import type { ApplicationStoredEvent } from "@platy/contracts/applicationEvent";
+import { EventId, ProjectId, MessageId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
   OrchestrationV2ProviderThread,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerSettingsError } from "@aide/contracts/settings";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as AcpRegistryRuntimeCoordinator from "@aide/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerSettingsError } from "@platy/contracts/settings";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as AcpRegistryRuntimeCoordinator from "@platy/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -51,7 +51,7 @@ import * as ProjectEnrichmentService from "./ProjectEnrichmentService.ts";
 import * as ProjectFaviconResolver from "./ProjectFaviconResolver.ts";
 import * as ProjectService from "./ProjectService.ts";
 import * as RepositoryIdentityResolver from "./RepositoryIdentityResolver.ts";
-import * as AideProjectFileLoader from "./AideProjectFileLoader.ts";
+import * as PlatyProjectFileLoader from "./PlatyProjectFileLoader.ts";
 
 const projectId = ProjectId.make("agent-session-import-project");
 const timestamp = "2026-09-01T10:00:00.000Z";
@@ -252,7 +252,7 @@ const makeImporter = Effect.fn(function* (
   const layerNode = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer);
   const layerWorkspacePaths = WorkspacePaths.layer.pipe(Layer.provide(NodeServices.layer));
   const layerConfig = ServerConfig.layerTest("/workspace/project", {
-    prefix: "aide-agent-importer-",
+    prefix: "platy-agent-importer-",
   }).pipe(Layer.provide(layerNode));
   const layerProjectStore = ProjectStore.layer.pipe(Layer.provide(layerDatabase));
   const layerSeedProject = Layer.effectDiscard(
@@ -336,7 +336,7 @@ const makeImporter = Effect.fn(function* (
                 Layer.provide(
                   Layer.mergeAll(
                     layerWorkspacePaths,
-                    AideProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
+                    PlatyProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
                     NodeServices.layer,
                   ),
                 ),
@@ -739,7 +739,7 @@ it.effect("re-import leaves an import thread that has runs at its stored message
   Effect.gen(function* () {
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const sink = yield* EventSink.EventSinkV2;
-    const first = candidate(CODEX_MODEL_SELECTION, "continued-in-aide");
+    const first = candidate(CODEX_MODEL_SELECTION, "continued-in-platy");
     const threadId = importId(first);
     yield* (yield* makeImporter([first])).run;
     const { thread } = yield* projections.getThreadRecords(threadId, []);
@@ -774,7 +774,7 @@ it.effect("re-import leaves an import thread that has runs at its stored message
     continued.source.size = 200;
     continued.source.mtimeMs = 3;
     continued.thread.messages.push(
-      { role: "user", text: "Continue outside aide", createdAt: timestamp },
+      { role: "user", text: "Continue outside platy", createdAt: timestamp },
       { role: "assistant", text: "Native continuation", createdAt: timestamp },
     );
 

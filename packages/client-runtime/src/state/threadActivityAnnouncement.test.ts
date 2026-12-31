@@ -1,5 +1,5 @@
-import { RunId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2Run } from "@aide/contracts/orchestrationV2";
+import { RunId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2Run } from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

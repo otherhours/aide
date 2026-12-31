@@ -10,13 +10,13 @@ import {
   DesktopAppActivationResponse,
   type DesktopAppActivationPlatform,
   type DesktopAppActivationRequest,
-} from "@aide/contracts/desktopAppActivation";
+} from "@platy/contracts/desktopAppActivation";
 import {
   MACOS_SOCKET_RECLAIM_INTERVAL_MS,
   resolveDesktopAppControlAddress,
   type DesktopAppControlAddress,
-} from "@aide/shared/desktopAppControl";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/shared/desktopAppControl";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -41,7 +41,7 @@ export class DesktopAppSshUnsupportedError extends Schema.TaggedError<DesktopApp
   {},
 ) {
   override get message(): string {
-    return "`aide app` only controls a desktop app on the same machine. It cannot run over SSH.";
+    return "`platy app` only controls a desktop app on the same machine. It cannot run over SSH.";
   }
 
   override get [CliError.userMessage]() {
@@ -54,7 +54,7 @@ export class DesktopAppPlatformUnsupportedError extends Schema.TaggedError<Deskt
   { platform: Schema.String },
 ) {
   override get message(): string {
-    return `\`aide app\` is not supported on ${this.platform}.`;
+    return `\`platy app\` is not supported on ${this.platform}.`;
   }
 
   override get [CliError.userMessage]() {
@@ -72,7 +72,7 @@ export class DesktopAppUnreachableError extends Schema.TaggedError<DesktopAppUnr
   },
 ) {
   override get message(): string {
-    return "Could not reach the aide desktop app. Start or update the desktop app on this machine, then run `aide app` again. A running aide server is not enough.";
+    return "Could not reach the platy desktop app. Start or update the desktop app on this machine, then run `platy app` again. A running platy server is not enough.";
   }
 }
 
@@ -86,7 +86,7 @@ export class DesktopAppRequestFailedError extends Schema.TaggedError<DesktopAppR
   },
 ) {
   override get message(): string {
-    return `aide could not open ${this.workspaceRoot} (${this.code}).`;
+    return `platy could not open ${this.workspaceRoot} (${this.code}).`;
   }
 }
 
@@ -219,7 +219,7 @@ async function sendDesktopAppActivationRequest(
 }
 
 const appEnvironment = Config.all({
-  aideHome: Config.String("AIDE_HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  platyHome: Config.String("PLATY_HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
   sshConnection: Config.String("SSH_CONNECTION").pipe(Config.option),
   sshTty: Config.String("SSH_TTY").pipe(Config.option),
 });
@@ -238,9 +238,9 @@ const runAppCommand = Effect.fn("cli.app")(function* (flags: {
   }
 
   const path = yield* Path.Path;
-  const configuredBaseDir = Option.getOrUndefined(flags.baseDir) ?? environment.aideHome;
+  const configuredBaseDir = Option.getOrUndefined(flags.baseDir) ?? environment.platyHome;
   const baseDir = yield* resolveBaseDir(configuredBaseDir);
-  const allowDevFallback = Option.isNone(flags.baseDir) && !environment.aideHome?.trim();
+  const allowDevFallback = Option.isNone(flags.baseDir) && !environment.platyHome?.trim();
   const rawWorkspaceRoot =
     Option.getOrUndefined(flags.workspaceRoot) ?? (yield* HostProcess.WorkingDirectory);
   const workspaceRoot = path.resolve(yield* expandHomePath(rawWorkspaceRoot));
@@ -299,7 +299,7 @@ const runAppCommand = Effect.fn("cli.app")(function* (flags: {
     });
   }
 
-  yield* Console.log(`Opened ${workspaceRoot} in aide.`);
+  yield* Console.log(`Opened ${workspaceRoot} in platy.`);
 });
 
 export const appCommand = Command.make("app", {
@@ -309,6 +309,6 @@ export const appCommand = Command.make("app", {
     Argument.optional,
   ),
 }).pipe(
-  Command.withDescription("Open a project in the running aide desktop app."),
+  Command.withDescription("Open a project in the running platy desktop app."),
   Command.withHandler(runAppCommand),
 );

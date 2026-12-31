@@ -3,9 +3,9 @@ import {
   AuthRelayConfigureScope,
   AuthRelayReadScope,
   AuthRelayWriteScope,
-} from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@platy/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

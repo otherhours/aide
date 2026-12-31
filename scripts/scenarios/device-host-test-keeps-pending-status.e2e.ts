@@ -2,8 +2,8 @@
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { environmentId, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { environmentId, rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 declare global {
   interface Window {
@@ -14,13 +14,13 @@ declare global {
 test(
   "A second SSH connection check keeps the pending status visible",
   WEB,
-  async ({ aide, app, browser, screen }) => {
+  async ({ platy, app, browser, screen }) => {
     const origin = app.baseUrl ?? "";
     const environment = await runPromise(environmentId(origin));
-    await aide.project("demo");
+    await platy.project("demo");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, origin);
+        const client = yield* rpcClient(PLATY_HOME, origin);
         yield* client["server.updateSettings"]({
           patch: {
             enableDeviceSupport: true,
@@ -60,7 +60,7 @@ test(
       };
     });
 
-    await aide.open(`/settings/devices?machine=${encodeURIComponent(environment)}#device-sources`);
+    await platy.open(`/settings/devices?machine=${encodeURIComponent(environment)}#device-sources`);
     const more = browser.locator("#device-sources").getByRole("button", "More", { exact: true });
     const testConnection = screen.getByRole("menuitem", "Test connection", { exact: true });
     const pending = screen.getByText("Testing connection", { exact: true });

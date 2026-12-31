@@ -1,6 +1,6 @@
-import { scopeThreadRef, scopedThreadKey } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import { runAtomCommand } from "@aide/client-runtime/state/runtime";
+import { scopeThreadRef, scopedThreadKey } from "@platy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
+import { runAtomCommand } from "@platy/client-runtime/state/runtime";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { environmentThreadShells, threadEnvironment } from "../state/threads";

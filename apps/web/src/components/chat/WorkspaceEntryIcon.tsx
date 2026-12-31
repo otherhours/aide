@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { formatAttachmentSize } from "@aide/client-runtime/state/attachments";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { formatAttachmentSize } from "@platy/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { useMessages } from "gt-react";
 

@@ -1,5 +1,5 @@
 {
-  "name": "@aide/web",
+  "name": "@platy/web",
   "version": "0.1.18",
   "private": true,
   "type": "module",
@@ -13,13 +13,13 @@
     "i18n:translate": "gt translate"
   },
   "dependencies": {
-    "@aide/client-runtime": "workspace:*",
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/secret-provider-definitions": "workspace:*",
-    "@aide/secret-provider-onepassword": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/terminal-ghostty": "workspace:*",
+    "@platy/client-runtime": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/secret-provider-definitions": "workspace:*",
+    "@platy/secret-provider-onepassword": "workspace:*",
+    "@platy/shared": "workspace:*",
+    "@platy/terminal-ghostty": "workspace:*",
     "@base-ui/react": "1.9.0",
     "@betteroffice/docx": "0.8.0",
     "@betteroffice/fonts": "0.6.1",

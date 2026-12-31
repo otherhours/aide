@@ -85,8 +85,8 @@ function shouldPreserveOriginHeader(policy: MainWindowRequestHeaderPolicy, url: 
 }
 
 /**
- * Strips Electron's synthetic `Origin` (`aide://app`) and `Sec-Fetch-*` headers on outbound
- * main-window requests so origin-checking reverse proxies treat Desktop like native aide clients.
+ * Strips Electron's synthetic `Origin` (`platy://app`) and `Sec-Fetch-*` headers on outbound
+ * main-window requests so origin-checking reverse proxies treat Desktop like native platy clients.
  */
 export function stripDesktopOriginHeaders(
   policy: MainWindowRequestHeaderPolicy,

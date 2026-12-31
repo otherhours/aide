@@ -1,4 +1,4 @@
-import { canonicalJsonDigest } from "@aide/contracts/canonicalDigest";
+import { canonicalJsonDigest } from "@platy/contracts/canonicalDigest";
 import {
   type KeybindingRule,
   type KeybindingShortcut,
@@ -9,7 +9,7 @@ import {
   MAX_WHEN_EXPRESSION_DEPTH,
   MODEL_PICKER_JUMP_KEYBINDING_COMMANDS,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@aide/contracts/keybindings";
+} from "@platy/contracts/keybindings";
 
 export {
   createKeybindingShortcutMatcher,

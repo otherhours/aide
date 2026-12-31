@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@aide/contracts/orchestrationV2";
+import type { ProviderReplayTranscript } from "@platy/contracts/orchestrationV2";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {
@@ -28,9 +28,9 @@ export function assertKiroCompactionOutput(
     outbound.filter((frame) => field(frame, "method") === "_kiro/session/compact"),
     1,
   );
-  // Compaction drops aide's instructions from Kiro's context, so the next prompt carries them again.
+  // Compaction drops platy's instructions from Kiro's context, so the next prompt carries them again.
   assert.deepEqual(
-    prompts.map((frame) => promptText(frame).includes("<aide_code_instructions>")),
+    prompts.map((frame) => promptText(frame).includes("<platy_code_instructions>")),
     [true, true],
   );
 

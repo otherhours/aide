@@ -33,12 +33,12 @@ import type {
   ProjectSearchContentsInput,
   ProjectSearchContentsResult,
   ProjectSearchEntriesResult,
-} from "@aide/contracts/project";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import { splitFilePathPosition } from "@aide/shared/fileLinks";
-import { PROJECT_FAVICON_EXTENSIONS, isProjectFaviconPath } from "@aide/shared/projectFavicon";
-import { scoreSubsequenceMatch } from "@aide/shared/searchRanking";
+} from "@platy/contracts/project";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { splitsSurrogatePair } from "@platy/shared/assistantCitations";
+import { splitFilePathPosition } from "@platy/shared/fileLinks";
+import { PROJECT_FAVICON_EXTENSIONS, isProjectFaviconPath } from "@platy/shared/projectFavicon";
+import { scoreSubsequenceMatch } from "@platy/shared/searchRanking";
 
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import {
@@ -53,7 +53,7 @@ const requireForFff = NodeModule.createRequire(import.meta.url);
 const { FileFinder } = requireForFff("@ff-labs/fff-node") as typeof import("@ff-labs/fff-node");
 
 export const FileFinderCreate = Context.Reference<(typeof FileFinder)["create"]>(
-  "aide/workspace/WorkspaceSearchIndex/FileFinderCreate",
+  "platy/workspace/WorkspaceSearchIndex/FileFinderCreate",
   {
     defaultValue: () => (options) => FileFinder.create(options),
   },
@@ -180,7 +180,7 @@ export class WorkspaceSearchIndex extends Context.Service<
     >;
     readonly refresh: (mode?: "passive") => Effect.Effect<void, WorkspaceSearchIndexRefreshFailed>;
   }
->()("aide/workspace/WorkspaceSearchIndex") {}
+>()("platy/workspace/WorkspaceSearchIndex") {}
 
 // Only the host separator becomes `/`: on POSIX `\` is a file name character.
 function toPosixPath(input: string, hostIsWindows: boolean): string {
@@ -3107,7 +3107,7 @@ export const layer = (key: string) => {
 };
 
 export class WorkspaceSearchIndexMap extends LayerMap.Service<WorkspaceSearchIndexMap>()(
-  "aide/workspace/WorkspaceSearchIndexMap",
+  "platy/workspace/WorkspaceSearchIndexMap",
   {
     lookup: layer,
     idleTimeToLive: WORKSPACE_INDEX_IDLE_TTL,

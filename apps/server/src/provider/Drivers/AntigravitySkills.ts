@@ -1,5 +1,5 @@
-import type { ServerProviderSkill } from "@aide/contracts/server";
-import { compareEntryNames, resolveEntryType } from "@aide/shared/directoryEntries";
+import type { ServerProviderSkill } from "@platy/contracts/server";
+import { compareEntryNames, resolveEntryType } from "@platy/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

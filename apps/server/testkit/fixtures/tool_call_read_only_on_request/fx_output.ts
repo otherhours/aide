@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@aide/contracts/orchestrationV2";
+import type { ProviderReplayTranscript } from "@platy/contracts/orchestrationV2";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {
@@ -53,5 +53,5 @@ export function assertToolCallReadOnlyOnRequestFxOutput(
     };
     return frame.method === "session/request_permission" ? [frame.params?.toolCall?.kind] : [];
   });
-  assert.deepEqual(permissionKinds, ["edit"], "fx must ask aide before its own write");
+  assert.deepEqual(permissionKinds, ["edit"], "fx must ask platy before its own write");
 }

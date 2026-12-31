@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { DesktopSshEnvironmentTarget } from "@platy/contracts/ipc";
 import { expect } from "@effect/vitest";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

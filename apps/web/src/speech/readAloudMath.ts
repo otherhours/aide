@@ -1,5 +1,5 @@
-import { markdownMathRanges } from "@aide/shared/markdownMath";
-import { speakTex, type SpeakMath } from "@aide/shared/read-aloud";
+import { markdownMathRanges } from "@platy/shared/markdownMath";
+import { speakTex, type SpeakMath } from "@platy/shared/read-aloud";
 import { getClientSettings } from "../hooks/useSettings";
 import { getLocale } from "gt-react";
 

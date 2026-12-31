@@ -1,5 +1,5 @@
-import type { AuthAccessSnapshot, AuthAccessStreamSnapshotEvent } from "@aide/contracts/auth";
-import { AuthSessionId } from "@aide/contracts/baseSchemas";
+import type { AuthAccessSnapshot, AuthAccessStreamSnapshotEvent } from "@platy/contracts/auth";
+import { AuthSessionId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Queue from "effect/Queue";

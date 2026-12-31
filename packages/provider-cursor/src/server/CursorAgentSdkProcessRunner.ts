@@ -1,7 +1,7 @@
 import type { AgentMessage, InteractionUpdate, RunResult, SteerAckOutcome } from "@cursor/sdk";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { trackAgentProcess, AgentScope } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import { trackAgentProcess, AgentScope } from "@platy/shared/AgentScope";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";

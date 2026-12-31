@@ -1,11 +1,11 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { VcsListRefsResult } from "@aide/contracts/git";
-import type { DesktopSshEnvironmentTarget } from "@aide/contracts/ipc";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { VcsListRefsResult } from "@platy/contracts/git";
+import type { DesktopSshEnvironmentTarget } from "@platy/contracts/ipc";
 import type {
   OrchestrationV2ShellSnapshot,
   OrchestrationV2ThreadDetailSnapshot,
-} from "@aide/contracts/orchestrationV2";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@platy/contracts/orchestrationV2";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

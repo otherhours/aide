@@ -1,4 +1,4 @@
-import type { RelayEnvironmentStatusResponse } from "@aide/contracts/relay";
+import type { RelayEnvironmentStatusResponse } from "@platy/contracts/relay";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

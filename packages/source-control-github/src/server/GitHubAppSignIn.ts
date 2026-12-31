@@ -1,12 +1,12 @@
-import type { ServerSettings } from "@aide/contracts/settings";
+import type { ServerSettings } from "@platy/contracts/settings";
 import {
   SourceControlProviderKind,
   SourceControlSignInError,
   type SourceControlSignInFailure,
   type SourceControlSignInPrompt,
-} from "@aide/contracts/sourceControl";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@aide/source-control-core/shared/definition";
+} from "@platy/contracts/sourceControl";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@platy/source-control-core/shared/definition";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -22,7 +22,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as FeatureFlags from "@aide/shared/FeatureFlags";
+import * as FeatureFlags from "@platy/shared/FeatureFlags";
 
 import * as GitHubClient from "../shared/definition.ts";
 
@@ -90,7 +90,7 @@ export class GitHubAppSignIn extends Context.Service<
     readonly wait: (host: string) => Effect.Effect<void, SourceControlSignInError>;
     readonly cancel: (host: string) => Effect.Effect<void>;
   }
->()("@aide/source-control-github/server/GitHubAppSignIn") {}
+>()("@platy/source-control-github/server/GitHubAppSignIn") {}
 
 interface PendingSignIn {
   readonly deferred: Deferred.Deferred<void, SourceControlSignInError>;
@@ -160,7 +160,7 @@ export const make = Effect.gen(function* () {
     httpClient
       .execute(
         HttpClientRequest.post(`https://${host}${path}`).pipe(
-          HttpClientRequest.setHeaders({ accept: "application/json", "user-agent": "aide" }),
+          HttpClientRequest.setHeaders({ accept: "application/json", "user-agent": "platy" }),
           HttpClientRequest.bodyUrlParams(body),
         ),
       )

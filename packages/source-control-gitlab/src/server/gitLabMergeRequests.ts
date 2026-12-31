@@ -1,12 +1,12 @@
-import { trimOptionalString } from "@aide/source-control-core/server/pullRequestUtils";
+import { trimOptionalString } from "@platy/source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Exit from "effect/Exit";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
-import { decodeJsonResult } from "@aide/shared/schemaJson";
+import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
+import { decodeJsonResult } from "@platy/shared/schemaJson";
 
 export interface NormalizedGitLabMergeRequestRecord {
   readonly number: number;

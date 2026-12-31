@@ -1,33 +1,33 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-import { type EnvironmentPullRequestEntry } from "@aide/client-runtime/pull-request-list-merge";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
+import { type EnvironmentPullRequestEntry } from "@platy/client-runtime/pull-request-list-merge";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
+} from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@platy/contracts/environment";
 import type {
   PullRequestAction,
   PullRequestDetail,
   PullRequestMergeMethod,
   PullRequestRef,
   PullRequestSummary,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import { useMessages, msg, select, plural, part } from "gt-react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@aide/client-runtime/source-control-clients";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@platy/client-runtime/source-control-clients";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
 import { useClientSettings, useEnvironmentSettings } from "~/hooks/useSettings";
 import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@platy/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "~/sidebarProjectGrouping";
 import { useProjects } from "~/state/entities";
 import { usePrimaryEnvironmentId } from "~/state/environments";

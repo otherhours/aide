@@ -1,7 +1,7 @@
 import { expect, it } from "@effect/vitest";
-import { EventId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { ScheduledTaskUpsertInput } from "@aide/contracts/scheduledTask";
+import { EventId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { ScheduledTaskUpsertInput } from "@platy/contracts/scheduledTask";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

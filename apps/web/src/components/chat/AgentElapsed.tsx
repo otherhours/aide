@@ -1,11 +1,11 @@
-import { toServerClock } from "@aide/client-runtime/clock";
+import { toServerClock } from "@platy/client-runtime/clock";
 import {
   workflowMemberCachedLabel,
   type RuntimeSubagent,
-} from "@aide/client-runtime/state/subagentRuntime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isOrchestrationV2WorkActive } from "@aide/contracts/orchestrationV2";
-import { deriveSubagentElapsedMs } from "@aide/shared/orchestrationTiming";
+} from "@platy/client-runtime/state/subagentRuntime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { isOrchestrationV2WorkActive } from "@platy/contracts/orchestrationV2";
+import { deriveSubagentElapsedMs } from "@platy/shared/orchestrationTiming";
 import { msg, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { tickTextContent } from "~/lib/tickTextContent";

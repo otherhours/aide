@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopBridge, DesktopUpdateState } from "@aide/contracts/ipc";
+import type { DesktopBridge, DesktopUpdateState } from "@platy/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
@@ -8,7 +8,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-react";
 
-import { markedTextEnglish, type MarkedText } from "@aide/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@platy/client-runtime/errors";
 
 import { APP_VERSION } from "../branding";
 

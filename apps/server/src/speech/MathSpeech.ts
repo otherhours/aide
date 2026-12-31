@@ -1,6 +1,6 @@
 import * as NodeModule from "node:module";
-import type { SpeechMathRequest } from "@aide/contracts/readAloud";
-import { speakTex } from "@aide/shared/read-aloud";
+import type { SpeechMathRequest } from "@platy/contracts/readAloud";
+import { speakTex } from "@platy/shared/read-aloud";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -24,7 +24,7 @@ export class MathSpeech extends Context.Service<
       language: string,
     ) => Effect.Effect<ReadonlyArray<string | null>>;
   }
->()("aide/speech/MathSpeech") {}
+>()("platy/speech/MathSpeech") {}
 
 let engine: Promise<SpeechRuleEngine> | undefined;
 // Its Node build finds its rules beside itself, and single-executables cannot import disk packages.

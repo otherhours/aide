@@ -1,13 +1,13 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   BUILT_IN_BROWSER_PROFILES,
   DEFAULT_BROWSER_PROFILE_ID,
-} from "@aide/contracts/browserProfile";
+} from "@platy/contracts/browserProfile";
 import {
   DEFAULT_PREVIEW_APPEARANCE,
   DEFAULT_PREVIEW_ZOOM_FACTOR,
   FILL_PREVIEW_VIEWPORT,
-} from "@aide/contracts/preview";
+} from "@platy/contracts/preview";
 import { type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

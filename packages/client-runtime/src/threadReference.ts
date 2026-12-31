@@ -1,8 +1,8 @@
-import type { ComposerContextClipboardFragment } from "@aide/contracts/composerContextClipboard";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
-import { threadContextRecord } from "@aide/shared/composerContextReferences";
-import { hostedThreadLink } from "@aide/shared/threadLinks";
+import type { ComposerContextClipboardFragment } from "@platy/contracts/composerContextClipboard";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
+import { threadContextRecord } from "@platy/shared/composerContextReferences";
+import { hostedThreadLink } from "@platy/shared/threadLinks";
 
 import { resolveThreadCurrentPullRequestLink } from "./threadPullRequests.ts";
 import { mSource, msg } from "gt-i18n";
@@ -14,7 +14,7 @@ export interface ThreadReferenceCopyTarget {
   readonly value: string;
   /** What a toast or palette row shows for the copy. */
   readonly description: string;
-  /** aide's clipboard format, which pastes a thread back into a composer as a chip. */
+  /** platy's clipboard format, which pastes a thread back into a composer as a chip. */
   readonly fragment?: ComposerContextClipboardFragment;
   readonly clipboardTarget: string;
   readonly successTitle: string;

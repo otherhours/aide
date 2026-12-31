@@ -3,18 +3,18 @@ import * as NodeCrypto from "node:crypto";
 export type {
   ProviderMaintenanceCapabilities,
   ProviderMaintenanceCommandAction,
-} from "@aide/provider-core/server/maintenance";
+} from "@platy/provider-core/server/maintenance";
 import type {
   ProviderMaintenanceCapabilities,
   ProviderMaintenanceCommandAction,
-} from "@aide/provider-core/server/maintenance";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderVersionAdvisory } from "@aide/contracts/server";
-import { stripAppImageRuntimeEnv } from "@aide/shared/appImageRuntimeEnv";
-import { compareSemverVersions, satisfiesSemverRange } from "@aide/shared/semver";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { causeErrorTag } from "@aide/shared/observability";
-import { resolveCommandPath, resolveSpawnCommand } from "@aide/shared/shell";
+} from "@platy/provider-core/server/maintenance";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderVersionAdvisory } from "@platy/contracts/server";
+import { stripAppImageRuntimeEnv } from "@platy/shared/appImageRuntimeEnv";
+import { compareSemverVersions, satisfiesSemverRange } from "@platy/shared/semver";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { causeErrorTag } from "@platy/shared/observability";
+import { resolveCommandPath, resolveSpawnCommand } from "@platy/shared/shell";
 import * as Arr from "effect/Array";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
@@ -765,7 +765,7 @@ export const resolveMiseProviderMaintenance = Effect.fn("resolveMiseProviderMain
     // Asked even off mise's usual paths, since `MISE_DATA_DIR` can put installs anywhere.
     const which = nonEmptyString(yield* runProbe(misePath, ["which", miseTool], context.env));
     const resolvedPath = which ? yield* realPath(which) : null;
-    // Through a shim aide runs whatever mise resolves; otherwise the configured binary.
+    // Through a shim platy runs whatever mise resolves; otherwise the configured binary.
     const binaryPath = isShim ? resolvedPath : context.realCommandPath;
     if (!binaryPath) return manual(context.realCommandPath);
     const binary = normalizeCommandPath(binaryPath);
@@ -937,7 +937,7 @@ export const resolvePackageManagedProviderMaintenance = Effect.fn(
   });
   const commandPaths = [context.resolvedCommandPath, context.realCommandPath];
   const packageName = definition.npmPackageName;
-  // WinGet-managed claude update exits 0 without updating; aide does not run winget upgrade.
+  // WinGet-managed claude update exits 0 without updating; platy does not run winget upgrade.
   if (
     definition.provider === "claudeAgent" &&
     context.platform === "win32" &&
@@ -1411,7 +1411,7 @@ const withConfiguredNpmVersionLookup = Effect.fn("withConfiguredNpmVersionLookup
   const services = yield* Effect.context<ProviderMaintenanceResolverServices>();
   const path = yield* Path.Path;
   // `npm view` downloads the whole packument into its cache's tmp directory and a killed npm
-  // leaves it there. A cache only aide writes to can drop that directory without touching another
+  // leaves it there. A cache only platy writes to can drop that directory without touching another
   // npm run's files, and lasting across lookups lets npm revalidate instead of re-downloading.
   const cacheDir = npmCacheDir && path.join(npmCacheDir, encodeURIComponent(packageName));
   const lookup = Effect.gen(function* () {
@@ -1475,7 +1475,7 @@ const maskVersionFolders = (commandPath: string) =>
     .join("/");
 
 /**
- * Names an installation alike across aide servers and the versions it updates through: the real
+ * Names an installation alike across platy servers and the versions it updates through: the real
  * file past links and PATH wrappers, with version folders masked, since an update re-points a
  * link to a new one (`claude/versions/X`, Homebrew's `Cellar/<formula>/X`, Codex `releases/X`).
  * An npm global updates in place, and its prefix can sit in a Node version's folder.
@@ -1573,7 +1573,7 @@ export const makeCachedProviderMaintenanceResolution = Effect.fn(
 
 function manualUpdateMessage(latestVersion: string, installPath: string | undefined): string {
   return installPath
-    ? `Version ${latestVersion} is out. aide runs ${installPath}; update it with the app or tool that installed it.`
+    ? `Version ${latestVersion} is out. platy runs ${installPath}; update it with the app or tool that installed it.`
     : `Version ${latestVersion} is out. Update it with the app or tool that installed it.`;
 }
 
@@ -1776,7 +1776,7 @@ export const enrichProviderSnapshotWithVersionAdvisory = Effect.fn(
     liveVersion === null && options?.fallbackToStale !== false
       ? yield* lastKnownProviderVersion(capabilities)
       : liveVersion;
-  // An install aide has no source to ask about was never checked, which is not a failure.
+  // An install platy has no source to ask about was never checked, which is not a failure.
   const canCheck = Boolean(
     installerLatestVersionKey(capabilities) || npmFallbackPackage(capabilities),
   );

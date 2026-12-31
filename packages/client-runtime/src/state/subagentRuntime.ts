@@ -1,7 +1,7 @@
 import * as Arr from "effect/Array";
 import * as DateTime from "effect/DateTime";
-import type { NodeId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { NodeId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2Subagent,
@@ -9,8 +9,8 @@ import {
   type OrchestrationV2TurnItem,
   isOrchestrationV2WorkActive,
   isProviderNativeSubagentThread,
-} from "@aide/contracts/orchestrationV2";
-import { graphemeCutIndex } from "@aide/shared/String";
+} from "@platy/contracts/orchestrationV2";
+import { graphemeCutIndex } from "@platy/shared/String";
 import { mSource, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
 

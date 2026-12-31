@@ -1,6 +1,6 @@
 import { type M, getMessages, msg } from "gt-react";
 
-import { translatableError } from "@aide/client-runtime/errors";
+import { translatableError } from "@platy/client-runtime/errors";
 import { base64Bytes } from "~/lib/base64";
 
 export type AttachPreviewFile = (readFile: () => Promise<File>) => Promise<void>;

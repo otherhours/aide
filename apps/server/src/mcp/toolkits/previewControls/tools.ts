@@ -1,7 +1,7 @@
-import { NonNegativeInt } from "@aide/contracts/baseSchemas";
-import { clampedPositiveInt, OrchestratorMcpFailure } from "@aide/contracts/orchestratorMcp";
-import { PreviewListResult, PreviewTabId } from "@aide/contracts/preview";
-import { PreviewAutomationError } from "@aide/contracts/previewAutomation";
+import { NonNegativeInt } from "@platy/contracts/baseSchemas";
+import { clampedPositiveInt, OrchestratorMcpFailure } from "@platy/contracts/orchestratorMcp";
+import { PreviewListResult, PreviewTabId } from "@platy/contracts/preview";
+import { PreviewAutomationError } from "@platy/contracts/previewAutomation";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
@@ -21,7 +21,7 @@ const shared = {
     PreviewAutomationBroker.PreviewAutomationBroker,
   ],
 };
-const PreviewListTool = Tool.make("aide_preview_list", {
+const PreviewListTool = Tool.make("platy_preview_list", {
   ...shared,
   description:
     "List this thread's preview tabs. Only `runtime:'server'` entries can be automated here. Others are in the user's local desktop app. Never pass a non-server `tabId` to a `preview_*` tool. Tell the user that tab is on their local desktop and this environment cannot reach it.",
@@ -37,7 +37,7 @@ const PreviewListTool = Tool.make("aide_preview_list", {
   .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false)
   .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenFromOutsideClients);
-const PreviewCloseTool = Tool.make("aide_preview_close", {
+const PreviewCloseTool = Tool.make("platy_preview_close", {
   ...shared,
   description:
     "Close one preview tab this thread owns. Use it on a tab you opened for your own check when you finish.",

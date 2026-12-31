@@ -10,14 +10,14 @@ import {
   invalidateCustomThemes,
   themeColorToHex,
 } from "../../themePalette";
-import { parseVsCodeThemeFile } from "@aide/shared/vscodeThemeImport";
+import { parseVsCodeThemeFile } from "@platy/shared/vscodeThemeImport";
 import { ThemeImportDialog } from "./ThemeImportDialog";
 
 const searchOpenVsxThemes = vi.hoisted(() => vi.fn());
 
 vi.mock("../chat/GlobalVoiceInputIndicator", () => ({ GlobalVoiceInputIndicator: () => null }));
 vi.mock("../../hooks/useEnvironmentTheme", () => ({ useEnvironmentThemeDefinitions: () => [] }));
-vi.mock("@aide/shared/openVsxThemes", () => ({
+vi.mock("@platy/shared/openVsxThemes", () => ({
   searchOpenVsxThemes,
   importOpenVsxThemeExtension: vi.fn(),
 }));

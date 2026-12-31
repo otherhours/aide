@@ -1,21 +1,21 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Dragging a side-panel tab cannot reorder the tabs in another thread",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const first = await aide.thread({ project, title: "First panel thread", messages: ["Start"] });
-    const second = await aide.thread({
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const first = await platy.thread({ project, title: "First panel thread", messages: ["Start"] });
+    const second = await platy.thread({
       project,
       title: "Second panel thread",
       messages: ["Start"],
     });
     await browser.setViewport({ width: 1440, height: 900 });
-    await aide.open(first);
+    await platy.open(first);
     const openTabs = async () => {
       await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
       await screen.getByRole("button", "Files F", { exact: true }).tap();

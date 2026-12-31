@@ -7,15 +7,15 @@ import {
   MessageId,
   ProjectId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   foldSearchQuery,
   isMessageWordMatch,
   PALETTE_MESSAGE_LIMIT,
   rankMessageMatches,
   type ThreadSearchSubject,
-} from "@aide/shared/paletteSearch";
+} from "@platy/shared/paletteSearch";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

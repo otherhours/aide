@@ -1,5 +1,5 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentCapabilities } from "@aide/contracts/environment";
+import { ThreadId } from "@platy/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@platy/contracts/environment";
 import { describe, expect, it } from "@effect/vitest";
 import { planThreadPullRequestMutation } from "./threadPullRequestCompatibility.ts";
 

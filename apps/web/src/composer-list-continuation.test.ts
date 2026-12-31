@@ -5,7 +5,7 @@ import {
   listIndentForTab,
   listOutdentForTab,
   nextOrderedMarkerText,
-} from "@aide/client-runtime/composer-editor/list-continuation";
+} from "@platy/client-runtime/composer-editor/list-continuation";
 
 function applyEdit(value: string, edit: { start: number; end: number; replacement: string }) {
   return value.slice(0, edit.start) + edit.replacement + value.slice(edit.end);

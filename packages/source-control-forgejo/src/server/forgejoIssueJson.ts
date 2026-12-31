@@ -7,8 +7,8 @@
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { IssueComment, IssueEvent, IssueState, IssueTemplate } from "@aide/contracts/issue";
-import type { TrackerIssueSummary } from "@aide/source-control-core/server/IssueTracker";
+import type { IssueComment, IssueEvent, IssueState, IssueTemplate } from "@platy/contracts/issue";
+import type { TrackerIssueSummary } from "@platy/source-control-core/server/IssueTracker";
 
 import {
   ForgejoComment,

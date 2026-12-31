@@ -43,7 +43,7 @@ import {
 } from "@tiptap/pm/state";
 import { ReplaceStep } from "@tiptap/pm/transform";
 
-import { isClosingFence, parseOpeningFence } from "@aide/shared/composerCodeFence";
+import { isClosingFence, parseOpeningFence } from "@platy/shared/composerCodeFence";
 import { splitPromptIntoComposerSegments } from "./mentions.ts";
 import { contentColumn, indentWidth, nextOrderedMarkerText } from "./listContinuation.ts";
 import {
@@ -56,8 +56,8 @@ import {
 import {
   collectComposerContextReferences,
   type ComposerContextReferenceOccurrence,
-} from "@aide/shared/composerContextReferences";
-import { composerMathRanges } from "@aide/shared/composerInlineTokens";
+} from "@platy/shared/composerContextReferences";
+import { composerMathRanges } from "@platy/shared/composerInlineTokens";
 import { markdownMathRanges } from "./markdownMath.ts";
 
 export type SkillMeta = { label: string; description: string | null };

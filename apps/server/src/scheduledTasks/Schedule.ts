@@ -1,7 +1,7 @@
 import {
   scheduledTaskEffectiveIntervalMs,
   type ScheduledTaskSchedule,
-} from "@aide/contracts/scheduledTask";
+} from "@platy/contracts/scheduledTask";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 

@@ -7,7 +7,7 @@
 import {
   defineSourceControlDriver,
   withOwnServices,
-} from "@aide/source-control-core/server/driver";
+} from "@platy/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 
 import { definition } from "../shared/definition.ts";

@@ -1,4 +1,4 @@
-import type { PullRequestAction } from "@aide/contracts/pullRequest";
+import type { PullRequestAction } from "@platy/contracts/pullRequest";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,44 +1,44 @@
-import { backgroundActivityOverrideSettings } from "@aide/client-runtime/provider-advanced";
-import { isProviderUpdateActive } from "@aide/client-runtime/provider-update";
+import { backgroundActivityOverrideSettings } from "@platy/client-runtime/provider-advanced";
+import { isProviderUpdateActive } from "@platy/client-runtime/provider-update";
 import { SettingsGroup } from "./SettingsGroup";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
-import type { AcpRegistryUrlAuthAction } from "@aide/contracts/acpRegistry";
+import type { AcpRegistryUrlAuthAction } from "@platy/contracts/acpRegistry";
 import {
   AuthSettingsWriteScope,
   AuthProvidersManageScope,
   AuthOrchestrationReadScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
+} from "@platy/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { PROVIDER_DISPLAY_NAMES } from "@platy/contracts/model";
 import {
   ProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import { type ServerProvider, resolveEnvironmentMachineKind } from "@aide/contracts/server";
+} from "@platy/contracts/providerInstance";
+import { type ServerProvider, resolveEnvironmentMachineKind } from "@platy/contracts/server";
 import {
   resolveProviderInstanceEnabled,
   type ServerSettings,
   type ServerSettingsPatch,
   type UnifiedSettings,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import {
   type ModelPreferenceWrite,
   outstandingModelWrites,
   settleModelWrite,
-} from "@aide/client-runtime/provider-models";
+} from "@platy/client-runtime/provider-models";
 import {
   finishProviderInstanceSave,
   observeProviderInstance,
   rebaseProviderInstance,
   startProviderInstanceSave,
   trackProviderInstance,
-} from "@aide/client-runtime/provider-instance-saves";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
-import { providerAccountStatus } from "@aide/client-runtime/provider-sign-in";
+} from "@platy/client-runtime/provider-instance-saves";
+import { applyServerSettingsPatch } from "@platy/shared/serverSettings";
+import { providerAccountStatus } from "@platy/client-runtime/provider-sign-in";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage, thrownErrorMessage } from "@aide/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@platy/client-runtime/errors";
 import {
   buildProviderInstanceOverridePatch,
   canManageProviderAccount,
@@ -58,16 +58,16 @@ import {
   resolveProviderInstanceEnablement,
   resolveRemoteOperateAccess,
   settleProviderInstanceSave,
-} from "@aide/client-runtime/provider-instance-settings";
+} from "@platy/client-runtime/provider-instance-settings";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
-} from "@aide/shared/backgroundActivitySettings";
+} from "@platy/shared/backgroundActivitySettings";
 import * as Arr from "effect/Array";
 import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";
@@ -1021,7 +1021,7 @@ function ProviderInstanceEntry({
         effectiveEnabled: projectOverrideEffectiveEnabled,
         disabled: projectOverrideDisabled,
         denial: projectOverrideDenied
-          ? gt`This environment does not support this setting. Update aide on it.`
+          ? gt`This environment does not support this setting. Update platy on it.`
           : undefined,
         onChange: (next: boolean) => actions.writeProjectOverride(instanceId, next),
         onReset: () => actions.writeProjectOverride(instanceId, undefined),

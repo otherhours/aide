@@ -1,9 +1,9 @@
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
 import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@aide/client-runtime/environment";
+} from "@platy/client-runtime/environment";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useComposerDraftStore } from "../../composerDraftStore";

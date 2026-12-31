@@ -1,7 +1,7 @@
 import {
   backgroundWorkHoldsCompletion,
   backgroundWorkNeedsUserAction,
-} from "@aide/shared/orchestrationV2PendingBackgroundWork";
+} from "@platy/shared/orchestrationV2PendingBackgroundWork";
 import { isThreadPullRequestDismissed, threadPullRequestsOf } from "../threadPullRequests.ts";
 import type {
   EnvironmentId,
@@ -10,17 +10,17 @@ import type {
   ProjectId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
+} from "@platy/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
 import type {
   OrchestrationV2ProviderGoal,
   OrchestrationV2RunStatus,
   OrchestrationV2ProviderFailureClass,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ThreadLinkedPullRequest } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ThreadLinkedPullRequest } from "@platy/contracts/threadPullRequest";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
@@ -260,7 +260,7 @@ export interface EnvironmentThreadShell {
   readonly snoozedUntil: string | null;
   readonly snoozedAt: string | null;
   readonly limitRecovery?:
-    | import("@aide/contracts/orchestrationV2").OrchestrationV2LimitRecovery
+    | import("@platy/contracts/orchestrationV2").OrchestrationV2LimitRecovery
     | null;
   readonly pinnedAt: string | null;
   readonly autoSettleDisabledAt?: string | null;
@@ -269,12 +269,12 @@ export interface EnvironmentThreadShell {
   readonly activeOrderAt?: string | null;
   readonly group?: OrchestrationV2ThreadShell["group"];
   readonly pullRequests: ReadonlyArray<
-    import("@aide/contracts/threadPullRequest").ThreadPullRequestLink
+    import("@platy/contracts/threadPullRequest").ThreadPullRequestLink
   >;
   readonly linkedPullRequest?: ThreadLinkedPullRequest | null;
   readonly branchPullRequest?: ThreadLinkedPullRequest | null;
   /** Absent from rows built before issue linking; the server sends an empty list. */
-  readonly issues?: ReadonlyArray<import("@aide/contracts/issue").ThreadIssueLink>;
+  readonly issues?: ReadonlyArray<import("@platy/contracts/issue").ThreadIssueLink>;
   /**
    * Server-tracked visited watermark. `undefined` means the environment's
    * server predates visited tracking and clients should fall back to any
@@ -282,7 +282,7 @@ export interface EnvironmentThreadShell {
    */
   readonly lastVisitedAt?: string | null;
   /** Server-tracked open history for search ranking. */
-  readonly opens?: import("@aide/contracts/orchestrationV2").OrchestrationV2ThreadOpens | null;
+  readonly opens?: import("@platy/contracts/orchestrationV2").OrchestrationV2ThreadOpens | null;
   readonly titleRegeneration?: { readonly requestId: string; readonly startedAt: string } | null;
   readonly deletedAt: string | null;
   readonly source: OrchestrationV2ThreadShell;

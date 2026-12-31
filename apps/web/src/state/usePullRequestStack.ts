@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { PullRequestRef } from "@aide/contracts/pullRequest";
-import { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { PullRequestRef } from "@platy/contracts/pullRequest";
+import { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import { useMessages } from "gt-react";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
-import { savedPullRequestStack } from "@aide/client-runtime/pull-request-stack";
+import { savedPullRequestStack } from "@platy/client-runtime/pull-request-stack";
 import { pullRequestStackView } from "../components/pullRequest/pullRequestStackSnapshot";
 import { pullRequestStackAtom } from "./pullRequests";
 import { useEnvironmentQuery } from "./query";

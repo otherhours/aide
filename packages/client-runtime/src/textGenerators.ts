@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerProvider } from "@aide/contracts/server";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerProvider } from "@platy/contracts/server";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   type ListTextGeneratorModelsInput,
   type ListTextGeneratorModelsResult,
@@ -8,7 +8,7 @@ import {
   TextGeneratorConfig,
   type TextGeneratorKind,
   type TextGeneratorUpdate,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

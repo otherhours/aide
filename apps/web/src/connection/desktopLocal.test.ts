@@ -1,7 +1,7 @@
 import {
   type DesktopEnvironmentBootstrap,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import { createDesktopBootstrapsReader } from "./desktopLocal";

@@ -22,15 +22,15 @@ const RUNS_EVERYTHING = [
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@aide/desktop", "@aide/web", "aide"]],
+  [/^scripts\/lib\//, ["@platy/desktop", "@platy/web", "platy"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
-  [/^apps\/desktop\/gnome-extension\//, ["@aide/scripts"]],
-  [/^native\/browser-secret\//, ["@aide/desktop"]],
-  [/^native\/kde-snap-shot\//, ["@aide/desktop"]],
-  [/^native\/mac-modifier-pair\//, ["@aide/desktop"]],
-  [/^native\/libghostty-vt\//, ["@aide/web"]],
+  [/^apps\/desktop\/gnome-extension\//, ["@platy/scripts"]],
+  [/^native\/browser-secret\//, ["@platy/desktop"]],
+  [/^native\/kde-snap-shot\//, ["@platy/desktop"]],
+  [/^native\/mac-modifier-pair\//, ["@platy/desktop"]],
+  [/^native\/libghostty-vt\//, ["@platy/web"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
-  [/^docs\/user\/remote-relay-troubleshooting\.md$/, ["aide"]],
+  [/^docs\/user\/remote-relay-troubleshooting\.md$/, ["platy"]],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 
@@ -38,12 +38,12 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text, and each client's search
   // order to test where results land.
-  "@aide/evals": ["aide", "@aide/client-runtime", "@aide/web"],
-  "@aide/provider-pi": ["@aide/client-runtime"],
-  "@aide/scripts": ["@aide/desktop", "@aide/web", "aide", "@aide/provider-cursor"],
+  "@platy/evals": ["platy", "@platy/client-runtime", "@platy/web"],
+  "@platy/provider-pi": ["@platy/client-runtime"],
+  "@platy/scripts": ["@platy/desktop", "@platy/web", "platy", "@platy/provider-cursor"],
 };
 // The server bundles the web build without importing it.
-const BUILD_ONLY_DEPS = { aide: ["@aide/web"] };
+const BUILD_ONLY_DEPS = { platy: ["@platy/web"] };
 
 // Startup, migration, settlement, and sidebar paths that decide whether an upgraded user's
 // threads show after launch. Build runs scripts/smoke-desktop-app.ts for them, so they do not
@@ -64,46 +64,46 @@ const DESKTOP_LAUNCH = [
 const GHOSTTY =
   /^native\/libghostty-vt\/|^packages\/terminal-ghostty\/src\/vendor\/|^apps\/web\/scripts\/(build-libghostty-wasm\.sh|ghostty-write-pty\.zig)$/;
 
-const OWN_TEST_JOB = new Set(["aide", "@aide/web", "@aide/monorepo"]);
+const OWN_TEST_JOB = new Set(["platy", "@platy/web", "@platy/monorepo"]);
 // Packages whose `test` task lives in vite.config.ts (for Vite+ caching) rather than package.json scripts.
 const VITE_TASK_TEST_PACKAGES = new Set([
-  "@aide/client-runtime",
-  "@aide/contracts",
-  "@aide/desktop",
-  "@aide/evals",
-  "@aide/issue-tracker-jira",
-  "@aide/issue-tracker-linear",
-  "@aide/oxlint-plugin-aide",
-  "@aide/provider-acp",
-  "@aide/provider-acp-registry",
-  "@aide/provider-copilot",
-  "@aide/provider-core",
-  "@aide/provider-cursor",
-  "@aide/provider-fx",
-  "@aide/provider-kiro",
-  "@aide/provider-muse",
-  "@aide/provider-opencode",
-  "@aide/provider-pi",
-  "@aide/provider-testing",
-  "@aide/secret-provider-core",
-  "@aide/secret-provider-onepassword",
-  "@aide/shared",
-  "@aide/source-control-azure-devops",
-  "@aide/source-control-bitbucket",
-  "@aide/source-control-bitbucket-data-center",
-  "@aide/source-control-core",
-  "@aide/source-control-cursor-origin",
-  "@aide/source-control-forgejo",
-  "@aide/source-control-gitcafe",
-  "@aide/source-control-github",
-  "@aide/source-control-gitlab",
-  "@aide/source-control-tanstack-source",
-  "@aide/ssh",
-  "@aide/tailscale",
-  "@aide/task-cache",
+  "@platy/client-runtime",
+  "@platy/contracts",
+  "@platy/desktop",
+  "@platy/evals",
+  "@platy/issue-tracker-jira",
+  "@platy/issue-tracker-linear",
+  "@platy/oxlint-plugin-platy",
+  "@platy/provider-acp",
+  "@platy/provider-acp-registry",
+  "@platy/provider-copilot",
+  "@platy/provider-core",
+  "@platy/provider-cursor",
+  "@platy/provider-fx",
+  "@platy/provider-kiro",
+  "@platy/provider-muse",
+  "@platy/provider-opencode",
+  "@platy/provider-pi",
+  "@platy/provider-testing",
+  "@platy/secret-provider-core",
+  "@platy/secret-provider-onepassword",
+  "@platy/shared",
+  "@platy/source-control-azure-devops",
+  "@platy/source-control-bitbucket",
+  "@platy/source-control-bitbucket-data-center",
+  "@platy/source-control-core",
+  "@platy/source-control-cursor-origin",
+  "@platy/source-control-forgejo",
+  "@platy/source-control-gitcafe",
+  "@platy/source-control-github",
+  "@platy/source-control-gitlab",
+  "@platy/source-control-tanstack-source",
+  "@platy/ssh",
+  "@platy/tailscale",
+  "@platy/task-cache",
   "effect-acp",
   "effect-codex-app-server",
-  "aide-relay",
+  "platy-relay",
 ]);
 
 function readWorkspace() {
@@ -153,7 +153,7 @@ function ownersOf(file, roots) {
   if (path.posix.basename(file) === "package.json") return null;
   if (RUNS_EVERYTHING.some((pattern) => pattern.test(file))) return null;
   // scripts/build-desktop-artifact.test.ts reads the crates' sources.
-  if (RUST.test(file)) return ["@aide/scripts", ...extra];
+  if (RUST.test(file)) return ["@platy/scripts", ...extra];
 
   let end = file.lastIndexOf("/");
   while (end > 0) {
@@ -197,7 +197,7 @@ function decide(files, packages, full) {
         }
       }
     }
-    scriptsChanged = affected.has("@aide/scripts");
+    scriptsChanged = affected.has("@platy/scripts");
     for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
       if (deps.some((dep) => affected.has(dep))) affected.add(name);
     }
@@ -216,13 +216,13 @@ function decide(files, packages, full) {
   return {
     affected: [...affected].sort(),
     outputs: {
-      build: has("@aide/desktop") || has("aide") || has("@aide/web") || desktopLaunch,
+      build: has("@platy/desktop") || has("platy") || has("@platy/web") || desktopLaunch,
       desktop_launch: desktopLaunch,
       test: tested.length > 0,
       // Empty means every package the Test job covers.
       test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
-      test_web: has("@aide/web"),
-      test_server: has("aide"),
+      test_web: has("@platy/web"),
+      test_server: has("platy"),
       rust: everything || rust,
       release_smoke: scriptsChanged,
       ghostty: files === null || files.some((file) => GHOSTTY.test(file)),

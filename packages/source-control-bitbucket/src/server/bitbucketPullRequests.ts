@@ -1,8 +1,8 @@
-import { trimOptionalString } from "@aide/source-control-core/server/pullRequestUtils";
+import { trimOptionalString } from "@platy/source-control-core/server/pullRequestUtils";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@aide/contracts/baseSchemas";
+import { GitRefName, PositiveInt, TrimmedNonEmptyString } from "@platy/contracts/baseSchemas";
 
 export interface NormalizedBitbucketPullRequestRecord {
   readonly number: number;

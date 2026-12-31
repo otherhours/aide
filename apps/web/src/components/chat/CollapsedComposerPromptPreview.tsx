@@ -1,11 +1,11 @@
 import "../../composer-markdown-math";
-import { isProviderSkillUserInvocable } from "@aide/client-runtime/providerSkills";
-import type { ServerProviderSkill } from "@aide/contracts/server";
-import { assistantCitationLabel } from "@aide/shared/assistantCitations";
-import { formatProviderSkillDisplayName } from "@aide/shared/inlineSkills";
-import { voiceMessageDuration } from "@aide/shared/speech";
+import { isProviderSkillUserInvocable } from "@platy/client-runtime/providerSkills";
+import type { ServerProviderSkill } from "@platy/contracts/server";
+import { assistantCitationLabel } from "@platy/shared/assistantCitations";
+import { formatProviderSkillDisplayName } from "@platy/shared/inlineSkills";
+import { voiceMessageDuration } from "@platy/shared/speech";
 import { msg, useMessages } from "gt-react";
-import { fileDisplayName } from "@aide/shared/path";
+import { fileDisplayName } from "@platy/shared/path";
 import {
   CircleDashedIcon,
   ImageIcon,
@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 
-import { splitPromptIntoComposerSegments } from "@aide/client-runtime/composer-editor/mentions";
+import { splitPromptIntoComposerSegments } from "@platy/client-runtime/composer-editor/mentions";
 import { composerFileNeedsReattach } from "~/composerDraftStore";
 import type {
   ComposerDraftContextRecord,

@@ -1,8 +1,8 @@
 // HTTP routes relay bytes verbatim, except Antigravity's quoted argument keys, and add the upstream
 // token on the last hop.
 // Claude command routes use the same session check before bridging JSON-RPC to stdio.
-import { mcpServerVariableRecord } from "@aide/contracts/agentTools";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import { mcpServerVariableRecord } from "@platy/contracts/agentTools";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -134,7 +134,7 @@ const makeHandler = Effect.gen(function* () {
       return HttpServerResponse.jsonUnsafe(
         {
           error: "invalid_mcp_credential",
-          message: "A valid aide MCP credential is required.",
+          message: "A valid platy MCP credential is required.",
         },
         {
           status: 401,
@@ -263,7 +263,7 @@ const makeHandler = Effect.gen(function* () {
         if (body !== undefined && !isHandshake(body)) {
           yield* notices.announce(scope.thread.threadId, name);
         }
-        return refuse(401, "mcp_sign_in_required", `Sign in to ${name} in aide, then try again.`);
+        return refuse(401, "mcp_sign_in_required", `Sign in to ${name} in platy, then try again.`);
       }),
     ).pipe(Effect.map((result) => result?.value ?? revokedResponse));
 

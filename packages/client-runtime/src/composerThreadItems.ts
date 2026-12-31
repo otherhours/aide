@@ -1,8 +1,8 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind, ScopedThreadRef } from "@aide/contracts/environment";
-import { isListedThreadLineage } from "@aide/contracts/orchestrationV2";
-import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@aide/shared/paletteSearch";
-import { fileBasename } from "@aide/shared/path";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@platy/contracts/environment";
+import { isListedThreadLineage } from "@platy/contracts/orchestrationV2";
+import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@platy/shared/paletteSearch";
+import { fileBasename } from "@platy/shared/path";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./state/models.ts";
 import {

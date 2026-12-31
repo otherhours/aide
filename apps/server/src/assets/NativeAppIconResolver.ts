@@ -1,5 +1,5 @@
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import type { NativeAppIconReference } from "@aide/contracts/assets";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import type { NativeAppIconReference } from "@platy/contracts/assets";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";
@@ -18,7 +18,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Hex from "effect/encoding/Hex";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
 
@@ -32,7 +32,7 @@ export class NativeAppIconResolver extends Context.Service<
   {
     readonly resolve: (app: NativeAppIconReference) => Effect.Effect<string | null>;
   }
->()("aide/assets/NativeAppIconResolver") {}
+>()("platy/assets/NativeAppIconResolver") {}
 
 function appCacheKey(app: NativeAppIconReference): string {
   return JSON.stringify(app);

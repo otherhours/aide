@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { ApplicationStoredEvent } from "@aide/contracts/applicationEvent";
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import type { ApplicationStoredEvent } from "@platy/contracts/applicationEvent";
+import { ThreadId } from "@platy/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 
 import { makeShellChangeLog, shellReplayFromChanges } from "./ShellChangeLog.ts";

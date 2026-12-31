@@ -1,9 +1,9 @@
 import { msg } from "gt-i18n";
 import { type MarkedText, markedTextEnglish } from "../errors/translatable.ts";
-import { type EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { ProjectReadFileResult } from "@aide/contracts/project";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { type EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
+import type { ProjectReadFileResult } from "@platy/contracts/project";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -29,7 +29,7 @@ import {
 import { createProject, deleteProject, updateProject } from "../operations/commands.ts";
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import { createFileMetadataAtoms } from "./fileMetadata.ts";
-import { normalizeProjectPathForComparison, resolveWorkspaceFilePath } from "@aide/shared/path";
+import { normalizeProjectPathForComparison, resolveWorkspaceFilePath } from "@platy/shared/path";
 
 export type {
   CreateProjectInput,

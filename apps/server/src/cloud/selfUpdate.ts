@@ -1,5 +1,5 @@
-import { DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE } from "@aide/contracts/desktopBootstrap";
-import type { ServerSelfUpdateCapability } from "@aide/contracts/environment";
+import { DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE } from "@platy/contracts/desktopBootstrap";
+import type { ServerSelfUpdateCapability } from "@platy/contracts/environment";
 import {
   ServerSelfUpdateError,
   type ServerSelfUpdateInput,
@@ -7,8 +7,8 @@ import {
   type ServerSelfUpdateProgressStage,
   type ServerSelfUpdateResult,
   type ServerUpdateRefusal,
-} from "@aide/contracts/server";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/contracts/server";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -28,7 +28,7 @@ import {
   CLI_RELEASE_BASE_URL_ENV,
   cliReleaseChannelOf,
   crossesReleaseTrack,
-} from "@aide/shared/cliRelease";
+} from "@platy/shared/cliRelease";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
@@ -83,7 +83,7 @@ export class ServerSelfUpdate extends Context.Service<
       onHandoffAccepted?: () => Effect.Effect<void>,
     ) => Effect.Effect<never, ServerSelfUpdateError>;
   }
->()("aide/cloud/selfUpdate/ServerSelfUpdate") {}
+>()("platy/cloud/selfUpdate/ServerSelfUpdate") {}
 
 // Nightlies ship several times a day, and every client config carries the list.
 const MAX_REFUSED_UPDATES = 20;
@@ -93,7 +93,7 @@ const MAX_REFUSED_UPDATES = 20;
 export class RefusedUpdates extends Context.Service<
   RefusedUpdates,
   SubscriptionRef.SubscriptionRef<ReadonlyArray<ServerUpdateRefusal>>
->()("aide/cloud/selfUpdate/RefusedUpdates") {}
+>()("platy/cloud/selfUpdate/RefusedUpdates") {}
 
 export const layerRefusedUpdates = Layer.effect(
   RefusedUpdates,
@@ -103,7 +103,7 @@ export const layerRefusedUpdates = Layer.effect(
 /**
  * A server starting from the runtime its launcher settled on means runtimes left by earlier
  * updates can go. The boot service says so through its IPC context. The SSH launcher and the
- * install script's `aide` start this home's pinned runtime directly, without one.
+ * install script's `platy` start this home's pinned runtime directly, without one.
  */
 export const pruneRuntimes = Effect.fn("cloud.server_self_update.prune")(function* (input: {
   readonly baseDir: string;
@@ -115,7 +115,7 @@ export const pruneRuntimes = Effect.fn("cloud.server_self_update.prune")(functio
   const platform = yield* HostProcess.Platform;
   const executablePath = yield* HostProcess.ExecutablePath;
   const { entryPath } = pinnedRuntimePaths(path, input.baseDir, packageJson.version, platform);
-  // The executable path is resolved, so it names the real path of a symlinked aide home.
+  // The executable path is resolved, so it names the real path of a symlinked platy home.
   const realEntryPath = yield* fs.realPath(entryPath).pipe(Effect.orElseSucceed(() => entryPath));
   if (!input.managed && executablePath !== entryPath && executablePath !== realEntryPath) {
     return [];
@@ -127,7 +127,7 @@ export const pruneRuntimes = Effect.fn("cloud.server_self_update.prune")(functio
       ? Option.none<string>()
       : yield* fs.readFile(unitPath).pipe(Effect.map(decodeServiceUnit), Effect.option);
   const program = Option.flatMapNullishOr(unit, bootServiceProgramOf);
-  // The unit may name it through another spelling of a symlinked aide home.
+  // The unit may name it through another spelling of a symlinked platy home.
   const references = Option.isNone(program)
     ? []
     : [
@@ -143,7 +143,7 @@ export const pruneRuntimes = Effect.fn("cloud.server_self_update.prune")(functio
     references,
   });
   if (removed.length > 0) {
-    yield* Effect.logInfo("Removed unused aide runtimes.", { versions: removed });
+    yield* Effect.logInfo("Removed unused platy runtimes.", { versions: removed });
   }
   return removed;
 });
@@ -161,10 +161,10 @@ export function trackSwitchBlockReason(input: {
   if (!crossesReleaseTrack(input.serverVersion, input.targetVersion)) return null;
   const databaseMigration = input.databaseMigration();
   if (input.targetDatabaseMigration === undefined || databaseMigration === undefined) {
-    return `Cannot confirm this database works with aide@${input.targetVersion}. Switch tracks from Settings → About → Update track, which checks it first.`;
+    return `Cannot confirm this database works with platy@${input.targetVersion}. Switch tracks from Settings → About → Update track, which checks it first.`;
   }
   return input.targetDatabaseMigration < databaseMigration
-    ? `This database has changes aide@${input.targetVersion} does not support yet; it stays on this release.`
+    ? `This database has changes platy@${input.targetVersion} does not support yet; it stays on this release.`
     : null;
 }
 
@@ -226,14 +226,14 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
         });
       }
       return yield* failWith(
-        "This server is managed by the aide desktop app on its machine; update the desktop app to update it.",
+        "This server is managed by the platy desktop app on its machine; update the desktop app to update it.",
       );
     }
     // The target must accept the launcher that will run it, which can be older than this server.
     const launcherProtocol = launcher.protocol;
     if (capability === null || launcherProtocol === undefined) {
       return yield* failWith(
-        "Remote updates require the aide background service. Run `aide service install` on the server machine.",
+        "Remote updates require the platy background service. Run `platy service install` on the server machine.",
       );
     }
 
@@ -241,7 +241,7 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
     if (unsafeCrossing !== null) return yield* failWith(unsafeCrossing);
     const targetVersion = input.targetVersion.trim();
     if (!isExactServiceVersion(targetVersion)) {
-      return yield* failWith(`'${targetVersion}' is not an exact aide version.`);
+      return yield* failWith(`'${targetVersion}' is not an exact platy version.`);
     }
     // The pinned runtime lock serializes preparation. A click can wait for staging, but only
     // one request may hand off to the launcher.
@@ -278,7 +278,7 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
           }
           if (mirror !== undefined && isUnpublishedRelease(error)) {
             return failWith(
-              `${mirror.organization}'s update mirror has no aide@${targetVersion} for this machine.`,
+              `${mirror.organization}'s update mirror has no platy@${targetVersion} for this machine.`,
               error,
             );
           }
@@ -289,7 +289,7 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
             .filter((part) => part !== undefined)
             .join(" ");
           return failWith(
-            `Could not prepare aide@${targetVersion} while ${error.step}${downloadFailure ? ` (${downloadFailure})` : ""}.`,
+            `Could not prepare platy@${targetVersion} while ${error.step}${downloadFailure ? ` (${downloadFailure})` : ""}.`,
             error,
           );
         }),

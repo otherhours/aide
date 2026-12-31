@@ -2,18 +2,18 @@ import {
   AuthRelayReadScope,
   AuthRelayConfigureScope,
   AuthRelayWriteScope,
-} from "@aide/contracts/auth";
+} from "@platy/contracts/auth";
 import {
   EnvironmentHttpBadRequestError,
   EnvironmentHttpConflictError,
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@aide/contracts/environmentConnectHttp";
+} from "@platy/contracts/environmentConnectHttp";
 import {
   EnvironmentCloudEndpointUnavailableError,
   EnvironmentHttpApi,
-} from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/environmentHttp";
 import * as Effect from "effect/Effect";
 import * as HttpEffect from "effect/http/HttpEffect";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
@@ -173,7 +173,7 @@ export const layer = HttpApiBuilder.group(
           Effect.tap(() => appendCloudCredentialResponseHeaders),
         ),
       )
-      .handle("aideMintCredential", ({ payload }) =>
+      .handle("platyMintCredential", ({ payload }) =>
         traceRelayRequest(
           toHttpError(cloudLink.mintCredential(payload)).pipe(
             Effect.tap(() => appendCloudCredentialResponseHeaders),

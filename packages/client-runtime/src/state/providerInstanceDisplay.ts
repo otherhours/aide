@@ -1,10 +1,10 @@
-import { PROVIDER_DISPLAY_NAMES } from "@aide/contracts/model";
+import { PROVIDER_DISPLAY_NAMES } from "@platy/contracts/model";
 import {
   defaultInstanceIdForDriver,
   type ProviderDriverKind,
-} from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { graphemeCutIndex } from "@aide/shared/String";
+} from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import { graphemeCutIndex } from "@platy/shared/String";
 
 function humanizeSlug(slug: string): string {
   return slug

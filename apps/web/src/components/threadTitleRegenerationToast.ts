@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { ThreadTitleRegenerationOutcome } from "@aide/contracts/threadTitle";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { ThreadTitleRegenerationOutcome } from "@platy/contracts/threadTitle";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { type M, msg, plural, part } from "gt-react";
 
 import { stackedThreadToast } from "./ui/toast";

@@ -1,5 +1,5 @@
-import { foldSearchText } from "@aide/shared/path";
-import { scoreQueryMatch, scoreSubsequenceMatch } from "@aide/shared/searchRanking";
+import { foldSearchText } from "@platy/shared/path";
+import { scoreQueryMatch, scoreSubsequenceMatch } from "@platy/shared/searchRanking";
 
 const normalizeModelSearchText = (value: string) => foldSearchText(value.trim());
 

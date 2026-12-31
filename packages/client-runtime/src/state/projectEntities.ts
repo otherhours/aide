@@ -1,8 +1,8 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import type { OrchestrationV2ShellSnapshot } from "@aide/contracts/orchestrationV2";
-import type { ServerConfig } from "@aide/contracts/server";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
+import type { OrchestrationV2ShellSnapshot } from "@platy/contracts/orchestrationV2";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentProject } from "./models.ts";

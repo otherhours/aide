@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
-import { acpRegistryAgentConfig } from "@aide/client-runtime/acp-agents";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { acpRegistryAgentConfig } from "@platy/client-runtime/acp-agents";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import {
   acpManualProblems,
   defaultNewProviderName,
@@ -11,23 +11,23 @@ import {
   newProviderInstanceIdProblem,
   newProviderNameProblem,
   takenProviderInstanceIds,
-} from "@aide/client-runtime/new-provider";
+} from "@platy/client-runtime/new-provider";
 import {
   deriveProviderInstanceRows,
   managedInstanceLocks,
-} from "@aide/client-runtime/provider-instance-settings";
-import { deriveProviderSettingsFields } from "@aide/client-runtime/provider-settings-form";
-import { squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { AcpRegistrySearchAgent } from "@aide/contracts/acpRegistry";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isManagedDriverAllowed } from "@aide/contracts/managedPolicy";
+} from "@platy/client-runtime/provider-instance-settings";
+import { deriveProviderSettingsFields } from "@platy/client-runtime/provider-settings-form";
+import { squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import type { AcpRegistrySearchAgent } from "@platy/contracts/acpRegistry";
+import { AuthProvidersManageScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@platy/contracts/managedPolicy";
 import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ProviderInstanceEnvironmentVariable,
-} from "@aide/contracts/providerInstance";
-import type { ProviderClientDefinition } from "@aide/provider-core/client";
+} from "@platy/contracts/providerInstance";
+import type { ProviderClientDefinition } from "@platy/provider-core/client";
 import * as Schema from "effect/Schema";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { AlertTriangleIcon, CheckIcon, ChevronRightIcon, ExternalLinkIcon } from "lucide-react";
@@ -211,7 +211,7 @@ function CodexAccountChoice({
       <AlertDescription>
         <p className="text-muted-foreground">
           <T>
-            With a ChatGPT account, aide installs its own copy of Codex and signs it in with your
+            With a ChatGPT account, platy installs its own copy of Codex and signs it in with your
             browser.
           </T>
         </p>

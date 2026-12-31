@@ -4,9 +4,9 @@ import {
   NonNegativeInt,
   PositiveInt,
   TrimmedNonEmptyString,
-} from "@aide/contracts/baseSchemas";
-import { OrchestrationV2DynamicToolInput } from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, isProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/baseSchemas";
+import { OrchestrationV2DynamicToolInput } from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, isProviderDriverKind } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import type * as SchemaAST from "effect/SchemaAST";

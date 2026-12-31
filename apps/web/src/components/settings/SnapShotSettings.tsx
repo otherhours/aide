@@ -1,17 +1,17 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import type {
   DesktopSnapShotShortcutAvailability,
   DesktopSnapShotSetupAction,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 import {
   isModifierPairShortcut,
   type ClientSettingsPatch,
   type SnapShotShortcut,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import { PlayIcon } from "lucide-react";
-import { settlePromise } from "@aide/client-runtime/state/runtime";
+import { settlePromise } from "@platy/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { useContext, useRef, useState } from "react";
 import { msg, T, useGT, useMessages } from "gt-react";
@@ -274,7 +274,7 @@ export function SnapShotSettings() {
   const shortcutStatus = recording
     ? (recordingHint ?? gt`Press your shortcut. Esc cancels.`)
     : candidateConflict
-      ? gt`aide already uses this for "${{ command: commandLabel(candidateConflict, messages) }}".`
+      ? gt`platy already uses this for "${{ command: commandLabel(candidateConflict, messages) }}".`
       : shortcutCheck.status === "checking"
         ? gt`Checking shortcut…`
         : shortcutCheck.availability

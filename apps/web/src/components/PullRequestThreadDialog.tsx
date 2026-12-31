@@ -1,10 +1,10 @@
-import { AuthOrchestrationOperateScope } from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { AuthOrchestrationOperateScope } from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+} from "@platy/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
 import { useDebouncedValue } from "@tanstack/react-pacer";
 import { useRef, useState } from "react";
@@ -18,12 +18,12 @@ import {
 } from "~/state/sourceControlActions";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
-import { parsePullRequestReference } from "@aide/client-runtime/pull-request-link-input";
+import { parsePullRequestReference } from "@platy/client-runtime/pull-request-link-input";
 import {
   getSourceControlPresentation,
   getSourceControlPresentationForKind,
 } from "~/sourceControlPresentation";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { useEnvironmentQuery } from "~/state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
 import { vcsEnvironment } from "~/state/vcs";

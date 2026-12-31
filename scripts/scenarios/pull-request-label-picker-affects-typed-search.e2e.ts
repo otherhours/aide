@@ -3,22 +3,22 @@ import type {
   PullRequestFilterOptions,
   PullRequestListInput,
   PullRequestListResult,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "Selecting a label filters pull requests when the search already contains a label",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const workspaceRoot = await aide.project("demo");
+  async ({ platy, app, browser, screen }) => {
+    const workspaceRoot = await platy.project("demo");
     const projectId = await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, app.baseUrl);
+        const client = yield* rpcClient(PLATY_HOME, app.baseUrl);
         const item = yield* client["orchestration.subscribeShell"]({}).pipe(Stream.runHead);
         if (item._tag !== "Some" || item.value.kind !== "snapshot") throw new Error("No snapshot");
         const project = item.value.snapshot.projects.find(
@@ -121,7 +121,7 @@ test(
       { projectId },
     );
 
-    await aide.open("/pull-requests");
+    await platy.open("/pull-requests");
     const search = screen.getByRole("searchbox", /Search pull requests/);
     await search.fill("label:bug");
     await search.press("Enter");

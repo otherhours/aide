@@ -1,8 +1,8 @@
-import type { ThreadStructure, ThreadStructureRuntime } from "@aide/client-runtime/state/shell";
+import type { ThreadStructure, ThreadStructureRuntime } from "@platy/client-runtime/state/shell";
 import { mSource, msg, plural, part } from "gt-react";
-import { resolveThreadWorkingStartedAt } from "@aide/client-runtime/state/models";
-import type { AssetResource } from "@aide/contracts/assets";
-import type { RunId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { resolveThreadWorkingStartedAt } from "@platy/client-runtime/state/models";
+import type { AssetResource } from "@platy/contracts/assets";
+import type { RunId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2ExecutionNode,
@@ -11,43 +11,43 @@ import type {
   OrchestrationV2RunAttempt,
   OrchestrationV2TurnItem,
   OrchestrationV2RunStatus,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import type {
   ToolActivitySurface,
   ToolActivityIcon,
   ToolActivitySource,
-} from "@aide/contracts/providerRuntime";
-import { systemNoticeLabel } from "@aide/client-runtime/contract-labels";
-import { extractToolActivityPresentation } from "@aide/client-runtime/work-log/tool-presentation";
-import { classifyToolActivity, collectToolFilePaths } from "@aide/shared/toolActivity";
-import { formatReadToolLabel, formatSearchToolLabel } from "@aide/shared/toolActivityCopy";
-import type { HtmlRenderReference } from "@aide/shared/htmlRender";
-import { nodesKeepAttempts } from "@aide/client-runtime/work-log/attempt-nodes";
-import { turnItemDetailRevision } from "@aide/client-runtime/work-log/item-detail";
-import type { McpAppReference } from "@aide/shared/mcpApp";
+} from "@platy/contracts/providerRuntime";
+import { systemNoticeLabel } from "@platy/client-runtime/contract-labels";
+import { extractToolActivityPresentation } from "@platy/client-runtime/work-log/tool-presentation";
+import { classifyToolActivity, collectToolFilePaths } from "@platy/shared/toolActivity";
+import { formatReadToolLabel, formatSearchToolLabel } from "@platy/shared/toolActivityCopy";
+import type { HtmlRenderReference } from "@platy/shared/htmlRender";
+import { nodesKeepAttempts } from "@platy/client-runtime/work-log/attempt-nodes";
+import { turnItemDetailRevision } from "@platy/client-runtime/work-log/item-detail";
+import type { McpAppReference } from "@platy/shared/mcpApp";
 import {
   homeWidgetIdFromToolItem,
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   sentMessageFromToolItem,
-} from "@aide/shared/toolOutput";
+} from "@platy/shared/toolOutput";
 import {
   contextCompactionLabel,
   providerErrorPresentation,
   workEntryIndicatesToolFailure,
-} from "@aide/client-runtime/work-log/presentation";
-import type { ThreadCheckpointSummary } from "@aide/client-runtime/state/thread-checkpoints";
-import type { ThreadHistoryGapSeam } from "@aide/client-runtime/state/threads";
+} from "@platy/client-runtime/work-log/presentation";
+import type { ThreadCheckpointSummary } from "@platy/client-runtime/state/thread-checkpoints";
+import type { ThreadHistoryGapSeam } from "@platy/client-runtime/state/threads";
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@aide/client-runtime/state/thread-requests";
-import type { ThreadRunSummary, ThreadRuntimeSummary } from "@aide/client-runtime/state/shell";
-import { threadRuntimeHasInterruptibleRun } from "@aide/client-runtime/state/thread-execution";
+} from "@platy/client-runtime/state/thread-requests";
+import type { ThreadRunSummary, ThreadRuntimeSummary } from "@platy/client-runtime/state/shell";
+import { threadRuntimeHasInterruptibleRun } from "@platy/client-runtime/state/thread-execution";
 import {
   turnItemIsWithdrawnReply,
   turnItemIsWorkspacePreparation,
-} from "@aide/client-runtime/state/turn-item-presentation";
+} from "@platy/client-runtime/state/turn-item-presentation";
 
 import {
   isImageAttachment,
@@ -62,7 +62,7 @@ import * as DateTime from "effect/DateTime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
 
-export { workEntryDisplayIndicatesToolFailure } from "@aide/client-runtime/work-log/presentation";
+export { workEntryDisplayIndicatesToolFailure } from "@platy/client-runtime/work-log/presentation";
 
 export type WorkLogToolLifecycleStatus =
   | "idle"
@@ -73,7 +73,7 @@ export type WorkLogToolLifecycleStatus =
   | "stopped";
 
 export interface WorkLogEntry {
-  readonly questionAnswer?: import("@aide/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@platy/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly runId?: RunId | null;

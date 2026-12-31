@@ -3,14 +3,14 @@ import {
   type AuthEnvironmentScope,
   AuthSessionState,
   sessionGrantsScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { EnvironmentScopeRequiredError } from "@aide/contracts/environmentConnectHttp";
+} from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { EnvironmentScopeRequiredError } from "@platy/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentOperationForbiddenError,
-} from "@aide/contracts/environmentHttp";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@platy/contracts/environmentHttp";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

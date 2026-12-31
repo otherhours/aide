@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   SPEECH_SYNTHESIS_MAX_TEXT,
   speechSpeedAppliedByProvider,
@@ -7,7 +7,7 @@ import {
   type SpeechSynthesisLevel,
   type SpeechSynthesisTimings,
   type SpeechSynthesisWord,
-} from "@aide/contracts/readAloud";
+} from "@platy/contracts/readAloud";
 import type * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import { setBackgroundUse } from "./connection/backgroundUse.ts";
@@ -32,7 +32,7 @@ import {
   type ReadAloudPosition,
   type ReadAloudWords,
   type SpeakMath,
-} from "@aide/shared/read-aloud";
+} from "@platy/shared/read-aloud";
 import { prepareReadAloudEmoji } from "./readAloudEmoji.ts";
 import { mSource, msg, type M } from "gt-i18n";
 

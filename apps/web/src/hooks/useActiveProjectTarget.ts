@@ -1,6 +1,6 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 
 import { useProjects } from "~/state/entities";
 

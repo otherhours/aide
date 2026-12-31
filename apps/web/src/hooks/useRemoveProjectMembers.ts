@@ -1,7 +1,7 @@
-import { scopeProjectRef, scopeThreadRef } from "@aide/client-runtime/environment";
-import { planProjectRemoval } from "@aide/client-runtime/state/projects";
-import { mapAtomCommandResult, settlePromise } from "@aide/client-runtime/state/runtime";
-import { shellSnapshotSequence } from "@aide/client-runtime/state/shell";
+import { scopeProjectRef, scopeThreadRef } from "@platy/client-runtime/environment";
+import { planProjectRemoval } from "@platy/client-runtime/state/projects";
+import { mapAtomCommandResult, settlePromise } from "@platy/client-runtime/state/runtime";
+import { shellSnapshotSequence } from "@platy/client-runtime/state/shell";
 import { useGT, useMessages } from "gt-react";
 
 import { DraftId, useComposerDraftStore } from "../composerDraftStore";

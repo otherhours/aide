@@ -1,4 +1,4 @@
-import { createAttachmentEnvironmentAtoms } from "@aide/client-runtime/state/attachments";
+import { createAttachmentEnvironmentAtoms } from "@platy/client-runtime/state/attachments";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

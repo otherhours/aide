@@ -1,7 +1,7 @@
 import {
   SourceControlProviderKind,
   SourceControlProviderError,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -10,10 +10,10 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Result from "effect/Result";
 import * as Semaphore from "effect/Semaphore";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
 import * as ForgejoCli from "./ForgejoCli.ts";
-import * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@platy/source-control-core/server/SourceControlProvider";
 import {
   combinedAuthOutput,
   firstSafeAuthLine,
@@ -24,11 +24,11 @@ import {
   type SourceControlAuthProbeInput,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@aide/source-control-core/server/discovery";
+} from "@platy/source-control-core/server/discovery";
 import {
   parseGitRemoteHost,
   unknownRemoteProvider,
-} from "@aide/source-control-core/shared/definition";
+} from "@platy/source-control-core/shared/definition";
 import {
   addForgejoWipPrefix,
   exceedsForgejoTitleByteLimit,

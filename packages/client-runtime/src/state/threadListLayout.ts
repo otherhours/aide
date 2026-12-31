@@ -11,15 +11,15 @@ import {
   pinnedThreadsByGroup,
   threadGroupPinTargets,
 } from "./threadGroups.ts";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
 import {
   type ThreadGroup,
   sameThreadGroup,
   isListedThreadLineage,
   isProviderNativeSubagentThread,
-} from "@aide/contracts/orchestrationV2";
-import { foldSearchQuery } from "@aide/shared/paletteSearch";
+} from "@platy/contracts/orchestrationV2";
+import { foldSearchQuery } from "@platy/shared/paletteSearch";
 import * as Schema from "effect/Schema";
 import { mSource, msg, type M } from "gt-i18n";
 

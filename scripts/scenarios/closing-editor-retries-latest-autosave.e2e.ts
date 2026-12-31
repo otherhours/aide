@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 import * as FileSystem from "effect/FileSystem";
 
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 declare global {
   interface Window {
@@ -13,9 +13,9 @@ declare global {
 test(
   "Closing an editor retries the newest draft if its first write fails",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { "notes.txt": "Original notes" });
-    const thread = await aide.thread({ project, title: "Edit notes", messages: ["Start"] });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo", { "notes.txt": "Original notes" });
+    const thread = await platy.thread({ project, title: "Edit notes", messages: ["Start"] });
 
     await browser.addInitScript(() => {
       const send = WebSocket.prototype.send;
@@ -72,7 +72,7 @@ test(
       };
     });
 
-    await aide.open(thread);
+    await platy.open(thread);
     await screen
       .getByRole("button", "Fork from this response", { exact: true })
       .waitFor({ state: "attached" });

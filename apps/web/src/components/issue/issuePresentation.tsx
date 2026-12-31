@@ -1,5 +1,5 @@
-import type { IssueState, IssueTrackerKind } from "@aide/contracts/issue";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import type { IssueState, IssueTrackerKind } from "@platy/contracts/issue";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import { CircleCheckIcon, CircleDotIcon, CircleSlashIcon, TicketIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";

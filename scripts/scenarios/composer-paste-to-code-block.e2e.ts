@@ -1,15 +1,15 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Pasting into an unfocused composer appends literal text inside its last code block",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({ project, title: "Paste into code", messages: ["first"] });
-    await aide.open(thread);
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({ project, title: "Paste into code", messages: ["first"] });
+    await platy.open(thread);
     const composer = screen.getByRole("textbox");
     await composer.tap();
 

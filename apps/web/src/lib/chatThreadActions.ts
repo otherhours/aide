@@ -1,8 +1,8 @@
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@aide/contracts/environment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@platy/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@platy/contracts/environment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
 
 type ComposerModelSelectionState = Pick<

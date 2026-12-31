@@ -1,14 +1,14 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestAction, PullRequestListEntry } from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { PullRequestAction, PullRequestListEntry } from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import {
   comparePullRequestsByRecency,
   mergePullRequestLists,
   type EnvironmentPullRequestEntry,
-} from "@aide/client-runtime/pull-request-list-merge";
-import { toSortableTimestamp } from "@aide/client-runtime/state/thread-sort";
-import { pullRequestMergeReadinessTier } from "@aide/client-runtime/thread-pull-requests";
-import { matchesPullRequestQuery } from "@aide/shared/pullRequestComposerTrigger";
+} from "@platy/client-runtime/pull-request-list-merge";
+import { toSortableTimestamp } from "@platy/client-runtime/state/thread-sort";
+import { pullRequestMergeReadinessTier } from "@platy/client-runtime/thread-pull-requests";
+import { matchesPullRequestQuery } from "@platy/shared/pullRequestComposerTrigger";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -45,10 +45,10 @@ function entry(
     provider: SourceControlProviderKind.make("github"),
     host: "github.com",
     projectId: "project-1",
-    projectTitle: "aide",
-    repository: "otherhours/aide",
+    projectTitle: "platy",
+    repository: "otherhours/platy",
     title: "Add the pull requests page",
-    url: `https://github.com/otherhours/aide/pull/${overrides.number}`,
+    url: `https://github.com/otherhours/platy/pull/${overrides.number}`,
     author: { login: "octocat", name: null, avatarUrl: null },
     headBranch: `feat/branch-${overrides.number}`,
     baseBranch: "main",
@@ -78,7 +78,7 @@ describe("visible pull request line-count targets", () => {
       {
         environmentId: ENV_1,
         projectId: "project-1",
-        repository: "otherhours/aide",
+        repository: "otherhours/platy",
         number: 1,
         additions: 1,
         deletions: 1,
@@ -93,7 +93,7 @@ describe("visible pull request line-count targets", () => {
     );
     expect([...keys]).toEqual([secondKey]);
     expect(pullRequestStatsBatches(entriesByKey, keys)[0]?.input.refs).toEqual([
-      { projectId: "project-1", host: "github.com", repository: "otherhours/aide", number: 2 },
+      { projectId: "project-1", host: "github.com", repository: "otherhours/platy", number: 2 },
     ]);
   });
 });
@@ -557,7 +557,7 @@ describe("pull request list overrides", () => {
   const entry = (number: number, state: "open" | "closed" | "merged") =>
     ({
       host: "github.com",
-      repository: "otherhours/aide",
+      repository: "otherhours/platy",
       number,
       state,
       isDraft: false,

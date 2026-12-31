@@ -3,13 +3,13 @@ import {
   AgentAttachmentCreateUploadUrlInput,
   AttachmentCreateUploadUrlResult,
   AttachmentDeleteInput,
-} from "@aide/contracts/assets";
-import { MessageId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import { OrchestrationV2RunStatus } from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/assets";
+import { MessageId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import { OrchestrationV2RunStatus } from "@platy/contracts/orchestrationV2";
 import {
   OrchestratorMcpClientRequestId,
   OrchestratorMcpFailure,
-} from "@aide/contracts/orchestratorMcp";
+} from "@platy/contracts/orchestratorMcp";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as FileSystem from "effect/FileSystem";
@@ -34,7 +34,7 @@ const shared = {
     SecureRandom.SecureRandom,
   ],
 };
-const AttachmentUploadTool = Tool.make("aide_attachment_prepare_upload", {
+const AttachmentUploadTool = Tool.make("platy_attachment_prepare_upload", {
   ...shared,
   description:
     "POST the file's exact bytes to `uploadUrl` (else this server's `relativeUrl`), then send or launch with `attachmentId`.",
@@ -44,17 +44,17 @@ const AttachmentUploadTool = Tool.make("aide_attachment_prepare_upload", {
     uploadUrl: Schema.optionalKey(Schema.String),
   }),
 }).annotate(Tool.Destructive, true);
-const AttachmentDiscardTool = Tool.make("aide_attachment_discard", {
+const AttachmentDiscardTool = Tool.make("platy_attachment_discard", {
   ...shared,
   description: "Discard a pending upload (not a sent attachment).",
   parameters: AttachmentDeleteInput,
   success: Schema.Struct({}),
 }).annotate(Tool.Destructive, true);
-const AttachmentSendTool = Tool.make("aide_thread_send_attachments", {
+const AttachmentSendTool = Tool.make("platy_thread_send_attachments", {
   ...shared,
   dependencies: [...shared.dependencies, DocumentText.DocumentText, Digest.Digest],
   description:
-    "Send attachments within your mode limits. Retry with the same `clientRequestId`. Success: aide accepted it.",
+    "Send attachments within your mode limits. Retry with the same `clientRequestId`. Success: platy accepted it.",
   parameters: Schema.Struct({
     threadId: Schema.optional(ThreadId),
     clientRequestId: Schema.optional(OrchestratorMcpClientRequestId),

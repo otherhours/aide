@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-cursor",
+  "name": "@platy/provider-cursor",
   "private": true,
   "type": "module",
   "exports": {
@@ -16,16 +16,16 @@
     "./server/CursorSdk": "./src/server/CursorSdk.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
     "@cursor/sdk": "1.7.0",
     "effect": "catalog:",
     "jsonc-parser": "catalog:",
     "yaml": "catalog:"
   },
   "devDependencies": {
-    "@aide/provider-testing": "workspace:*",
+    "@platy/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@types/node": "catalog:",

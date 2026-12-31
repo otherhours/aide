@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS } from "@aide/contracts/settings";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@platy/contracts/settings";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -16,11 +16,11 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
-import * as TestProviderHost from "@aide/provider-testing/TestProviderHost";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as ProviderLatestVersions from "@platy/provider-core/server/ProviderLatestVersions";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@platy/provider-testing/TestProviderHost";
 import type { PiSettings } from "../settings.ts";
 import { PiDriver } from "./driver.ts";
 
@@ -248,7 +248,7 @@ it.layer(layerTest)("PiDriver maintenance", (it) => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aide-pi-package-" });
+        const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "platy-pi-package-" });
         const releaseDir = path.join(root, "usr", "lib", "pi-coding-agent");
         const releaseBinary = path.join(releaseDir, "pi");
         yield* fileSystem.makeDirectory(path.join(releaseDir, "export-html"), { recursive: true });

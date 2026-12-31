@@ -1,14 +1,14 @@
-import { trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
-import { requireSettingsSecretLiteral } from "@aide/contracts/settingsSecretValue";
-import type { SourceControlProviderInfo } from "@aide/contracts/sourceControl";
-import { collectUint8StreamText } from "@aide/provider-core/server/collectStreamText";
-import * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+import { trimAsciiWhitespace } from "@platy/contracts/baseSchemas";
+import { requireSettingsSecretLiteral } from "@platy/contracts/settingsSecretValue";
+import type { SourceControlProviderInfo } from "@platy/contracts/sourceControl";
+import { collectUint8StreamText } from "@platy/provider-core/server/collectStreamText";
+import * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import {
   parseGitRemoteHost,
   readSourceControlHostSettings,
-} from "@aide/source-control-core/shared/definition";
-import { isSshRemoteUrl } from "@aide/shared/sourceControl";
+} from "@platy/source-control-core/shared/definition";
+import { isSshRemoteUrl } from "@platy/shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -142,7 +142,7 @@ export class BitbucketDataCenterApi extends Context.Service<
       remoteUrl: string,
     ) => Effect.Effect<SourceControlProviderInfo | null, BitbucketDataCenterError>;
   }
->()("@aide/source-control-bitbucket-data-center/server/BitbucketDataCenterApi") {}
+>()("@platy/source-control-bitbucket-data-center/server/BitbucketDataCenterApi") {}
 
 /** The server URL as saved, tolerating a missing scheme and trailing slashes. */
 function normalizeBaseUrl(value: string): string | null {
@@ -432,7 +432,7 @@ export const make = Effect.gen(function* () {
             operation,
             reason: "failed",
             detail:
-              "Bitbucket sent a response aide could not read. Check that the server URL in Settings is the address of Bitbucket itself.",
+              "Bitbucket sent a response platy could not read. Check that the server URL in Settings is the address of Bitbucket itself.",
             cause,
           }),
       ),

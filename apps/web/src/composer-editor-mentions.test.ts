@@ -1,14 +1,14 @@
-import { pastedSecretReference } from "@aide/client-runtime/secret-request";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
-import { serializeAssistantCitation } from "@aide/shared/assistantCitations";
-import { composerMathRanges } from "@aide/shared/composerInlineTokens";
+import { pastedSecretReference } from "@platy/client-runtime/secret-request";
+import type { AssistantCitation } from "@platy/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@platy/contracts/baseSchemas";
+import { serializeAssistantCitation } from "@platy/shared/assistantCitations";
+import { composerMathRanges } from "@platy/shared/composerInlineTokens";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
   selectionTouchesMentionBoundary,
   splitPromptIntoComposerSegments,
-} from "@aide/client-runtime/composer-editor/mentions";
+} from "@platy/client-runtime/composer-editor/mentions";
 import { formatTerminalContextReference } from "./lib/terminalContext";
 import { markdownMathRanges } from "./markdown/wordsHast";
 
@@ -58,7 +58,7 @@ describe("splitPromptIntoComposerSegments", () => {
   });
 
   it("collapses the entire saved key reference without turning the file into a link", () => {
-    const file = "/home/me/.aide/userdata/secrets/files/0439a05833b753350439a05833b75335";
+    const file = "/home/me/.platy/userdata/secrets/files/0439a05833b753350439a05833b75335";
     const prompt = `Use ${pastedSecretReference("OPENROUTER_API_KEY", file)} and ${pastedSecretReference("EXAMPLE", "/etc/hosts")}`;
     const segments = splitPromptIntoComposerSegments(prompt);
     expect(segments.filter((segment) => segment.type !== "text")).toEqual([

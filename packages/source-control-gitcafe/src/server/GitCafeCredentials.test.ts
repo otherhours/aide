@@ -1,11 +1,11 @@
 import { assert, describe, it } from "@effect/vitest";
-import { SecretProviderId } from "@aide/contracts/secretReference";
+import { SecretProviderId } from "@platy/contracts/secretReference";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import * as HostProcess from "@aide/shared/HostProcess";
-import type * as SourceControlHost from "@aide/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@aide/source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@platy/shared/HostProcess";
+import type * as SourceControlHost from "@platy/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@platy/source-control-testing/TestSourceControlHost";
 
 import * as GitCafeCredentials from "./GitCafeCredentials.ts";
 

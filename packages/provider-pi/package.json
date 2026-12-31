@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-pi",
+  "name": "@platy/provider-pi",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,13 +10,13 @@
     "./server/usage": "./src/server/usage.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@aide/provider-testing": "workspace:*",
+    "@platy/provider-testing": "workspace:*",
     "@earendil-works/pi-coding-agent": "1.10.0",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",

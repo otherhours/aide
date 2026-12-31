@@ -5,7 +5,7 @@ import {
   type VoiceStreamingSession,
   type VoiceInputFailure,
   type VoiceTranscriptionOptions,
-} from "@aide/client-runtime/voice-input";
+} from "@platy/client-runtime/voice-input";
 import * as Schema from "effect/Schema";
 import { requestMicrophone } from "./requestMicrophone";
 import workletUrl from "./pcmWorklet.ts?worker&url";
@@ -14,7 +14,7 @@ import {
   messageFromError,
   translatableError,
   translatableMessage,
-} from "@aide/client-runtime/errors";
+} from "@platy/client-runtime/errors";
 
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
 
@@ -155,7 +155,7 @@ export function createBrowserPcmCapture(
         audioContext = context;
         await context.audioWorklet.addModule(workletUrl);
         captureSignal.throwIfAborted();
-        const node = new AudioWorkletNode(context, "aide-pcm-capture", { channelCount: 1 });
+        const node = new AudioWorkletNode(context, "platy-pcm-capture", { channelCount: 1 });
         worklet = node;
         node.port.onmessage = ({
           data,

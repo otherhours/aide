@@ -1,14 +1,14 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { AuthEnvironmentScope } from "@aide/contracts/auth";
-import { AuthSessionId, ProjectId } from "@aide/contracts/baseSchemas";
+import type { AuthEnvironmentScope } from "@platy/contracts/auth";
+import { AuthSessionId, ProjectId } from "@platy/contracts/baseSchemas";
 import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-} from "@aide/contracts/environmentHttp";
-import { PullRequestDiffResult } from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import { fakePullRequestProvider } from "@aide/source-control-testing/fakeSourceControlDriver";
+} from "@platy/contracts/environmentHttp";
+import { PullRequestDiffResult } from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import { fakePullRequestProvider } from "@platy/source-control-testing/fakeSourceControlDriver";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

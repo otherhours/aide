@@ -1,17 +1,17 @@
-import { collectComposerModelMentions } from "@aide/client-runtime/composer-model-mentions";
-import { pastedSecretReferenceFiles } from "@aide/client-runtime/secret-request";
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import { collectAssistantCitations } from "@aide/shared/assistantCitations";
+import { collectComposerModelMentions } from "@platy/client-runtime/composer-model-mentions";
+import { pastedSecretReferenceFiles } from "@platy/client-runtime/secret-request";
+import type { AssistantCitation } from "@platy/contracts/assistantCitations";
+import { collectAssistantCitations } from "@platy/shared/assistantCitations";
 import {
   collectComposerContextReferences,
   type ComposerContextReferenceOccurrence,
-} from "@aide/shared/composerContextReferences";
+} from "@platy/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   excludeOverlappingRanges,
   type ComposerInlineToken,
-} from "@aide/shared/composerInlineTokens";
+} from "@platy/shared/composerInlineTokens";
 import { markdownMathRanges } from "./markdownMath.ts";
 
 export type ComposerPromptSegment =

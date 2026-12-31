@@ -1,6 +1,6 @@
 import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
-import { excerptExpansionOldContents, type DiffRow } from "@aide/client-runtime/review-guide-tour";
-import type { PullRequestReviewGuideExcerpt } from "@aide/contracts/pullRequestReviewGuide";
+import { excerptExpansionOldContents, type DiffRow } from "@platy/client-runtime/review-guide-tour";
+import type { PullRequestReviewGuideExcerpt } from "@platy/contracts/pullRequestReviewGuide";
 
 // Other hunks shift old-side context; expand against an excerpt-matching old side.
 // Loads with the source file's diff, which the loaded contents must reproduce.

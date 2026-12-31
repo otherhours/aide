@@ -2,15 +2,15 @@ import { useAtomValue } from "@effect/atom-react";
 import type {
   EnvironmentConnectionPresentation,
   EnvironmentPresentation,
-} from "@aide/client-runtime/connection";
+} from "@platy/client-runtime/connection";
 import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
-} from "@aide/client-runtime/state/presentation";
-import { createMcpFailuresAtom } from "@aide/client-runtime/tools-settings";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { HostPressure } from "@aide/contracts/resourceTelemetry";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@platy/client-runtime/state/presentation";
+import { createMcpFailuresAtom } from "@platy/client-runtime/tools-settings";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { HostPressure } from "@platy/contracts/resourceTelemetry";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import { shallow } from "zustand/shallow";

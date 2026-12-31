@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 
 type SettleAndAdvance = (threadRef: ScopedThreadRef) => void;
 

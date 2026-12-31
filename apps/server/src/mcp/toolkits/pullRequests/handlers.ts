@@ -4,11 +4,11 @@ import {
   PositiveInt,
   TrimmedNonEmptyString,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import { GitCommandError, GitManagerError } from "@aide/contracts/git";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import type { OrchestrationV2ThreadShell } from "@aide/contracts/orchestrationV2";
-import type { ProviderApprovalPushHooks } from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/baseSchemas";
+import { GitCommandError, GitManagerError } from "@platy/contracts/git";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
+import type { OrchestrationV2ThreadShell } from "@platy/contracts/orchestrationV2";
+import type { ProviderApprovalPushHooks } from "@platy/contracts/providerPolicy";
 import {
   type PullRequestActivity,
   type PullRequestDetail,
@@ -19,16 +19,16 @@ import {
   type PullRequestReviewThread,
   type PullRequestState,
   PullRequestListCursors,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import {
   type SourceControlFailureReason,
   SourceControlProviderError,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import type {
   PullRequestWatchUntil,
   ThreadPullRequestLink,
-} from "@aide/contracts/threadPullRequest";
-import { PullRequestProviderError } from "@aide/source-control-core/server/PullRequestProvider";
+} from "@platy/contracts/threadPullRequest";
+import { PullRequestProviderError } from "@platy/source-control-core/server/PullRequestProvider";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -133,7 +133,7 @@ const decodeListCursorsJson = Schema.decodeUnknownEffect(ListCursorsJson);
 
 const decodeCursorText = (cursor: string) =>
   Effect.fromResult(Base64Url.decodeString(cursor)).pipe(
-    // oxlint-disable-next-line aide/require-error-cause -- tool failure is encoded to the agent; a malformed cursor's decode detail adds nothing
+    // oxlint-disable-next-line platy/require-error-cause -- tool failure is encoded to the agent; a malformed cursor's decode detail adds nothing
     Effect.mapError(() => new PullRequestCursorInvalidError({})),
   );
 
@@ -142,7 +142,7 @@ const readCursors = {
   decode: (cursor: string) =>
     decodeCursorText(cursor).pipe(
       Effect.flatMap(decodeReadCursorJson),
-      // oxlint-disable-next-line aide/require-error-cause -- tool failure is encoded to the agent; a malformed cursor's decode detail adds nothing
+      // oxlint-disable-next-line platy/require-error-cause -- tool failure is encoded to the agent; a malformed cursor's decode detail adds nothing
       Effect.mapError(() => new PullRequestCursorInvalidError({})),
     ),
 };
@@ -152,7 +152,7 @@ const listCursors = {
   decode: (cursor: string) =>
     decodeCursorText(cursor).pipe(
       Effect.flatMap(decodeListCursorsJson),
-      // oxlint-disable-next-line aide/require-error-cause -- tool failure is encoded to the agent; a malformed cursor's decode detail adds nothing
+      // oxlint-disable-next-line platy/require-error-cause -- tool failure is encoded to the agent; a malformed cursor's decode detail adds nothing
       Effect.mapError(() => new PullRequestCursorInvalidError({})),
     ),
 };
@@ -398,7 +398,7 @@ const localFailureReason = (error: unknown): PullRequestLocalFailure | undefined
   const reason = git?.reason ?? chain.find(isGitManagerError)?.reason;
   if (reason !== undefined) return reason;
   if (chain.some(isPushHooksUnapproved)) return "push-hooks-unapproved";
-  // No provider has this kind: the remote is no forge aide knows, so no host was asked.
+  // No provider has this kind: the remote is no forge platy knows, so no host was asked.
   if (chain.some((cause) => isSourceControlProviderError(cause) && cause.provider === "unknown")) {
     return "unknown-host";
   }
@@ -426,7 +426,7 @@ const createFailure = (error: { readonly message: string }, detail = error.messa
 const PUSH_HOOKS_DECLINED =
   "The person declined to run this repository's push hooks. Nothing was pushed and no PR was opened.";
 const PUSH_HOOKS_UNCONFIRMED =
-  "aide has no approval from the person for this repository's push hooks. Nothing was pushed and no PR was opened. Call again to ask.";
+  "platy has no approval from the person for this repository's push hooks. Nothing was pushed and no PR was opened. Call again to ask.";
 const PUSH_HOOKS_KEPT_CHANGING =
   "This repository's push hooks kept changing while approval was asked. Nothing was pushed.";
 const LABELS_NOT_ADDED =
@@ -1864,7 +1864,7 @@ const make = Effect.gen(function* () {
                 next:
                   "The host accepted the merge request but the thread preference was not saved. Do not merge again. " +
                   (settleThread === false
-                    ? "Use aide_thread_organize unsettle to keep the thread open."
+                    ? "Use platy_thread_organize unsettle to keep the thread open."
                     : "This thread may stay open."),
               }
             : {}),

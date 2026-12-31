@@ -7,14 +7,14 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/baseSchemas";
+import { EnvironmentHttpApi } from "@platy/contracts/environmentHttp";
 import type {
   OrchestrationV2ThreadDetailSnapshot,
   OrchestrationV2DomainEvent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";

@@ -1,20 +1,20 @@
-import { CommandId } from "@aide/contracts/baseSchemas";
-import { EnvironmentHttpApi } from "@aide/contracts/environmentHttp";
+import { CommandId } from "@platy/contracts/baseSchemas";
+import { EnvironmentHttpApi } from "@platy/contracts/environmentHttp";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./aide.ts";
+import { makeState, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "A file inside the workspace opens in the right panel from a tracked repository diff",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo", { ".gitignore": "/api/\n" });
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo", { ".gitignore": "/api/\n" });
     const repository = `${project}/api`;
     const file = "api-notes.txt";
     await runPromise(
@@ -37,11 +37,11 @@ test(
         yield* fs.writeFileString(`${repository}/${file}`, "Updated API notes\n");
       }),
     );
-    await aide.open("/");
+    await platy.open("/");
     await screen.getByRole("textbox").waitFor();
     await runPromise(
       Effect.gen(function* () {
-        const { stdout } = yield* makeState(AIDE_HOME).cli([
+        const { stdout } = yield* makeState(PLATY_HOME).cli([
           "auth",
           "session",
           "issue",
@@ -63,12 +63,12 @@ test(
         });
       }).pipe(Effect.provide(FetchHttpClient.layer)),
     );
-    const thread = await aide.thread({
+    const thread = await platy.thread({
       project,
       title: "Inspect API changes",
       messages: ["first"],
     });
-    await aide.open(thread);
+    await platy.open(thread);
 
     await screen.getByRole("button", "Toggle right panel", { exact: true }).tap();
     await screen.getByText("Diff", { exact: true }).tap();

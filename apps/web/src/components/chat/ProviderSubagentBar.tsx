@@ -1,10 +1,10 @@
-import { toServerClock } from "@aide/client-runtime/clock";
+import { toServerClock } from "@platy/client-runtime/clock";
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@aide/client-runtime/state/thread-execution";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { isOrchestrationV2WorkActive } from "@aide/contracts/orchestrationV2";
+} from "@platy/client-runtime/state/thread-execution";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { isOrchestrationV2WorkActive } from "@platy/contracts/orchestrationV2";
 import { T, useGT, useMessages } from "gt-react";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";

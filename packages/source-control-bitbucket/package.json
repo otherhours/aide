@@ -1,5 +1,5 @@
 {
-  "name": "@aide/source-control-bitbucket",
+  "name": "@platy/source-control-bitbucket",
   "private": true,
   "type": "module",
   "exports": {
@@ -8,14 +8,14 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
-    "@aide/source-control-core": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
+    "@platy/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@aide/source-control-testing": "workspace:*",
+    "@platy/source-control-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@types/node": "catalog:",

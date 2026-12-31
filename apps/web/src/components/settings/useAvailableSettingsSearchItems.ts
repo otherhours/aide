@@ -1,7 +1,7 @@
 import { useMessages } from "gt-react";
-import { hiddenSettingsVisible } from "@aide/client-runtime/hidden-settings";
-import { hasFeatureFlag } from "@aide/client-runtime/state/server";
-import { AuthEnvironmentMaintainScope } from "@aide/contracts/auth";
+import { hiddenSettingsVisible } from "@platy/client-runtime/hidden-settings";
+import { hasFeatureFlag } from "@platy/client-runtime/state/server";
+import { AuthEnvironmentMaintainScope } from "@platy/contracts/auth";
 
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
@@ -14,7 +14,7 @@ import { usePeerLinkHosts } from "~/state/peerLinks";
 import { useEnvironmentQuery } from "~/state/query";
 import { useEnvironmentScope } from "~/state/session";
 import { isWslSettingsRowVisible } from "./ConnectionsSettings.logic";
-import { isProviderSettingsEnvironmentAvailable } from "@aide/client-runtime/provider-instance-settings";
+import { isProviderSettingsEnvironmentAvailable } from "@platy/client-runtime/provider-instance-settings";
 import {
   filterAvailableSettingsSearchItems,
   getThreadAutoSettlementSearchAvailability,

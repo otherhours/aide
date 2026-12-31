@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSettingsPatch, UsageModelPriceOverride } from "@aide/contracts/settings";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerSettingsPatch, UsageModelPriceOverride } from "@platy/contracts/settings";
 import { getMessages, msg } from "gt-react";
 
 export interface UsagePriceTarget {

@@ -1,11 +1,11 @@
-import { ProjectId, type EnvironmentId, type ThreadId } from "@aide/contracts/baseSchemas";
+import { ProjectId, type EnvironmentId, type ThreadId } from "@platy/contracts/baseSchemas";
 import {
   foldSearchQuery,
   isMessageWordMatch,
   rankSearchItems,
   scoreThreadSearch,
   type ThreadSearchSubject,
-} from "@aide/shared/paletteSearch";
+} from "@platy/shared/paletteSearch";
 
 import { scopeThreadRef, scopedThreadKey } from "../environment/scoped.ts";
 import { threadKey as threadEntityKey } from "./entities.ts";

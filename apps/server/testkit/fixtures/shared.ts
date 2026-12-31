@@ -1,7 +1,7 @@
 import { assert } from "@effect/vitest";
-import { CommandId, MessageId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import { CommandId, MessageId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2Command,
@@ -12,13 +12,13 @@ import {
   type OrchestrationV2TurnItem,
   type OrchestrationV2UserMessageInputIntent,
   type ProviderReplayTranscript,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId, type ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId, type ProviderDriverKind } from "@platy/contracts/providerInstance";
 import type {
   ProviderInteractionMode,
   ProviderUserInputAnswers,
   RuntimeMode,
-} from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/providerPolicy";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
@@ -27,7 +27,7 @@ import type {
   OrchestratorV2ScenarioResult,
   OrchestratorV2ScenarioStep,
 } from "../OrchestratorScenario.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import type { RuntimePolicyV2Override } from "../../src/orchestration-v2/RuntimePolicy.ts";
 
 export const SIMPLE_PROMPT = "Respond with the following text: fixture simple ok";
@@ -1478,7 +1478,7 @@ export function assertNoAcpClientFileOrTerminalRequests(transcript: ProviderRepl
   assert.deepInclude(
     frames.find((frame) => frame.method === "initialize")?.params?.clientCapabilities ?? {},
     { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
-    "aide must not advertise client fs or terminals",
+    "platy must not advertise client fs or terminals",
   );
   assert.deepEqual(
     frames.flatMap((frame) =>
@@ -1487,7 +1487,7 @@ export function assertNoAcpClientFileOrTerminalRequests(transcript: ProviderRepl
         : [],
     ),
     [],
-    "the agent must not route file or terminal work through aide",
+    "the agent must not route file or terminal work through platy",
   );
 }
 

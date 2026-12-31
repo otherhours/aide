@@ -12,23 +12,23 @@ import * as Result from "effect/Result";
 import * as Semaphore from "effect/Semaphore";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
 import {
   PullRequestOperationError,
   type PullRequestDetail,
   type PullRequestRef,
   type PullRequestStack,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import type {
   PullRequestReviewGuide,
   PullRequestReviewGuideResult,
   PullRequestReviewGuideRun,
-} from "@aide/contracts/pullRequestReviewGuide";
-import type { ThreadPullRequestKey } from "@aide/contracts/threadPullRequest";
-import type { ReviewGuideStackLayer } from "@aide/provider-core/server/textGeneration";
-import { withoutRemoteUrlCredentials } from "@aide/shared/cloneUrl";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@platy/contracts/pullRequestReviewGuide";
+import type { ThreadPullRequestKey } from "@platy/contracts/threadPullRequest";
+import type { ReviewGuideStackLayer } from "@platy/provider-core/server/textGeneration";
+import { withoutRemoteUrlCredentials } from "@platy/shared/cloneUrl";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
 import * as ServerConfig from "../config.ts";
@@ -74,7 +74,7 @@ export class PullRequestReviewGuideService extends Context.Service<
       PullRequestService.PullRequestError
     >;
   }
->()("aide/pullRequest/PullRequestReviewGuideService") {}
+>()("platy/pullRequest/PullRequestReviewGuideService") {}
 
 const keyString = (key: ThreadPullRequestKey) => `${key.host}/${key.repository}#${key.number}`;
 
@@ -247,7 +247,7 @@ const make = Effect.gen(function* () {
         ),
       );
     // FETCH_HEAD is workspace-global; isolate this run's base from concurrent fetches.
-    const baseRef = `refs/aide/review-guide/${runId}/base`;
+    const baseRef = `refs/platy/review-guide/${runId}/base`;
     // Registered before the fetch: git can write the ref before an interrupt reaches the fetch.
     yield* Effect.addFinalizer(() =>
       git

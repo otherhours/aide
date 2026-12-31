@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
-test("Semicolon CSV keeps commas in names", WEB, async ({ aide, app, browser, screen }) => {
-  const project = await aide.project("demo", {
+test("Semicolon CSV keeps commas in names", WEB, async ({ platy, app, browser, screen }) => {
+  const project = await platy.project("demo", {
     "people.csv": "Last, first;Role\nDoe, Jane;Engineer\nRoe, Rick;Designer\nPrince;Artist\n",
   });
-  const thread = await aide.thread({ project, title: "Check people", messages: ["Start"] });
-  await aide.open(thread);
+  const thread = await platy.thread({ project, title: "Check people", messages: ["Start"] });
+  await platy.open(thread);
   await screen.getByText("fixture turn complete", { exact: false }).waitFor();
   await browser.keyboard.press("Control+p");
   await screen.getByPlaceholder("Search files…").fill("people.csv");

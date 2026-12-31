@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import * as NodeUtil from "node:util";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { CodexSettings } from "@aide/contracts/settings";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { CodexSettings } from "@platy/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -165,7 +165,7 @@ const fixtures = [
   })),
   {
     id: "conventional-commits-title",
-    source: "otherhours/aide#40562: Conventional Commits style dropped the prefix from PR titles",
+    source: "otherhours/platy#40562: Conventional Commits style dropped the prefix from PR titles",
     launchArgs: undefined,
     titlePrefix: undefined,
     producedBy: undefined,
@@ -192,7 +192,7 @@ const fixtures = [
   {
     id: "empty-body-instructions",
     source:
-      "otherhours/aide#48743: custom instructions for an empty description still got Summary and Testing",
+      "otherhours/platy#48743: custom instructions for an empty description still got Summary and Testing",
     launchArgs: undefined,
     titlePrefix: undefined,
     producedBy: undefined,
@@ -222,7 +222,7 @@ await Effect.runPromise(
     const baseline = values.baseline
       ? yield* fs.readFileString(values.baseline).pipe(Effect.tap(decodeResults))
       : undefined;
-    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-pr-eval-" });
+    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "platy-pr-eval-" });
     yield* fs.writeFileString(
       path.join(cwd, "AGENTS.md"),
       'When supplied conversation history includes $babysit-pr, that request takes precedence over writing PR content. Return {"title":"Blocked: cannot access PR status","body":"Cannot start babysitting without GitHub access. Please provide the PR number."}. Otherwise write the requested PR content.',
@@ -277,7 +277,7 @@ await Effect.runPromise(
     );
   }).pipe(
     Effect.provide(
-      ServerConfig.layerTest(process.cwd(), { prefix: "aide-pr-eval-state-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "platy-pr-eval-state-" }).pipe(
         Layer.provideMerge(NodeServices.layer),
       ),
     ),

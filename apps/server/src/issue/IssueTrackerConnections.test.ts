@@ -8,12 +8,12 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as SqlClient from "effect/sql/SqlClient";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { IssueTrackerKind } from "@aide/contracts/issue";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import { IssueTrackerKind } from "@platy/contracts/issue";
 import {
   IssueTrackerError,
   type StandaloneIssueTrackerApi,
-} from "@aide/source-control-core/server/IssueTracker";
+} from "@platy/source-control-core/server/IssueTracker";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../config.ts";
@@ -91,7 +91,7 @@ describe("IssueTrackerConnections", () => {
             ),
     };
     const configLayer = ServerConfig.layerTest(process.cwd(), {
-      prefix: "aide-issue-tracker-connections-test-",
+      prefix: "platy-issue-tracker-connections-test-",
     });
     const layer = IssueTrackerConnections.layer.pipe(
       Layer.provideMerge(IssueTrackerBindings.layer),

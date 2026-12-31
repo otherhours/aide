@@ -1,10 +1,10 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import type {
   PullRequestReaction,
   PullRequestReactionContent,
   PullRequestRef,
-} from "@aide/contracts/pullRequest";
+} from "@platy/contracts/pullRequest";
 import { msg, useGT, useLocale, useMessages } from "gt-react";
 import { SmilePlusIcon } from "lucide-react";
 import { useState } from "react";
@@ -24,7 +24,7 @@ import {
   pullRequestReactionTooltip,
   retainPendingPullRequestReactions,
   togglePullRequestReaction,
-} from "@aide/client-runtime/pull-request-reactions";
+} from "@platy/client-runtime/pull-request-reactions";
 
 const PILL_CLASS =
   "inline-flex h-6 shrink-0 items-center gap-1 rounded-full border px-2 text-xs outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";

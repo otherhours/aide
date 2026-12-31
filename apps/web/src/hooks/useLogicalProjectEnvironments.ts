@@ -1,14 +1,14 @@
-import { availableScratchWorkspaceRoot } from "@aide/client-runtime/operations/projects";
-import { isScratchProject } from "@aide/client-runtime/state/projects";
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { availableScratchWorkspaceRoot } from "@platy/client-runtime/operations/projects";
+import { isScratchProject } from "@platy/client-runtime/state/projects";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import {
   selectGroupProjectPerEnvironment,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@platy/client-runtime/state/project-grouping";
 import { useProjects } from "../state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
 import { useClientSettings } from "./useSettings";

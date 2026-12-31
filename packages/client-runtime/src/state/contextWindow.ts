@@ -1,17 +1,17 @@
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2ProviderTurn,
   OrchestrationV2ProviderTurnTokenUsage,
   OrchestrationV2ProviderThread,
-} from "@aide/contracts/orchestrationV2";
-import type { ThreadTokenUsageSnapshot } from "@aide/contracts/providerRuntime";
-import type { ServerProvider } from "@aide/contracts/server";
-import { resolveIdleCompaction, type ServerSettings } from "@aide/contracts/settings";
+} from "@platy/contracts/orchestrationV2";
+import type { ThreadTokenUsageSnapshot } from "@platy/contracts/providerRuntime";
+import type { ServerProvider } from "@platy/contracts/server";
+import { resolveIdleCompaction, type ServerSettings } from "@platy/contracts/settings";
 import {
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
   isClaudeResumeCompactionQuestion,
   resumeCompactionAvailableAtMs,
-} from "@aide/shared/claudeCompaction";
+} from "@platy/shared/claudeCompaction";
 import * as DateTime from "effect/DateTime";
 
 import { resolvePendingHandoff } from "../handoff.ts";

@@ -3,9 +3,9 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@aide/client-runtime/environment";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
-import type { DesktopPreviewFavicon } from "@aide/contracts/ipc";
+} from "@platy/client-runtime/environment";
+import type { ScopedProjectRef, ScopedThreadRef } from "@platy/contracts/environment";
+import type { DesktopPreviewFavicon } from "@platy/contracts/ipc";
 import * as Option from "effect/Option";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -29,7 +29,7 @@ import {
 import { useComposerDraftStore } from "./composerDraftStore";
 import { createMemoryStorage, type StateStorage } from "./lib/storage";
 
-const BROWSER_FAVICON_STORAGE_KEY = "aide:browser-favicons:v1";
+const BROWSER_FAVICON_STORAGE_KEY = "platy:browser-favicons:v1";
 const MAX_PENDING_ORIGINS_PER_THREAD = 10;
 const MAX_PENDING_THREADS = 20;
 

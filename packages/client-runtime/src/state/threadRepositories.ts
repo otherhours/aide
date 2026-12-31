@@ -1,21 +1,21 @@
 import { mSource, msg, plural, part } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { CheckpointScopeId, RunId } from "@aide/contracts/baseSchemas";
-import type { ThreadTurnRepositoryDiff } from "@aide/contracts/checkpointDiff";
-import type { VcsStatusResult } from "@aide/contracts/git";
+import type { CheckpointScopeId, RunId } from "@platy/contracts/baseSchemas";
+import type { ThreadTurnRepositoryDiff } from "@platy/contracts/checkpointDiff";
+import type { VcsStatusResult } from "@platy/contracts/git";
 import {
   repositoryRewindCheckpoint,
   type OrchestrationV2Checkpoint,
   type OrchestrationV2CheckpointFileTotals,
   type OrchestrationV2CheckpointScope,
   type OrchestrationV2ThreadProjection,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   type TaskFolder,
   type WorkspaceFolder,
-} from "@aide/contracts/workspaceFolders";
-import { fileBasename, isAbsolutePath } from "@aide/shared/path";
+} from "@platy/contracts/workspaceFolders";
+import { fileBasename, isAbsolutePath } from "@platy/shared/path";
 
 type ChangedFiles = OrchestrationV2Checkpoint["files"];
 

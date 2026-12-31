@@ -1,17 +1,17 @@
 import { useOwnerWindow } from "../../lib/ownerWindow";
 import { T, msg, useGT, useMessages } from "gt-react";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
 import { useStableCallback } from "../../hooks/useStableCallback";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { type EnvironmentConnectionPresentation } from "@aide/client-runtime/connection";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { type EnvironmentConnectionPresentation } from "@platy/client-runtime/connection";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import { WifiOffIcon } from "lucide-react";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { environmentCatalog } from "../../connection/catalog";
@@ -28,7 +28,7 @@ import type { ComposerBannerStackItem } from "./ComposerBannerStack";
 import { ENVIRONMENT_RECONNECT_WARNING_GRACE_MS } from "../ChatView.logic";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { Button } from "../ui/button";
-import { refusedUpdateReason, serverUpdateFailureText } from "@aide/client-runtime/state/server";
+import { refusedUpdateReason, serverUpdateFailureText } from "@platy/client-runtime/state/server";
 import {
   ServerUpdateAction,
   ServerUpdateErrorText,
@@ -162,7 +162,7 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
   const versionMismatchServerLabel =
     versionMismatchServerName !== null
       ? gt`${{ environment: versionMismatchServerName }} server`
-      : gt({ context: "noun, the aide server" })`server`;
+      : gt({ context: "noun, the platy server" })`server`;
   const serverUpdateEnvironmentId = activeThreadEnvironmentId;
   const versionMismatchSelfUpdate = resolveServerSelfUpdateCapability(serverConfig);
   const versionMismatchInstallation = serverConfig?.environment.capabilities.serverInstallation;

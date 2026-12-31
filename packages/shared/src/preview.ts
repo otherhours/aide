@@ -1,4 +1,4 @@
-import type { BrowserSearchEngine } from "@aide/contracts/settings";
+import type { BrowserSearchEngine } from "@platy/contracts/settings";
 import * as Schema from "effect/Schema";
 
 import {

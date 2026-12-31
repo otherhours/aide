@@ -6,12 +6,12 @@ import {
   secretRequestReference,
   type PastedSecretSource,
   type SecretRequestSource,
-} from "@aide/client-runtime/secret-request";
-import { hasFeatureFlag } from "@aide/client-runtime/state/server";
-import { AuthProvidersManageScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SecretProviderId } from "@aide/contracts/secretReference";
-import type { ServerSettings } from "@aide/contracts/settings";
+} from "@platy/client-runtime/secret-request";
+import { hasFeatureFlag } from "@platy/client-runtime/state/server";
+import { AuthProvidersManageScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SecretProviderId } from "@platy/contracts/secretReference";
+import type { ServerSettings } from "@platy/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { EyeIcon, EyeOffIcon } from "lucide-react";

@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolveEnvironmentMachineKind } from "@aide/contracts/server";
+import { resolveEnvironmentMachineKind } from "@platy/contracts/server";
 import {
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
   type PullRequestRoutingPermission,
-} from "@aide/client-runtime/connection";
-import { PULL_REQUEST_ROUTING_OPTIONS } from "@aide/client-runtime/pull-request-routing-options";
+} from "@platy/client-runtime/connection";
+import { PULL_REQUEST_ROUTING_OPTIONS } from "@platy/client-runtime/pull-request-routing-options";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

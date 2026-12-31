@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@aide/contracts/ipc";
+import type { PreviewAnnotationPayload } from "@platy/contracts/ipc";
 
 import { dataUrlToFile } from "./imageCompression";
 

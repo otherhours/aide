@@ -3,7 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   commandIndicatesFailure,
   compactDynamicToolOutput,
-  compactAideMcpToolOutput,
+  compactPlatyMcpToolOutput,
   homeWidgetIdFromToolItem,
   mcpToolResultOutput,
   SEND_TO_USER_MAX_LENGTH,
@@ -13,7 +13,7 @@ import {
 } from "./toolOutput.ts";
 
 describe("compactDynamicToolOutput", () => {
-  it("extracts IDs and outcomes through the MCP result envelopes used by aide summaries", () => {
+  it("extracts IDs and outcomes through the MCP result envelopes used by platy summaries", () => {
     const metadata = { threadId: "thread-1", messageId: "message-1", watching: false };
     const json = JSON.stringify({ ...metadata, response: "Private response body" });
     for (const value of [
@@ -39,26 +39,26 @@ describe("compactDynamicToolOutput", () => {
     // OpenCode 2 Code Mode reports a script's nested send_to_user call as one `execute` item.
     const output = JSON.stringify({ sentMessage: "Draft", message: "Shown to the user." });
     expect(sentMessageFromToolItem({ toolName: "execute", output })).toBe("Draft");
-    expect(compactAideMcpToolOutput("aide-code.send_to_user", output)).toEqual({
+    expect(compactPlatyMcpToolOutput("platy-code.send_to_user", output)).toEqual({
       sentMessage: "Draft",
     });
     expect(
-      compactAideMcpToolOutput("aide-code.preview_recording_stop", {
+      compactPlatyMcpToolOutput("platy-code.preview_recording_stop", {
         structuredContent: { id: "thread-rec-1", path: "/tmp/rec.webm" },
       }),
     ).toEqual({ id: "thread-rec-1" });
     expect(
-      compactAideMcpToolOutput("aide-code.preview_recording_stop", {
+      compactPlatyMcpToolOutput("platy-code.preview_recording_stop", {
         isError: true,
         id: "ignored",
       }),
     ).toEqual({ isError: true });
-    expect(compactAideMcpToolOutput("other.send_to_user", output)).toBeUndefined();
+    expect(compactPlatyMcpToolOutput("other.send_to_user", output)).toBeUndefined();
   });
 
   it("keeps a saved widget's id through the server's compaction and the client's", () => {
     const content = JSON.stringify({ widget: { id: "home-widget:1", title: "Game night" } });
-    const toolName = "mcp__aide__aide_widget_set";
+    const toolName = "mcp__platy__platy_widget_set";
     const wire = compactDynamicToolOutput({ content }, toolName);
     expect(homeWidgetIdFromToolItem({ toolName, output: wire })).toBe("home-widget:1");
   });

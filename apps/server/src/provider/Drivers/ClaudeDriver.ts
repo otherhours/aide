@@ -1,6 +1,6 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
-import { ClaudeSettings } from "@aide/contracts/settings";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
+import { ClaudeSettings } from "@platy/contracts/settings";
 import * as Cache from "effect/Cache";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -16,16 +16,16 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { makeUnavailableUsageLimits } from "@aide/provider-core/server/usageLimits";
+import { makeUnavailableUsageLimits } from "@platy/provider-core/server/usageLimits";
 
 import { makeClaudeTextGeneration } from "../../textGeneration/ClaudeTextGeneration.ts";
-import * as ProviderLatestVersions from "@aide/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@platy/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
 import * as ServerConfig from "../../config.ts";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as ProviderEventLoggers from "@aide/provider-core/server/ProviderEventLoggers";
-import { makeLazyProviderAdapter } from "@aide/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@aide/provider-core/server/selectionTransition";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import * as ProviderEventLoggers from "@platy/provider-core/server/ProviderEventLoggers";
+import { makeLazyProviderAdapter } from "@platy/provider-core/server/lazyAdapter";
+import { turnScopedSelectionTransition } from "@platy/provider-core/server/selectionTransition";
 import {
   ClaudeAgentSdkQueryRunnerError,
   ClaudeProviderCapabilities,
@@ -43,8 +43,8 @@ import {
   probeClaudeWorkspaceSnapshot,
   type ClaudeCapabilitiesProbe,
 } from "../ClaudeProvider.ts";
-import { makeManagedServerProvider } from "@aide/provider-core/server/managedProvider";
-import * as ModelCatalog from "@aide/provider-core/server/ModelCatalog";
+import { makeManagedServerProvider } from "@platy/provider-core/server/managedProvider";
+import * as ModelCatalog from "@platy/provider-core/server/ModelCatalog";
 import {
   resolveClaudeModelCatalog,
   scopeClaudeUpgradeMessageToChannel,
@@ -57,14 +57,14 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@aide/provider-core/server/driver";
-import { withInstanceIdentity } from "@aide/provider-core/server/instanceIdentity";
-import { enrichProviderSnapshotWithVersionAdvisory } from "@aide/provider-core/server/maintenanceResolver";
+} from "@platy/provider-core/server/driver";
+import { withInstanceIdentity } from "@platy/provider-core/server/instanceIdentity";
+import { enrichProviderSnapshotWithVersionAdvisory } from "@platy/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@aide/provider-core/server/snapshotSettings";
+} from "@platy/provider-core/server/snapshotSettings";
 import {
   makeClaudeCapabilitiesCacheKey,
   makeClaudeContinuationGroupKey,
@@ -73,7 +73,7 @@ import {
   resolveClaudeHomePath,
 } from "./ClaudeHome.ts";
 import { makeClaudeAuth } from "../ClaudeAuth.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import { makeClaudeMaintenanceResolution } from "./ClaudeMaintenance.ts";
 const decodeClaudeSettings = Schema.decodeSync(ClaudeSettings);
 
@@ -236,7 +236,7 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
       modelRoutes.route,
     );
 
-    // The organization ID comes from Claude's sign-in file, which aide reads only with usage access.
+    // The organization ID comes from Claude's sign-in file, which platy reads only with usage access.
     const readOrganizationId = usageAccess.pipe(
       Effect.flatMap((allowed) =>
         allowed ? ClaudeResetCredits.readClaudeOrganizationId(accountConfigPath) : Effect.undefined,
@@ -316,7 +316,7 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
               stateDir,
               catalog,
               scopedLimitNames,
-              // Reset credits need Claude's sign-in token, which aide reads only with usage access.
+              // Reset credits need Claude's sign-in token, which platy reads only with usage access.
               (version) =>
                 usageAccess.pipe(
                   Effect.flatMap((allowed) =>
@@ -394,7 +394,7 @@ export const ClaudeDriver: ProviderDriver<ClaudeSettings, ClaudeDriverEnv, Path.
         response: capabilities.usage,
         checkedAt: capabilities.usageCheckedAt ?? checkedAt,
       });
-      // Reset credits need Claude's sign-in token, which aide reads only with usage access.
+      // Reset credits need Claude's sign-in token, which platy reads only with usage access.
       const resetCredits =
         usesSavedOAuth && !usageLimits.unavailable && version && (yield* usageAccess)
           ? yield* ClaudeResetCredits.readClaudeResetCredits(configDir, version)

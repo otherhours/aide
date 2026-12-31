@@ -3,7 +3,7 @@ import {
   ClientCapabilities,
   PlatformConnectionSource,
   Persistence,
-} from "@aide/client-runtime/platform";
+} from "@platy/client-runtime/platform";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
@@ -19,20 +19,20 @@ import {
   PrimaryConnectionTarget,
   sshTargetKey,
   Wakeups,
-} from "@aide/client-runtime/connection";
-import { bootstrapRemoteBearerSession } from "@aide/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@aide/client-runtime/environment";
-import { managedRelayAccountChanges, managedRelaySessionAtom } from "@aide/client-runtime/relay";
-import { clearIssueCommentDraftsEnvironment } from "@aide/client-runtime/state/issues";
-import { AuthStandardClientScopes } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+} from "@platy/client-runtime/connection";
+import { bootstrapRemoteBearerSession } from "@platy/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@platy/client-runtime/environment";
+import { managedRelayAccountChanges, managedRelaySessionAtom } from "@platy/client-runtime/relay";
+import { clearIssueCommentDraftsEnvironment } from "@platy/client-runtime/state/issues";
+import { AuthStandardClientScopes } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   type DesktopBridge,
   type DesktopEnvironmentBootstrap,
   type DesktopSshEnvironmentBootstrap,
   type DesktopSshEnvironmentTarget,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@aide/contracts/ipc";
+} from "@platy/contracts/ipc";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -70,7 +70,7 @@ import {
 import * as ConnectionStorage from "./storage";
 import { browserThreadTriageOutboxStore } from "./threadTriageOutboxStore";
 import { clientPresentationMetadata } from "./clientMetadata";
-import { translatableDetail } from "@aide/client-runtime/errors";
+import { translatableDetail } from "@platy/client-runtime/errors";
 
 function currentNetworkStatus(): "unknown" | "offline" | "online" {
   if (typeof navigator === "undefined") {
@@ -337,7 +337,7 @@ const authenticateDesktopSshEnvironment = Effect.fn(
         return yield* new ConnectionBlockedError({
           reason: "configuration",
           detail: m(
-            msg`${{ label: descriptor.label }} runs aide ${{ serverVersion: descriptor.serverVersion }}, but this desktop is ${{ appVersion }}, and that server could not accept its pairing. Restart the aide server on ${{ label: descriptor.label }} so it runs ${{ appVersion }}, then retry.`,
+            msg`${{ label: descriptor.label }} runs platy ${{ serverVersion: descriptor.serverVersion }}, but this desktop is ${{ appVersion }}, and that server could not accept its pairing. Restart the platy server on ${{ label: descriptor.label }} so it runs ${{ appVersion }}, then retry.`,
           ),
         });
       }),
@@ -403,7 +403,7 @@ export const prepareDesktopSshEnvironment = Effect.fn("web.connectionPlatform.ss
   },
 );
 
-const ANALYTICS_DEVICE_ID_KEY = "aide:analytics-device-id";
+const ANALYTICS_DEVICE_ID_KEY = "platy:analytics-device-id";
 
 // Lives as long as this browser profile's site data. Storage can be blocked, which only drops the id.
 const analyticsDevice = {

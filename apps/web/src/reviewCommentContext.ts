@@ -1,21 +1,21 @@
 import type { FileDiffMetadata, SelectedLineRange, SelectionSide } from "@pierre/diffs";
 import type { TextDocument } from "@pierre/diffs/edit";
-import { PullRequestContextMetadata } from "@aide/contracts/composerContext";
-import type { PullRequestReviewPosition } from "@aide/contracts/pullRequest";
+import { PullRequestContextMetadata } from "@platy/contracts/composerContext";
+import type { PullRequestReviewPosition } from "@platy/contracts/pullRequest";
 import * as Schema from "effect/Schema";
-import { quoteGitPatchPath } from "@aide/shared/gitPatchPath";
+import { quoteGitPatchPath } from "@platy/shared/gitPatchPath";
 import {
   type DiffExcerptLine,
   diffChangeMarker,
   findDiffExcerpt,
   formatDiffExcerpt,
-} from "@aide/shared/diffExcerpt";
+} from "@platy/shared/diffExcerpt";
 import {
   FILE_COMMENT_SECTION_TITLE,
   inferReviewCommentFenceLanguage,
   isFileReviewSectionId,
   resolveReviewCommentSectionTitle,
-} from "@aide/shared/reviewCommentFormat";
+} from "@platy/shared/reviewCommentFormat";
 
 import { isLineInFileDiff } from "./components/pullRequest/pullRequestDiff.logic";
 
@@ -126,7 +126,7 @@ export function buildFileReviewComment(input: {
     filePath: input.filePath,
     startIndex: startLine - 1,
     endIndex: endLine - 1,
-    // oxlint-disable-next-line aide/no-untranslated-copy -- stored in the review comment record sent to the agent
+    // oxlint-disable-next-line platy/no-untranslated-copy -- stored in the review comment record sent to the agent
     rangeLabel: startLine === endLine ? `L${startLine}` : `L${startLine} to L${endLine}`,
     text: trimmedText,
     diff: fileCommentDiff(input.contents, startLine, endLine),

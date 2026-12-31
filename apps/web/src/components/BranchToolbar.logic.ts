@@ -1,16 +1,16 @@
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind, WorktreeSubmodules } from "@aide/contracts/environment";
-import type { VcsRef } from "@aide/contracts/git";
-import { gitCommandErrorDetail, thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { ThreadStructureRuntime } from "@aide/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind, WorktreeSubmodules } from "@platy/contracts/environment";
+import type { VcsRef } from "@platy/contracts/git";
+import { gitCommandErrorDetail, thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { ThreadStructureRuntime } from "@platy/client-runtime/state/shell";
 import * as Schema from "effect/Schema";
 import { type M, mSource, msg } from "gt-react";
-import { refSearchMatches, sanitizeNewRefName } from "@aide/shared/git";
-import { workspaceRelativeFilePath } from "@aide/shared/path";
-import { toSortableTimestamp } from "@aide/client-runtime/state/thread-sort";
+import { refSearchMatches, sanitizeNewRefName } from "@platy/shared/git";
+import { workspaceRelativeFilePath } from "@platy/shared/path";
+import { toSortableTimestamp } from "@platy/client-runtime/state/thread-sort";
 import type { MessageResolver } from "../i18n/messages";
 import { deriveCanInterruptRunningThread } from "../session-logic";
-export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@aide/shared/git";
+export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@platy/shared/git";
 
 export function toBranchActionErrorMessage(error: unknown, m: M): string {
   return (

@@ -1,8 +1,8 @@
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { isManagedDriverAllowed } from "@aide/contracts/managedPolicy";
-import { isProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerConfig, ServerProvider } from "@aide/contracts/server";
-import { resolveReportedProviderEnabled } from "@aide/contracts/settings";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@platy/contracts/managedPolicy";
+import { isProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerConfig, ServerProvider } from "@platy/contracts/server";
+import { resolveReportedProviderEnabled } from "@platy/contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 import {

@@ -2,14 +2,14 @@
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, test, WEB } from "./aide.ts";
+import { makeState, test, WEB } from "./platy.ts";
 
 test(
   "Disconnecting an offline server keeps a thread opened on another server",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const localProject = await aide.project("Local project");
-    const local = await aide.thread({
+  async ({ platy, app, browser, screen }) => {
+    const localProject = await platy.project("Local project");
+    const local = await platy.thread({
       project: localProject,
       title: "Local work",
       messages: ["Resume my notes"],
@@ -49,7 +49,7 @@ test(
         };
       });
 
-      await aide.open("/settings/connections");
+      await platy.open("/settings/connections");
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog", "Add Environment", { exact: true });
       await dialog.getByPlaceholder("backend.example.com").fill(host);

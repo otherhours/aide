@@ -47,7 +47,7 @@ const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
 const encoder = new TextEncoder();
 
 /**
- * Reads a SHA-1 index that aide wrote itself (versions 2 and 3). Anything else, including
+ * Reads a SHA-1 index that platy wrote itself (versions 2 and 3). Anything else, including
  * conflicts, sparse entries, split indexes and fsmonitor data, returns null so callers use Git.
  */
 export function parseIndex(bytes: Uint8Array): ParsedIndex | null {

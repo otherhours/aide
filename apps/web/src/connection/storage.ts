@@ -24,10 +24,10 @@ import {
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
   storedThreadIsOlderThan,
-} from "@aide/client-runtime/platform";
-import { TokenStore } from "@aide/client-runtime/authorization";
+} from "@platy/client-runtime/platform";
+import { TokenStore } from "@platy/client-runtime/authorization";
 import { getMessages, msg } from "gt-react";
-import { translatableDetail, translatableMessage } from "@aide/client-runtime/errors";
+import { translatableDetail, translatableMessage } from "@platy/client-runtime/errors";
 import {
   ConnectionTransientError,
   ConnectionBlockedError,
@@ -37,11 +37,11 @@ import {
   StoredPullRequestRoutingPermission,
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
-} from "@aide/client-runtime/connection";
-import { EnvironmentQueryStore } from "@aide/client-runtime/state/query-persistence";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { VcsListRefsResult } from "@aide/contracts/git";
-import { ServerConfig } from "@aide/contracts/server";
+} from "@platy/client-runtime/connection";
+import { EnvironmentQueryStore } from "@platy/client-runtime/state/query-persistence";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { VcsListRefsResult } from "@platy/contracts/git";
+import { ServerConfig } from "@platy/contracts/server";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -55,7 +55,7 @@ import * as Stream from "effect/Stream";
 import { projectFaviconCache } from "../assets/projectFaviconCache";
 import { browserThreadTriageOutboxStore } from "./threadTriageOutboxStore";
 
-const DATABASE_NAME = "aide:connection-runtime";
+const DATABASE_NAME = "platy:connection-runtime";
 const DATABASE_VERSION = 5;
 const CATALOG_STORE_NAME = "catalog";
 const SHELL_STORE_NAME = "shell";
@@ -702,8 +702,8 @@ export const makeCatalogStore = Effect.fn("web.connectionStorage.makeCatalogStor
 
 // The stored names predate the rename and stay, so a tab still on an older version and an
 // updated one read and revoke the same grants.
-const PULL_REQUEST_ROUTING_KEY_PREFIX = "aide:github-routing:";
-const PULL_REQUEST_ROUTING_CHANGED = "aide:github-routing-changed";
+const PULL_REQUEST_ROUTING_KEY_PREFIX = "platy:github-routing:";
+const PULL_REQUEST_ROUTING_CHANGED = "platy:github-routing-changed";
 const isStoredPullRequestRoutingPermission = Schema.is(StoredPullRequestRoutingPermission);
 const encodeStoredPullRequestRoutingPermission = Schema.encodeSync(
   Schema.fromJsonString(StoredPullRequestRoutingPermission),

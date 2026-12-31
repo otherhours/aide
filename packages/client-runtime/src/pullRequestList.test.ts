@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { PullRequestListEntry } from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import type { PullRequestListEntry } from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 
 import {
   DEFAULT_PR_LIST_CONTROLS,
@@ -20,10 +20,10 @@ function entry(
     host: "github.com",
     projectId: ProjectId.make("project"),
     projectTitle: "code",
-    repository: "aide/code",
+    repository: "platy/code",
     number,
     title: `PR ${number}`,
-    url: `https://github.com/aide/code/pull/${number}`,
+    url: `https://github.com/platy/code/pull/${number}`,
     author: null,
     headBranch: "feature",
     baseBranch: "main",

@@ -1,9 +1,9 @@
-import type { ServerProvider } from "@aide/contracts/server";
+import type { ServerProvider } from "@platy/contracts/server";
 import {
   DEFAULT_PROVIDER_HEALTH_REFRESH_INTERVAL,
   ServerSettingsError,
-} from "@aide/contracts/settings";
-import { resolveServerBackgroundActivitySettings } from "@aide/shared/backgroundActivitySettings";
+} from "@platy/contracts/settings";
+import { resolveServerBackgroundActivitySettings } from "@platy/shared/backgroundActivitySettings";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -74,7 +74,7 @@ const ENRICHMENT_REFRESH_TIMEOUT = Duration.seconds(25);
  * A provider that also records check results in its own state must leave that failure out of it.
  */
 export const DeferringFailedCheck = Context.Reference<boolean>(
-  "aide/provider/DeferringFailedCheck",
+  "platy/provider/DeferringFailedCheck",
   {
     defaultValue: () => false,
   },

@@ -9,22 +9,22 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { TextGenerationError } from "@aide/contracts/git";
-import type { ClaudeSettings } from "@aide/contracts/settings";
-import { imageMimeTypeFromBytes } from "@aide/shared/image";
-import { resolveSpawnCommand } from "@aide/shared/shell";
-import { deepMerge } from "@aide/shared/Struct";
+import { TextGenerationError } from "@platy/contracts/git";
+import type { ClaudeSettings } from "@platy/contracts/settings";
+import { imageMimeTypeFromBytes } from "@platy/shared/image";
+import { resolveSpawnCommand } from "@platy/shared/shell";
+import { deepMerge } from "@platy/shared/Struct";
 
-import * as TextGenerationOperations from "@aide/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@platy/provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@aide/provider-core/server/textGenerationUtils";
+} from "@platy/provider-core/server/textGenerationUtils";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
-} from "@aide/shared/model";
+} from "@platy/shared/model";
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,
   type ClaudeModelCatalog,
@@ -305,7 +305,7 @@ export const makeClaudeTextGeneration = Effect.fn("makeClaudeTextGeneration")(fu
     // The user's settings can hold credentials; a file keeps them out of the process list.
     const settingsArgument = investigate
       ? yield* fileSystem
-          .makeTempFileScoped({ prefix: "aide-claude-settings-", suffix: ".json" })
+          .makeTempFileScoped({ prefix: "platy-claude-settings-", suffix: ".json" })
           .pipe(
             Effect.tap((filePath) => fileSystem.writeFileString(filePath, settingsJson)),
             Effect.mapError((cause) =>

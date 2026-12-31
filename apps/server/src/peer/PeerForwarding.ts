@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   OrchestratorMcpFailure,
   OrchestratorMcpThreadInterruptInput,
@@ -8,9 +8,9 @@ import {
   OrchestratorMcpThreadWaitInput,
   OrchestratorMcpThreadWaitResult,
   type OrchestratorMcpEnvironmentLinksResult,
-} from "@aide/contracts/orchestratorMcp";
-import type { PeerLinkError } from "@aide/contracts/peerLink";
-import { RuntimeMode } from "@aide/contracts/providerPolicy";
+} from "@platy/contracts/orchestratorMcp";
+import type { PeerLinkError } from "@platy/contracts/peerLink";
+import { RuntimeMode } from "@platy/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -39,7 +39,7 @@ import * as PeerMcpClient from "./PeerMcpClient.ts";
 type Scope = McpInvocationContext.McpInvocationScope;
 
 /**
- * Runs aide MCP tools in a linked environment for an agent here. The tool's own
+ * Runs platy MCP tools in a linked environment for an agent here. The tool's own
  * declaration checks the agent here first; the linked environment then holds
  * the call to the link's access, narrowed to the agent's modes, which every
  * forwarded call carries.
@@ -49,7 +49,7 @@ export class PeerForwarding extends Context.Service<
   {
     /**
      * Runs `tool` in the linked environment `environmentId` with `params`. A
-     * `aide_thread_wait` goes in pieces short enough to survive any route.
+     * `platy_thread_wait` goes in pieces short enough to survive any route.
      */
     readonly call: <T extends Tool.Any>(
       scope: Scope,
@@ -57,19 +57,19 @@ export class PeerForwarding extends Context.Service<
       environmentId: EnvironmentId,
       params: Tool.Parameters<T>,
     ) => Effect.Effect<Tool.Success<T>, OrchestratorMcpFailure>;
-    /** `aide_thread_read` there. */
+    /** `platy_thread_read` there. */
     readonly readThread: (
       scope: Scope,
       environmentId: EnvironmentId,
       input: OrchestratorMcpThreadReadInput,
     ) => Effect.Effect<OrchestratorMcpThreadReadResult, OrchestratorMcpFailure>;
-    /** `aide_thread_interrupt` there. */
+    /** `platy_thread_interrupt` there. */
     readonly interruptThread: (
       scope: Scope,
       environmentId: EnvironmentId,
       input: OrchestratorMcpThreadInterruptInput,
     ) => Effect.Effect<OrchestratorMcpThreadInterruptResult, OrchestratorMcpFailure>;
-    /** `aide_thread_wait` there, bounded like a local wait. */
+    /** `platy_thread_wait` there, bounded like a local wait. */
     readonly waitForThread: (
       scope: Scope,
       environmentId: EnvironmentId,
@@ -81,7 +81,7 @@ export class PeerForwarding extends Context.Service<
       scope: Scope,
     ) => Effect.Effect<OrchestratorMcpEnvironmentLinksResult, OrchestratorMcpFailure>;
   }
->()("aide/peer/PeerForwarding") {}
+>()("platy/peer/PeerForwarding") {}
 
 /** What an agent hears when it names another machine while a managed policy turns links off. */
 export const linkedEnvironmentsOff = new OrchestratorMcpFailure({
@@ -96,7 +96,7 @@ export const linkedEnvironmentsOff = new OrchestratorMcpFailure({
  * looking for the machine it is on takes that one for unlinked.
  */
 export const notListedHint = (hereLabel: string) =>
-  `This machine, ${JSON.stringify(hereLabel)}, is left out: you are already running on it. Any other machine not listed is not linked yet: call aide_environment_link with a hint from the user's words.`;
+  `This machine, ${JSON.stringify(hereLabel)}, is left out: you are already running on it. Any other machine not listed is not linked yet: call platy_environment_link with a hint from the user's words.`;
 
 const isRuntimeMode = Schema.is(RuntimeMode);
 
@@ -109,7 +109,7 @@ export const remoteTarget = (scope: Scope, environmentId: EnvironmentId | undefi
 
 // Older peers reject beforePosition during parameter validation.
 const BEFORE_POSITION_REFUSAL =
-  /^Invalid parameters for tool 'aide_thread_read': (?:Unknown arguments? (?:"[^"]+", )*"beforePosition"(?:, "[^"]+")*\. Accepted arguments: |Expected no excess property\s+at \["beforePosition"\])/;
+  /^Invalid parameters for tool 'platy_thread_read': (?:Unknown arguments? (?:"[^"]+", )*"beforePosition"(?:, "[^"]+")*\. Accepted arguments: |Expected no excess property\s+at \["beforePosition"\])/;
 export const refusesBeforePosition = (failure: {
   readonly code: string;
   readonly message: string;
@@ -226,7 +226,7 @@ const make = Effect.gen(function* () {
   const readThread: PeerForwarding["Service"]["readThread"] = (scope, environmentId, input) =>
     forward<OrchestratorMcpThreadReadResult>(
       scope,
-      "aide_thread_read",
+      "platy_thread_read",
       OrchestratorMcpThreadReadInput,
       OrchestratorMcpThreadReadResult,
       environmentId,
@@ -240,7 +240,7 @@ const make = Effect.gen(function* () {
   ) =>
     forward<OrchestratorMcpThreadInterruptResult>(
       scope,
-      "aide_thread_interrupt",
+      "platy_thread_interrupt",
       OrchestratorMcpThreadInterruptInput,
       OrchestratorMcpThreadInterruptResult,
       environmentId,
@@ -255,7 +255,7 @@ const make = Effect.gen(function* () {
   ) =>
     forward<OrchestratorMcpThreadWaitResult>(
       scope,
-      "aide_thread_wait",
+      "platy_thread_wait",
       OrchestratorMcpThreadWaitInput,
       OrchestratorMcpThreadWaitResult,
       environmentId,
@@ -276,7 +276,7 @@ const make = Effect.gen(function* () {
 
   // Older peers page some cursorless reads forward; ask for the newest page, as a read here gets.
   const newestPage = (toolName: string, params: unknown) => {
-    if (toolName !== "aide_thread_read") return undefined;
+    if (toolName !== "platy_thread_read") return undefined;
     const input = params as OrchestratorMcpThreadReadInput;
     return input.afterPosition === undefined && input.beforePosition === undefined
       ? { ...input, beforePosition: Number.MAX_SAFE_INTEGER }
@@ -292,7 +292,7 @@ const make = Effect.gen(function* () {
     const forwarded: Effect.Effect<
       Tool.Success<typeof tool>,
       OrchestratorMcpFailure
-    > = tool.name === "aide_thread_wait"
+    > = tool.name === "platy_thread_wait"
       ? (validateThreadWaitTimeoutMs((params as OrchestratorMcpThreadWaitInput).timeoutMs).pipe(
           Effect.flatMap((timeoutMs) =>
             waitForThread(scope, environmentId, {

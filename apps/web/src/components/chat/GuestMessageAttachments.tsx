@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
 import { useGT, useMessages } from "gt-react";
-import { formatAttachmentSize } from "@aide/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@platy/client-runtime/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 
 import { useTheme } from "~/hooks/useTheme";

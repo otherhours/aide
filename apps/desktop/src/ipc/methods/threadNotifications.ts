@@ -1,4 +1,4 @@
-import { DesktopThreadNotification } from "@aide/contracts/ipc";
+import { DesktopThreadNotification } from "@platy/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

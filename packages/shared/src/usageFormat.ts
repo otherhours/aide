@@ -4,7 +4,7 @@ import {
   type UsageResolution,
   type UsageSource,
   type UsageSummaryInput,
-} from "@aide/contracts/usage";
+} from "@platy/contracts/usage";
 
 import { sourceIdentity } from "./usageMerge.ts";
 

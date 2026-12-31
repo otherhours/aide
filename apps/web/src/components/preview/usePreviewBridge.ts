@@ -1,11 +1,11 @@
-import type { ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { DesktopPreviewTabState } from "@aide/contracts/ipc";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { DesktopPreviewTabState } from "@platy/contracts/ipc";
 import {
   type PreviewReportStatusInput,
   type PreviewSessionSnapshot,
   truncatePreviewTitle,
-} from "@aide/contracts/preview";
+} from "@platy/contracts/preview";
 import { useEffect, useEffectEvent, useRef } from "react";
 
 import { recordFaviconForThread } from "~/browserFaviconStore";
@@ -89,7 +89,7 @@ export function usePreviewBridge(input: {
       });
     },
   );
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- subscribes to preview bridge state changes and capture activity for the current tab
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- subscribes to preview bridge state changes and capture activity for the current tab
   useEffect(() => {
     if (!previewBridge || typeof window === "undefined") return;
     lastReportedUrl.current = null;

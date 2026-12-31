@@ -1,4 +1,4 @@
-import { normalizeProjectPathForComparison } from "@aide/shared/path";
+import { normalizeProjectPathForComparison } from "@platy/shared/path";
 
 export type FirstRunDecision = "pending" | "app" | "wizard";
 

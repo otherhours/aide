@@ -1,10 +1,10 @@
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aide/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@platy/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import {
   DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER,
   type DesktopPreviewRecordingArtifact,
-} from "@aide/contracts/ipc";
-import { PreviewCaptureFailure } from "@aide/contracts/previewCapture";
+} from "@platy/contracts/ipc";
+import { PreviewCaptureFailure } from "@platy/contracts/previewCapture";
 import { useAtomValue } from "@effect/atom-react";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";

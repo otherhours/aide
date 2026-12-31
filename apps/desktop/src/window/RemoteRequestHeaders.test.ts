@@ -6,14 +6,14 @@ import {
 } from "./RemoteRequestHeaders.ts";
 
 const packagedPolicy: MainWindowRequestHeaderPolicy = {
-  desktopOrigin: "aide://app",
+  desktopOrigin: "platy://app",
   mainWebContentsId: 42,
-  clerkFrontendApiHostname: "aide.invalid",
+  clerkFrontendApiHostname: "platy.invalid",
   isDevelopment: false,
 };
 
 describe("RemoteRequestHeaders", () => {
-  it.each(["https://remote.example.com/.well-known/aide/environment"])(
+  it.each(["https://remote.example.com/.well-known/platy/environment"])(
     "strips Origin and Sec-Fetch-* on outbound main-window %s requests",
     (url) => {
       const headers = stripDesktopOriginHeaders(packagedPolicy, {
@@ -21,7 +21,7 @@ describe("RemoteRequestHeaders", () => {
         webContentsId: 42,
         frame: { parent: null },
         requestHeaders: {
-          Origin: "aide://app",
+          Origin: "platy://app",
           "Sec-Fetch-Site": "cross-site",
           "Sec-Fetch-Mode": "cors",
           "Sec-Fetch-Dest": "empty",
@@ -44,7 +44,7 @@ describe("RemoteRequestHeaders", () => {
       webContentsId: 42,
       frame: null,
       requestHeaders: {
-        origin: "aide://app",
+        origin: "platy://app",
         "Sec-Fetch-Site": "cross-site",
         Upgrade: "websocket",
       },
@@ -56,13 +56,13 @@ describe("RemoteRequestHeaders", () => {
   });
 
   it("preserves headers for Clerk frontend API requests", () => {
-    for (const url of ["https://aide.invalid/v1/client", "https://AIDE.INVALID./v1/client"]) {
+    for (const url of ["https://platy.invalid/v1/client", "https://PLATY.INVALID./v1/client"]) {
       const headers = stripDesktopOriginHeaders(packagedPolicy, {
         url,
         webContentsId: 42,
         frame: { parent: null },
         requestHeaders: {
-          Origin: "aide://app",
+          Origin: "platy://app",
           "Sec-Fetch-Site": "cross-site",
         },
       });
@@ -89,7 +89,7 @@ describe("RemoteRequestHeaders", () => {
         webContentsId: 42,
         frame: { parent: {} },
         requestHeaders: {
-          Origin: "aide://app",
+          Origin: "platy://app",
           "Sec-Fetch-Site": "cross-site",
         },
       }),
@@ -101,7 +101,7 @@ describe("RemoteRequestHeaders", () => {
         webContentsId: 99,
         frame: { parent: null },
         requestHeaders: {
-          Origin: "aide://app",
+          Origin: "platy://app",
           "Sec-Fetch-Site": "cross-site",
         },
       }),
@@ -113,7 +113,7 @@ describe("RemoteRequestHeaders", () => {
         webContentsId: undefined,
         frame: null,
         requestHeaders: {
-          Origin: "aide://app",
+          Origin: "platy://app",
           "Sec-Fetch-Site": "cross-site",
         },
       }),

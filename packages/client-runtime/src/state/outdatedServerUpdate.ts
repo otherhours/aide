@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSelfUpdateInput } from "@aide/contracts/server";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerSelfUpdateInput } from "@platy/contracts/server";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

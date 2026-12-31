@@ -2,10 +2,10 @@ import {
   type AuthSessionState,
   type EnvironmentAuthorizationError,
   sessionGrantsScope,
-} from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { clientRpcRequiredScopes } from "@aide/contracts/clientRpcPermissions";
-import type { ServerConfig } from "@aide/contracts/server";
+} from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { clientRpcRequiredScopes } from "@platy/contracts/clientRpcPermissions";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -226,7 +226,7 @@ export class EnvironmentSessions extends Context.Service<
       input?: unknown,
     ) => Effect.Effect<void, EnvironmentAuthorizationError>;
   }
->()("@aide/client-runtime/state/environmentSessions") {}
+>()("@platy/client-runtime/state/environmentSessions") {}
 
 const IDLE_TIME_TO_LIVE = "30 seconds";
 

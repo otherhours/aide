@@ -1,4 +1,4 @@
-import type { ApplicationProjectEvent } from "@aide/contracts/applicationEvent";
+import type { ApplicationProjectEvent } from "@platy/contracts/applicationEvent";
 import {
   CheckpointId,
   CheckpointRef,
@@ -14,13 +14,13 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@aide/contracts/environment";
+} from "@platy/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@platy/contracts/environment";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId, type ProviderDriverKind } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId, type ProviderDriverKind } from "@platy/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import {
   diagnosticOutput,
@@ -811,7 +811,7 @@ export function staleTodoListThreadBatches(
           ordinalWithinScope: index + 1,
           appRunOrdinal: index + 1,
           ref: CheckpointRef.make(
-            `refs/aide/orchestration-v2/checkpoints/stale-todo-lists/ordinal/${index + 1}`,
+            `refs/platy/orchestration-v2/checkpoints/stale-todo-lists/ordinal/${index + 1}`,
           ),
           status: "ready",
           files: Array.from({ length: 12 }, (_, file) => ({
@@ -842,13 +842,13 @@ export function staleTodoListThreadBatches(
 
 const FLEET_PROJECT_ID = ProjectId.make("transfer-project");
 export const FLEET_PROJECT_IDENTITY: RepositoryIdentity = {
-  canonicalKey: "github.com/aide/transfer-budget",
+  canonicalKey: "github.com/platy/transfer-budget",
   locator: {
     source: "git-remote",
     remoteName: "origin",
-    remoteUrl: "git@github.com:aide/transfer-budget.git",
+    remoteUrl: "git@github.com:platy/transfer-budget.git",
   },
-  owner: "aide",
+  owner: "platy",
   name: "transfer-budget",
 };
 

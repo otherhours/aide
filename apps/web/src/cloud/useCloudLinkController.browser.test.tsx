@@ -3,14 +3,14 @@ import {
   AuthRelayWriteScope,
   AuthAdministrativeClientScopes,
   AuthRelayConfigureScope,
-} from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
-import { ManagedRelay } from "@aide/client-runtime/relay";
+} from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@platy/contracts/environmentHttp";
+import { ManagedRelay } from "@platy/client-runtime/relay";
 import {
   RelayEnvironmentLinkLimitExceededError,
   type RelayManagedEndpointProviderKind,
-} from "@aide/contracts/relay";
+} from "@platy/contracts/relay";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useLayoutEffect } from "react";
@@ -99,7 +99,7 @@ vi.mock(import("./publicConfig"), async (original) => ({
 import {
   CloudEnvironmentLinkError,
   type CloudLinkDesiredState,
-} from "@aide/client-runtime/cloud-link";
+} from "@platy/client-runtime/cloud-link";
 import { useCloudLinkController } from "./useCloudLinkController";
 
 const target = { environmentId: EnvironmentId.make("service") };

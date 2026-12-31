@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { PREVIEW_STREAM_UNAVAILABLE_CLOSE_CODE } from "@aide/contracts/preview";
+import { PREVIEW_STREAM_UNAVAILABLE_CLOSE_CODE } from "@platy/contracts/preview";
 
 import { createPreviewStreamClient, type PreviewStreamControl } from "./serverBrowserStream.ts";
 
@@ -222,7 +222,7 @@ describe("preview stream downloads", () => {
         onUnavailable,
       });
       const socket = FakeSocket.current;
-      const reason = "aide is installing its headless browser (unpacking). Try again in a minute.";
+      const reason = "platy is installing its headless browser (unpacking). Try again in a minute.";
       socket.message(JSON.stringify({ type: "unavailable", message: reason }));
       socket.dispatchEvent(
         Object.assign(new Event("close"), {

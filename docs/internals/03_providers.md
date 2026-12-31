@@ -21,7 +21,7 @@ clients read declared capabilities, never provider names.
   `ProviderAdapter` adapters are only for non-ACP protocols.
 - **Package boundaries.** Providers live in `packages/provider-<name>` (see
   [Pi](../../packages/provider-pi) as reference). Server code imports only
-  `@aide/provider-core/server/*`, contracts, and shared, reaching host capabilities through
+  `@platy/provider-core/server/*`, contracts, and shared, reaching host capabilities through
   `ProviderHost` rather than `apps/server`. Client definitions (`./client`) must stay browser- and
   React Native-safe.
 
@@ -36,7 +36,7 @@ the agent's maintainer, including a minimal protocol transcript and the relevant
 Missing portable capabilities belong upstream in ACP. Vendor-neutral primitives, including shared
 ACP text generation and user-hosted HTTP quota sources, are welcome.
 
-A misleading permission guarantee in aide is a aide bug. Correct the shared behavior so the capability
+A misleading permission guarantee in platy is a platy bug. Correct the shared behavior so the capability
 and permission claims match what the protocol can enforce.
 
 ## Honest capabilities and permissions
@@ -45,7 +45,7 @@ and permission claims match what the protocol can enforce.
   subagent capabilities the provider lacks so orchestration degrades cleanly (for example, portable
   context handoff for forks). A capability left enabled that fails at runtime is a bug.
 - **Never emulate missing permission modes.** Expose only modes the provider enforces natively; do
-  not fake a mode by auto-answering approvals in aide. Unoffered stored modes fall back to Supervised.
+  not fake a mode by auto-answering approvals in platy. Unoffered stored modes fall back to Supervised.
   Pass native approval and question option IDs through unchanged, and ensure every request can be
   declined.
 - **Hide plan mode unless it produces proposed-plan cards.**
@@ -80,7 +80,7 @@ and permission claims match what the protocol can enforce.
   read-only installs (such as Nix) manual-only.
 - **Attachments stay outside the project workspace.** Never copy uploads into the project tree to
   bypass a provider's sandbox or approval rules.
-- **aide MCP tools.** Inject the thread's authenticated MCP server so agents can reach aide tools, and
+- **platy MCP tools.** Inject the thread's authenticated MCP server so agents can reach platy tools, and
   keep turns working if that server is unreachable.
 
 ## Model manifest
@@ -97,9 +97,9 @@ in tests.
 Prove adapter behavior with replay fixtures recorded from the real provider and replayed through the
 real orchestrator, adapter, and projections. Hand-written protocol frames guess at wire behavior; use
 unit tests for pure logic and failure paths a real provider cannot trigger on demand. Drive new
-adapter tests through `@aide/provider-testing/adapterHarness`, wire every `ProviderAdapter`
-into `@aide/provider-testing/adapterContract` for shared lifecycle and fault conformance, and
-reuse `@aide/provider-acp/testing` (`makeAcpContractDriver`, `AcpScript`) across ACP flavors
+adapter tests through `@platy/provider-testing/adapterHarness`, wire every `ProviderAdapter`
+into `@platy/provider-testing/adapterContract` for shared lifecycle and fault conformance, and
+reuse `@platy/provider-acp/testing` (`makeAcpContractDriver`, `AcpScript`) across ACP flavors
 instead of copying runtime stubs or JSON-RPC frame builders.
 
 Traps that have broken multiple adapters:
@@ -112,7 +112,7 @@ Traps that have broken multiple adapters:
 - **Early Stop.** Cancelling before the provider registers the prompt can be ignored or strand a
   session. Gate cancellation on the provider's turn-started signal.
 - **Work outliving a turn.** Background tasks, subagents, and provider-initiated continuations can
-  report after aide's turn settles. Route subagent updates by subagent (not active run), request
+  report after platy's turn settles. Route subagent updates by subagent (not active run), request
   continuations when needed, and report pending background work so idle cleanup does not kill the
   session. A detached server the agent started, such as a dev server or a database, also ends with the
   provider process (a shared one ends with its last thread), and no provider reports it. Check for a listening one before any optional

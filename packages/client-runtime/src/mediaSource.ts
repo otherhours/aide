@@ -1,19 +1,19 @@
-import type { AssetResource } from "@aide/contracts/assets";
-import type { ThreadId } from "@aide/contracts/baseSchemas";
+import type { AssetResource } from "@platy/contracts/assets";
+import type { ThreadId } from "@platy/contracts/baseSchemas";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,
   mediaMimeTypeFromExtension,
-} from "@aide/shared/mediaPreview";
+} from "@platy/shared/mediaPreview";
 
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
   type MarkdownImageSource,
 } from "./markdownImages.ts";
-import { fileBasename } from "@aide/shared/path";
-import { splitFilePathPosition } from "@aide/shared/fileLinks";
-import { splitMarkdownLinkSearchAndHash } from "@aide/shared/markdownLinks";
+import { fileBasename } from "@platy/shared/path";
+import { splitFilePathPosition } from "@platy/shared/fileLinks";
+import { splitMarkdownLinkSearchAndHash } from "@platy/shared/markdownLinks";
 import {
   mediaFileReference,
   mediaReferenceFileName,

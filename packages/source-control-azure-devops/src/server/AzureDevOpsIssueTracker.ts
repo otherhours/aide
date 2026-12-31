@@ -17,11 +17,11 @@ import {
   type IssueInvolvement,
   type IssueLinkedPullRequest,
   type IssueViewerPermissions,
-} from "@aide/contracts/issue";
+} from "@platy/contracts/issue";
 import {
   IssueTrackerError,
   type IssueTrackerApi,
-} from "@aide/source-control-core/server/IssueTracker";
+} from "@platy/source-control-core/server/IssueTracker";
 
 import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
 import {
@@ -351,7 +351,7 @@ export const make: Effect.Effect<
     const unwritable = (cause: unknown) =>
       refused(input.operation, "Could not write the Azure DevOps request body.", cause);
     const file = yield* fs
-      .makeTempFileScoped({ prefix: "aide-azure-issue-" })
+      .makeTempFileScoped({ prefix: "platy-azure-issue-" })
       .pipe(Effect.mapError(unwritable));
     yield* fs.writeFileString(file, encodeJson(input.body)).pipe(Effect.mapError(unwritable));
     return yield* run({

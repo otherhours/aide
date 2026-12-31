@@ -1,5 +1,5 @@
-import { builtInSecretProviderDefinitions } from "@aide/secret-provider-definitions/registry";
-import * as OnePasswordDriver from "@aide/secret-provider-onepassword/server/driver";
+import { builtInSecretProviderDefinitions } from "@platy/secret-provider-definitions/registry";
+import * as OnePasswordDriver from "@platy/secret-provider-onepassword/server/driver";
 
 /** In the shared registry's order. */
 export const BUILT_IN_SECRET_PROVIDER_DRIVER_LIST = [OnePasswordDriver.driver] as const;

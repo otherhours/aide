@@ -1,16 +1,16 @@
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@platy/contracts/baseSchemas";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { AIDE_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 test(
   "The drawer removes a terminal closed by another client",
   WEB,
-  async ({ aide, app, screen }) => {
-    const cwd = await aide.project("demo");
-    const thread = await aide.thread({
+  async ({ platy, app, screen }) => {
+    const cwd = await platy.project("demo");
+    const thread = await platy.thread({
       project: cwd,
       title: "Shared terminals",
       messages: ["first"],
@@ -22,13 +22,13 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, origin);
+        const client = yield* rpcClient(PLATY_HOME, origin);
         for (const terminalId of [kept, closed]) {
           yield* client["terminal.open"]({ threadId, terminalId, cwd });
         }
       }).pipe(Effect.scoped),
     );
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", "Toggle terminal drawer").tap();
     await screen.getByRole("button", kept, { exact: true }).tap();
     const closedTab = screen.getByRole("button", closed, { exact: true });
@@ -36,7 +36,7 @@ test(
 
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(AIDE_HOME, origin);
+        const client = yield* rpcClient(PLATY_HOME, origin);
         yield* client["terminal.close"]({ threadId, terminalId: closed, deleteHistory: true });
       }).pipe(Effect.scoped),
     );

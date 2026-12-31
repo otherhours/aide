@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookFilter } from "@aide/contracts/scheduledTask";
+import type { ScheduledTaskWebhookFilter } from "@platy/contracts/scheduledTask";
 
 import {
   hasWebhookWildcard,

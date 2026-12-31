@@ -1,4 +1,4 @@
-import type { RelayClientDeviceRecord } from "@aide/contracts/relay";
+import type { RelayClientDeviceRecord } from "@platy/contracts/relay";
 import { T, useGT, useMessages } from "gt-react";
 import { SmartphoneIcon } from "lucide-react";
 
@@ -111,7 +111,7 @@ function EmptyMobileClients() {
         </EmptyTitle>
         <EmptyDescription>
           <T>
-            Install aide on your phone and sign in to remote relay to get push notifications and
+            Install platy on your phone and sign in to remote relay to get push notifications and
             Live Activities.
           </T>
         </EmptyDescription>

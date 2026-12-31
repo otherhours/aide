@@ -5,9 +5,9 @@ import {
   ProviderSessionId,
   ProviderTurnId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ProviderTurn } from "@aide/contracts/orchestrationV2";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
+} from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ProviderTurn } from "@platy/contracts/orchestrationV2";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

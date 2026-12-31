@@ -2,17 +2,17 @@ import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import type * as Scope from "effect/Scope";
 
-import { CheckpointRef } from "@aide/contracts/baseSchemas";
-import type { VcsInitInput } from "@aide/contracts/git";
+import { CheckpointRef } from "@platy/contracts/baseSchemas";
+import type { VcsInitInput } from "@platy/contracts/git";
 import type {
   VcsError,
   VcsListRemotesResult,
   VcsListWorkspaceFilesResult,
   VcsRepositoryIdentity,
-} from "@aide/contracts/vcs";
+} from "@platy/contracts/vcs";
 import * as VcsProcess from "./VcsProcess.ts";
 
-export const CHECKPOINT_REFS_PREFIX = "refs/aide/orchestration-v2/checkpoints";
+export const CHECKPOINT_REFS_PREFIX = "refs/platy/orchestration-v2/checkpoints";
 
 export interface VcsCaptureCheckpointInput {
   readonly cwd: string;
@@ -210,4 +210,4 @@ export class VcsDriver extends Context.Service<
     ) => Effect.Effect<ReadonlyArray<string>, VcsError>;
     readonly initRepository: (input: VcsInitInput) => Effect.Effect<void, VcsError>;
   }
->()("aide/vcs/VcsDriver") {}
+>()("platy/vcs/VcsDriver") {}

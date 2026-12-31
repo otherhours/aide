@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerSettings, ServerSettingsPatch } from "@aide/contracts/settings";
-import { resolveServerBackgroundActivitySettings } from "@aide/shared/backgroundActivitySettings";
-import { applyServerSettingsPatch } from "@aide/shared/serverSettings";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerSettings, ServerSettingsPatch } from "@platy/contracts/settings";
+import { resolveServerBackgroundActivitySettings } from "@platy/shared/backgroundActivitySettings";
+import { applyServerSettingsPatch } from "@platy/shared/serverSettings";
 import * as Equal from "effect/Equal";
 
 const OWN_ECHO_LIMIT = 8;

@@ -1,6 +1,6 @@
-import { EnvironmentId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { AtomCommandResult } from "@aide/client-runtime/state/runtime";
+import { EnvironmentId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { AtomCommandResult } from "@platy/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { McpServerName } from "@aide/contracts/agentTools";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { McpServerName } from "@platy/contracts/agentTools";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 
 import { acpMcpContext, acpUnnamedTextEndsInsideCode } from "./adapter.ts";
 
@@ -33,17 +33,17 @@ describe("acpMcpContext", () => {
           fingerprint: "",
         },
       },
-      { command: "/usr/bin/aide", entrypoint: undefined },
+      { command: "/usr/bin/platy", entrypoint: undefined },
       true,
       undefined,
       undefined,
     );
     const bridged = context.servers.find((server) => server.name === "notes");
     expect(bridged).toMatchObject({
-      command: "/usr/bin/aide",
+      command: "/usr/bin/platy",
       env: expect.arrayContaining([
-        { name: "AIDE_ACP_MCP_ENDPOINT", value: `${endpoint}/up/notes` },
-        { name: "AIDE_ACP_MCP_AUTHORIZATION", value: "Bearer session" },
+        { name: "PLATY_ACP_MCP_ENDPOINT", value: `${endpoint}/up/notes` },
+        { name: "PLATY_ACP_MCP_AUTHORIZATION", value: "Bearer session" },
       ]),
     });
     // An agent that takes HTTP gets the gateway address directly.

@@ -1,6 +1,6 @@
 # Grok Build
 
-Run Grok Build locally in aide through the bundled Cursor SDK.
+Run Grok Build locally in platy through the bundled Cursor SDK.
 
 ## Prerequisites and sign-in
 
@@ -12,43 +12,43 @@ Each Grok Build instance keeps its own login separate from the desktop app and C
 
 ## Upgrading
 
-Existing Cursor SDK threads, provider settings, and sign-in carry over. If you configure aide with provider IDs, Grok Build still uses `cursor`. The SDK still uses `CURSOR_API_KEY` and the CLI still accepts `agent` commands.
+Existing Cursor SDK threads, provider settings, and sign-in carry over. If you configure platy with provider IDs, Grok Build still uses `cursor`. The SDK still uses `CURSOR_API_KEY` and the CLI still accepts `agent` commands.
 
-Threads from the retired Grok Build ACP integration remain readable in aide. To continue work, choose Grok Build or another provider. aide can carry conversation context forward, while the new provider starts its own session. Set up Grok Build sign-in if you previously used the Grok CLI or `XAI_API_KEY` with the ACP integration.
+Threads from the retired Grok Build ACP integration remain readable in platy. To continue work, choose Grok Build or another provider. platy can carry conversation context forward, while the new provider starts its own session. Set up Grok Build sign-in if you previously used the Grok CLI or `XAI_API_KEY` with the ACP integration.
 
 ## Capabilities and limits
 
 - Supports streaming text, reasoning, tool activity, plans, image attachments, mid-turn text steering (steers with attachments or mode changes restart the run), and **Edit from here** / checkpoint rewind (rewinding to the first message starts a fresh session).
 - **Subagents**: `task` subagents appear as read-only child threads; message the parent thread to interact.
 - **Forking**: Uses a [portable handoff](./portable-handoffs.md) into a fresh Grok Build session.
-- **Cloud agents**: Not yet supported—runs operate locally in your aide workspace.
+- **Cloud agents**: Not yet supported—runs operate locally in your platy workspace.
 - **Permissions**: **Full access** disables the SDK's sandbox; restricted modes enable it. On Windows, the Cursor SDK has no filesystem sandbox, so **Auto** and **Supervised** run without filesystem isolation when the SDK's Auto-review is enabled, while **Auto-accept edits** cannot start on Windows.
 
 ## Sandbox blocked on Ubuntu
 
-Ubuntu 23.10 and later use AppArmor to block the sandbox that restricted modes need, so turns fail with "Grok Build could not start its command sandbox on this host". Allow it once on the machine that runs aide:
+Ubuntu 23.10 and later use AppArmor to block the sandbox that restricted modes need, so turns fail with "Grok Build could not start its command sandbox on this host". Allow it once on the machine that runs platy:
 
-1. Save this as `/etc/apparmor.d/aide-cursor-sandbox`:
+1. Save this as `/etc/apparmor.d/platy-cursor-sandbox`:
 
    ```text
    abi <abi/4.0>,
    include <tunables/global>
 
-   profile aide-cursor-sandbox /**/node_modules/@cursor/sdk-linux-*/bin/cursorsandbox flags=(unconfined) {
+   profile platy-cursor-sandbox /**/node_modules/@cursor/sdk-linux-*/bin/cursorsandbox flags=(unconfined) {
      userns,
    }
    ```
 
-2. Load it: `sudo apparmor_parser -r /etc/apparmor.d/aide-cursor-sandbox`
-3. Restart aide. Until then, turns keep failing.
+2. Load it: `sudo apparmor_parser -r /etc/apparmor.d/platy-cursor-sandbox`
+3. Restart platy. Until then, turns keep failing.
 
-The profile keeps working after aide updates and leaves Ubuntu's restriction on for other programs. It matches by path, so any program saved at a matching path is allowed too. To avoid the setup, use **Full access**, which runs without the sandbox.
+The profile keeps working after platy updates and leaves Ubuntu's restriction on for other programs. It matches by path, so any program saved at a matching path is allowed too. To avoid the setup, use **Full access**, which runs without the sandbox.
 
 ## MCP servers and plugins
 
 The SDK loads MCP servers and plugins from `~/.cursor/mcp.json`, `~/.cursor/plugins`, and (in **Full access** only) the project's `.cursor/mcp.json`.
 
-Grok Build sign-in in aide does not need a CLI. Only an OAuth MCP server needs one extra step: install the [Cursor Agent CLI](https://cursor.com/install), add the server to an `mcp.json` above, then log in from the project root before starting a session. `<server>` is the server's name in `mcp.json`:
+Grok Build sign-in in platy does not need a CLI. Only an OAuth MCP server needs one extra step: install the [Cursor Agent CLI](https://cursor.com/install), add the server to an `mcp.json` above, then log in from the project root before starting a session. `<server>` is the server's name in `mcp.json`:
 
 ```bash
 agent mcp login <server>

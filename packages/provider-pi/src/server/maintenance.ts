@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -11,9 +11,9 @@ import {
   readWrapperScript,
   type ProviderMaintenanceCapabilitiesResolver,
   type ProviderMaintenanceResolutionContext,
-} from "@aide/provider-core/server/maintenanceResolver";
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
-import * as HostProcess from "@aide/shared/HostProcess";
+} from "@platy/provider-core/server/maintenanceResolver";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
+import * as HostProcess from "@platy/shared/HostProcess";
 
 import { piHome } from "./usage.ts";
 

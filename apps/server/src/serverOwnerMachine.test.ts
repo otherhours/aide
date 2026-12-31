@@ -8,7 +8,7 @@ import { assert, it } from "@effect/vitest";
 import { lockOwnerMachine, ownerElsewhere } from "./serverOwnerMachine.ts";
 
 it("names the owner's machine only to another machine and only while the claim is held", () => {
-  const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-owner-machine-"));
+  const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-owner-machine-"));
   try {
     const stateDir = NodePath.join(baseDir, "userdata");
     const crashed = lockOwnerMachine(stateDir, "host-a", "boot-a");

@@ -1,5 +1,5 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
+import { graphemePrefix } from "@platy/shared/graphemes";
+import { splitsSurrogatePair } from "@platy/shared/assistantCitations";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { readWorkflowPane } from "../components/workflows/workflowPane.logic";

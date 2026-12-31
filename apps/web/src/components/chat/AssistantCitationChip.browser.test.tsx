@@ -1,9 +1,9 @@
-import type { AssistantCitation } from "@aide/contracts/assistantCitations";
-import { EnvironmentId, MessageId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { AssistantCitation } from "@platy/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@aide/shared/assistantCitations";
+} from "@platy/shared/assistantCitations";
 import { createRef, useState, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
@@ -74,7 +74,7 @@ vi.mock(import("../../state/presentation"), async (importOriginal) => {
 vi.mock(import("../../speech/runEnvironmentSpeech"), () => ({
   runEnvironmentSpeech: Effect.runPromise as never,
 }));
-vi.mock(import("@aide/client-runtime/voice-input"), async (importOriginal) => ({
+vi.mock(import("@platy/client-runtime/voice-input"), async (importOriginal) => ({
   ...(await importOriginal()),
   getEnvironmentSpeechStatus: (() =>
     Effect.succeed({

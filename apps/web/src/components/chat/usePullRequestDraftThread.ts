@@ -1,17 +1,17 @@
 import { useMessages, msg } from "gt-react";
 
-import type { EnvironmentProject } from "@aide/client-runtime/state/shell";
-import type { UnifiedSettings } from "@aide/contracts/settings";
+import type { EnvironmentProject } from "@platy/client-runtime/state/shell";
+import type { UnifiedSettings } from "@platy/contracts/settings";
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { scopeProjectRef } from "@aide/client-runtime/environment";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+import { scopeProjectRef } from "@platy/client-runtime/environment";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
 import { DEFAULT_INTERACTION_MODE } from "../../types";
 import { newDraftId, newThreadId } from "~/lib/utils";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@aide/client-runtime/state/project-grouping";
+} from "@platy/client-runtime/state/project-grouping";
 import { buildDraftThreadRouteParams } from "../../threadRoutes";
 import {
   type DraftCheckoutPullRequest,

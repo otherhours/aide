@@ -1,5 +1,5 @@
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import { defineProviderClient } from "@aide/provider-core/client";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import { defineProviderClient } from "@platy/provider-core/client";
 
 import { CopilotSettings } from "./settings.ts";
 

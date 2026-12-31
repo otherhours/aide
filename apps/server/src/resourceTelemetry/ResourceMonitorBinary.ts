@@ -1,4 +1,4 @@
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -56,10 +56,10 @@ export class ResourceMonitorBinary extends Context.Service<
   {
     readonly resolve: Effect.Effect<string, ResourceMonitorBinaryError>;
   }
->()("aide/resourceTelemetry/ResourceMonitorBinary") {}
+>()("platy/resourceTelemetry/ResourceMonitorBinary") {}
 
 function binaryName(platform: NodeJS.Platform): string {
-  return platform === "win32" ? "aide-resource-monitor.exe" : "aide-resource-monitor";
+  return platform === "win32" ? "platy-resource-monitor.exe" : "platy-resource-monitor";
 }
 
 function resourceMonitorPlatformKey(
@@ -119,7 +119,7 @@ const make = Effect.fn("resourceTelemetry.resourceMonitorBinary.make")(function*
   const platformKey = resourceMonitorPlatformKey(platform, architecture);
   const rustTarget = resourceMonitorRustTarget(platform, architecture, linuxLibc);
   const overrideCandidates = [
-    environment.AIDE_RESOURCE_MONITOR_PATH,
+    environment.PLATY_RESOURCE_MONITOR_PATH,
     config.resourceMonitorPath,
   ].filter((candidate): candidate is string => Boolean(candidate));
   const cargoOutputDirectories =

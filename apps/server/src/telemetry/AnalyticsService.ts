@@ -1,20 +1,20 @@
-// aide ingest retains events and deduplicates retries by UUID.
-import * as HostProcess from "@aide/shared/HostProcess";
-import { resolveTelemetryStatus } from "@aide/shared/otelEnvironment";
-import { hashTelemetryId } from "@aide/shared/telemetryId";
-import { scrubErrorTag, scrubModelId } from "@aide/shared/telemetryScrub";
-import type { ClientOs } from "@aide/contracts/baseSchemas";
+// platy ingest retains events and deduplicates retries by UUID.
+import * as HostProcess from "@platy/shared/HostProcess";
+import { resolveTelemetryStatus } from "@platy/shared/otelEnvironment";
+import { hashTelemetryId } from "@platy/shared/telemetryId";
+import { scrubErrorTag, scrubModelId } from "@platy/shared/telemetryScrub";
+import type { ClientOs } from "@platy/contracts/baseSchemas";
 import {
   sendingTelemetryTier,
   TelemetryLockedError,
   type ServerSetTelemetryTierInput,
   type ServerTelemetryStatus,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import {
   isTelemetryTierBelow,
   type ServerSettingsError,
   type TelemetryTier,
-} from "@aide/contracts/settings";
+} from "@platy/contracts/settings";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
@@ -117,11 +117,11 @@ function retryDelayMs(failures: number, random: number): number {
 }
 
 const TelemetryEnvConfig = Config.all({
-  ingestHost: Config.String("AIDE_TELEMETRY_HOST").pipe(
-    Config.withDefault("https://ingest.aide.invalid"),
+  ingestHost: Config.String("PLATY_TELEMETRY_HOST").pipe(
+    Config.withDefault("https://ingest.platy.invalid"),
   ),
-  flushBatchSize: Config.Number("AIDE_TELEMETRY_FLUSH_BATCH_SIZE").pipe(Config.withDefault(20)),
-  maxBufferedEvents: Config.Number("AIDE_TELEMETRY_MAX_BUFFERED_EVENTS").pipe(
+  flushBatchSize: Config.Number("PLATY_TELEMETRY_FLUSH_BATCH_SIZE").pipe(Config.withDefault(20)),
+  maxBufferedEvents: Config.Number("PLATY_TELEMETRY_MAX_BUFFERED_EVENTS").pipe(
     Config.withDefault(1_000),
   ),
   wslDistroName: Config.String("WSL_DISTRO_NAME").pipe(Config.option),
@@ -202,7 +202,7 @@ export class AnalyticsService extends Context.Service<
       observedBy: "server" | "client",
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("aide/telemetry/AnalyticsService") {}
+>()("platy/telemetry/AnalyticsService") {}
 
 function serverOsFromNodePlatform(platform: string): ClientOs {
   switch (platform) {
@@ -239,7 +239,7 @@ export const make = Effect.gen(function* () {
   const resolveStatus = (configuredTier: TelemetryTier | undefined): ServerTelemetryStatus => {
     const status = resolveTelemetryStatus({ env: hostEnvironment, configuredTier, deniedByPolicy });
     // A cached PATH does not establish consent from the current login shell.
-    return hostEnvironment.AIDE_DESKTOP_SHELL_DISCOVERY_PENDING === "1" &&
+    return hostEnvironment.PLATY_DESKTOP_SHELL_DISCOVERY_PENDING === "1" &&
       status.effectiveTier !== "off"
       ? { ...status, paused: true }
       : status;

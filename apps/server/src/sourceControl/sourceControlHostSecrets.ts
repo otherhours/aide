@@ -1,7 +1,7 @@
-import type { SecretReference } from "@aide/contracts/secretReference";
-import { secretSettingsFields, type ServerSettings } from "@aide/contracts/settings";
-import { isSecretReference, secretReferencesInSettings } from "@aide/contracts/settingsSecretValue";
-import type * as SecretResolver from "@aide/secret-provider-core/server/SecretResolver";
+import type { SecretReference } from "@platy/contracts/secretReference";
+import { secretSettingsFields, type ServerSettings } from "@platy/contracts/settings";
+import { isSecretReference, secretReferencesInSettings } from "@platy/contracts/settingsSecretValue";
+import type * as SecretResolver from "@platy/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 
 import { resolveSettingsSecrets } from "../secrets/settingsSecretValue.ts";

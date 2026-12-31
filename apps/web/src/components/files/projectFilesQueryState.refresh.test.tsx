@@ -1,7 +1,7 @@
-import type { OptimisticProjectFile } from "@aide/client-runtime/state/projects";
-import { AuthFilesystemReadScope, type AuthSessionState } from "@aide/contracts/auth";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { ProjectReadFileError, type ProjectReadFileResult } from "@aide/contracts/project";
+import type { OptimisticProjectFile } from "@platy/client-runtime/state/projects";
+import { AuthFilesystemReadScope, type AuthSessionState } from "@platy/contracts/auth";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { ProjectReadFileError, type ProjectReadFileResult } from "@platy/contracts/project";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

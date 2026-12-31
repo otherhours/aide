@@ -1,5 +1,5 @@
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import * as Migrator from "effect/sql/Migrator";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -14,7 +14,7 @@ import {
   DATABASE_MIGRATIONS_FINISHED_MESSAGE,
   DATABASE_MIGRATIONS_STARTED_MESSAGE,
   formatDatabaseMigrationProgress,
-} from "@aide/shared/databaseMigrationLog";
+} from "@platy/shared/databaseMigrationLog";
 import {
   reconciledV2PreviewHistory,
   reconcileV2PreviewMigration,
@@ -643,7 +643,7 @@ export function checkMigrationHistory(
   );
   if (unknown) {
     return {
-      reason: `This aide build does not support database migration ${unknown.id}_${unknown.name}. Its latest migration is ${BUILD_MIGRATION_HEAD}. Start the build that wrote the database or update to a release that includes this migration.`,
+      reason: `This platy build does not support database migration ${unknown.id}_${unknown.name}. Its latest migration is ${BUILD_MIGRATION_HEAD}. Start the build that wrote the database or update to a release that includes this migration.`,
     };
   }
 

@@ -1,18 +1,18 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { EventId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
-import type { OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { RuntimeMode } from "@aide/contracts/providerPolicy";
-import type { ServerProvider } from "@aide/contracts/server";
-import type { ProviderInstance } from "@aide/provider-core/server/driver";
+import { EventId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@platy/contracts/managedPolicy";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
+import type { OrchestrationV2AppThread } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { RuntimeMode } from "@platy/contracts/providerPolicy";
+import type { ServerProvider } from "@platy/contracts/server";
+import type { ProviderInstance } from "@platy/provider-core/server/driver";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 

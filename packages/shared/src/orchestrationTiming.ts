@@ -1,7 +1,7 @@
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2Subagent,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 
 export function deriveSubagentElapsedMs(
   agent: {

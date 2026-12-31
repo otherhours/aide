@@ -2,7 +2,7 @@ import {
   isDroppableRoutineOtlpRecord,
   type TraceRecord,
   type TraceSink,
-} from "@aide/shared/observability";
+} from "@platy/shared/observability";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -12,7 +12,7 @@ export class BrowserTraceCollector extends Context.Service<
   {
     readonly record: (records: ReadonlyArray<TraceRecord>) => Effect.Effect<void>;
   }
->()("aide/observability/BrowserTraceCollector") {}
+>()("platy/observability/BrowserTraceCollector") {}
 
 /** @public */
 export const make = (

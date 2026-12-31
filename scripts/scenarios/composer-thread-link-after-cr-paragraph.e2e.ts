@@ -1,29 +1,29 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A pasted thread link after a carriage-return blank line becomes a chip",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const project = await aide.project("demo");
-    const linked = await aide.thread({
+  async ({ platy, app, browser, screen }) => {
+    const project = await platy.project("demo");
+    const linked = await platy.thread({
       project,
       title: "Release notes",
       messages: ["Draft the notes"],
     });
-    const thread = await aide.thread({
+    const thread = await platy.thread({
       project,
       title: "Follow-up",
       messages: ["Start a follow-up"],
     });
-    await aide.open(thread);
+    await platy.open(thread);
     const composer = screen.getByRole("textbox");
     await composer.tap();
     await browser.evaluate((threadId: string) => {
       const environmentId = decodeURIComponent(window.location.pathname.split("/")[1]!);
-      const href = `aide-thread://v2/${environmentId}/${threadId}`;
+      const href = `platy-thread://v2/${environmentId}/${threadId}`;
       const clipboardData = new DataTransfer();
       clipboardData.setData("text/plain", `First paragraph \`\r\r<${href}>\rSecond paragraph \``);
       const editor = document.activeElement;

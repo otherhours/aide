@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthRelayReadScope } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@aide/contracts/environmentHttp";
-import { type CloudLinkTarget, createCloudLinkStateAtom } from "@aide/client-runtime/cloud-link";
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { AuthRelayReadScope } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@platy/contracts/environmentHttp";
+import { type CloudLinkTarget, createCloudLinkStateAtom } from "@platy/client-runtime/cloud-link";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

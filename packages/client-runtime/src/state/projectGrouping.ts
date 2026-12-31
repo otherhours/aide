@@ -1,16 +1,16 @@
 import { scopedProjectKey, scopeProjectRef } from "../environment/scoped.ts";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   repositoryGroupingDisplayNameOf,
   repositoryGroupingKeyOf,
   type ScopedProjectRef,
-} from "@aide/contracts/environment";
-import type { SidebarProjectGroupingMode, ClientSettings } from "@aide/contracts/settings";
+} from "@platy/contracts/environment";
+import type { SidebarProjectGroupingMode, ClientSettings } from "@platy/contracts/settings";
 import {
   isUncPath,
   isWindowsAbsolutePath,
   normalizeProjectPathForDispatch,
-} from "@aide/shared/path";
+} from "@platy/shared/path";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
 import { normalizeProjectPathForComparison, preferredPathSeparator } from "./projects.ts";

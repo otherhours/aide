@@ -1,8 +1,8 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import type { EditorId } from "@aide/contracts/editor";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@aide/contracts/keybindings";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import type { EditorId } from "@platy/contracts/editor";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@platy/contracts/keybindings";
 import * as Schema from "effect/Schema";
 import { T } from "gt-react";
 import { PanelRightIcon } from "lucide-react";

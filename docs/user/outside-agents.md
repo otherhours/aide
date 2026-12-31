@@ -1,33 +1,33 @@
 # Outside agents
 
-Connect external agents (Claude Code or Codex in your terminal, ChatGPT, or any OAuth-capable MCP client) to your aide environment over MCP to read projects/threads, launch and message threads, and monitor events.
+Connect external agents (Claude Code or Codex in your terminal, ChatGPT, or any OAuth-capable MCP client) to your platy environment over MCP to read projects/threads, launch and message threads, and monitor events.
 
 ## Quick setup
 
-Open the command palette (`Cmd/Ctrl+K`) and run **Use aide in another app (MCP)** (or open **Settings → Sharing & access**), pick your app, and follow the prompts.
+Open the command palette (`Cmd/Ctrl+K`) and run **Use platy in another app (MCP)** (or open **Settings → Sharing & access**), pick your app, and follow the prompts.
 
 - Cloud assistants (like ChatGPT or Claude) require **remote relay** enabled on the environment.
 - To also reach other machines through the same connection, [link them](./remote-access.md#link-another-environment).
-- On a headless host, run `aide mcp url` to print the running server's MCP endpoint. Use `aide mcp url --json` to also see whether the URL uses remote relay.
+- On a headless host, run `platy mcp url` to print the running server's MCP endpoint. Use `platy mcp url --json` to also see whether the URL uses remote relay.
 - To copy the raw MCP endpoint (`https://<environment-address>/mcp`) of the machine you are on, use **MCP URL** in **Settings → Sharing & access**: it is the remote relay address when the tunnel is on, otherwise a `localhost` or `https://` address. For a saved remote environment, open its menu in **Settings → Environments → Copy MCP URL**. OAuth requires `https://` or `localhost` (plain `http://` LAN/Tailscale addresses cannot complete OAuth).
 
 ### CLI clients and ChatGPT
 
 - **Claude Code**:
   ```sh
-  claude mcp add --transport http aide https://<environment-address>/mcp
-  claude mcp login aide   # add --no-browser on headless hosts
+  claude mcp add --transport http platy https://<environment-address>/mcp
+  claude mcp login platy   # add --no-browser on headless hosts
   ```
 - **Codex**:
   ```sh
-  codex mcp add aide --url https://<environment-address>/mcp
-  codex mcp login aide    # add --no-browser on headless hosts
+  codex mcp add platy --url https://<environment-address>/mcp
+  codex mcp login platy    # add --no-browser on headless hosts
   ```
 - **ChatGPT / other OAuth MCP clients**: Add a custom remote MCP server pointing to `https://<environment-address>/mcp` with **OAuth** authentication (no client ID or secret needed).
 
 ## Approve access and permissions
 
-The first time an outside agent connects, approve its sign-in page (via your remote relay account, an already-authorized browser, or a one-time pairing code from **Settings → Sharing & access** / `aide auth pairing create`).
+The first time an outside agent connects, approve its sign-in page (via your remote relay account, an already-authorized browser, or a one-time pairing code from **Settings → Sharing & access** / `platy auth pairing create`).
 
 - **Read only**: Inspect projects, threads, providers, and models.
 - **Supervised → Full access**: Also launch, message, and stop threads up to the granted permission mode. Managing [workflow runs](./workflows.md) or using approval-skipping agent modes requires **Full access** (or your policy's maximum mode).
@@ -35,33 +35,33 @@ The first time an outside agent connects, approve its sign-in page (via your rem
 
 ## Available tools and limits
 
-Tools that act as a running aide thread (`delegate_task`, `create_threads`, `request_secret`, `html_render`, `preview_*`, `device_*`, `aide_worktree_handoff`) only work for agents running **inside** aide.
+Tools that act as a running platy thread (`delegate_task`, `create_threads`, `request_secret`, `html_render`, `preview_*`, `device_*`, `platy_worktree_handoff`) only work for agents running **inside** platy.
 
-- Use `aide_thread_launch` + `aide_thread_wait` / `aide_thread_read` to run and follow work.
-- aide can't wake an outside agent when a run ends. The launch reply tells the agent how to wait for the run and any work it delegated. If you only want the thread started, or want the agent to stop waiting after a set time, say so.
-- If a launch reply is lost, call `aide_thread_list` from the same session with the original `clientRequestId`, project and environment. Use `allProjects: true` for Scratch. An empty list can mean the launch is still in flight. Retrying `aide_thread_launch` can start work if the first request never arrived.
-- Pass `projectId` or `threadId` explicitly (or `allProjects: true` on `aide_thread_list`).
-- **MCP Events (`io.modelcontextprotocol/events`)**: Bots can poll, stream, or subscribe via HTTPS webhooks (up to 1-hour leases; latest 1,000 milestones buffered in memory) for turn, approval, guest, PR watch, and workflow events. For local webhook testing, set `AIDE_MCP_WEBHOOK_ALLOWED_HOSTS=localhost,127.0.0.1` on the server.
+- Use `platy_thread_launch` + `platy_thread_wait` / `platy_thread_read` to run and follow work.
+- platy can't wake an outside agent when a run ends. The launch reply tells the agent how to wait for the run and any work it delegated. If you only want the thread started, or want the agent to stop waiting after a set time, say so.
+- If a launch reply is lost, call `platy_thread_list` from the same session with the original `clientRequestId`, project and environment. Use `allProjects: true` for Scratch. An empty list can mean the launch is still in flight. Retrying `platy_thread_launch` can start work if the first request never arrived.
+- Pass `projectId` or `threadId` explicitly (or `allProjects: true` on `platy_thread_list`).
+- **MCP Events (`io.modelcontextprotocol/events`)**: Bots can poll, stream, or subscribe via HTTPS webhooks (up to 1-hour leases; latest 1,000 milestones buffered in memory) for turn, approval, guest, PR watch, and workflow events. For local webhook testing, set `PLATY_MCP_WEBHOOK_ALLOWED_HOSTS=localhost,127.0.0.1` on the server.
 
-## Host scripts (`aide thread`)
+## Host scripts (`platy thread`)
 
 On the server machine itself, drive threads directly without OAuth:
 
 ```sh
-id=$(aide thread start . "Find why the tests are slow")
-aide thread send "$id" "Now fix it" --wait
-aide thread send "$id" "Start over: review the diff" --fresh
-aide thread show "$id"
-aide thread configure "$id" --provider codex --model gpt-5.5
-aide thread settle "$id"
-aide thread list
+id=$(platy thread start . "Find why the tests are slow")
+platy thread send "$id" "Now fix it" --wait
+platy thread send "$id" "Start over: review the diff" --fresh
+platy thread show "$id"
+platy thread configure "$id" --provider codex --model gpt-5.5
+platy thread settle "$id"
+platy thread list
 ```
 
 - Pass `--worktree <base-branch>`, `--title` / `--generate-title`, `--provider <id> --model <slug>`, `--option id=value` (e.g. `reasoningEffort=high` for Codex, `effort=high` for Claude), or `-` to read the prompt from stdin.
 - Without `--worktree`, a thread starts where the project's new threads do by default. Pass `--local` to start it in the project folder even when that default is a new worktree.
 - `--wait` prints the reply and exits `1` on failure/stop or `2` when waiting for user input. Add `--json` for structured output including the thread ID.
-- `aide thread configure` prints a thread's provider and model. With `--provider` and `--model` (and `--option`), it saves them right away, as the `aide_thread_configure` tool does. A running turn keeps its model, and the next turn uses the new one. A running turn blocks a provider change.
-- To start a fresh provider session in the same thread, pass `--fresh` to `aide thread send`. The composer's `/clear` does not work here: `aide thread send` passes it to the provider as ordinary message text.
-- `aide thread list` shows a thread that asked a question as `needs input`. `aide thread send` answers that question instead of queuing a new turn. With `--fresh` it exits with an error until the question is answered.
-- `aide thread settle` moves a finished thread out of the active list, as Settle does in the app. A new message brings it back, or run `aide thread unsettle`.
-- `aide thread show --json` gives each message `createdBy` (`user`, `agent`, or `system`), `creationSource`, and `senderThreadId`. `creationSource` records how the message reached the thread (`web`, `mobile`, `mcp`, `provider`, or `server`). For messages sent from the composer, the web and desktop apps use `web` and the mobile app uses `mobile`. The Nitro mobile trial uses `mobile` for new chats and `web` for follow-ups. `mcp` covers sends from another thread, an outside agent, or a `aide thread` command. A person's answer to an agent's question can have `creationSource` set to `server`. A `null` `createdBy` or `creationSource` means that detail is unknown. A `null` `senderThreadId` means no thread on this machine is recorded as the sender. A sender on a linked machine is not shown.
+- `platy thread configure` prints a thread's provider and model. With `--provider` and `--model` (and `--option`), it saves them right away, as the `platy_thread_configure` tool does. A running turn keeps its model, and the next turn uses the new one. A running turn blocks a provider change.
+- To start a fresh provider session in the same thread, pass `--fresh` to `platy thread send`. The composer's `/clear` does not work here: `platy thread send` passes it to the provider as ordinary message text.
+- `platy thread list` shows a thread that asked a question as `needs input`. `platy thread send` answers that question instead of queuing a new turn. With `--fresh` it exits with an error until the question is answered.
+- `platy thread settle` moves a finished thread out of the active list, as Settle does in the app. A new message brings it back, or run `platy thread unsettle`.
+- `platy thread show --json` gives each message `createdBy` (`user`, `agent`, or `system`), `creationSource`, and `senderThreadId`. `creationSource` records how the message reached the thread (`web`, `mobile`, `mcp`, `provider`, or `server`). For messages sent from the composer, the web and desktop apps use `web` and the mobile app uses `mobile`. The Nitro mobile trial uses `mobile` for new chats and `web` for follow-ups. `mcp` covers sends from another thread, an outside agent, or a `platy thread` command. A person's answer to an agent's question can have `creationSource` set to `server`. A `null` `createdBy` or `creationSource` means that detail is unknown. A `null` `senderThreadId` means no thread on this machine is recorded as the sender. A sender on a linked machine is not shown.

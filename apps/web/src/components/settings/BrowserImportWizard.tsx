@@ -1,10 +1,10 @@
 import { PermissionChecklist, PermissionContinueButton } from "../permissions/PermissionChecklist";
 import { usePermissionStatus } from "../permissions/usePermissionStatus";
-import { browserImportFailureMessage } from "@aide/client-runtime/contract-labels";
+import { browserImportFailureMessage } from "@platy/client-runtime/contract-labels";
 import type {
   BROWSER_IMPORT_FAILURE_COPY,
   BrowserImportSource,
-} from "@aide/contracts/browserImport";
+} from "@platy/contracts/browserImport";
 import { ArrowDownIcon, ArrowRightIcon, CheckIcon, HardDriveIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
@@ -293,12 +293,12 @@ function FullDiskAccessStep({
       <DialogHeader>
         <DialogTitle>
           <T>
-            Let aide read <Var>{source.name}</Var>&rsquo;s cookies
+            Let platy read <Var>{source.name}</Var>&rsquo;s cookies
           </T>
         </DialogTitle>
         <DialogDescription>
           <T>
-            To import cookies from <Var>{source.name}</Var>, aide needs Full Disk Access. Turn it on
+            To import cookies from <Var>{source.name}</Var>, platy needs Full Disk Access. Turn it on
             in System Settings, then come back to finish the import. You can revoke it again once
             the import is done.
           </T>
@@ -331,8 +331,8 @@ function FullDiskAccessStep({
         {!permission.isReady(["fullDiskAccess"]) ? (
           <p className="mt-3 text-xs text-muted-foreground">
             {stillRequired
-              ? gt`Access is still required. Quit and reopen aide if you just allowed it, then retry the import.`
-              : gt`If access doesn't update after you allow it, quit and reopen aide, then retry the import.`}
+              ? gt`Access is still required. Quit and reopen platy if you just allowed it, then retry the import.`
+              : gt`If access doesn't update after you allow it, quit and reopen platy, then retry the import.`}
           </p>
         ) : null}
       </DialogPanel>

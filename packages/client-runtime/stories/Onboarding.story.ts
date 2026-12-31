@@ -1,4 +1,4 @@
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@aide/contracts/environment";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@platy/contracts/environment";
 import { describe, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";

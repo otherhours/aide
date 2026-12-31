@@ -5,8 +5,8 @@ import {
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
-import { DeviceHostId, DeviceId, LOCAL_DEVICE_HOST_ID } from "@aide/contracts/device";
+} from "@platy/contracts/auth";
+import { DeviceHostId, DeviceId, LOCAL_DEVICE_HOST_ID } from "@platy/contracts/device";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -202,7 +202,7 @@ const makeProxyFixture = Effect.fn("makeProxyFixture")(function* (options?: {
   };
 });
 
-it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
+it.layer(makeAuthLayer("platy-device-hub-proxy-"))("device hub proxy", (it) => {
   it.effect("releases the upstream response after forwarding its body and strips tickets", () =>
     Effect.gen(function* () {
       const { handler, auth, issueBearer, requests, finalized } = yield* makeProxyFixture();
@@ -211,7 +211,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
       const response = yield* Effect.promise(() =>
         handler(
           new Request(
-            `http://aide.test/api/device-hub/api/devices?wsTicket=${encodeURIComponent(Redacted.value(ticket))}`,
+            `http://platy.test/api/device-hub/api/devices?wsTicket=${encodeURIComponent(Redacted.value(ticket))}`,
           ),
         ),
       );
@@ -237,7 +237,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
       const response = yield* Effect.promise(() =>
         handler(
           new Request(
-            "http://aide.test/api/device-hub/vendor/serve-sim/helper/device/stream.avcc",
+            "http://platy.test/api/device-hub/vendor/serve-sim/helper/device/stream.avcc",
             {
               headers: { authorization: `Bearer ${session.token}` },
             },
@@ -262,7 +262,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
       const session = yield* issueBearer([AuthOrchestrationReadScope]);
       const response = yield* Effect.promise(() =>
         handler(
-          new Request("http://aide.test/api/device-hub/vendor/serve-sim/helper/ws", {
+          new Request("http://platy.test/api/device-hub/vendor/serve-sim/helper/ws", {
             headers: {
               upgrade: "websocket",
               authorization: `Bearer ${session.token}`,
@@ -280,7 +280,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
       const { handler, issueBearer } = yield* makeProxyFixture();
       const readOnly = yield* issueBearer([AuthOrchestrationReadScope]);
       const operator = yield* issueBearer([AuthOrchestrationOperateScope]);
-      const path = "http://aide.test/api/device-hub/vendor/serve-emu/api/stream-settings";
+      const path = "http://platy.test/api/device-hub/vendor/serve-emu/api/stream-settings";
       const rejected = yield* Effect.promise(() =>
         handler(
           new Request(path, {
@@ -310,7 +310,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
       const offer = yield* Effect.promise(() =>
         handler(
           new Request(
-            "http://aide.test/api/device-hub/vendor/serve-sim/helper/udid-1/webrtc/offer",
+            "http://platy.test/api/device-hub/vendor/serve-sim/helper/udid-1/webrtc/offer",
             {
               method: "POST",
               headers: {
@@ -336,7 +336,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
         const { handler, issueBearer, requests } = yield* makeProxyFixture();
         const session = yield* issueBearer([AuthOrchestrationReadScope]);
         const authHeader = { authorization: `Bearer ${session.token}` };
-        const hub = "http://aide.test/api/device-hub/vendor/serve-emu";
+        const hub = "http://platy.test/api/device-hub/vendor/serve-emu";
         const api = yield* Effect.promise(() =>
           handler(new Request(`${hub}/api?device=session-1`, { headers: authHeader })),
         );
@@ -391,7 +391,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
       const routed = yield* Effect.promise(() =>
         handler(
           new Request(
-            "http://aide.test/api/device-hub/vendor/serve-sim/api?device=udid-1&hostId=eas",
+            "http://platy.test/api/device-hub/vendor/serve-sim/api?device=udid-1&hostId=eas",
             { headers: { authorization: `Bearer ${session.token}` } },
           ),
         ),
@@ -404,7 +404,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
       const unrouted = yield* Effect.promise(() =>
         handler(
           new Request(
-            "http://aide.test/api/device-hub/vendor/serve-sim/helper/udid-2/stream.mjpeg",
+            "http://platy.test/api/device-hub/vendor/serve-sim/helper/udid-2/stream.mjpeg",
             {
               headers: { authorization: `Bearer ${session.token}` },
             },
@@ -422,7 +422,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
       const session = yield* issueBearer([AuthOrchestrationOperateScope]);
       const response = yield* Effect.promise(() =>
         handler(
-          new Request("http://aide.test/api/device-hub/vendor/serve-sim/exec", {
+          new Request("http://platy.test/api/device-hub/vendor/serve-sim/exec", {
             method: "POST",
             headers: { authorization: `Bearer ${session.token}` },
           }),
@@ -442,7 +442,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
       const response = yield* Effect.promise(() =>
         handler(
           new Request(
-            "http://aide.test/api/device-hub/vendor/serve-sim/api/screenshot?device=udid-1&hostId=pool",
+            "http://platy.test/api/device-hub/vendor/serve-sim/api/screenshot?device=udid-1&hostId=pool",
             {
               method: "POST",
               headers: { authorization: `Bearer ${session.token}` },
@@ -464,7 +464,7 @@ it.layer(makeAuthLayer("aide-device-hub-proxy-"))("device hub proxy", (it) => {
     Effect.gen(function* () {
       const { handler, requests } = yield* makeProxyFixture();
       const response = yield* Effect.promise(() =>
-        handler(new Request("http://aide.test/api/device-hub/api/devices")),
+        handler(new Request("http://platy.test/api/device-hub/api/devices")),
       );
       expect(response.status).toBe(401);
       expect(requests).toEqual([]);
@@ -482,7 +482,7 @@ it.effect(
       yield* sql`DROP TABLE auth_sessions`;
       const response = yield* Effect.promise(() =>
         handler(
-          new Request("http://aide.test/api/device-hub/api/devices", {
+          new Request("http://platy.test/api/device-hub/api/devices", {
             headers: { authorization: `Bearer ${session.token}` },
           }),
         ),
@@ -492,5 +492,5 @@ it.effect(
       expect(body).not.toContain("auth_sessions");
       expect(body).not.toContain("no such table");
       expect(requests).toEqual([]);
-    }).pipe(Effect.provide(makeAuthLayer("aide-device-hub-proxy-500-"))),
+    }).pipe(Effect.provide(makeAuthLayer("platy-device-hub-proxy-500-"))),
 );

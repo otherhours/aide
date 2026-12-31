@@ -1,5 +1,5 @@
-import type { ServerConfig } from "@aide/contracts/server";
-import { shortReleaseVersion } from "@aide/shared/cliRelease";
+import type { ServerConfig } from "@platy/contracts/server";
+import { shortReleaseVersion } from "@platy/shared/cliRelease";
 import { mSource, msg, type M } from "gt-i18n";
 
 import { managedUpdatesDenial } from "./contractLabels.ts";
@@ -41,7 +41,7 @@ export interface EnvironmentNote {
 }
 
 export interface EnvironmentUpdateView {
-  /** The aide row's value, or null before the server said its version. */
+  /** The platy row's value, or null before the server said its version. */
   readonly version: string | null;
   readonly note: EnvironmentNote | null;
   /** The update section, only when there is something to do or to know about one. */
@@ -56,7 +56,7 @@ export interface EnvironmentUpdateView {
   } | null;
 }
 
-/** What an environment's page says and offers about its aide version. */
+/** What an environment's page says and offers about its platy version. */
 export function environmentUpdateView(
   input: {
     readonly config: Pick<ServerConfig, "environment" | "managedPolicy" | "refusedUpdates"> | null;
@@ -106,7 +106,7 @@ export function environmentUpdateView(
       ? problemNote
       : {
           ...problemNote,
-          title: problemNote?.title ?? "aide",
+          title: problemNote?.title ?? "platy",
           text: [version, problemNote?.text].filter(Boolean).join("\n\n"),
         };
 
@@ -143,7 +143,7 @@ export function environmentUpdateView(
           ? resolve(msg("Checking for updates…"))
           : upToDate
             ? resolve(msg("No newer version is available yet."))
-            : resolve(msg("This app needs a newer aide there.")),
+            : resolve(msg("This app needs a newer platy there.")),
         problem: input.checkError,
       };
     }
@@ -169,7 +169,7 @@ export function environmentUpdateView(
         ? null
         : capabilities?.serverSelfUpdate === "desktop-managed"
           ? resolve(msg("Update the desktop app on this machine."))
-          : resolve(msg`Update and restart ${{ product: "aide" }} on this machine.`));
+          : resolve(msg`Update and restart ${{ product: "platy" }} on this machine.`));
     if (blocked !== null) {
       return {
         ...base,
@@ -188,7 +188,7 @@ export function environmentUpdateView(
       footer:
         capabilities?.serverSelfUpdate === "desktop-managed" && !outdated
           ? resolve(msg("The desktop app on this machine closes and relaunches to update."))
-          : resolve(msg("Restarts aide. Running threads may be interrupted.")),
+          : resolve(msg("Restarts platy. Running threads may be interrupted.")),
       problem: failure,
     };
   })();

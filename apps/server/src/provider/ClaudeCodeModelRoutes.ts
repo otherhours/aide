@@ -1,4 +1,4 @@
-import { loadProviderModule } from "@aide/provider-core/server/lazyAdapter";
+import { loadProviderModule } from "@platy/provider-core/server/lazyAdapter";
 import type {
   ModelInfo as ClaudeModelInfo,
   SettingSource,

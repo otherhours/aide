@@ -4,24 +4,24 @@ import type {
   AtomCommandFailure,
   AtomCommandResult,
   AtomCommandSuccess,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import {
   VcsActionUnavailableError,
   type VcsActionOperation,
   type RunVcsStackedActionInput,
-} from "@aide/client-runtime/state/vcs";
+} from "@platy/client-runtime/state/vcs";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   EnvironmentAuthorizationError,
-} from "@aide/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { GitResolvePullRequestResult } from "@aide/contracts/git";
+} from "@platy/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { GitResolvePullRequestResult } from "@platy/contracts/git";
 import type {
   SourceControlCloneProtocol,
   SourceControlProviderKind,
   SourceControlRepositoryVisibility,
-} from "@aide/contracts/sourceControl";
+} from "@platy/contracts/sourceControl";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 

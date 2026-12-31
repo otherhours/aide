@@ -1,8 +1,8 @@
 import { PlusIcon, XIcon } from "lucide-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useState, type SetStateAction } from "react";
-import type { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProviderModel } from "@aide/contracts/server";
+import type { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProviderModel } from "@platy/contracts/server";
 import {
   type CustomModelDraft,
   definitionFromDraft,
@@ -21,8 +21,8 @@ import {
   withOption,
   withOptionPreset,
   withoutOption,
-} from "@aide/client-runtime/custom-model-editor";
-import type { CustomModelDefinition } from "@aide/shared/model";
+} from "@platy/client-runtime/custom-model-editor";
+import type { CustomModelDefinition } from "@platy/shared/model";
 
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";

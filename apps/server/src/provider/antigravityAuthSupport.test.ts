@@ -1,5 +1,5 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -11,7 +11,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as AcpErrors from "effect-acp/errors";
-import { symlinksSupported } from "@aide/shared/testing/symlinks";
+import { symlinksSupported } from "@platy/shared/testing/symlinks";
 
 import {
   ANTIGRAVITY_AUTH_BROWSER_MARKER,
@@ -42,9 +42,9 @@ const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown
 describe("Antigravity process environment", () => {
   const profile: AntigravityProfile = {
     platform: "linux",
-    geminiHome: "/aide/userdata/providers/antigravity/profile",
-    acpDirectory: "/aide/userdata/providers/antigravity/profile/antigravity-acp",
-    tokenPath: "/aide/userdata/providers/antigravity/profile/antigravity-acp/acp_token.json",
+    geminiHome: "/platy/userdata/providers/antigravity/profile",
+    acpDirectory: "/platy/userdata/providers/antigravity/profile/antigravity-acp",
+    tokenPath: "/platy/userdata/providers/antigravity/profile/antigravity-acp/acp_token.json",
     browserCommand: "managed-browser-helper",
   };
 
@@ -161,29 +161,29 @@ describe("Antigravity process environment", () => {
     expect(personal.AGY_CLI_FORCE_FILE_TOKEN_STORAGE).toBe("1");
   });
 
-  it("keeps every aide variable of a thread out of a process its siblings share", () => {
-    const instance = { PATH: "/bin", AIDE_HOME: "/home/aide", AIDE_THREAD_ID: "outer" };
+  it("keeps every platy variable of a thread out of a process its siblings share", () => {
+    const instance = { PATH: "/bin", PLATY_HOME: "/home/platy", PLATY_THREAD_ID: "outer" };
     const split = (thread: string) =>
       splitSessionEnvironment(
         {
           ...instance,
           PROJECT_VARIABLE: "same for the project",
-          AIDE_THREAD_ID: thread,
-          AIDE_ADDED_LATER: `owner ${thread}`,
-          AIDE_ACP_MCP_AUTHORIZATION: `Bearer ${thread}`,
+          PLATY_THREAD_ID: thread,
+          PLATY_ADDED_LATER: `owner ${thread}`,
+          PLATY_ACP_MCP_AUTHORIZATION: `Bearer ${thread}`,
         },
         instance,
       );
     expect(split("one").process).toEqual(split("two").process);
     expect(split("one")).toEqual({
       session: {
-        AIDE_THREAD_ID: "one",
-        AIDE_ADDED_LATER: "owner one",
-        AIDE_ACP_MCP_AUTHORIZATION: "Bearer one",
+        PLATY_THREAD_ID: "one",
+        PLATY_ADDED_LATER: "owner one",
+        PLATY_ACP_MCP_AUTHORIZATION: "Bearer one",
       },
       process: {
         PATH: "/bin",
-        AIDE_HOME: "/home/aide",
+        PLATY_HOME: "/home/platy",
         PROJECT_VARIABLE: "same for the project",
       },
     });
@@ -420,11 +420,11 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         profileDirectory: path.join(directory, "profile"),
         baseEnv: { PATH: path.dirname(process.execPath) },
       });
-      expect(profile.browserCommand).not.toContain("/packaged/aide");
+      expect(profile.browserCommand).not.toContain("/packaged/platy");
       expect(yield* fs.exists(profile.acpDirectory)).toBe(true);
     }).pipe(
       Effect.provideService(HostProcess.IsExecutable, true),
-      Effect.provideService(HostProcess.ExecutablePath, "/packaged/aide"),
+      Effect.provideService(HostProcess.ExecutablePath, "/packaged/platy"),
     ),
   );
 
@@ -740,7 +740,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         yield* fs.writeFileString(path.join(userGemini, "config", "mcp_config.json"), "{}");
         yield* fs.writeFileString(profileSkillsJson, '{"entries":[]}');
         yield* fs.writeFileString(
-          path.join(profileDirectory, ".aide-rule-copies.json"),
+          path.join(profileDirectory, ".platy-rule-copies.json"),
           JSON.stringify({ "config/skills.json": '{"entries":[]}' }),
         );
 
@@ -756,7 +756,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         });
         expect(
           decodeJson(
-            yield* fs.readFileString(path.join(profileDirectory, ".aide-rule-copies.json")),
+            yield* fs.readFileString(path.join(profileDirectory, ".platy-rule-copies.json")),
           ),
         ).not.toHaveProperty("config/skills.json");
 
@@ -773,7 +773,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         expect(yield* fs.readFileString(profileGemini)).toBe("profile's own rule");
         expect(yield* fs.exists(profileSkillsJson)).toBe(false);
 
-        const ruleCopiesPath = path.join(profileDirectory, ".aide-rule-copies.json");
+        const ruleCopiesPath = path.join(profileDirectory, ".platy-rule-copies.json");
         yield* fs.writeFileString(userSkillsJson, '{"entries":[]}');
         yield* fs.writeFileString(profileSkillsJson, '{"entries":[{"path":"/own"}]}');
         yield* fs.writeFileString(

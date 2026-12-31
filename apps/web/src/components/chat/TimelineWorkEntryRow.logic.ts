@@ -1,6 +1,6 @@
 import { mSource, msg } from "gt-react";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
+import { splitsSurrogatePair } from "@platy/shared/assistantCitations";
 import { markdownProseDirection, type TextDirection } from "~/textDirection";
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 import type { MessageResolver } from "../../i18n/messages";

@@ -1,5 +1,5 @@
-import { revalidateOnMount } from "@aide/client-runtime/state/runtime";
-import type { DesktopBridge, DesktopWslState } from "@aide/contracts/ipc";
+import { revalidateOnMount } from "@platy/client-runtime/state/runtime";
+import type { DesktopBridge, DesktopWslState } from "@platy/contracts/ipc";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -8,7 +8,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { msg } from "gt-react";
 
-import { markedTextEnglish, type MarkedText } from "@aide/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@platy/client-runtime/errors";
 
 type DesktopWslStateBridge = Pick<DesktopBridge, "getWslState">;
 const WSL_SEARCH_STALE_TIME_MS = 30_000;

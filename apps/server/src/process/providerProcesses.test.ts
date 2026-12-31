@@ -7,8 +7,8 @@ import * as NodePath from "node:path";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, expect, it } from "@effect/vitest";
-import * as PosixProcessTree from "@aide/provider-acp/server/posixProcessTree";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as PosixProcessTree from "@platy/provider-acp/server/posixProcessTree";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -143,7 +143,7 @@ describe.runIf(HostProcess.Platform.defaultValue() === "linux")("ProviderProcess
       Effect.scoped,
       Effect.provideService(HostProcess.Platform, "linux"),
       Effect.provide(
-        ServerConfig.layerTest(process.cwd(), { prefix: "aide-restart-ownership-" }).pipe(
+        ServerConfig.layerTest(process.cwd(), { prefix: "platy-restart-ownership-" }).pipe(
           Layer.provideMerge(NodeServices.layer),
         ),
       ),
@@ -177,7 +177,7 @@ describe.runIf(HostProcess.Platform.defaultValue() === "linux")("ProviderProcess
       Effect.scoped,
       Effect.provideService(HostProcess.Platform, "linux"),
       Effect.provide(
-        ServerConfig.layerTest(process.cwd(), { prefix: "aide-renamed-host-" }).pipe(
+        ServerConfig.layerTest(process.cwd(), { prefix: "platy-renamed-host-" }).pipe(
           Layer.provideMerge(NodeServices.layer),
         ),
       ),
@@ -225,7 +225,7 @@ describe.runIf(HostProcess.Platform.defaultValue() === "linux")("ProviderProcess
       Effect.scoped,
       Effect.provideService(HostProcess.Platform, "linux"),
       Effect.provide(
-        ServerConfig.layerTest(process.cwd(), { prefix: "aide-register-launcher-" }).pipe(
+        ServerConfig.layerTest(process.cwd(), { prefix: "platy-register-launcher-" }).pipe(
           Layer.provideMerge(ProcessLauncher.layerServer),
           Layer.provideMerge(NodeServices.layer),
         ),

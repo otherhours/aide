@@ -1,8 +1,8 @@
-import type { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationGetFullThreadDiffResult,
   OrchestrationGetTurnDiffResult,
-} from "@aide/contracts/checkpointDiff";
+} from "@platy/contracts/checkpointDiff";
 
 export type CheckpointDiffResult =
   | OrchestrationGetTurnDiffResult

@@ -1,7 +1,7 @@
-import { RunId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadProjection } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerProvider } from "@aide/contracts/server";
+import { RunId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerProvider } from "@platy/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 import {
   resolveModelSwitchChange,
@@ -141,7 +141,7 @@ describe("model switch change", () => {
     expect(
       resolveModelSwitchChange(
         {
-          from: selection("retired", { variant: "aide:default" }),
+          from: selection("retired", { variant: "platy:default" }),
           to: selection("retired", { variant: "high" }),
         },
         providers,

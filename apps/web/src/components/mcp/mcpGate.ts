@@ -1,13 +1,13 @@
 import type {
   EnvironmentCloudLinkStateResult,
   EnvironmentConnectReachability,
-} from "@aide/contracts/environmentHttp";
-import type { Discovery } from "@aide/client-runtime/relay";
-import type { RelayManagedEndpoint } from "@aide/contracts/relay";
+} from "@platy/contracts/environmentHttp";
+import type { Discovery } from "@platy/client-runtime/relay";
+import type { RelayManagedEndpoint } from "@platy/contracts/relay";
 
 import { mSource, msg } from "gt-react";
 
-import { isManagedTunnelActive, remoteRelayMcpUrl } from "@aide/client-runtime/remote-relay-state";
+import { isManagedTunnelActive, remoteRelayMcpUrl } from "@platy/client-runtime/remote-relay-state";
 import type { MessageResolver } from "~/i18n/messages";
 
 type Unreachable = Extract<EnvironmentConnectReachability, { readonly status: "unreachable" }>;

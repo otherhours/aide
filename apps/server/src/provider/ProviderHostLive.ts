@@ -1,5 +1,5 @@
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { ProviderCredentialError } from "@aide/provider-core/server/errors";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import { ProviderCredentialError } from "@platy/provider-core/server/errors";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

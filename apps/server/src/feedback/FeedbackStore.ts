@@ -6,15 +6,15 @@ import {
   type AgentFeedbackRequestStatus,
   type AgentFeedbackTrace,
   AgentFeedbackRequestError,
-} from "@aide/contracts/agentFeedback";
+} from "@platy/contracts/agentFeedback";
 import {
   CommandId,
   TurnItemId,
   type NodeId,
   type RunId,
   type ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { AgentFeedbackMode } from "@aide/contracts/settings";
+} from "@platy/contracts/baseSchemas";
+import type { AgentFeedbackMode } from "@platy/contracts/settings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -83,7 +83,7 @@ export class FeedbackStore extends Context.Service<
       input: AgentFeedbackAnswerInput,
     ) => Effect.Effect<void, AgentFeedbackRequestError>;
   }
->()("aide/feedback/FeedbackStore") {}
+>()("platy/feedback/FeedbackStore") {}
 
 const storageError = (cause: unknown) => new FeedbackStorageError({ cause });
 const TraceJson = Schema.NullOr(Schema.fromJsonString(FeedbackTrace));

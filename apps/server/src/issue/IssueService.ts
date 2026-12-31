@@ -10,7 +10,7 @@ import * as Exit from "effect/Exit";
 import * as Hash from "effect/Hash";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
 import {
   IssueOperationError,
   IssueTrackerKind,
@@ -41,10 +41,10 @@ import {
   type IssueTrackerSummary,
   type IssueTrackerProjectBinding,
   type IssueUpdateInput,
-} from "@aide/contracts/issue";
-import type { OrchestrationProjectShell } from "@aide/contracts/orchestrationProject";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
-import * as SourceControlRateLimit from "@aide/source-control-core/server/SourceControlRateLimit";
+} from "@platy/contracts/issue";
+import type { OrchestrationProjectShell } from "@platy/contracts/orchestrationProject";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
+import * as SourceControlRateLimit from "@platy/source-control-core/server/SourceControlRateLimit";
 import {
   IssueTrackerError,
   isStandaloneIssueTracker,
@@ -53,9 +53,9 @@ import {
   type StandaloneIssueTrackerApi,
   type TrackerIssueDetail,
   type TrackerIssueLink,
-} from "@aide/source-control-core/server/IssueTracker";
-import { asIssueTrackerAccount } from "@aide/source-control-core/server/IssueTrackerHost";
-import { parseUrl } from "@aide/shared/url";
+} from "@platy/source-control-core/server/IssueTracker";
+import { asIssueTrackerAccount } from "@platy/source-control-core/server/IssueTrackerHost";
+import { parseUrl } from "@platy/shared/url";
 
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import {
@@ -269,7 +269,7 @@ export class IssueService extends Context.Service<
       IssueError
     >;
   }
->()("aide/issue/IssueService") {}
+>()("platy/issue/IssueService") {}
 
 const make = Effect.gen(function* () {
   const registry = yield* IssueTrackerRegistry.IssueTrackerRegistry;
@@ -1046,7 +1046,7 @@ const make = Effect.gen(function* () {
         if (found === null) {
           return yield* new IssueOperationError({
             operation: "resolveUrl",
-            detail: `No project in aide is on ${link.host}. Add any ${link.host} project to read its issues.`,
+            detail: `No project in platy is on ${link.host}. Add any ${link.host} project to read its issues.`,
           });
         }
         return found.resolved;

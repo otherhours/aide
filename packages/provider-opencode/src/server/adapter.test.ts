@@ -14,24 +14,24 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@aide/contracts/baseSchemas";
-import type { ProviderOptionSelection } from "@aide/contracts/model";
+} from "@platy/contracts/baseSchemas";
+import type { ProviderOptionSelection } from "@platy/contracts/model";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderTurn,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
 import {
   EMPTY_MCP_PROVIDER_SESSION_TOOLS,
   type McpProviderSessionTools,
-} from "@aide/provider-core/server/mcpSession";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@aide/provider-testing/adapterHarness";
-import { toolOutputImages } from "@aide/shared/toolOutput";
+} from "@platy/provider-core/server/mcpSession";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@platy/provider-testing/adapterHarness";
+import { toolOutputImages } from "@platy/shared/toolOutput";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -159,7 +159,7 @@ const setUserTools = Effect.fn("setUserTools")(function* (
     threadId,
     providerSessionId: `mcp-${threadId}`,
     providerInstanceId: ProviderInstanceId.make("opencode-test"),
-    endpoint: "http://aide.invalid/mcp",
+    endpoint: "http://platy.invalid/mcp",
     authorizationHeader: "Bearer test",
     browserToolsAvailable: false,
     tools: { ...EMPTY_MCP_PROVIDER_SESSION_TOOLS, ...tools },
@@ -1318,7 +1318,7 @@ it.layer(testLayer)("OpenCodeAdapter", (it) => {
           yield* Fiber.join(opened);
           return added;
         });
-        assert.deepEqual(yield* register("mcp-owned", true), ["aide", "hangs", "reports"]);
+        assert.deepEqual(yield* register("mcp-owned", true), ["platy", "hangs", "reports"]);
         assert.deepEqual(yield* register("mcp-ext", false), []);
 
         const enabled = yield* Ref.make(true);
@@ -2783,7 +2783,7 @@ it.layer(testLayer)("OpenCodeAdapter", (it) => {
                 type: "text",
                 text: "since",
                 synthetic: true,
-                metadata: { aideCompactedFrom: { id: head, count: msgs.length, snapshot } },
+                metadata: { platyCompactedFrom: { id: head, count: msgs.length, snapshot } },
               },
             ],
           },
@@ -3503,13 +3503,13 @@ it.layer(testLayer)("OpenCodeAdapter", (it) => {
       idleDuringAdmission: true,
     });
 
-    const [t1, syn, aide] = [
+    const [t1, syn, platy] = [
       pTurn("turn:1", 1, "msg-user-1"),
       pTurn("turn:2", 2, null),
       pTurn("turn:3", 3, "msg-user-3"),
     ];
-    assert.equal(openCodeBoundaryAfterProviderTurn([aide, t1, syn], t1.id), "msg-user-3");
-    assert.isUndefined(openCodeBoundaryAfterProviderTurn([t1, syn, aide], aide.id));
+    assert.equal(openCodeBoundaryAfterProviderTurn([platy, t1, syn], t1.id), "msg-user-3");
+    assert.isUndefined(openCodeBoundaryAfterProviderTurn([t1, syn, platy], platy.id));
   });
 });
 

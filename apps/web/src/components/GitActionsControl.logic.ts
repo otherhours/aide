@@ -2,15 +2,15 @@ import type {
   GitRunStackedActionResult,
   GitStackedAction,
   VcsStatusResult,
-} from "@aide/contracts/git";
-import type { PullRequestChangeBreakdown } from "@aide/contracts/pullRequest";
-import type { ReviewDiffPreviewSource } from "@aide/contracts/review";
-import { summarizeChangedFiles } from "@aide/shared/changedFileKind";
-import { isTemporaryWorktreeBranch } from "@aide/shared/git";
+} from "@platy/contracts/git";
+import type { PullRequestChangeBreakdown } from "@platy/contracts/pullRequest";
+import type { ReviewDiffPreviewSource } from "@platy/contracts/review";
+import { summarizeChangedFiles } from "@platy/shared/changedFileKind";
+import { isTemporaryWorktreeBranch } from "@platy/shared/git";
 import { mSource, msg, select } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
-import type { ChangeRequestTerminology } from "@aide/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@platy/client-runtime/source-control-clients";
 import {
   changeRequestTerminologyFor,
   type DefaultBranchActionDialogCopy,
@@ -18,13 +18,13 @@ import {
   type GitActionIconName,
   type GitDialogAction,
   vcsActionLabelText,
-} from "@aide/client-runtime/state/vcs";
+} from "@platy/client-runtime/state/vcs";
 
 export {
   requiresDefaultBranchConfirmation,
   type DefaultBranchConfirmableAction,
   type GitActionIconName,
-} from "@aide/client-runtime/state/vcs";
+} from "@platy/client-runtime/state/vcs";
 
 export interface GitActionMenuItem {
   id: "commit" | "push" | "pr";

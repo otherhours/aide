@@ -1,6 +1,6 @@
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import * as ProviderContinuationRequests from "@aide/provider-core/server/ProviderContinuationRequests";
-import * as AdapterContract from "@aide/provider-testing/adapterContract";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import * as ProviderContinuationRequests from "@platy/provider-core/server/ProviderContinuationRequests";
+import * as AdapterContract from "@platy/provider-testing/adapterContract";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as TestClock from "effect/testing/TestClock";

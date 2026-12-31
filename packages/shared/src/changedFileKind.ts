@@ -1,4 +1,4 @@
-import type { PullRequestChangeBreakdown } from "@aide/contracts/pullRequest";
+import type { PullRequestChangeBreakdown } from "@platy/contracts/pullRequest";
 
 export type ChangedFileKind = keyof NonNullable<PullRequestChangeBreakdown>;
 

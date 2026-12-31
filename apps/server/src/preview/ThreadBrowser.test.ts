@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ThreadId } from "@aide/contracts/baseSchemas";
-import { CLIENT_SETTINGS_FILE_NAME } from "@aide/shared/clientSettingsFile";
+import { ThreadId } from "@platy/contracts/baseSchemas";
+import { CLIENT_SETTINGS_FILE_NAME } from "@platy/shared/clientSettingsFile";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -19,7 +19,7 @@ const layerFor = (mode: ServerConfig.RuntimeMode) =>
         ServerConfig.ServerConfig,
         ServerConfig.ServerConfig.useSync((config) => ({ ...config, mode })),
       ).pipe(
-        Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aide-thread-browser-" })),
+        Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "platy-thread-browser-" })),
       ),
     ),
     Layer.provideMerge(NodeCrypto.layer),

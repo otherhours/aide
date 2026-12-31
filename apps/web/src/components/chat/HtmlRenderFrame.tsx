@@ -1,6 +1,6 @@
-import type { AssetResource } from "@aide/contracts/assets";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { AssetResource } from "@platy/contracts/assets";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import {
   clampHtmlRenderFitHeight,
   HTML_RENDER_COLUMN_WIDTH,
@@ -10,7 +10,7 @@ import {
   htmlRenderFileName,
   htmlRenderFitHeight,
   type HtmlRenderReference,
-} from "@aide/shared/htmlRender";
+} from "@platy/shared/htmlRender";
 import { T, useGT, Var } from "gt-react";
 import { Maximize2Icon } from "lucide-react";
 import { type ComponentProps, useEffect, useState } from "react";
@@ -102,7 +102,7 @@ export function HtmlRenderFrame(props: {
   // Tied to the viewer's lifetime: unmounting while expanded must still release
   // the timeline's follow pin, which a close handler alone never reaches.
   const expanded = expandedSrc !== null;
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- holds the parent's fullscreen pin while expanded and releases it on collapse or unmount
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- holds the parent's fullscreen pin while expanded and releases it on collapse or unmount
   useEffect(() => {
     if (!expanded) return;
     onFullscreenChange?.(true);

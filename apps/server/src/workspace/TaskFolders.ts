@@ -1,24 +1,24 @@
-import { type ProjectId, type ThreadId, trimAsciiWhitespace } from "@aide/contracts/baseSchemas";
+import { type ProjectId, type ThreadId, trimAsciiWhitespace } from "@platy/contracts/baseSchemas";
 import {
   GitCommandError,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
-} from "@aide/contracts/git";
+} from "@platy/contracts/git";
 import {
   managedPolicyDeniedMessage,
   managedRuntimeModeDenial,
-} from "@aide/contracts/managedPolicy";
+} from "@platy/contracts/managedPolicy";
 import {
   linkOriginIsFenced,
   type OrchestrationV2LinkOrigin,
-} from "@aide/contracts/orchestrationV2";
-import type { ProjectTrackedFolder } from "@aide/contracts/project";
+} from "@platy/contracts/orchestrationV2";
+import type { ProjectTrackedFolder } from "@platy/contracts/project";
 import {
   isRuntimeModeAbove,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@aide/contracts/providerPolicy";
-import { AIDE_PROJECT_FILE_NAME } from "@aide/contracts/aideProjectFile";
+} from "@platy/contracts/providerPolicy";
+import { PLATY_PROJECT_FILE_NAME } from "@platy/contracts/platyProjectFile";
 import {
   TASK_FOLDER_DEFAULT_REPOSITORIES_MAX,
   TaskFolderError,
@@ -26,18 +26,18 @@ import {
   type TaskFolderRepository,
   type WorkspaceLayoutCommandsResult,
   type WorktreeLayoutCommandKind,
-} from "@aide/contracts/workspaceFolders";
-import { isNetworkPath, isSameOrInsideProjectPath, isWslSharePath } from "@aide/shared/path";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+} from "@platy/contracts/workspaceFolders";
+import { isNetworkPath, isSameOrInsideProjectPath, isWslSharePath } from "@platy/shared/path";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
 import {
   flattenTemporaryWorktreeBranchName,
   isTemporaryWorktreeBranch,
   resolveBranchNameSuffix,
-} from "@aide/shared/git";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { windowsSystem32Path } from "@aide/shared/windowsSystem";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { parseAideProjectFile } from "@aide/shared/aideProjectFile";
+} from "@platy/shared/git";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { windowsSystem32Path } from "@platy/shared/windowsSystem";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { parsePlatyProjectFile } from "@platy/shared/platyProjectFile";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -289,12 +289,12 @@ export class TaskFolders extends Context.Service<
       readonly branch: string;
       readonly recreate: (checkout: TaskFolderCheckout) => Effect.Effect<void, E>;
     }) => Effect.Effect<void, TaskFolderError | TaskFolderCheckoutBlockedError | E>;
-    /** The project's layout commands as its `aide.json` holds them now, and whether each is approved. */
+    /** The project's layout commands as its `platy.json` holds them now, and whether each is approved. */
     readonly layoutCommands: (
       projectId: ProjectId,
     ) => Effect.Effect<WorkspaceLayoutCommandsResult, TaskFolderError>;
   }
->()("aide/workspace/TaskFolders") {}
+>()("platy/workspace/TaskFolders") {}
 
 const isTaskFolderError = Schema.is(TaskFolderError);
 
@@ -326,7 +326,7 @@ export type ProjectCommands = "permitted" | "request-not-permitted" | "agent-bel
 export type ProjectCommandsNow = ProjectCommands | Effect.Effect<ProjectCommands>;
 
 /**
- * A layout command is the project owner's own code. A link paired below full access grants aide's
+ * A layout command is the project owner's own code. A link paired below full access grants platy's
  * tools only (see `mcp/linkOrigin.ts`), so work it started never runs one.
  */
 export const projectCommandsForLink = (
@@ -358,7 +358,7 @@ export const projectCommandsForAgent = (
 };
 
 /** Only `layoutCommand` makes one, so nothing runs that was not checked there. */
-const cleared: unique symbol = Symbol("aide/workspace/TaskFolders/cleared");
+const cleared: unique symbol = Symbol("platy/workspace/TaskFolders/cleared");
 interface ClearedLayoutCommand {
   readonly [cleared]: true;
   readonly text: string;
@@ -369,7 +369,7 @@ interface ClearedLayoutCommand {
 }
 
 const layoutRefusedDetail = (refusal: string) =>
-  `This project lays out its worktrees with its own command (worktreeLayout in ${AIDE_PROJECT_FILE_NAME}), ${refusal}`;
+  `This project lays out its worktrees with its own command (worktreeLayout in ${PLATY_PROJECT_FILE_NAME}), ${refusal}`;
 
 /**
  * The bindings whose path is `worktreePath` or inside it, as written or once both sides are
@@ -527,10 +527,10 @@ const make = Effect.gen(function* () {
     (cause: unknown): TaskFolderError =>
       new TaskFolderError({ operation, detail: `${prefix}: ${failureDetail(cause)}`, cause });
 
-  // A project that lays its own thread folder out says so in its `aide.json`.
+  // A project that lays its own thread folder out says so in its `platy.json`.
   const projectFile = (projectRoot: string) =>
-    fileSystem.readFileString(path.join(projectRoot, AIDE_PROJECT_FILE_NAME)).pipe(
-      Effect.map(parseAideProjectFile),
+    fileSystem.readFileString(path.join(projectRoot, PLATY_PROJECT_FILE_NAME)).pipe(
+      Effect.map(parsePlatyProjectFile),
       Effect.orElseSucceed(() => null),
     );
   const worktreeLayout = (projectRoot: string) =>
@@ -634,12 +634,12 @@ const make = Effect.gen(function* () {
               ...hostEnvironment,
               // A `GIT_DIR` the server inherited would point the command's Git at another repository.
               ...VcsProcess.unsetInheritedRepositoryEnv(hostEnvironment, hostPlatform),
-              AIDE_PROJECT_ROOT: taskFolder.projectRoot,
-              AIDE_WORKTREE_ROOT: taskFolder.root,
-              AIDE_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
-              AIDE_WORKTREE_BRANCH: branch,
-              AIDE_WORKTREE_BASE: baseBranch ?? "",
-              AIDE_WORKTREE_REPOSITORIES: repositories.join("\n"),
+              PLATY_PROJECT_ROOT: taskFolder.projectRoot,
+              PLATY_WORKTREE_ROOT: taskFolder.root,
+              PLATY_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
+              PLATY_WORKTREE_BRANCH: branch,
+              PLATY_WORKTREE_BASE: baseBranch ?? "",
+              PLATY_WORKTREE_REPOSITORIES: repositories.join("\n"),
             },
             timeoutMs: LAYOUT_COMMAND_TIMEOUT_MS,
           })

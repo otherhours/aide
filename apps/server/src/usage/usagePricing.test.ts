@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { UsageSpeed } from "@aide/provider-core/server/usage";
+import type { UsageSpeed } from "@platy/provider-core/server/usage";
 import {
   createOverrideRateTable,
   lookupRate,

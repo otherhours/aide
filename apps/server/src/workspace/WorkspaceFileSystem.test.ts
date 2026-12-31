@@ -16,16 +16,16 @@ import * as KnownWorkspaces from "./KnownWorkspaces.ts";
 import * as WorkspaceEntries from "./WorkspaceEntries.ts";
 import * as WorkspaceFileSystem from "./WorkspaceFileSystem.ts";
 import * as WorkspacePaths from "./WorkspacePaths.ts";
-import { fileContentRevision } from "@aide/shared/fileContentRevision";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { symlinksSupported } from "@aide/shared/testing/symlinks";
+import { fileContentRevision } from "@platy/shared/fileContentRevision";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { symlinksSupported } from "@platy/shared/testing/symlinks";
 
 const whitespaceFilePaths =
   HostProcess.Platform.defaultValue() === "win32"
     ? [" report.txt"]
     : [" report.txt", "report.txt ", "\treport.txt\t", " "];
 
-const UNKNOWN_WORKSPACE_PREFIX = "aide-unknown-workspace-";
+const UNKNOWN_WORKSPACE_PREFIX = "platy-unknown-workspace-";
 const layerKnownWorkspacesTest = Layer.succeed(
   KnownWorkspaces.KnownWorkspaces,
   KnownWorkspaces.KnownWorkspaces.of({
@@ -43,7 +43,7 @@ const layerTest = WorkspaceFileSystem.layer.pipe(
   Layer.provideMerge(WorkspacePaths.layer),
   Layer.provideMerge(
     ServerConfig.ServerConfig.layerTest(process.cwd(), {
-      prefix: "aide-workspace-files-test-",
+      prefix: "platy-workspace-files-test-",
     }),
   ),
   Layer.provideMerge(NodeServices.layer),
@@ -52,7 +52,7 @@ const layerTest = WorkspaceFileSystem.layer.pipe(
 const makeTempDir = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* fileSystem.makeTempDirectoryScoped({
-    prefix: "aide-workspace-files-",
+    prefix: "platy-workspace-files-",
   });
 });
 
@@ -391,7 +391,7 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
 
           const missing = yield* workspaceFileSystem.readFile({
             cwd,
-            relativePath: "_files/missing/aide.json",
+            relativePath: "_files/missing/platy.json",
             allowMissing: true,
           });
           expect(missing.exists).toBe(false);

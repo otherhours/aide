@@ -3,17 +3,17 @@ import {
   fetchRemoteSessionState,
   RemoteEnvironmentAuthUndeclaredStatusError,
   type RemoteEnvironmentAuthError,
-} from "@aide/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@aide/client-runtime/environment";
-import { AuthAccessTokenResult, AuthSessionState } from "@aide/contracts/auth";
-import { ExecutionEnvironmentDescriptor } from "@aide/contracts/environment";
-import { EnvironmentScopeRequiredError } from "@aide/contracts/environmentConnectHttp";
+} from "@platy/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@platy/client-runtime/environment";
+import { AuthAccessTokenResult, AuthSessionState } from "@platy/contracts/auth";
+import { ExecutionEnvironmentDescriptor } from "@platy/contracts/environment";
+import { EnvironmentScopeRequiredError } from "@platy/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentInternalError,
   EnvironmentOperationForbiddenError,
   EnvironmentRequestInvalidError,
-} from "@aide/contracts/environmentHttp";
+} from "@platy/contracts/environmentHttp";
 import {
   DesktopDiscoveredSshHostSchema,
   DesktopSshBearerBootstrapInputSchema,
@@ -24,9 +24,9 @@ import {
   DesktopSshHttpBaseUrlInputSchema,
   DesktopSshPasswordPromptCancelledType,
   DesktopSshPasswordPromptResolutionInputSchema,
-} from "@aide/contracts/ipc";
-import { SshHttpBridgeError } from "@aide/ssh/errors";
-import { resolveLoopbackSshHttpBaseUrl } from "@aide/ssh/tunnel";
+} from "@platy/contracts/ipc";
+import { SshHttpBridgeError } from "@platy/ssh/errors";
+import { resolveLoopbackSshHttpBaseUrl } from "@platy/ssh/tunnel";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Electron from "electron";

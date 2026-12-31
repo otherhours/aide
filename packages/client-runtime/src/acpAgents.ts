@@ -4,8 +4,8 @@ import {
   type AcpRegistrySearchAgent,
   type AcpRegistrySearchInput,
   resolveOfficialAcpRegistryIconUrl,
-} from "@aide/contracts/acpRegistry";
-import type { ProviderInstanceConfig } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/acpRegistry";
+import type { ProviderInstanceConfig } from "@platy/contracts/providerInstance";
 import { type Msg } from "gt-i18n";
 
 import { providerClients } from "./providerClients.ts";
@@ -17,7 +17,7 @@ const FIRST_CLASS_AGENT_IDS: ReadonlySet<string> = new Set(
   providerClients.definitions.flatMap((definition) => definition.acpRegistryAgentIds ?? []),
 );
 
-/** Whether aide runs this registry agent as a provider of its own, so the search leaves it out. */
+/** Whether platy runs this registry agent as a provider of its own, so the search leaves it out. */
 export const isFirstClassAcpAgent = ({ id }: Pick<AcpRegistrySearchAgent, "id">): boolean =>
   FIRST_CLASS_AGENT_IDS.has(id);
 

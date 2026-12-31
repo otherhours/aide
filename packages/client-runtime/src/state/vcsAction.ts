@@ -6,15 +6,15 @@ import {
   type EnvironmentId as EnvironmentIdType,
   type ThreadId,
   type ProjectId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import {
   GitActionProgressPhase,
   GitStackedAction,
   type GitActionProgressEvent,
   type GitRunStackedActionInput,
   type GitRunStackedActionResult,
-} from "@aide/contracts/git";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/git";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

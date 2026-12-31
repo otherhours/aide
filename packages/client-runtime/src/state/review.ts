@@ -1,13 +1,13 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   REVIEW_FILE_GROUP_LIMIT,
   type ReviewDiffFileStat,
   type ReviewDiffPreviewInput,
   type ReviewDiffPreviewResult,
   type ReviewDiffPreviewSource,
-} from "@aide/contracts/review";
-import { WS_METHODS } from "@aide/contracts/rpc";
-import { VcsUnsupportedOperationError } from "@aide/contracts/vcs";
+} from "@platy/contracts/review";
+import { WS_METHODS } from "@platy/contracts/rpc";
+import { VcsUnsupportedOperationError } from "@platy/contracts/vcs";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

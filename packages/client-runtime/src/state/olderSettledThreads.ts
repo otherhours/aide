@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import {
   isListedThreadLineage,
   isOlderSettledThreadShell,
@@ -8,7 +8,7 @@ import {
   type OrchestrationV2SearchThreadsInput,
   type OrchestrationV2ThreadFamily,
   type OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

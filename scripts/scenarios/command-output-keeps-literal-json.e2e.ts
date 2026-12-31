@@ -1,19 +1,19 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "An expanded command shows the JSON line it printed, keys and all",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("demo");
-    const thread = await aide.thread({
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("demo");
+    const thread = await platy.thread({
       project,
       title: "JSON output",
       messages: ["Print the JSON"],
       model: "command-output",
     });
-    await aide.open(thread);
+    await platy.open(thread);
 
     await expect(screen.getByText("The command printed one JSON line.")).toBeVisible();
     await screen.getByRole("button", "Worked for", { exact: false }).tap();

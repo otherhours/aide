@@ -2,7 +2,7 @@ import type * as DateTime from "effect/DateTime";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import { msg } from "gt-react";
-import { delegatedChildIsWorking } from "@aide/client-runtime/state/models";
+import { delegatedChildIsWorking } from "@platy/client-runtime/state/models";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import type {
   EnvironmentProject,
@@ -12,24 +12,24 @@ import type {
   EnvironmentThreadStructure,
   ThreadStructure,
   ThreadStructureVisibleTurnItem,
-} from "@aide/client-runtime/state/shell";
+} from "@platy/client-runtime/state/shell";
 import {
   EMPTY_THREAD_HISTORY_META,
   type EnvironmentThreadStatus,
   type ThreadHistoryMeta,
   type ThreadSyncError,
-} from "@aide/client-runtime/state/threads";
-import { arrayElementsEqual, parseThreadKey, threadKey } from "@aide/client-runtime/state/entities";
-import type { EnvironmentId, NodeId, ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
-import type { ScopedProjectRef, ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadIssueLink } from "@aide/contracts/issue";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/client-runtime/state/threads";
+import { arrayElementsEqual, parseThreadKey, threadKey } from "@platy/client-runtime/state/entities";
+import type { EnvironmentId, NodeId, ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@platy/contracts/environment";
+import type { ThreadIssueLink } from "@platy/contracts/issue";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2RemoteTaskChild,
   OrchestrationV2ThreadShell,
-} from "@aide/contracts/orchestrationV2";
-import type { ThreadCheckpointSummary } from "@aide/client-runtime/state/thread-checkpoints";
+} from "@platy/contracts/orchestrationV2";
+import type { ThreadCheckpointSummary } from "@platy/client-runtime/state/thread-checkpoints";
 import * as Atom from "effect/reactivity/Atom";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentProjects } from "./projects";
@@ -42,12 +42,12 @@ import {
 } from "./shell";
 import { environmentThreadDetails, environmentThreadShells, threadFamilies } from "./threads";
 import { waitForAtomValue } from "./waitForAtomValue";
-import { translatableError } from "@aide/client-runtime/errors";
+import { translatableError } from "@platy/client-runtime/errors";
 import {
   hasAnyThreadSubagents,
   hasSettledDelegatedChild,
-} from "@aide/client-runtime/state/thread-subagents";
-import { quietThreadShellList, threadFamilyRead } from "@aide/client-runtime/state/threads";
+} from "@platy/client-runtime/state/thread-subagents";
+import { quietThreadShellList, threadFamilyRead } from "@platy/client-runtime/state/threads";
 
 const EMPTY_THREAD_REFS: ReadonlyArray<ScopedThreadRef> = Object.freeze([]);
 const EMPTY_VISIBLE_TURN_ITEMS: ReadonlyArray<OrchestrationV2ProjectedTurnItem> = Object.freeze([]);
@@ -919,7 +919,7 @@ export function readResponseSubagents(
           }),
         )
         ?.title.trim() ||
-      // oxlint-disable-next-line aide/no-untranslated-copy -- subagent title stored in the reply record sent to the agent
+      // oxlint-disable-next-line platy/no-untranslated-copy -- subagent title stored in the reply record sent to the agent
       "Agent",
   }));
 }

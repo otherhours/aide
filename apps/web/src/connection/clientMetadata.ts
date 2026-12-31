@@ -1,9 +1,9 @@
 import type {
   AuthClientMetadataDeviceType,
   AuthClientPresentationMetadata,
-} from "@aide/contracts/auth";
-import type { ClientOs } from "@aide/contracts/baseSchemas";
-import type { DesktopBridge } from "@aide/contracts/ipc";
+} from "@platy/contracts/auth";
+import type { ClientOs } from "@platy/contracts/baseSchemas";
+import type { DesktopBridge } from "@platy/contracts/ipc";
 
 export interface BrowserIdentity {
   readonly userAgent: string;
@@ -77,8 +77,8 @@ export function clientPresentationMetadata(input: {
 }): AuthClientPresentationMetadata {
   if (input.desktopBridge !== undefined) {
     return {
-      // oxlint-disable-next-line aide/no-untranslated-copy -- client label stored on the server
-      label: "aide Desktop",
+      // oxlint-disable-next-line platy/no-untranslated-copy -- client label stored on the server
+      label: "platy Desktop",
       deviceType: "desktop",
       os: clientOsFromElectronPlatform(input.desktopBridge.getClientPlatform()),
       surface: "desktop",
@@ -87,8 +87,8 @@ export function clientPresentationMetadata(input: {
   }
 
   return {
-    // oxlint-disable-next-line aide/no-untranslated-copy -- client label stored on the server
-    label: "aide Web",
+    // oxlint-disable-next-line platy/no-untranslated-copy -- client label stored on the server
+    label: "platy Web",
     deviceType: browserDeviceType(input.identity),
     os: browserClientOs(input.identity),
     surface: "web",

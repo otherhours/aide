@@ -1,6 +1,6 @@
-import { scopedThreadKey } from "@aide/client-runtime/environment";
-import { EnvironmentId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { scopedThreadKey } from "@platy/client-runtime/environment";
+import { EnvironmentId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { useRouterState } from "@tanstack/react-router";
 import { useRef } from "react";
 import { expect, it, vi } from "vite-plus/test";

@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { OrchestrationV2ThreadTranscript } from "@aide/contracts/orchestrationV2";
-import { splitsSurrogatePair } from "@aide/shared/assistantCitations";
-import { toKindScopedComposerContextId } from "@aide/shared/composerContextReferences";
-import { threadTranscriptHeader } from "@aide/shared/threadTranscript";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { OrchestrationV2ThreadTranscript } from "@platy/contracts/orchestrationV2";
+import { splitsSurrogatePair } from "@platy/shared/assistantCitations";
+import { toKindScopedComposerContextId } from "@platy/shared/composerContextReferences";
+import { threadTranscriptHeader } from "@platy/shared/threadTranscript";
 import * as DateTime from "effect/DateTime";
 
 export function threadContextAttachment(

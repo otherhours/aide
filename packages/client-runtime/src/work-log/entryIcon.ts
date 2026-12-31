@@ -1,4 +1,4 @@
-import { isJavaScriptReplTool } from "@aide/shared/toolActivity";
+import { isJavaScriptReplTool } from "@platy/shared/toolActivity";
 
 import {
   resolveWorkEntryToolPresentation,
@@ -26,7 +26,7 @@ export type WorkEntryIconName =
   | "square-pen"
   | "terminal"
   | "pull-request"
-  | "aide"
+  | "platy"
   | "wrench"
   | "x"
   | "zap";
@@ -48,7 +48,7 @@ export function toolGroupSummaryIconName(kind: ToolGroupSummaryKind): WorkEntryI
     case "command":
       return "terminal";
     case "thread-create":
-      return "aide";
+      return "platy";
     case "browser":
       return "browser";
     case "device":
@@ -104,7 +104,7 @@ export function workEntryIconName(entry: WorkLogPresentationEntry): WorkEntryIco
       case "background_task":
         return "zap";
       case "system":
-        return "aide";
+        return "platy";
       default:
         payload.source satisfies never;
         return "zap";

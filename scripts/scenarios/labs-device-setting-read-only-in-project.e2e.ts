@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "Labs' device settings are read-only while a project is selected",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    await aide.project("demo");
-    await aide.open("/settings/labs");
+  async ({ platy, app, browser, screen }) => {
+    await platy.project("demo");
+    await platy.open("/settings/labs");
     await expect(screen.getByRole("switch", "Broadcast mode")).toBeVisible();
 
     await screen.getByRole("button", "Project scope: All projects").tap();

@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import { AgentScope } from "@aide/shared/AgentScope";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+import { AgentScope } from "@platy/shared/AgentScope";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -19,7 +19,7 @@ describe("AcpSessionRuntime process scope", () => {
           const scope = yield* Scope.make();
           yield* AcpSessionRuntime.make({
             cwd: process.cwd(),
-            clientInfo: { name: "aide-test", version: "0.0.0" },
+            clientInfo: { name: "platy-test", version: "0.0.0" },
             spawn: { command: "/bin/sh", args: ["-c", script], shell: false },
           }).pipe(
             Effect.provideService(Scope.Scope, scope),
@@ -30,7 +30,7 @@ describe("AcpSessionRuntime process scope", () => {
             Effect.provideService(AgentScope, {
               ...AgentScope.defaultValue(),
               wrap: ({ command, args }) =>
-                Effect.succeed({ command, args, unit: "aide-acp.scope" }),
+                Effect.succeed({ command, args, unit: "platy-acp.scope" }),
               stop: (_unit, options) =>
                 Deferred.succeed(stopped, options?.sigkill).pipe(Effect.asVoid),
             }),

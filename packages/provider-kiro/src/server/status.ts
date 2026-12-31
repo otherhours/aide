@@ -1,12 +1,12 @@
-import { loadProviderModule } from "@aide/provider-core/server/lazyAdapter";
-import { resolveProviderProbeTimeoutMs } from "@aide/provider-core/server/snapshotProbe";
-import type { ModelCapabilities, ProviderOptionDescriptor } from "@aide/contracts/model";
-import { ProviderDriverKind } from "@aide/contracts/providerInstance";
-import type { ServerProviderAuth, ServerProviderModel } from "@aide/contracts/server";
+import { loadProviderModule } from "@platy/provider-core/server/lazyAdapter";
+import { resolveProviderProbeTimeoutMs } from "@platy/provider-core/server/snapshotProbe";
+import type { ModelCapabilities, ProviderOptionDescriptor } from "@platy/contracts/model";
+import { ProviderDriverKind } from "@platy/contracts/providerInstance";
+import type { ServerProviderAuth, ServerProviderModel } from "@platy/contracts/server";
 import type { KiroSettings } from "../settings.ts";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { createModelCapabilities } from "@aide/shared/model";
-import { resolveSpawnCommand } from "@aide/shared/shell";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { createModelCapabilities } from "@platy/shared/model";
+import { resolveSpawnCommand } from "@platy/shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -28,7 +28,7 @@ import {
   type ServerProviderDraft,
   providerProbeEnvironment,
   spawnAndCollect,
-} from "@aide/provider-core/server/snapshotProbe";
+} from "@platy/provider-core/server/snapshotProbe";
 
 const KIRO_DRIVER_KIND = ProviderDriverKind.make("kiro");
 const KIRO_PRESENTATION = {
@@ -101,7 +101,7 @@ export const buildInitialKiroProviderSnapshot = Effect.fn(
     auth: { status: "unknown" },
     message: settings.enabled
       ? "Checking Kiro CLI availability..."
-      : "Kiro is disabled in aide settings.",
+      : "Kiro is disabled in platy settings.",
   });
 });
 
@@ -346,7 +346,7 @@ const probeKiroAgents = Effect.fn("KiroProvider.probeKiroAgents")(function* (
     settings,
     environment,
     cwd: yield* HostProcess.WorkingDirectory,
-    clientInfo: { name: "aide-code-provider-probe", version: "0.0.0" },
+    clientInfo: { name: "platy-code-provider-probe", version: "0.0.0" },
   });
   yield* runtime.initialize();
   return kiroAgentDescriptor(yield* runtime.request("_kiro/config/template", {}));
@@ -363,7 +363,7 @@ export const checkKiroProviderStatus = Effect.fn("checkKiroProviderStatus")(func
       version: null,
       status: "warning",
       auth: { status: "unknown" },
-      message: "Kiro is disabled in aide settings.",
+      message: "Kiro is disabled in platy settings.",
     });
   }
 

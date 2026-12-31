@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { scopeThreadRef } from "@aide/client-runtime/environment";
-import { formatFilePathForClipboard } from "@aide/client-runtime/media-actions";
-import { sourceControlClients } from "@aide/client-runtime/source-control-clients";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
+import { formatFilePathForClipboard } from "@platy/client-runtime/media-actions";
+import { sourceControlClients } from "@platy/client-runtime/source-control-clients";
 import {
   resolveThreadReferenceCopyTarget,
   threadChipCopyTarget,
   type ThreadReferenceCopyTarget,
-} from "@aide/client-runtime/thread-reference";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ComposerContextClipboardFragment } from "@aide/contracts/composerContextClipboard";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+} from "@platy/client-runtime/thread-reference";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ComposerContextClipboardFragment } from "@platy/contracts/composerContextClipboard";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@aide/shared/composerContextClipboard";
-import { resolvePathLinkTarget } from "@aide/shared/fileLinks";
+} from "@platy/shared/composerContextClipboard";
+import { resolvePathLinkTarget } from "@platy/shared/fileLinks";
 import { mSource, getMessages, msg, select } from "gt-react";
 
 import { changeRequestTermKind } from "../components/pullRequest/changeRequestTerm";

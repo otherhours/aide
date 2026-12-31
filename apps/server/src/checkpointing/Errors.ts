@@ -1,5 +1,5 @@
-import { NonNegativeInt, ThreadId } from "@aide/contracts/baseSchemas";
-import type { VcsError } from "@aide/contracts/vcs";
+import { NonNegativeInt, ThreadId } from "@platy/contracts/baseSchemas";
+import type { VcsError } from "@platy/contracts/vcs";
 import * as Schema from "effect/Schema";
 
 import type { ProjectionRepositoryError } from "../persistence/Errors.ts";

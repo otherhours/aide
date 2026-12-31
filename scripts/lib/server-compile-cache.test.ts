@@ -26,7 +26,7 @@ it.each([
       ],
       {
         encoding: "utf8",
-        env: { ...process.env, AIDE_DESKTOP_UNTRUSTED_BUNDLE: untrusted ? "true" : "" },
+        env: { ...process.env, PLATY_DESKTOP_UNTRUSTED_BUNDLE: untrusted ? "true" : "" },
       },
     );
     expect(result.status, result.stderr).toBe(0);
@@ -47,7 +47,7 @@ it.each([
 ])("prepares $platform/$hostArch cache", async ({ platform, hostArch, arch, ...layout }) => {
   const { spawnSync } = await import("node:child_process");
   const root = NodeFS.realpathSync(
-    NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-hook-cache-")),
+    NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-hook-cache-")),
   );
   try {
     const resources = NodePath.join(root, layout.resources);
@@ -121,7 +121,7 @@ it("accepts the prepared cache only when the consumer uses the hook's V8 flags",
   const { spawnSync } = await import("node:child_process");
   const helper = new URL("./server-compile-cache.ts", import.meta.url).href;
   const root = NodeFS.realpathSync(
-    NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-cache-flags-")),
+    NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-cache-flags-")),
   );
   const env = {
     ...process.env,
@@ -175,7 +175,7 @@ it("accepts the prepared cache only when the consumer uses the hook's V8 flags",
 
 it("seeds relocated cache entries without allowing writes into shipped resources", () => {
   const root = NodeFS.realpathSync(
-    NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-prepared-test-")),
+    NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-prepared-test-")),
   );
   try {
     const prepared = NodePath.join(root, "resources", "server-compile-cache");
@@ -224,7 +224,7 @@ it.each(["app"])(
     const { spawnSync } = await import("node:child_process");
     const helper = new URL("./server-compile-cache.ts", import.meta.url).href;
     const root = NodeFS.realpathSync(
-      NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aide-cache-engine-")),
+      NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "platy-cache-engine-")),
     );
     const env = {
       ...process.env,

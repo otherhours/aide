@@ -1,9 +1,9 @@
 import {
   pullRequestRepositoryKey,
   type AssignableProject,
-} from "@aide/client-runtime/pull-request-list-merge";
-import type { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
+} from "@platy/client-runtime/pull-request-list-merge";
+import type { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@platy/contracts/environment";
 
 export interface PickableEnvironment {
   readonly environmentId: EnvironmentId;

@@ -1,4 +1,4 @@
-import { ATTACHMENT_UPLOAD_URL_TTL_MS } from "@aide/contracts/assets";
+import { ATTACHMENT_UPLOAD_URL_TTL_MS } from "@platy/contracts/assets";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -25,6 +25,6 @@ const make = Effect.sync(() => {
 export class PendingUploadOwners extends Context.Service<
   PendingUploadOwners,
   Effect.Success<typeof make>
->()("aide/assets/PendingUploadOwners") {}
+>()("platy/assets/PendingUploadOwners") {}
 
 export const layer = Layer.effect(PendingUploadOwners, make);

@@ -9,8 +9,8 @@ import * as Path from "effect/Path";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as TestConsole from "effect/testing/TestConsole";
 import * as Command from "effect/cli/Command";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as NetService from "@platy/shared/Net";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as BootService from "../cloud/bootService.ts";
@@ -40,13 +40,13 @@ const makeSystemdProcessRunner = () =>
       }),
   });
 
-it.layer(layerTest)("aide uninstall command", (it) => {
+it.layer(layerTest)("platy uninstall command", (it) => {
   it.effect("names another home's service it leaves installed", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-uninstall-cli-test-" });
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aide-uninstall-service-home-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-uninstall-cli-test-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "platy-uninstall-service-home-" });
       const unitPath = path.join(
         home,
         ".config",
@@ -58,9 +58,9 @@ it.layer(layerTest)("aide uninstall command", (it) => {
       yield* fs.writeFileString(
         unitPath,
         BootService.renderBootServiceUnit({
-          program: ["/home/me/.aide/runtime/versions/1.0.0/aide", "__service-launcher"],
-          baseDir: "/home/me/.aide",
-          logPath: "/home/me/.aide/userdata/logs/boot-service.log",
+          program: ["/home/me/.platy/runtime/versions/1.0.0/platy", "__service-launcher"],
+          baseDir: "/home/me/.platy",
+          logPath: "/home/me/.platy/userdata/logs/boot-service.log",
           unitPath,
         }),
       );
@@ -96,7 +96,7 @@ it.layer(layerTest)("aide uninstall command", (it) => {
           ),
         ),
       );
-      assert.include(output, "--base-dir '/home/me/.aide'");
+      assert.include(output, "--base-dir '/home/me/.platy'");
     }),
   );
 
@@ -106,19 +106,19 @@ it.layer(layerTest)("aide uninstall command", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const home = yield* fs.makeTempDirectoryScoped({ prefix: "aide-uninstall-cli-test-" });
-        const baseDir = path.join(home, ".aide");
-        const entry = (version: string) => path.join(baseDir, "runtime/versions", version, "aide");
+        const home = yield* fs.makeTempDirectoryScoped({ prefix: "platy-uninstall-cli-test-" });
+        const baseDir = path.join(home, ".platy");
+        const entry = (version: string) => path.join(baseDir, "runtime/versions", version, "platy");
         const installed = entry("0.1.0");
         for (const executable of [installed, entry(packageJson.version)]) {
           yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
           yield* fs.writeFileString(executable, "", { mode: 0o755 });
         }
         const binDir = path.join(home, ".local/bin");
-        const launcher = path.join(binDir, "aide");
+        const launcher = path.join(binDir, "platy");
         yield* fs.makeDirectory(binDir, { recursive: true });
         yield* fs.symlink(installed, launcher);
-        const alias = path.join(home, "alias-bin/aide");
+        const alias = path.join(home, "alias-bin/platy");
         yield* fs.makeDirectory(path.dirname(alias), { recursive: true });
         yield* fs.symlink(launcher, alias);
         const bootServiceLayer = BootService.layer({
@@ -160,25 +160,25 @@ it.layer(layerTest)("aide uninstall command", (it) => {
   );
 });
 
-it.layer(NodeServices.layer)("aide uninstall launcher", (it) => {
+it.layer(NodeServices.layer)("platy uninstall launcher", (it) => {
   it.effect("claims only a launcher that points into this home's runtime tree", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       // macOS spells the temp folder /var but resolves it to /private/var.
       const root = yield* fs
-        .makeTempDirectoryScoped({ prefix: "aide-uninstall-" })
+        .makeTempDirectoryScoped({ prefix: "platy-uninstall-" })
         .pipe(Effect.flatMap(fs.realPath));
       const versionsDir = path.join(root, "runtime/versions");
-      const exe = path.join(versionsDir, "1.0.0/aide");
-      const otherExe = path.join(root, "other/runtime/versions/1.0.0/aide");
-      const copy = path.join(root, "copy/aide");
+      const exe = path.join(versionsDir, "1.0.0/platy");
+      const otherExe = path.join(root, "other/runtime/versions/1.0.0/platy");
+      const copy = path.join(root, "copy/platy");
       for (const file of [exe, otherExe, copy]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
       }
-      const ours = path.join(root, "bin/aide");
-      const theirs = path.join(root, "other/bin/aide");
+      const ours = path.join(root, "bin/platy");
+      const theirs = path.join(root, "other/bin/platy");
       yield* fs.makeDirectory(path.dirname(ours), { recursive: true });
       yield* fs.makeDirectory(path.dirname(theirs), { recursive: true });
       yield* fs.symlink(exe, ours);
@@ -190,7 +190,7 @@ it.layer(NodeServices.layer)("aide uninstall launcher", (it) => {
       assert.isUndefined(yield* findOwnedLauncher({ launchedAs: undefined, versionsDir }));
       // A script launcher execs by absolute path, so argv0 names the executable.
       const scriptDir = path.join(root, "script-bin");
-      const script = path.join(scriptDir, "aide");
+      const script = path.join(scriptDir, "platy");
       yield* fs.makeDirectory(scriptDir);
       yield* fs.writeFileString(script, posixLauncherScript(exe), { mode: 0o755 });
       assert.equal(
@@ -199,12 +199,12 @@ it.layer(NodeServices.layer)("aide uninstall launcher", (it) => {
         ),
         script,
       );
-      const editedScript = path.join(scriptDir, "aide-edited");
+      const editedScript = path.join(scriptDir, "platy-edited");
       yield* fs.writeFileString(editedScript, `${posixLauncherScript(exe)}# mine\n`);
 
       // On Windows, only the shim exactly as written is ours; a user's wrapper stays.
       const shimDir = path.join(root, "win-bin");
-      const shim = path.join(shimDir, "aide.cmd");
+      const shim = path.join(shimDir, "platy.cmd");
       yield* fs.makeDirectory(shimDir);
       const windowsOwner = (contents: string) =>
         fs
@@ -219,25 +219,25 @@ it.layer(NodeServices.layer)("aide uninstall launcher", (it) => {
 
       // npx can run another version than the installed one, so uninstall also reads the
       // recorded launchers: through a symlinked home, and dangling after a prune.
-      const throughAlias = path.join(root, "bin/aide-alias");
-      const pruned = path.join(root, "bin/aide-pruned");
-      const scriptThroughAlias = path.join(scriptDir, "aide-alias");
-      const prunedScript = path.join(scriptDir, "aide-pruned");
+      const throughAlias = path.join(root, "bin/platy-alias");
+      const pruned = path.join(root, "bin/platy-pruned");
+      const scriptThroughAlias = path.join(scriptDir, "platy-alias");
+      const prunedScript = path.join(scriptDir, "platy-pruned");
       yield* fs.symlink(root, path.join(root, "alias"));
-      yield* fs.symlink(path.join(root, "alias/runtime/versions/1.0.0/aide"), throughAlias);
-      yield* fs.symlink(path.join(versionsDir, "0.9.0/aide"), pruned);
+      yield* fs.symlink(path.join(root, "alias/runtime/versions/1.0.0/platy"), throughAlias);
+      yield* fs.symlink(path.join(versionsDir, "0.9.0/platy"), pruned);
       yield* fs.writeFileString(
         scriptThroughAlias,
-        posixLauncherScript(path.join(root, "alias/runtime/versions/1.0.0/aide")),
+        posixLauncherScript(path.join(root, "alias/runtime/versions/1.0.0/platy")),
         { mode: 0o755 },
       );
       yield* fs.writeFileString(
         prunedScript,
-        posixLauncherScript(path.join(versionsDir, "0.9.0/aide")),
+        posixLauncherScript(path.join(versionsDir, "0.9.0/platy")),
         { mode: 0o755 },
       );
       // Another program inside a version is not a launcher.
-      const sibling = path.join(root, "bin/aide-sibling");
+      const sibling = path.join(root, "bin/platy-sibling");
       yield* fs.symlink(path.join(versionsDir, "1.0.0/node"), sibling);
       yield* fs.writeFileString(
         path.join(root, "runtime/launchers"),
@@ -266,14 +266,14 @@ it.layer(NodeServices.layer)("aide uninstall launcher", (it) => {
         ]);
       }
 
-      // On Windows only an unedited aide.cmd is ours; a hand-edited wrapper belongs to the user.
-      const cmd = path.join(root, "bin/aide.cmd");
+      // On Windows only an unedited platy.cmd is ours; a hand-edited wrapper belongs to the user.
+      const cmd = path.join(root, "bin/platy.cmd");
       const edited = path.join(root, "bin/edited.cmd");
       // A shim written through a junctioned home names the junction, not the real path.
-      const cmdThroughAlias = path.join(root, "bin/aide-alias.cmd");
-      const aliasExe = path.join(root, "alias/runtime/versions/1.0.0/aide");
+      const cmdThroughAlias = path.join(root, "bin/platy-alias.cmd");
+      const aliasExe = path.join(root, "alias/runtime/versions/1.0.0/platy");
       yield* fs.writeFileString(cmd, `@echo off\r\n"${exe}" %*`);
-      yield* fs.writeFileString(edited, `@echo off\r\nset "AIDE_HOME=D:\\other"\r\n"${exe}" %*`);
+      yield* fs.writeFileString(edited, `@echo off\r\nset "PLATY_HOME=D:\\other"\r\n"${exe}" %*`);
       yield* fs.writeFileString(cmdThroughAlias, `@echo off\r\n"${aliasExe}" %*`);
       yield* fs.writeFileString(
         path.join(root, "runtime/launchers"),
@@ -300,17 +300,17 @@ it.layer(NodeServices.layer)("aide uninstall launcher", (it) => {
 });
 
 it.live.runIf(HostProcess.Platform.defaultValue() === "win32")(
-  "aide uninstall has cmd.exe remove the runtime directory with System32 tools, preserving spaces and literal environment-variable syntax",
+  "platy uninstall has cmd.exe remove the runtime directory with System32 tools, preserving spaces and literal environment-variable syntax",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aide-uninstall-" });
-      const runtimeDir = path.join(root, "aide home %COMSPEC% !COMSPEC! & data", "runtime");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "platy-uninstall-" });
+      const runtimeDir = path.join(root, "platy home %COMSPEC% !COMSPEC! & data", "runtime");
       yield* fs.makeDirectory(path.join(runtimeDir, "versions", "1.0.0"), { recursive: true });
-      yield* fs.writeFileString(path.join(runtimeDir, "versions", "1.0.0", "aide.exe"), "");
+      yield* fs.writeFileString(path.join(runtimeDir, "versions", "1.0.0", "platy.exe"), "");
 
-      // The directory `aide uninstall` is run from holds its own `ping`, which must stay unused.
+      // The directory `platy uninstall` is run from holds its own `ping`, which must stay unused.
       const marker = path.join(root, "ping-ran.txt");
       yield* fs.writeFileString(path.join(root, "ping.cmd"), '@echo ran>"%~dp0ping-ran.txt"\r\n');
       yield* Effect.acquireRelease(

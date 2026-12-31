@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import { msg, type Msg } from "gt-i18n";
 
 import { type EnvironmentWriteOutcome, type MatrixEnvironment } from "./environmentMatrix.ts";

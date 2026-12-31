@@ -3,9 +3,9 @@ import {
   DesktopUpdateChannelSchema,
   type DesktopServerExposureMode,
   type DesktopUpdateChannel,
-} from "@aide/contracts/ipc";
-import { fromLenientJson } from "@aide/shared/schemaJson";
-import { resolveSymlinkTarget } from "@aide/shared/symlink";
+} from "@platy/contracts/ipc";
+import { fromLenientJson } from "@platy/shared/schemaJson";
+import { resolveSymlinkTarget } from "@platy/shared/symlink";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -24,7 +24,7 @@ import {
   normalizeLinuxPasswordStorePreference,
   type LinuxPasswordStorePreference,
 } from "../linuxSecretStorage.ts";
-import { desktopUpdateChannelOf } from "@aide/shared/cliRelease";
+import { desktopUpdateChannelOf } from "@platy/shared/cliRelease";
 import { isValidDistroName } from "../wsl/wslPathParsing.ts";
 
 const CustomFrontend = Schema.Union([
@@ -199,7 +199,7 @@ export class DesktopAppSettings extends Context.Service<
     readonly applyWslWindowsFallbackInMemory: Effect.Effect<DesktopSettingsChange>;
     readonly useWindowsForLaunch: Effect.Effect<void>;
   }
->()("@aide/desktop/settings/DesktopAppSettings") {}
+>()("@platy/desktop/settings/DesktopAppSettings") {}
 
 export function resolveDefaultDesktopSettings(appVersion: string): DesktopSettings {
   return {

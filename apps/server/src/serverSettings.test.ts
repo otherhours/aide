@@ -1,22 +1,22 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { SimlockDeviceHostConfig } from "@aide/contracts/device";
-import type { ManagedPolicyDocument } from "@aide/contracts/managedPolicy";
-import { ModelSelection } from "@aide/contracts/modelSelection";
-import { ProjectScript } from "@aide/contracts/project";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { SecretProviderId } from "@aide/contracts/secretReference";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import type { SimlockDeviceHostConfig } from "@platy/contracts/device";
+import type { ManagedPolicyDocument } from "@platy/contracts/managedPolicy";
+import { ModelSelection } from "@platy/contracts/modelSelection";
+import { ProjectScript } from "@platy/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { SecretProviderId } from "@platy/contracts/secretReference";
 import {
   DEFAULT_SERVER_SETTINGS,
   ServerSettings,
   ServerSettingsPatch,
   UsageLimitSourceConfig,
-} from "@aide/contracts/settings";
-import type { SettingsSecretValue } from "@aide/contracts/settingsSecretValue";
-import { UsageLimitSourceId } from "@aide/contracts/usageLimitSourceId";
-import { mcpServerStartsEagerly } from "@aide/shared/agentTools";
-import { createModelSelection } from "@aide/shared/model";
+} from "@platy/contracts/settings";
+import type { SettingsSecretValue } from "@platy/contracts/settingsSecretValue";
+import { UsageLimitSourceId } from "@platy/contracts/usageLimitSourceId";
+import { mcpServerStartsEagerly } from "@platy/shared/agentTools";
+import { createModelSelection } from "@platy/shared/model";
 import { assert, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -34,8 +34,8 @@ import * as ServerSecretStore from "./auth/ServerSecretStore.ts";
 import { sourceControlHostSecretName } from "./sourceControl/sourceControlHostSecrets.ts";
 import * as ServerConfig from "./config.ts";
 import * as SqlitePersistence from "./persistence/Sqlite.ts";
-import { writeFileStringAtomically } from "@aide/shared/atomicWrite";
-import { redactConfiguredUrl } from "@aide/shared/httpObservability";
+import { writeFileStringAtomically } from "@platy/shared/atomicWrite";
+import { redactConfiguredUrl } from "@platy/shared/httpObservability";
 import * as ServerSettingsModule from "./serverSettings.ts";
 import { SECRET_REDACTED } from "./settingsSecrets.ts";
 import * as ManagedPolicy from "./policy/ManagedPolicy.ts";
@@ -61,7 +61,7 @@ const layerServerSettings = (policy?: ManagedPolicyDocument) =>
     Layer.provideMerge(
       Layer.fresh(
         ServerConfig.layerTest(process.cwd(), {
-          prefix: "aide-server-settings-test-",
+          prefix: "platy-server-settings-test-",
         }),
       ),
     ),
@@ -75,7 +75,7 @@ const layerServerSettingsWithSecrets = () =>
     Layer.provideMerge(
       Layer.fresh(
         ServerConfig.layerTest(process.cwd(), {
-          prefix: "aide-server-settings-test-",
+          prefix: "platy-server-settings-test-",
         }),
       ),
     ),
@@ -120,7 +120,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       const approval = {
         projectId: ProjectId.make("project-first"),
         instanceId: ProviderInstanceId.make("codex"),
-        server: "aide-code-direct",
+        server: "platy-code-direct",
         tool: "delegate_task",
       } as const;
       const other = { ...approval, projectId: ProjectId.make("project-other") };
@@ -133,7 +133,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       );
       const saved = yield* decodeServerSettingsJson(yield* fs.readFileString(config.settingsPath));
       assert.sameDeepMembers([...saved.codexMcpToolApprovals], [approval, other]);
-      const secondTool = { ...approval, tool: "aide_thread_wait" };
+      const secondTool = { ...approval, tool: "platy_thread_wait" };
       yield* service.updateSettings({ rememberCodexMcpToolApproval: secondTool });
       yield* service.updateSettings({ revokeCodexMcpToolApprovals: [approval, secondTool] });
       const revoked = yield* decodeServerSettingsJson(
@@ -255,7 +255,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
     }).pipe(
       Effect.provide(
         Layer.mergeAll(
-          ServerConfig.ServerConfig.layerTest(process.cwd(), { prefix: "aide-settings-disk-" }),
+          ServerConfig.ServerConfig.layerTest(process.cwd(), { prefix: "platy-settings-disk-" }),
           ManagedPolicy.layerTest(),
         ),
       ),
@@ -323,7 +323,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const service = yield* ServerSettingsModule.ServerSettingsService;
-      const dotfiles = yield* fs.makeTempDirectoryScoped({ prefix: "aide-settings-dotfiles-" });
+      const dotfiles = yield* fs.makeTempDirectoryScoped({ prefix: "platy-settings-dotfiles-" });
       const linkedSettingsPath = path.join(dotfiles, "settings.json");
       yield* fs.writeFileString(linkedSettingsPath, `{ "responseStreamingMode": "turn" }`);
       yield* fs.remove(config.settingsPath, { force: true });
@@ -620,7 +620,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       Layer.provideMerge(Layer.fresh(SqlitePersistence.layerMemory)),
       Layer.provideMerge(
         Layer.fresh(
-          ServerConfig.layerTest(process.cwd(), { prefix: "aide-settings-secret-cache-test-" }),
+          ServerConfig.layerTest(process.cwd(), { prefix: "platy-settings-secret-cache-test-" }),
         ),
       ),
     );
@@ -2463,7 +2463,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
       const shared = ServerSecretStore.layer.pipe(
         Layer.provideMerge(Layer.fresh(SqlitePersistence.layerMemory)),
         Layer.provideMerge(
-          Layer.fresh(ServerConfig.layerTest(process.cwd(), { prefix: "aide-hidden-secret-" })),
+          Layer.fresh(ServerConfig.layerTest(process.cwd(), { prefix: "platy-hidden-secret-" })),
         ),
       );
       const withPolicy = <A, E>(
@@ -2645,7 +2645,7 @@ it.effect("publishes edits made before the restored settings watch is registered
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const dotfiles = yield* fs.makeTempDirectoryScoped({ prefix: "aide-settings-dotfiles-" });
+    const dotfiles = yield* fs.makeTempDirectoryScoped({ prefix: "platy-settings-dotfiles-" });
     const active = path.join(dotfiles, "active");
     const restored = path.join(dotfiles, "restored");
     const target = path.join(active, "settings.json");

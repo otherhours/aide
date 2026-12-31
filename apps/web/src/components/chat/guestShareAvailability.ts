@@ -1,5 +1,5 @@
-import { managedCapabilityDenial } from "@aide/client-runtime/contract-labels";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { managedCapabilityDenial } from "@platy/client-runtime/contract-labels";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentPresentations } from "~/state/presentation";

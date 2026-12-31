@@ -1,9 +1,9 @@
 import type {
   PullRequestReviewGuideExcerpt,
   PullRequestReviewGuideStop,
-} from "@aide/contracts/pullRequestReviewGuide";
-import type { ReviewGuideGenerationResult } from "@aide/provider-core/server/textGeneration";
-import { unquoteGitPatchPath } from "@aide/shared/gitPatchPath";
+} from "@platy/contracts/pullRequestReviewGuide";
+import type { ReviewGuideGenerationResult } from "@platy/provider-core/server/textGeneration";
+import { unquoteGitPatchPath } from "@platy/shared/gitPatchPath";
 
 const MAX_EXCERPT_LINES = 25;
 

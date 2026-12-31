@@ -3,9 +3,9 @@ import * as Schema from "effect/Schema";
 
 import { compareSemverVersions } from "./semver.ts";
 
-const CLI_RELEASE_REPOSITORY = "otherhours/aide";
+const CLI_RELEASE_REPOSITORY = "otherhours/platy";
 export const CLI_RELEASE_CHECKSUMS_FILE = "SHA256SUMS";
-export const CLI_RELEASE_BASE_URL_ENV = "AIDE_RELEASE_BASE_URL";
+export const CLI_RELEASE_BASE_URL_ENV = "PLATY_RELEASE_BASE_URL";
 
 // Keep archive keys aligned with the Linux matrix, Windows ARM64 build, and cli_archive rows in release.yml,
 // and with the SSH runner's host check in packages/ssh/src/tunnel.ts.
@@ -38,7 +38,7 @@ export function cliArchiveTarCommand(
 }
 
 export function cliArchiveFileName(version: string, platformKey: CliArchivePlatformKey): string {
-  return `aide-${version}-${platformKey}.${platformKey.startsWith("win32") ? "zip" : "tar.gz"}`;
+  return `platy-${version}-${platformKey}.${platformKey.startsWith("win32") ? "zip" : "tar.gz"}`;
 }
 
 const CLI_RELEASE_DEFAULT_BASE_URL = `https://github.com/${CLI_RELEASE_REPOSITORY}/releases/download`;
@@ -110,8 +110,8 @@ export function desktopUpdateChannelOf(version: string): "latest" | "nightly" {
 
 export function desktopDownloadPage(channel: "latest" | "nightly"): string {
   return channel === "nightly"
-    ? "https://github.com/otherhours/aide/releases?channel=nightly"
-    : "https://github.com/otherhours/aide/releases";
+    ? "https://github.com/otherhours/platy/releases?channel=nightly"
+    : "https://github.com/otherhours/platy/releases";
 }
 
 /**
@@ -166,11 +166,11 @@ export function newestCliReleaseVersion(
 }
 
 const NpmReleaseMigrationManifest = Schema.Struct({
-  aide: Schema.Struct({ databaseMigration: Schema.Int }),
+  platy: Schema.Struct({ databaseMigration: Schema.Int }),
 });
 const decodeNpmReleaseMigrationManifest = Schema.decodeUnknownOption(NpmReleaseMigrationManifest);
 
-/** Highest database migration a release's server knows, from its npm `aide` manifest. */
+/** Highest database migration a release's server knows, from its npm `platy` manifest. */
 export function npmReleaseDatabaseMigration(manifest: unknown): number | undefined {
-  return Option.getOrUndefined(decodeNpmReleaseMigrationManifest(manifest))?.aide.databaseMigration;
+  return Option.getOrUndefined(decodeNpmReleaseMigrationManifest(manifest))?.platy.databaseMigration;
 }

@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ExecutionEnvironmentCapabilities } from "@aide/contracts/environment";
-import type { ServerConfig } from "@aide/contracts/server";
-import { cliReleaseChannelOf } from "@aide/shared/cliRelease";
-import { compareSemverVersions } from "@aide/shared/semver";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@platy/contracts/environment";
+import type { ServerConfig } from "@platy/contracts/server";
+import { cliReleaseChannelOf } from "@platy/shared/cliRelease";
+import { compareSemverVersions } from "@platy/shared/semver";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 
 import { managedNightlyDeniedMessage, managedUpdatesDenial } from "./contractLabels.ts";
@@ -30,7 +30,7 @@ export interface UpdatableMachine {
 
 // Desktop servers without the desktop control fd (older apps, WSL backends: wsl.exe cannot pass
 // fds) cannot be updated from here, and their desktop app is not necessarily the stale part.
-export const UPDATE_ON_THAT_MACHINE = msg("update aide on that machine");
+export const UPDATE_ON_THAT_MACHINE = msg("update platy on that machine");
 
 export function machineUnavailableReason(
   machine: UpdatableMachine,

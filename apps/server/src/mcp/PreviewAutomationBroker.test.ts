@@ -2,16 +2,16 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Layer from "effect/Layer";
 import { expect, it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { PreviewTabId } from "@aide/contracts/preview";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { PreviewTabId } from "@platy/contracts/preview";
 import {
   PreviewAutomationClientDisconnectedError,
   SERVER_BROWSER_AUTOMATION_CLIENT_ID,
   type PreviewAutomationHost,
   type PreviewAutomationRequest,
   type PreviewAutomationStreamEvent,
-} from "@aide/contracts/previewAutomation";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/previewAutomation";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as Fiber from "effect/Fiber";
@@ -185,7 +185,7 @@ it.effect.each([
 );
 
 it.effect.each([
-  { reason: 'No element matches ".definitely-no-such-aide-target".' },
+  { reason: 'No element matches ".definitely-no-such-platy-target".' },
   { reason: longReason, displayedReason: reasonPrefix },
 ])("preserves the reason when the server browser times out", ({ reason, displayedReason }) =>
   Effect.gen(function* () {
@@ -211,7 +211,7 @@ it.effect.each([
       .invoke<void>({
         scope,
         operation: "click",
-        input: { selector: ".definitely-no-such-aide-target", timeoutMs: 15_000 },
+        input: { selector: ".definitely-no-such-platy-target", timeoutMs: 15_000 },
       })
       .pipe(Effect.flip);
 

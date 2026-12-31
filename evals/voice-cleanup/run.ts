@@ -1,9 +1,9 @@
 import * as NodeUtil from "node:util";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { CodexSettings } from "@aide/contracts/settings";
-import { DEFAULT_SPEECH_POST_PROCESSING_PROMPT } from "@aide/contracts/speech";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { CodexSettings } from "@platy/contracts/settings";
+import { DEFAULT_SPEECH_POST_PROCESSING_PROMPT } from "@platy/contracts/speech";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -61,7 +61,7 @@ await Effect.runPromise(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aide-voice-eval-" });
+    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "platy-voice-eval-" });
     const service = yield* provider === "opencode"
       ? makeOpenCodeTextGeneration(cwd)
       : makeCodexTextGeneration(yield* decodeSettings({}));
@@ -128,7 +128,7 @@ await Effect.runPromise(
     }
   }).pipe(
     Effect.provide(
-      ServerConfig.layerTest(process.cwd(), { prefix: "aide-voice-eval-state-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "platy-voice-eval-state-" }).pipe(
         Layer.provideMerge(
           Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer),
         ),

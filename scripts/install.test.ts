@@ -1,5 +1,5 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Drives the real shell installer against a local GitHub fixture.
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
@@ -8,7 +8,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 
-/** The launcher install.sh, `aide install`, and `aide update` write; exec by absolute path. */
+/** The launcher install.sh, `platy install`, and `platy update` write; exec by absolute path. */
 const launcherScript = (executable: string) =>
   `#!/bin/sh\nexec '${executable.replaceAll("'", "'\\''")}' "$@"\n`;
 
@@ -24,16 +24,16 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chan
     ["nightly", "1.2.4-nightly.20261020.200", 0],
     ["preview", "1.2.4-preview.20261019.50", 0],
   ])("finds %s %s in minified releases after %i HTTP 504s", async (channel, version, failures) => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "aide-install-index-"));
+    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "platy-install-index-"));
     const target = NodePath.join(root, "home/runtime/versions", version);
     const server = NodeHttp.createServer((request, response) => {
       if (failures-- > 0) return response.writeHead(504).end();
       const url = new URL(request.url ?? "/", "http://fixture");
       const body =
-        url.pathname === "/otherhours/aide/releases/latest" &&
+        url.pathname === "/otherhours/platy/releases/latest" &&
         request.headers.accept === "application/json"
           ? { tag_name: "v1.2.3" }
-          : url.pathname === "/repos/otherhours/aide/releases"
+          : url.pathname === "/repos/otherhours/platy/releases"
             ? {
                 "1": nightlies,
                 "2": [{ tag_name: "v1.2.4-preview.20261019.50" }, { tag_name: "v1.2.3" }],
@@ -46,7 +46,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chan
       // An existing completed install isolates release resolution from archive downloads.
       await NodeFSP.mkdir(target, { recursive: true });
       await NodeFSP.writeFile(NodePath.join(target, ".install-complete"), `${version}\n`);
-      await NodeFSP.writeFile(NodePath.join(target, "aide"), "#!/bin/sh\n", { mode: 0o755 });
+      await NodeFSP.writeFile(NodePath.join(target, "platy"), "#!/bin/sh\n", { mode: 0o755 });
       await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
       const address = server.address();
       if (!address || typeof address === "string") throw new Error("Expected a TCP listener");
@@ -62,12 +62,12 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chan
           const child = NodeChildProcess.spawn("sh", [installer], {
             env: {
               ...process.env,
-              AIDE_VERSION: "",
-              AIDE_CHANNEL: channel,
-              AIDE_HOME: NodePath.join(root, "home"),
-              AIDE_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
+              PLATY_VERSION: "",
+              PLATY_CHANNEL: channel,
+              PLATY_HOME: NodePath.join(root, "home"),
+              PLATY_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
               // A wrong version must fail here instead of downloading a real release.
-              AIDE_RELEASE_BASE_URL: origin,
+              PLATY_RELEASE_BASE_URL: origin,
             },
             stdio: ["ignore", "pipe", "pipe"],
           });
@@ -79,7 +79,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chan
         },
       );
       expect(code, output).toBe(0);
-      expect(output).toContain(`Installed aide ${version}`);
+      expect(output).toContain(`Installed platy ${version}`);
     } finally {
       server.closeAllConnections();
       await new Promise<void>((resolve) => server.close(() => resolve()));
@@ -88,7 +88,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer chan
   });
 });
 
-/** Runs an installer for a version that is already unpacked, so only the aide command step runs. */
+/** Runs an installer for a version that is already unpacked, so only the platy command step runs. */
 async function installOver(input: {
   readonly script: "install.sh" | "install.ps1";
   readonly home: string;
@@ -99,7 +99,7 @@ async function installOver(input: {
   const target = NodePath.join(input.home, "runtime", "versions", "1.2.3");
   await NodeFSP.mkdir(target, { recursive: true });
   await NodeFSP.writeFile(NodePath.join(target, ".install-complete"), "1.2.3\n");
-  const binary = input.script === "install.sh" ? "aide" : "aide.exe";
+  const binary = input.script === "install.sh" ? "platy" : "platy.exe";
   await NodeFSP.writeFile(NodePath.join(target, binary), "", { mode: 0o755 });
   const installer = NodePath.resolve(import.meta.dirname, input.script);
   const [command, args] =
@@ -111,30 +111,30 @@ async function installOver(input: {
     ...(input.cwd === undefined ? {} : { cwd: input.cwd }),
     env: {
       ...process.env,
-      AIDE_CHANNEL: "",
-      AIDE_VERSION: "1.2.3",
-      AIDE_HOME: input.home,
-      AIDE_INSTALL_BIN_DIR: input.binDir,
-      AIDE_RELEASE_BASE_URL: "http://127.0.0.1:9",
+      PLATY_CHANNEL: "",
+      PLATY_VERSION: "1.2.3",
+      PLATY_HOME: input.home,
+      PLATY_INSTALL_BIN_DIR: input.binDir,
+      PLATY_RELEASE_BASE_URL: "http://127.0.0.1:9",
       ...input.env,
     },
   });
   return { code: result.status, output: `${result.stdout}${result.stderr}`, target };
 }
 
-describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aide command", () => {
+describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh platy command", () => {
   it("replaces only this home's own launchers and prints a PATH command", async () => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "aide-install-link-"));
+    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "platy-install-link-"));
     try {
       const home = NodePath.join(root, "home");
       const binDir = NodePath.join(root, "bin");
-      const link = NodePath.join(binDir, "aide");
+      const link = NodePath.join(binDir, "platy");
       await NodeFSP.mkdir(binDir, { recursive: true });
 
       await NodeFSP.writeFile(link, "#!/bin/sh\necho mine\n");
       const foreign = await installOver({ script: "install.sh", home, binDir });
       expect(foreign.code).not.toBe(0);
-      expect(foreign.output).toContain(`another aide is already at ${link}`);
+      expect(foreign.output).toContain(`another platy is already at ${link}`);
       expect(await NodeFSP.readFile(link, "utf8")).toBe("#!/bin/sh\necho mine\n");
       // Not even from inside the versions folder, where `.` would resolve into it.
       const fromVersions = await installOver({
@@ -149,13 +149,13 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aid
       // A link that only looks like it points into versions (join() would normalize the ..).
       await NodeFSP.rm(link);
       await NodeFSP.mkdir(NodePath.join(home, "other"), { recursive: true });
-      await NodeFSP.writeFile(NodePath.join(home, "other/aide"), "#!/bin/sh\n");
-      await NodeFSP.symlink(`${home}/runtime/versions/../../other/aide`, link);
+      await NodeFSP.writeFile(NodePath.join(home, "other/platy"), "#!/bin/sh\n");
+      await NodeFSP.symlink(`${home}/runtime/versions/../../other/platy`, link);
       const climbing = await installOver({ script: "install.sh", home, binDir });
       expect(climbing.code).not.toBe(0);
-      expect(await NodeFSP.readlink(link)).toBe(`${home}/runtime/versions/../../other/aide`);
+      expect(await NodeFSP.readlink(link)).toBe(`${home}/runtime/versions/../../other/platy`);
 
-      // Only `<version>/aide` counts, not another program inside a version.
+      // Only `<version>/platy` counts, not another program inside a version.
       await NodeFSP.rm(link);
       await NodeFSP.symlink(NodePath.join(home, "runtime/versions/1.0.0/helper"), link);
       const sibling = await installOver({ script: "install.sh", home, binDir });
@@ -164,9 +164,9 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aid
         NodePath.join(home, "runtime/versions/1.0.0/helper"),
       );
 
-      // An upgrade over an older version's link, written through a symlinked aide home.
+      // An upgrade over an older version's link, written through a symlinked platy home.
       await NodeFSP.rm(link);
-      await NodeFSP.symlink(NodePath.join(home, "runtime/versions/1.0.0/aide"), link);
+      await NodeFSP.symlink(NodePath.join(home, "runtime/versions/1.0.0/platy"), link);
       await NodeFSP.symlink(home, NodePath.join(root, "alias"));
       const upgrade = await installOver({
         script: "install.sh",
@@ -176,7 +176,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aid
       });
       expect(upgrade.code, upgrade.output).toBe(0);
       expect(await NodeFSP.readFile(link, "utf8")).toBe(
-        launcherScript(NodePath.join(root, "alias/runtime/versions/1.2.3/aide")),
+        launcherScript(NodePath.join(root, "alias/runtime/versions/1.2.3/platy")),
       );
       expect(upgrade.output).toContain(
         `printf '\\n%s\\n' 'export PATH="$PATH:$HOME/bin"' >> ~/.zshrc`,
@@ -192,7 +192,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aid
       expect(noShell.code, noShell.output).toBe(0);
       expect(noShell.output).toContain(`Add ${binDir} to your PATH`);
 
-      // Its folder on PATH with a trailing slash is still this aide, not another one.
+      // Its folder on PATH with a trailing slash is still this platy, not another one.
       const slashed = await installOver({
         script: "install.sh",
         home,
@@ -200,7 +200,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aid
         env: { HOME: root, PATH: `${binDir}/:/usr/bin:/bin` },
       });
       expect(slashed.code, slashed.output).toBe(0);
-      expect(slashed.output).toContain("Run aide to use aide here");
+      expect(slashed.output).toContain("Run platy to use platy here");
 
       // A relative folder is made absolute, so the PATH command never follows the working directory.
       const relative = await installOver({
@@ -214,14 +214,14 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aid
       expect(relative.output).toContain(`'export PATH="$PATH:$HOME/bin"'`);
 
       // A launcher script someone edited is theirs now.
-      const edited = `${launcherScript(NodePath.join(home, "runtime/versions/1.2.3/aide"))}# mine\n`;
+      const edited = `${launcherScript(NodePath.join(home, "runtime/versions/1.2.3/platy"))}# mine\n`;
       await NodeFSP.writeFile(link, edited);
       const overEdited = await installOver({ script: "install.sh", home, binDir });
       expect(overEdited.code).not.toBe(0);
       expect(await NodeFSP.readFile(link, "utf8")).toBe(edited);
 
       await NodeFSP.rm(link);
-      await NodeFSP.symlink(NodePath.join(home, "bin/aide"), link);
+      await NodeFSP.symlink(NodePath.join(home, "bin/platy"), link);
       const overDesktop = await installOver({
         script: "install.sh",
         home: `${home}//`,
@@ -229,7 +229,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aid
       });
       expect(overDesktop.code, overDesktop.output).toBe(0);
       expect(await NodeFSP.readFile(link, "utf8")).toBe(
-        launcherScript(NodePath.join(home, "runtime/versions/1.2.3/aide")),
+        launcherScript(NodePath.join(home, "runtime/versions/1.2.3/platy")),
       );
     } finally {
       await NodeFSP.rm(root, { recursive: true, force: true });
@@ -237,22 +237,22 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aid
   });
 
   // regression: #67749
-  it("expands a home-relative AIDE_HOME the way the server does", async () => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "aide-install-tilde-"));
+  it("expands a home-relative PLATY_HOME the way the server does", async () => {
+    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "platy-install-tilde-"));
     try {
       const cwd = NodePath.join(root, "cwd");
       const binDir = NodePath.join(root, "bin");
       await NodeFSP.mkdir(cwd);
       const installed = await installOver({
         script: "install.sh",
-        home: NodePath.join(root, "aide-data"),
+        home: NodePath.join(root, "platy-data"),
         binDir,
         cwd,
-        env: { HOME: root, AIDE_HOME: "~/aide-data" },
+        env: { HOME: root, PLATY_HOME: "~/platy-data" },
       });
       expect(installed.code, installed.output).toBe(0);
-      expect(await NodeFSP.readFile(NodePath.join(binDir, "aide"), "utf8")).toBe(
-        launcherScript(NodePath.join(installed.target, "aide")),
+      expect(await NodeFSP.readFile(NodePath.join(binDir, "platy"), "utf8")).toBe(
+        launcherScript(NodePath.join(installed.target, "platy")),
       );
       expect(await NodeFSP.readdir(cwd)).toEqual([]);
     } finally {
@@ -262,22 +262,22 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("install.sh aid
 
   // regression: #66527
   it("keeps a desktop launcher that runs a newer build than the default channel", async () => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "aide-install-desktop-"));
+    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "platy-install-desktop-"));
     try {
       const home = NodePath.join(root, "home");
       const binDir = NodePath.join(root, "bin");
       const tools = NodePath.join(root, "tools");
-      const link = NodePath.join(binDir, "aide");
+      const link = NodePath.join(binDir, "platy");
       // Like the real CLI, FORCE_COLOR styles the version even through a pipe.
       const desktop = `#!/bin/sh
-if [ -n "$FORCE_COLOR" ] && [ -z "$NO_COLOR" ]; then printf '\\033[1mt3\\033[0m '; else printf 'aide '; fi
+if [ -n "$FORCE_COLOR" ] && [ -z "$NO_COLOR" ]; then printf '\\033[1mt3\\033[0m '; else printf 'platy '; fi
 echo 'v1.2.4-nightly.20261226.1'
 `;
       for (const dir of [binDir, tools, NodePath.join(home, "bin")]) {
         await NodeFSP.mkdir(dir, { recursive: true });
       }
-      await NodeFSP.writeFile(NodePath.join(home, "bin/aide"), desktop, { mode: 0o755 });
-      await NodeFSP.symlink(NodePath.join(home, "bin/aide"), link);
+      await NodeFSP.writeFile(NodePath.join(home, "bin/platy"), desktop, { mode: 0o755 });
+      await NodeFSP.symlink(NodePath.join(home, "bin/platy"), link);
       // Answers the latest stable release lookup; the output file is curl's last argument.
       await NodeFSP.writeFile(
         NodePath.join(tools, "curl"),
@@ -287,7 +287,7 @@ echo 'v1.2.4-nightly.20261226.1'
 
       const env = {
         HOME: root,
-        AIDE_VERSION: "",
+        PLATY_VERSION: "",
         PATH: `${tools}:/usr/bin:/bin`,
         FORCE_COLOR: "1",
         NO_COLOR: "",
@@ -301,22 +301,22 @@ echo 'v1.2.4-nightly.20261226.1'
         script: "install.sh",
         home,
         binDir,
-        env: { ...env, AIDE_CHANNEL: "stable" },
+        env: { ...env, PLATY_CHANNEL: "stable" },
       });
       expect(await NodeFSP.readFile(link, "utf8"), chosen.output).toBe(
-        launcherScript(NodePath.join(chosen.target, "aide")),
+        launcherScript(NodePath.join(chosen.target, "platy")),
       );
 
       // A stable release is newer than its own nightlies.
       await NodeFSP.writeFile(
-        NodePath.join(home, "bin/aide"),
-        "#!/bin/sh\necho 'aide v1.2.3-nightly.20261226.1'\n",
+        NodePath.join(home, "bin/platy"),
+        "#!/bin/sh\necho 'platy v1.2.3-nightly.20261226.1'\n",
       );
       await NodeFSP.rm(link);
-      await NodeFSP.symlink(NodePath.join(home, "bin/aide"), link);
+      await NodeFSP.symlink(NodePath.join(home, "bin/platy"), link);
       const upgrade = await installOver({ script: "install.sh", home, binDir, env });
       expect(await NodeFSP.readFile(link, "utf8"), upgrade.output).toBe(
-        launcherScript(NodePath.join(upgrade.target, "aide")),
+        launcherScript(NodePath.join(upgrade.target, "platy")),
       );
     } finally {
       await NodeFSP.rm(root, { recursive: true, force: true });
@@ -324,25 +324,25 @@ echo 'v1.2.4-nightly.20261226.1'
   });
 });
 
-describe.skipIf(HostProcess.Platform.defaultValue() !== "win32")("install.ps1 aide command", () => {
+describe.skipIf(HostProcess.Platform.defaultValue() !== "win32")("install.ps1 platy command", () => {
   // regression: #67749
-  it("expands a home-relative AIDE_HOME the way the server does", async () => {
+  it("expands a home-relative PLATY_HOME the way the server does", async () => {
     // PowerShell takes its home folder from the account, so the test home has to be inside it.
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.homedir(), "aide-install-tilde-"));
+    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.homedir(), "platy-install-tilde-"));
     try {
       const cwd = NodePath.join(root, "cwd");
       const binDir = NodePath.join(root, "bin");
       await NodeFSP.mkdir(cwd);
       const installed = await installOver({
         script: "install.ps1",
-        home: NodePath.join(root, "aide-data"),
+        home: NodePath.join(root, "platy-data"),
         binDir,
         cwd,
-        env: { AIDE_HOME: `~/${NodePath.basename(root)}/aide-data` },
+        env: { PLATY_HOME: `~/${NodePath.basename(root)}/platy-data` },
       });
       expect(installed.code, installed.output).toBe(0);
-      expect(await NodeFSP.readFile(NodePath.join(binDir, "aide.cmd"), "utf8")).toContain(
-        `"${NodePath.join(installed.target, "aide.exe")}"`,
+      expect(await NodeFSP.readFile(NodePath.join(binDir, "platy.cmd"), "utf8")).toContain(
+        `"${NodePath.join(installed.target, "platy.exe")}"`,
       );
       expect(await NodeFSP.readdir(cwd)).toEqual([]);
     } finally {
@@ -350,50 +350,50 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "win32")("install.ps1 ai
     }
   });
 
-  it("replaces only its own aide.cmd, also in non-ASCII and bracketed paths", async () => {
-    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "aide-install-ps1-"));
+  it("replaces only its own platy.cmd, also in non-ASCII and bracketed paths", async () => {
+    const root = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "platy-install-ps1-"));
     try {
       // Windows PowerShell 5.1 reads files as ANSI by default and expands wildcards in paths.
-      const home = NodePath.join(root, "José", ".aide");
-      const binDir = NodePath.join(root, "bin[aide]");
-      const shim = NodePath.join(binDir, "aide.cmd");
+      const home = NodePath.join(root, "José", ".platy");
+      const binDir = NodePath.join(root, "bin[platy]");
+      const shim = NodePath.join(binDir, "platy.cmd");
       await NodeFSP.mkdir(binDir, { recursive: true });
 
-      const desktopShim = '@echo off\r\n"C:\\Program Files\\aide\\aide.exe" "x" %*\r\n';
+      const desktopShim = '@echo off\r\n"C:\\Program Files\\platy\\platy.exe" "x" %*\r\n';
       await NodeFSP.writeFile(shim, desktopShim);
       const foreign = await installOver({ script: "install.ps1", home, binDir });
       expect(foreign.code).not.toBe(0);
-      expect(foreign.output).toContain("another aide is already at");
+      expect(foreign.output).toContain("another platy is already at");
       expect(await NodeFSP.readFile(shim, "utf8")).toBe(desktopShim);
 
       // A hand-edited wrapper may set its own environment; replacing it would drop that.
-      const edited = `@echo off\r\nset "AIDE_HOME=D:\\other"\r\n"${NodePath.join(home, "runtime", "versions", "1.0.0", "aide.exe")}" %*`;
+      const edited = `@echo off\r\nset "PLATY_HOME=D:\\other"\r\n"${NodePath.join(home, "runtime", "versions", "1.0.0", "platy.exe")}" %*`;
       await NodeFSP.writeFile(shim, edited, "utf8");
       const wrapper = await installOver({ script: "install.ps1", home, binDir });
       expect(wrapper.code).not.toBe(0);
       expect(await NodeFSP.readFile(shim, "utf8")).toBe(edited);
 
-      const climbing = `@echo off\r\n"${NodePath.join(home, "runtime", "versions")}\\..\\other\\aide.exe" %*`;
+      const climbing = `@echo off\r\n"${NodePath.join(home, "runtime", "versions")}\\..\\other\\platy.exe" %*`;
       await NodeFSP.writeFile(shim, climbing, "utf8");
       const outside = await installOver({ script: "install.ps1", home, binDir });
       expect(outside.code).not.toBe(0);
       expect(await NodeFSP.readFile(shim, "utf8")).toBe(climbing);
 
-      const older = NodePath.join(home, "runtime", "versions", "1.0.0", "aide.exe");
+      const older = NodePath.join(home, "runtime", "versions", "1.0.0", "platy.exe");
       await NodeFSP.writeFile(shim, `@echo off\r\n"${older}" %*`, "utf8");
       const upgrade = await installOver({ script: "install.ps1", home, binDir });
       expect(upgrade.code, upgrade.output).toBe(0);
       expect(await NodeFSP.readFile(shim, "utf8")).toContain(
-        NodePath.join(upgrade.target, "aide.exe"),
+        NodePath.join(upgrade.target, "platy.exe"),
       );
 
       const again = await installOver({ script: "install.ps1", home, binDir });
       expect(again.code, again.output).toBe(0);
 
-      // Another aide first on PATH still runs, so the installer names this one in full.
+      // Another platy first on PATH still runs, so the installer names this one in full.
       const otherBin = NodePath.join(root, "other");
       await NodeFSP.mkdir(otherBin);
-      await NodeFSP.writeFile(NodePath.join(otherBin, "aide.cmd"), "@echo off\r\n");
+      await NodeFSP.writeFile(NodePath.join(otherBin, "platy.cmd"), "@echo off\r\n");
       // Windows spells it Path; a second PATH key would be ambiguous.
       const pathKey =
         Object.keys(process.env).find((key) => key.toUpperCase() === "PATH") ?? "PATH";
@@ -405,7 +405,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "win32")("install.ps1 ai
       });
       expect(shadowed.code, shadowed.output).toBe(0);
       expect(shadowed.output).toContain(
-        `Another aide at ${NodePath.join(otherBin, "aide.cmd")} runs first`,
+        `Another platy at ${NodePath.join(otherBin, "platy.cmd")} runs first`,
       );
 
       // Its own folder on PATH with a trailing separator is already on PATH.
@@ -416,7 +416,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "win32")("install.ps1 ai
         env: { [pathKey]: `${binDir}\\;${process.env[pathKey] ?? ""}` },
       });
       expect(slashed.code, slashed.output).toBe(0);
-      expect(slashed.output).toContain("to use aide here");
+      expect(slashed.output).toContain("to use platy here");
       // The same when the install folder itself is given with a trailing separator.
       const bothSlashed = await installOver({
         script: "install.ps1",
@@ -425,7 +425,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "win32")("install.ps1 ai
         env: { [pathKey]: `${binDir}\\;${process.env[pathKey] ?? ""}` },
       });
       expect(bothSlashed.code, bothSlashed.output).toBe(0);
-      expect(bothSlashed.output).toContain("to use aide here");
+      expect(bothSlashed.output).toContain("to use platy here");
     } finally {
       await NodeFSP.rm(root, { recursive: true, force: true });
     }
@@ -449,11 +449,11 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer arch
       expect(availableTools.length).toBeGreaterThan(0);
       for (const checksumTool of availableTools) {
         const root = await NodeFSP.mkdtemp(
-          NodePath.join(NodeOS.tmpdir(), "aide-install-checksum-"),
+          NodePath.join(NodeOS.tmpdir(), "platy-install-checksum-"),
         );
         const home = NodePath.join(root, homeName);
         const version = "1.2.3";
-        const stem = `aide-${version}-linux-${HostProcess.Architecture.defaultValue()}`;
+        const stem = `platy-${version}-linux-${HostProcess.Architecture.defaultValue()}`;
         const archiveName = `${stem}.tar.gz`;
         const server = NodeHttp.createServer();
         try {
@@ -486,8 +486,8 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer arch
           }
           await NodeFSP.mkdir(NodePath.join(root, stem));
           await NodeFSP.writeFile(
-            NodePath.join(root, stem, "aide"),
-            "#!/bin/sh\necho 'aide v1.2.3'\n",
+            NodePath.join(root, stem, "platy"),
+            "#!/bin/sh\necho 'platy v1.2.3'\n",
             { mode: 0o755 },
           );
           if (cache !== "empty") {
@@ -495,7 +495,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer arch
             await NodeFSP.mkdir(cached, { recursive: true });
             await NodeFSP.writeFile(NodePath.join(cached, ".install-complete"), `${version}\n`);
             if (cache === "non-executable binary")
-              await NodeFSP.writeFile(NodePath.join(cached, "aide"), "#!/bin/sh\n", {
+              await NodeFSP.writeFile(NodePath.join(cached, "platy"), "#!/bin/sh\n", {
                 mode: 0o644,
               });
           }
@@ -522,10 +522,10 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer arch
                   env: {
                     ...process.env,
                     PATH: tools,
-                    AIDE_VERSION: version,
-                    AIDE_HOME: home,
-                    AIDE_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
-                    AIDE_RELEASE_BASE_URL: `http://127.0.0.1:${address.port}`,
+                    PLATY_VERSION: version,
+                    PLATY_HOME: home,
+                    PLATY_INSTALL_BIN_DIR: NodePath.join(root, "bin"),
+                    PLATY_RELEASE_BASE_URL: `http://127.0.0.1:${address.port}`,
                   },
                   stdio: ["ignore", "pipe", "pipe"],
                 },
@@ -544,14 +544,14 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("installer arch
               await NodeFSP.readFile(NodePath.join(versions, version, ".install-complete"), "utf8"),
             ).toBe("1.2.3\n");
             expect(
-              NodeChildProcess.execFileSync(NodePath.join(root, "bin/aide"), ["--version"], {
+              NodeChildProcess.execFileSync(NodePath.join(root, "bin/platy"), ["--version"], {
                 encoding: "utf8",
               }).trim(),
-            ).toBe("aide v1.2.3");
+            ).toBe("platy v1.2.3");
           } else {
             expect(code).not.toBe(0);
             expect(output).toContain("checksum mismatch");
-            expect(output).not.toContain("Installed aide");
+            expect(output).not.toContain("Installed platy");
             expect(await NodeFSP.readdir(versions)).toEqual([]);
           }
         } finally {

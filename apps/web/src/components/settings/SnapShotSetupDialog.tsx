@@ -1,7 +1,7 @@
 import { PermissionChecklist, PermissionContinueButton } from "../permissions/PermissionChecklist";
 import { usePermissionStatus } from "../permissions/usePermissionStatus";
-import type { DesktopSnapShotSetupAction, DesktopSnapShotState } from "@aide/contracts/ipc";
-import { isModifierPairShortcut } from "@aide/contracts/settings";
+import type { DesktopSnapShotSetupAction, DesktopSnapShotState } from "@platy/contracts/ipc";
+import { isModifierPairShortcut } from "@platy/contracts/settings";
 import { useState, type ReactNode } from "react";
 import { MacAccessibilityIcon, MacScreenRecordingIcon } from "../Icons";
 import { CaptureShortcutConfig } from "./CaptureShortcutConfig";
@@ -28,7 +28,7 @@ const GNOME_ACCESS_COPY = {
   "not-installed": {
     title: msg("Install the extension"),
     description: msg(
-      "The aide GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
+      "The platy GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
     ),
   },
   "restart-required": {
@@ -45,7 +45,7 @@ const GNOME_ACCESS_COPY = {
   },
   disabled: {
     title: msg("Enable the extension"),
-    description: msg("Enable aide SnapShots to start capturing windows."),
+    description: msg("Enable platy SnapShots to start capturing windows."),
   },
   enabled: {
     title: msg("Capture is ready"),
@@ -57,7 +57,7 @@ const GNOME_ACCESS_COPY = {
   },
   error: {
     title: msg("Couldn't set up the extension"),
-    description: msg("Check aide SnapShots in GNOME Extensions, then try again."),
+    description: msg("Check platy SnapShots in GNOME Extensions, then try again."),
   },
 };
 
@@ -174,7 +174,7 @@ export function SnapShotSetupDialog({
                     helper?.status === "update-required"
                       ? gt`Update the capture helper`
                       : gt`Allow snapshots`,
-                  description: gt`aide's capture helper lets you capture other apps and return to your draft. It's included with aide.`,
+                  description: gt`platy's capture helper lets you capture other apps and return to your draft. It's included with platy.`,
                 }
           : backend === "niri"
             ? {
@@ -359,7 +359,7 @@ export function SnapShotSetupDialog({
                   ))}
                   {step === "access" && (backend === "gnome" || helperBackend) ? (
                     <p>
-                      <T>Included with aide. No download needed.</T>
+                      <T>Included with platy. No download needed.</T>
                     </p>
                   ) : null}
                   {step === "access" && backend === "gnome" && extension?.status === "enabled" ? (

@@ -1,7 +1,7 @@
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@aide/shared/composerContextClipboard";
+} from "@platy/shared/composerContextClipboard";
 import { getMessages, msg } from "gt-react";
 
 import { readMediaPng } from "../media/mediaContent";

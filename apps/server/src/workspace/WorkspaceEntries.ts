@@ -11,7 +11,7 @@ import * as Path from "effect/Path";
 import * as RcMap from "effect/RcMap";
 import * as Schema from "effect/Schema";
 
-import type { FilesystemBrowseInput, FilesystemBrowseResult } from "@aide/contracts/filesystem";
+import type { FilesystemBrowseInput, FilesystemBrowseResult } from "@platy/contracts/filesystem";
 import type {
   ProjectEntry,
   ProjectListEntriesInput,
@@ -22,13 +22,13 @@ import type {
   ProjectSearchContentsResult,
   ProjectSearchEntriesInput,
   ProjectSearchEntriesResult,
-} from "@aide/contracts/project";
-import { splitFilePathPosition } from "@aide/shared/fileLinks";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { isExplicitRelativePath, isNetworkPath, isWindowsAbsolutePath } from "@aide/shared/path";
-import { PATH_QUERY_PREFIX_PATTERN } from "@aide/shared/searchRanking";
+} from "@platy/contracts/project";
+import { splitFilePathPosition } from "@platy/shared/fileLinks";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { isExplicitRelativePath, isNetworkPath, isWindowsAbsolutePath } from "@platy/shared/path";
+import { PATH_QUERY_PREFIX_PATTERN } from "@platy/shared/searchRanking";
 
-import { expandHomePath } from "@aide/provider-core/server/pathExpansion";
+import { expandHomePath } from "@platy/provider-core/server/pathExpansion";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as WorkspacePaths from "./WorkspacePaths.ts";
 import * as WorkspaceSearchIndex from "./WorkspaceSearchIndex.ts";
@@ -116,7 +116,7 @@ export class WorkspaceEntries extends Context.Service<
     ) => Effect.Effect<ProjectSearchContentsResult, WorkspaceEntriesError>;
     readonly refresh: (cwd: string, mode?: "passive") => Effect.Effect<void>;
   }
->()("aide/workspace/WorkspaceEntries") {}
+>()("platy/workspace/WorkspaceEntries") {}
 
 /** Ignored files offered for copying; more than this is a build folder, not config. */
 const IGNORED_FILES_LIMIT = 200;

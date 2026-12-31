@@ -36,7 +36,7 @@ import {
   resolveComposerDispatchMode,
   stopPressRepeatsSend,
   type ComposerPress,
-} from "@aide/client-runtime/state/composer-dispatch";
+} from "@platy/client-runtime/state/composer-dispatch";
 
 interface PendingActionState {
   questionIndex: number;
@@ -160,7 +160,7 @@ function useStopPhase(input: {
       setStopPhase(stopClicked ? "landed" : null);
     else if (stopPhase === "landed" && canInterrupt) setStopPhase(null);
   }
-  // oxlint-disable-next-line aide/no-unreasoned-state-sync -- timers that re-enable an unsettled Stop and end the landed click guard
+  // oxlint-disable-next-line platy/no-unreasoned-state-sync -- timers that re-enable an unsettled Stop and end the landed click guard
   useEffect(() => {
     if (stopPhase === "pending") {
       const timeout = setTimeout(() => setStopPhase("timedOut"), STOP_PENDING_MAX_MS);

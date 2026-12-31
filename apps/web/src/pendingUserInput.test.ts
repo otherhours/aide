@@ -1,7 +1,7 @@
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
-import { formatInlineContextReference } from "@aide/client-runtime/composer-editor/inline-context-references";
-import { threadContextRecord } from "@aide/shared/composerContextReferences";
+import { formatInlineContextReference } from "@platy/client-runtime/composer-editor/inline-context-references";
+import { threadContextRecord } from "@platy/shared/composerContextReferences";
 
 import {
   answerContextRecords,

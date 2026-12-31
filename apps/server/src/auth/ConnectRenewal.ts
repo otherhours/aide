@@ -1,4 +1,4 @@
-import type { AuthAccessTokenResult, AuthClientMetadata } from "@aide/contracts/auth";
+import type { AuthAccessTokenResult, AuthClientMetadata } from "@platy/contracts/auth";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 
@@ -31,7 +31,7 @@ export class ConnectRenewal extends Context.Reference<{
     | EnvironmentAuth.ServerAuthConnectApprovalPendingError
     | EnvironmentAuth.ServerAuthInternalError
   >;
-}>("aide/auth/ConnectRenewal", {
+}>("platy/auth/ConnectRenewal", {
   defaultValue: () => ({
     renew: () => Effect.fail(new EnvironmentAuth.ServerAuthInvalidCredentialError({})),
   }),

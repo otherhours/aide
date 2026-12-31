@@ -1,9 +1,9 @@
-import { foldSearchText } from "@aide/shared/path";
+import { foldSearchText } from "@platy/shared/path";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@aide/shared/searchRanking";
+} from "@platy/shared/searchRanking";
 
 import type { ComposerCommandItem } from "./ComposerCommandMenu";
 import { scoreProviderSkill } from "../../providerSkillSearch";

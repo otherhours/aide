@@ -9,14 +9,14 @@ import {
   RunId,
   RuntimeRequestId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
+} from "@platy/contracts/baseSchemas";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2ConversationMessage,
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
@@ -531,7 +531,7 @@ const checkpoint = (ordinal: number): OrchestrationV2Checkpoint => ({
   parentCheckpointId: null,
   ordinalWithinScope: ordinal,
   appRunOrdinal: ordinal,
-  ref: CheckpointRef.make(`refs/aide/checkpoint-${ordinal}`),
+  ref: CheckpointRef.make(`refs/platy/checkpoint-${ordinal}`),
   status: "ready",
   files: [],
   capturedAt: v2Now,

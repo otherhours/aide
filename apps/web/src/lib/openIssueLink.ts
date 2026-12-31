@@ -1,7 +1,7 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { IssueTrackerConnectionList } from "@aide/contracts/issue";
-import { resolveIssueLinkTarget } from "@aide/client-runtime/issue-links";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { IssueTrackerConnectionList } from "@platy/contracts/issue";
+import { resolveIssueLinkTarget } from "@platy/client-runtime/issue-links";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 

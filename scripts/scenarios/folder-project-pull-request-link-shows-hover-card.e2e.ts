@@ -1,18 +1,18 @@
 /// <reference lib="dom" />
-import type { PullRequestPreview } from "@aide/contracts/pullRequest";
+import type { PullRequestPreview } from "@platy/contracts/pullRequest";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./aide.ts";
+import { runPromise, test, WEB } from "./platy.ts";
 
 const URL = "https://github.com/octocat/Hello-World/pull/1";
 
 test(
   "A pull request link in a folder of several repositories shows its hover card",
   WEB,
-  async ({ aide, app, browser, screen }) => {
-    const workspace = await aide.project("shop", { "api/README.md": "", "web/README.md": "" });
+  async ({ platy, app, browser, screen }) => {
+    const workspace = await platy.project("shop", { "api/README.md": "", "web/README.md": "" });
     // The folder has no remote of its own; its repositories each have theirs.
     await runPromise(
       Effect.gen(function* () {
@@ -65,12 +65,12 @@ test(
         );
       };
     }, URL);
-    const thread = await aide.thread({
+    const thread = await platy.thread({
       project: workspace,
       title: "Hello World review",
       messages: [`Please look at ${URL}`],
     });
-    await aide.open(thread);
+    await platy.open(thread);
     await screen.getByRole("button", /^Agent Please/).tap();
     await browser.locator(`a[href="${URL}"]`).last().hover();
     const card = screen.getByText("Edited README via GitHub", { exact: true });

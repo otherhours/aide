@@ -1,4 +1,4 @@
-import { extractAppStackFrames } from "@aide/shared/telemetryScrub";
+import { extractAppStackFrames } from "@platy/shared/telemetryScrub";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as ErrorReporter from "effect/ErrorReporter";

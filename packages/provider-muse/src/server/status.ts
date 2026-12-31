@@ -1,7 +1,7 @@
-import { ServerProviderModel } from "@aide/contracts/server";
+import { ServerProviderModel } from "@platy/contracts/server";
 import { MuseSettings } from "../settings.ts";
-import { resolveSpawnCommand } from "@aide/shared/shell";
-import * as HostProcess from "@aide/shared/HostProcess";
+import { resolveSpawnCommand } from "@platy/shared/shell";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -26,7 +26,7 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ProviderProbeResult,
-} from "@aide/provider-core/server/snapshotProbe";
+} from "@platy/provider-core/server/snapshotProbe";
 
 const MUSE_PRESENTATION = {
   displayName: "Muse Code",
@@ -54,7 +54,7 @@ export const makePendingMuseProvider = Effect.fn("makePendingMuseProvider")(func
       auth: { status: "unknown" },
       message: settings.enabled
         ? "Checking Muse Code CLI availability..."
-        : "Muse Code is disabled in aide settings.",
+        : "Muse Code is disabled in platy settings.",
     },
   });
 });
@@ -103,7 +103,7 @@ export const checkMuseProviderStatus = Effect.fn("checkMuseProviderStatus")(func
       status: "error",
       auth: { status: "unknown" },
       message: missing
-        ? "Muse Code CLI (`muse`) was not found. Install Muse Code and run `muse login` on this aide server host."
+        ? "Muse Code CLI (`muse`) was not found. Install Muse Code and run `muse login` on this platy server host."
         : "Could not start Muse Code CLI. Check Settings → Providers → Muse Code → Command.",
     });
   }
@@ -124,10 +124,10 @@ export const checkMuseProviderStatus = Effect.fn("checkMuseProviderStatus")(func
       version,
       status: "error",
       auth: { status: "unknown" },
-      // aide runs Muse with MUSE_NO_AUTO_UPDATE=1, so a launcher whose runtime was never fetched
+      // platy runs Muse with MUSE_NO_AUTO_UPDATE=1, so a launcher whose runtime was never fetched
       // (common after a mise upgrade) refuses to install it; a manual run completes setup.
       message: versionOutput.stderr.includes("installed binary is missing")
-        ? "Muse Code has not finished installing. Run `muse --version` on this aide server host, then refresh its status."
+        ? "Muse Code has not finished installing. Run `muse --version` on this platy server host, then refresh its status."
         : "Muse Code CLI is installed but failed to run.",
     });
   }
@@ -145,7 +145,7 @@ export const checkMuseProviderStatus = Effect.fn("checkMuseProviderStatus")(func
       status: "error",
       auth: { status: "unknown" },
       message:
-        "Muse Code SDK could not read the model catalog. Check your Muse installation and run `muse login` on this aide server host.",
+        "Muse Code SDK could not read the model catalog. Check your Muse installation and run `muse login` on this platy server host.",
     });
   }
   const models = catalog.success.value;
@@ -160,7 +160,7 @@ export const checkMuseProviderStatus = Effect.fn("checkMuseProviderStatus")(func
         : {
             status: "warning",
             message:
-              "Muse Code returned no models. Run `muse login` on this aide server host and refresh its status.",
+              "Muse Code returned no models. Run `muse login` on this platy server host and refresh its status.",
           }),
     },
     models,

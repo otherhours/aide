@@ -7,8 +7,8 @@ import {
   AuthOrchestrationReadScope,
   AuthTerminalOperateScope,
   type AuthEnvironmentScope,
-} from "@aide/contracts/auth";
-import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
+} from "@platy/contracts/auth";
+import type { ManagedPolicySummary } from "@platy/contracts/managedPolicy";
 import * as NodeNet from "node:net";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -57,7 +57,7 @@ const serveTunnel = (options?: {
   Effect.gen(function* () {
     const layerNode = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer);
     const layerConfig = ServerConfig.layerTest(process.cwd(), {
-      prefix: "aide-preview-tunnel-",
+      prefix: "platy-preview-tunnel-",
     }).pipe(Layer.provide(layerNode));
     const layerDatabase = SqlitePersistence.layerMemory;
     const layerSecretStore = ServerSecretStore.layer.pipe(

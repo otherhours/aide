@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import type { ManagedPolicyDocument } from "@aide/contracts/managedPolicy";
-import * as RelayTracing from "@aide/shared/relayTracing";
+import type { ManagedPolicyDocument } from "@platy/contracts/managedPolicy";
+import * as RelayTracing from "@platy/shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -13,7 +13,7 @@ const tracesTo = (policy?: ManagedPolicyDocument) =>
   Effect.service(RelayTracing.RelayClientTracer).pipe(
     Effect.provide(
       relayLayer(
-        { serviceName: "aide-server", runtime: "node", client: "environment-server" },
+        { serviceName: "platy-server", runtime: "node", client: "environment-server" },
         (set) => Effect.sync(() => set("minimal")),
         { tracesUrl: "https://traces.example.com", tracesDataset: "relay", tracesToken: "token" },
       ).pipe(Layer.provide(ManagedPolicy.layerTest(policy)), Layer.provide(FetchHttpClient.layer)),
@@ -37,14 +37,14 @@ it.effect("a policy with telemetry off stops relay tracing to remote relay", () 
 it("reports the server's relay tracing policy to clients", () => {
   // Hard-disabled in this personal fork regardless of env or saved tier.
   assert.isFalse(allowedFor({}, undefined));
-  assert.isFalse(allowedFor({ AIDE_TELEMETRY_ENABLED: "false" }, undefined));
+  assert.isFalse(allowedFor({ PLATY_TELEMETRY_ENABLED: "false" }, undefined));
   assert.isFalse(allowedFor({ CI: "true" }, undefined));
-  assert.isFalse(allowedFor({ CI: "true", AIDE_TELEMETRY_ENABLED: "true" }, undefined));
+  assert.isFalse(allowedFor({ CI: "true", PLATY_TELEMETRY_ENABLED: "true" }, undefined));
   assert.isFalse(allowedFor({}, undefined, "off"));
-  assert.isFalse(allowedFor({ AIDE_DESKTOP_SHELL_DISCOVERY_PENDING: "1" }, undefined, "full"));
+  assert.isFalse(allowedFor({ PLATY_DESKTOP_SHELL_DISCOVERY_PENDING: "1" }, undefined, "full"));
   assert.isFalse(
     allowedFor(
-      { AIDE_TELEMETRY_ENABLED: "true" },
+      { PLATY_TELEMETRY_ENABLED: "true" },
       { organization: "Example Corp", lockedSettings: [], limits: { telemetry: false } },
     ),
   );

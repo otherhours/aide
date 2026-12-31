@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { TimestampFormat } from "@aide/contracts/settings";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { TimestampFormat } from "@platy/contracts/settings";
 import { mSource, msg } from "gt-react";
 
-import { getPairingTokenFromUrl } from "@aide/shared/remote";
+import { getPairingTokenFromUrl } from "@platy/shared/remote";
 import { readHostedPairingRequest } from "../../hostedPairing";
 import type { MessageResolver } from "../../i18n/messages";
 import { formatDateTimeTimestamp } from "../../timestampFormat";
-import type { AuthClientMetadata, ServerAuthPolicy } from "@aide/contracts/auth";
+import type { AuthClientMetadata, ServerAuthPolicy } from "@platy/contracts/auth";
 import type {
   DesktopBridge,
   DesktopServerExposureState,
   DesktopSshEnvironmentTarget,
   DesktopUpdateState,
   DesktopWslState,
-} from "@aide/contracts/ipc";
-import type { AdvertisedEndpoint } from "@aide/contracts/remoteAccess";
-import type { ServerDirectEndpoint } from "@aide/contracts/server";
+} from "@platy/contracts/ipc";
+import type { AdvertisedEndpoint } from "@platy/contracts/remoteAccess";
+import type { ServerDirectEndpoint } from "@platy/contracts/server";
 import {
   getDesktopUpdateDownloadedVersion,
   resolveDesktopUpdateButtonAction,

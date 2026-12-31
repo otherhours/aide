@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ManagedPolicySummary } from "@aide/contracts/managedPolicy";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@platy/contracts/managedPolicy";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg } from "gt-react";

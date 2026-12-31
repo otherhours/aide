@@ -12,7 +12,7 @@ import {
   useComposerDraftStore,
 } from "../composerDraftStore";
 import { showThreadUndoNotice } from "../hooks/showThreadUndoNotice";
-import * as ThreadUndo from "@aide/client-runtime/state/thread-undo";
+import * as ThreadUndo from "@platy/client-runtime/state/thread-undo";
 import { releaseDraftAttachments } from "./attachmentUploadQueue";
 import { cancelRawRecordingMatching } from "../speech/voiceInputSession";
 

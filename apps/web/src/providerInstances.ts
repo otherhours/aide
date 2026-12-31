@@ -1,19 +1,19 @@
 import * as Function from "effect/Function";
-import type { ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_MODEL_BY_PROVIDER } from "@aide/contracts/model";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ProjectId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_MODEL_BY_PROVIDER } from "@platy/contracts/model";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   defaultInstanceIdForDriver,
   ProviderInstanceId,
   type ProviderDriverKind,
-} from "@aide/contracts/providerInstance";
+} from "@platy/contracts/providerInstance";
 import type {
   ServerProvider,
   ServerProviderModel,
   ServerProviderState,
-} from "@aide/contracts/server";
+} from "@platy/contracts/server";
 import { isPersonalDriverAllowed } from "./lib/personalAllowlist";
-import { resolveReportedProviderEnabled, type ServerSettings } from "@aide/contracts/settings";
+import { resolveReportedProviderEnabled, type ServerSettings } from "@platy/contracts/settings";
 import {
   isProviderSnapshotHealthy,
   isProviderSnapshotPickerReady,
@@ -21,13 +21,13 @@ import {
   resolveProviderInstanceDisplayName,
   resolveProviderInstanceInitials,
   shouldShowInstanceBadge,
-} from "@aide/client-runtime/state/provider-instance-display";
+} from "@platy/client-runtime/state/provider-instance-display";
 
 export { normalizeProviderAccentColor, resolveProviderInstanceInitials, shouldShowInstanceBadge };
 
 /** Placeholder for untargetable drafts. Never persist or dispatch it; disable send until replaced. */
 export const NO_PROVIDER_MODEL_SELECTION: ModelSelection = {
-  instanceId: ProviderInstanceId.make("aide_no_provider"),
+  instanceId: ProviderInstanceId.make("platy_no_provider"),
   model: "",
 };
 

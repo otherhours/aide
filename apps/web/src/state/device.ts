@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { createDeviceEnvironmentAtoms } from "@aide/client-runtime/state/device";
+import { createDeviceEnvironmentAtoms } from "@platy/client-runtime/state/device";
 import {
   type DeviceHubAccess,
   resolveDeviceHubAccess,
-} from "@aide/client-runtime/state/deviceHubAccess";
-import { createEnvironmentRpcQueryAtomFamily } from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DeviceDetail, DeviceServiceState } from "@aide/contracts/device";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/client-runtime/state/deviceHubAccess";
+import { createEnvironmentRpcQueryAtomFamily } from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { DeviceDetail, DeviceServiceState } from "@platy/contracts/device";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as Effect from "effect/Effect";
 import { useMessages } from "gt-react";
 import * as Option from "effect/Option";

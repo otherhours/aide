@@ -1,18 +1,18 @@
-import { ThreadId, TurnItemId } from "@aide/contracts/baseSchemas";
+import { ThreadId, TurnItemId } from "@platy/contracts/baseSchemas";
 import {
   OrchestrationV2TurnItemJson,
   OrchestrationV2SearchThreadInput,
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2SearchThreadResult,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
+} from "@platy/contracts/orchestrationV2";
 import {
   countThreadSearchOccurrences,
   findThreadSearchOccurrences,
-} from "@aide/shared/threadSearch";
-import { claudeResumeCompactionAge } from "@aide/shared/claudeCompaction";
-import { questionAnswerEntries } from "@aide/shared/questionAnswers";
-import { htmlRenderFromToolItem, mcpAppFromToolItem } from "@aide/shared/toolOutput";
+} from "@platy/shared/threadSearch";
+import { claudeResumeCompactionAge } from "@platy/shared/claudeCompaction";
+import { questionAnswerEntries } from "@platy/shared/questionAnswers";
+import { htmlRenderFromToolItem, mcpAppFromToolItem } from "@platy/shared/toolOutput";
 import * as Cache from "effect/Cache";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -22,8 +22,8 @@ import * as Option from "effect/Option";
 import * as RcRef from "effect/RcRef";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NodeSqliteClient from "@aide/shared/nodeSqliteClient";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as NodeSqliteClient from "@platy/shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { extractedTextPath } from "../attachmentPaths.ts";
@@ -111,10 +111,10 @@ function textKey(
   });
 }
 
-type ThreadFindTextModule = typeof import("@aide/shared/threadFindText");
+type ThreadFindTextModule = typeof import("@platy/shared/threadFindText");
 
 // The Markdown pipeline is a large import graph that most boots never search.
-const loadThreadFindText = Effect.promise(() => import("@aide/shared/threadFindText"));
+const loadThreadFindText = Effect.promise(() => import("@platy/shared/threadFindText"));
 
 function parseText(
   threadFindText: ThreadFindTextModule,

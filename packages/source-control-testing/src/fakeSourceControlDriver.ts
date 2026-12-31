@@ -1,15 +1,15 @@
 import type {
   PullRequestReviewCapabilities,
   PullRequestReviewerCapabilities,
-} from "@aide/contracts/pullRequest";
-import { SourceControlProviderKind } from "@aide/contracts/sourceControl";
+} from "@platy/contracts/pullRequest";
+import { SourceControlProviderKind } from "@platy/contracts/sourceControl";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,
-} from "@aide/source-control-core/server/discovery";
-import type { SourceControlDriverInstance } from "@aide/source-control-core/server/driver";
-import type { PullRequestProviderApi } from "@aide/source-control-core/server/PullRequestProvider";
-import type * as SourceControlProvider from "@aide/source-control-core/server/SourceControlProvider";
+} from "@platy/source-control-core/server/discovery";
+import type { SourceControlDriverInstance } from "@platy/source-control-core/server/driver";
+import type { PullRequestProviderApi } from "@platy/source-control-core/server/PullRequestProvider";
+import type * as SourceControlProvider from "@platy/source-control-core/server/SourceControlProvider";
 import * as Effect from "effect/Effect";
 
 const FULL_REVIEW: PullRequestReviewCapabilities = {

@@ -6,7 +6,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import JSZip from "jszip";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 const SHEETS = ["Overview", "Actuals", "Forecast"];
 const RELATIONSHIPS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
@@ -36,8 +36,8 @@ async function workbook() {
 test(
   "Two rapid right arrows advance two tabs in an Excel preview",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    const project = await aide.project("demo", { "budget.xlsx": await workbook() });
+  async ({ platy, app, screen, browser }) => {
+    const project = await platy.project("demo", { "budget.xlsx": await workbook() });
     const archive = await JSZip.loadAsync(await workbook());
     const manifest = (await archive.file("xl/workbook.xml")!.async("string")).replace(
       '<sheet name="Forecast"',
@@ -51,8 +51,8 @@ test(
       yield* fs.writeFile(path.join(project, "wraparound.xlsx"), wraparound);
     }).pipe(Effect.provide(NodeServices.layer), Effect.runPromise);
 
-    const thread = await aide.thread({ project, title: "Review budget", messages: ["Start"] });
-    await aide.open(thread);
+    const thread = await platy.thread({ project, title: "Review budget", messages: ["Start"] });
+    await platy.open(thread);
     await screen.getByText("fixture turn complete", { exact: false }).waitFor();
 
     await browser.keyboard.press("Control+p");

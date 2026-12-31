@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProjectReadFileResult } from "@aide/contracts/project";
-import { fileContentRevision } from "@aide/shared/fileContentRevision";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProjectReadFileResult } from "@platy/contracts/project";
+import { fileContentRevision } from "@platy/shared/fileContentRevision";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 const registryTasks = vi.hoisted(() => new Set<() => void>());

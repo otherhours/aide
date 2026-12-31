@@ -1,5 +1,5 @@
-import type { DesktopSnapShotState } from "@aide/contracts/ipc";
-import type { ClientSettingsPatch, SnapShotSound } from "@aide/contracts/settings";
+import type { DesktopSnapShotState } from "@platy/contracts/ipc";
+import type { ClientSettingsPatch, SnapShotSound } from "@platy/contracts/settings";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

@@ -1,9 +1,9 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   IssueTrackerAccountId,
   type IssueTrackerConnectionList,
   IssueTrackerKind,
-} from "@aide/contracts/issue";
+} from "@platy/contracts/issue";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { mSource } from "gt-i18n";
 import { describe, expect, it } from "vite-plus/test";

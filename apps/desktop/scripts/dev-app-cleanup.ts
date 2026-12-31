@@ -11,7 +11,7 @@ const killWait = Duration.seconds(1);
 const pollInterval = Duration.millis(100);
 
 export const devAppPattern = (desktopDir: string) =>
-  `(^| )--aide-dev-root=${desktopDir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`;
+  `(^| )--platy-dev-root=${desktopDir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( |$)`;
 
 // Every Electron main process for this checkout, including copies no child handle points at,
 // such as one left running by an earlier supervisor.
@@ -54,7 +54,7 @@ export const terminateDevApps = Effect.fn("DevAppCleanup.terminateDevApps")(func
   const survivors = yield* waitForDevAppsGone(desktopDir, killWait);
   if (survivors.length > 0) {
     yield* Console.error(
-      `[dev-electron] could not stop aide (Dev) pid ${survivors.join(", ")}; the next launch may lose the single-instance lock`,
+      `[dev-electron] could not stop platy (Dev) pid ${survivors.join(", ")}; the next launch may lose the single-instance lock`,
     );
   }
 });

@@ -1,28 +1,28 @@
-import { scopeThreadRef } from "@aide/client-runtime/environment";
+import { scopeThreadRef } from "@platy/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 import {
   deriveThreadQueueWorkflowState,
   queuedRunMoves,
-} from "@aide/client-runtime/state/thread-workflows";
+} from "@platy/client-runtime/state/thread-workflows";
 import {
   assistantCitationsToPlainText,
   collectAssistantCitations,
-} from "@aide/shared/assistantCitations";
-import { collectModelMentionsOutsideCodeBlocks } from "@aide/client-runtime/composer-model-mentions";
-import { isSlashCommand } from "@aide/shared/composerTrigger";
+} from "@platy/shared/assistantCitations";
+import { collectModelMentionsOutsideCodeBlocks } from "@platy/client-runtime/composer-model-mentions";
+import { isSlashCommand } from "@platy/shared/composerTrigger";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@aide/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@aide/shared/composerInlineTokens";
-import type { EnvironmentId, MessageId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ChatAttachment as ContractChatAttachment } from "@aide/contracts/chatAttachment";
-import type { KeybindingShortcut } from "@aide/contracts/keybindings";
-import { parseGoalCommand } from "@aide/contracts/orchestrationV2";
-import { resolveUserMessagePresentation } from "@aide/client-runtime/user-message";
+} from "@platy/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@platy/shared/composerInlineTokens";
+import type { EnvironmentId, MessageId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ChatAttachment as ContractChatAttachment } from "@platy/contracts/chatAttachment";
+import type { KeybindingShortcut } from "@platy/contracts/keybindings";
+import { parseGoalCommand } from "@platy/contracts/orchestrationV2";
+import { resolveUserMessagePresentation } from "@platy/client-runtime/user-message";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpIcon,
@@ -36,26 +36,26 @@ import {
 } from "lucide-react";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
-import { errorDisplayMessage, thrownErrorMessage } from "@aide/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@platy/client-runtime/errors";
 import { useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 
 import { useAssetUrls } from "../../assets/assetUrls";
 import { threadEnvironment } from "../../state/threads";
 import { useQuietThreadProjection } from "../../state/entities";
 import { useThreadTitle } from "../../state/threadTitles";
-import { messageSenderReference, threadReferenceRef } from "@aide/client-runtime/thread-origin";
+import { messageSenderReference, threadReferenceRef } from "@platy/client-runtime/thread-origin";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { isImageAttachment, type ChatImageAttachment, type ChatMessage } from "../../types";
 import { cn } from "~/lib/utils";
 import { markdownProseDirection } from "~/textDirection";
-import { trimMessageText } from "@aide/shared/model";
+import { trimMessageText } from "@platy/shared/model";
 import { formatShortcutKeyParts, formatShortcutLabel } from "../../keybindings";
 import { Button, InlineButton } from "../ui/button";
 import { Kbd, KbdGroup } from "../ui/kbd";
 import { toastManager } from "../ui/toast";
 
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
-import type { TimestampFormat } from "@aide/contracts/settings";
+import type { TimestampFormat } from "@platy/contracts/settings";
 import { AssistantCitationChip } from "./AssistantCitationChip";
 import { GuestMessageName } from "./guestMessageStyle";
 import { ModelMentionChip } from "./ModelMentionChip";
@@ -648,9 +648,9 @@ function QueuedMessage(props: {
 
   return (
     <>
-      {attribution === "aide" ? (
+      {attribution === "platy" ? (
         <p className="me-1 text-2xs text-muted-foreground/70">
-          <T>Sent by aide</T>
+          <T>Sent by platy</T>
         </p>
       ) : null}
       {presentation?.guestName === undefined ? null : (

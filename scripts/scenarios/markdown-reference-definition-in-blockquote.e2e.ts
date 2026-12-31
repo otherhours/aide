@@ -1,11 +1,11 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 test(
   "A Markdown link can use a reference definition in a later blockquote",
   WEB,
-  async ({ aide, app, screen }) => {
+  async ({ platy, app, screen }) => {
     const markdown = [
       "[Release notes][release]",
       "",
@@ -16,13 +16,13 @@ test(
       "> [release]: https://example.com/releases",
       "",
     ].join("\n");
-    const project = await aide.project("documentation", { "sources.md": markdown });
-    const thread = await aide.thread({
+    const project = await platy.project("documentation", { "sources.md": markdown });
+    const thread = await platy.thread({
       project,
       title: "Source notes",
       messages: ['See :codex-file-citation{path="sources.md"}'],
     });
-    await aide.open(thread);
+    await platy.open(thread);
 
     await screen.getByRole("button", /^Agent See/).tap();
     await screen.getByRole("link", /^sources\.md/).tap();

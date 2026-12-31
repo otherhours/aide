@@ -1,4 +1,4 @@
-import { IsoDateTime, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
+import { IsoDateTime, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

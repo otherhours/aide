@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./aide.ts";
+import { test, WEB } from "./platy.ts";
 
 const CHAPTERS = String.raw`{\rtf1\ansi\pard Introduction\par
 {\pagebb}Chapter opening\par
@@ -9,9 +9,9 @@ Closing note\par}`;
 test(
   "An empty RTF formatting group does not start another page",
   WEB,
-  async ({ aide, app, screen, browser }) => {
-    await aide.project("demo", { "chapters.rtf": CHAPTERS });
-    await aide.open();
+  async ({ platy, app, screen, browser }) => {
+    await platy.project("demo", { "chapters.rtf": CHAPTERS });
+    await platy.open();
     await screen.getByRole("button", "New thread in demo", { exact: true }).tap();
     await browser.keyboard.press("Control+p");
     await screen.getByPlaceholder("Search files…").fill("chapters.rtf");

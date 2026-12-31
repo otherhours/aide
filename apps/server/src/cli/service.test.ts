@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
-import * as NetService from "@aide/shared/Net";
+import * as HostProcess from "@platy/shared/HostProcess";
+import * as NetService from "@platy/shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -19,8 +19,8 @@ const status = {
   supported: true,
   installed: true,
   current: true,
-  unitPath: "/home/me/.config/systemd/user/aide.service",
-  logPath: "/home/me/.aide/userdata/logs/boot-service.log",
+  unitPath: "/home/me/.config/systemd/user/platy.service",
+  logPath: "/home/me/.platy/userdata/logs/boot-service.log",
 } as const;
 
 const newerServiceStatus = { ...status, current: false, installedVersion: "999.0.0" };
@@ -36,8 +36,8 @@ function makeTestService(serviceStatus: BootService.BootServiceStatus) {
       Effect.sync(() => {
         installOptions.push(options);
         return {
-          program: ["/test/aide/runtime/versions/1.0.0/aide", "__service-launcher"],
-          baseDir: "/test/aide",
+          program: ["/test/platy/runtime/versions/1.0.0/platy", "__service-launcher"],
+          baseDir: "/test/platy",
           unitPath: serviceStatus.unitPath,
           logPath: serviceStatus.logPath,
         };
@@ -69,8 +69,8 @@ it.layer(layerTest)("service commands", (it) => {
       {
         command,
         label: "another home's service",
-        status: { ...newerServiceStatus, otherBaseDir: "/srv/aide" },
-        error: { _tag: "BootServiceOtherBaseDirError", installedBaseDir: "/srv/aide" },
+        status: { ...newerServiceStatus, otherBaseDir: "/srv/platy" },
+        error: { _tag: "BootServiceOtherBaseDirError", installedBaseDir: "/srv/platy" },
       },
     ]),
   )(
@@ -78,7 +78,7 @@ it.layer(layerTest)("service commands", (it) => {
     ({ command, status: serviceStatus, error: expected }) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-cli-test-" });
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-cli-test-" });
         const { service, installOptions } = makeTestService(serviceStatus);
 
         const error = yield* Command.runWith(serviceCommand, { version: packageJson.version })([
@@ -98,19 +98,19 @@ it.layer(layerTest)("service commands", (it) => {
   );
 
   it.effect.each([
-    { label: "a new service", installed: false, env: "", expected: "AIDE_LAN=false\n" },
-    // Services installed before AIDE_LAN existed keep listening on the local network.
+    { label: "a new service", installed: false, env: "", expected: "PLATY_LAN=false\n" },
+    // Services installed before PLATY_LAN existed keep listening on the local network.
     { label: "an older service", installed: true, env: "", expected: "" },
     {
       label: "a set host",
       installed: false,
-      env: "AIDE_HOST=::\n",
-      expected: "AIDE_HOST=::\n",
+      env: "PLATY_HOST=::\n",
+      expected: "PLATY_HOST=::\n",
     },
   ])("install keeps $label off the local network only when it is new", (input) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-cli-test-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-cli-test-" });
       yield* fs.writeFileString(`${baseDir}/service.env`, input.env);
       const { service } = makeTestService({
         ...status,
@@ -148,11 +148,11 @@ it.layer(layerTest)("service commands", (it) => {
   ])("uninstall removes only $label", (input) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aide-service-cli-test-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "platy-service-cli-test-" });
       const { service, uninstalls } = makeTestService({
         ...status,
-        installedBaseDir: input.otherHome ? "/home/me/.aide" : baseDir,
-        ...(input.otherHome ? { otherBaseDir: "/home/me/.aide" } : {}),
+        installedBaseDir: input.otherHome ? "/home/me/.platy" : baseDir,
+        ...(input.otherHome ? { otherBaseDir: "/home/me/.platy" } : {}),
       });
 
       const output = yield* Command.runWith(serviceCommand, { version: packageJson.version })([
@@ -172,7 +172,7 @@ it.layer(layerTest)("service commands", (it) => {
         ),
       );
       expect(uninstalls).toEqual(input.removed);
-      expect(output).toContain(input.otherHome ? "--base-dir '/home/me/.aide'" : "Removed");
+      expect(output).toContain(input.otherHome ? "--base-dir '/home/me/.platy'" : "Removed");
     }),
   );
 });

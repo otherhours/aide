@@ -1,4 +1,4 @@
-import { formatConjunctionList } from "@aide/client-runtime/list-format";
+import { formatConjunctionList } from "@platy/client-runtime/list-format";
 import { mSource, msg, part, plural } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import { useLocation } from "@tanstack/react-router";
 import * as Atom from "effect/reactivity/Atom";
 

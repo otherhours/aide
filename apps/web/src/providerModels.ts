@@ -2,14 +2,14 @@ import {
   DEFAULT_MODEL,
   DEFAULT_MODEL_BY_PROVIDER,
   type ModelCapabilities,
-} from "@aide/contracts/model";
+} from "@platy/contracts/model";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   type ProviderInstanceId,
-} from "@aide/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@aide/contracts/server";
-import { createModelCapabilities, resolveSelectableModel } from "@aide/shared/model";
+} from "@platy/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@platy/contracts/server";
+import { createModelCapabilities, resolveSelectableModel } from "@platy/shared/model";
 
 const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({
   optionDescriptors: [],

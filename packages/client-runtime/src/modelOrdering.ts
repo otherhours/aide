@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import type { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

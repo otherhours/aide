@@ -3,7 +3,7 @@ import * as NodeChildProcess from "node:child_process";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@aide/shared/HostProcess";
+import * as HostProcess from "@platy/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -33,7 +33,7 @@ const environmentFor = (
     baseDir: input.baseDir,
     stateDir: path.join(input.baseDir, "userdata"),
     desktopSettingsPath: path.join(input.baseDir, "userdata", "desktop-settings.json"),
-    serverRoot: "/opt/aide/resources/app.asar",
+    serverRoot: "/opt/platy/resources/app.asar",
     appImagePath: Option.none(),
   } as unknown as DesktopEnvironment.DesktopEnvironment["Service"]);
 
@@ -54,7 +54,7 @@ const commandIn = (
   Effect.gen(function* () {
     const path = yield* Path.Path;
     const fs = yield* FileSystem.FileSystem;
-    const baseDir = input.baseDir ?? path.join(input.home, ".aide");
+    const baseDir = input.baseDir ?? path.join(input.home, ".platy");
     yield* fs.makeDirectory(path.join(baseDir, "userdata"), { recursive: true });
     const make = DesktopCliCommand.make.pipe(
       Effect.provideService(
@@ -98,11 +98,11 @@ const fakePowerShell = (initial: string, inherited: Record<string, string> = {})
       const env = { ...(options.extendEnv ? inherited : {}), ...options.env };
       let exitCode = 0;
       let stdout = "";
-      if (env.AIDE_SET === "1" && registry.failWrites) {
+      if (env.PLATY_SET === "1" && registry.failWrites) {
         exitCode = 1;
         registry.failReads = true;
-      } else if (env.AIDE_SET === "1") {
-        registry.path = env.AIDE_PATH ?? "";
+      } else if (env.PLATY_SET === "1") {
+        registry.path = env.PLATY_PATH ?? "";
         registry.writes += 1;
         if (registry.failAfterWrite) exitCode = 1;
       } else if (registry.failReads) {
@@ -142,7 +142,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const command = yield* commandIn({ home, env });
-      const link = path.join(home, ".local", "bin", "aide");
+      const link = path.join(home, ".local", "bin", "platy");
 
       expect(yield* command.state).toEqual({
         supported: true,
@@ -154,9 +154,9 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       expect((yield* command.state).installedPath).toBe(link);
       const installed = yield* command.install;
       expect(installed.installedPath).toBe(link);
-      expect(installed.launcherPath).toBe(path.join(home, ".aide", "bin", "aide"));
+      expect(installed.launcherPath).toBe(path.join(home, ".platy", "bin", "platy"));
       expect(installed.pathSetup).toEqual({ file: "~/.zshrc", added: false });
-      expect(yield* fs.readLink(link)).toBe(path.join(home, ".aide", "bin", "aide"));
+      expect(yield* fs.readLink(link)).toBe(path.join(home, ".platy", "bin", "platy"));
       expect((yield* command.install).installedPath).toBe(link);
 
       // Add to PATH appends one line, once, and keeps a final line with no newline intact.
@@ -170,12 +170,12 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       yield* Effect.all([command.addToPath, command.addToPath], { concurrency: "unbounded" });
       expect((yield* command.addToPath).pathSetup).toEqual({ file: "~/.zshrc", added: true });
       expect(yield* fs.readFileString(zshrc)).toBe(
-        '# mine\n# Added by aide\nexport PATH="$PATH:$HOME/.local/bin"\n',
+        '# mine\n# Added by platy\nexport PATH="$PATH:$HOME/.local/bin"\n',
       );
 
       expect((yield* command.uninstall).installedPath).toBeNull();
       expect(yield* fs.exists(link)).toBe(false);
-      expect(yield* fs.exists(path.join(home, ".aide", "bin", "aide"))).toBe(true);
+      expect(yield* fs.exists(path.join(home, ".platy", "bin", "platy"))).toBe(true);
       // Removed stays removed: first launch never installs again.
       yield* command.installOnFirstLaunch;
       expect(yield* fs.exists(link)).toBe(false);
@@ -186,63 +186,63 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       yield* later.install;
       yield* later.uninstall;
       yield* later.installOnFirstLaunch;
-      expect(yield* fs.exists(path.join(laterHome, ".local", "bin", "aide"))).toBe(false);
+      expect(yield* fs.exists(path.join(laterHome, ".local", "bin", "platy"))).toBe(false);
 
-      // An app that ran before left its settings or launcher. Its user may have removed aide or
+      // An app that ran before left its settings or launcher. Its user may have removed platy or
       // chosen another, so first launch leaves it to Settings, where Install still works.
-      for (const left of ["userdata/desktop-settings.json", "bin/aide"]) {
+      for (const left of ["userdata/desktop-settings.json", "bin/platy"]) {
         const upgradedHome = yield* fs.makeTempDirectoryScoped();
-        const leftFile = path.join(upgradedHome, ".aide", left);
+        const leftFile = path.join(upgradedHome, ".platy", left);
         yield* fs.makeDirectory(path.dirname(leftFile), { recursive: true });
         yield* fs.writeFileString(leftFile, `#!/bin/sh\n# ${DesktopCliShim.MARKER}\n`);
         const upgraded = yield* commandIn({ home: upgradedHome, env });
         yield* upgraded.installOnFirstLaunch;
-        const upgradedLink = path.join(upgradedHome, ".local", "bin", "aide");
+        const upgradedLink = path.join(upgradedHome, ".local", "bin", "platy");
         expect(yield* fs.exists(upgradedLink)).toBe(false);
         expect((yield* upgraded.install).installedPath).toBe(upgradedLink);
       }
     }),
   );
 
-  it.effect("never replaces or removes a aide it did not create", () =>
+  it.effect("never replaces or removes a platy it did not create", () =>
     Effect.gen(function* () {
       const env: NodeJS.ProcessEnv = { PATH: "", SHELL: "/bin/zsh" };
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const command = yield* commandIn({ home, env });
-      const theirs = path.join(home, ".local", "bin", "aide");
+      const theirs = path.join(home, ".local", "bin", "platy");
       yield* fs.makeDirectory(path.dirname(theirs), { recursive: true });
-      yield* fs.writeFileString(theirs, "npm's aide\n");
+      yield* fs.writeFileString(theirs, "npm's platy\n");
       yield* fs.makeDirectory(path.join(home, "bin"), { recursive: true });
-      yield* fs.symlink(path.join(home, "gone"), path.join(home, "bin", "aide"));
+      yield* fs.symlink(path.join(home, "gone"), path.join(home, "bin", "platy"));
 
       const error = yield* Effect.flip(command.install);
-      expect(error.message).toContain("Another aide command is already in");
+      expect(error.message).toContain("Another platy command is already in");
       yield* command.uninstall;
-      expect(yield* fs.readFileString(theirs)).toBe("npm's aide\n");
-      expect(yield* fs.readLink(path.join(home, "bin", "aide"))).toBe(path.join(home, "gone"));
+      expect(yield* fs.readFileString(theirs)).toBe("npm's platy\n");
+      expect(yield* fs.readLink(path.join(home, "bin", "platy"))).toBe(path.join(home, "gone"));
 
-      // A fresh install beside someone else's aide (even off PATH or a dangling link) adds no second
-      // aide in ~/bin.
+      // A fresh install beside someone else's platy (even off PATH or a dangling link) adds no second
+      // platy in ~/bin.
       for (const dangling of [false, true]) {
         const besideHome = yield* fs.makeTempDirectoryScoped();
-        const other = path.join(besideHome, ".local", "bin", "aide");
+        const other = path.join(besideHome, ".local", "bin", "platy");
         yield* fs.makeDirectory(path.dirname(other), { recursive: true });
         yield* dangling
           ? fs.symlink(path.join(besideHome, "gone"), other)
-          : fs.writeFileString(other, "npm's aide\n");
+          : fs.writeFileString(other, "npm's platy\n");
         yield* (yield* commandIn({ home: besideHome })).installOnFirstLaunch;
-        expect(yield* fs.exists(path.join(besideHome, "bin", "aide"))).toBe(false);
+        expect(yield* fs.exists(path.join(besideHome, "bin", "platy"))).toBe(false);
       }
 
-      const launcher = path.join(home, ".aide", "bin", "aide");
-      yield* fs.writeFileString(launcher, "npm's aide\n");
+      const launcher = path.join(home, ".platy", "bin", "platy");
+      yield* fs.writeFileString(launcher, "npm's platy\n");
       env.PATH = path.dirname(launcher);
       expect(yield* command.state).toMatchObject({ onPath: false, shadowedBy: launcher });
       expect((yield* Effect.flip(command.install)).message).toContain("Could not set up");
       yield* command.uninstall;
-      expect(yield* fs.readFileString(launcher)).toBe("npm's aide\n");
+      expect(yield* fs.readFileString(launcher)).toBe("npm's platy\n");
     }),
   );
 
@@ -262,8 +262,8 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
 
       registry.failReads = false;
       const launcherDir = DesktopCliShim.launcherPath(
-        environmentFor(path, { home, baseDir: `${home}/.aide`, platform: "win32" }),
-      ).replace(/[\\/]aide\.cmd$/, "");
+        environmentFor(path, { home, baseDir: `${home}/.platy`, platform: "win32" }),
+      ).replace(/[\\/]platy\.cmd$/, "");
       yield* command.install;
       expect(registry.path).toBe(`${userPath};${launcherDir}`);
       yield* command.uninstall;
@@ -272,14 +272,14 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       // A `;` in the folder would split it into two PATH entries, so nothing is written.
       const split = fakePowerShell(userPath);
       const semicolon = yield* commandIn(
-        { home, baseDir: path.join(home, "aide;Home"), platform: "win32" },
+        { home, baseDir: path.join(home, "platy;Home"), platform: "win32" },
         split.spawner,
       );
       expect((yield* Effect.flip(semicolon.install)).message).toContain('has a ";"');
       expect(split.registry).toMatchObject({ path: userPath, writes: 0 });
 
-      // An inherited AIDE_SET=1 never turns a read into a write of the whole PATH.
-      const inherited = fakePowerShell(userPath, { AIDE_SET: "1", AIDE_PATH: "C:\\other" });
+      // An inherited PLATY_SET=1 never turns a read into a write of the whole PATH.
+      const inherited = fakePowerShell(userPath, { PLATY_SET: "1", PLATY_PATH: "C:\\other" });
       const reader = yield* commandIn({ home, platform: "win32" }, inherited.spawner);
       yield* reader.install;
       expect(inherited.registry).toMatchObject({ path: `${userPath};${launcherDir}`, writes: 1 });
@@ -292,8 +292,8 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const launcherDir = DesktopCliShim.launcherPath(
-        environmentFor(path, { home, baseDir: `${home}/.aide`, platform: "win32" }),
-      ).replace(/[\\/]aide\.cmd$/, "");
+        environmentFor(path, { home, baseDir: `${home}/.platy`, platform: "win32" }),
+      ).replace(/[\\/]platy\.cmd$/, "");
       const native = { path: "C:\\Tools", fail: false };
       const store: DesktopCliCommand.WindowsUserPathStoreService = {
         read: async () => {
@@ -325,7 +325,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
     Effect.gen(function* () {
       if ((yield* HostProcess.Platform) !== "win32") return;
       // A throwaway HKCU subkey, never the real HKCU\Environment.
-      const subKey = `Software\\AideCodeCliPathTest_${yield* Random.nextIntBetween(0, 0xffffff)}`;
+      const subKey = `Software\\PlatyCodeCliPathTest_${yield* Random.nextIntBetween(0, 0xffffff)}`;
       const koffi = yield* Effect.promise(() => import("koffi"));
       const deleteKey = koffi
         .load("advapi32.dll")
@@ -338,7 +338,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
     }),
   );
   it.effect.skipIf(!hasPosixShell)(
-    "in WSL-only mode installs aide in the distro, where it follows the backend's runtime",
+    "in WSL-only mode installs platy in the distro, where it follows the backend's runtime",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -363,8 +363,8 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
           );
         });
         const command = yield* commandIn({ home, platform: "win32", wslOnly: "Ubuntu" }, spawner);
-        const installed = `${linuxHome}/.local/bin/aide`;
-        const runAide = () =>
+        const installed = `${linuxHome}/.local/bin/platy`;
+        const runPlaty = () =>
           NodeChildProcess.spawnSync(installed, ["--version"], {
             env: distroEnv,
             encoding: "utf8",
@@ -379,22 +379,22 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         });
         expect(yield* command.install).toMatchObject({ installedPath: installed, onPath: true });
         expect(wslArgs[0]).toEqual(["-d", "Ubuntu", "--exec", "sh", "-s"]);
-        expect(runAide()).toMatchObject({ status: 127 });
+        expect(runPlaty()).toMatchObject({ status: 127 });
 
-        // A link to the launcher earlier on PATH is the launcher, not another aide.
+        // A link to the launcher earlier on PATH is the launcher, not another platy.
         yield* fs.makeDirectory(aliasDir);
-        yield* fs.symlink(installed, `${aliasDir}/aide`);
+        yield* fs.symlink(installed, `${aliasDir}/platy`);
         expect(yield* command.state).toMatchObject({ installedPath: installed, onPath: true });
         expect(yield* command.install).toMatchObject({ installedPath: installed, onPath: true });
         yield* fs.remove(aliasDir, { recursive: true });
 
         // Each app version stages a new runtime and prunes old ones; the backend moves `current`.
-        const runtimes = path.join(linuxHome, ".aide", "wsl-runtime");
+        const runtimes = path.join(linuxHome, ".platy", "wsl-runtime");
         for (const id of ["sha256-old", "sha256-new"]) {
           yield* fs.makeDirectory(path.join(runtimes, id), { recursive: true });
           yield* fs.writeFileString(
-            path.join(runtimes, id, "aide"),
-            `#!/bin/sh\necho "$0 $* via $AIDE_CLI_PATH"\n`,
+            path.join(runtimes, id, "platy"),
+            `#!/bin/sh\necho "$0 $* via $PLATY_CLI_PATH"\n`,
             { mode: 0o755 },
           );
           yield* fs.remove(path.join(runtimes, "current")).pipe(Effect.ignore);
@@ -402,18 +402,18 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         }
         yield* fs.remove(path.join(runtimes, "sha256-old"), { recursive: true });
         // Pruning spares a runtime only while a process names its real folder.
-        expect(runAide().stdout).toBe(
-          `${path.join(yield* fs.realPath(runtimes), "sha256-new", "aide")} --version via ${installed}\n`,
+        expect(runPlaty().stdout).toBe(
+          `${path.join(yield* fs.realPath(runtimes), "sha256-new", "platy")} --version via ${installed}\n`,
         );
 
-        const theirs = path.join(linuxHome, "bin", "aide");
+        const theirs = path.join(linuxHome, "bin", "platy");
         yield* fs.makeDirectory(path.dirname(theirs), { recursive: true });
-        yield* fs.writeFileString(theirs, "npm's aide\n");
+        yield* fs.writeFileString(theirs, "npm's platy\n");
         expect(yield* command.uninstall).toMatchObject({ installedPath: null, onPath: false });
         expect(yield* fs.exists(installed)).toBe(false);
-        expect(yield* fs.readFileString(theirs)).toBe("npm's aide\n");
+        expect(yield* fs.readFileString(theirs)).toBe("npm's platy\n");
         // The launcher the Windows command uses is never written in WSL-only mode.
-        expect(yield* fs.exists(path.join(home, ".aide", "bin", "aide.cmd"))).toBe(false);
+        expect(yield* fs.exists(path.join(home, ".platy", "bin", "platy.cmd"))).toBe(false);
       }),
   );
   it.effect.skipIf(!hasPosixShell)(
@@ -423,7 +423,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fs.makeTempDirectoryScoped();
-        const launcher = path.join(home, ".aide", "bin", "aide.cmd");
+        const launcher = path.join(home, ".platy", "bin", "platy.cmd");
         yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
         yield* fs.writeFileString(launcher, "");
         // A distro that fails to start prints nothing.

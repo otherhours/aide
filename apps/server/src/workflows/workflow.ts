@@ -44,7 +44,7 @@ import {
 } from "./WorkflowForge.ts";
 import { subjectSet } from "./runReferences.ts";
 import * as WorkflowStore from "./WorkflowStore.ts";
-import { withoutRoutineSpans } from "@aide/shared/observability";
+import { withoutRoutineSpans } from "@platy/shared/observability";
 
 /** A step that could not be completed. Its run is paused until someone resumes it. */
 export class StepFailed extends Schema.TaggedError<StepFailed>()("StepFailed", {
@@ -88,7 +88,7 @@ export class RunContext extends Context.Service<
     /** Hands out the places a pause gave back. */
     readonly placesFreed: Effect.Effect<void>;
   }
->()("aide/workflows/workflow/RunContext") {}
+>()("platy/workflows/workflow/RunContext") {}
 
 /** What a workflow body may require: the run it is in, the engine, and somewhere to run agents. */
 export type InRun =
@@ -700,7 +700,7 @@ export const wait = <A, I>(
 
 /** The pools the code running here holds a place in, and what took each. */
 const PoolsHeld = Context.Reference<ReadonlyMap<string, "within" | "concurrency">>(
-  "aide/workflows/workflow/PoolsHeld",
+  "platy/workflows/workflow/PoolsHeld",
   { defaultValue: () => new Map() },
 );
 
@@ -817,7 +817,7 @@ export const title = (
 };
 
 /**
- * Tag the run, for finding it among the others: `aide workflow list --tag` and `runs({ tag })`.
+ * Tag the run, for finding it among the others: `platy workflow list --tag` and `runs({ tag })`.
  * Calling it again replaces the tags.
  */
 export const tags = (
@@ -848,7 +848,7 @@ export const tags = (
 /**
  * Say what the run is about: an issue or pull request a trigger or listing gave, `{ threadId }`,
  * or a web address. Lists show it and link to it, and `runs({ subject })` and
- * `aide workflow list --subject` find the run by it. Calling it again replaces the subject.
+ * `platy workflow list --subject` find the run by it. Calling it again replaces the subject.
  */
 export const subject = (
   value: SubjectInput,

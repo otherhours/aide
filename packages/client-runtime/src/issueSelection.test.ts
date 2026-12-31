@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { IssueTrackerKind } from "@aide/contracts/issue";
+import { IssueTrackerKind } from "@platy/contracts/issue";
 
 import {
   issueAssigneeSearchView,

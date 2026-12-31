@@ -1,15 +1,15 @@
 import { errorDisplayMessage } from "./errors/translatable.ts";
-import type { AuthMcpClientAccess } from "@aide/contracts/auth";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@aide/contracts/environment";
-import type { OrchestrationV2TurnItem } from "@aide/contracts/orchestrationV2";
+import type { AuthMcpClientAccess } from "@platy/contracts/auth";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@platy/contracts/environment";
+import type { OrchestrationV2TurnItem } from "@platy/contracts/orchestrationV2";
 import type {
   PeerLinkRequestAnswerInput,
   PeerLinkName,
   PeerLinkSummary,
-} from "@aide/contracts/peerLink";
-import { resolveEnvironmentMachineKind, type ServerConfig } from "@aide/contracts/server";
-import { isLocalLoopbackHost } from "@aide/shared/hostClassification";
+} from "@platy/contracts/peerLink";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@platy/contracts/server";
+import { isLocalLoopbackHost } from "@platy/shared/hostClassification";
 import * as Option from "effect/Option";
 
 import {
@@ -124,7 +124,7 @@ const isLoopbackUrl = (url: string) => {
 };
 
 /**
- * The catalog's machines other than the thread's own, in catalog order, then those only aide
+ * The catalog's machines other than the thread's own, in catalog order, then those only platy
  * Connect knows. `links` are the thread environment's; an expired one no longer counts as
  * linked. `connect` is what relay discovery found, and a server reaches a machine there as a
  * browser does, so its Connect address is usable.
@@ -425,8 +425,8 @@ export function linkPairingNotice(
       };
     case "offline":
       return {
-        title: resolve(msg`${{ target }} is not online in aide.`),
-        detail: resolve(msg("Start aide there, then reconnect to link without a pairing code.")),
+        title: resolve(msg`${{ target }} is not online in platy.`),
+        detail: resolve(msg("Start platy there, then reconnect to link without a pairing code.")),
         reconnect: true,
       };
   }

@@ -1,7 +1,7 @@
 import {
   PreviewCaptureFailure,
   type PreviewCaptureFailureEncoded,
-} from "@aide/contracts/previewCapture";
+} from "@platy/contracts/previewCapture";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

@@ -1,8 +1,8 @@
 import { expect, it } from "@effect/vitest";
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ProjectWriteFileInput } from "@aide/contracts/project";
-import type { ReviewDiffPreviewInput } from "@aide/contracts/review";
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ProjectWriteFileInput } from "@platy/contracts/project";
+import type { ReviewDiffPreviewInput } from "@platy/contracts/review";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

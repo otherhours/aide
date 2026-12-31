@@ -13,14 +13,14 @@ import {
   SecretRef,
   ThreadId,
   TurnItemId,
-} from "@aide/contracts/baseSchemas";
-import { ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+} from "@platy/contracts/baseSchemas";
+import { ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 import {
   reportedScheduledRunStatus,
   ScheduledTaskError,
   type ScheduledTaskUpsertInput,
-} from "@aide/contracts/scheduledTask";
+} from "@platy/contracts/scheduledTask";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -1204,7 +1204,7 @@ it.effect("a one-time run whose worktree fetch cannot reach the remote is tried 
     const sql = yield* SqlClient.SqlClient;
     const fs = yield* FileSystem.FileSystem;
     const git = yield* GitVcsDriver.GitVcsDriver;
-    const repo = yield* fs.realPath(yield* fs.makeTempDirectoryScoped({ prefix: "aide-sched-" }));
+    const repo = yield* fs.realPath(yield* fs.makeTempDirectoryScoped({ prefix: "platy-sched-" }));
     for (const args of [
       ["init", "-b", "main"],
       ["config", "user.email", "schedule@example.test"],
@@ -1251,7 +1251,7 @@ it.effect("a one-time run whose worktree fetch cannot reach the remote is tried 
     Effect.scoped,
     Effect.provide(
       GitVcsDriver.layer.pipe(
-        Layer.provideMerge(ServerConfig.layerTest("/repo", { prefix: "aide-sched-git-" })),
+        Layer.provideMerge(ServerConfig.layerTest("/repo", { prefix: "platy-sched-git-" })),
         Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         Layer.merge(SqlitePersistence.layerMemory),
       ),

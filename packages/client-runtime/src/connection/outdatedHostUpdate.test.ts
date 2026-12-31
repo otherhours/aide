@@ -1,9 +1,9 @@
-import { EnvironmentId } from "@aide/contracts/baseSchemas";
+import { EnvironmentId } from "@platy/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   ExecutionEnvironmentDescriptor,
-} from "@aide/contracts/environment";
-import { WS_METHODS } from "@aide/contracts/rpc";
+} from "@platy/contracts/environment";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

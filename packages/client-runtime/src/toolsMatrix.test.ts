@@ -1,6 +1,6 @@
-import type { AgentMcpServer, McpServerConfig } from "@aide/contracts/agentTools";
-import { EnvironmentId, ProjectId } from "@aide/contracts/baseSchemas";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aide/contracts/settings";
+import type { AgentMcpServer, McpServerConfig } from "@platy/contracts/agentTools";
+import { EnvironmentId, ProjectId } from "@platy/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@platy/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { mSource } from "gt-i18n";

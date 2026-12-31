@@ -1,12 +1,12 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
 import { useAtomValue } from "@effect/atom-react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@aide/client-runtime/state/runtime";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import { databaseReclaimMinutes, type DatabaseStorageStatus } from "@aide/contracts/settings";
+} from "@platy/client-runtime/state/runtime";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import { databaseReclaimMinutes, type DatabaseStorageStatus } from "@platy/contracts/settings";
 import { useMessages, msg, T, useGT, Var } from "gt-react";
 import { useState } from "react";
 
@@ -117,7 +117,7 @@ function ReclaimRow({
       toastManager.add({
         type: "success",
         title: gt`Reclaiming ${{ amount }} on ${{ environment: label }}`,
-        description: gt`aide there restarts and is back in about ${{ minutes }} min.`,
+        description: gt`platy there restarts and is back in about ${{ minutes }} min.`,
       });
       return;
     }
@@ -140,8 +140,8 @@ function ReclaimRow({
         status.reclaimFailure !== undefined
           ? gt`The last attempt failed: ${{ reason: status.reclaimFailure }}`
           : status.incrementalVacuumEnabled
-            ? gt`Shrinks on its own over time. Reclaiming it now restarts aide there. It will be offline for about ${{ minutes }} min.`
-            : gt`Restarts aide there. It will be offline for about ${{ minutes }} min.`
+            ? gt`Shrinks on its own over time. Reclaiming it now restarts platy there. It will be offline for about ${{ minutes }} min.`
+            : gt`Restarts platy there. It will be offline for about ${{ minutes }} min.`
       }
       control={
         <>
@@ -163,7 +163,7 @@ function ReclaimRow({
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   <T>
-                    aide on <Var>{label}</Var> stops, rebuilds its database, and starts again. It
+                    platy on <Var>{label}</Var> stops, rebuilds its database, and starts again. It
                     will be offline for about <Var>{minutes}</Var> min. Running agents stop when it
                     restarts.
                   </T>

@@ -1,5 +1,5 @@
 {
-  "name": "@aide/secret-provider-onepassword",
+  "name": "@platy/secret-provider-onepassword",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,10 +7,10 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/secret-provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/secret-provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

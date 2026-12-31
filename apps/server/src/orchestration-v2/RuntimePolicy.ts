@@ -1,9 +1,9 @@
-import { ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { managedRuntimeModeCeilingMessage } from "@aide/contracts/managedPolicy";
-import { ModelSelection } from "@aide/contracts/modelSelection";
-import { OrchestrationV2AppThread } from "@aide/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
-import { isRuntimeModeAbove, RuntimeMode } from "@aide/contracts/providerPolicy";
+import { ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import { managedRuntimeModeCeilingMessage } from "@platy/contracts/managedPolicy";
+import { ModelSelection } from "@platy/contracts/modelSelection";
+import { OrchestrationV2AppThread } from "@platy/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
+import { isRuntimeModeAbove, RuntimeMode } from "@platy/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -11,7 +11,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 import * as ServerSettings from "../serverSettings.ts";
 import * as AgentSourceControlEnvironment from "../sourceControl/AgentSourceControlEnvironment.ts";
 import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
@@ -74,7 +74,7 @@ export interface RuntimePolicyV2Shape {
 }
 
 export class RuntimePolicyV2 extends Context.Service<RuntimePolicyV2, RuntimePolicyV2Shape>()(
-  "aide/orchestration-v2/RuntimePolicy/RuntimePolicyV2",
+  "platy/orchestration-v2/RuntimePolicy/RuntimePolicyV2",
 ) {}
 
 export function providerRuntimeMode(

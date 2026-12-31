@@ -1,4 +1,4 @@
-import { normalizeSearchText } from "@aide/shared/searchRanking";
+import { normalizeSearchText } from "@platy/shared/searchRanking";
 import { msg } from "gt-i18n";
 
 const HIDDEN_SETTINGS_PHRASE = "i love slop";

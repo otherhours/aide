@@ -1,4 +1,4 @@
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 
 export type AppNotes = NonNullable<ProviderAdapter.ProviderAdapterTurnInput["appContext"]>;
 

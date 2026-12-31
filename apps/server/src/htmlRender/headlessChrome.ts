@@ -1,7 +1,7 @@
-import { graphemePrefix } from "@aide/shared/graphemes";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { HTML_RENDER_COLUMN_WIDTH } from "@aide/shared/htmlRender";
-import type { ThemeAppearance } from "@aide/shared/themePalettes";
+import { graphemePrefix } from "@platy/shared/graphemes";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { HTML_RENDER_COLUMN_WIDTH } from "@platy/shared/htmlRender";
+import type { ThemeAppearance } from "@platy/shared/themePalettes";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -72,7 +72,7 @@ const MAX_CAPTURE_HEIGHT = 4_000;
 const CAPTURE_TIMEOUT = "20 seconds";
 // Chrome blocks file access; images arrive inlined. Browser-only .localhost permits secure contexts and HTTP resources.
 // publicProxy blocks local networks; pinning the main frame and forbidding popups keeps captures on the page.
-const PAGE_ORIGIN = "http://aide-page.localhost";
+const PAGE_ORIGIN = "http://platy-page.localhost";
 const PAGE_URL = `${PAGE_ORIGIN}/page.html`;
 const PAGE_NAME = "page.html";
 const MEASURE_CONCURRENCY = 3;
@@ -376,7 +376,7 @@ const launchBrowser = Effect.fnUntraced(function* (input: {
       if (url === PAGE_URL && body !== undefined) {
         return yield* fulfillPage(sessionId, paused.requestId, body);
       }
-      // Subframes may show other sites covered by Local Network Access; the main frame stays on aide's page.
+      // Subframes may show other sites covered by Local Network Access; the main frame stays on platy's page.
       const otherSiteFrame =
         paused.resourceType === "Document" &&
         paused.frameId !== page.mainFrameId &&
@@ -538,7 +538,7 @@ const launchBrowser = Effect.fnUntraced(function* (input: {
       Ignored,
       sessionId,
     );
-    // Intercept aide's page and all document navigations to keep the main frame on it.
+    // Intercept platy's page and all document navigations to keep the main frame on it.
     yield* send(
       "Fetch.enable",
       {
@@ -657,7 +657,7 @@ const launchBrowser = Effect.fnUntraced(function* (input: {
 const scratchDirectory = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* Effect.acquireRelease(
-    fileSystem.makeTempDirectory({ prefix: "aide-html-preview-" }),
+    fileSystem.makeTempDirectory({ prefix: "platy-html-preview-" }),
     (directory) => fileSystem.remove(directory, { recursive: true }).pipe(Effect.ignore),
   ).pipe(
     Effect.mapError(

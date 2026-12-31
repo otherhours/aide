@@ -41,7 +41,7 @@ let version: string;
 const send = (socket: NodeNet.Socket, value: unknown) => socket.write(`${JSON.stringify(value)}\n`);
 
 beforeEach(async () => {
-  directory = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "aide-niri-test-"));
+  directory = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "platy-niri-test-"));
   socketPath = NodePath.join(directory, "ipc");
   sockets = new Set();
   events = [];
@@ -107,11 +107,11 @@ afterEach(async () => {
 });
 
 it("selects the native adapter without needing a portal or GNOME extension", async () => {
-  expect(await getLinuxCaptureSupport("io.github.otherhours.aide")).toEqual({
+  expect(await getLinuxCaptureSupport("io.github.otherhours.platy")).toEqual({
     linuxBackend: "niri",
     linuxFeedbackAvailable: false,
   });
-  const snapshot = await captureLinuxWindow("io.github.otherhours.aide");
+  const snapshot = await captureLinuxWindow("io.github.otherhours.platy");
   expect(snapshot?.png).toEqual(png);
   expect(snapshot?.window).toMatchObject({
     processId: 123,
@@ -127,14 +127,14 @@ it("selects the native adapter without needing a portal or GNOME extension", asy
   expect(await NodeFSP.stat(NodePath.dirname(capturePath!)).catch(() => undefined)).toBeUndefined();
 });
 
-it("does not activate aide until requested, then matches PID and title", async () => {
+it("does not activate platy until requested, then matches PID and title", async () => {
   const snapshot = await captureNiriWindow(socketPath);
   expect(calls.some((call) => typeof call !== "string" && call.Action.FocusWindow)).toBe(false);
   windows = [
-    { ...window, id: 1, pid: 999, title: "aide" },
-    { ...window, id: 2, pid: process.pid, title: "Other aide" },
-    { ...window, id: 3, pid: process.pid, title: "aide" },
+    { ...window, id: 1, pid: 999, title: "platy" },
+    { ...window, id: 2, pid: process.pid, title: "Other platy" },
+    { ...window, id: 3, pid: process.pid, title: "platy" },
   ];
-  await snapshot.feedback!.activate("aide");
+  await snapshot.feedback!.activate("platy");
   expect(calls).toContainEqual({ Action: { FocusWindow: { id: 3 } } });
 });

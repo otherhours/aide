@@ -1,18 +1,18 @@
 import * as NodeWorkerThreads from "node:worker_threads";
 
-import { ThreadId } from "@aide/contracts/baseSchemas";
+import { ThreadId } from "@platy/contracts/baseSchemas";
 import {
   CONFIGURED_LOCAL_SERVER_URLS_MAX_ITEMS,
   PREVIEW_URL_MAX_LENGTH,
   PreviewStopLocalServerError,
   type DiscoveredLocalServer,
   type PreviewStopLocalServerInput,
-} from "@aide/contracts/preview";
-import { LISTENER_OWNER_ENV, listenerOwner } from "@aide/provider-core/server/listenerOwner";
-import { signalProcessGroup } from "@aide/provider-core/server/processGroup";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { windowsSystem32Path } from "@aide/shared/windowsSystem";
-import { isLoopbackHost, LSOF_LOCAL_HOST_TOKENS } from "@aide/shared/preview";
+} from "@platy/contracts/preview";
+import { LISTENER_OWNER_ENV, listenerOwner } from "@platy/provider-core/server/listenerOwner";
+import { signalProcessGroup } from "@platy/provider-core/server/processGroup";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { windowsSystem32Path } from "@platy/shared/windowsSystem";
+import { isLoopbackHost, LSOF_LOCAL_HOST_TOKENS } from "@platy/shared/preview";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -45,7 +45,7 @@ import { withoutParentSpan } from "../serverActivation.ts";
 
 export const ProcessGroupSignaler = Context.Reference<
   (pgid: number, signal: "SIGTERM" | "SIGKILL") => void
->("aide/preview/PortScanner/ProcessGroupSignaler", {
+>("platy/preview/PortScanner/ProcessGroupSignaler", {
   defaultValue: () => signalProcessGroup,
 });
 
@@ -97,13 +97,13 @@ export class PortDiscovery extends Context.Service<
       scope?: ListenerScope,
     ) => Effect.Effect<boolean>;
   }
->()("aide/preview/PortScanner/PortDiscovery") {}
+>()("platy/preview/PortScanner/PortDiscovery") {}
 
 /**
  * Agents launch with this set to their thread, and every job they start inherits it, so a
  * server stays attributed after its launching shell exits or the agent settles.
  */
-export const AGENT_THREAD_ENV = "AIDE_THREAD_ID";
+export const AGENT_THREAD_ENV = "PLATY_THREAD_ID";
 
 // Session ownership narrows idle cleanup only. Preview and stop still use the app thread.
 interface ListenerScope {
@@ -126,7 +126,7 @@ const ownsListener = (scope: ListenerScope, marker: string | null | undefined) =
  * Whatever the server launches inherits it, in its group or not, so only a group leader the CLI
  * started is the server itself. Windows has no groups: there it is what an unmarked CLI started.
  */
-export const AGENT_MCP_SERVER_ENV = "AIDE_MCP_SERVER";
+export const AGENT_MCP_SERVER_ENV = "PLATY_MCP_SERVER";
 
 export interface AgentCommandStopWatcher {
   /** The variable the CLI sets on each command it starts, naming that command. */
@@ -137,7 +137,7 @@ export interface AgentCommandStopWatcher {
 }
 
 /** `0` turns off listener discovery; configured preview URLs are still probed. */
-const PORT_DISCOVERY_ENV = "AIDE_PORT_DISCOVERY";
+const PORT_DISCOVERY_ENV = "PLATY_PORT_DISCOVERY";
 
 const POLL_INTERVAL = Duration.seconds(3);
 const LSOF_TIMEOUT_MS = 5_000;
@@ -486,7 +486,7 @@ const hasEnvironMcpServer = (raw: string): boolean =>
 /**
  * A listener with an agent thread in its environment. The CLI itself, a child of this server or
  * its launcher, has that too, and so has what it leaves in its group: agents give each command a
- * group of its own. An MCP server aide starts is marked, and what it leaves in its group is its work.
+ * group of its own. An MCP server platy starts is marked, and what it leaves in its group is its work.
  */
 interface AgentListener {
   readonly owner?: string | undefined;

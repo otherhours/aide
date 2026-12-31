@@ -5,7 +5,7 @@ import {
   isWindowsDrivePath,
   normalizeProjectPathForComparison,
   normalizeProjectPathForDispatch,
-} from "@aide/shared/path";
+} from "@platy/shared/path";
 
 export { normalizeProjectPathForComparison };
 

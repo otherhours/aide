@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { DeviceHostId, DeviceServiceState } from "@aide/contracts/device";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { DeviceHostId, DeviceServiceState } from "@platy/contracts/device";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 import { Button } from "~/components/ui/button";

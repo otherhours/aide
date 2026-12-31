@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { SourceControlSignInPrompt } from "@aide/contracts/sourceControl";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { SourceControlSignInPrompt } from "@platy/contracts/sourceControl";
 import {
   readHostCredentialSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@aide/client-runtime/source-control-clients";
+} from "@platy/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { type M, msg, T, useGT, Var, useMessages } from "gt-react";
 import { CheckIcon, ExternalLinkIcon, CopyIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
-import { AideAppIcon } from "~/components/AideAppIcon";
+import { PlatyAppIcon } from "~/components/PlatyAppIcon";
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { useClientSettings, useEnvironmentSettings } from "../../hooks/useSettings";
 import { cn } from "../../lib/utils";
@@ -47,7 +47,7 @@ function ExternalLink(props: { readonly href: string; readonly children: ReactNo
 function AppMark(props: { readonly signedIn: boolean }) {
   return (
     <div className="relative size-10 shrink-0">
-      <AideAppIcon className="size-full" />
+      <PlatyAppIcon className="size-full" />
       {props.signedIn ? (
         <span className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-success text-white ring-2 ring-card">
           <CheckIcon aria-hidden className="size-2.5" strokeWidth={3} />

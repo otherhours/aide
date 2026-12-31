@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "organization": "Example Corp",
-  "supportUrl": "https://it.example/aide",
+  "supportUrl": "https://it.example/platy",
   "settings": {
     "addProjectBaseDirectory": { "value": "", "locked": true },
     "agentFeedback": { "value": { "mode": "off" }, "locked": true },
@@ -182,7 +182,7 @@
     },
     "updates": {
       "mode": "auto",
-      "feedUrl": "https://updates.example/aide",
+      "feedUrl": "https://updates.example/platy",
       "allowNightly": false
     }
   }

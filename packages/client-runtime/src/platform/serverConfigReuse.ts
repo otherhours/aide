@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@aide/contracts/baseSchemas";
-import type { ServerConfig } from "@aide/contracts/server";
+import type { EnvironmentId } from "@platy/contracts/baseSchemas";
+import type { ServerConfig } from "@platy/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

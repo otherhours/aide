@@ -26,20 +26,20 @@ import {
   SERVER_EXIT_CODE_STATE_DIR_OWNED,
   DesktopBackendBootstrap,
   type DesktopBackendBootstrap as DesktopBackendBootstrapValue,
-} from "@aide/contracts/desktopBootstrap";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aide/contracts/ipc";
+} from "@platy/contracts/desktopBootstrap";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@platy/contracts/ipc";
 import {
   DesktopTelemetryControlMessage,
   type DesktopTelemetryControlMessage as DesktopTelemetryControlMessageValue,
-} from "@aide/contracts/resourceTelemetry";
-import type { DatabaseMigrationProgress } from "@aide/contracts/server";
+} from "@platy/contracts/resourceTelemetry";
+import type { DatabaseMigrationProgress } from "@platy/contracts/server";
 import {
   databaseMigrationProgress,
   isRunningDatabaseMigrations,
-} from "@aide/shared/databaseMigrationLog";
-import * as NetService from "@aide/shared/Net";
-import { waitForHttpReady as waitForHttpReadyShared } from "@aide/shared/httpReadiness";
-import { manageTailscaleServe } from "@aide/tailscale";
+} from "@platy/shared/databaseMigrationLog";
+import * as NetService from "@platy/shared/Net";
+import { waitForHttpReady as waitForHttpReadyShared } from "@platy/shared/httpReadiness";
+import { manageTailscaleServe } from "@platy/tailscale";
 
 import { m } from "../i18n/messages.ts";
 import * as DesktopObservability from "../app/DesktopObservability.ts";
@@ -63,7 +63,7 @@ export const BACKEND_QUIT_STOP_TIMEOUT = Duration.sum(
   Duration.seconds(2),
 );
 const DEFAULT_BACKEND_OUTPUT_DRAIN_TIMEOUT = Duration.seconds(5);
-const BACKEND_READINESS_PATH = "/.well-known/aide/environment";
+const BACKEND_READINESS_PATH = "/.well-known/platy/environment";
 // Three restarts without readiness is about 2 s of backoff: past a blip, early enough to help.
 const STARTUP_FAILURE_RESTART_ATTEMPTS = 3;
 const STARTUP_FAILURE_OUTPUT_CHARS = 4_000;
@@ -97,7 +97,7 @@ export interface BackendReadinessProbe {
 export interface DesktopBackendStartConfig extends BackendProcessContext {
   readonly args: ReadonlyArray<string>;
   readonly env: Record<string, string | undefined>;
-  /** False passes env verbatim, preventing the Windows AIDE_HOME from leaking into WSL. */
+  /** False passes env verbatim, preventing the Windows PLATY_HOME from leaking into WSL. */
   readonly extendEnv: boolean;
   readonly bootstrap: DesktopBackendBootstrapValue;
   readonly bootstrapDelivery: DesktopBackendBootstrapDelivery;
@@ -112,7 +112,7 @@ export interface DesktopBackendStartConfig extends BackendProcessContext {
   };
   readonly runningDistro?: string;
   readonly wslRuntimeId?: string;
-  readonly wslAideHome?: string | null;
+  readonly wslPlatyHome?: string | null;
 }
 
 export interface PreflightFailure {
@@ -291,7 +291,7 @@ export interface BackendInstanceSpec {
   readonly onPreflightFailed?: (failure: PreflightFailure) => Effect.Effect<boolean>;
   /** Receives the refused run's WSL fields: a WSL backend's home is the distro's, not the desktop's. */
   readonly onStateDirOwned?: (
-    run: Pick<DesktopBackendStartConfig, "runningDistro" | "wslAideHome">,
+    run: Pick<DesktopBackendStartConfig, "runningDistro" | "wslPlatyHome">,
   ) => Effect.Effect<void>;
   /** Reports refusals immediately, as well as repeated crashes and readiness timeouts. */
   readonly onStartupFailure?: (failure: BackendStartupFailure) => Effect.Effect<void>;
@@ -1110,7 +1110,7 @@ export const makeBackendInstance = Effect.fn("makeBackendInstance")(function* (
                     yield* reportStartupFailure(
                       m(
                         msg(
-                          "This version of aide does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
+                          "This version of platy does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
                         ),
                       ),
                       "incompatible-database",
@@ -1198,7 +1198,7 @@ export const makeBackendInstance = Effect.fn("makeBackendInstance")(function* (
                 yield* wslEnvironment.pruneRuntimes(
                   config.value.runningDistro,
                   config.value.wslRuntimeId,
-                  config.value.wslAideHome ?? null,
+                  config.value.wslPlatyHome ?? null,
                 );
               }
             }),

@@ -1,12 +1,12 @@
-import { toServerClock } from "@aide/client-runtime/clock";
-import type { ThreadStructure } from "@aide/client-runtime/state/shell";
-import type { EnvironmentId, RunId, ThreadId } from "@aide/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
+import { toServerClock } from "@platy/client-runtime/clock";
+import type { ThreadStructure } from "@platy/client-runtime/state/shell";
+import type { EnvironmentId, RunId, ThreadId } from "@platy/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
 import {
   pendingWorktreeSetupStage,
   WORKTREE_SETUP_STAGE_ORDER,
   type WorktreeSetupSnapshot,
-} from "@aide/contracts/worktreeSetup";
+} from "@platy/contracts/worktreeSetup";
 import { useState } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useThreadStructureValue } from "../../state/entities";
@@ -24,7 +24,7 @@ import {
   resolveWorktreeSetupProgress,
   type HeldWorktreeSetup,
 } from "../ChatView.logic";
-import { worktreeSetupAgentStarted } from "@aide/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@platy/client-runtime/worktree-setup";
 
 // Share in-flight preparation retries across ChatView instances.
 const retryingWorkspacePreparationRunIds = new Set<RunId>();

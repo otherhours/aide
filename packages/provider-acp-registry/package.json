@@ -1,5 +1,5 @@
 {
-  "name": "@aide/provider-acp-registry",
+  "name": "@platy/provider-acp-registry",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,15 +12,15 @@
     "./server/AcpRegistryRuntimeCoordinator": "./src/server/AcpRegistryRuntimeCoordinator.ts"
   },
   "dependencies": {
-    "@aide/contracts": "workspace:*",
-    "@aide/provider-acp": "workspace:*",
-    "@aide/provider-core": "workspace:*",
-    "@aide/shared": "workspace:*",
+    "@platy/contracts": "workspace:*",
+    "@platy/provider-acp": "workspace:*",
+    "@platy/provider-core": "workspace:*",
+    "@platy/shared": "workspace:*",
     "@noble/hashes": "catalog:",
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@aide/provider-testing": "workspace:*",
+    "@platy/provider-testing": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@types/node": "catalog:",

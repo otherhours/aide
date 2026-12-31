@@ -1,8 +1,8 @@
 import * as NodeSqlite from "node:sqlite";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@aide/contracts/desktopBootstrap";
-import * as NetService from "@aide/shared/Net";
+import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@platy/contracts/desktopBootstrap";
+import * as NetService from "@platy/shared/Net";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -113,7 +113,7 @@ const runningConfig = {
     mode: "desktop",
     noBrowser: true,
     port: 3774,
-    aideHome: "/tmp/aide",
+    platyHome: "/tmp/platy",
     host: "127.0.0.1",
     desktopBootstrapToken: "token",
     tailscaleServeEnabled: false,
@@ -184,7 +184,7 @@ function layerPool(
           runningUnderArm64Translation: false,
         }).pipe(
           Layer.provide(
-            Layer.mergeAll(Path.layer, DesktopConfig.layerTest({ AIDE_HOME: homeDirectory })),
+            Layer.mergeAll(Path.layer, DesktopConfig.layerTest({ PLATY_HOME: homeDirectory })),
           ),
           Layer.orDie,
         ),
@@ -307,7 +307,7 @@ const makeUpdateMarkerFixture = () =>
         mode: "desktop",
         noBrowser: true,
         port: 3774,
-        aideHome: "/test-home",
+        platyHome: "/test-home",
         host: "127.0.0.1",
         desktopBootstrapToken: "token",
         tailscaleServeEnabled: false,
@@ -428,18 +428,18 @@ describe("DesktopBackendPool", () => {
       }),
   );
 
-  it.effect("names the WSL distro's aide home when a WSL primary finds it owned", () =>
+  it.effect("names the WSL distro's platy home when a WSL primary finds it owned", () =>
     Effect.gen(function* () {
       const errorBox = yield* Deferred.make<string>();
       yield* Effect.gen(function* () {
         yield* (yield* (yield* DesktopBackendPool.DesktopBackendPool).primary).start;
         const message = yield* Deferred.await(errorBox);
-        assert.include(message, '--base-dir "/home/me/.aide"');
+        assert.include(message, '--base-dir "/home/me/.platy"');
         assert.notInclude(message, "/test-home");
       }).pipe(
         Effect.provide(
           layerPool(Ref.makeUnsafe("WSL (Ubuntu)"), {
-            config: { ...runningConfig, runningDistro: "Ubuntu", wslAideHome: "/home/me/.aide" },
+            config: { ...runningConfig, runningDistro: "Ubuntu", wslPlatyHome: "/home/me/.platy" },
             fileSystem: {
               exists: () => Effect.succeed(true),
               readFileString: (path) => Effect.die(`read the desktop home's ${path}`),
@@ -463,7 +463,7 @@ describe("DesktopBackendPool", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const homeDirectory = yield* fs.makeTempDirectoryScoped({ prefix: "aide-desktop-pool-" });
+        const homeDirectory = yield* fs.makeTempDirectoryScoped({ prefix: "platy-desktop-pool-" });
         const stateDir = path.join(homeDirectory, "userdata");
         yield* fs.makeDirectory(stateDir);
         const recordOwner = fs.writeFileString(
@@ -512,7 +512,7 @@ describe("DesktopBackendPool", () => {
                   return { response: buttons.indexOf(choice), checkboxChecked: false };
                 }),
               onErrorBox: (_title, content) => {
-                assert.include(content, `aide service uninstall --base-dir "${homeDirectory}"`);
+                assert.include(content, `platy service uninstall --base-dir "${homeDirectory}"`);
                 return Deferred.succeed(ended, "uninstall advice").pipe(Effect.asVoid);
               },
               onQuit: Deferred.succeed(ended, "quit").pipe(Effect.asVoid),

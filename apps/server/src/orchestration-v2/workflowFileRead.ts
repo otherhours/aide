@@ -3,10 +3,10 @@ import * as NodeFS from "node:fs";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import { OrchestrationWorkflowFileError } from "@aide/contracts/orchestrationV2";
+import { OrchestrationWorkflowFileError } from "@platy/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { routineSpan } from "@aide/shared/observability";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { routineSpan } from "@platy/shared/observability";
 
 export interface WorkflowFileIdentity {
   readonly dev: number;

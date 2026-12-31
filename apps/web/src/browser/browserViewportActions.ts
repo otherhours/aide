@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
-import { runAtomCommand, squashAtomCommandFailure } from "@aide/client-runtime/state/runtime";
-import type { ScopedThreadRef } from "@aide/contracts/environment";
-import type { PreviewViewportSetting } from "@aide/contracts/preview";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
+import { runAtomCommand, squashAtomCommandFailure } from "@platy/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@platy/contracts/environment";
+import type { PreviewViewportSetting } from "@platy/contracts/preview";
 import * as Schema from "effect/Schema";
 import { getMessages, msg } from "gt-react";
 

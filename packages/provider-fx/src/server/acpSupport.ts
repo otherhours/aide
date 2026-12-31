@@ -1,7 +1,7 @@
 import type * as EffectAcpSchema from "effect-acp/compat";
-import type { ModelSelection } from "@aide/contracts/modelSelection";
+import type { ModelSelection } from "@platy/contracts/modelSelection";
 import type { FxSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@aide/shared/model";
+import { getModelSelectionStringOptionValue } from "@platy/shared/model";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -10,13 +10,13 @@ import type * as Scope from "effect/Scope";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as AcpSessionRuntime from "@aide/provider-acp/server/AcpSessionRuntime";
-import { collectSessionConfigOptionValues } from "@aide/provider-acp/server/runtimeModel";
+import * as AcpSessionRuntime from "@platy/provider-acp/server/AcpSessionRuntime";
+import { collectSessionConfigOptionValues } from "@platy/provider-acp/server/runtimeModel";
 import {
   acpPermissionDisposition,
   type AcpPermissionDisposition,
-} from "@aide/provider-acp/server/clientPolicy";
-import type * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
+} from "@platy/provider-acp/server/clientPolicy";
+import type * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
 
 import {
   FX_DEFAULT_EFFORT,

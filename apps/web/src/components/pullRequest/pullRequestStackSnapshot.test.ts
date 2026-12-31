@@ -1,7 +1,7 @@
-import { ProjectId } from "@aide/contracts/baseSchemas";
-import type { ThreadPullRequestLink } from "@aide/contracts/threadPullRequest";
+import { ProjectId } from "@platy/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@platy/contracts/threadPullRequest";
 import { describe, expect, it } from "vite-plus/test";
-import { savedPullRequestStack } from "@aide/client-runtime/pull-request-stack";
+import { savedPullRequestStack } from "@platy/client-runtime/pull-request-stack";
 import { pullRequestStackView } from "./pullRequestStackSnapshot";
 
 const reference = {

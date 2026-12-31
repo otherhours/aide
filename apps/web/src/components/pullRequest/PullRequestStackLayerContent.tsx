@@ -1,4 +1,4 @@
-import type { PullRequestStack } from "@aide/contracts/pullRequest";
+import type { PullRequestStack } from "@platy/contracts/pullRequest";
 import { useMessages } from "gt-react";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";

@@ -34,7 +34,7 @@ export class DesktopAssets extends Context.Service<
       fileName: string,
     ) => Effect.Effect<Option.Option<string>, DesktopAssetProbeError>;
   }
->()("@aide/desktop/app/DesktopAssets") {}
+>()("@platy/desktop/app/DesktopAssets") {}
 
 const resolveResourcePath = Effect.fn("desktop.assets.resolveResourcePath")(function* (
   fileName: string,
@@ -68,9 +68,9 @@ const sourceTreeIconFileNames = {
     universalPng: "blueprint-universal-1024.png",
   },
   prod: {
-    ico: "aide-dark-windows.ico",
-    macPng: "aide-dark-macos-1024.png",
-    universalPng: "aide-dark-universal-1024.png",
+    ico: "platy-dark-windows.ico",
+    macPng: "platy-dark-macos-1024.png",
+    universalPng: "platy-dark-universal-1024.png",
   },
 } as const;
 

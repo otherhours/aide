@@ -1,4 +1,4 @@
-import { MessageId, ThreadId } from "@aide/contracts/baseSchemas";
+import { MessageId, ThreadId } from "@platy/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { ChatMessage } from "../../types";

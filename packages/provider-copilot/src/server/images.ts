@@ -1,7 +1,7 @@
-import type { ChatAttachment } from "@aide/contracts/chatAttachment";
-import { isProviderNativeImageAttachment } from "@aide/provider-core/server/attachmentPrompt";
-import type * as ProviderHost from "@aide/provider-core/server/ProviderHost";
-import { imageMimeTypeFromBytes } from "@aide/shared/image";
+import type { ChatAttachment } from "@platy/contracts/chatAttachment";
+import { isProviderNativeImageAttachment } from "@platy/provider-core/server/attachmentPrompt";
+import type * as ProviderHost from "@platy/provider-core/server/ProviderHost";
+import { imageMimeTypeFromBytes } from "@platy/shared/image";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 

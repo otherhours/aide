@@ -10,10 +10,10 @@ import {
 import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 
 /**
- * MCP servers and skill switches that aide applies to every provider session.
+ * MCP servers and skill switches that platy applies to every provider session.
  *
- * A server here is injected into each session next to the built-in `aide-code`
- * server; aide never writes a provider's own config files. Servers a provider
+ * A server here is injected into each session next to the built-in `platy-code`
+ * server; platy never writes a provider's own config files. Servers a provider
  * already loads from its own config keep working untouched.
  */
 
@@ -24,19 +24,19 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
  */
 const MCP_SERVER_NAME_PATTERN = /^[a-z][a-z0-9_-]*$/;
 const MCP_SERVER_NAME_MAX_CHARS = 48;
-/** aide's own server, which every session already gets. */
-const AIDE_MCP_SERVER_NAME = "aide";
-/** Reserved for aide's own servers: Codex also gets a direct-only `aide-code-direct`. */
+/** platy's own server, which every session already gets. */
+const PLATY_MCP_SERVER_NAME = "platy";
+/** Reserved for platy's own servers: Codex also gets a direct-only `platy-code-direct`. */
 const RESERVED_MCP_SERVER_NAMES: ReadonlySet<string> = new Set([
-  AIDE_MCP_SERVER_NAME,
-  "aide-code-direct",
+  PLATY_MCP_SERVER_NAME,
+  "platy-code-direct",
 ]);
 
 export const McpServerName = TrimmedNonEmptyString.check(
   Schema.isMaxLength(MCP_SERVER_NAME_MAX_CHARS),
   Schema.isPattern(MCP_SERVER_NAME_PATTERN),
   Schema.makeFilter((name: string) =>
-    RESERVED_MCP_SERVER_NAMES.has(name) ? `"${name}" is reserved for aide.` : true,
+    RESERVED_MCP_SERVER_NAMES.has(name) ? `"${name}" is reserved for platy.` : true,
   ),
 );
 export type McpServerName = typeof McpServerName.Type;
@@ -249,19 +249,19 @@ export const AgentMcpServerSource = Schema.Struct({
 export type AgentMcpServerSource = typeof AgentMcpServerSource.Type;
 
 /**
- * A server an agent loads from its own config, as aide would save it. Written environment and
+ * A server an agent loads from its own config, as platy would save it. Written environment and
  * header values stay behind: they are left empty and sensitive for the user to enter, while
  * `${NAME}` references come along as they are.
  */
 export const AgentMcpServer = Schema.Struct({
-  /** The agent's name for it, which aide may not accept as is. */
+  /** The agent's name for it, which platy may not accept as is. */
   name: Schema.String,
-  /** Absent when aide can't run it: `sse` servers predate the HTTP transport aide speaks. */
+  /** Absent when platy can't run it: `sse` servers predate the HTTP transport platy speaks. */
   transport: Schema.optionalKey(McpServerTransport),
   unsupported: Schema.optionalKey(Schema.Literal("sse")),
   /** Variables and headers whose written values the user enters again. */
   valuesToEnter: Schema.Array(Schema.String),
-  /** Settings aide keeps no place for, such as a working folder or timeouts. */
+  /** Settings platy keeps no place for, such as a working folder or timeouts. */
   dropped: Schema.Array(Schema.String),
   sources: Schema.Array(AgentMcpServerSource),
   /** Its icon as a small data URL: the one it advertises, else its site's favicon. */
@@ -283,7 +283,7 @@ const mcpServerNameBase = (name: string) =>
 const numberedMcpServerName = (base: string, suffix: number) =>
   `${base.slice(0, MCP_SERVER_NAME_MAX_CHARS - String(suffix).length - 1)}-${suffix}`;
 
-/** A name aide accepts for a server an agent named `name`, unused among `taken`. */
+/** A name platy accepts for a server an agent named `name`, unused among `taken`. */
 export function suggestMcpServerName(name: string, taken: ReadonlySet<string>): string {
   const base = mcpServerNameBase(name);
   const free = (candidate: string) =>

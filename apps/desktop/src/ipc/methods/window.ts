@@ -1,4 +1,4 @@
-import { EDITORS, EditorId, REMOTE_CAPABLE_EDITOR_IDS } from "@aide/contracts/editor";
+import { EDITORS, EditorId, REMOTE_CAPABLE_EDITOR_IDS } from "@platy/contracts/editor";
 import {
   DesktopAppBrandingSchema,
   DesktopEnvironmentBootstrapSchema,
@@ -10,12 +10,12 @@ import {
   SystemSettingsPaneSchema,
   type DesktopEnvironmentBootstrap,
   type PickedThemeFile,
-} from "@aide/contracts/ipc";
-import { DatabaseMigrationProgress } from "@aide/contracts/server";
-import { PROJECT_FAVICON_EXTENSIONS } from "@aide/shared/projectFavicon";
-import { resolveEditorCommand } from "@aide/shared/editor";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { isRelayTracingEnabled } from "@aide/shared/otelEnvironment";
+} from "@platy/contracts/ipc";
+import { DatabaseMigrationProgress } from "@platy/contracts/server";
+import { PROJECT_FAVICON_EXTENSIONS } from "@platy/shared/projectFavicon";
+import { resolveEditorCommand } from "@platy/shared/editor";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { isRelayTracingEnabled } from "@platy/shared/otelEnvironment";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";

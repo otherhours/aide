@@ -1,4 +1,4 @@
-import { OrchestrationV2ThreadShellJson } from "@aide/contracts/orchestrationV2";
+import { OrchestrationV2ThreadShellJson } from "@platy/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

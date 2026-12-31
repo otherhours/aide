@@ -21,9 +21,9 @@ const defaultEnvironmentInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "1.2.3",
-  appPath: "/Applications/aide.app/Contents/Resources/app.asar",
+  appPath: "/Applications/platy.app/Contents/Resources/app.asar",
   isPackaged: true,
-  resourcesPath: "/Applications/aide.app/Contents/Resources",
+  resourcesPath: "/Applications/platy.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 
@@ -130,10 +130,10 @@ const withIdentity = <A, E, R>(
               input.legacyPathProbeError
                 ? Effect.fail(input.legacyPathProbeError)
                 : Effect.succeed(
-                    input.legacyPathExists === true && /aide \((Alpha|Dev)\)/.test(path),
+                    input.legacyPathExists === true && /platy \((Alpha|Dev)\)/.test(path),
                   ),
             readFileString: () =>
-              Effect.succeed(input.packageJson ?? '{"aideCommitHash":"abcdef1234567890"}'),
+              Effect.succeed(input.packageJson ?? '{"platyCommitHash":"abcdef1234567890"}'),
           }),
         ),
         Layer.provideMerge(layerAssets(input.pngIconPath ?? Option.none())),
@@ -151,7 +151,7 @@ describe("DesktopAppIdentity", () => {
         const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
         const userDataPath = yield* identity.resolveUserDataPath;
 
-        assert.equal(userDataPath, "/Users/alice/Library/Application Support/aide-v2");
+        assert.equal(userDataPath, "/Users/alice/Library/Application Support/platy-v2");
       }),
       { legacyPathExists: true },
     ),
@@ -169,8 +169,8 @@ describe("DesktopAppIdentity", () => {
         const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
         yield* identity.configure;
 
-        assert.strictEqual(calls.setName[0], "aide");
-        assert.strictEqual(calls.setAboutPanelOptions[0]?.applicationName, "aide");
+        assert.strictEqual(calls.setName[0], "platy");
+        assert.strictEqual(calls.setAboutPanelOptions[0]?.applicationName, "platy");
       }),
       { calls },
     );

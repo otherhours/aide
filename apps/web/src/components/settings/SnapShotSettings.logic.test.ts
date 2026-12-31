@@ -1,6 +1,6 @@
 import { expect, it } from "vite-plus/test";
-import type { DesktopSnapShotState } from "@aide/contracts/ipc";
-import { DEFAULT_CLIENT_SETTINGS } from "@aide/contracts/settings";
+import type { DesktopSnapShotState } from "@platy/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS } from "@platy/contracts/settings";
 
 import {
   snapShotStatus,
@@ -23,7 +23,7 @@ it("hides macOS setup only while permissions and the shortcut are all in place",
   const revoked = {
     ...ready,
     macPermissions: { screenRecording: true, accessibility: false },
-    message: "Allow Accessibility in System Settings, then restart aide.",
+    message: "Allow Accessibility in System Settings, then restart platy.",
   };
   expect(snapShotSetupComplete(revoked, true)).toBe(false);
   expect(snapShotStatus(revoked, true)).toBe("Capture needs attention");

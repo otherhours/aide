@@ -1,13 +1,13 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { CommandId, ThreadId } from "@aide/contracts/baseSchemas";
+import { CommandId, ThreadId } from "@platy/contracts/baseSchemas";
 import { expect } from "e2e";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 // A shell keeps an environment's 25 newest settled threads; older ones come from search.
 const NEWER_SETTLED = 25;
@@ -37,7 +37,7 @@ const linkEnvironments = Effect.fn("scenario.linkEnvironments")(function* (
   primaryOrigin: string,
   secondOrigin: string,
 ) {
-  const primary = yield* rpcClient(AIDE_HOME, primaryOrigin);
+  const primary = yield* rpcClient(PLATY_HOME, primaryOrigin);
   const pairing = yield* makeState(SECOND_HOME).cli(["auth", "pairing", "create", "--json"]);
   const { credential } = yield* decodePairing(pairing.stdout);
   yield* primary["peerLinks.link"]({
@@ -50,9 +50,9 @@ const linkEnvironments = Effect.fn("scenario.linkEnvironments")(function* (
 test(
   "The @ picker finds an older settled thread on a linked machine",
   WEB,
-  async ({ aide, app, screen }) => {
-    const project = await aide.project("primary");
-    const current = await aide.thread({ project, title: "Current work", messages: ["first"] });
+  async ({ platy, app, screen }) => {
+    const project = await platy.project("primary");
+    const current = await platy.thread({ project, title: "Current work", messages: ["first"] });
     const server = startSecondServer(app.baseUrl ?? "");
     try {
       const { host, token } = await server.ready;
@@ -72,7 +72,7 @@ test(
       }
       await runPromise(settle(SECOND_HOME, host, threadIds));
 
-      await aide.open("/settings/connections");
+      await platy.open("/settings/connections");
       await screen.getByRole("button", "List", { exact: true }).tap();
       await screen.getByRole("button", "Add environment").tap();
       const dialog = screen.getByRole("dialog");
@@ -83,7 +83,7 @@ test(
         timeout: 60_000,
       });
 
-      await aide.open(current);
+      await platy.open(current);
       await screen.getByRole("textbox").fill("@Ancient");
       try {
         await expect(

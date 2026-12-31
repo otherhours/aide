@@ -1,6 +1,6 @@
-import { MessageId, ProjectId, ThreadId } from "@aide/contracts/baseSchemas";
-import { isMacPlatform } from "@aide/shared/keybindings";
-import { normalizeSearchText } from "@aide/shared/searchRanking";
+import { MessageId, ProjectId, ThreadId } from "@platy/contracts/baseSchemas";
+import { isMacPlatform } from "@platy/shared/keybindings";
+import { normalizeSearchText } from "@platy/shared/searchRanking";
 import { type CxOptions, cx } from "class-variance-authority";
 import * as Hex from "effect/encoding/Hex";
 import { mSource, msg } from "gt-react";

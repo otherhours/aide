@@ -1,6 +1,6 @@
 import { thrownErrorMessage } from "../errors/translatable.ts";
-import { MessageId } from "@aide/contracts/baseSchemas";
-import type { ProviderUploadFeedbackResult } from "@aide/contracts/provider";
+import { MessageId } from "@platy/contracts/baseSchemas";
+import type { ProviderUploadFeedbackResult } from "@platy/contracts/provider";
 
 import {
   isAtomCommandInterrupted,

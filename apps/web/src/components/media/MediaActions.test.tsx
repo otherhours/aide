@@ -1,5 +1,5 @@
-import type { AuthSessionState } from "@aide/contracts/auth";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
+import type { AuthSessionState } from "@platy/contracts/auth";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createElement, isValidElement, type ReactNode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";

@@ -3,10 +3,10 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { AIDE_HOME } from "../e2e.config.ts";
+import { PLATY_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./aide.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./platy.ts";
 
 const decodePairing = Schema.decodeEffect(
   Schema.fromJsonString(Schema.Struct({ credential: Schema.String })),
@@ -19,8 +19,8 @@ const repository = {
 test(
   "A move can choose between projects on a linked machine",
   WEB,
-  async ({ aide, app, screen }) => {
-    const source = await aide.project("Source checkout", repository);
+  async ({ platy, app, screen }) => {
+    const source = await platy.project("Source checkout", repository);
     const origin = app.baseUrl ?? "";
     const server = startSecondServer(origin);
     try {
@@ -31,7 +31,7 @@ test(
       await runPromise(
         Effect.gen(function* () {
           yield* run("git", ["fetch", "-u", source, "+main:main"], { cwd: second });
-          const primary = yield* rpcClient(AIDE_HOME, origin);
+          const primary = yield* rpcClient(PLATY_HOME, origin);
           const pairing = yield* remote.cli(["auth", "pairing", "create", "--json"]);
           const { credential } = yield* decodePairing(pairing.stdout);
           yield* primary["peerLinks.link"]({
@@ -42,12 +42,12 @@ test(
         }).pipe(Effect.scoped),
       );
 
-      const thread = await aide.thread({
+      const thread = await platy.thread({
         project: source,
         title: "Ready to move",
         messages: ["Start"],
       });
-      await aide.open(thread);
+      await platy.open(thread);
       await screen.getByRole("button", "Thread actions for Ready to move").tap();
       await screen.getByRole("menuitem", "Continue on another machine…").tap();
       await screen.getByText(/Several projects there have this repository/).waitFor();

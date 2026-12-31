@@ -1,8 +1,8 @@
-import { WS_METHODS } from "@aide/contracts/rpc";
+import { WS_METHODS } from "@platy/contracts/rpc";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
-} from "@aide/client-runtime/state/runtime";
+} from "@platy/client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

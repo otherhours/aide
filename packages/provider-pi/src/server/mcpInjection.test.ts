@@ -1,13 +1,13 @@
 import { assert, describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@aide/contracts/baseSchemas";
-import { ProviderInstanceId } from "@aide/contracts/providerInstance";
+import { EnvironmentId, ThreadId } from "@platy/contracts/baseSchemas";
+import { ProviderInstanceId } from "@platy/contracts/providerInstance";
 
 import {
-  AIDE_MCP_BEARER_ENV,
-  AIDE_MCP_BROWSER_TOOLS_ENV,
-  AIDE_MCP_URL_ENV,
-  AIDE_PI_RUNTIME_MODE_ENV,
-  AIDE_PI_MCP_EXTENSION_PATH_ENV,
+  PLATY_MCP_BEARER_ENV,
+  PLATY_MCP_BROWSER_TOOLS_ENV,
+  PLATY_MCP_URL_ENV,
+  PLATY_PI_RUNTIME_MODE_ENV,
+  PLATY_PI_MCP_EXTENSION_PATH_ENV,
 } from "./mcpExtensionSource.ts";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -17,14 +17,14 @@ import * as NodeFS from "effect/FileSystem";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   buildPiRpcLaunch,
-  materializePiAideMcpExtension,
+  materializePiPlatyMcpExtension,
   resolvePiLaunchArgs,
 } from "./mcpInjection.ts";
-import { PI_AIDE_MCP_EXTENSION_SOURCE } from "./mcpExtensionSource.ts";
-const threadId = ThreadId.make("thread-pi-aide-mcp");
+import { PI_PLATY_MCP_EXTENSION_SOURCE } from "./mcpExtensionSource.ts";
+const threadId = ThreadId.make("thread-pi-platy-mcp");
 
 const mcpSession = {
-  environmentId: EnvironmentId.make("environment-pi-aide-mcp"),
+  environmentId: EnvironmentId.make("environment-pi-platy-mcp"),
   threadId,
   providerSessionId: "mcp-session-pi",
   providerInstanceId: ProviderInstanceId.make("pi"),
@@ -33,7 +33,7 @@ const mcpSession = {
   browserToolsAvailable: true,
 };
 
-describe("pi aide MCP injection", () => {
+describe("pi platy MCP injection", () => {
   it("always adds the permission bridge and configures MCP when available", () => {
     const resolvedArgs = resolvePiLaunchArgs(
       "--extension=/home/user/.pi/agent/extensions/demo.ts --session-dir=/tmp/pi-sessions --provider=anthropic --model=claude-sonnet --tools='' --name=-review --extension-flag=kept",
@@ -44,7 +44,7 @@ describe("pi aide MCP injection", () => {
       launchArgs: resolvedArgs.args,
       environment: { PATH: "/usr/bin" },
       mcpSession,
-      extensionPath: "/tmp/cache/pi-aide-mcp-extension.ts",
+      extensionPath: "/tmp/cache/pi-platy-mcp-extension.ts",
       runtimeMode: "approval-required",
     });
     assert.deepEqual(launch.args, [
@@ -64,11 +64,11 @@ describe("pi aide MCP injection", () => {
       "-review",
       "--extension-flag=kept",
       "--extension",
-      "/tmp/cache/pi-aide-mcp-extension.ts",
+      "/tmp/cache/pi-platy-mcp-extension.ts",
     ]);
     assert.notInclude(launch.args, "--no-extensions");
-    assert.equal(launch.env[AIDE_MCP_URL_ENV], "http://127.0.0.1:43123/mcp");
-    assert.equal(launch.env[AIDE_MCP_BEARER_ENV], "secret-pi-token");
+    assert.equal(launch.env[PLATY_MCP_URL_ENV], "http://127.0.0.1:43123/mcp");
+    assert.equal(launch.env[PLATY_MCP_BEARER_ENV], "secret-pi-token");
     for (const preview of [false, true]) {
       const gated = buildPiRpcLaunch({
         launchArgs: [],
@@ -76,36 +76,36 @@ describe("pi aide MCP injection", () => {
         extensionPath: "/tmp/extension.ts",
         mcpSession: { ...mcpSession, capabilities: new Set(preview ? ["preview" as const] : []) },
       });
-      assert.equal(gated.env[AIDE_MCP_BROWSER_TOOLS_ENV], preview ? "1" : "0");
+      assert.equal(gated.env[PLATY_MCP_BROWSER_TOOLS_ENV], preview ? "1" : "0");
     }
-    assert.equal(launch.env[AIDE_PI_RUNTIME_MODE_ENV], "approval-required");
-    assert.equal(launch.env[AIDE_PI_MCP_EXTENSION_PATH_ENV], "/tmp/cache/pi-aide-mcp-extension.ts");
+    assert.equal(launch.env[PLATY_PI_RUNTIME_MODE_ENV], "approval-required");
+    assert.equal(launch.env[PLATY_PI_MCP_EXTENSION_PATH_ENV], "/tmp/cache/pi-platy-mcp-extension.ts");
 
     const permissionOnly = buildPiRpcLaunch({
       launchArgs: [],
       environment: {
-        [AIDE_MCP_URL_ENV]: "http://127.0.0.1:9999/stale",
-        [AIDE_MCP_BEARER_ENV]: "stale-token",
-        [AIDE_MCP_BROWSER_TOOLS_ENV]: "1",
-        [AIDE_PI_MCP_EXTENSION_PATH_ENV]: "/stale/extension.ts",
+        [PLATY_MCP_URL_ENV]: "http://127.0.0.1:9999/stale",
+        [PLATY_MCP_BEARER_ENV]: "stale-token",
+        [PLATY_MCP_BROWSER_TOOLS_ENV]: "1",
+        [PLATY_PI_MCP_EXTENSION_PATH_ENV]: "/stale/extension.ts",
       },
       mcpSession: undefined,
-      extensionPath: "/tmp/cache/pi-aide-mcp-extension.ts",
+      extensionPath: "/tmp/cache/pi-platy-mcp-extension.ts",
       runtimeMode: "auto-accept-edits",
     });
     assert.deepEqual(permissionOnly.args, [
       "--mode",
       "rpc",
       "--extension",
-      "/tmp/cache/pi-aide-mcp-extension.ts",
+      "/tmp/cache/pi-platy-mcp-extension.ts",
     ]);
-    assert.isUndefined(permissionOnly.env[AIDE_MCP_URL_ENV]);
-    assert.isUndefined(permissionOnly.env[AIDE_MCP_BEARER_ENV]);
-    assert.isUndefined(permissionOnly.env[AIDE_MCP_BROWSER_TOOLS_ENV]);
-    assert.equal(permissionOnly.env[AIDE_PI_RUNTIME_MODE_ENV], "auto-accept-edits");
+    assert.isUndefined(permissionOnly.env[PLATY_MCP_URL_ENV]);
+    assert.isUndefined(permissionOnly.env[PLATY_MCP_BEARER_ENV]);
+    assert.isUndefined(permissionOnly.env[PLATY_MCP_BROWSER_TOOLS_ENV]);
+    assert.equal(permissionOnly.env[PLATY_PI_RUNTIME_MODE_ENV], "auto-accept-edits");
     assert.equal(
-      permissionOnly.env[AIDE_PI_MCP_EXTENSION_PATH_ENV],
-      "/tmp/cache/pi-aide-mcp-extension.ts",
+      permissionOnly.env[PLATY_PI_MCP_EXTENSION_PATH_ENV],
+      "/tmp/cache/pi-platy-mcp-extension.ts",
     );
   });
 
@@ -122,7 +122,7 @@ describe("pi aide MCP injection", () => {
       ],
       environment: {},
       mcpSession,
-      extensionPath: "/tmp/cache/pi-aide-mcp-extension.ts",
+      extensionPath: "/tmp/cache/pi-platy-mcp-extension.ts",
       sessionPath: "/fake/persisted.jsonl",
       ephemeral: true,
       shortLived: true,
@@ -150,7 +150,7 @@ describe("pi aide MCP injection", () => {
     assert.deepEqual(alreadyOffline.args, ["--mode", "rpc", "--no-session", "--offline"]);
     assert.deepInclude(resolvePiLaunchArgs("--mode text"), {
       ok: false,
-      message: "Pi launch argument '--mode' is controlled by aide and cannot be overridden.",
+      message: "Pi launch argument '--mode' is controlled by platy and cannot be overridden.",
     });
     assert.deepInclude(resolvePiLaunchArgs("--session old.jsonl"), { ok: false });
     assert.deepInclude(resolvePiLaunchArgs("prompt pi immediately"), { ok: false });
@@ -158,7 +158,7 @@ describe("pi aide MCP injection", () => {
   });
 });
 
-describe("materializePiAideMcpExtension", () => {
+describe("materializePiPlatyMcpExtension", () => {
   // A pi launch concurrent with the materialize reads the extension file from
   // disk; a truncate-then-write exposes an empty or partial file mid-write and
   // the launch loads a broken extension.
@@ -166,17 +166,17 @@ describe("materializePiAideMcpExtension", () => {
     Effect.gen(function* () {
       const fs = yield* NodeFS.FileSystem;
       const path = yield* NodePath.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "aide-pi-atomic-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "platy-pi-atomic-" });
       const anomalies: Array<string> = [];
       const stopAfter = 120;
       const writer = yield* Effect.forkChild(
         Effect.gen(function* () {
           for (let index = 0; index < stopAfter; index += 1) {
             yield* fs
-              .remove(path.join(directory, "pi-aide-mcp-extension.ts"), { force: true })
+              .remove(path.join(directory, "pi-platy-mcp-extension.ts"), { force: true })
               .pipe(Effect.ignore);
             yield* Effect.all(
-              [materializePiAideMcpExtension(directory), materializePiAideMcpExtension(directory)],
+              [materializePiPlatyMcpExtension(directory), materializePiPlatyMcpExtension(directory)],
               { concurrency: "unbounded" },
             );
           }
@@ -186,16 +186,16 @@ describe("materializePiAideMcpExtension", () => {
         Effect.forever(
           Effect.gen(function* () {
             const text = yield* fs
-              .readFileString(path.join(directory, "pi-aide-mcp-extension.ts"))
+              .readFileString(path.join(directory, "pi-platy-mcp-extension.ts"))
               .pipe(Effect.option);
             if (Option.isNone(text)) return; // Missing between writes: legitimate.
             // A read that SUCCEEDS must return the full extension: an empty or
             // partial read means the writer truncated the file mid-write.
             if (text.value.length === 0) {
               anomalies.push("empty: truncated mid-write");
-            } else if (text.value.length !== PI_AIDE_MCP_EXTENSION_SOURCE.length) {
+            } else if (text.value.length !== PI_PLATY_MCP_EXTENSION_SOURCE.length) {
               anomalies.push(
-                `partial: ${text.value.length} of ${PI_AIDE_MCP_EXTENSION_SOURCE.length} chars`,
+                `partial: ${text.value.length} of ${PI_PLATY_MCP_EXTENSION_SOURCE.length} chars`,
               );
             }
           }),

@@ -1,4 +1,4 @@
-import type { ReferenceAutolink } from "@aide/source-control-core/shared/definition";
+import type { ReferenceAutolink } from "@platy/source-control-core/shared/definition";
 
 // GitHub's autolinked references: `#12`, `GH-12`, `repo#12` and `owner/repo#12`; a SHA of 7
 // to 40 characters, optionally `repo@` or `owner/repo@` qualified; `@user` and `@org/team`.

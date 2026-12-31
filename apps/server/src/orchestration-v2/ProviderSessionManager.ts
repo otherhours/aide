@@ -1,7 +1,7 @@
 import * as NodeUtil from "node:util";
-import { AgentScope } from "@aide/shared/AgentScope";
-import * as KeyedLock from "@aide/shared/KeyedLock";
-import { resolveProjectSettings } from "@aide/shared/projectSettings";
+import { AgentScope } from "@platy/shared/AgentScope";
+import * as KeyedLock from "@platy/shared/KeyedLock";
+import { resolveProjectSettings } from "@platy/shared/projectSettings";
 import {
   CommandId,
   ProviderSessionId,
@@ -9,9 +9,9 @@ import {
   type RunId,
   type ProviderThreadId,
   type ProviderTurnId,
-} from "@aide/contracts/baseSchemas";
-import { managedCapabilityDenial } from "@aide/contracts/managedPolicy";
-import { ModelSelection } from "@aide/contracts/modelSelection";
+} from "@platy/contracts/baseSchemas";
+import { managedCapabilityDenial } from "@platy/contracts/managedPolicy";
+import { ModelSelection } from "@platy/contracts/modelSelection";
 import {
   isOrchestrationV2WorkActive,
   OrchestrationV2DomainEvent,
@@ -25,10 +25,10 @@ import {
   type OrchestrationV2ProviderThread,
   type OrchestrationV2Run,
   type OrchestrationV2TurnItem,
-} from "@aide/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@aide/contracts/providerInstance";
-import type { ServerSettings as ServerSettingsValue } from "@aide/contracts/settings";
-import type { ThreadPullRequestWatch } from "@aide/contracts/threadPullRequest";
+} from "@platy/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@platy/contracts/providerInstance";
+import type { ServerSettings as ServerSettingsValue } from "@platy/contracts/settings";
+import type { ThreadPullRequestWatch } from "@platy/contracts/threadPullRequest";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -65,14 +65,14 @@ import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.
 import * as PortScanner from "../preview/PortScanner.ts";
 import * as ProjectService from "../project/ProjectService.ts";
 import { isUnreachableFolder } from "../workspace/WorkspacePaths.ts";
-import * as McpProviderSessions from "@aide/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@platy/provider-core/server/McpProviderSessions";
 import {
   EMPTY_MCP_PROVIDER_SESSION_TOOLS,
   type McpProviderSessionConfig,
   type McpProviderSessionTools,
-} from "@aide/provider-core/server/mcpSession";
-import * as HostProcess from "@aide/shared/HostProcess";
-import { isNetworkPath } from "@aide/shared/path";
+} from "@platy/provider-core/server/mcpSession";
+import * as HostProcess from "@platy/shared/HostProcess";
+import { isNetworkPath } from "@platy/shared/path";
 import * as CommandRelay from "../mcp/CommandRelay.ts";
 import * as McpGateway from "../mcp/McpGateway.ts";
 import { agentTools, resolveAgentTools } from "../mcp/resolveAgentTools.ts";
@@ -97,14 +97,14 @@ import {
   withRosterTask,
 } from "./RestartBackgroundNote.ts";
 import * as CommandOutputHub from "./CommandOutputHub.ts";
-import * as IdAllocator from "@aide/provider-core/server/IdAllocator";
+import * as IdAllocator from "@platy/provider-core/server/IdAllocator";
 import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
-import * as ProviderAdapter from "@aide/provider-core/server/ProviderAdapter";
-import { makeProviderFailure } from "@aide/provider-core/server/failure";
+import * as ProviderAdapter from "@platy/provider-core/server/ProviderAdapter";
+import { makeProviderFailure } from "@platy/provider-core/server/failure";
 import {
   endOrphanedNativeSubagent,
   endRunlessRootTurns,
-} from "@aide/provider-core/server/subagentProjection";
+} from "@platy/provider-core/server/subagentProjection";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import { pullRequestWatchWillWake } from "./pullRequestWatch.ts";
@@ -401,7 +401,7 @@ export interface ProviderSessionManagerV2Shape {
 export class ProviderSessionManagerV2 extends Context.Service<
   ProviderSessionManagerV2,
   ProviderSessionManagerV2Shape
->()("aide/orchestration-v2/ProviderSessionManager/ProviderSessionManagerV2") {}
+>()("platy/orchestration-v2/ProviderSessionManager/ProviderSessionManagerV2") {}
 
 interface LiveSessionEntry {
   readonly openedCwd: string | null;
@@ -1163,7 +1163,7 @@ export const layerWithOptions = (
         const error = new ProviderAdapter.ProviderAdapterEventStreamError({
           driver: entry.runtime.driver,
           providerSessionId: entry.runtime.providerSessionId,
-          raisedByAide: true,
+          raisedByPlaty: true,
           ...(detachedThreadId === undefined ? {} : { detachedThreadId }),
           cause: detail,
         });
@@ -1993,7 +1993,7 @@ export const layerWithOptions = (
           return yield* Effect.fail(exit.cause);
         });
         return attempt.pipe(
-          // oxlint-disable-next-line aide/no-unbounded-retry -- release records must land or stale sessions and approvals stay; runs in the releaseRecordRetries fiber set until its scope closes
+          // oxlint-disable-next-line platy/no-unbounded-retry -- release records must land or stale sessions and approvals stay; runs in the releaseRecordRetries fiber set until its scope closes
           Effect.retry({
             schedule: Schedule.exponential("1 second").pipe(
               Schedule.modifyDelay(({ duration }) =>
@@ -3895,7 +3895,7 @@ export const layerWithOptions = (
                     new ProviderAdapter.ProviderAdapterEventStreamError({
                       driver: entry.runtime.driver,
                       providerSessionId: entry.runtime.providerSessionId,
-                      raisedByAide: true,
+                      raisedByPlaty: true,
                       cause,
                     }),
                 ),
@@ -3995,7 +3995,7 @@ export const layerWithOptions = (
                               new ProviderAdapter.ProviderAdapterEventStreamError({
                                 driver: entry.runtime.driver,
                                 providerSessionId: entry.runtime.providerSessionId,
-                                raisedByAide: true,
+                                raisedByPlaty: true,
                                 cause,
                               }),
                           ),
@@ -4055,7 +4055,7 @@ export const layerWithOptions = (
                       new ProviderAdapter.ProviderAdapterEventStreamError({
                         driver: entry.runtime.driver,
                         providerSessionId: entry.runtime.providerSessionId,
-                        raisedByAide: true,
+                        raisedByPlaty: true,
                         cause: "Provider event stream ended unexpectedly.",
                       }),
                     );

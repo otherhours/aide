@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@aide/client-runtime/errors";
+import { thrownErrorMessage } from "@platy/client-runtime/errors";
 
 import { useMessages, T, useGT } from "gt-react";
 import { useState } from "react";
@@ -52,7 +52,7 @@ export function LocalEnvironmentSetting() {
         {...searchableSetting("local-environment")}
         description={
           enabled
-            ? gt`Run agents on this computer. Turn off to use aide only with remote environments.`
+            ? gt`Run agents on this computer. Turn off to use platy only with remote environments.`
             : gt`Turned off. Agents only run in remote environments.`
         }
         control={
@@ -79,8 +79,8 @@ export function LocalEnvironmentSetting() {
             </AlertDialogTitle>
             <AlertDialogDescription>
               {enabled
-                ? gt`aide will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.`
-                : gt`aide will restart and start running a server on this computer again.`}
+                ? gt`platy will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.`
+                : gt`platy will restart and start running a server on this computer again.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           {error ? <p className="px-6 pb-4 text-sm text-destructive">{error}</p> : null}
